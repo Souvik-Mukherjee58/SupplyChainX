@@ -1,0 +1,47 @@
+import { Router } from 'express';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { validate } from '../../middleware/validate.js';
+import { authenticate } from '../../middleware/authenticate.js';
+import { requirePermission } from '../../middleware/requirePermission.js';
+import {
+  inviteUserSchema,
+  listUsersQuerySchema,
+  updateUserRoleSchema,
+  userIdParamSchema,
+} from './schema.js';
+import { createRbacController } from './controller.js';
+
+export function createRbacRouter(config) {
+  const router = Router();
+  const controller = createRbacController(config);
+
+  router.use(authenticate(config));
+
+  router.get('/permissions', controller.getPermissions);
+  router.get(
+    '/users',
+    requirePermission('users', 'read'),
+    validate({ query: listUsersQuerySchema }),
+    asyncHandler(controller.listUsers)
+  );
+  router.get(
+    '/invites',
+    requirePermission('users', 'read'),
+    validate({ query: listUsersQuerySchema }),
+    asyncHandler(controller.listInvites)
+  );
+  router.post(
+    '/invites',
+    requirePermission('users', 'invite'),
+    validate({ body: inviteUserSchema }),
+    asyncHandler(controller.createInvite)
+  );
+  router.patch(
+    '/users/:id/role',
+    requirePermission('users', 'update_role'),
+    validate({ params: userIdParamSchema, body: updateUserRoleSchema }),
+    asyncHandler(controller.updateUserRole)
+  );
+
+  return router;
+}
