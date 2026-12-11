@@ -14,14 +14,14 @@ def retrain_and_compare(
     xlsx_path: Path,
     registry_dir: Path,
     card_path: Path,
-    metric_key: str = "rmse",
+    metric_key: str = "wape",
 ) -> dict:
     registry = ModelRegistry(registry_dir)
     _, current_meta = registry.load_active("demand_forecast")
     current_score = float(current_meta["selected_metrics"][metric_key])
 
     candidate = train_and_register(xlsx_path, registry_dir, card_path, promote=False)
-    cand_score = float(candidate["metrics"][candidate["algorithm"]][metric_key])
+    cand_score = float(candidate["mean_metrics"][candidate["algorithm"]][metric_key])
 
     # Never auto-promote a worse (or equal) candidate model
     if cand_score < current_score:
@@ -31,9 +31,14 @@ def retrain_and_compare(
         write_model_card(
             card_path,
             candidate["version"],
-            candidate["algorithm"],
-            candidate["metrics"],
+            candidate["decision"],
+            {
+                "fold_metrics": promoted_meta["fold_metrics"],
+                "mean_metrics": promoted_meta["metrics"],
+                "interval_stats": promoted_meta["interval_stats"],
+            },
             promoted_meta["validation_report"],
+            promoted_meta["filter_report"],
             promoted_meta["validation_report"]["cleaned_rows"],
         )
         return {
@@ -58,4 +63,3 @@ if __name__ == "__main__":
         ML_ROOT / "docs" / "model_cards" / "demand_forecast.md",
     )
     print(json.dumps(res, indent=2))
-

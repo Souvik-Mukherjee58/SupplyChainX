@@ -2,7 +2,7 @@ import numpy as np
 
 
 class SeasonalNaiveRegressor:
-    """Seasonal naive baseline using lag_7 (weekly seasonality) with fallback."""
+    """Weekly seasonal naive baseline predicting demand from lag_4w (or fallback mean)."""
 
     def __init__(self, lag_col_index: int = 4):
         self.lag_col_index = lag_col_index
@@ -16,4 +16,3 @@ class SeasonalNaiveRegressor:
         arr = np.asarray(X, dtype=float)
         preds = arr[:, self.lag_col_index]
         return np.where(np.isnan(preds), self.fallback_mean_, np.maximum(0.0, preds))
-

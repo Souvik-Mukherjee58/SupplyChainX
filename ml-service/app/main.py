@@ -10,7 +10,7 @@ import pandas as pd
 from pydantic import BaseModel, Field
 
 from app.config import Settings
-from app.features import build_single_step_features
+from app.features import build_single_step_weekly_features
 from app.registry import ModelRegistry
 
 
@@ -41,13 +41,21 @@ class FeatureContribution(BaseModel):
 class ForecastResponse(BaseModel):
     sku: str
     horizonDays: int
+    granularity: str
     modelName: str
     modelVersion: str
     algorithm: str
+    isBaseline: bool
     metrics: dict[str, float]
     totalPredictedQty: float
     forecast: list[ForecastPoint]
     featureContributions: list[FeatureContribution]
+
+
+def _predict_single(estimator: Any, X_step: np.ndarray, use_log_target: bool) -> float:
+    raw = float(estimator.predict(X_step)[0])
+    val = float(np.expm1(raw)) if use_log_target else raw
+    return max(0.0, val)
 
 
 def _compute_feature_contributions(
@@ -56,12 +64,13 @@ def _compute_feature_contributions(
     feature_columns: list[str],
     feature_means: dict[str, float],
     base_prediction: float,
+    use_log_target: bool,
 ) -> list[FeatureContribution]:
     contributions: list[FeatureContribution] = []
     for idx, col in enumerate(feature_columns):
         perturbed = feature_row.copy()
         perturbed[0, idx] = feature_means.get(col, float(feature_row[0, idx]))
-        baseline_pred = float(max(0.0, estimator.predict(perturbed)[0]))
+        baseline_pred = _predict_single(estimator, perturbed, use_log_target)
         contrib = float(base_prediction - baseline_pred)
         contributions.append(
             FeatureContribution(
@@ -74,6 +83,26 @@ def _compute_feature_contributions(
     return contributions
 
 
+def _aggregate_daily_history_to_weekly(history: list[HistoryPoint], default_mean: float) -> tuple[date, list[float]]:
+    if not history:
+        today = date.today()
+        monday = today - timedelta(days=today.weekday())
+        return monday, [default_mean] * 8
+
+    df = pd.DataFrame([{"date": pd.Timestamp(h.date), "qty": float(h.quantity)} for h in history])
+    df["week_start"] = df["date"] - pd.to_timedelta(df["date"].dt.day_of_week, unit="D")
+    weekly = df.groupby("week_start", as_index=True)["qty"].sum().sort_index()
+    full_weeks = pd.date_range(weekly.index.min(), weekly.index.max(), freq="W-MON")
+    series = weekly.reindex(full_weeks, fill_value=0.0).tolist()
+    last_week_start = full_weeks[-1].date()
+
+    if len(series) < 8:
+        pad_val = float(np.mean(series)) if series else default_mean
+        series = [pad_val] * (8 - len(series)) + series
+
+    return last_week_start, series
+
+
 def create_app(custom_settings: Settings | None = None) -> FastAPI:
     settings = custom_settings or Settings()
     state: dict[str, Any] = {}
@@ -81,7 +110,6 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         registry = ModelRegistry(settings.ML_REGISTRY_DIR)
-        # Refuse startup if active demand_forecast model is missing or fails SHA-256 verification
         artifact, metadata = registry.load_active("demand_forecast")
         state["registry"] = registry
         state["models"] = {
@@ -93,7 +121,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         yield
         state.clear()
 
-    app = FastAPI(title="SupplyChainX ML Service", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="SupplyChainX ML Service", version="1.1.0", lifespan=lifespan)
 
     def verify_internal_token(x_internal_token: str | None = Header(default=None)):
         if not x_internal_token or not hmac.compare_digest(
@@ -121,35 +149,28 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         estimator = artifact["estimator"]
         feature_columns: list[str] = artifact["feature_columns"]
         feature_means: dict[str, float] = artifact["feature_means"]
+        use_log_target = bool(artifact.get("use_log_target", False))
         q10 = float(artifact.get("residual_q10", -2.0))
         q90 = float(artifact.get("residual_q90", 2.0))
-        default_mean = float(artifact.get("default_sku_mean", 5.0))
+        default_mean = float(artifact.get("default_sku_mean", 10.0))
 
-        sorted_hist = sorted(req.history, key=lambda h: h.date)
-        if sorted_hist:
-            last_date = sorted_hist[-1].date
-            history_vals = [float(h.quantity) for h in sorted_hist]
-        else:
-            last_date = date.today()
-            history_vals = [default_mean] * 28
-
-        if len(history_vals) < 28:
-            pad_val = float(np.mean(history_vals)) if history_vals else default_mean
-            history_vals = [pad_val] * (28 - len(history_vals)) + history_vals
+        last_week_start, working_history = _aggregate_daily_history_to_weekly(
+            req.history, default_mean
+        )
+        horizon_weeks = max(1, math.ceil(req.horizonDays / 7))
 
         forecast_points: list[ForecastPoint] = []
         first_step_contribs: list[FeatureContribution] = []
-        working_history = list(history_vals)
 
-        for step in range(1, req.horizonDays + 1):
-            target_dt = last_date + timedelta(days=step)
-            feat_dict = build_single_step_features(pd.Timestamp(target_dt), working_history)
+        for step in range(1, horizon_weeks + 1):
+            target_week = last_week_start + timedelta(weeks=step)
+            feat_dict = build_single_step_weekly_features(pd.Timestamp(target_week), working_history)
             X_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=float)
-            pred = float(max(0.0, estimator.predict(X_step)[0]))
+            pred = _predict_single(estimator, X_step, use_log_target)
 
             if step == 1:
                 first_step_contribs = _compute_feature_contributions(
-                    estimator, X_step, feature_columns, feature_means, pred
+                    estimator, X_step, feature_columns, feature_means, pred, use_log_target
                 )
 
             scale = math.sqrt(step)
@@ -158,7 +179,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
             forecast_points.append(
                 ForecastPoint(
-                    date=target_dt,
+                    date=target_week,
                     predictedQty=round(pred, 2),
                     lowerBound=round(lower, 2),
                     upperBound=round(upper, 2),
@@ -172,9 +193,11 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         return ForecastResponse(
             sku=req.sku,
             horizonDays=req.horizonDays,
+            granularity="weekly",
             modelName="demand_forecast",
             modelVersion=meta["version"],
             algorithm=meta["algorithm"],
+            isBaseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
             metrics={k: round(float(v), 4) for k, v in selected_metrics.items()},
             totalPredictedQty=total_pred,
             forecast=forecast_points,
@@ -185,4 +208,3 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
 
 app = create_app()
-

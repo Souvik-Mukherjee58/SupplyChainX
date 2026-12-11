@@ -2,9 +2,15 @@ from typing import Any
 import pandas as pd
 
 REQUIRED_COLUMNS = {"Invoice", "StockCode", "Description", "Quantity", "InvoiceDate", "Price"}
+BULK_ORDER_CAP = 500
 
 
-def validate_retail_dataframe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
+def validate_retail_dataframe(
+    df: pd.DataFrame,
+    cap_bulk_orders: bool = True,
+    bulk_order_cap: int = BULK_ORDER_CAP,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Validate raw retail transactions, filter cancellations/nulls/non-positives, and flag/cap bulk outliers."""
     missing = REQUIRED_COLUMNS - set(df.columns)
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")
@@ -38,6 +44,12 @@ def validate_retail_dataframe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str,
     work = work[~non_pos_mask]
 
     work["Quantity"] = work["Quantity"].astype(int)
+    work["is_bulk_order"] = work["Quantity"] > bulk_order_cap
+    bulk_orders_flagged = int(work["is_bulk_order"].sum())
+
+    if cap_bulk_orders:
+        work["Quantity"] = work["Quantity"].clip(upper=bulk_order_cap)
+
     work = work.sort_values("InvoiceDate").reset_index(drop=True)
 
     report = {
@@ -46,9 +58,11 @@ def validate_retail_dataframe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str,
         "dropped_cancellations": dropped_cancellations,
         "dropped_nulls": dropped_nulls,
         "dropped_non_positive": dropped_non_positive,
+        "bulk_order_cap": bulk_order_cap,
+        "bulk_orders_flagged": bulk_orders_flagged,
+        "bulk_orders_capped": bulk_orders_flagged if cap_bulk_orders else 0,
         "min_date": work["InvoiceDate"].min().isoformat() if len(work) else None,
         "max_date": work["InvoiceDate"].max().isoformat() if len(work) else None,
         "unique_skus": int(work["StockCode"].nunique()) if len(work) else 0,
     }
     return work, report
-

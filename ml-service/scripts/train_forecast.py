@@ -15,22 +15,49 @@ ML_ROOT = Path(__file__).resolve().parent.parent
 if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
-from app.data_validation import validate_retail_dataframe  # noqa: E402
+from app.data_validation import BULK_ORDER_CAP, validate_retail_dataframe  # noqa: E402
 from app.features import (  # noqa: E402
     FEATURE_COLUMNS,
-    build_daily_panel,
+    MIN_ACTIVE_WEEKS,
+    MIN_MEAN_WEEKLY_QTY,
+    MIN_SPAN_WEEKS,
     build_forecast_features,
+    build_weekly_panel,
     generate_walk_forward_splits,
 )
 from app.models.seasonal_naive import SeasonalNaiveRegressor  # noqa: E402
 from app.registry import ModelRegistry  # noqa: E402
 
 RANDOM_SEED = 42
+PRIMARY_METRIC = "wape"
+MIN_WAPE_IMPROVEMENT = 0.05
+MIN_FOLDS_WON = 3
 
 
-def smape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+def compute_wape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    denom = float(np.sum(np.abs(y_true)))
+    if denom <= 1e-8:
+        return 0.0
+    return float(np.sum(np.abs(y_true - y_pred)) / denom)
+
+
+def compute_smape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     denom = np.abs(y_true) + np.abs(y_pred) + 1e-8
     return float(100.0 * np.mean(2.0 * np.abs(y_true - y_pred) / denom))
+
+
+def compute_interval_stats(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+    residuals = y_true - y_pred
+    q10 = float(np.quantile(residuals, 0.10))
+    q90 = float(np.quantile(residuals, 0.90))
+    lower = np.maximum(0.0, y_pred + q10)
+    upper = np.maximum(y_pred, y_pred + q90)
+    coverage = float(np.mean((y_true >= lower) & (y_true <= upper)))
+    return {
+        "q10": round(q10, 4),
+        "q90": round(q90, 4),
+        "empirical_coverage_80": round(coverage, 4),
+    }
 
 
 def compute_psi_bins(series: np.ndarray, n_bins: int = 10) -> dict[str, list[float]]:
@@ -44,97 +71,157 @@ def compute_psi_bins(series: np.ndarray, n_bins: int = 10) -> dict[str, list[flo
     return {"edges": [float(e) for e in edges], "probs": [float(p) for p in probs]}
 
 
-def evaluate_models_walk_forward(feat_df: pd.DataFrame) -> tuple[dict[str, dict[str, float]], dict[str, np.ndarray]]:
-    splits = generate_walk_forward_splits(feat_df, n_splits=4, test_days=14, min_train_days=90)
+def evaluate_promotion_decision(
+    fold_metrics: list[dict[str, dict[str, float]]],
+    mean_metrics: dict[str, dict[str, float]],
+    baseline_key: str = "seasonal_naive",
+    min_wape_improvement: float = MIN_WAPE_IMPROVEMENT,
+    min_folds_won: int = MIN_FOLDS_WON,
+) -> dict:
+    """Promote an ML model only if it beats seasonal_naive by >= 5% on mean WAPE AND wins >= 3 of 4 folds."""
+    baseline_wape = float(mean_metrics[baseline_key]["wape"])
+    eligible = []
+
+    for model_name, metrics in mean_metrics.items():
+        if model_name == baseline_key:
+            continue
+        cand_wape = float(metrics["wape"])
+        rel_improvement = (
+            (baseline_wape - cand_wape) / baseline_wape if baseline_wape > 1e-8 else 0.0
+        )
+        folds_won = sum(
+            1 for fold in fold_metrics if fold[model_name]["wape"] < fold[baseline_key]["wape"]
+        )
+        if rel_improvement >= min_wape_improvement and folds_won >= min_folds_won:
+            eligible.append(
+                {
+                    "algorithm": model_name,
+                    "wape": cand_wape,
+                    "rel_improvement": round(rel_improvement, 4),
+                    "folds_won": folds_won,
+                }
+            )
+
+    if eligible:
+        winner = min(eligible, key=lambda c: c["wape"])
+        return {
+            "selected_algorithm": winner["algorithm"],
+            "is_baseline": False,
+            "reason": (
+                f"{winner['algorithm']} beat {baseline_key} by {winner['rel_improvement'] * 100:.2f}% WAPE "
+                f"and won {winner['folds_won']}/{len(fold_metrics)} folds"
+            ),
+            "folds_won": winner["folds_won"],
+            "relative_wape_improvement": winner["rel_improvement"],
+        }
+
+    return {
+        "selected_algorithm": baseline_key,
+        "is_baseline": True,
+        "reason": (
+            f"No candidate achieved >= {min_wape_improvement * 100:.0f}% WAPE improvement "
+            f"and >= {min_folds_won}/{len(fold_metrics)} folds won; serving {baseline_key} baseline"
+        ),
+        "folds_won": 0,
+        "relative_wape_improvement": 0.0,
+    }
+
+
+def _build_model_factories() -> dict:
+    return {
+        "seasonal_naive": {
+            "use_log_target": False,
+            "factory": lambda: SeasonalNaiveRegressor(lag_col_index=FEATURE_COLUMNS.index("lag_4w")),
+        },
+        "random_forest": {
+            "use_log_target": True,
+            "factory": lambda: RandomForestRegressor(
+                n_estimators=150, max_depth=10, min_samples_leaf=3, random_state=RANDOM_SEED, n_jobs=-1
+            ),
+        },
+        "xgboost": {
+            "use_log_target": True,
+            "factory": lambda: XGBRegressor(
+                n_estimators=180,
+                max_depth=5,
+                learning_rate=0.05,
+                subsample=0.85,
+                colsample_bytree=0.85,
+                random_state=RANDOM_SEED,
+                n_jobs=-1,
+            ),
+        },
+    }
+
+
+def evaluate_models_walk_forward(feat_df: pd.DataFrame) -> dict:
+    splits = generate_walk_forward_splits(feat_df, n_splits=4, test_weeks=4, min_train_weeks=24)
     X_all = feat_df[FEATURE_COLUMNS].to_numpy(dtype=float)
     y_all = feat_df["Quantity"].to_numpy(dtype=float)
 
-    model_factories = {
-        "seasonal_naive": lambda: SeasonalNaiveRegressor(lag_col_index=FEATURE_COLUMNS.index("lag_7")),
-        "random_forest": lambda: RandomForestRegressor(
-            n_estimators=120, max_depth=12, min_samples_leaf=3, random_state=RANDOM_SEED, n_jobs=-1
-        ),
-        "xgboost": lambda: XGBRegressor(
-            n_estimators=180,
-            max_depth=6,
-            learning_rate=0.05,
-            subsample=0.85,
-            colsample_bytree=0.85,
-            random_state=RANDOM_SEED,
-            n_jobs=-1,
-        ),
-    }
-
-    oof_preds: dict[str, list[np.ndarray]] = {name: [] for name in model_factories}
+    factories = _build_model_factories()
+    fold_metrics: list[dict[str, dict[str, float]]] = []
+    oof_preds: dict[str, list[np.ndarray]] = {name: [] for name in factories}
     oof_targets: list[np.ndarray] = []
 
-    for train_idx, test_idx in splits:
+    for fold_idx, (train_idx, test_idx) in enumerate(splits, start=1):
         X_train, y_train = X_all[train_idx], y_all[train_idx]
         X_test, y_test = X_all[test_idx], y_all[test_idx]
         oof_targets.append(y_test)
 
-        for name, factory in model_factories.items():
-            model = factory()
-            model.fit(X_train, y_train)
-            preds = np.maximum(0.0, model.predict(X_test))
+        fold_raw_preds: dict[str, np.ndarray] = {}
+        for name, spec in factories.items():
+            model = spec["factory"]()
+            y_fit = np.log1p(y_train) if spec["use_log_target"] else y_train
+            model.fit(X_train, y_fit)
+            raw_out = model.predict(X_test)
+            preds = np.maximum(0.0, np.expm1(raw_out) if spec["use_log_target"] else raw_out)
+            fold_raw_preds[name] = preds
             oof_preds[name].append(preds)
 
+        baseline_mae_fold = max(
+            1e-8, float(mean_absolute_error(y_test, fold_raw_preds["seasonal_naive"]))
+        )
+        fold_entry: dict[str, dict[str, float]] = {}
+        for name, preds in fold_raw_preds.items():
+            mae_val = float(mean_absolute_error(y_test, preds))
+            fold_entry[name] = {
+                "fold": fold_idx,
+                "wape": round(compute_wape(y_test, preds), 4),
+                "mase": round(mae_val / baseline_mae_fold, 4),
+                "mae": round(mae_val, 4),
+                "rmse": round(float(root_mean_squared_error(y_test, preds)), 4),
+                "smape": round(compute_smape(y_test, preds), 4),
+            }
+        fold_metrics.append(fold_entry)
+
     y_concat = np.concatenate(oof_targets)
-    metrics: dict[str, dict[str, float]] = {}
-    residuals: dict[str, np.ndarray] = {}
-
-    for name in model_factories:
-        p_concat = np.concatenate(oof_preds[name])
-        metrics[name] = {
-            "mae": round(float(mean_absolute_error(y_concat, p_concat)), 4),
-            "rmse": round(float(root_mean_squared_error(y_concat, p_concat)), 4),
-            "smape": round(smape(y_concat, p_concat), 4),
-        }
-        residuals[name] = y_concat - p_concat
-
-    return metrics, residuals
-
-
-def write_model_card(
-    card_path: Path,
-    version: str,
-    selected_algo: str,
-    metrics: dict[str, dict[str, float]],
-    validation_report: dict,
-    row_count: int,
-) -> None:
-    card_path.parent.mkdir(parents=True, exist_ok=True)
-    lines = [
-        "# Model Card: Demand Forecast (`demand_forecast`)",
-        "",
-        f"- **Active Version**: `{version}`",
-        f"- **Selected Algorithm**: `{selected_algo}`",
-        "- **Task**: Daily SKU demand quantity regression (1 to 60 day autoregressive horizon)",
-        f"- **Training Seed**: `{RANDOM_SEED}`",
-        "- **Dataset**: UCI Online Retail II (CC BY 4.0) — cleaned & aggregated to top-50 SKUs daily panel",
-        f"- **Cleaned Transactions**: `{validation_report['cleaned_rows']}` rows (`{validation_report['unique_skus']}` unique SKUs, {validation_report['min_date']} to {validation_report['max_date']})",
-        f"- **Feature Matrix Rows**: `{row_count}` daily SKU observations",
-        "- **Validation Method**: Expanding-window Walk-Forward CV (4 folds x 14 days, strictly causal `shift(1)` features)",
-        "",
-        "## Walk-Forward Validation Metrics (Measured)",
-        "",
-        "| Model | MAE | RMSE | sMAPE (%) |",
-        "|---|---:|---:|---:|",
-    ]
-    for name, m in metrics.items():
-        marker = " **(selected)**" if name == selected_algo else ""
-        lines.append(f"| {name}{marker} | {m['mae']} | {m['rmse']} | {m['smape']} |")
-
-    lines.extend(
-        [
-            "",
-            "## Limitations & Ethical Use",
-            "- Trained on historical UK retail wholesale transactions (2009–2011); cold-start SKUs without 28 days of history fall back to observed mean padding.",
-            "- Predictions include empirical 80% (`q10`/`q90`) intervals scaled by `sqrt(horizon_step)`.",
-            "- Zero generative AI; deterministic tabular features and tree ensembles only.",
-        ]
+    baseline_mae_oof = max(
+        1e-8, float(mean_absolute_error(y_concat, np.concatenate(oof_preds["seasonal_naive"])))
     )
-    card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    mean_metrics: dict[str, dict[str, float]] = {}
+    interval_stats: dict[str, dict[str, float]] = {}
+
+    for name in factories:
+        p_concat = np.concatenate(oof_preds[name])
+        mae_val = float(mean_absolute_error(y_concat, p_concat))
+        iv = compute_interval_stats(y_concat, p_concat)
+        interval_stats[name] = iv
+        mean_metrics[name] = {
+            "wape": round(compute_wape(y_concat, p_concat), 4),
+            "mase": round(mae_val / baseline_mae_oof, 4),
+            "mae": round(mae_val, 4),
+            "rmse": round(float(root_mean_squared_error(y_concat, p_concat)), 4),
+            "smape": round(compute_smape(y_concat, p_concat), 4),
+            "empirical_coverage_80": iv["empirical_coverage_80"],
+        }
+
+    return {
+        "fold_metrics": fold_metrics,
+        "mean_metrics": mean_metrics,
+        "interval_stats": interval_stats,
+    }
 
 
 def _col_index(cell_ref: str) -> int:
@@ -167,12 +254,11 @@ def load_excel_fast(xlsx_path: Path) -> pd.DataFrame:
         shared_strings: list[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():
             with zf.open("xl/sharedStrings.xml") as ssf:
-                for event, elem in ET.iterparse(ssf, events=("end",)):
+                for _event, elem in ET.iterparse(ssf, events=("end",)):
                     if elem.tag.endswith("}si"):
                         parts = [t.text or "" for t in elem.iter() if t.tag.endswith("}t")]
                         shared_strings.append("".join(parts))
                         elem.clear()
-        print(f"Loaded {len(shared_strings)} shared strings", flush=True)
 
         sheet_files = sorted(
             name for name in zf.namelist() if name.startswith("xl/worksheets/sheet") and name.endswith(".xml")
@@ -183,7 +269,7 @@ def load_excel_fast(xlsx_path: Path) -> pd.DataFrame:
             headers: list[str] | None = None
             date_col_idx: int | None = None
             with zf.open(sheet_file) as sf:
-                for event, elem in ET.iterparse(sf, events=("end",)):
+                for _event, elem in ET.iterparse(sf, events=("end",)):
                     if elem.tag.endswith("}row"):
                         row_vals: list[str | None] = [None] * (len(headers) if headers else 8)
                         for cell in elem:
@@ -212,12 +298,72 @@ def load_excel_fast(xlsx_path: Path) -> pd.DataFrame:
                         elem.clear()
             if headers and rows:
                 frames.append(pd.DataFrame(rows, columns=headers))
-                print(f"Parsed {sheet_file}: {len(rows)} rows", flush=True)
 
     full_df = pd.concat(frames, ignore_index=True)
     full_df.to_csv(cache_csv, index=False)
-    print(f"Cached CSV at {cache_csv}", flush=True)
     return full_df
+
+
+def write_model_card(
+    card_path: Path,
+    version: str,
+    decision: dict,
+    eval_result: dict,
+    validation_report: dict,
+    filter_report: dict,
+    row_count: int,
+) -> None:
+    card_path.parent.mkdir(parents=True, exist_ok=True)
+    selected = decision["selected_algorithm"]
+    mean_metrics = eval_result["mean_metrics"]
+    fold_metrics = eval_result["fold_metrics"]
+    interval_stats = eval_result["interval_stats"]
+
+    lines = [
+        "# Model Card: Weekly Demand Forecast (`demand_forecast`)",
+        "",
+        f"- **Active Version**: `{version}`",
+        f"- **Served Model**: `{selected}` (`is_baseline={decision['is_baseline']}`)",
+        f"- **Promotion Decision**: {decision['reason']}",
+        f"- **Primary Metric (Pre-declared)**: `WAPE` + `MASE` vs `seasonal_naive` (`>= 5%` WAPE improvement and `>= 3/4` folds won required for ML promotion)",
+        f"- **Secondary Metrics**: `MAE`, `RMSE` (`sMAPE` reported only, not used for selection)",
+        f"- **Granularity & Target Transform**: Weekly SKU demand (`W-MON`), `log1p` target for tree models",
+        f"- **Training Seed**: `{RANDOM_SEED}`",
+        f"- **Dataset**: UCI Online Retail II (CC BY 4.0) — `{validation_report['cleaned_rows']}` cleaned rows",
+        f"- **Outlier & Bulk Order Rule**: Flagged & capped single invoice lines `Quantity > {BULK_ORDER_CAP}` (`{validation_report['bulk_orders_capped']}` lines capped)",
+        f"- **Sparse SKU Filter Rule**: Keep top `{filter_report['selected_skus']}` SKUs with `>= {MIN_ACTIVE_WEEKS}` active weeks, `>= {MIN_SPAN_WEEKS}` span weeks, and mean weekly qty `>= {MIN_MEAN_WEEKLY_QTY}` (`{filter_report['eligible_skus']}` eligible of `{filter_report['candidate_skus']}`)",
+        f"- **Feature Matrix Rows**: `{row_count}` weekly SKU observations (`lag_1w`, `lag_2w`, `lag_4w`, `lag_8w`, `rolling_mean_4w`, `rolling_std_4w`, `rolling_mean_8w`, `week_of_year`, `month`)",
+        "",
+        "## Overall Walk-Forward OOF Metrics & 80% Interval Coverage (Measured)",
+        "",
+        "| Model | WAPE | MASE | MAE | RMSE | sMAPE (%) | q10 | q90 | Empirical 80% Coverage |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name, m in mean_metrics.items():
+        iv = interval_stats[name]
+        tag = " **(served)**" if name == selected else ""
+        lines.append(
+            f"| {name}{tag} | {m['wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} | {iv['q10']} | {iv['q90']} | {m['empirical_coverage_80']} |"
+        )
+
+    lines.extend(["", "## Per-Fold Walk-Forward Metrics (4 Folds x 4 Weeks)", ""])
+    lines.append("| Fold | Model | WAPE | MASE | MAE | RMSE | sMAPE (%) |")
+    lines.append("|---:|---|---:|---:|---:|---:|---:|")
+    for fold_entry in fold_metrics:
+        for name, m in fold_entry.items():
+            lines.append(
+                f"| {m['fold']} | {name} | {m['wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} |"
+            )
+
+    lines.extend(
+        [
+            "",
+            "## Limitations & Honest Evaluation Notes",
+            "- If no ML model clears both `>= 5%` WAPE reduction and `>= 3/4` folds won over `seasonal_naive`, the registry explicitly serves the `seasonal_naive` baseline rather than overclaiming ML lift.",
+            "- Prediction intervals use empirical out-of-fold `[q10, q90]` residual quantiles scaled by `sqrt(horizon_week)`.",
+        ]
+    )
+    card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def train_and_register(
@@ -227,46 +373,37 @@ def train_and_register(
     promote: bool = True,
 ) -> dict:
     raw_df = load_excel_fast(xlsx_path)
-
-    cleaned_df, validation_report = validate_retail_dataframe(raw_df)
-    print(f"Validated {validation_report['cleaned_rows']} rows", flush=True)
-    panel_df = build_daily_panel(cleaned_df, top_n_skus=50)
+    cleaned_df, validation_report = validate_retail_dataframe(raw_df, cap_bulk_orders=True)
+    panel_df, filter_report = build_weekly_panel(cleaned_df, top_n_skus=50)
     feat_df = build_forecast_features(panel_df)
-    print(f"Built feature matrix: {feat_df.shape}", flush=True)
 
-    metrics, residuals = evaluate_models_walk_forward(feat_df)
-    print("Walk-forward validation metrics:")
-    print(json.dumps(metrics, indent=2))
+    eval_result = evaluate_models_walk_forward(feat_df)
+    decision = evaluate_promotion_decision(
+        eval_result["fold_metrics"],
+        eval_result["mean_metrics"],
+        baseline_key="seasonal_naive",
+    )
 
-    baseline_rmse = metrics["seasonal_naive"]["rmse"]
-    candidates = {k: v for k, v in metrics.items() if k != "seasonal_naive"}
-    best_algo = min(candidates.keys(), key=lambda k: candidates[k]["rmse"])
-    if metrics[best_algo]["rmse"] >= baseline_rmse:
-        raise RuntimeError(
-            f"Best ML model {best_algo} (RMSE={metrics[best_algo]['rmse']}) did not beat seasonal_naive baseline (RMSE={baseline_rmse})"
-        )
+    print("Pre-declared primary metric: WAPE + MASE (secondary: MAE, RMSE; sMAPE reported only)")
+    print("Per-fold walk-forward metrics:")
+    print(json.dumps(eval_result["fold_metrics"], indent=2))
+    print("Mean walk-forward metrics & empirical 80% interval coverage:")
+    print(json.dumps(eval_result["mean_metrics"], indent=2))
+    print("Promotion decision:", json.dumps(decision, indent=2))
+
+    selected_algo = decision["selected_algorithm"]
+    factories = _build_model_factories()
+    spec = factories[selected_algo]
+    use_log = spec["use_log_target"]
 
     X_full = feat_df[FEATURE_COLUMNS].to_numpy(dtype=float)
     y_full = feat_df["Quantity"].to_numpy(dtype=float)
+    y_fit = np.log1p(y_full) if use_log else y_full
 
-    if best_algo == "xgboost":
-        estimator = XGBRegressor(
-            n_estimators=180,
-            max_depth=6,
-            learning_rate=0.05,
-            subsample=0.85,
-            colsample_bytree=0.85,
-            random_state=RANDOM_SEED,
-            n_jobs=-1,
-        )
-    else:
-        estimator = RandomForestRegressor(
-            n_estimators=120, max_depth=12, min_samples_leaf=3, random_state=RANDOM_SEED, n_jobs=-1
-        )
+    estimator = spec["factory"]()
+    estimator.fit(X_full, y_fit)
 
-    estimator.fit(X_full, y_full)
-
-    best_residuals = residuals[best_algo]
+    iv = eval_result["interval_stats"][selected_algo]
     baseline_psi = {
         col: compute_psi_bins(feat_df[col].to_numpy(dtype=float))
         for col in FEATURE_COLUMNS
@@ -276,9 +413,10 @@ def train_and_register(
         "estimator": estimator,
         "feature_columns": FEATURE_COLUMNS,
         "feature_means": {col: float(feat_df[col].mean()) for col in FEATURE_COLUMNS},
-        "residual_std": float(np.std(best_residuals)),
-        "residual_q10": float(np.quantile(best_residuals, 0.10)),
-        "residual_q90": float(np.quantile(best_residuals, 0.90)),
+        "use_log_target": use_log,
+        "residual_q10": iv["q10"],
+        "residual_q90": iv["q90"],
+        "empirical_coverage_80": iv["empirical_coverage_80"],
         "default_sku_mean": float(y_full.mean()),
     }
 
@@ -289,12 +427,19 @@ def train_and_register(
         version=version,
         artifact=artifact,
         metadata={
-            "algorithm": best_algo,
+            "algorithm": selected_algo,
+            "is_baseline": decision["is_baseline"],
+            "promotion_decision": decision,
+            "primary_metric": PRIMARY_METRIC,
             "seed": RANDOM_SEED,
+            "granularity": "weekly",
             "dataset": "UCI Online Retail II (CC BY 4.0)",
             "validation_report": validation_report,
-            "metrics": metrics,
-            "selected_metrics": metrics[best_algo],
+            "filter_report": filter_report,
+            "fold_metrics": eval_result["fold_metrics"],
+            "metrics": eval_result["mean_metrics"],
+            "interval_stats": eval_result["interval_stats"],
+            "selected_metrics": eval_result["mean_metrics"][selected_algo],
             "baseline_psi": baseline_psi,
         },
     )
@@ -302,9 +447,25 @@ def train_and_register(
     if promote:
         ptr = registry.get_pointer("demand_forecast")
         registry.promote_cas("demand_forecast", version, expected_cas_seq=ptr.get("cas_seq", 0))
-        write_model_card(card_path, version, best_algo, metrics, validation_report, len(feat_df))
+        write_model_card(
+            card_path,
+            version,
+            decision,
+            eval_result,
+            validation_report,
+            filter_report,
+            len(feat_df),
+        )
 
-    return {"version": version, "algorithm": best_algo, "metrics": metrics, "sha256": meta["sha256"]}
+    return {
+        "version": version,
+        "algorithm": selected_algo,
+        "is_baseline": decision["is_baseline"],
+        "decision": decision,
+        "mean_metrics": eval_result["mean_metrics"],
+        "interval_stats": eval_result["interval_stats"],
+        "sha256": meta["sha256"],
+    }
 
 
 if __name__ == "__main__":
@@ -313,4 +474,3 @@ if __name__ == "__main__":
     model_card_path = ML_ROOT / "docs" / "model_cards" / "demand_forecast.md"
     result = train_and_register(raw_xlsx, reg_dir, model_card_path, promote=True)
     print("Registered and promoted demand_forecast:", json.dumps(result, indent=2))
-
