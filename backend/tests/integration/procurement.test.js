@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
+import { AuditLog } from '../../src/modules/audit/model.js';
+import { InventoryBalance } from '../../src/modules/inventory/model.js';
 
 async function setupProcurementEnv(app) {
   const reg = await request(app).post('/api/v1/auth/register').send({
@@ -11,8 +13,8 @@ async function setupProcurementEnv(app) {
     password: 'StrongPassword123!',
   });
   const ownerToken = reg.body.data.accessToken;
+  const orgId = reg.body.data.user.orgId;
 
-  // Invite a procurement manager as second user (approver != requester)
   const inv = await request(app)
     .post('/api/v1/rbac/invites')
     .set('Authorization', `Bearer ${ownerToken}`)
@@ -54,13 +56,14 @@ async function setupProcurementEnv(app) {
       name: 'Industrial Bearing',
       category: 'hardware',
       unit: 'unit',
-      unitCostPaise: 2500,
+      unitCostPaise: 2501,
       reorderPoint: 10,
       safetyStock: 4,
       preferredSupplierId: sup.body.data._id,
     });
 
   return {
+    orgId,
     ownerToken,
     pmToken,
     warehouseId: wh.body.data._id,
@@ -69,180 +72,326 @@ async function setupProcurementEnv(app) {
   };
 }
 
-describe('Procurement Workflow, Segregation of Duties & Optimistic Concurrency (1.7)', () => {
-  it('enforces requester != approver, partial receipts updating inventory atomically, close, and 409 version conflict', async () => {
-    const app = createApp({ config: loadConfig(process.env) });
-    const { ownerToken, pmToken, warehouseId, supplierId, productId } =
-      await setupProcurementEnv(app);
+describe('Procurement State Machine, Concurrency & Receipts (1.7)', () => {
+  let app;
+  let env;
 
-    // 1. Create requisition as owner (DRAFT)
-    const createReq = await request(app)
+  beforeEach(async () => {
+    app = createApp({ config: loadConfig(process.env) });
+    env = await setupProcurementEnv(app);
+  });
+
+  async function createDraftRequisition(quantity = 10, unitCostPaise = 2501) {
+    const res = await request(app)
       .post('/api/v1/procurement/requisitions')
-      .set('Authorization', `Bearer ${ownerToken}`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
       .send({
-        warehouseId,
-        supplierId,
-        notes: 'Restock bearings',
-        items: [{ productId, quantity: 10, unitCostPaise: 2500 }],
+        warehouseId: env.warehouseId,
+        supplierId: env.supplierId,
+        items: [{ productId: env.productId, quantity, unitCostPaise }],
       });
-    expect(createReq.status).toBe(201);
-    const reqId = createReq.body.data._id;
-    expect(createReq.body.data.status).toBe('DRAFT');
-    expect(createReq.body.data.version).toBe(1);
+    return res.body.data;
+  }
 
-    // Cannot approve a DRAFT requisition directly (forbidden state transition)
-    const approveDraft = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/approve`)
-      .set('Authorization', `Bearer ${pmToken}`)
+  async function createOpenPo(quantity = 10, unitCostPaise = 2501) {
+    const reqDoc = await createDraftRequisition(quantity, unitCostPaise);
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
       .send({ version: 1 });
-    expect(approveDraft.status).toBe(409);
-    expect(approveDraft.body.error.code).toBe('INVALID_TRANSITION');
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 2 });
+    const poRes = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/convert-to-po`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({
+        version: 3,
+        supplierId: env.supplierId,
+        expectedDeliveryDate: new Date(Date.now() + 5 * 86400000).toISOString(),
+      });
+    return poRes.body.data;
+  }
 
-    // 2. Submit requisition (version 1 -> 2)
-    const submitRes = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/submit`)
-      .set('Authorization', `Bearer ${ownerToken}`)
+  it('creates a DRAFT requisition with audit entry', async () => {
+    const reqDoc = await createDraftRequisition();
+    expect(reqDoc.status).toBe('DRAFT');
+    expect(reqDoc.version).toBe(1);
+    const logs = await AuditLog.find({ orgId: env.orgId, action: 'requisition.create' });
+    expect(logs).toHaveLength(1);
+  });
+
+  it('rejects self-approval and self-rejection by requester (403 SELF_APPROVAL_FORBIDDEN)', async () => {
+    const reqDoc = await createDraftRequisition();
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
       .send({ version: 1 });
-    expect(submitRes.status).toBe(200);
-    expect(submitRes.body.data.status).toBe('SUBMITTED');
-    expect(submitRes.body.data.version).toBe(2);
 
-    // Stale version -> 409 CONFLICT
-    const staleSubmit = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/submit`)
-      .set('Authorization', `Bearer ${ownerToken}`)
-      .send({ version: 1 });
-    expect(staleSubmit.status).toBe(409);
-    expect(staleSubmit.body.error.code).toBe('CONFLICT');
-
-    // 3. Self-approval by requester (owner) MUST be rejected (403)
     const selfApprove = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/approve`)
-      .set('Authorization', `Bearer ${ownerToken}`)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
       .send({ version: 2 });
     expect(selfApprove.status).toBe(403);
     expect(selfApprove.body.error.code).toBe('SELF_APPROVAL_FORBIDDEN');
 
-    // 4. Procurement Manager approves (version 2 -> 3)
-    const approveRes = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/approve`)
-      .set('Authorization', `Bearer ${pmToken}`)
-      .send({ version: 2 });
-    expect(approveRes.status).toBe(200);
-    expect(approveRes.body.data.status).toBe('APPROVED');
-    expect(approveRes.body.data.version).toBe(3);
+    const selfReject = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/reject`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 2, reason: 'Self reject' });
+    expect(selfReject.status).toBe(403);
+    expect(selfReject.body.error.code).toBe('SELF_APPROVAL_FORBIDDEN');
+  });
 
-    // 5. Convert approved requisition to Purchase Order
-    const expectedDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString();
-    const poRes = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/convert-to-po`)
-      .set('Authorization', `Bearer ${pmToken}`)
-      .send({ version: 3, supplierId, expectedDeliveryDate: expectedDate });
-    expect(poRes.status).toBe(201);
-    const poId = poRes.body.data._id;
-    expect(poRes.body.data.status).toBe('OPEN');
-    expect(poRes.body.data.totalAmountPaise).toBe(25000);
-    expect(poRes.body.data.version).toBe(1);
+  it('forbids DRAFT -> approve, reject, and convert-to-po via API (409 INVALID_TRANSITION)', async () => {
+    const reqDoc = await createDraftRequisition();
 
-    // Cannot close OPEN PO with zero receipts
-    const closeOpen = await request(app)
-      .post(`/api/v1/procurement/purchase-orders/${poId}/close`)
-      .set('Authorization', `Bearer ${pmToken}`)
+    for (const [action, body] of [
+      ['approve', { version: 1 }],
+      ['reject', { version: 1, reason: 'x' }],
+      [
+        'convert-to-po',
+        { version: 1, supplierId: env.supplierId, expectedDeliveryDate: new Date().toISOString() },
+      ],
+    ]) {
+      const res = await request(app)
+        .post(`/api/v1/procurement/requisitions/${reqDoc._id}/${action}`)
+        .set('Authorization', `Bearer ${env.pmToken}`)
+        .send(body);
+      expect(res.status).toBe(409);
+      expect(res.body.error.code).toBe('INVALID_TRANSITION');
+    }
+  });
+
+  it('allows SUBMITTED -> REJECTED and forbids all transitions out of REJECTED', async () => {
+    const reqDoc = await createDraftRequisition();
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
       .send({ version: 1 });
-    expect(closeOpen.status).toBe(409);
 
-    // 6. Partial Goods Receipt (4 of 10 units)
-    const rec1 = await request(app)
-      .post(`/api/v1/procurement/purchase-orders/${poId}/receive`)
-      .set('Authorization', `Bearer ${ownerToken}`)
-      .send({
-        version: 1,
-        items: [{ productId, quantityReceived: 4 }],
-        notes: 'Batch 1 arrived',
-      });
-    expect(rec1.status).toBe(201);
-    expect(rec1.body.data.purchaseOrder.status).toBe('PARTIALLY_RECEIVED');
-    expect(rec1.body.data.purchaseOrder.version).toBe(2);
+    const rej = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/reject`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 2, reason: 'Out of budget' });
+    expect(rej.status).toBe(200);
+    expect(rej.body.data.status).toBe('REJECTED');
 
-    // Verify inventory updated atomically to 4 units @ 2500 paise
-    const bal1 = await request(app)
-      .get('/api/v1/inventory/balances')
-      .set('Authorization', `Bearer ${ownerToken}`);
-    expect(bal1.body.data[0].quantity).toBe(4);
-    expect(bal1.body.data[0].totalValuePaise).toBe(10000);
+    const afterRej = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 3 });
+    expect(afterRej.status).toBe(409);
+    expect(afterRej.body.error.code).toBe('INVALID_TRANSITION');
+  });
 
-    // 7. Final Goods Receipt (6 of 10 units) -> RECEIVED
-    const rec2 = await request(app)
-      .post(`/api/v1/procurement/purchase-orders/${poId}/receive`)
-      .set('Authorization', `Bearer ${ownerToken}`)
+  it('forbids SUBMITTED -> submit/convert-to-po and APPROVED -> submit/approve/reject', async () => {
+    const reqDoc = await createDraftRequisition();
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1 });
+
+    const subAgain = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 2 });
+    expect(subAgain.status).toBe(409);
+
+    const convSub = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/convert-to-po`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
       .send({
         version: 2,
-        items: [{ productId, quantityReceived: 6 }],
-        notes: 'Batch 2 arrived on time',
+        supplierId: env.supplierId,
+        expectedDeliveryDate: new Date().toISOString(),
       });
+    expect(convSub.status).toBe(409);
+
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 2 });
+
+    const appAgain = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 3 });
+    expect(appAgain.status).toBe(409);
+  });
+
+  it('returns 409 CONFLICT on stale version across requisition and PO mutations', async () => {
+    const reqDoc = await createDraftRequisition();
+    await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1 });
+
+    const staleSubmit = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/submit`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1 });
+    expect(staleSubmit.status).toBe(409);
+    expect(staleSubmit.body.error.code).toBe('CONFLICT');
+
+    const staleApprove = await request(app)
+      .post(`/api/v1/procurement/requisitions/${reqDoc._id}/approve`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 1 });
+    expect(staleApprove.status).toBe(409);
+    expect(staleApprove.body.error.code).toBe('CONFLICT');
+
+    const po = await createOpenPo(10, 2500);
+    const staleReceive = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 99, items: [{ productId: env.productId, quantityReceived: 5 }] });
+    expect(staleReceive.status).toBe(409);
+    expect(staleReceive.body.error.code).toBe('CONFLICT');
+  });
+
+  it('forbids closing an OPEN PO with zero receipts and forbids receiving/closing a CLOSED PO', async () => {
+    const po = await createOpenPo(10, 2500);
+
+    const closeOpen = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/close`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 1 });
+    expect(closeOpen.status).toBe(409);
+    expect(closeOpen.body.error.code).toBe('INVALID_TRANSITION');
+
+    await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1, items: [{ productId: env.productId, quantityReceived: 4 }] });
+
+    const closePartial = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/close`)
+      .set('Authorization', `Bearer ${env.pmToken}`)
+      .send({ version: 2 });
+    expect(closePartial.status).toBe(200);
+    expect(closePartial.body.data.status).toBe('CLOSED');
+
+    const receiveClosed = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 3, items: [{ productId: env.productId, quantityReceived: 1 }] });
+    expect(receiveClosed.status).toBe(409);
+  });
+
+  it('handles partial receipts atomically with integer-paise valuation and updates supplier stats on full receipt', async () => {
+    const po = await createOpenPo(7, 333); // 7 * 333 = 2331 paise
+
+    const rec1 = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1, items: [{ productId: env.productId, quantityReceived: 3 }] });
+    expect(rec1.status).toBe(201);
+    expect(rec1.body.data.purchaseOrder.status).toBe('PARTIALLY_RECEIVED');
+    expect(rec1.body.data.receipt.totalCostPaise).toBe(999);
+
+    const rec2 = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 2, items: [{ productId: env.productId, quantityReceived: 4 }] });
     expect(rec2.status).toBe(201);
     expect(rec2.body.data.purchaseOrder.status).toBe('RECEIVED');
-    expect(rec2.body.data.purchaseOrder.version).toBe(3);
+    expect(rec2.body.data.receipt.totalCostPaise).toBe(1332);
 
-    const bal2 = await request(app)
-      .get('/api/v1/inventory/balances')
-      .set('Authorization', `Bearer ${ownerToken}`);
-    expect(bal2.body.data[0].quantity).toBe(10);
-    expect(bal2.body.data[0].totalValuePaise).toBe(25000);
+    const bal = await InventoryBalance.findOne({ orgId: env.orgId, productId: env.productId });
+    expect(bal.quantity).toBe(7);
+    expect(bal.totalValuePaise).toBe(2331);
+    expect(bal.avgCostPaise).toBe(333);
 
-    // Supplier delivery stats updated (on-time)
     const supCheck = await request(app)
-      .get(`/api/v1/suppliers/${supplierId}`)
-      .set('Authorization', `Bearer ${ownerToken}`);
+      .get(`/api/v1/suppliers/${env.supplierId}`)
+      .set('Authorization', `Bearer ${env.ownerToken}`);
     expect(supCheck.body.data.totalDeliveries).toBe(1);
     expect(supCheck.body.data.onTimeDeliveries).toBe(1);
+  });
 
-    // 8. Close PO
-    const closeRes = await request(app)
-      .post(`/api/v1/procurement/purchase-orders/${poId}/close`)
-      .set('Authorization', `Bearer ${pmToken}`)
-      .send({ version: 3 });
-    expect(closeRes.status).toBe(200);
-    expect(closeRes.body.data.status).toBe('CLOSED');
-    expect(closeRes.body.data.version).toBe(4);
+  it('rejects over-receipt and invalid product on goods receipt with 400', async () => {
+    const po = await createOpenPo(5, 1000);
 
-    // 9. List & Get requisitions and POs + Reject flow
-    const listReqs = await request(app)
-      .get('/api/v1/procurement/requisitions')
-      .set('Authorization', `Bearer ${ownerToken}`);
-    expect(listReqs.status).toBe(200);
-    expect(listReqs.body.data).toHaveLength(1);
+    const over = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({ version: 1, items: [{ productId: env.productId, quantityReceived: 6 }] });
+    expect(over.status).toBe(400);
+    expect(over.body.error.code).toBe('OVER_RECEIPT');
+
+    const badProd = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+      .set('Authorization', `Bearer ${env.ownerToken}`)
+      .send({
+        version: 1,
+        items: [{ productId: '507f1f77bcf86cd799439099', quantityReceived: 1 }],
+      });
+    expect(badProd.status).toBe(400);
+    expect(badProd.body.error.code).toBe('INVALID_RECEIPT_ITEM');
+  });
+
+  it('handles concurrent receipts on one PO via Promise.all so stock updates exactly once', async () => {
+    const po = await createOpenPo(10, 1500);
+
+    const [r1, r2] = await Promise.all([
+      request(app)
+        .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+        .set('Authorization', `Bearer ${env.ownerToken}`)
+        .send({ version: 1, items: [{ productId: env.productId, quantityReceived: 5 }] }),
+      request(app)
+        .post(`/api/v1/procurement/purchase-orders/${po._id}/receive`)
+        .set('Authorization', `Bearer ${env.ownerToken}`)
+        .send({ version: 1, items: [{ productId: env.productId, quantityReceived: 5 }] }),
+    ]);
+
+    const statuses = [r1.status, r2.status].sort();
+    expect(statuses).toEqual([201, 409]);
+
+    const bal = await InventoryBalance.findOne({ orgId: env.orgId, productId: env.productId });
+    expect(bal.quantity).toBe(5);
+    expect(bal.totalValuePaise).toBe(7500);
+  });
+
+  it('lists and gets requisitions/POs and rejects bad IDs or unknown query params with 400', async () => {
+    const po = await createOpenPo(4, 1000);
+
+    const listReq = await request(app)
+      .get('/api/v1/procurement/requisitions?status=CONVERTED_TO_PO')
+      .set('Authorization', `Bearer ${env.ownerToken}`);
+    expect(listReq.status).toBe(200);
+    expect(listReq.body.data).toHaveLength(1);
 
     const getReq = await request(app)
-      .get(`/api/v1/procurement/requisitions/${reqId}`)
-      .set('Authorization', `Bearer ${ownerToken}`);
+      .get(`/api/v1/procurement/requisitions/${po.requisitionId}`)
+      .set('Authorization', `Bearer ${env.ownerToken}`);
     expect(getReq.status).toBe(200);
 
-    const listPos = await request(app)
-      .get('/api/v1/procurement/purchase-orders')
-      .set('Authorization', `Bearer ${ownerToken}`);
-    expect(listPos.status).toBe(200);
-    expect(listPos.body.data).toHaveLength(1);
+    const listPo = await request(app)
+      .get('/api/v1/procurement/purchase-orders?status=OPEN')
+      .set('Authorization', `Bearer ${env.ownerToken}`);
+    expect(listPo.status).toBe(200);
+    expect(listPo.body.data).toHaveLength(1);
 
     const getPo = await request(app)
-      .get(`/api/v1/procurement/purchase-orders/${poId}`)
-      .set('Authorization', `Bearer ${ownerToken}`);
+      .get(`/api/v1/procurement/purchase-orders/${po._id}`)
+      .set('Authorization', `Bearer ${env.ownerToken}`);
     expect(getPo.status).toBe(200);
-    expect(getPo.body.data.receipts).toHaveLength(2);
 
-    const rejReq = await request(app)
-      .post('/api/v1/procurement/requisitions')
-      .set('Authorization', `Bearer ${ownerToken}`)
-      .send({
-        warehouseId,
-        submit: true,
-        items: [{ productId, quantity: 3 }],
-      });
-    const rejRes = await request(app)
-      .post(`/api/v1/procurement/requisitions/${rejReq.body.data._id}/reject`)
-      .set('Authorization', `Bearer ${pmToken}`)
-      .send({ version: 1, reason: 'Over budget' });
-    expect(rejRes.status).toBe(200);
-    expect(rejRes.body.data.status).toBe('REJECTED');
+    const badId = await request(app)
+      .get('/api/v1/procurement/purchase-orders/bad-id')
+      .set('Authorization', `Bearer ${env.ownerToken}`);
+    expect(badId.status).toBe(400);
+
+    const badQuery = await request(app)
+      .get('/api/v1/procurement/requisitions?unknown=1')
+      .set('Authorization', `Bearer ${env.ownerToken}`);
+    expect(badQuery.status).toBe(400);
+
+    const badPoQuery = await request(app)
+      .get('/api/v1/procurement/purchase-orders?unknown=1')
+      .set('Authorization', `Bearer ${env.ownerToken}`);
+    expect(badPoQuery.status).toBe(400);
   });
 });

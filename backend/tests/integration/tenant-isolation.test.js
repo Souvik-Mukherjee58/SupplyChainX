@@ -1,13 +1,111 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 
-describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
-  it('returns 404 on every :id route when accessed by another organization', async () => {
-    const app = createApp({ config: loadConfig(process.env) });
+const ISOLATION_CASES = [
+  { name: 'GET /warehouses/:id', method: 'get', url: (ids) => `/api/v1/warehouses/${ids.whId}` },
+  {
+    name: 'PATCH /warehouses/:id',
+    method: 'patch',
+    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    name: 'DELETE /warehouses/:id',
+    method: 'delete',
+    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
+  },
+  { name: 'GET /suppliers/:id', method: 'get', url: (ids) => `/api/v1/suppliers/${ids.supId}` },
+  {
+    name: 'PATCH /suppliers/:id',
+    method: 'patch',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    name: 'DELETE /suppliers/:id',
+    method: 'delete',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
+  },
+  { name: 'GET /products/:id', method: 'get', url: (ids) => `/api/v1/products/${ids.prodId}` },
+  {
+    name: 'PATCH /products/:id',
+    method: 'patch',
+    url: (ids) => `/api/v1/products/${ids.prodId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    name: 'DELETE /products/:id',
+    method: 'delete',
+    url: (ids) => `/api/v1/products/${ids.prodId}`,
+  },
+  {
+    name: 'GET /procurement/requisitions/:id',
+    method: 'get',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}`,
+  },
+  {
+    name: 'POST /procurement/requisitions/:id/submit',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/submit`,
+    body: () => ({ version: 1 }),
+  },
+  {
+    name: 'POST /procurement/requisitions/:id/approve',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/approve`,
+    body: () => ({ version: 1 }),
+  },
+  {
+    name: 'POST /procurement/requisitions/:id/reject',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/reject`,
+    body: () => ({ version: 1 }),
+  },
+  {
+    name: 'POST /procurement/requisitions/:id/convert-to-po',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/convert-to-po`,
+    body: (ids) => ({
+      version: 1,
+      supplierId: ids.supId,
+      expectedDeliveryDate: new Date().toISOString(),
+    }),
+  },
+  {
+    name: 'GET /procurement/purchase-orders/:id',
+    method: 'get',
+    url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}`,
+  },
+  {
+    name: 'POST /procurement/purchase-orders/:id/receive',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}/receive`,
+    body: (ids) => ({ version: 1, items: [{ productId: ids.prodId, quantityReceived: 1 }] }),
+  },
+  {
+    name: 'POST /procurement/purchase-orders/:id/close',
+    method: 'post',
+    url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}/close`,
+    body: () => ({ version: 1 }),
+  },
+  {
+    name: 'PATCH /rbac/users/:id/role',
+    method: 'patch',
+    url: (ids) => `/api/v1/rbac/users/${ids.pmUserIdA}/role`,
+    body: () => ({ role: 'analyst' }),
+  },
+];
 
-    // Org A
+describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
+  let app;
+  let tokenB;
+  let ids;
+
+  beforeEach(async () => {
+    app = createApp({ config: loadConfig(process.env) });
+
     const regA = await request(app).post('/api/v1/auth/register').send({
       orgName: 'Tenant Alpha',
       name: 'Alpha Owner',
@@ -26,18 +124,15 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
       password: 'StrongPassword123!',
     });
     const pmTokenA = acceptA.body.data.accessToken;
-    const pmUserIdA = acceptA.body.data.user.id;
 
-    // Org B
     const regB = await request(app).post('/api/v1/auth/register').send({
       orgName: 'Tenant Beta',
       name: 'Beta Owner',
       email: 'beta@tenant.test',
       password: 'StrongPassword123!',
     });
-    const tokenB = regB.body.data.accessToken;
+    tokenB = regB.body.data.accessToken;
 
-    // Create Org A resources
     const whA = await request(app)
       .post('/api/v1/warehouses')
       .set('Authorization', `Bearer ${tokenA}`)
@@ -47,7 +142,6 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
         location: { city: 'Pune', country: 'IN' },
         capacityUnits: 1000,
       });
-    const whId = whA.body.data._id;
 
     const supA = await request(app)
       .post('/api/v1/suppliers')
@@ -59,7 +153,6 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
         contact: { name: 'Ali', email: 'ali@alphasup.test' },
         leadTimeDays: 3,
       });
-    const supId = supA.body.data._id;
 
     const prodA = await request(app)
       .post('/api/v1/products')
@@ -73,73 +166,45 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
         reorderPoint: 5,
         safetyStock: 2,
       });
-    const prodId = prodA.body.data._id;
 
     const reqA = await request(app)
       .post('/api/v1/procurement/requisitions')
       .set('Authorization', `Bearer ${tokenA}`)
       .send({
-        warehouseId: whId,
-        supplierId: supId,
+        warehouseId: whA.body.data._id,
+        supplierId: supA.body.data._id,
         submit: true,
-        items: [{ productId: prodId, quantity: 5 }],
+        items: [{ productId: prodA.body.data._id, quantity: 5 }],
       });
-    const reqId = reqA.body.data._id;
 
     await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/approve`)
+      .post(`/api/v1/procurement/requisitions/${reqA.body.data._id}/approve`)
       .set('Authorization', `Bearer ${pmTokenA}`)
       .send({ version: 1 });
 
     const poA = await request(app)
-      .post(`/api/v1/procurement/requisitions/${reqId}/convert-to-po`)
+      .post(`/api/v1/procurement/requisitions/${reqA.body.data._id}/convert-to-po`)
       .set('Authorization', `Bearer ${pmTokenA}`)
       .send({
         version: 2,
-        supplierId: supId,
+        supplierId: supA.body.data._id,
         expectedDeliveryDate: new Date(Date.now() + 86400000).toISOString(),
       });
-    const poId = poA.body.data._id;
 
-    // Org B attempts every :id route belonging to Org A -> ALL MUST RETURN 404
-    const checks = [
-      ['get', `/api/v1/warehouses/${whId}`],
-      ['patch', `/api/v1/warehouses/${whId}`, { name: 'Hijack' }],
-      ['delete', `/api/v1/warehouses/${whId}`],
+    ids = {
+      whId: whA.body.data._id,
+      supId: supA.body.data._id,
+      prodId: prodA.body.data._id,
+      reqId: reqA.body.data._id,
+      poId: poA.body.data._id,
+      pmUserIdA: acceptA.body.data.user.id,
+    };
+  });
 
-      ['get', `/api/v1/suppliers/${supId}`],
-      ['patch', `/api/v1/suppliers/${supId}`, { name: 'Hijack' }],
-      ['delete', `/api/v1/suppliers/${supId}`],
-
-      ['get', `/api/v1/products/${prodId}`],
-      ['patch', `/api/v1/products/${prodId}`, { name: 'Hijack' }],
-      ['delete', `/api/v1/products/${prodId}`],
-
-      ['get', `/api/v1/procurement/requisitions/${reqId}`],
-      ['post', `/api/v1/procurement/requisitions/${reqId}/submit`, { version: 1 }],
-      ['post', `/api/v1/procurement/requisitions/${reqId}/approve`, { version: 1 }],
-      ['post', `/api/v1/procurement/requisitions/${reqId}/reject`, { version: 1 }],
-      [
-        'post',
-        `/api/v1/procurement/requisitions/${reqId}/convert-to-po`,
-        { version: 1, supplierId: supId, expectedDeliveryDate: new Date().toISOString() },
-      ],
-
-      ['get', `/api/v1/procurement/purchase-orders/${poId}`],
-      [
-        'post',
-        `/api/v1/procurement/purchase-orders/${poId}/receive`,
-        { version: 1, items: [{ productId: prodId, quantityReceived: 1 }] },
-      ],
-      ['post', `/api/v1/procurement/purchase-orders/${poId}/close`, { version: 1 }],
-
-      ['patch', `/api/v1/rbac/users/${pmUserIdA}/role`, { role: 'analyst' }],
-    ];
-
-    for (const [method, path, body] of checks) {
-      const reqCall = request(app)[method](path).set('Authorization', `Bearer ${tokenB}`);
-      const res = body ? await reqCall.send(body) : await reqCall;
-      expect(res.status, `${method.toUpperCase()} ${path} should return 404`).toBe(404);
-    }
+  it.each(ISOLATION_CASES)('$name from another org returns 404', async ({ method, url, body }) => {
+    const reqCall = request(app)[method](url(ids)).set('Authorization', `Bearer ${tokenB}`);
+    const res = body ? await reqCall.send(body(ids)) : await reqCall;
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('NOT_FOUND');
   });
 });

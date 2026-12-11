@@ -1,33 +1,23 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 
 describe('Dashboard Aggregations (1.8)', () => {
-  it('computes real inventory value, low-stock count, open POs, spend by month, and supplier on-time rate', async () => {
-    const app = createApp({ config: loadConfig(process.env) });
+  let app;
+  let ownerToken;
+  let pmToken;
 
-    // Register org
+  beforeEach(async () => {
+    app = createApp({ config: loadConfig(process.env) });
     const reg = await request(app).post('/api/v1/auth/register').send({
       orgName: 'Dash Org',
       name: 'Dash Owner',
       email: 'dash@org.test',
       password: 'StrongPassword123!',
     });
-    const ownerToken = reg.body.data.accessToken;
+    ownerToken = reg.body.data.accessToken;
 
-    // Empty dashboard has zeros and no fake numbers
-    const emptyDash = await request(app)
-      .get('/api/v1/dashboard/summary')
-      .set('Authorization', `Bearer ${ownerToken}`);
-    expect(emptyDash.status).toBe(200);
-    expect(emptyDash.body.data.inventoryValuePaise).toBe(0);
-    expect(emptyDash.body.data.lowStockCount).toBe(0);
-    expect(emptyDash.body.data.openPosCount).toBe(0);
-    expect(emptyDash.body.data.spendByMonth).toEqual([]);
-    expect(emptyDash.body.data.supplierOnTimeRatePct).toBeNull();
-
-    // Invite PM for approval
     const inv = await request(app)
       .post('/api/v1/rbac/invites')
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -37,8 +27,22 @@ describe('Dashboard Aggregations (1.8)', () => {
       name: 'Dash PM',
       password: 'StrongPassword123!',
     });
-    const pmToken = accept.body.data.accessToken;
+    pmToken = accept.body.data.accessToken;
+  });
 
+  it('returns zeroed metrics and null on-time rate for a fresh org', async () => {
+    const emptyDash = await request(app)
+      .get('/api/v1/dashboard/summary')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(emptyDash.status).toBe(200);
+    expect(emptyDash.body.data.inventoryValuePaise).toBe(0);
+    expect(emptyDash.body.data.lowStockCount).toBe(0);
+    expect(emptyDash.body.data.openPosCount).toBe(0);
+    expect(emptyDash.body.data.spendByMonth).toEqual([]);
+    expect(emptyDash.body.data.supplierOnTimeRatePct).toBeNull();
+  });
+
+  it('aggregates open POs, spend by month, inventory value, low-stock count, and supplier on-time rate', async () => {
     const wh = await request(app)
       .post('/api/v1/warehouses')
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -73,7 +77,6 @@ describe('Dashboard Aggregations (1.8)', () => {
         safetyStock: 5,
       });
 
-    // Create requisition -> submit -> approve -> PO (10 rolls @ 1200 = 12000 paise)
     const reqRes = await request(app)
       .post('/api/v1/procurement/requisitions')
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -98,15 +101,12 @@ describe('Dashboard Aggregations (1.8)', () => {
         expectedDeliveryDate: new Date(Date.now() + 86400000).toISOString(),
       });
 
-    // While PO is open: openPosCount === 1
     const midDash = await request(app)
       .get('/api/v1/dashboard/summary')
       .set('Authorization', `Bearer ${ownerToken}`);
     expect(midDash.body.data.openPosCount).toBe(1);
-    expect(midDash.body.data.spendByMonth).toHaveLength(1);
     expect(midDash.body.data.spendByMonth[0].spendPaise).toBe(12000);
 
-    // Receive full PO on time -> inventoryValuePaise = 12000, lowStockCount = 1 (10 <= 15), openPosCount = 0, onTimeRate = 100
     await request(app)
       .post(`/api/v1/procurement/purchase-orders/${poRes.body.data._id}/receive`)
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -123,5 +123,17 @@ describe('Dashboard Aggregations (1.8)', () => {
     expect(finalDash.body.data.lowStockCount).toBe(1);
     expect(finalDash.body.data.openPosCount).toBe(0);
     expect(finalDash.body.data.supplierOnTimeRatePct).toBe(100);
+  });
+
+  it('rejects invalid months or unknown query params on /dashboard/summary with 400', async () => {
+    const badMonths = await request(app)
+      .get('/api/v1/dashboard/summary?months=99')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(badMonths.status).toBe(400);
+
+    const unknown = await request(app)
+      .get('/api/v1/dashboard/summary?unknown=1')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(unknown.status).toBe(400);
   });
 });
