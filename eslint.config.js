@@ -53,7 +53,14 @@ export default [
     },
   },
   {
-    files: ['frontend/tests/**/*.{js,jsx}', 'frontend/e2e/**/*.{js,jsx}', 'backend/tests/**/*.js'],
+    files: [
+      'frontend/tests/**/*.{js,jsx}',
+      'frontend/e2e/**/*.{js,jsx}',
+      'frontend/playwright.config.js',
+      'frontend/vite.config.js',
+      'frontend/vitest.config.js',
+      'backend/tests/**/*.js',
+    ],
     languageOptions: {
       globals: {
         ...globals.node,
