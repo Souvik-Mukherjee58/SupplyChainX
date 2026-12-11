@@ -1,0 +1,61 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import { createLogger } from './config/logger.js';
+import { checkDbReady } from './config/db.js';
+import { requestIdMiddleware } from './middleware/requestId.js';
+import { createRequestLogger } from './middleware/requestLogger.js';
+import { createErrorHandler } from './middleware/errorHandler.js';
+import { AppError, sendSuccess } from './utils/envelope.js';
+import { createAuthRouter } from './modules/auth/routes.js';
+import { createRbacRouter } from './modules/rbac/routes.js';
+import { createAuditRouter } from './modules/audit/routes.js';
+
+export function createApp({
+  config,
+  checkReady = checkDbReady,
+  logger: providedLogger,
+  authRateLimitMax = 10,
+} = {}) {
+  const logger = providedLogger || createLogger(config.LOG_LEVEL);
+  const app = express();
+
+  app.set('trust proxy', 1);
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: config.CORS_ORIGIN,
+      credentials: true,
+    })
+  );
+  app.use(express.json({ limit: '1mb' }));
+  app.use(cookieParser());
+  app.use(requestIdMiddleware);
+  app.use(createRequestLogger(logger));
+
+  app.get('/health', (_req, res) => {
+    return sendSuccess(res, { status: 'ok' });
+  });
+
+  app.get('/ready', async (_req, res, next) => {
+    try {
+      const checks = await checkReady();
+      return sendSuccess(res, { status: 'ready', checks });
+    } catch {
+      return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Service dependencies are not ready'));
+    }
+  });
+
+  app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
+  app.use('/api/v1/rbac', createRbacRouter(config));
+  app.use('/api/v1/audit', createAuditRouter(config));
+
+  app.use((_req, _res, next) => {
+    next(new AppError(404, 'NOT_FOUND', 'Route not found'));
+  });
+
+  app.use(createErrorHandler(logger));
+
+  return app;
+}

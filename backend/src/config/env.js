@@ -1,0 +1,36 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { z } from 'zod';
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().positive().default(4000),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
+  MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
+  JWT_ACCESS_SECRET: z.string().min(16, 'JWT_ACCESS_SECRET must be at least 16 characters'),
+  JWT_REFRESH_SECRET: z.string().min(16, 'JWT_REFRESH_SECRET must be at least 16 characters'),
+  JWT_ACCESS_TTL: z.string().min(1).default('15m'),
+  JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
+  CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
+  ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
+  ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
+});
+
+export function loadEnvFileIfPresent() {
+  const candidates = [resolve(process.cwd(), '.env'), resolve(process.cwd(), '..', '.env')];
+  for (const filePath of candidates) {
+    if (existsSync(filePath) && typeof process.loadEnvFile === 'function') {
+      process.loadEnvFile(filePath);
+      break;
+    }
+  }
+}
+
+export function loadConfig(rawEnv = process.env) {
+  const parsed = envSchema.safeParse(rawEnv);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
+    throw new Error(`Invalid environment configuration: ${issues}`);
+  }
+  return parsed.data;
+}
