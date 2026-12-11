@@ -5,9 +5,11 @@ export const productIdParamSchema = z.object({
   id: objectIdSchema,
 });
 
-export const listProductsQuerySchema = paginationQuerySchema.extend({
-  category: z.string().trim().optional(),
-});
+export const listProductsQuerySchema = paginationQuerySchema
+  .extend({
+    category: z.string().trim().optional(),
+  })
+  .strict();
 
 export const createProductSchema = z.object({
   sku: z.string().trim().min(2).max(48).toUpperCase(),

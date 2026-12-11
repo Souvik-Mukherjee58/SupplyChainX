@@ -14,7 +14,7 @@ export default defineConfig({
       reporter: ['text', 'json-summary'],
       include: ['src/modules/**/service.js'],
       thresholds: {
-        lines: 85,
+        lines: 90,
       },
     },
   },

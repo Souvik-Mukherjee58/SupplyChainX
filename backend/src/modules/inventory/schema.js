@@ -2,20 +2,24 @@ import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { MOVEMENT_TYPES } from './model.js';
 
-export const listBalancesQuerySchema = paginationQuerySchema.extend({
-  warehouseId: objectIdSchema.optional(),
-  productId: objectIdSchema.optional(),
-  lowStockOnly: z
-    .enum(['true', 'false'])
-    .optional()
-    .transform((v) => v === 'true'),
-});
+export const listBalancesQuerySchema = paginationQuerySchema
+  .extend({
+    warehouseId: objectIdSchema.optional(),
+    productId: objectIdSchema.optional(),
+    lowStockOnly: z
+      .enum(['true', 'false'])
+      .optional()
+      .transform((v) => v === 'true'),
+  })
+  .strict();
 
-export const listMovementsQuerySchema = paginationQuerySchema.extend({
-  warehouseId: objectIdSchema.optional(),
-  productId: objectIdSchema.optional(),
-  type: z.enum(MOVEMENT_TYPES).optional(),
-});
+export const listMovementsQuerySchema = paginationQuerySchema
+  .extend({
+    warehouseId: objectIdSchema.optional(),
+    productId: objectIdSchema.optional(),
+    type: z.enum(MOVEMENT_TYPES).optional(),
+  })
+  .strict();
 
 const receiptMovementSchema = z.object({
   type: z.literal('receipt'),

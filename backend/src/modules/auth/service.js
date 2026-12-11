@@ -49,6 +49,7 @@ function signAccessToken(user, config) {
 }
 
 export function createAuthService(config) {
+  const bcryptRounds = config.NODE_ENV === 'test' ? 4 : BCRYPT_ROUNDS;
   const refreshTtlMs = config.JWT_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000;
 
   async function issueTokenPair({ user, familyId = crypto.randomUUID(), session = null }) {
@@ -78,7 +79,7 @@ export function createAuthService(config) {
         throw new AppError(409, 'EMAIL_EXISTS', 'An account with this email already exists');
       }
 
-      const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+      const passwordHash = await bcrypt.hash(password, bcryptRounds);
 
       return withTransaction(async (session) => {
         const org = await authRepository.createOrganization(
@@ -233,7 +234,7 @@ export function createAuthService(config) {
         throw new AppError(409, 'EMAIL_EXISTS', 'An account with this email already exists');
       }
 
-      const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+      const passwordHash = await bcrypt.hash(password, bcryptRounds);
 
       return withTransaction(async (session) => {
         const user = await authRepository.createUser(

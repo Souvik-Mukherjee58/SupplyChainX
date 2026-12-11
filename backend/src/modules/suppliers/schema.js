@@ -5,9 +5,11 @@ export const supplierIdParamSchema = z.object({
   id: objectIdSchema,
 });
 
-export const listSuppliersQuerySchema = paginationQuerySchema.extend({
-  category: z.string().trim().optional(),
-});
+export const listSuppliersQuerySchema = paginationQuerySchema
+  .extend({
+    category: z.string().trim().optional(),
+  })
+  .strict();
 
 const supplierDocumentInputSchema = z.object({
   name: z.string().trim().min(1).max(150),

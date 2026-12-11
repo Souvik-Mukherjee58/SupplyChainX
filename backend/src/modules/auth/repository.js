@@ -38,11 +38,7 @@ export const authRepository = {
   },
 
   async updateUserRoleByOrg({ userId, orgId, role }, session = null) {
-    return User.findOneAndUpdate(
-      { _id: userId, orgId },
-      { $set: { role } },
-      { returnDocument: 'after', session }
-    )
+    return User.findOneAndUpdate({ _id: userId, orgId }, { $set: { role } }, { new: true, session })
       .select('-passwordHash')
       .lean();
   },
@@ -60,7 +56,7 @@ export const authRepository = {
     return RefreshToken.findByIdAndUpdate(
       id,
       { $set: { replacedByTokenHash, revokedAt } },
-      { returnDocument: 'after', session }
+      { new: true, session }
     );
   },
 

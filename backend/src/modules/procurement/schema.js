@@ -38,13 +38,17 @@ export const procurementIdParamSchema = z.object({
   id: objectIdSchema,
 });
 
-export const listRequisitionsQuerySchema = paginationQuerySchema.extend({
-  status: z.enum(REQUISITION_STATUSES).optional(),
-});
+export const listRequisitionsQuerySchema = paginationQuerySchema
+  .extend({
+    status: z.enum(REQUISITION_STATUSES).optional(),
+  })
+  .strict();
 
-export const listPurchaseOrdersQuerySchema = paginationQuerySchema.extend({
-  status: z.enum(PO_STATUSES).optional(),
-});
+export const listPurchaseOrdersQuerySchema = paginationQuerySchema
+  .extend({
+    status: z.enum(PO_STATUSES).optional(),
+  })
+  .strict();
 
 export const createRequisitionSchema = z.object({
   warehouseId: objectIdSchema,
