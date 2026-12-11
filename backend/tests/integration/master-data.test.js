@@ -101,11 +101,42 @@ describe('Master Data: Warehouses, Suppliers, Products (1.5)', () => {
     expect(res.status).toBe(201);
     expect(res.body.data.category).toBe('electronics');
     expect(res.body.data.documents).toHaveLength(1);
+    const supId = res.body.data._id;
+
+    const listRes = await request(app)
+      .get('/api/v1/suppliers?search=Apex&category=electronics')
+      .set('Authorization', `Bearer ${orgA.token}`);
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.data).toHaveLength(1);
+
+    const patchRes = await request(app)
+      .patch(`/api/v1/suppliers/${supId}`)
+      .set('Authorization', `Bearer ${orgA.token}`)
+      .send({ leadTimeDays: 3 });
+    expect(patchRes.status).toBe(200);
+    expect(patchRes.body.data.leadTimeDays).toBe(3);
+
+    const delRes = await request(app)
+      .delete(`/api/v1/suppliers/${supId}`)
+      .set('Authorization', `Bearer ${orgA.token}`);
+    expect(delRes.status).toBe(200);
   });
 
   it('validates integer paise and integer quantities on products', async () => {
     const app = createApp({ config: loadConfig(process.env) });
     const orgA = await registerOrg(app, 'prod-a');
+    const orgB = await registerOrg(app, 'prod-b');
+
+    const supB = await request(app)
+      .post('/api/v1/suppliers')
+      .set('Authorization', `Bearer ${orgB.token}`)
+      .send({
+        code: 'SUP-B',
+        name: 'Other Org Sup',
+        category: 'hardware',
+        contact: { name: 'X', email: 'x@b.test' },
+        leadTimeDays: 2,
+      });
 
     const badFloat = await request(app)
       .post('/api/v1/products')
@@ -121,6 +152,22 @@ describe('Master Data: Warehouses, Suppliers, Products (1.5)', () => {
       });
     expect(badFloat.status).toBe(400);
 
+    // Cross-org preferredSupplierId rejected with 404
+    const crossSupProd = await request(app)
+      .post('/api/v1/products')
+      .set('Authorization', `Bearer ${orgA.token}`)
+      .send({
+        sku: 'SKU-101',
+        name: 'Servo Motor',
+        category: 'hardware',
+        unit: 'unit',
+        unitCostPaise: 19950,
+        reorderPoint: 10,
+        safetyStock: 5,
+        preferredSupplierId: supB.body.data._id,
+      });
+    expect(crossSupProd.status).toBe(404);
+
     const goodProd = await request(app)
       .post('/api/v1/products')
       .set('Authorization', `Bearer ${orgA.token}`)
@@ -135,5 +182,24 @@ describe('Master Data: Warehouses, Suppliers, Products (1.5)', () => {
       });
     expect(goodProd.status).toBe(201);
     expect(goodProd.body.data.unitCostPaise).toBe(19950);
+    const prodId = goodProd.body.data._id;
+
+    const listRes = await request(app)
+      .get('/api/v1/products?search=Servo&category=hardware')
+      .set('Authorization', `Bearer ${orgA.token}`);
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.data).toHaveLength(1);
+
+    const patchRes = await request(app)
+      .patch(`/api/v1/products/${prodId}`)
+      .set('Authorization', `Bearer ${orgA.token}`)
+      .send({ reorderPoint: 20 });
+    expect(patchRes.status).toBe(200);
+    expect(patchRes.body.data.reorderPoint).toBe(20);
+
+    const delRes = await request(app)
+      .delete(`/api/v1/products/${prodId}`)
+      .set('Authorization', `Bearer ${orgA.token}`);
+    expect(delRes.status).toBe(200);
   });
 });

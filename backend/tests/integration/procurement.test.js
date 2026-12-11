@@ -205,5 +205,44 @@ describe('Procurement Workflow, Segregation of Duties & Optimistic Concurrency (
     expect(closeRes.status).toBe(200);
     expect(closeRes.body.data.status).toBe('CLOSED');
     expect(closeRes.body.data.version).toBe(4);
+
+    // 9. List & Get requisitions and POs + Reject flow
+    const listReqs = await request(app)
+      .get('/api/v1/procurement/requisitions')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(listReqs.status).toBe(200);
+    expect(listReqs.body.data).toHaveLength(1);
+
+    const getReq = await request(app)
+      .get(`/api/v1/procurement/requisitions/${reqId}`)
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(getReq.status).toBe(200);
+
+    const listPos = await request(app)
+      .get('/api/v1/procurement/purchase-orders')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(listPos.status).toBe(200);
+    expect(listPos.body.data).toHaveLength(1);
+
+    const getPo = await request(app)
+      .get(`/api/v1/procurement/purchase-orders/${poId}`)
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(getPo.status).toBe(200);
+    expect(getPo.body.data.receipts).toHaveLength(2);
+
+    const rejReq = await request(app)
+      .post('/api/v1/procurement/requisitions')
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({
+        warehouseId,
+        submit: true,
+        items: [{ productId, quantity: 3 }],
+      });
+    const rejRes = await request(app)
+      .post(`/api/v1/procurement/requisitions/${rejReq.body.data._id}/reject`)
+      .set('Authorization', `Bearer ${pmToken}`)
+      .send({ version: 1, reason: 'Over budget' });
+    expect(rejRes.status).toBe(200);
+    expect(rejRes.body.data.status).toBe('REJECTED');
   });
 });

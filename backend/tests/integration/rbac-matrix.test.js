@@ -97,5 +97,33 @@ describe('RBAC Matrix (1.4)', () => {
       .set('Authorization', `Bearer ${analystToken}`);
     expect(auditRes.status).toBe(200);
     expect(auditRes.body.data.length).toBeGreaterThanOrEqual(2);
+
+    // Owner lists users, lists invites, updates analyst role, and cannot change own role
+    const ownerUserId = regRes.body.data.user.id;
+    const analystUserId = acceptRes.body.data.user.id;
+
+    const usersRes = await request(app)
+      .get('/api/v1/rbac/users')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(usersRes.status).toBe(200);
+    expect(usersRes.body.data).toHaveLength(2);
+
+    const invitesRes = await request(app)
+      .get('/api/v1/rbac/invites')
+      .set('Authorization', `Bearer ${ownerToken}`);
+    expect(invitesRes.status).toBe(200);
+
+    const roleUpdate = await request(app)
+      .patch(`/api/v1/rbac/users/${analystUserId}/role`)
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({ role: 'warehouse_manager' });
+    expect(roleUpdate.status).toBe(200);
+    expect(roleUpdate.body.data.role).toBe('warehouse_manager');
+
+    const selfUpdate = await request(app)
+      .patch(`/api/v1/rbac/users/${ownerUserId}/role`)
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({ role: 'analyst' });
+    expect(selfUpdate.status).toBe(400);
   });
 });

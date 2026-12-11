@@ -1,8 +1,5 @@
 import { afterAll, afterEach, beforeAll } from 'vitest';
-import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
-
-let replSet;
 
 beforeAll(async () => {
   process.env.NODE_ENV = 'test';
@@ -15,12 +12,9 @@ beforeAll(async () => {
   process.env.ML_INTERNAL_TOKEN = 'test-ml-internal-token';
   process.env.LOG_LEVEL = 'silent';
 
-  replSet = await MongoMemoryReplSet.create({
-    replSet: { count: 1, storageEngine: 'wiredTiger' },
-  });
-  const uri = replSet.getUri();
-  process.env.MONGO_URI = uri;
-  await mongoose.connect(uri);
+  if (mongoose.connection.readyState === 0) {
+    await mongoose.connect(process.env.MONGO_URI);
+  }
 });
 
 afterEach(async () => {
@@ -33,8 +27,7 @@ afterEach(async () => {
 });
 
 afterAll(async () => {
-  await mongoose.disconnect();
-  if (replSet) {
-    await replSet.stop();
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
   }
 });
