@@ -1,0 +1,37 @@
+import { Router } from 'express';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { validate } from '../../middleware/validate.js';
+import { authenticate } from '../../middleware/authenticate.js';
+import { requirePermission } from '../../middleware/requirePermission.js';
+import {
+  createMovementSchema,
+  listBalancesQuerySchema,
+  listMovementsQuerySchema,
+} from './schema.js';
+import { inventoryController } from './controller.js';
+
+export function createInventoryRouter(config) {
+  const router = Router();
+  router.use(authenticate(config));
+
+  router.get(
+    '/balances',
+    requirePermission('inventory', 'read'),
+    validate({ query: listBalancesQuerySchema }),
+    asyncHandler(inventoryController.listBalances)
+  );
+  router.get(
+    '/movements',
+    requirePermission('inventory', 'read'),
+    validate({ query: listMovementsQuerySchema }),
+    asyncHandler(inventoryController.listMovements)
+  );
+  router.post(
+    '/movements',
+    requirePermission('inventory', 'move'),
+    validate({ body: createMovementSchema }),
+    asyncHandler(inventoryController.createMovement)
+  );
+
+  return router;
+}

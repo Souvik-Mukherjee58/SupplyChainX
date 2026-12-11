@@ -1,0 +1,125 @@
+import mongoose from 'mongoose';
+
+const inventoryBalanceSchema = new mongoose.Schema(
+  {
+    orgId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      index: true,
+    },
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+      index: true,
+    },
+    warehouseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Warehouse',
+      required: true,
+      index: true,
+    },
+    quantity: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
+    },
+    totalValuePaise: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
+    },
+    avgCostPaise: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
+    },
+  },
+  { timestamps: true }
+);
+
+inventoryBalanceSchema.index({ orgId: 1, productId: 1, warehouseId: 1 }, { unique: true });
+
+export const MOVEMENT_TYPES = ['receipt', 'issue', 'transfer', 'adjustment'];
+
+const stockMovementSchema = new mongoose.Schema(
+  {
+    orgId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      index: true,
+    },
+    type: {
+      type: String,
+      enum: MOVEMENT_TYPES,
+      required: true,
+      index: true,
+    },
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+      index: true,
+    },
+    warehouseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Warehouse',
+      required: true,
+      index: true,
+    },
+    destinationWarehouseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Warehouse',
+      default: null,
+    },
+    quantityDelta: {
+      type: Number,
+      required: true,
+    },
+    unitCostPaise: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    totalCostPaise: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    balanceAfter: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    referenceType: {
+      type: String,
+      trim: true,
+      default: 'manual',
+    },
+    referenceId: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    notes: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    actorUserId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+    },
+  },
+  { timestamps: true }
+);
+
+stockMovementSchema.index({ orgId: 1, createdAt: -1 });
+stockMovementSchema.index({ orgId: 1, productId: 1, createdAt: -1 });
+stockMovementSchema.index({ orgId: 1, warehouseId: 1, createdAt: -1 });
+
+export const InventoryBalance = mongoose.model('InventoryBalance', inventoryBalanceSchema);
+export const StockMovement = mongoose.model('StockMovement', stockMovementSchema);
