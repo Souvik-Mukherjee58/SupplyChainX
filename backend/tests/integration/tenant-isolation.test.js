@@ -4,68 +4,94 @@ import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 
 const ISOLATION_CASES = [
-  { name: 'GET /warehouses/:id', method: 'get', url: (ids) => `/api/v1/warehouses/${ids.whId}` },
   {
-    name: 'PATCH /warehouses/:id',
-    method: 'patch',
-    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
-    body: () => ({ name: 'Hijack' }),
-  },
-  {
-    name: 'DELETE /warehouses/:id',
-    method: 'delete',
-    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
-  },
-  { name: 'GET /suppliers/:id', method: 'get', url: (ids) => `/api/v1/suppliers/${ids.supId}` },
-  {
-    name: 'PATCH /suppliers/:id',
-    method: 'patch',
-    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
-    body: () => ({ name: 'Hijack' }),
-  },
-  {
-    name: 'DELETE /suppliers/:id',
-    method: 'delete',
-    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
-  },
-  { name: 'GET /products/:id', method: 'get', url: (ids) => `/api/v1/products/${ids.prodId}` },
-  {
-    name: 'PATCH /products/:id',
-    method: 'patch',
-    url: (ids) => `/api/v1/products/${ids.prodId}`,
-    body: () => ({ name: 'Hijack' }),
-  },
-  {
-    name: 'DELETE /products/:id',
-    method: 'delete',
-    url: (ids) => `/api/v1/products/${ids.prodId}`,
-  },
-  {
-    name: 'GET /procurement/requisitions/:id',
     method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/warehouses/:id',
+    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
+  },
+  {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/warehouses/:id',
+    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    method: 'delete',
+    methodUpper: 'DELETE',
+    path: '/api/v1/warehouses/:id',
+    url: (ids) => `/api/v1/warehouses/${ids.whId}`,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/suppliers/:id',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
+  },
+  {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/suppliers/:id',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    method: 'delete',
+    methodUpper: 'DELETE',
+    path: '/api/v1/suppliers/:id',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}`,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/products/:id',
+    url: (ids) => `/api/v1/products/${ids.prodId}`,
+  },
+  {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/products/:id',
+    url: (ids) => `/api/v1/products/${ids.prodId}`,
+    body: () => ({ name: 'Hijack' }),
+  },
+  {
+    method: 'delete',
+    methodUpper: 'DELETE',
+    path: '/api/v1/products/:id',
+    url: (ids) => `/api/v1/products/${ids.prodId}`,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/procurement/requisitions/:id',
     url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}`,
   },
   {
-    name: 'POST /procurement/requisitions/:id/submit',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/requisitions/:id/submit',
     url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/submit`,
     body: () => ({ version: 1 }),
   },
   {
-    name: 'POST /procurement/requisitions/:id/approve',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/requisitions/:id/approve',
     url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/approve`,
     body: () => ({ version: 1 }),
   },
   {
-    name: 'POST /procurement/requisitions/:id/reject',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/requisitions/:id/reject',
     url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/reject`,
     body: () => ({ version: 1 }),
   },
   {
-    name: 'POST /procurement/requisitions/:id/convert-to-po',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/requisitions/:id/convert-to-po',
     url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/convert-to-po`,
     body: (ids) => ({
       version: 1,
@@ -74,25 +100,29 @@ const ISOLATION_CASES = [
     }),
   },
   {
-    name: 'GET /procurement/purchase-orders/:id',
     method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/procurement/purchase-orders/:id',
     url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}`,
   },
   {
-    name: 'POST /procurement/purchase-orders/:id/receive',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/purchase-orders/:id/receive',
     url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}/receive`,
     body: (ids) => ({ version: 1, items: [{ productId: ids.prodId, quantityReceived: 1 }] }),
   },
   {
-    name: 'POST /procurement/purchase-orders/:id/close',
     method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/purchase-orders/:id/close',
     url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}/close`,
     body: () => ({ version: 1 }),
   },
   {
-    name: 'PATCH /rbac/users/:id/role',
     method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/rbac/users/:id/role',
     url: (ids) => `/api/v1/rbac/users/${ids.pmUserIdA}/role`,
     body: () => ({ role: 'analyst' }),
   },
@@ -201,10 +231,13 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
     };
   });
 
-  it.each(ISOLATION_CASES)('$name from another org returns 404', async ({ method, url, body }) => {
-    const reqCall = request(app)[method](url(ids)).set('Authorization', `Bearer ${tokenB}`);
-    const res = body ? await reqCall.send(body(ids)) : await reqCall;
-    expect(res.status).toBe(404);
-    expect(res.body.error.code).toBe('NOT_FOUND');
-  });
+  it.each(ISOLATION_CASES)(
+    '$methodUpper $path from another org -> 404',
+    async ({ method, url, body }) => {
+      const reqCall = request(app)[method](url(ids)).set('Authorization', `Bearer ${tokenB}`);
+      const res = body ? await reqCall.send(body(ids)) : await reqCall;
+      expect(res.status).toBe(404);
+      expect(res.body.error.code).toBe('NOT_FOUND');
+    }
+  );
 });

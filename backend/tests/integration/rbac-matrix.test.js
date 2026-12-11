@@ -121,6 +121,34 @@ const HTTP_ENDPOINTS = [
     resource: 'users',
     action: 'invite',
   },
+  {
+    label: 'GET /api/v1/inventory/balances',
+    method: 'get',
+    path: '/api/v1/inventory/balances',
+    resource: 'inventory',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/procurement/requisitions',
+    method: 'get',
+    path: '/api/v1/procurement/requisitions',
+    resource: 'requisitions',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/procurement/purchase-orders',
+    method: 'get',
+    path: '/api/v1/procurement/purchase-orders',
+    resource: 'purchase_orders',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/dashboard/summary',
+    method: 'get',
+    path: '/api/v1/dashboard/summary',
+    resource: 'dashboard',
+    action: 'read',
+  },
 ];
 
 const HTTP_CASES = ROLES.flatMap((role) =>
