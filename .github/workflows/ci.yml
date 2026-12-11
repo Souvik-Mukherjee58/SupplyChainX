@@ -61,9 +61,50 @@ jobs:
         working-directory: ml-service
       - run: pip-audit -r ml-service/requirements.txt
 
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [lint-and-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm --prefix backend ci
+      - run: npm --prefix frontend ci
+      - run: npx --prefix frontend playwright install --with-deps chromium
+      - run: npm --prefix frontend run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+
   docker-build:
     runs-on: ubuntu-latest
     needs: [lint-and-audit, backend-tests, frontend-tests, ml-tests]
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
+
+  compose-smoke:
+    runs-on: ubuntu-latest
+    needs: [lint-and-audit, backend-tests, frontend-tests, ml-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start full stack with Docker Compose
+        run: docker compose up -d --build --wait
+      - name: Verify /health and /ready through nginx
+        run: |
+          curl -fsS http://localhost:5173/health
+          echo ""
+          curl -fsS http://localhost:5173/ready
+          echo ""
+      - name: Dump compose logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Tear down compose stack
+        if: always()
+        run: docker compose down -v
