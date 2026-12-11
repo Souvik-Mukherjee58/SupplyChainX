@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+ml-service/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build & coverage
+dist/
+build/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Raw ML datasets (downloaded by script, never committed)
+ml-service/data/raw/
+ml-service/data/processed/
+
+# Logs
+*.log
+npm-debug.log*
+
