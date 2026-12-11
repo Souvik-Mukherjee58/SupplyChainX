@@ -1,0 +1,43 @@
+from pathlib import Path
+import zipfile
+import requests
+
+UCI_URL = "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
+
+
+def download_dataset(raw_dir: Path) -> Path:
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = raw_dir / "online_retail_ii.zip"
+    xlsx_path = raw_dir / "online_retail_II.xlsx"
+
+    if xlsx_path.exists():
+        print(f"Dataset already present at {xlsx_path}")
+        return xlsx_path
+
+    print(f"Downloading UCI Online Retail II (CC BY 4.0) from {UCI_URL}...")
+    with requests.get(UCI_URL, stream=True, timeout=120) as resp:
+        resp.raise_for_status()
+        with zip_path.open("wb") as f:
+            for chunk in resp.iter_content(chunk_size=1024 * 256):
+                if chunk:
+                    f.write(chunk)
+
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        zf.extractall(raw_dir)
+
+    candidates = list(raw_dir.glob("*.xlsx"))
+    if not candidates:
+        raise FileNotFoundError("No .xlsx file found inside downloaded UCI Online Retail II archive")
+
+    extracted = candidates[0]
+    if extracted != xlsx_path:
+        extracted.rename(xlsx_path)
+
+    print(f"Extracted dataset to {xlsx_path}")
+    return xlsx_path
+
+
+if __name__ == "__main__":
+    base_dir = Path(__file__).resolve().parent.parent / "data" / "raw"
+    download_dataset(base_dir)
+

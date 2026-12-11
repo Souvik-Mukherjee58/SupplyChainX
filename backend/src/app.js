@@ -17,12 +17,14 @@ import { createProductsRouter } from './modules/products/routes.js';
 import { createInventoryRouter } from './modules/inventory/routes.js';
 import { createProcurementRouter } from './modules/procurement/routes.js';
 import { createDashboardRouter } from './modules/dashboard/routes.js';
+import { createForecastRouter } from './modules/forecast/routes.js';
 
 export function createApp({
   config,
   checkReady = checkDbReady,
   logger: providedLogger,
   authRateLimitMax = 10,
+  fetchImpl,
 } = {}) {
   const logger = providedLogger || createLogger(config.LOG_LEVEL);
   const app = express();
@@ -62,6 +64,7 @@ export function createApp({
   app.use('/api/v1/inventory', createInventoryRouter(config));
   app.use('/api/v1/procurement', createProcurementRouter(config));
   app.use('/api/v1/dashboard', createDashboardRouter(config));
+  app.use('/api/v1/forecast', createForecastRouter(config, { fetchImpl }));
 
   app.use((_req, _res, next) => {
     next(new AppError(404, 'NOT_FOUND', 'Route not found'));
