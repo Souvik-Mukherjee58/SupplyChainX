@@ -18,23 +18,30 @@ FEATURE_COLUMNS = [
 ]
 
 
-def build_weekly_panel(
+def select_eligible_skus(
     cleaned_df: pd.DataFrame,
+    selection_cutoff_week: pd.Timestamp | None = None,
     top_n_skus: int = 50,
     min_active_weeks: int = MIN_ACTIVE_WEEKS,
     min_span_weeks: int = MIN_SPAN_WEEKS,
     min_mean_weekly_qty: float = MIN_MEAN_WEEKLY_QTY,
-) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Aggregate transactions to weekly SKU demand, zero-fill missing weeks, and filter sparse SKUs."""
+) -> tuple[list[str], dict[str, int]]:
+    """Select eligible top SKUs strictly using data with week_start < selection_cutoff_week."""
     df = cleaned_df.copy()
-    # Normalize each timestamp to Monday start of its ISO week
     dt = pd.to_datetime(df["InvoiceDate"]).dt.normalize()
     df["week_start"] = dt - pd.to_timedelta(dt.dt.day_of_week, unit="D")
 
+    if selection_cutoff_week is not None:
+        df = df[df["week_start"] < pd.Timestamp(selection_cutoff_week)]
+
+    if df.empty:
+        raise ValueError("No SKU history available before selection_cutoff_week")
+
     weekly_raw = df.groupby(["StockCode", "week_start"], as_index=False)["Quantity"].sum()
-    global_min = weekly_raw["week_start"].min()
-    global_max = weekly_raw["week_start"].max()
-    all_weeks = pd.date_range(global_min, global_max, freq="W-MON")
+    span_total_weeks = max(
+        1,
+        ((weekly_raw["week_start"].max() - weekly_raw["week_start"].min()).days // 7) + 1,
+    )
 
     sku_stats = weekly_raw.groupby("StockCode").agg(
         active_weeks=("Quantity", lambda s: int((s > 0).sum())),
@@ -43,7 +50,7 @@ def build_weekly_panel(
         last_week=("week_start", "max"),
     )
     sku_stats["span_weeks"] = ((sku_stats["last_week"] - sku_stats["first_week"]).dt.days // 7) + 1
-    sku_stats["mean_weekly_qty"] = sku_stats["total_qty"] / len(all_weeks)
+    sku_stats["mean_weekly_qty"] = sku_stats["total_qty"] / span_total_weeks
 
     eligible = sku_stats[
         (sku_stats["active_weeks"] >= min_active_weeks)
@@ -57,9 +64,59 @@ def build_weekly_panel(
     if not selected_skus:
         raise ValueError("No SKUs meet the minimum weekly history requirements")
 
-    filtered = weekly_raw[weekly_raw["StockCode"].isin(selected_skus)]
+    return selected_skus, {
+        "candidate_skus": int(len(sku_stats)),
+        "eligible_skus": int(len(eligible)),
+        "selected_skus": int(len(selected_skus)),
+        "selection_window_weeks": int(span_total_weeks),
+    }
+
+
+def build_weekly_panel(
+    cleaned_df: pd.DataFrame,
+    top_n_skus: int = 50,
+    min_active_weeks: int = MIN_ACTIVE_WEEKS,
+    min_span_weeks: int = MIN_SPAN_WEEKS,
+    min_mean_weekly_qty: float = MIN_MEAN_WEEKLY_QTY,
+    selection_cutoff_week: pd.Timestamp | None = None,
+    holdout_weeks: int = 16,
+    selected_skus: list[str] | None = None,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Aggregate transactions to weekly SKU demand using only pre-cutoff SKU selection."""
+    df = cleaned_df.copy()
+    dt = pd.to_datetime(df["InvoiceDate"]).dt.normalize()
+    df["week_start"] = dt - pd.to_timedelta(dt.dt.day_of_week, unit="D")
+
+    global_min = df["week_start"].min()
+    global_max = df["week_start"].max()
+    all_weeks = pd.date_range(global_min, global_max, freq="W-MON")
+
+    if selected_skus is None:
+        if selection_cutoff_week is None and len(all_weeks) > holdout_weeks:
+            selection_cutoff_week = all_weeks[-holdout_weeks]
+        selected_skus, sel_report = select_eligible_skus(
+            df,
+            selection_cutoff_week=selection_cutoff_week,
+            top_n_skus=top_n_skus,
+            min_active_weeks=min_active_weeks,
+            min_span_weeks=min_span_weeks,
+            min_mean_weekly_qty=min_mean_weekly_qty,
+        )
+    else:
+        sel_report = {
+            "candidate_skus": int(df["StockCode"].nunique()),
+            "eligible_skus": len(selected_skus),
+            "selected_skus": len(selected_skus),
+            "selection_window_weeks": len(all_weeks),
+        }
+
+    weekly_raw = df[df["StockCode"].isin(selected_skus)].groupby(
+        ["StockCode", "week_start"], as_index=False
+    )["Quantity"].sum()
+
     panels = []
-    for sku, grp in filtered.groupby("StockCode"):
+    for sku in selected_skus:
+        grp = weekly_raw[weekly_raw["StockCode"] == sku]
         indexed = grp.set_index("week_start")["Quantity"].reindex(all_weeks, fill_value=0)
         panels.append(
             pd.DataFrame(
@@ -74,10 +131,13 @@ def build_weekly_panel(
     panel = pd.concat(panels, ignore_index=True)
     panel = panel.sort_values(["StockCode", "week_start"]).reset_index(drop=True)
     filter_report = {
-        "candidate_skus": int(len(sku_stats)),
-        "eligible_skus": int(len(eligible)),
-        "selected_skus": int(len(selected_skus)),
+        **sel_report,
         "total_weeks": int(len(all_weeks)),
+        "selection_cutoff_week": (
+            pd.Timestamp(selection_cutoff_week).date().isoformat()
+            if selection_cutoff_week is not None
+            else None
+        ),
     }
     return panel, filter_report
 
@@ -90,7 +150,6 @@ def build_forecast_features(panel_df: pd.DataFrame) -> pd.DataFrame:
     df["week_of_year"] = df["week_start"].dt.isocalendar().week.astype(float)
     df["month"] = df["week_start"].dt.month.astype(float)
 
-    # Strictly causal lags via shift(1..8) weeks
     df["lag_1w"] = grouped.shift(1)
     df["lag_2w"] = grouped.shift(2)
     df["lag_4w"] = grouped.shift(4)

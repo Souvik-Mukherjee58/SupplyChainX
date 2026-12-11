@@ -8,6 +8,7 @@ from app.features import (
     build_forecast_features,
     build_weekly_panel,
     generate_walk_forward_splits,
+    select_eligible_skus,
 )
 
 
@@ -44,7 +45,7 @@ def _sample_cleaned_df(weeks: int = 60, include_sparse_sku: bool = True) -> pd.D
 
 
 def test_weekly_panel_filters_sparse_skus_by_history_rule():
-    df = _sample_cleaned_df(weeks=60, include_sparse_sku=True)
+    df = _sample_cleaned_df(weeks=72, include_sparse_sku=True)
     panel, report = build_weekly_panel(df, top_n_skus=10)
     assert set(panel["StockCode"].unique()) == {"SKU_A", "SKU_B"}
     assert report["candidate_skus"] == 3
@@ -54,14 +55,44 @@ def test_weekly_panel_filters_sparse_skus_by_history_rule():
         build_weekly_panel(_sample_cleaned_df(weeks=10, include_sparse_sku=False))
 
 
+def test_sku_selection_ignores_data_after_cutoff():
+    df = _sample_cleaned_df(weeks=72, include_sparse_sku=False)
+    cutoff = pd.Timestamp(datetime(2010, 1, 4) + timedelta(weeks=56))
+
+    selected_orig, _ = select_eligible_skus(df, selection_cutoff_week=cutoff, top_n_skus=2)
+
+    # Inject a brand-new mega-volume SKU_FUTURE strictly after the cutoff and inflate SKU_B after cutoff
+    future_rows = [
+        {
+            "Invoice": f"INV_FUT_{i}",
+            "StockCode": "SKU_FUTURE",
+            "Description": "Future Spike",
+            "Quantity": 100000,
+            "InvoiceDate": cutoff.to_pydatetime() + timedelta(weeks=i),
+            "Price": 5.0,
+        }
+        for i in range(12)
+    ]
+    df_mutated = pd.concat([df, pd.DataFrame(future_rows)], ignore_index=True)
+    df_mutated.loc[
+        (df_mutated["InvoiceDate"] >= cutoff.to_pydatetime()) & (df_mutated["StockCode"] == "SKU_B"),
+        "Quantity",
+    ] = 999999
+
+    selected_mutated, _ = select_eligible_skus(
+        df_mutated, selection_cutoff_week=cutoff, top_n_skus=2
+    )
+    assert selected_orig == selected_mutated
+    assert "SKU_FUTURE" not in selected_mutated
+
+
 def test_features_have_no_future_leakage():
-    df = _sample_cleaned_df(weeks=60, include_sparse_sku=False)
+    df = _sample_cleaned_df(weeks=72, include_sparse_sku=False)
     panel, _ = build_weekly_panel(df, top_n_skus=2)
     feat_df = build_forecast_features(panel)
 
-    # Perturb the final 6 weeks for SKU_A massively and verify features BEFORE cutoff are identical
     df_perturbed = df.copy()
-    cutoff = datetime(2010, 1, 4) + timedelta(weeks=50)
+    cutoff = datetime(2010, 1, 4) + timedelta(weeks=62)
     mask = (df_perturbed["InvoiceDate"] >= cutoff) & (df_perturbed["StockCode"] == "SKU_A")
     df_perturbed.loc[mask, "Quantity"] = 99999
 
@@ -82,7 +113,7 @@ def test_features_have_no_future_leakage():
 
 
 def test_walk_forward_splits_are_strictly_chronological():
-    df = _sample_cleaned_df(weeks=60, include_sparse_sku=False)
+    df = _sample_cleaned_df(weeks=72, include_sparse_sku=False)
     panel, _ = build_weekly_panel(df, top_n_skus=2)
     feat_df = build_forecast_features(panel)
     splits = generate_walk_forward_splits(feat_df, n_splits=4, test_weeks=4, min_train_weeks=24)

@@ -46,17 +46,33 @@ def compute_smape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return float(100.0 * np.mean(2.0 * np.abs(y_true - y_pred) / denom))
 
 
-def compute_interval_stats(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
-    residuals = y_true - y_pred
-    q10 = float(np.quantile(residuals, 0.10))
-    q90 = float(np.quantile(residuals, 0.90))
+def compute_prediction_bounds(
+    y_pred: np.ndarray,
+    q10: float,
+    q90: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute prediction intervals with lower bounds strictly clipped at 0."""
     lower = np.maximum(0.0, y_pred + q10)
     upper = np.maximum(y_pred, y_pred + q90)
-    coverage = float(np.mean((y_true >= lower) & (y_true <= upper)))
+    return lower, upper
+
+
+def evaluate_out_of_sample_coverage(
+    y_test: np.ndarray,
+    y_pred: np.ndarray,
+    prior_residuals: np.ndarray,
+) -> dict[str, float] | None:
+    """Compute q10/q90 strictly from prior_residuals (folds < k) and evaluate coverage on y_test."""
+    if len(prior_residuals) == 0:
+        return None
+    q10 = float(np.quantile(prior_residuals, 0.10))
+    q90 = float(np.quantile(prior_residuals, 0.90))
+    lower, upper = compute_prediction_bounds(y_pred, q10, q90)
+    coverage = float(np.mean((y_test >= lower) & (y_test <= upper)))
     return {
         "q10": round(q10, 4),
         "q90": round(q90, 4),
-        "empirical_coverage_80": round(coverage, 4),
+        "coverage_80": round(coverage, 4),
     }
 
 
@@ -154,20 +170,34 @@ def _build_model_factories() -> dict:
     }
 
 
-def evaluate_models_walk_forward(feat_df: pd.DataFrame) -> dict:
+def evaluate_models_walk_forward(
+    feat_df: pd.DataFrame,
+    uncapped_feat_df: pd.DataFrame | None = None,
+) -> dict:
     splits = generate_walk_forward_splits(feat_df, n_splits=4, test_weeks=4, min_train_weeks=24)
     X_all = feat_df[FEATURE_COLUMNS].to_numpy(dtype=float)
     y_all = feat_df["Quantity"].to_numpy(dtype=float)
 
+    if uncapped_feat_df is not None:
+        y_uncapped_all = uncapped_feat_df["Quantity"].to_numpy(dtype=float)
+    else:
+        y_uncapped_all = y_all
+
     factories = _build_model_factories()
-    fold_metrics: list[dict[str, dict[str, float]]] = []
+    fold_metrics: list[dict[str, dict[str, float | None]]] = []
     oof_preds: dict[str, list[np.ndarray]] = {name: [] for name in factories}
     oof_targets: list[np.ndarray] = []
+    oof_uncapped_targets: list[np.ndarray] = []
+    prior_residuals: dict[str, list[np.ndarray]] = {name: [] for name in factories}
+    oos_coverages: dict[str, list[float]] = {name: [] for name in factories}
 
     for fold_idx, (train_idx, test_idx) in enumerate(splits, start=1):
         X_train, y_train = X_all[train_idx], y_all[train_idx]
         X_test, y_test = X_all[test_idx], y_all[test_idx]
+        y_test_uncapped = y_uncapped_all[test_idx]
+
         oof_targets.append(y_test)
+        oof_uncapped_targets.append(y_test_uncapped)
 
         fold_raw_preds: dict[str, np.ndarray] = {}
         for name, spec in factories.items():
@@ -182,20 +212,34 @@ def evaluate_models_walk_forward(feat_df: pd.DataFrame) -> dict:
         baseline_mae_fold = max(
             1e-8, float(mean_absolute_error(y_test, fold_raw_preds["seasonal_naive"]))
         )
-        fold_entry: dict[str, dict[str, float]] = {}
+        fold_entry: dict[str, dict[str, float | None]] = {}
         for name, preds in fold_raw_preds.items():
+            # Out-of-sample coverage: evaluate fold k using q10/q90 strictly from folds < k
+            prior_res_arr = (
+                np.concatenate(prior_residuals[name]) if prior_residuals[name] else np.array([])
+            )
+            oos_iv = evaluate_out_of_sample_coverage(y_test, preds, prior_res_arr)
+            if oos_iv is not None:
+                oos_coverages[name].append(oos_iv["coverage_80"])
+
+            # Append fold k residuals AFTER evaluating fold k coverage
+            prior_residuals[name].append(y_test - preds)
+
             mae_val = float(mean_absolute_error(y_test, preds))
             fold_entry[name] = {
                 "fold": fold_idx,
                 "wape": round(compute_wape(y_test, preds), 4),
+                "uncapped_wape": round(compute_wape(y_test_uncapped, preds), 4),
                 "mase": round(mae_val / baseline_mae_fold, 4),
                 "mae": round(mae_val, 4),
                 "rmse": round(float(root_mean_squared_error(y_test, preds)), 4),
                 "smape": round(compute_smape(y_test, preds), 4),
+                "oos_coverage_80": oos_iv["coverage_80"] if oos_iv is not None else None,
             }
         fold_metrics.append(fold_entry)
 
     y_concat = np.concatenate(oof_targets)
+    y_uncapped_concat = np.concatenate(oof_uncapped_targets)
     baseline_mae_oof = max(
         1e-8, float(mean_absolute_error(y_concat, np.concatenate(oof_preds["seasonal_naive"])))
     )
@@ -206,15 +250,24 @@ def evaluate_models_walk_forward(feat_df: pd.DataFrame) -> dict:
     for name in factories:
         p_concat = np.concatenate(oof_preds[name])
         mae_val = float(mean_absolute_error(y_concat, p_concat))
-        iv = compute_interval_stats(y_concat, p_concat)
-        interval_stats[name] = iv
+        all_residuals = y_concat - p_concat
+        q10_full = round(float(np.quantile(all_residuals, 0.10)), 4)
+        q90_full = round(float(np.quantile(all_residuals, 0.90)), 4)
+        mean_oos_cov = round(float(np.mean(oos_coverages[name])), 4) if oos_coverages[name] else 0.0
+
+        interval_stats[name] = {
+            "q10": q10_full,
+            "q90": q90_full,
+            "empirical_coverage_80": mean_oos_cov,
+        }
         mean_metrics[name] = {
             "wape": round(compute_wape(y_concat, p_concat), 4),
+            "uncapped_wape": round(compute_wape(y_uncapped_concat, p_concat), 4),
             "mase": round(mae_val / baseline_mae_oof, 4),
             "mae": round(mae_val, 4),
             "rmse": round(float(root_mean_squared_error(y_concat, p_concat)), 4),
             "smape": round(compute_smape(y_concat, p_concat), 4),
-            "empirical_coverage_80": iv["empirical_coverage_80"],
+            "empirical_coverage_80": mean_oos_cov,
         }
 
     return {
@@ -326,43 +379,48 @@ def write_model_card(
         f"- **Served Model**: `{selected}` (`is_baseline={decision['is_baseline']}`)",
         f"- **Promotion Decision**: {decision['reason']}",
         f"- **Primary Metric (Pre-declared)**: `WAPE` + `MASE` vs `seasonal_naive` (`>= 5%` WAPE improvement and `>= 3/4` folds won required for ML promotion)",
-        f"- **Secondary Metrics**: `MAE`, `RMSE` (`sMAPE` reported only, not used for selection)",
+        f"- **Secondary Metrics**: `uncapped_wape` (evaluated against uncapped actuals), `MAE`, `RMSE` (`sMAPE` reported only)",
+        "- **Prediction Interval Calibration**: Out-of-sample `q10`/`q90` computed strictly from prior folds `< k` and evaluated on fold `k` (folds 2–4; fold 1 skipped), lower bounds clipped at `0`.",
         f"- **Granularity & Target Transform**: Weekly SKU demand (`W-MON`), `log1p` target for tree models",
         f"- **Training Seed**: `{RANDOM_SEED}`",
         f"- **Dataset**: UCI Online Retail II (CC BY 4.0) — `{validation_report['cleaned_rows']}` cleaned rows",
         f"- **Outlier & Bulk Order Rule**: Flagged & capped single invoice lines `Quantity > {BULK_ORDER_CAP}` (`{validation_report['bulk_orders_capped']}` lines capped)",
-        f"- **Sparse SKU Filter Rule**: Keep top `{filter_report['selected_skus']}` SKUs with `>= {MIN_ACTIVE_WEEKS}` active weeks, `>= {MIN_SPAN_WEEKS}` span weeks, and mean weekly qty `>= {MIN_MEAN_WEEKLY_QTY}` (`{filter_report['eligible_skus']}` eligible of `{filter_report['candidate_skus']}`)",
-        f"- **Feature Matrix Rows**: `{row_count}` weekly SKU observations (`lag_1w`, `lag_2w`, `lag_4w`, `lag_8w`, `rolling_mean_4w`, `rolling_std_4w`, `rolling_mean_8w`, `week_of_year`, `month`)",
+        f"- **Leak-Free SKU Filter Rule**: Selected strictly on weeks `< {filter_report.get('selection_cutoff_week')}` (`>= {MIN_ACTIVE_WEEKS}` active weeks, `>= {MIN_SPAN_WEEKS}` span weeks, mean weekly qty `>= {MIN_MEAN_WEEKLY_QTY}` -> `{filter_report['selected_skus']}` of `{filter_report['eligible_skus']}` eligible / `{filter_report['candidate_skus']}` candidates)",
+        f"- **Feature Matrix Rows**: `{row_count}` weekly SKU observations",
         "",
-        "## Overall Walk-Forward OOF Metrics & 80% Interval Coverage (Measured)",
+        "## Overall Walk-Forward OOF Metrics & Out-of-Sample 80% Interval Coverage (Measured)",
         "",
-        "| Model | WAPE | MASE | MAE | RMSE | sMAPE (%) | q10 | q90 | Empirical 80% Coverage |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | WAPE | Uncapped WAPE | MASE | MAE | RMSE | sMAPE (%) | OOS 80% Coverage (Folds 2–4) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for name, m in mean_metrics.items():
-        iv = interval_stats[name]
         tag = " **(served)**" if name == selected else ""
         lines.append(
-            f"| {name}{tag} | {m['wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} | {iv['q10']} | {iv['q90']} | {m['empirical_coverage_80']} |"
+            f"| {name}{tag} | {m['wape']} | {m['uncapped_wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} | {m['empirical_coverage_80']} |"
         )
 
     lines.extend(["", "## Per-Fold Walk-Forward Metrics (4 Folds x 4 Weeks)", ""])
-    lines.append("| Fold | Model | WAPE | MASE | MAE | RMSE | sMAPE (%) |")
-    lines.append("|---:|---|---:|---:|---:|---:|---:|")
+    lines.append("| Fold | Model | WAPE | Uncapped WAPE | MASE | MAE | RMSE | sMAPE (%) | OOS Coverage |")
+    lines.append("|---:|---|---:|---:|---:|---:|---:|---:|---:|")
     for fold_entry in fold_metrics:
         for name, m in fold_entry.items():
+            cov_str = "skipped (fold 1)" if m["oos_coverage_80"] is None else str(m["oos_coverage_80"])
             lines.append(
-                f"| {m['fold']} | {name} | {m['wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} |"
+                f"| {m['fold']} | {name} | {m['wape']} | {m['uncapped_wape']} | {m['mase']} | {m['mae']} | {m['rmse']} | {m['smape']} | {cov_str} |"
             )
 
     lines.extend(
         [
             "",
-            "## Limitations & Honest Evaluation Notes",
-            "- If no ML model clears both `>= 5%` WAPE reduction and `>= 3/4` folds won over `seasonal_naive`, the registry explicitly serves the `seasonal_naive` baseline rather than overclaiming ML lift.",
-            "- Prediction intervals use empirical out-of-fold `[q10, q90]` residual quantiles scaled by `sqrt(horizon_week)`.",
+            "## Production Artifact Residual Quantiles (OOF Folds 1–4)",
+            "",
+            "| Model | q10 | q90 |",
+            "|---|---:|---:|",
         ]
     )
+    for name, iv in interval_stats.items():
+        lines.append(f"| {name} | {iv['q10']} | {iv['q90']} |")
+
     card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -373,21 +431,32 @@ def train_and_register(
     promote: bool = True,
 ) -> dict:
     raw_df = load_excel_fast(xlsx_path)
-    cleaned_df, validation_report = validate_retail_dataframe(raw_df, cap_bulk_orders=True)
-    panel_df, filter_report = build_weekly_panel(cleaned_df, top_n_skus=50)
-    feat_df = build_forecast_features(panel_df)
+    cleaned_capped_df, validation_report = validate_retail_dataframe(raw_df, cap_bulk_orders=True)
+    cleaned_uncapped_df, _ = validate_retail_dataframe(raw_df, cap_bulk_orders=False)
 
-    eval_result = evaluate_models_walk_forward(feat_df)
+    # Select SKUs strictly from data BEFORE the 4x4=16 week holdout cutoff (zero future leakage)
+    panel_df, filter_report = build_weekly_panel(cleaned_capped_df, top_n_skus=50, holdout_weeks=16)
+    selected_skus = sorted(panel_df["StockCode"].unique().tolist())
+    uncapped_panel_df, _ = build_weekly_panel(
+        cleaned_uncapped_df,
+        selected_skus=selected_skus,
+    )
+
+    feat_df = build_forecast_features(panel_df)
+    uncapped_feat_df = build_forecast_features(uncapped_panel_df)
+
+    eval_result = evaluate_models_walk_forward(feat_df, uncapped_feat_df=uncapped_feat_df)
     decision = evaluate_promotion_decision(
         eval_result["fold_metrics"],
         eval_result["mean_metrics"],
         baseline_key="seasonal_naive",
     )
 
-    print("Pre-declared primary metric: WAPE + MASE (secondary: MAE, RMSE; sMAPE reported only)")
+    print("Pre-declared primary metric: WAPE + MASE (secondary: uncapped_wape, MAE, RMSE; sMAPE reported only)")
+    print("Filter report (leak-free SKU selection):", json.dumps(filter_report, indent=2))
     print("Per-fold walk-forward metrics:")
     print(json.dumps(eval_result["fold_metrics"], indent=2))
-    print("Mean walk-forward metrics & empirical 80% interval coverage:")
+    print("Mean walk-forward metrics & out-of-sample 80% interval coverage (folds 2-4):")
     print(json.dumps(eval_result["mean_metrics"], indent=2))
     print("Promotion decision:", json.dumps(decision, indent=2))
 
