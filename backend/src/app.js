@@ -15,6 +15,8 @@ import { createWarehousesRouter } from './modules/warehouses/routes.js';
 import { createSuppliersRouter } from './modules/suppliers/routes.js';
 import { createProductsRouter } from './modules/products/routes.js';
 import { createInventoryRouter } from './modules/inventory/routes.js';
+import { createProcurementRouter } from './modules/procurement/routes.js';
+import { createDashboardRouter } from './modules/dashboard/routes.js';
 
 export function createApp({
   config,
@@ -58,6 +60,8 @@ export function createApp({
   app.use('/api/v1/suppliers', createSuppliersRouter(config));
   app.use('/api/v1/products', createProductsRouter(config));
   app.use('/api/v1/inventory', createInventoryRouter(config));
+  app.use('/api/v1/procurement', createProcurementRouter(config));
+  app.use('/api/v1/dashboard', createDashboardRouter(config));
 
   app.use((_req, _res, next) => {
     next(new AppError(404, 'NOT_FOUND', 'Route not found'));

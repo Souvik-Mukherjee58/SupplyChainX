@@ -1,0 +1,92 @@
+import { z } from 'zod';
+import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+
+export const REQUISITION_STATUSES = [
+  'DRAFT',
+  'SUBMITTED',
+  'APPROVED',
+  'REJECTED',
+  'CONVERTED_TO_PO',
+];
+
+export const REQUISITION_TRANSITIONS = {
+  DRAFT: ['SUBMITTED'],
+  SUBMITTED: ['APPROVED', 'REJECTED'],
+  APPROVED: ['CONVERTED_TO_PO'],
+  REJECTED: [],
+  CONVERTED_TO_PO: [],
+};
+
+export const PO_STATUSES = ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'];
+
+export const PO_TRANSITIONS = {
+  OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED'],
+  PARTIALLY_RECEIVED: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'],
+  RECEIVED: ['CLOSED'],
+  CLOSED: [],
+};
+
+export function canTransitionRequisition(fromStatus, toStatus) {
+  return (REQUISITION_TRANSITIONS[fromStatus] || []).includes(toStatus);
+}
+
+export function canTransitionPo(fromStatus, toStatus) {
+  return (PO_TRANSITIONS[fromStatus] || []).includes(toStatus);
+}
+
+export const procurementIdParamSchema = z.object({
+  id: objectIdSchema,
+});
+
+export const listRequisitionsQuerySchema = paginationQuerySchema.extend({
+  status: z.enum(REQUISITION_STATUSES).optional(),
+});
+
+export const listPurchaseOrdersQuerySchema = paginationQuerySchema.extend({
+  status: z.enum(PO_STATUSES).optional(),
+});
+
+export const createRequisitionSchema = z.object({
+  warehouseId: objectIdSchema,
+  supplierId: objectIdSchema.nullable().optional().default(null),
+  notes: z.string().trim().max(400).optional().default(''),
+  submit: z.boolean().optional().default(false),
+  items: z
+    .array(
+      z.object({
+        productId: objectIdSchema,
+        quantity: z.number().int().positive(),
+        unitCostPaise: z.number().int().min(0).optional(),
+      })
+    )
+    .min(1),
+});
+
+export const versionedActionSchema = z.object({
+  version: z.number().int().min(1),
+});
+
+export const rejectRequisitionSchema = z.object({
+  version: z.number().int().min(1),
+  reason: z.string().trim().max(300).optional().default(''),
+});
+
+export const convertToPoSchema = z.object({
+  version: z.number().int().min(1),
+  supplierId: objectIdSchema,
+  expectedDeliveryDate: z.coerce.date(),
+});
+
+export const receiveGoodsSchema = z.object({
+  version: z.number().int().min(1),
+  receivedAt: z.coerce.date().optional(),
+  notes: z.string().trim().max(400).optional().default(''),
+  items: z
+    .array(
+      z.object({
+        productId: objectIdSchema,
+        quantityReceived: z.number().int().positive(),
+      })
+    )
+    .min(1),
+});

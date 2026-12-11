@@ -1,0 +1,91 @@
+import { Router } from 'express';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { validate } from '../../middleware/validate.js';
+import { authenticate } from '../../middleware/authenticate.js';
+import { requirePermission } from '../../middleware/requirePermission.js';
+import {
+  convertToPoSchema,
+  createRequisitionSchema,
+  listPurchaseOrdersQuerySchema,
+  listRequisitionsQuerySchema,
+  procurementIdParamSchema,
+  receiveGoodsSchema,
+  rejectRequisitionSchema,
+  versionedActionSchema,
+} from './schema.js';
+import { procurementController } from './controller.js';
+
+export function createProcurementRouter(config) {
+  const router = Router();
+  router.use(authenticate(config));
+
+  router.get(
+    '/requisitions',
+    requirePermission('requisitions', 'read'),
+    validate({ query: listRequisitionsQuerySchema }),
+    asyncHandler(procurementController.listRequisitions)
+  );
+  router.get(
+    '/requisitions/:id',
+    requirePermission('requisitions', 'read'),
+    validate({ params: procurementIdParamSchema }),
+    asyncHandler(procurementController.getRequisition)
+  );
+  router.post(
+    '/requisitions',
+    requirePermission('requisitions', 'create'),
+    validate({ body: createRequisitionSchema }),
+    asyncHandler(procurementController.createRequisition)
+  );
+  router.post(
+    '/requisitions/:id/submit',
+    requirePermission('requisitions', 'create'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.submitRequisition)
+  );
+  router.post(
+    '/requisitions/:id/approve',
+    requirePermission('requisitions', 'approve'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.approveRequisition)
+  );
+  router.post(
+    '/requisitions/:id/reject',
+    requirePermission('requisitions', 'reject'),
+    validate({ params: procurementIdParamSchema, body: rejectRequisitionSchema }),
+    asyncHandler(procurementController.rejectRequisition)
+  );
+  router.post(
+    '/requisitions/:id/convert-to-po',
+    requirePermission('purchase_orders', 'create'),
+    validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
+    asyncHandler(procurementController.convertToPo)
+  );
+
+  router.get(
+    '/purchase-orders',
+    requirePermission('purchase_orders', 'read'),
+    validate({ query: listPurchaseOrdersQuerySchema }),
+    asyncHandler(procurementController.listPurchaseOrders)
+  );
+  router.get(
+    '/purchase-orders/:id',
+    requirePermission('purchase_orders', 'read'),
+    validate({ params: procurementIdParamSchema }),
+    asyncHandler(procurementController.getPurchaseOrder)
+  );
+  router.post(
+    '/purchase-orders/:id/receive',
+    requirePermission('purchase_orders', 'receive'),
+    validate({ params: procurementIdParamSchema, body: receiveGoodsSchema }),
+    asyncHandler(procurementController.receiveGoods)
+  );
+  router.post(
+    '/purchase-orders/:id/close',
+    requirePermission('purchase_orders', 'close'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.closePurchaseOrder)
+  );
+
+  return router;
+}
