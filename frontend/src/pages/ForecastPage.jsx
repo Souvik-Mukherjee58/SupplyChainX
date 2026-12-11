@@ -156,22 +156,36 @@ export function ForecastPage() {
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <p className="text-xs uppercase text-slate-500">Active ML Model</p>
-              <p className="mt-1 text-lg font-bold">{result.algorithm}</p>
-              <p className="text-xs text-slate-500">
-                {result.modelName} ({result.modelVersion})
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <p className="text-xs uppercase text-slate-500">Validation MAE / RMSE</p>
               <p className="mt-1 text-lg font-bold">
-                {result.metrics?.mae ?? '—'} / {result.metrics?.rmse ?? '—'}
+                {result.isBaseline || result.algorithm === 'seasonal_naive'
+                  ? 'Baseline (seasonal_naive)'
+                  : result.algorithm}
               </p>
-              <p className="text-xs text-slate-500">Measured via walk-forward CV</p>
+              <p className="text-xs text-slate-500">
+                {result.modelName} ({result.modelVersion}) · {result.granularity || 'weekly'}
+              </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <p className="text-xs uppercase text-slate-500">Validation sMAPE</p>
-              <p className="mt-1 text-lg font-bold">{result.metrics?.smape ?? '—'}%</p>
-              <p className="text-xs text-slate-500">Symmetric MAPE</p>
+              <p className="text-xs uppercase text-slate-500">Primary: WAPE / MASE</p>
+              <p className="mt-1 text-lg font-bold">
+                {result.metrics?.wape !== undefined
+                  ? `${(result.metrics.wape * 100).toFixed(1)}%`
+                  : '—'}{' '}
+                / {result.metrics?.mase ?? '—'}
+              </p>
+              <p className="text-xs text-slate-500">
+                MAE {result.metrics?.mae ?? '—'} · RMSE {result.metrics?.rmse ?? '—'}
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <p className="text-xs uppercase text-slate-500">Interval Coverage / sMAPE</p>
+              <p className="mt-1 text-lg font-bold">
+                {result.metrics?.empirical_coverage_80 !== undefined
+                  ? `${(result.metrics.empirical_coverage_80 * 100).toFixed(1)}%`
+                  : '—'}{' '}
+                / {result.metrics?.smape ?? '—'}%
+              </p>
+              <p className="text-xs text-slate-500">Empirical 80% interval coverage</p>
             </div>
           </div>
 

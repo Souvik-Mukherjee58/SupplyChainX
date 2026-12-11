@@ -100,7 +100,15 @@ describe('Warehouses & Forecast Pages', () => {
             modelName: 'demand_forecast',
             modelVersion: 'v20261211',
             algorithm: 'xgboost',
-            metrics: { mae: 8.4, rmse: 12.1, smape: 18.2 },
+            isBaseline: false,
+            metrics: {
+              wape: 0.28,
+              mase: 0.85,
+              mae: 8.4,
+              rmse: 12.1,
+              smape: 18.2,
+              empirical_coverage_80: 0.81,
+            },
             totalPredictedQty: 84,
             forecast: [{ date: '2026-12-12', predictedQty: 12, lowerBound: 8, upperBound: 16 }],
             featureContributions: [{ feature: 'lag_7', value: 12, contribution: 3.4 }],
@@ -119,7 +127,8 @@ describe('Warehouses & Forecast Pages', () => {
     await user.click(screen.getByRole('button', { name: /Generate Forecast/i }));
 
     expect(await screen.findByText('xgboost')).toBeInTheDocument();
-    expect(screen.getByText(/8.4 \/ 12.1/)).toBeInTheDocument();
+    expect(screen.getByText(/MAE 8.4 · RMSE 12.1/)).toBeInTheDocument();
+    expect(screen.getByText(/28.0% \/ 0.85/)).toBeInTheDocument();
     expect(screen.getByText('lag_7')).toBeInTheDocument();
   });
 });
