@@ -19,7 +19,18 @@ Using `grafana/k6` (`loadtests/smoke.js` and `loadtests/load.js`), MongoDB `.exp
    - Moved `.sort({ updatedAt: -1 }).skip(skip).limit(limit)` and `countDocuments` into MongoDB in `findBalancesPaginated` (using a bounded aggregation `$facet` only when `lowStockOnly=true`), hydrating only `limit` (20) rows instead of 10,000.
 2. **Single-Pass Lean Projection + Tenant Redis Hash Cache (`dashboard/repository.js`, `cache.js`)**:
    - Replaced the two `InventoryBalance` aggregations + `$lookup` with parallel lean projections (`select('productId quantity totalValuePaise')` + `Product.select('reorderPoint')`) and one single O(N) pass in `computeInventoryMetrics`.
-   - Added a fail-open 15-second Redis Hash cache (`scx:dash:<orgId>`, field `<months>`) invalidated atomically (`DEL scx:dash:<orgId>`) in controllers on inventory movements, procurement PO state transitions/receipts, product updates/deletes, and supplier updates/deletes.
+   - Added a fail-open 15-second Redis Hash cache (`scx:dash:<orgId>`, field `<months>`) invalidated atomically (`DEL scx:dash:<orgId>`) for the mutating org only.
+
+## Cache Keyspace, TTL & Invalidation Rule (F5)
+
+- **Key & Field**: Hash key `scx:dash:<orgId>`, field `<months>` (default `6`), serialized JSON summary.
+- **Maximum Stale Bound**: Every `HSET` is paired with `EXPIRE scx:dash:<orgId> 15`. Even if a background worker mutates stock or supplier stats outside the API process, stale reads never exceed **15 seconds**.
+- **Tenant Isolation**: Deletion targets only `scx:dash:<mutatingOrgId>`; all sibling tenant hashes remain cached untouched.
+- **Invalidated Synchronously After Controller Commit On**:
+  - `POST /api/v1/inventory/movements` (`receipt`, `issue`, `transfer`, `adjustment`)
+  - `POST /api/v1/procurement/requisitions/:id/convert-to-po`
+  - `POST /api/v1/procurement/purchase-orders/:id/receive` and `/close`
+  - `PATCH`/`DELETE /api/v1/products/:id`, `PATCH`/`DELETE /api/v1/suppliers/:id`, and `POST /api/v1/shipments/:id/track` (supplier delivery stats)
 
 ## Measured Before vs After Comparison
 

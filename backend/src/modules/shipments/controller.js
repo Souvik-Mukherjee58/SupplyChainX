@@ -1,4 +1,5 @@
 import { sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
 import { shipmentService } from './service.js';
 
 export function createShipmentController(config, { fetchImpl = globalThis.fetch } = {}) {
@@ -41,6 +42,7 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
         requestId: req.id,
         io: req.app?.locals?.io || null,
       });
+      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
       return sendSuccess(res, updated);
     },
 
