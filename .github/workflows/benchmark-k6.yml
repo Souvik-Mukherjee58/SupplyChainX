@@ -41,7 +41,6 @@ jobs:
 
       - name: Seed realistic synthetic org (5 warehouses, 2000 SKUs, 200k movements)
         run: |
-          docker compose cp backend/scripts api:/app/scripts
           docker compose exec -T api node scripts/seedLoadOrg.js
 
       - name: Run Mongo explain & Node CPU profile on seeded dataset

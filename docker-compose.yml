@@ -136,6 +136,17 @@ services:
       AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
       API_RATE_LIMIT_IP: ${API_RATE_LIMIT_IP:-600}
       API_RATE_LIMIT_USER: ${API_RATE_LIMIT_USER:-300}
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const fs=require('fs');const ok=fs.readdirSync('/proc').some(d=>{try{return /^\\d+$/.test(d)&&fs.readFileSync('/proc/'+d+'/cmdline','utf8').includes('src/worker.js')}catch{return false}});process.exit(ok?0:1)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
   web:
     build:
