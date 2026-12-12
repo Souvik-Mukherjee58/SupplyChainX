@@ -160,7 +160,7 @@ jobs:
           echo ""
           curl -fsS http://localhost:5173/ready
           echo ""
-          docker compose ps worker | grep -i running
+          docker compose ps --status running worker | grep -q worker
           node -e "
             async function run() {
               const base = 'http://localhost:5173/api/v1';
