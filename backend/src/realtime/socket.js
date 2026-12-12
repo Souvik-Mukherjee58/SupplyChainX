@@ -1,10 +1,20 @@
+// @ts-check
 import jwt from 'jsonwebtoken';
 import { Server as SocketIOServer } from 'socket.io';
 import { createRedisClient } from '../config/redis.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
 
+/** @typedef {import('../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('../types/events.js').SocketServerLike} SocketServerLike */
+
 export const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
 
+/**
+ * @param {import('socket.io').Socket} socket
+ * @returns {string | null}
+ */
 export function extractSocketToken(socket) {
   const authToken = socket.handshake.auth?.token;
   if (typeof authToken === 'string' && authToken.trim()) {
@@ -17,6 +27,12 @@ export function extractSocketToken(socket) {
   return null;
 }
 
+/**
+ * @param {import('node:http').Server} httpServer
+ * @param {AppConfig} config
+ * @param {LoggerLike | null} [logger]
+ * @returns {SocketIOServer}
+ */
 export function attachSocketServer(httpServer, config, logger = null) {
   const io = new SocketIOServer(httpServer, {
     cors: {
@@ -32,11 +48,14 @@ export function attachSocketServer(httpServer, config, logger = null) {
     }
     try {
       const payload = jwt.verify(token, config.JWT_ACCESS_SECRET);
+      if (!payload || typeof payload === 'string') {
+        return next(new Error('UNAUTHORIZED'));
+      }
       socket.data.user = {
-        userId: payload.sub,
-        orgId: String(payload.orgId),
-        role: payload.role,
-        email: payload.email,
+        userId: String(payload.sub ?? ''),
+        orgId: String(payload.orgId ?? ''),
+        role: String(payload.role ?? ''),
+        email: String(payload.email ?? ''),
       };
       return next();
     } catch {
@@ -58,52 +77,80 @@ export function attachSocketServer(httpServer, config, logger = null) {
         const missed = await notificationRepository.findSince({ orgId, since });
         socket.emit('notifications:synced', { notifications: missed });
       } catch (err) {
-        if (logger) logger.warn({ err: err.message }, 'Socket reconnect catchup failed');
+        const msg = err instanceof Error ? err.message : String(err);
+        if (logger) logger.warn({ err: msg }, 'Socket reconnect catchup failed');
       }
     }
 
-    socket.on('notifications:sync', async (data = {}, ack) => {
-      try {
-        const missed = await notificationRepository.findSince({
-          orgId,
-          since: data?.since || null,
-        });
-        socket.emit('notifications:synced', { notifications: missed });
-        if (typeof ack === 'function') {
-          ack({ success: true, count: missed.length });
-        }
-      } catch (err) {
-        if (typeof ack === 'function') {
-          ack({ success: false, error: err.message });
+    socket.on(
+      'notifications:sync',
+      async (
+        /** @type {{ since?: string | null | undefined }} */ data = {},
+        /** @type {((res: { success: boolean, count?: number, error?: string }) => void) | undefined} */ ack
+      ) => {
+        try {
+          const missed = await notificationRepository.findSince({
+            orgId,
+            since: data?.since || null,
+          });
+          socket.emit('notifications:synced', { notifications: missed });
+          if (typeof ack === 'function') {
+            ack({ success: true, count: missed.length });
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          if (typeof ack === 'function') {
+            ack({ success: false, error: msg });
+          }
         }
       }
-    });
+    );
   });
 
   return io;
 }
 
+/**
+ * @param {SocketServerLike | null | undefined} io
+ * @param {string | import('mongoose').Types.ObjectId | null | undefined} orgId
+ * @param {string} eventName
+ * @param {unknown} payload
+ */
 export function emitToOrg(io, orgId, eventName, payload) {
   if (!io || !orgId) return;
   io.to(`org:${String(orgId)}`).emit(eventName, payload);
 }
 
+/**
+ * @param {string} redisUrl
+ * @param {SocketServerLike} io
+ * @param {LoggerLike | null} [logger]
+ * @returns {Promise<RedisClientLike>}
+ */
 export async function subscribeRedisNotifications(redisUrl, io, logger = null) {
   const subscriber = await createRedisClient(redisUrl, logger);
   await subscriber.subscribe(NOTIFICATIONS_CHANNEL);
   subscriber.on('message', (_channel, raw) => {
     try {
-      const msg = JSON.parse(raw);
+      const msg = JSON.parse(String(raw ?? ''));
       if (msg?.orgId && msg?.eventName) {
         emitToOrg(io, msg.orgId, msg.eventName, msg.payload);
       }
     } catch (err) {
-      if (logger) logger.warn({ err: err.message }, 'Invalid pubsub notification payload');
+      const msg = err instanceof Error ? err.message : String(err);
+      if (logger) logger.warn({ err: msg }, 'Invalid pubsub notification payload');
     }
   });
   return subscriber;
 }
 
+/**
+ * @param {RedisClientLike | null | undefined} redisPublisher
+ * @param {string | import('mongoose').Types.ObjectId} orgId
+ * @param {string} eventName
+ * @param {unknown} payload
+ * @returns {Promise<boolean>}
+ */
 export async function publishOrgNotification(redisPublisher, orgId, eventName, payload) {
   if (!redisPublisher || redisPublisher.status !== 'ready') return false;
   await redisPublisher.publish(

@@ -1,11 +1,15 @@
 // @ts-check
 import { DeadLetterRecord } from '../../queues/models.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
 export const dlqRepository = {
   /**
-   * @param {{ orgId: string, page: number, limit: number, status?: string, queueName?: string }} params
+   * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined, queueName?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, status, queueName }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (status) filter.status = status;
     if (queueName) filter.queueName = queueName;
@@ -20,16 +24,16 @@ export const dlqRepository = {
 
   /**
    * @param {string} id
-   * @param {string} orgId
-   * @param {any} [session]
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
     return DeadLetterRecord.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
   },
 
   /**
-   * @param {{ id: string, orgId: string, actorUserId: string }} params
-   * @param {any} [session]
+   * @param {{ id: string, orgId: IdLike, actorUserId: IdLike }} params
+   * @param {MongoSession | null} [session]
    */
   async markReplayed({ id, orgId, actorUserId }, session = null) {
     return DeadLetterRecord.findOneAndUpdate(
@@ -41,7 +45,7 @@ export const dlqRepository = {
           replayedByUserId: actorUserId,
         },
       },
-      { returnDocument: 'after', session }
+      { returnDocument: 'after', ...(session ? { session } : {}) }
     ).lean();
   },
 };

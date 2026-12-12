@@ -1,7 +1,30 @@
+// @ts-check
 import { AppError } from '../utils/envelope.js';
 
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * Retrieve middleware-validated request data with inferred Zod schema type.
+ * @template {import('zod').ZodTypeAny} S
+ * @param {AuthenticatedRequest} req
+ * @param {'body' | 'query' | 'params'} part
+ * @param {S} _schema
+ * @returns {import('zod').infer<S>}
+ */
+export function getValidated(req, part, _schema) {
+  // Single documented escape cast: middleware validate() already parsed and stored the schema output on req.validated.
+  return /** @type {import('zod').infer<S>} */ (req.validated?.[part] ?? req[part]);
+}
+
+/**
+ * @param {{ params?: import('zod').ZodTypeAny, query?: import('zod').ZodTypeAny, body?: import('zod').ZodTypeAny }} schemas
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void}
+ */
 export function validate(schemas) {
   return (req, _res, next) => {
+    /** @type {Array<{ location: string } & import('zod').ZodIssue>} */
     const details = [];
     req.validated = req.validated || {};
 
@@ -10,7 +33,10 @@ export function validate(schemas) {
       if (!parsed.success) {
         details.push(...parsed.error.issues.map((i) => ({ location: 'params', ...i })));
       } else {
-        req.params = parsed.data;
+        for (const k of Object.keys(req.params)) {
+          delete req.params[k];
+        }
+        Object.assign(req.params, parsed.data);
         req.validated.params = parsed.data;
       }
     }
@@ -20,7 +46,12 @@ export function validate(schemas) {
       if (!parsed.success) {
         details.push(...parsed.error.issues.map((i) => ({ location: 'query', ...i })));
       } else {
-        req.query = parsed.data;
+        Object.defineProperty(req, 'query', {
+          value: parsed.data,
+          writable: true,
+          configurable: true,
+          enumerable: true,
+        });
         req.validated.query = parsed.data;
       }
     }

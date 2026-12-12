@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
@@ -16,6 +17,9 @@ import {
 } from './schema.js';
 import { procurementController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+
+/** @param {AppConfig} config */
 export function createProcurementRouter(config) {
   const router = Router();
   router.use(authenticate(config));

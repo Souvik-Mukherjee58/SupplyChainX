@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
@@ -6,6 +7,13 @@ import { requirePermission } from '../../middleware/requirePermission.js';
 import { dlqIdParamSchema, listDlqQuerySchema } from './schema.js';
 import { createDlqController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').RouterDeps} RouterDeps */
+
+/**
+ * @param {AppConfig} config
+ * @param {RouterDeps} [deps]
+ */
 export function createDlqRouter(config, { fetchImpl } = {}) {
   const router = Router();
   const controller = createDlqController(config, { fetchImpl });

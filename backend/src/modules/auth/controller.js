@@ -1,8 +1,21 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getRequestId, sendSuccess } from '../../utils/envelope.js';
+import { acceptInviteSchema, loginSchema, registerSchema } from './schema.js';
 import { createAuthService } from './service.js';
+
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
 
 const REFRESH_COOKIE_NAME = 'refreshToken';
 
+/**
+ * @param {ExpressResponse} res
+ * @param {string} token
+ * @param {Date} expiresAt
+ * @param {AppConfig} config
+ */
 function setRefreshCookie(res, token, expiresAt, config) {
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
@@ -13,6 +26,10 @@ function setRefreshCookie(res, token, expiresAt, config) {
   });
 }
 
+/**
+ * @param {ExpressResponse} res
+ * @param {AppConfig} config
+ */
 function clearRefreshCookie(res, config) {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
@@ -22,14 +39,20 @@ function clearRefreshCookie(res, config) {
   });
 }
 
+/** @param {AppConfig} config */
 export function createAuthController(config) {
   const authService = createAuthService(config);
 
   return {
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async register(req, res) {
+      const body = getValidated(req, 'body', registerSchema);
       const result = await authService.register({
-        ...req.validated.body,
-        requestId: req.id,
+        ...body,
+        requestId: getRequestId(req),
       });
       setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
       return sendSuccess(
@@ -45,8 +68,13 @@ export function createAuthController(config) {
       );
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async login(req, res) {
-      const result = await authService.login(req.validated.body);
+      const body = getValidated(req, 'body', loginSchema);
+      const result = await authService.login(body);
       setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
       return sendSuccess(res, {
         accessToken: result.accessToken,
@@ -56,8 +84,13 @@ export function createAuthController(config) {
       });
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async refresh(req, res) {
-      const rawRefreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
+      const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
+      const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
       try {
         const result = await authService.refresh({ rawRefreshToken });
         setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
@@ -68,17 +101,27 @@ export function createAuthController(config) {
       }
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async logout(req, res) {
-      const rawRefreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
+      const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
+      const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
       await authService.logout({ rawRefreshToken });
       clearRefreshCookie(res, config);
       return sendSuccess(res, { loggedOut: true });
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async acceptInvite(req, res) {
+      const body = getValidated(req, 'body', acceptInviteSchema);
       const result = await authService.acceptInvite({
-        ...req.validated.body,
-        requestId: req.id,
+        ...body,
+        requestId: getRequestId(req),
       });
       setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
       return sendSuccess(
@@ -94,10 +137,14 @@ export function createAuthController(config) {
       );
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async me(req, res) {
       const result = await authService.getMe({
-        userId: req.user.userId,
-        orgId: req.user.orgId,
+        userId: req.user?.userId ?? '',
+        orgId: req.user?.orgId ?? '',
       });
       return sendSuccess(res, result);
     },

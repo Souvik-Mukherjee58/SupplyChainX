@@ -1,16 +1,34 @@
 // @ts-check
 import { GoodsReceipt, PurchaseOrder, Requisition } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
 export const procurementRepository = {
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createRequisition(data, session) {
-    const docs = await Requisition.create([data], { session });
-    return docs[0].toObject();
+    const docs = await Requisition.create([data], session ? { session } : {});
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create requisition');
+    return created.toObject();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
   async findRequisitionByIdAndOrg(id, orgId, session = null) {
     return Requisition.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   */
   async findRequisitionByIdPopulated(id, orgId) {
     return Requisition.findOne({ _id: id, orgId })
       .populate('warehouseId', 'code name')
@@ -20,7 +38,11 @@ export const procurementRepository = {
       .lean();
   },
 
+  /**
+   * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined }} params
+   */
   async findRequisitionsPaginated({ orgId, page, limit, status }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (status) filter.status = status;
     const skip = (page - 1) * limit;
@@ -38,26 +60,55 @@ export const procurementRepository = {
     return { items, total };
   },
 
+  /**
+   * @param {{
+   *   id: IdLike,
+   *   orgId: IdLike,
+   *   expectedVersion: number,
+   *   expectedStatus: string,
+   *   updates: Record<string, unknown>
+   * }} params
+   * @param {MongoSession | null} [session]
+   */
   async updateRequisitionVersioned(
     { id, orgId, expectedVersion, expectedStatus, updates },
     session
   ) {
-    return Requisition.findOneAndUpdate(
-      { _id: id, orgId, version: expectedVersion, status: expectedStatus },
+    /** @type {Record<string, unknown>} */
+    const filter = { _id: id, orgId, version: expectedVersion, status: expectedStatus };
+    const query = Requisition.findOneAndUpdate(
+      filter,
       { $set: updates, $inc: { version: 1 } },
-      { returnDocument: 'after', session }
-    ).lean();
+      { returnDocument: 'after' }
+    );
+    if (session) query.session(session);
+    return query.lean();
   },
 
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createPurchaseOrder(data, session) {
-    const docs = await PurchaseOrder.create([data], { session });
-    return docs[0].toObject();
+    const docs = await PurchaseOrder.create([data], session ? { session } : {});
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create purchase order');
+    return created.toObject();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
   async findPurchaseOrderByIdAndOrg(id, orgId, session = null) {
     return PurchaseOrder.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   */
   async findPurchaseOrderByIdPopulated(id, orgId) {
     return PurchaseOrder.findOne({ _id: id, orgId })
       .populate('warehouseId', 'code name')
@@ -66,7 +117,11 @@ export const procurementRepository = {
       .lean();
   },
 
+  /**
+   * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined }} params
+   */
   async findPurchaseOrdersPaginated({ orgId, page, limit, status }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (status) filter.status = status;
     const skip = (page - 1) * limit;
@@ -83,22 +138,45 @@ export const procurementRepository = {
     return { items, total };
   },
 
+  /**
+   * @param {{
+   *   id: IdLike,
+   *   orgId: IdLike,
+   *   expectedVersion: number,
+   *   expectedStatus: string,
+   *   updates: Record<string, unknown>
+   * }} params
+   * @param {MongoSession | null} [session]
+   */
   async updatePurchaseOrderVersioned(
     { id, orgId, expectedVersion, expectedStatus, updates },
     session
   ) {
-    return PurchaseOrder.findOneAndUpdate(
-      { _id: id, orgId, version: expectedVersion, status: expectedStatus },
+    /** @type {Record<string, unknown>} */
+    const filter = { _id: id, orgId, version: expectedVersion, status: expectedStatus };
+    const query = PurchaseOrder.findOneAndUpdate(
+      filter,
       { $set: updates, $inc: { version: 1 } },
-      { returnDocument: 'after', session }
-    ).lean();
+      { returnDocument: 'after' }
+    );
+    if (session) query.session(session);
+    return query.lean();
   },
 
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createGoodsReceipt(data, session) {
-    const docs = await GoodsReceipt.create([data], { session });
-    return docs[0].toObject();
+    const docs = await GoodsReceipt.create([data], session ? { session } : {});
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create goods receipt');
+    return created.toObject();
   },
 
+  /**
+   * @param {{ orgId: IdLike, purchaseOrderId: IdLike }} params
+   */
   async findGoodsReceiptsByPo({ orgId, purchaseOrderId }) {
     return GoodsReceipt.find({ orgId, purchaseOrderId }).sort({ createdAt: -1 }).lean();
   },

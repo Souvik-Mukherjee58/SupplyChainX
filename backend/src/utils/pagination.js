@@ -1,6 +1,8 @@
 // @ts-check
 import { z } from 'zod';
 
+/** @typedef {import('../types/common.js').PaginationMeta} PaginationMeta */
+
 export const objectIdSchema = z
   .string()
   .trim()
@@ -14,6 +16,10 @@ export const paginationQuerySchema = z
   })
   .strict();
 
+/**
+ * @param {{ page: number, limit: number, total: number }} input
+ * @returns {PaginationMeta}
+ */
 export function buildPaginationMeta({ page, limit, total }) {
   return {
     page,

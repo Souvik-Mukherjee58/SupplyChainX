@@ -1,26 +1,40 @@
 // @ts-check
 import mongoose from 'mongoose';
 
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
+
+/**
+ * @param {unknown} err
+ * @returns {boolean}
+ */
 function isTransientMongoError(err) {
-  if (!err) return false;
-  if (typeof err.hasErrorLabel === 'function') {
+  if (!err || typeof err !== 'object') return false;
+  const mongoErr =
+    /** @type {{ hasErrorLabel?: (label: string) => boolean, errorLabels?: string[], code?: number, codeName?: string }} */ (
+      err
+    );
+  if (typeof mongoErr.hasErrorLabel === 'function') {
     if (
-      err.hasErrorLabel('TransientTransactionError') ||
-      err.hasErrorLabel('UnknownTransactionCommitResult')
+      mongoErr.hasErrorLabel('TransientTransactionError') ||
+      mongoErr.hasErrorLabel('UnknownTransactionCommitResult')
     ) {
       return true;
     }
   }
-  const labels = Array.isArray(err.errorLabels) ? err.errorLabels : [];
+  const labels = Array.isArray(mongoErr.errorLabels) ? mongoErr.errorLabels : [];
   if (
     labels.includes('TransientTransactionError') ||
     labels.includes('UnknownTransactionCommitResult')
   ) {
     return true;
   }
-  return err.code === 112 || err.codeName === 'WriteConflict';
+  return mongoErr.code === 112 || mongoErr.codeName === 'WriteConflict';
 }
 
+/**
+ * @param {number} ms
+ * @returns {Promise<void>}
+ */
 function waitMs(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -28,8 +42,8 @@ function waitMs(ms) {
 /**
  * Runs a MongoDB replica-set transaction with bounded jittered retries on transient errors.
  * @template T
- * @param {(session: any) => Promise<T>} fn
- * @param {{ maxRetries?: number, baseDelayMs?: number, startSessionImpl?: () => Promise<any> }} [options]
+ * @param {(session: MongoSession) => Promise<T>} fn
+ * @param {{ maxRetries?: number, baseDelayMs?: number, startSessionImpl?: () => Promise<MongoSession> }} [options]
  * @returns {Promise<T>}
  */
 export async function withTransaction(
@@ -40,11 +54,16 @@ export async function withTransaction(
   while (true) {
     const session = await startSessionImpl();
     try {
-      let result;
+      /** @type {Array<{ value: T }>} */
+      const outcomeBox = [];
       await session.withTransaction(async () => {
-        result = await fn(session);
+        outcomeBox[0] = { value: await fn(session) };
       });
-      return /** @type {T} */ (result);
+      const outcome = outcomeBox[0];
+      if (!outcome) {
+        throw new Error('Transaction did not complete');
+      }
+      return outcome.value;
     } catch (err) {
       if (isTransientMongoError(err) && attempt < maxRetries) {
         attempt += 1;

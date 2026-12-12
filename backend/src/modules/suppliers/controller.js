@@ -1,91 +1,141 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
+import {
+  createSupplierSchema,
+  listSuppliersQuerySchema,
+  supplierDocumentParamSchema,
+  updateSupplierSchema,
+} from './schema.js';
 import { supplierService } from './service.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
+/**
+ * @param {unknown} body
+ * @returns {string}
+ */
+function readBodyDocType(body) {
+  if (typeof body === 'object' && body !== null && !Buffer.isBuffer(body) && 'docType' in body) {
+    return typeof body.docType === 'string' ? body.docType : '';
+  }
+  return '';
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {Pick<AppConfig, 'UPLOAD_DIR'>} config
+ */
 function extractUploadPayload(req, config) {
   const file = req.file;
   const rawBuffer = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
-  const bodyObj = req.body && !Buffer.isBuffer(req.body) ? req.body : {};
   const headers = req.headers;
+  const actor = getActorContext(req);
   return {
-    orgId: req.user.orgId,
-    id: req.validated.params.id,
-    actorUserId: req.user.userId,
-    actorRole: req.user.role,
+    ...actor,
+    id: String(req.params.id ?? ''),
     buffer: file ? file.buffer : rawBuffer,
     mimeType: file ? file.mimetype : headers['content-type'],
-    originalName: file ? file.originalname : headers['x-file-name'] || 'document',
-    docType: bodyObj.docType || headers['x-doc-type'] || 'compliance',
+    originalName: file ? file.originalname : String(headers['x-file-name'] || 'document'),
+    docType: String(readBodyDocType(req.body) || headers['x-doc-type'] || 'compliance'),
     uploadDir: config.UPLOAD_DIR,
-    requestId: req.id,
   };
 }
 
+/** @param {Pick<AppConfig, 'UPLOAD_DIR'>} config */
 export function createSupplierController(config) {
   return {
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async list(req, res) {
+      const query = getValidated(req, 'query', listSuppliersQuerySchema);
       const result = await supplierService.list({
-        orgId: req.user.orgId,
-        ...req.validated.query,
+        orgId: req.user?.orgId ?? '',
+        ...query,
       });
       return sendSuccess(res, result.items, result.meta);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async getById(req, res) {
       const item = await supplierService.getById({
-        orgId: req.user.orgId,
-        id: req.validated.params.id,
+        orgId: req.user?.orgId ?? '',
+        id: String(req.params.id ?? ''),
       });
       return sendSuccess(res, item);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async create(req, res) {
+      const body = getValidated(req, 'body', createSupplierSchema);
       const created = await supplierService.create({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        data: req.validated.body,
-        requestId: req.id,
+        ...getActorContext(req),
+        data: body,
       });
       return sendSuccess(res, created, {}, 201);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async update(req, res) {
+      const body = getValidated(req, 'body', updateSupplierSchema);
+      const actor = getActorContext(req);
       const updated = await supplierService.update({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        id: req.validated.params.id,
-        data: req.validated.body,
-        requestId: req.id,
+        ...actor,
+        id: String(req.params.id ?? ''),
+        data: body,
       });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
+      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
       return sendSuccess(res, updated);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async remove(req, res) {
+      const actor = getActorContext(req);
       const result = await supplierService.remove({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        id: req.validated.params.id,
-        requestId: req.id,
+        ...actor,
+        id: String(req.params.id ?? ''),
       });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
+      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
       return sendSuccess(res, result);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async uploadDocument(req, res) {
       const args = extractUploadPayload(req, config);
       const result = await supplierService.uploadDocument(args);
       return sendSuccess(res, result, {}, 201);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async downloadDocument(req, res) {
+      const params = getValidated(req, 'params', supplierDocumentParamSchema);
       const { doc, data } = await supplierService.downloadDocument({
-        orgId: req.user.orgId,
-        id: req.validated.params.id,
-        docId: req.validated.params.docId,
+        orgId: req.user?.orgId ?? '',
+        id: params.id,
+        docId: params.docId,
         uploadDir: config.UPLOAD_DIR,
       });
       res.setHeader('Content-Type', doc.mimeType || 'application/octet-stream');

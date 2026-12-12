@@ -10,6 +10,12 @@ import { supplierRepository } from '../suppliers/repository.js';
 import { canTransitionRequisition } from './schema.js';
 import { procurementRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').CreateRequisitionInput} CreateRequisitionInput */
+/** @typedef {import('../../types/requests.js').ListRequisitionsQuery} ListRequisitionsQuery */
+
+/** @param {string} prefix */
 export function genProcurementCode(prefix) {
   const ts = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const rnd = crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -17,6 +23,7 @@ export function genProcurementCode(prefix) {
 }
 
 export const requisitionService = {
+  /** @param {ListRequisitionsQuery & { orgId: IdLike }} params */
   async listRequisitions({ orgId, page, limit, status }) {
     const { items, total } = await procurementRepository.findRequisitionsPaginated({
       orgId,
@@ -27,12 +34,22 @@ export const requisitionService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {{ orgId: IdLike, id: string }} params */
   async getRequisition({ orgId, id }) {
     const doc = await procurementRepository.findRequisitionByIdPopulated(id, orgId);
     if (!doc) throw new AppError(404, 'NOT_FOUND', 'Requisition not found');
     return doc;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateRequisitionInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async createRequisition({ orgId, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
       const warehouse = await warehouseRepository.findByIdAndOrg(data.warehouseId, orgId, session);
@@ -97,6 +114,16 @@ export const requisitionService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   version: number,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async submitRequisition({ orgId, actorUserId, actorRole, id, version, requestId }) {
     return withTransaction(async (session) => {
       const current = await procurementRepository.findRequisitionByIdAndOrg(id, orgId, session);
@@ -144,6 +171,16 @@ export const requisitionService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   version: number,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async approveRequisition({ orgId, actorUserId, actorRole, id, version, requestId }) {
     return withTransaction(async (session) => {
       const current = await procurementRepository.findRequisitionByIdAndOrg(id, orgId, session);
@@ -200,6 +237,17 @@ export const requisitionService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   version: number,
+   *   reason?: string | undefined,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async rejectRequisition({ orgId, actorUserId, actorRole, id, version, reason, requestId }) {
     return withTransaction(async (session) => {
       const current = await procurementRepository.findRequisitionByIdAndOrg(id, orgId, session);

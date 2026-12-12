@@ -1,3 +1,4 @@
+// @ts-check
 import http from 'node:http';
 import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
@@ -9,6 +10,9 @@ import { checkMlReady } from './utils/httpFetch.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 import { createApp } from './app.js';
 
+/** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('./types/common.js').WorkflowQueueLike} WorkflowQueueLike */
+
 loadEnvFileIfPresent();
 const config = loadConfig(process.env);
 const logger = createLogger(config.LOG_LEVEL);
@@ -16,8 +20,11 @@ const logger = createLogger(config.LOG_LEVEL);
 async function start() {
   await connectDb(config.MONGO_URI);
 
+  /** @type {RedisClientLike | null} */
   let redisClient = null;
+  /** @type {WorkflowQueueLike | null} */
   let workflowsQueue = null;
+  /** @type {(() => Promise<void>) | null} */
   let closeQueues = null;
   try {
     redisClient = await createRedisClient(config.REDIS_URL, logger);
@@ -25,7 +32,8 @@ async function start() {
     workflowsQueue = queues.workflowsQueue;
     closeQueues = queues.close;
   } catch (err) {
-    logger.warn({ err: err.message }, 'Redis initial connect failed; /ready will report degraded');
+    const msg = err instanceof Error ? err.message : String(err);
+    logger.warn({ err: msg }, 'Redis initial connect failed; /ready will report degraded');
   }
 
   const checkReady = async () => {
@@ -45,11 +53,13 @@ async function start() {
   const io = attachSocketServer(server, config, logger);
   app.locals.io = io;
 
+  /** @type {RedisClientLike | null} */
   let redisSubscriber = null;
   try {
     redisSubscriber = await subscribeRedisNotifications(config.REDIS_URL, io, logger);
   } catch (err) {
-    logger.warn({ err: err.message }, 'Redis notification pubsub subscription unavailable');
+    const msg = err instanceof Error ? err.message : String(err);
+    logger.warn({ err: msg }, 'Redis notification pubsub subscription unavailable');
   }
 
   server.listen(config.PORT, () => {

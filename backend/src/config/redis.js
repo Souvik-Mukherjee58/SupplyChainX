@@ -1,4 +1,8 @@
-import Redis from 'ioredis';
+// @ts-check
+import { Redis } from 'ioredis';
+
+/** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 
 /**
  * @param {string} redisUrl
@@ -21,21 +25,21 @@ export function parseRedisUrl(redisUrl) {
 
 /**
  * @param {string} redisUrl
- * @param {any} [logger]
- * @returns {Promise<any>}
+ * @param {LoggerLike | null} [logger]
+ * @returns {Promise<RedisClientLike>}
  */
-export async function createRedisClient(redisUrl, logger) {
-  const RedisCtor = /** @type {any} */ (Redis);
-  const client = new RedisCtor(redisUrl, {
+export async function createRedisClient(redisUrl, logger = null) {
+  const client = new Redis(redisUrl, {
     maxRetriesPerRequest: null,
     lazyConnect: true,
+    /** @param {number} times */
     retryStrategy(times) {
       if (times > 10) return null;
       return Math.min(times * 100, 2000);
     },
   });
 
-  client.on('error', (err) => {
+  client.on('error', (/** @type {Error} */ err) => {
     if (logger) {
       logger.warn({ err: err.message }, 'Redis client error');
     }
@@ -46,7 +50,8 @@ export async function createRedisClient(redisUrl, logger) {
 }
 
 /**
- * @param {any} redisClient
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @returns {Promise<'up'>}
  */
 export async function checkRedisReady(redisClient) {
   if (!redisClient || redisClient.status !== 'ready') {

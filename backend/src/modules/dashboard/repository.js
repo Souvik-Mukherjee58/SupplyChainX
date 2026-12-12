@@ -2,9 +2,16 @@
 import mongoose from 'mongoose';
 import { DashboardModels } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+
 const { InventoryBalance, Product, PurchaseOrder, Supplier } = DashboardModels;
 
+/**
+ * @param {Array<{ productId?: IdLike, quantity: number, totalValuePaise: number }>} balances
+ * @param {Array<{ _id: IdLike, reorderPoint?: number | undefined }>} products
+ */
 function computeInventoryMetrics(balances, products) {
+  /** @type {Map<string, number>} */
   const reorderMap = new Map();
   for (const prod of products) {
     reorderMap.set(prod._id.toString(), prod.reorderPoint ?? 0);
@@ -25,8 +32,11 @@ function computeInventoryMetrics(balances, products) {
 }
 
 export const dashboardRepository = {
+  /**
+   * @param {{ orgId: IdLike, months: number }} params
+   */
   async aggregateSummary({ orgId, months }) {
-    const orgObjId = new mongoose.Types.ObjectId(orgId);
+    const orgObjId = new mongoose.Types.ObjectId(String(orgId));
     const cutoff = new Date();
     cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
 

@@ -8,6 +8,24 @@ import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { inventoryRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/entities.js').ProductEntity} ProductEntity */
+/** @typedef {import('../../types/entities.js').WarehouseEntity} WarehouseEntity */
+/** @typedef {import('../../types/requests.js').CreateMovementInput} CreateMovementInput */
+/** @typedef {import('../../types/requests.js').ListBalancesQuery} ListBalancesQuery */
+/** @typedef {import('../../types/requests.js').ListMovementsQuery} ListMovementsQuery */
+
+/**
+ * @typedef {import('mongoose').Document & {
+ *   quantity: number,
+ *   totalValuePaise: number,
+ *   avgCostPaise: number,
+ *   toObject: () => Record<string, unknown>
+ * }} MutableBalanceDoc
+ */
+
 /**
  * @param {number} totalValuePaise
  * @param {number} quantity
@@ -28,6 +46,11 @@ export function computeProportionalValuePaise(totalValuePaise, qtyToIssue, curre
   return Number((BigInt(totalValuePaise) * BigInt(qtyToIssue)) / BigInt(currentQty));
 }
 
+/**
+ * @param {MutableBalanceDoc} sourceBalance
+ * @param {{ unitCostPaise: number }} product
+ * @param {{ quantity: number, unitCostPaise?: number | undefined }} data
+ */
 function applyReceipt(sourceBalance, product, data) {
   const quantityDelta = data.quantity;
   const unitCostPaise = data.unitCostPaise ?? product.unitCostPaise;
@@ -41,6 +64,11 @@ function applyReceipt(sourceBalance, product, data) {
   return { quantityDelta, unitCostPaise, totalCostPaise, destinationBalance: null };
 }
 
+/**
+ * @param {MutableBalanceDoc} sourceBalance
+ * @param {number} qty
+ * @param {string} label
+ */
 function applyOutbound(sourceBalance, qty, label) {
   if (sourceBalance.quantity < qty) {
     throw new AppError(400, 'INSUFFICIENT_STOCK', `Insufficient stock for ${label}`);
@@ -60,6 +88,15 @@ function applyOutbound(sourceBalance, qty, label) {
   return { quantityDelta: -qty, unitCostPaise, totalCostPaise };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   sourceBalance: MutableBalanceDoc,
+ *   product: { _id: import('mongoose').Types.ObjectId },
+ *   data: Extract<CreateMovementInput, { type: 'transfer' }>,
+ *   session: MongoSession
+ * }} params
+ */
 async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
   const destWarehouse = await warehouseRepository.findByIdAndOrg(
     data.destinationWarehouseId,
@@ -84,6 +121,11 @@ async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
   return { ...outbound, destinationBalance };
 }
 
+/**
+ * @param {MutableBalanceDoc} sourceBalance
+ * @param {{ unitCostPaise: number }} product
+ * @param {Extract<CreateMovementInput, { type: 'adjustment' }>} data
+ */
 function applyAdjustment(sourceBalance, product, data) {
   if (data.quantityDelta > 0) {
     const unitCostPaise =
@@ -95,6 +137,15 @@ function applyAdjustment(sourceBalance, product, data) {
   return { ...res, quantityDelta: data.quantityDelta, destinationBalance: null };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   sourceBalance: MutableBalanceDoc,
+ *   product: { _id: import('mongoose').Types.ObjectId, unitCostPaise: number },
+ *   data: CreateMovementInput,
+ *   session: MongoSession
+ * }} params
+ */
 async function applyMovementDelta({ orgId, sourceBalance, product, data, session }) {
   if (data.type === 'receipt') return applyReceipt(sourceBalance, product, data);
   if (data.type === 'issue')
@@ -104,6 +155,18 @@ async function applyMovementDelta({ orgId, sourceBalance, product, data, session
   return applyAdjustment(sourceBalance, product, data);
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   movement: { _id: import('mongoose').Types.ObjectId },
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number | undefined },
+ *   warehouse: { _id: import('mongoose').Types.ObjectId },
+ *   sourceBalance: { quantity: number },
+ *   quantityDelta: number,
+ *   requestId?: string | null | undefined,
+ *   session: MongoSession
+ * }} params
+ */
 async function emitMovementOutbox({
   orgId,
   movement,
@@ -114,6 +177,7 @@ async function emitMovementOutbox({
   requestId = null,
   session,
 }) {
+  const normRequestId = requestId ? String(requestId) : null;
   const outboxEvents = [];
   const [anomalyOutbox] = await OutboxEvent.create(
     [
@@ -121,20 +185,20 @@ async function emitMovementOutbox({
         orgId,
         eventType: 'inventory.anomaly_check',
         eventKey: `anomaly_check:${movement._id.toString()}`,
-        requestId: requestId ? String(requestId) : null,
+        requestId: normRequestId,
         payload: {
           orgId: orgId.toString(),
           productId: product._id.toString(),
           warehouseId: warehouse._id.toString(),
           movementId: movement._id.toString(),
           sku: product.sku,
-          requestId: requestId ? String(requestId) : null,
+          requestId: normRequestId,
         },
       },
     ],
     { session }
   );
-  outboxEvents.push(anomalyOutbox.toObject());
+  if (anomalyOutbox) outboxEvents.push(anomalyOutbox.toObject());
 
   if (quantityDelta < 0 && sourceBalance.quantity <= (product.reorderPoint ?? 0)) {
     const [lowStockOutbox] = await OutboxEvent.create(
@@ -143,7 +207,7 @@ async function emitMovementOutbox({
           orgId,
           eventType: 'inventory.low_stock',
           eventKey: `low_stock:${movement._id.toString()}`,
-          requestId: requestId ? String(requestId) : null,
+          requestId: normRequestId,
           payload: {
             orgId: orgId.toString(),
             productId: product._id.toString(),
@@ -152,18 +216,19 @@ async function emitMovementOutbox({
             sku: product.sku,
             balanceAfter: sourceBalance.quantity,
             reorderPoint: product.reorderPoint ?? 0,
-            requestId: requestId ? String(requestId) : null,
+            requestId: normRequestId,
           },
         },
       ],
       { session }
     );
-    outboxEvents.push(lowStockOutbox.toObject());
+    if (lowStockOutbox) outboxEvents.push(lowStockOutbox.toObject());
   }
   return outboxEvents;
 }
 
 export const inventoryService = {
+  /** @param {ListBalancesQuery & { orgId: IdLike }} params */
   async listBalances({ orgId, page, limit, warehouseId, productId, lowStockOnly }) {
     const { items: raw, total } = await inventoryRepository.findBalancesPaginated({
       orgId,
@@ -173,26 +238,38 @@ export const inventoryService = {
       productId,
       lowStockOnly,
     });
-    const items = raw
-      .filter((b) => b.productId && b.warehouseId)
-      .map((b) => {
-        const product = /** @type {any} */ (b.productId);
-        return {
+    const items = raw.flatMap((b) => {
+      if (
+        typeof b.productId !== 'object' ||
+        b.productId === null ||
+        !('sku' in b.productId) ||
+        typeof b.warehouseId !== 'object' ||
+        b.warehouseId === null ||
+        !('code' in b.warehouseId)
+      ) {
+        return [];
+      }
+      const product = b.productId;
+      const warehouse = b.warehouseId;
+      return [
+        {
           _id: b._id,
           orgId: b.orgId,
           product,
-          warehouse: b.warehouseId,
+          warehouse,
           quantity: b.quantity,
           totalValuePaise: b.totalValuePaise,
           avgCostPaise: b.avgCostPaise,
           isLowStock: b.quantity <= (product.reorderPoint ?? 0),
           updatedAt: b.updatedAt,
-        };
-      });
+        },
+      ];
+    });
 
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {ListMovementsQuery & { orgId: IdLike }} params */
   async listMovements({ orgId, page, limit, warehouseId, productId, type }) {
     const { items, total } = await inventoryRepository.findMovementsPaginated({
       orgId,
@@ -205,7 +282,18 @@ export const inventoryService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateMovementInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   * @param {MongoSession | null} [externalSession]
+   */
   async recordMovement({ orgId, actorUserId, actorRole, data, requestId }, externalSession = null) {
+    /** @param {MongoSession} session */
     const execute = async (session) => {
       const product = await productRepository.findByIdAndOrg(data.productId, orgId, session);
       if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');

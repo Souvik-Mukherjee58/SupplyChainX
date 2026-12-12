@@ -3,7 +3,14 @@ import { AppError } from '../../utils/envelope.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { notificationRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/requests.js').ListNotificationsQuery} ListNotificationsQuery */
+
 export const notificationService = {
+  /**
+   * @param {ListNotificationsQuery & { orgId: IdLike }} params
+   */
   async list({ orgId, page, limit, unreadOnly, type, since }) {
     const { items, total, unreadCount } = await notificationRepository.findPaginated({
       orgId,
@@ -20,6 +27,9 @@ export const notificationService = {
     };
   },
 
+  /**
+   * @param {{ orgId: IdLike, id: string, actorUserId: IdLike }} params
+   */
   async markRead({ orgId, id, actorUserId }) {
     const updated = await notificationRepository.markReadByIdAndOrg(id, orgId, actorUserId);
     if (!updated) {
@@ -28,11 +38,31 @@ export const notificationService = {
     return updated;
   },
 
+  /**
+   * @param {{ orgId: IdLike, actorUserId: IdLike }} params
+   */
   async markAllRead({ orgId, actorUserId }) {
     const modifiedCount = await notificationRepository.markAllReadByOrg(orgId, actorUserId);
     return { modifiedCount };
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   type: 'low_stock_reorder' | 'shipment_delayed' | 'anomaly_alert' | 'system',
+   *   severity?: 'info' | 'warning' | 'critical',
+   *   title: string,
+   *   message: string,
+   *   recipientRoles: string[],
+   *   entityType?: string | null | undefined,
+   *   entityId?: IdLike | null | undefined,
+   *   metadata?: Record<string, unknown>
+   * }} payload
+   * @param {{
+   *   session?: MongoSession | null | undefined,
+   *   emitFn?: ((orgId: string, event: string, doc: unknown) => Promise<void>) | null | undefined
+   * }} [options]
+   */
   async createAndDispatch(
     {
       orgId,

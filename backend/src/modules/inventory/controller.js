@@ -1,37 +1,57 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
+import {
+  createMovementSchema,
+  listBalancesQuerySchema,
+  listMovementsQuerySchema,
+} from './schema.js';
 import { inventoryService } from './service.js';
 
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
 export const inventoryController = {
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async listBalances(req, res) {
+    const query = getValidated(req, 'query', listBalancesQuerySchema);
     const result = await inventoryService.listBalances({
-      orgId: req.user.orgId,
-      ...req.validated.query,
+      orgId: req.user?.orgId ?? '',
+      ...query,
     });
     return sendSuccess(res, result.items, result.meta);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async listMovements(req, res) {
+    const query = getValidated(req, 'query', listMovementsQuerySchema);
     const result = await inventoryService.listMovements({
-      orgId: req.user.orgId,
-      ...req.validated.query,
+      orgId: req.user?.orgId ?? '',
+      ...query,
     });
     return sendSuccess(res, result.items, result.meta);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async createMovement(req, res) {
-    const result = await inventoryService.recordMovement({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      data: req.validated.body,
-      requestId: req.id,
-    });
+    const body = getValidated(req, 'body', createMovementSchema);
+    const actor = getActorContext(req);
+    const result = await inventoryService.recordMovement({ ...actor, data: body });
     const onOutboxEvents = req.app?.locals?.onOutboxEvents;
-    if (typeof onOutboxEvents === 'function' && result.outboxEvents?.length > 0) {
+    if (typeof onOutboxEvents === 'function' && result.outboxEvents.length > 0) {
       await onOutboxEvents(result.outboxEvents);
     }
-    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
+    await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result, {}, 201);
   },
 };

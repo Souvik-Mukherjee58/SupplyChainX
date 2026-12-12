@@ -1,86 +1,124 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
+import {
+  createShipmentSchema,
+  listShipmentsQuerySchema,
+  predictDelayBodySchema,
+  trackShipmentSchema,
+  updateShipmentSchema,
+} from './schema.js';
 import { shipmentService } from './service.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
+/**
+ * @param {AppConfig} config
+ * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
+ */
 export function createShipmentController(config, { fetchImpl = globalThis.fetch } = {}) {
   return {
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async list(req, res) {
+      const query = getValidated(req, 'query', listShipmentsQuerySchema);
       const result = await shipmentService.list({
-        orgId: req.user.orgId,
-        ...req.validated.query,
+        orgId: req.user?.orgId ?? '',
+        ...query,
       });
       return sendSuccess(res, result.items, result.meta);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async getById(req, res) {
       const doc = await shipmentService.getById({
-        orgId: req.user.orgId,
-        id: req.params.id,
+        orgId: req.user?.orgId ?? '',
+        id: String(req.params.id ?? ''),
       });
       return sendSuccess(res, doc);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async create(req, res) {
+      const body = getValidated(req, 'body', createShipmentSchema);
       const created = await shipmentService.create({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        data: req.validated.body,
-        requestId: req.id,
+        ...getActorContext(req),
+        data: body,
         io: req.app?.locals?.io || null,
       });
       return sendSuccess(res, created, {}, 201);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async track(req, res) {
+      const body = getValidated(req, 'body', trackShipmentSchema);
+      const actor = getActorContext(req);
       const updated = await shipmentService.syncTracking({
-        orgId: req.user.orgId,
-        id: req.params.id,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        data: req.validated.body,
-        requestId: req.id,
+        ...actor,
+        id: String(req.params.id ?? ''),
+        data: body,
         io: req.app?.locals?.io || null,
       });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
+      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
       return sendSuccess(res, updated);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async predictDelay(req, res) {
+      const body = getValidated(req, 'body', predictDelayBodySchema);
+      const actor = getActorContext(req);
       const prediction = await shipmentService.predictDeliveryDelay({
-        orgId: req.user.orgId,
-        id: req.params.id,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        requestId: req.id,
+        ...actor,
+        id: String(req.params.id ?? ''),
         config,
         fetchImpl,
         io: req.app?.locals?.io || null,
-        weatherRiskScore: req.validated.body.weatherRiskScore,
-        isPeakSeason: req.validated.body.isPeakSeason ?? null,
+        weatherRiskScore: body.weatherRiskScore,
+        isPeakSeason: body.isPeakSeason ?? null,
       });
       return sendSuccess(res, prediction);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async update(req, res) {
+      const body = getValidated(req, 'body', updateShipmentSchema);
       const updated = await shipmentService.update({
-        orgId: req.user.orgId,
-        id: req.validated.params.id,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        data: req.validated.body,
-        requestId: req.id,
+        ...getActorContext(req),
+        id: String(req.params.id ?? ''),
+        data: body,
       });
       return sendSuccess(res, updated);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async remove(req, res) {
       const result = await shipmentService.remove({
-        orgId: req.user.orgId,
-        id: req.validated.params.id,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        requestId: req.id,
+        ...getActorContext(req),
+        id: String(req.params.id ?? ''),
       });
       return sendSuccess(res, result);
     },

@@ -1,13 +1,32 @@
 // @ts-check
 import { Notification } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
 export const notificationRepository = {
+  /**
+   * @param {Record<string, unknown>} doc
+   * @param {MongoSession | null} [session]
+   */
   async create(doc, session = null) {
     const [created] = await Notification.create([doc], session ? { session } : undefined);
+    if (!created) throw new Error('Failed to create notification');
     return created.toObject();
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   page: number,
+   *   limit: number,
+   *   unreadOnly?: boolean | undefined,
+   *   type?: string | undefined,
+   *   since?: Date | string | undefined
+   * }} params
+   */
   async findPaginated({ orgId, page, limit, unreadOnly, type, since }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (unreadOnly) filter.isRead = false;
     if (type) filter.type = type;
@@ -23,7 +42,11 @@ export const notificationRepository = {
     return { items, total, unreadCount };
   },
 
+  /**
+   * @param {{ orgId: IdLike, since?: Date | string | null | undefined, limit?: number }} params
+   */
   async findSince({ orgId, since, limit = 50 }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (since) {
       filter.createdAt = { $gt: new Date(since) };
@@ -31,6 +54,12 @@ export const notificationRepository = {
     return Notification.find(filter).sort({ createdAt: -1 }).limit(limit).lean();
   },
 
+  /**
+   * @param {string} id
+   * @param {IdLike} orgId
+   * @param {IdLike} userId
+   * @param {MongoSession | null} [session]
+   */
   async markReadByIdAndOrg(id, orgId, userId, session = null) {
     return Notification.findOneAndUpdate(
       { _id: id, orgId },
@@ -41,10 +70,15 @@ export const notificationRepository = {
           readByUserId: userId,
         },
       },
-      { returnDocument: 'after', session }
+      { returnDocument: 'after', ...(session ? { session } : {}) }
     ).lean();
   },
 
+  /**
+   * @param {IdLike} orgId
+   * @param {IdLike} userId
+   * @param {MongoSession | null} [session]
+   */
   async markAllReadByOrg(orgId, userId, session = null) {
     const result = await Notification.updateMany(
       { orgId, isRead: false },

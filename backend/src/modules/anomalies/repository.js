@@ -1,16 +1,33 @@
 // @ts-check
 import { AnomalyAlert, PredictionLog } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
 export const anomalyRepository = {
+  /**
+   * @param {Record<string, unknown>} doc
+   * @param {MongoSession | null} [session]
+   */
   async createAlert(doc, session = null) {
     const [created] = await AnomalyAlert.create([doc], session ? { session } : undefined);
+    if (!created) throw new Error('Failed to create anomaly alert');
     return created.toObject();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
   async findAlertByIdAndOrg(id, orgId, session = null) {
     return AnomalyAlert.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   */
   async findAlertByIdPopulated(id, orgId) {
     return AnomalyAlert.findOne({ _id: id, orgId })
       .populate('productId', 'sku name unit')
@@ -19,7 +36,19 @@ export const anomalyRepository = {
       .lean();
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   page: number,
+   *   limit: number,
+   *   status?: string | undefined,
+   *   severity?: string | undefined,
+   *   productId?: string | undefined,
+   *   warehouseId?: string | undefined
+   * }} params
+   */
   async findAlertsPaginated({ orgId, page, limit, status, severity, productId, warehouseId }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (status) filter.status = status;
     if (severity) filter.severity = severity;
@@ -41,6 +70,12 @@ export const anomalyRepository = {
     return { items, total };
   },
 
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {{ userId: IdLike, notes?: string | undefined }} updates
+   * @param {MongoSession | null} [session]
+   */
   async acknowledgeByIdAndOrg(id, orgId, { userId, notes }, session = null) {
     return AnomalyAlert.findOneAndUpdate(
       { _id: id, orgId },
@@ -52,16 +87,25 @@ export const anomalyRepository = {
           ...(notes ? { notes } : {}),
         },
       },
-      { returnDocument: 'after', session }
+      { returnDocument: 'after', ...(session ? { session } : {}) }
     ).lean();
   },
 
+  /**
+   * @param {Record<string, unknown>} doc
+   * @param {MongoSession | null} [session]
+   */
   async createPredictionLog(doc, session = null) {
     const [created] = await PredictionLog.create([doc], session ? { session } : undefined);
+    if (!created) throw new Error('Failed to create prediction log');
     return created.toObject();
   },
 
+  /**
+   * @param {{ orgId: IdLike, page: number, limit: number, modelName?: string | undefined }} params
+   */
   async findPredictionsPaginated({ orgId, page, limit, modelName }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (modelName) filter.modelName = modelName;
     const skip = (page - 1) * limit;

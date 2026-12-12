@@ -1,3 +1,4 @@
+// @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { CARRIER_CODES } from './carrierAdapter.js';

@@ -9,12 +9,32 @@ import { PERMISSIONS } from '../rbac/schema.js';
 import { rbacRepository } from '../rbac/repository.js';
 import { authRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').RegisterInput} RegisterInput */
+/** @typedef {import('../../types/requests.js').LoginInput} LoginInput */
+/** @typedef {import('../../types/requests.js').AcceptInviteInput} AcceptInviteInput */
+
+/**
+ * @typedef {object} UserRecordLike
+ * @property {import('mongoose').Types.ObjectId} _id
+ * @property {import('mongoose').Types.ObjectId} orgId
+ * @property {string} name
+ * @property {string} email
+ * @property {UserRole} role
+ * @property {boolean} isActive
+ */
+
 const BCRYPT_ROUNDS = 10;
 
+/** @param {string} rawToken */
 export function hashToken(rawToken) {
   return crypto.createHash('sha256').update(rawToken).digest('hex');
 }
 
+/** @param {string} name */
 function generateSlug(name) {
   const base = name
     .toLowerCase()
@@ -25,6 +45,7 @@ function generateSlug(name) {
   return `${base || 'org'}-${suffix}`;
 }
 
+/** @param {UserRecordLike} user */
 function sanitizeUser(user) {
   return {
     id: user._id.toString(),
@@ -36,7 +57,14 @@ function sanitizeUser(user) {
   };
 }
 
+/**
+ * @param {UserRecordLike} user
+ * @param {AppConfig} config
+ */
 function signAccessToken(user, config) {
+  const expiresIn = /** @type {NonNullable<import('jsonwebtoken').SignOptions['expiresIn']>} */ (
+    config.JWT_ACCESS_TTL
+  );
   return jwt.sign(
     {
       sub: user._id.toString(),
@@ -45,14 +73,18 @@ function signAccessToken(user, config) {
       email: user.email,
     },
     config.JWT_ACCESS_SECRET,
-    { expiresIn: config.JWT_ACCESS_TTL }
+    { expiresIn }
   );
 }
 
+/** @param {AppConfig} config */
 export function createAuthService(config) {
   const bcryptRounds = config.NODE_ENV === 'test' ? 4 : BCRYPT_ROUNDS;
   const refreshTtlMs = config.JWT_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000;
 
+  /**
+   * @param {{ user: UserRecordLike, familyId?: string, session?: MongoSession | null }} params
+   */
   async function issueTokenPair({ user, familyId = crypto.randomUUID(), session = null }) {
     const rawRefreshToken = crypto.randomBytes(48).toString('hex');
     const tokenHash = hashToken(rawRefreshToken);
@@ -74,6 +106,9 @@ export function createAuthService(config) {
   }
 
   return {
+    /**
+     * @param {RegisterInput & { requestId?: string | null | undefined }} params
+     */
     async register({ orgName, name, email, password, requestId }) {
       const existing = await authRepository.findUserByEmail(email);
       if (existing) {
@@ -126,6 +161,7 @@ export function createAuthService(config) {
       });
     },
 
+    /** @param {LoginInput} params */
     async login({ email, password }) {
       const user = await authRepository.findUserByEmail(email);
       if (!user || !user.isActive) {
@@ -150,6 +186,7 @@ export function createAuthService(config) {
       };
     },
 
+    /** @param {{ rawRefreshToken?: string | undefined }} params */
     async refresh({ rawRefreshToken }) {
       if (!rawRefreshToken) {
         throw new AppError(401, 'UNAUTHORIZED', 'Missing refresh token');
@@ -214,6 +251,7 @@ export function createAuthService(config) {
       };
     },
 
+    /** @param {{ rawRefreshToken?: string | undefined }} params */
     async logout({ rawRefreshToken }) {
       if (!rawRefreshToken) return;
       const incomingHash = hashToken(rawRefreshToken);
@@ -223,6 +261,9 @@ export function createAuthService(config) {
       }
     },
 
+    /**
+     * @param {AcceptInviteInput & { requestId?: string | null | undefined }} params
+     */
     async acceptInvite({ token, name, password, requestId }) {
       const tokenHash = hashToken(token);
       const invite = await rbacRepository.findInviteByTokenHash(tokenHash);
@@ -280,6 +321,9 @@ export function createAuthService(config) {
       });
     },
 
+    /**
+     * @param {{ userId: IdLike, orgId: IdLike }} params
+     */
     async getMe({ userId, orgId }) {
       const user = await authRepository.findUserByIdAndOrg(userId, orgId);
       if (!user) {

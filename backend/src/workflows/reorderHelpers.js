@@ -1,8 +1,32 @@
+// @ts-check
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';
 import { Requisition } from '../modules/procurement/model.js';
 import { forecastRepository } from '../modules/forecast/repository.js';
 
+/** @typedef {import('../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../types/common.js').IdLike} IdLike */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
+
+/**
+ * @typedef {object} SupplierCandidate
+ * @property {import('mongoose').Types.ObjectId} _id
+ * @property {string} name
+ * @property {boolean} [isActive]
+ * @property {number} [totalDeliveries]
+ * @property {number} [onTimeDeliveries]
+ * @property {number} [leadTimeDays]
+ */
+
+/**
+ * @typedef {SupplierCandidate & { onTimeRate: number }} RankedSupplier
+ */
+
+/**
+ * @param {SupplierCandidate[]} suppliers
+ * @returns {RankedSupplier[]}
+ */
 export function rankSuppliersByOnTimeRate(suppliers) {
   return [...suppliers]
     .filter((s) => s.isActive !== false)
@@ -20,6 +44,14 @@ export function rankSuppliersByOnTimeRate(suppliers) {
     });
 }
 
+/**
+ * @param {{
+ *   currentStock: number,
+ *   forecastTotalQty: number,
+ *   reorderPoint?: number | undefined,
+ *   safetyStock?: number | undefined
+ * }} params
+ */
 export function computeSuggestedReorderQty({
   currentStock,
   forecastTotalQty,
@@ -33,6 +65,15 @@ export function computeSuggestedReorderQty({
   return { suggestedQty, safetyStockUsed, forecastedDemand, explanation };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   warehouseId: IdLike,
+ *   productId: IdLike,
+ *   eventKey: string,
+ *   session: MongoSession
+ * }} params
+ */
 export async function findExistingAutoReorder({
   orgId,
   warehouseId,
@@ -71,12 +112,26 @@ export async function findExistingAutoReorder({
   return null;
 }
 
+/**
+ * @param {AppConfig | undefined} config
+ * @param {FetchFn | undefined} fetchImpl
+ */
 function isMlReady(config, fetchImpl) {
   return Boolean(
     config?.ML_SERVICE_URL && config?.ML_INTERNAL_TOKEN && typeof fetchImpl === 'function'
   );
 }
 
+/**
+ * @param {{
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number },
+ *   history: Array<{ date: string, quantity: number }>,
+ *   horizonDays: number,
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn,
+ *   requestId?: string | null
+ * }} params
+ */
 async function tryMlForecast({
   product,
   history,
@@ -107,7 +162,10 @@ async function tryMlForecast({
       });
       return null;
     }
-    const mlJson = await resp.json();
+    const mlJson =
+      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number }} */ (
+        await resp.json()
+      );
     const algo = mlJson.algorithm ?? 'model';
     const ver = mlJson.modelVersion ?? 'active';
     observeMlPrediction({ model: 'demand_forecast', version: ver, outcome: 'ok', durationSec });
@@ -123,6 +181,17 @@ async function tryMlForecast({
   }
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number },
+ *   warehouseId: IdLike,
+ *   horizonDays: number,
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn,
+ *   requestId?: string | null
+ * }} params
+ */
 export async function resolveForecastDemand({
   orgId,
   product,
@@ -159,6 +228,17 @@ export async function resolveForecastDemand({
   };
 }
 
+/**
+ * @param {{
+ *   bestSupplier: RankedSupplier | null,
+ *   rankedCount: number,
+ *   forecastSource: string,
+ *   forecastModelInfo: string,
+ *   horizonDays: number,
+ *   calc: { explanation: string }
+ * }} params
+ * @returns {string}
+ */
 export function buildAutoReorderNotes({
   bestSupplier,
   rankedCount,

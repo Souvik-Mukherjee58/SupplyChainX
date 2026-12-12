@@ -1,6 +1,21 @@
+// @ts-check
 import { RateLimiterMemory, RateLimiterRedis } from 'rate-limiter-flexible';
 import { AppError } from '../utils/envelope.js';
 
+/** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * @param {{
+ *   redisClient: RedisClientLike | null,
+ *   keyPrefix: string,
+ *   points: number,
+ *   duration: number
+ * }} params
+ * @returns {RateLimiterMemory | RateLimiterRedis}
+ */
 function createLimiter({ redisClient, keyPrefix, points, duration }) {
   if (redisClient && redisClient.status === 'ready') {
     return new RateLimiterRedis({
@@ -18,6 +33,12 @@ function createLimiter({ redisClient, keyPrefix, points, duration }) {
   });
 }
 
+/**
+ * @param {RateLimiterMemory | RateLimiterRedis} limiter
+ * @param {string} key
+ * @param {number} points
+ * @returns {Promise<{ allowed: boolean, remaining: number, limit: number, retryAfterSeconds: number }>}
+ */
 async function consumeKey(limiter, key, points) {
   try {
     const res = await limiter.consume(key, 1);
@@ -31,15 +52,29 @@ async function consumeKey(limiter, key, points) {
     if (rejRes instanceof Error) {
       throw rejRes;
     }
+    const msBeforeNext =
+      rejRes && typeof rejRes === 'object' && 'msBeforeNext' in rejRes
+        ? Number(/** @type {{ msBeforeNext?: number }} */ (rejRes).msBeforeNext ?? 1000)
+        : 1000;
     return {
       allowed: false,
       remaining: 0,
       limit: points,
-      retryAfterSeconds: Math.max(1, Math.ceil((rejRes.msBeforeNext || 1000) / 1000)),
+      retryAfterSeconds: Math.max(1, Math.ceil(msBeforeNext / 1000)),
     };
   }
 }
 
+/**
+ * @param {{
+ *   redisClient?: RedisClientLike | null | undefined,
+ *   prefix?: string,
+ *   windowSeconds?: number,
+ *   maxPerIp?: number,
+ *   maxPerUser?: number
+ * }} [options]
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
+ */
 export function createRedisRateLimiter({
   redisClient = null,
   prefix = 'rl',

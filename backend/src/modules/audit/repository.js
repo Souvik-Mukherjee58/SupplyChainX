@@ -1,13 +1,32 @@
 // @ts-check
 import { AuditLog } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
 export const auditRepository = {
+  /**
+   * @param {Record<string, unknown>} entry
+   * @param {MongoSession | null} [session]
+   */
   async create(entry, session = null) {
-    const docs = await AuditLog.create([entry], session ? { session } : {});
-    return docs[0];
+    const docs = await AuditLog.create([entry], session ? { session } : undefined);
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create audit log entry');
+    return created;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   page: number,
+   *   limit: number,
+   *   resource?: string | undefined,
+   *   action?: string | undefined
+   * }} params
+   */
   async findPaginated({ orgId, page, limit, resource, action }) {
+    /** @type {Record<string, unknown>} */
     const filter = { orgId };
     if (resource) filter.resource = resource;
     if (action) filter.action = action;

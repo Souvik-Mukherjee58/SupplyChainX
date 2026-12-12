@@ -2,6 +2,34 @@
 import { AppError } from '../../utils/envelope.js';
 import { inventoryService } from '../inventory/service.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+
+/**
+ * @typedef {object} PoLineItem
+ * @property {import('mongoose').Types.ObjectId} productId
+ * @property {string} sku
+ * @property {string} name
+ * @property {number} orderedQty
+ * @property {number} receivedQty
+ * @property {number} unitCostPaise
+ * @property {number} lineTotalPaise
+ */
+
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   po: { poNumber: string, warehouseId: import('mongoose').Types.ObjectId, items: PoLineItem[] },
+ *   items: Array<{ productId: string, quantityReceived: number }>,
+ *   receiptNumber: string,
+ *   notes?: string | undefined,
+ *   requestId?: string | null | undefined,
+ *   session: MongoSession
+ * }} params
+ */
 export async function applyReceiptLineItems({
   orgId,
   actorUserId,

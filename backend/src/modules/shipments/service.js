@@ -15,6 +15,15 @@ import {
   resolveShipmentContext,
 } from './shipmentHelpers.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/events.js').NotificationEventPayload} NotificationEventPayload */
+/** @typedef {import('../../types/events.js').SocketServerLike} SocketServerLike */
+/** @typedef {import('../../types/requests.js').CreateShipmentInput} CreateShipmentInput */
+/** @typedef {import('../../types/requests.js').ListShipmentsQuery} ListShipmentsQuery */
+/** @typedef {import('../../types/requests.js').TrackShipmentInput} TrackShipmentInput */
+/** @typedef {import('../../types/requests.js').UpdateShipmentInput} UpdateShipmentInput */
+
 function genShipmentNumber() {
   const ts = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const rnd = crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -22,6 +31,7 @@ function genShipmentNumber() {
 }
 
 export const shipmentService = {
+  /** @param {ListShipmentsQuery & { orgId: IdLike }} params */
   async list({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
     const { items, total } = await shipmentRepository.findPaginated({
       orgId,
@@ -35,6 +45,7 @@ export const shipmentService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {{ orgId: IdLike, id: string }} params */
   async getById({ orgId, id }) {
     const doc = await shipmentRepository.findByIdPopulated(id, orgId);
     if (!doc) {
@@ -43,10 +54,18 @@ export const shipmentService = {
     return doc;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateShipmentInput,
+   *   requestId?: string | null | undefined,
+   *   io?: SocketServerLike | null | undefined
+   * }} params
+   */
   async create({ orgId, actorUserId, actorRole, data, requestId, io = null }) {
-    let emittedNotification = null;
-
-    const created = await withTransaction(async (session) => {
+    const { shipment, notification } = await withTransaction(async (session) => {
       const { po, origin, destination } = await resolveShipmentContext({
         purchaseOrderId: data.purchaseOrderId,
         orgId,
@@ -105,17 +124,27 @@ export const shipmentService = {
         session
       );
 
-      emittedNotification = await notifyCreateDelayIfNeeded({ orgId, shipment, po, session });
-      return shipment;
+      const notification = await notifyCreateDelayIfNeeded({ orgId, shipment, po, session });
+      return { shipment, notification };
     });
 
-    if (io && emittedNotification) {
-      emitToOrg(io, orgId, 'notification:created', emittedNotification);
+    if (io && notification) {
+      emitToOrg(io, orgId, 'notification:created', notification);
     }
 
-    return created;
+    return shipment;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: UpdateShipmentInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async update({ orgId, id, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
       const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
@@ -147,6 +176,15 @@ export const shipmentService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async remove({ orgId, id, actorUserId, actorRole, requestId }) {
     return withTransaction(async (session) => {
       const deleted = await shipmentRepository.deleteByIdAndOrg(id, orgId, session);
@@ -170,10 +208,19 @@ export const shipmentService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: TrackShipmentInput,
+   *   requestId?: string | null | undefined,
+   *   io?: SocketServerLike | null | undefined
+   * }} params
+   */
   async syncTracking({ orgId, id, actorUserId, actorRole, data, requestId, io = null }) {
-    let emittedNotification = null;
-
-    const updated = await withTransaction(async (session) => {
+    const { nextDoc, notification } = await withTransaction(async (session) => {
       const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
       if (!current) {
         throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
@@ -228,17 +275,18 @@ export const shipmentService = {
         session
       );
 
-      emittedNotification = await notifyTrackDelayIfTriggered({ orgId, current, nextDoc, session });
-      return nextDoc;
+      const notification = await notifyTrackDelayIfTriggered({ orgId, current, nextDoc, session });
+      return { nextDoc, notification };
     });
 
-    if (io && emittedNotification) {
-      emitToOrg(io, orgId, 'notification:created', emittedNotification);
+    if (io && notification) {
+      emitToOrg(io, orgId, 'notification:created', notification);
     }
 
-    return updated;
+    return nextDoc;
   },
 
+  /** @param {Parameters<typeof executePredictDeliveryDelay>[0]} params */
   async predictDeliveryDelay(params) {
     return executePredictDeliveryDelay(params);
   },

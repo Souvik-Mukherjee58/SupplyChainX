@@ -13,26 +13,75 @@ import { supplierRepository } from '../suppliers/repository.js';
 import { Shipment } from './model.js';
 import { shipmentRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/entities.js').FeatureContributionDto} FeatureContributionDto */
+/** @typedef {import('../../types/events.js').NotificationEventPayload} NotificationEventPayload */
+/** @typedef {import('../../types/events.js').SocketServerLike} SocketServerLike */
+
+/**
+ * @typedef {object} DelayMlInputs
+ * @property {number} leadTimeDays
+ * @property {number} distanceKm
+ * @property {number} carrierReliability
+ * @property {number} supplierOnTimeRate
+ * @property {number} orderQty
+ * @property {number} orderValuePaise
+ * @property {number} isPeakSeason
+ * @property {number} weatherRiskScore
+ */
+
+/**
+ * @typedef {object} MlDelayResponse
+ * @property {number} delayedProbability
+ * @property {boolean} predictedDelayed
+ * @property {'low' | 'medium' | 'high'} riskLevel
+ * @property {string} [modelVersion]
+ * @property {string} [algorithm]
+ * @property {boolean} [isSyntheticData]
+ * @property {string} [datasetLabel]
+ * @property {FeatureContributionDto[]} [featureContributions]
+ */
+
+/** @param {string} carrierCode */
 function getCarrierReliability(carrierCode) {
   if (carrierCode === 'SIM-EXPRESS' || carrierCode === 'SIM-BACKUP-AIR') return 0.91;
   if (carrierCode === 'SIM-FREIGHT') return 0.84;
   return 0.78;
 }
 
+/** @param {{ totalDeliveries?: number | undefined, onTimeDeliveries?: number | undefined } | null} supplier */
 function calcSupplierOnTimeRate(supplier) {
   const totalDeliveries = supplier?.totalDeliveries ?? 0;
   if (!supplier || totalDeliveries <= 0) return 0.85;
-  return Number((supplier.onTimeDeliveries / totalDeliveries).toFixed(4));
+  return Number(((supplier.onTimeDeliveries ?? 0) / totalDeliveries).toFixed(4));
 }
 
+/**
+ * @param {{ createdAt?: Date | string | undefined }} shipment
+ * @param {number | null | undefined} isPeakSeason
+ */
 function resolvePeakFlag(shipment, isPeakSeason) {
-  if (isPeakSeason !== null) return isPeakSeason;
+  if (isPeakSeason !== null && isPeakSeason !== undefined) return isPeakSeason;
   const month = new Date(shipment.createdAt || Date.now()).getUTCMonth() + 1;
   return [10, 11, 12].includes(month) ? 1 : 0;
 }
 
+/**
+ * @param {{
+ *   shipment: { distanceKm?: number | undefined, carrierCode: string, createdAt?: Date | string | undefined },
+ *   po: { items?: Array<{ orderedQty?: number }> | undefined, totalAmountPaise?: number | undefined } | null,
+ *   supplier: { leadTimeDays?: number | undefined, totalDeliveries?: number | undefined, onTimeDeliveries?: number | undefined } | null,
+ *   weatherRiskScore: number,
+ *   isPeakSeason: number | null | undefined
+ * }} params
+ * @returns {DelayMlInputs}
+ */
 function buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSeason }) {
-  const items = /** @type {any[]} */ (po?.items ?? []);
+  const items = po?.items ?? [];
   const orderQty = items.reduce((acc, item) => acc + (item.orderedQty || 0), 0) || 1;
   return {
     leadTimeDays: supplier?.leadTimeDays ?? 7,
@@ -46,8 +95,21 @@ function buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSe
   };
 }
 
+/**
+ * @param {Response} response
+ * @returns {Promise<MlDelayResponse>}
+ */
+async function readMlDelayJson(response) {
+  return response.json();
+}
+
+/**
+ * @param {{ config: AppConfig, fetchImpl: FetchFn, mlInputs: DelayMlInputs, requestId?: string | null | undefined }} params
+ * @returns {Promise<MlDelayResponse>}
+ */
 async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId = null }) {
   const startNs = process.hrtime.bigint();
+  /** @type {Response} */
   let response;
   try {
     response = await fetchWithTimeout(
@@ -78,7 +140,7 @@ async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId =
     });
     throw new AppError(502, 'ML_SERVICE_ERROR', 'ML delivery-delay service returned an error');
   }
-  const mlResult = await response.json();
+  const mlResult = await readMlDelayJson(response);
   observeMlPrediction({
     model: 'delivery_delay',
     version: mlResult.modelVersion || 'active',
@@ -88,6 +150,15 @@ async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId =
   return mlResult;
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   shipment: { _id: import('mongoose').Types.ObjectId, shipmentNumber: string, purchaseOrderId: IdLike },
+ *   po: { _id: import('mongoose').Types.ObjectId, poNumber: string, status: string } | null,
+ *   mlResult: MlDelayResponse,
+ *   session: MongoSession
+ * }} params
+ */
 async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, session }) {
   if (!mlResult.predictedDelayed) return null;
   const affectedPos = po
@@ -116,6 +187,18 @@ async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, 
   );
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   shipment: { _id: import('mongoose').Types.ObjectId, shipmentNumber: string, purchaseOrderId: IdLike },
+ *   po: { _id: import('mongoose').Types.ObjectId, poNumber: string, status: string } | null,
+ *   mlInputs: DelayMlInputs,
+ *   mlResult: MlDelayResponse,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   requestId?: string | null | undefined
+ * }} params
+ */
 async function persistDelayPredictionInTx({
   orgId,
   shipment,
@@ -125,7 +208,6 @@ async function persistDelayPredictionInTx({
   actorUserId,
   actorRole,
   requestId,
-  onNotification,
 }) {
   return withTransaction(async (session) => {
     const [log] = await PredictionLog.create(
@@ -151,6 +233,7 @@ async function persistDelayPredictionInTx({
       ],
       { session }
     );
+    if (!log) throw new Error('Failed to persist delay prediction log');
 
     await Shipment.updateOne(
       { _id: shipment._id, orgId },
@@ -166,9 +249,13 @@ async function persistDelayPredictionInTx({
       { session }
     );
 
-    onNotification(
-      await createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, session })
-    );
+    const notification = await createDelayNotificationIfNeeded({
+      orgId,
+      shipment,
+      po,
+      mlResult,
+      session,
+    });
 
     await auditService.record(
       {
@@ -190,11 +277,14 @@ async function persistDelayPredictionInTx({
     );
 
     return {
-      shipmentId: shipment._id.toString(),
-      predictionLogId: log._id.toString(),
-      inputsHash: log.inputsHash,
-      affectedPos: po ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber }] : [],
-      ...mlResult,
+      result: {
+        shipmentId: shipment._id.toString(),
+        predictionLogId: log._id.toString(),
+        inputsHash: log.inputsHash,
+        affectedPos: po ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber }] : [],
+        ...mlResult,
+      },
+      notification,
     };
   });
 }
@@ -202,6 +292,18 @@ async function persistDelayPredictionInTx({
 /**
  * Predicts delivery delay risk via ML service, logs prediction inputs/hash/version,
  * and triggers Workflow B risk alert & notification for affected POs when delayed is predicted.
+ * @param {{
+ *   orgId: IdLike,
+ *   id: string,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   requestId?: string | null | undefined,
+ *   config: AppConfig,
+ *   fetchImpl?: FetchFn,
+ *   io?: SocketServerLike | null | undefined,
+ *   weatherRiskScore?: number,
+ *   isPeakSeason?: number | null | undefined
+ * }} params
  */
 export async function executePredictDeliveryDelay({
   orgId,
@@ -227,9 +329,8 @@ export async function executePredictDeliveryDelay({
 
   const mlInputs = buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSeason });
   const mlResult = await fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId });
-  let delayNotification = null;
 
-  const result = await persistDelayPredictionInTx({
+  const { result, notification } = await persistDelayPredictionInTx({
     orgId,
     shipment,
     po,
@@ -238,13 +339,10 @@ export async function executePredictDeliveryDelay({
     actorUserId,
     actorRole,
     requestId,
-    onNotification: (n) => {
-      delayNotification = n;
-    },
   });
 
-  if (io && delayNotification) {
-    emitToOrg(io, orgId, 'notification:created', delayNotification);
+  if (io && notification) {
+    emitToOrg(io, orgId, 'notification:created', notification);
   }
 
   return result;

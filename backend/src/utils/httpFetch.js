@@ -3,7 +3,7 @@
  * Performs an outbound HTTP call with a hard timeout and optional X-Request-Id propagation.
  * @param {typeof globalThis.fetch} fetchImpl
  * @param {string} url
- * @param {RequestInit & { requestId?: string | null, timeoutMs?: number }} [options]
+ * @param {Omit<RequestInit, 'headers'> & { headers?: Record<string, string>, requestId?: string | null, timeoutMs?: number }} [options]
  */
 export async function fetchWithTimeout(fetchImpl, url, options = {}) {
   const { requestId = null, timeoutMs = 5000, headers = {}, ...rest } = options;
@@ -13,10 +13,11 @@ export async function fetchWithTimeout(fetchImpl, url, options = {}) {
     timeoutMs
   );
 
-  const mergedHeaders = /** @type {Record<string, string>} */ ({
-    .../** @type {Record<string, string>} */ (headers),
+  /** @type {Record<string, string>} */
+  const mergedHeaders = {
+    ...headers,
     ...(requestId ? { 'X-Request-Id': String(requestId) } : {}),
-  });
+  };
 
   try {
     return await fetchImpl(url, {

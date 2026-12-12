@@ -1,10 +1,26 @@
+// @ts-check
 import { withTransaction } from '../utils/transactions.js';
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
+
+/** @typedef {import('../types/common.js').IdLike} IdLike */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 
 /**
  * Executes a background job inside a MongoDB transaction with an idempotency ledger.
  * If the worker is killed before commit, MongoDB rolls back both side effects and ledger.
  * If killed after commit (before BullMQ ack), replay hits the existing ProcessedJob and no-ops.
+ * @template T
+ * @param {{
+ *   orgId: IdLike | null,
+ *   queueName: string,
+ *   jobId: string | number | undefined,
+ *   idempotencyKey: string,
+ *   handler: (session: MongoSession) => Promise<T>,
+ *   onBeforeCommitHook?: ((ctx: { result: T, session: MongoSession }) => Promise<void>) | null | undefined
+ * }} params
+ * @returns {Promise<{ deduplicated: boolean, result: T | unknown }>}
  */
 async function executeTransactionAttempt({
   orgId,
@@ -45,11 +61,24 @@ async function executeTransactionAttempt({
   });
 }
 
+/**
+ * @template T
+ * @param {string} idempotencyKey
+ * @param {{
+ *   orgId: IdLike | null,
+ *   queueName: string,
+ *   jobId: string | number | undefined,
+ *   handler: (session: MongoSession) => Promise<T>,
+ *   onBeforeCommitHook?: ((ctx: { result: T, session: MongoSession }) => Promise<void>) | null | undefined
+ * }} attemptParams
+ * @returns {Promise<{ deduplicated: boolean, result: T | unknown }>}
+ */
 async function runWithDuplicateRecovery(idempotencyKey, attemptParams) {
   try {
     return await executeTransactionAttempt({ idempotencyKey, ...attemptParams });
   } catch (err) {
-    if (err?.code === 11000) {
+    const mongoErr = /** @type {{ code?: number }} */ (err);
+    if (mongoErr?.code === 11000) {
       const winner = await ProcessedJob.findOne({ idempotencyKey }).lean();
       if (winner) return { deduplicated: true, result: winner.result };
     }
@@ -57,6 +86,19 @@ async function runWithDuplicateRecovery(idempotencyKey, attemptParams) {
   }
 }
 
+/**
+ * @template T
+ * @param {{
+ *   orgId?: IdLike | null | undefined,
+ *   queueName: string,
+ *   jobId: string | number | undefined,
+ *   idempotencyKey: string,
+ *   handler: (session: MongoSession) => Promise<T>,
+ *   onBeforeCommitHook?: ((ctx: { result: T, session: MongoSession }) => Promise<void>) | null | undefined,
+ *   onAfterCommitHook?: ((ctx: { result: T | unknown }) => Promise<void>) | null | undefined
+ * }} params
+ * @returns {Promise<{ deduplicated: boolean, result: T | unknown }>}
+ */
 export async function executeIdempotently({
   orgId = null,
   queueName,
@@ -86,6 +128,20 @@ export async function executeIdempotently({
   return outcome;
 }
 
+/**
+ * @param {{
+ *   orgId?: IdLike | null | undefined,
+ *   queueName: string,
+ *   jobName: string,
+ *   jobId: string | number | undefined,
+ *   idempotencyKey: string,
+ *   payload: unknown,
+ *   attemptsMade: number,
+ *   errorMessage?: string | undefined,
+ *   dlqQueue?: WorkflowQueueLike | null | undefined,
+ *   outboxEventId?: IdLike | null | undefined
+ * }} params
+ */
 export async function recordDeadLetter({
   orgId = null,
   queueName,
@@ -144,12 +200,17 @@ export async function recordDeadLetter({
   return record;
 }
 
-export async function dispatchOutboxEvents({ queue, limit = 25, logger = null } = {}) {
+/**
+ * @param {{ queue: WorkflowQueueLike, limit?: number, logger?: LoggerLike | null | undefined }} params
+ * @returns {Promise<number>}
+ */
+export async function dispatchOutboxEvents({ queue, limit = 25, logger = null }) {
   const pending = await OutboxEvent.find({ status: 'PENDING' }).sort({ createdAt: 1 }).limit(limit);
 
   let dispatched = 0;
   for (const event of pending) {
     const safeJobId = `${event.orgId.toString()}_${event.eventKey}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const eventPayload = /** @type {{ requestId?: string | null }} */ (event.payload ?? {});
     try {
       await queue.add(
         event.eventType,
@@ -158,7 +219,7 @@ export async function dispatchOutboxEvents({ queue, limit = 25, logger = null } 
           orgId: event.orgId.toString(),
           eventType: event.eventType,
           eventKey: event.eventKey,
-          requestId: event.requestId || event.payload?.requestId || null,
+          requestId: event.requestId || eventPayload.requestId || null,
           payload: event.payload,
         },
         {
@@ -177,15 +238,16 @@ export async function dispatchOutboxEvents({ queue, limit = 25, logger = null } 
       );
       dispatched += 1;
     } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
       await OutboxEvent.updateOne(
         { _id: event._id },
         {
           $inc: { attempts: 1 },
-          $set: { lastError: err.message },
+          $set: { lastError: msg },
         }
       );
       if (logger) {
-        logger.warn({ err: err.message, outboxEventId: event._id }, 'Outbox dispatch failed');
+        logger.warn({ err: msg, outboxEventId: event._id }, 'Outbox dispatch failed');
       }
     }
   }

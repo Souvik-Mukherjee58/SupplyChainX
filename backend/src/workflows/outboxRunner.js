@@ -1,15 +1,34 @@
+// @ts-check
 import { OutboxEvent } from '../queues/models.js';
 import { executeIdempotently } from '../queues/processor.js';
 import { emitToOrg } from '../realtime/socket.js';
 import { processAnomalyCheck } from './anomalyWorkflow.js';
+import {
+  extractOutcomeNotification,
+  toAnomalyCheckEventPayload,
+  toLowStockEventPayload,
+} from './eventPayloads.js';
 import { processLowStockReorder } from './reorderWorkflow.js';
 
+/** @typedef {import('../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../types/events.js').OutboxEventRecord} OutboxEventRecord */
+/** @typedef {import('../types/events.js').SocketServerLike} SocketServerLike */
+
+/**
+ * @param {{
+ *   outboxEvents?: OutboxEventRecord[],
+ *   config: AppConfig,
+ *   fetchImpl?: FetchFn,
+ *   io?: SocketServerLike | null | undefined
+ * }} params
+ */
 export async function runOutboxEventsInline({
   outboxEvents = [],
   config,
   fetchImpl = globalThis.fetch,
   io = null,
-} = {}) {
+}) {
   const results = [];
   for (const evt of outboxEvents) {
     if (evt.eventType === 'inventory.low_stock') {
@@ -20,12 +39,12 @@ export async function runOutboxEventsInline({
         idempotencyKey: evt.eventKey,
         handler: async (session) => {
           const res = await processLowStockReorder({
-            payload: evt.payload,
+            payload: toLowStockEventPayload(evt.payload),
             eventKey: evt.eventKey,
             config,
             fetchImpl,
             session,
-            requestId: evt.requestId,
+            requestId: evt.requestId ?? null,
           });
           await OutboxEvent.updateOne(
             { _id: evt._id },
@@ -35,8 +54,9 @@ export async function runOutboxEventsInline({
           return res;
         },
         onAfterCommitHook: async ({ result }) => {
-          if (io && result?.notification) {
-            emitToOrg(io, result.notification.orgId, 'notification:created', result.notification);
+          const target = extractOutcomeNotification(result);
+          if (io && target) {
+            emitToOrg(io, target.orgId, 'notification:created', target.notification);
           }
         },
       });
@@ -50,11 +70,11 @@ export async function runOutboxEventsInline({
           idempotencyKey: evt.eventKey,
           handler: async (session) => {
             const res = await processAnomalyCheck({
-              payload: evt.payload,
+              payload: toAnomalyCheckEventPayload(evt.payload),
               config,
               fetchImpl,
               session,
-              requestId: evt.requestId,
+              requestId: evt.requestId ?? null,
             });
             await OutboxEvent.updateOne(
               { _id: evt._id },
@@ -64,8 +84,9 @@ export async function runOutboxEventsInline({
             return res;
           },
           onAfterCommitHook: async ({ result }) => {
-            if (io && result?.notification) {
-              emitToOrg(io, result.notification.orgId, 'notification:created', result.notification);
+            const target = extractOutcomeNotification(result);
+            if (io && target) {
+              emitToOrg(io, target.orgId, 'notification:created', target.notification);
             }
           },
         });

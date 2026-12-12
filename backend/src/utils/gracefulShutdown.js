@@ -1,10 +1,32 @@
 // @ts-check
+
+/** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
+
+/**
+ * @typedef {object} ClosableCallbackResource
+ * @property {(cb: () => void) => void} close
+ */
+
+/**
+ * @typedef {object} WorkerRuntimeClosable
+ * @property {() => Promise<void>} close
+ */
+
+/**
+ * @param {ClosableCallbackResource | null | undefined} resource
+ * @returns {Promise<void>}
+ */
 async function closeCallbackResource(resource) {
   if (resource && typeof resource.close === 'function') {
     await new Promise((resolve) => resource.close(() => resolve(undefined)));
   }
 }
 
+/**
+ * @param {Array<RedisClientLike | null | undefined>} redisClients
+ * @returns {Promise<void>}
+ */
 async function closeRedisClients(redisClients) {
   for (const client of redisClients) {
     if (client?.status !== 'end' && typeof client?.quit === 'function') {
@@ -13,6 +35,15 @@ async function closeRedisClients(redisClients) {
   }
 }
 
+/**
+ * @param {{
+ *   io?: ClosableCallbackResource | null | undefined,
+ *   server?: ClosableCallbackResource | null | undefined,
+ *   workerRuntime?: WorkerRuntimeClosable | null | undefined,
+ *   redisClients: Array<RedisClientLike | null | undefined>,
+ *   disconnectDbFn?: (() => Promise<void>) | null | undefined
+ * }} deps
+ */
 async function drainAllResources({ io, server, workerRuntime, redisClients, disconnectDbFn }) {
   await closeCallbackResource(io);
   await closeCallbackResource(server);
@@ -23,7 +54,16 @@ async function drainAllResources({ io, server, workerRuntime, redisClients, disc
 
 /**
  * Creates a reusable graceful shutdown handler draining HTTP, Socket.IO, queues/worker, Redis, and Mongo.
- * @param {{ logger?: any, io?: any, server?: any, workerRuntime?: any, redisClients?: any[], disconnectDbFn?: () => Promise<any>, timeoutMs?: number, onExit?: (code: number) => void }} deps
+ * @param {{
+ *   logger?: LoggerLike | null | undefined,
+ *   io?: ClosableCallbackResource | null | undefined,
+ *   server?: ClosableCallbackResource | null | undefined,
+ *   workerRuntime?: WorkerRuntimeClosable | null | undefined,
+ *   redisClients?: Array<RedisClientLike | null | undefined>,
+ *   disconnectDbFn?: (() => Promise<void>) | null | undefined,
+ *   timeoutMs?: number,
+ *   onExit?: (code: number) => void
+ * }} [deps]
  */
 export function createGracefulShutdown({
   logger = null,
@@ -37,6 +77,10 @@ export function createGracefulShutdown({
 } = {}) {
   let shuttingDown = false;
 
+  /**
+   * @param {string} [signal]
+   * @returns {Promise<void>}
+   */
   return async function shutdown(signal = 'SIGTERM') {
     if (shuttingDown) return;
     shuttingDown = true;
@@ -53,7 +97,8 @@ export function createGracefulShutdown({
       clearTimeout(forceTimer);
       onExit(0);
     } catch (err) {
-      logger?.error({ err: err?.message }, 'Error during graceful shutdown');
+      const msg = err instanceof Error ? err.message : String(err);
+      logger?.error({ err: msg }, 'Error during graceful shutdown');
       clearTimeout(forceTimer);
       onExit(1);
     }

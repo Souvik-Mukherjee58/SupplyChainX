@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { asyncHandler } from '../../utils/asyncHandler.js';
@@ -6,6 +7,12 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { acceptInviteSchema, loginSchema, registerSchema } from './schema.js';
 import { createAuthController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+
+/**
+ * @param {AppConfig} config
+ * @param {{ authRateLimitMax?: number }} [deps]
+ */
 export function createAuthRouter(config, { authRateLimitMax = 10 } = {}) {
   const router = Router();
   const controller = createAuthController(config);

@@ -1,3 +1,4 @@
+// @ts-check
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -32,6 +33,32 @@ import { createAnomaliesRouter } from './modules/anomalies/routes.js';
 import { createAnalyticsRouter } from './modules/analytics/routes.js';
 import { createDlqRouter } from './modules/dlq/routes.js';
 
+/** @typedef {import('./types/common.js').AppConfig} AppConfig */
+/** @typedef {import('./types/common.js').FetchFn} FetchFn */
+/** @typedef {import('./types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('./types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('./types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('./types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * @typedef {object} CreateAppOptions
+ * @property {AppConfig} config
+ * @property {() => Promise<Record<string, unknown>>} [checkReady]
+ * @property {LoggerLike} [logger]
+ * @property {RedisClientLike | null} [redisClient]
+ * @property {FetchFn} [fetchImpl]
+ * @property {((events: unknown[], ctx: { io: unknown }) => Promise<unknown>) | null} [onOutboxEvents]
+ * @property {number} [authRateLimitMax]
+ * @property {number} [apiRateLimitPerIp]
+ * @property {number} [apiRateLimitPerUser]
+ * @property {number} [apiRateLimitWindowSeconds]
+ */
+
+/**
+ * @param {AppConfig} config
+ * @param {Partial<CreateAppOptions>} overrides
+ */
 function resolveRateLimits(config, overrides) {
   return {
     authRateLimitMax: overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10,
@@ -41,7 +68,11 @@ function resolveRateLimits(config, overrides) {
   };
 }
 
-export function createApp(options = {}) {
+/**
+ * @param {CreateAppOptions} options
+ * @returns {import('express').Express}
+ */
+export function createApp(options) {
   const {
     config,
     checkReady = checkDbReady,
@@ -81,38 +112,44 @@ export function createApp(options = {}) {
   app.use(httpMetricsMiddleware);
   app.use(createRequestLogger(logger));
 
-  app.get('/metrics', async (req, res) => {
-    if (!isInternalMetricsRequest(req, config)) {
-      return res.status(403).json({
-        success: false,
-        data: null,
-        error: { code: 'FORBIDDEN', message: 'Internal only' },
-        meta: { requestId: req.id },
+  app.get(
+    '/metrics',
+    async (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) => {
+      if (!isInternalMetricsRequest(req, config)) {
+        return res.status(403).json({
+          success: false,
+          data: null,
+          error: { code: 'FORBIDDEN', message: 'Internal only' },
+          meta: { requestId: req.id ?? null },
+        });
+      }
+      await refreshInfraMetrics({
+        OutboxEvent,
+        DeadLetterRecord,
+        workflowsQueue: app.locals.workflowsQueue || null,
       });
+      res.set('Content-Type', metricsRegistry.contentType);
+      return res.end(await metricsRegistry.metrics());
     }
-    await refreshInfraMetrics({
-      OutboxEvent,
-      DeadLetterRecord,
-      workflowsQueue: app.locals.workflowsQueue || null,
-    });
-    res.set('Content-Type', metricsRegistry.contentType);
-    return res.end(await metricsRegistry.metrics());
-  });
+  );
 
   app.use('/api/v1', rateLimiter);
 
-  app.get('/health', (_req, res) => {
+  app.get('/health', (_req, /** @type {ExpressResponse} */ res) => {
     return sendSuccess(res, { status: 'ok' });
   });
 
-  app.get('/ready', async (_req, res, next) => {
-    try {
-      const checks = await checkReady();
-      return sendSuccess(res, { status: 'ready', checks });
-    } catch {
-      return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Service dependencies are not ready'));
+  app.get(
+    '/ready',
+    async (_req, /** @type {ExpressResponse} */ res, /** @type {ExpressNextFunction} */ next) => {
+      try {
+        const checks = await checkReady();
+        return sendSuccess(res, { status: 'ready', checks });
+      } catch {
+        return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Service dependencies are not ready'));
+      }
     }
-  });
+  );
 
   app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
   app.use('/api/v1/rbac', createRbacRouter(config));

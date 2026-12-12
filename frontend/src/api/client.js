@@ -1,25 +1,44 @@
 // @ts-check
-const API_BASE =
-  /** @type {any} */ (import.meta).env?.VITE_API_URL || 'http://localhost:4000/api/v1';
+/// <reference types="vite/client" />
+
+const API_BASE = import.meta.env?.VITE_API_URL || 'http://localhost:4000/api/v1';
 
 // Access token lives ONLY in memory (never localStorage/sessionStorage)
+/** @type {string | null} */
 let inMemoryAccessToken = null;
+/** @type {Promise<string> | null} */
 let refreshPromise = null;
+/** @type {(() => void) | null} */
 let onAuthFailureCallback = null;
 
+/**
+ * @param {string | null | undefined} token
+ */
 export function setAccessToken(token) {
   inMemoryAccessToken = token || null;
 }
 
+/**
+ * @returns {string | null}
+ */
 export function getAccessToken() {
   return inMemoryAccessToken;
 }
 
+/**
+ * @param {(() => void) | null} cb
+ */
 export function setOnAuthFailure(cb) {
   onAuthFailureCallback = cb;
 }
 
 export class ApiError extends Error {
+  /**
+   * @param {number} status
+   * @param {string} code
+   * @param {string} message
+   * @param {unknown} [details]
+   */
   constructor(status, code, message, details = null) {
     super(message);
     this.name = 'ApiError';
@@ -29,6 +48,9 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * @returns {Promise<string>}
+ */
 export async function refreshAccessToken() {
   if (!refreshPromise) {
     refreshPromise = fetch(`${API_BASE}/auth/refresh`, {
@@ -46,7 +68,7 @@ export async function refreshAccessToken() {
           );
         }
         setAccessToken(body.data.accessToken);
-        return body.data.accessToken;
+        return String(body.data.accessToken);
       })
       .finally(() => {
         refreshPromise = null;
@@ -55,6 +77,11 @@ export async function refreshAccessToken() {
   return refreshPromise;
 }
 
+/**
+ * @param {Record<string, string>} [extraHeaders]
+ * @param {boolean} [hasJsonBody]
+ * @returns {Record<string, string>}
+ */
 function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
   return {
     ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}),
@@ -63,6 +90,12 @@ function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
   };
 }
 
+/**
+ * @param {number} status
+ * @param {string} path
+ * @param {boolean} skipAuthRetry
+ * @returns {boolean}
+ */
 function shouldAttemptRefresh(status, path, skipAuthRetry) {
   return (
     status === 401 &&
@@ -72,6 +105,12 @@ function shouldAttemptRefresh(status, path, skipAuthRetry) {
   );
 }
 
+/**
+ * @param {string} path
+ * @param {() => RequestInit} buildRequestInit
+ * @param {boolean} [skipAuthRetry]
+ * @returns {Promise<Response>}
+ */
 async function fetchWithAuthRetry(path, buildRequestInit, skipAuthRetry = false) {
   const res = await fetch(`${API_BASE}${path}`, {
     ...buildRequestInit(),
@@ -90,6 +129,11 @@ async function fetchWithAuthRetry(path, buildRequestInit, skipAuthRetry = false)
   return res;
 }
 
+/**
+ * @param {Response} res
+ * @param {string} fallbackCode
+ * @param {string} fallbackMsg
+ */
 async function parseApiJson(res, fallbackCode, fallbackMsg) {
   const payload = await res.json().catch(() => null);
   if (res.ok && payload?.success) return payload;
@@ -104,7 +148,7 @@ async function parseApiJson(res, fallbackCode, fallbackMsg) {
 
 /**
  * @param {string} path
- * @param {{ method?: string, body?: any, headers?: Record<string, string>, skipAuthRetry?: boolean }} [options]
+ * @param {{ method?: string, body?: unknown, headers?: Record<string, string>, skipAuthRetry?: boolean }} [options]
  */
 export async function apiRequest(path, options = {}) {
   const { method = 'GET', body, headers: extraHeaders = {}, skipAuthRetry = false } = options;
@@ -114,7 +158,7 @@ export async function apiRequest(path, options = {}) {
     () => ({
       method,
       headers: buildAuthHeaders(extraHeaders, body !== undefined),
-      body: serialized,
+      ...(serialized !== undefined ? { body: serialized } : {}),
     }),
     skipAuthRetry
   );

@@ -9,6 +9,16 @@ import { procurementRepository } from './repository.js';
 import { genProcurementCode } from './requisitionService.js';
 import { applyReceiptLineItems } from './receiptHelper.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').ListPurchaseOrdersQuery} ListPurchaseOrdersQuery */
+/** @typedef {import('../../types/requests.js').ReceiveGoodsInput} ReceiveGoodsInput */
+/** @typedef {import('./receiptHelper.js').PoLineItem} PoLineItem */
+
+/**
+ * @param {{ version: number, status: string } | null} po
+ * @param {number} expectedVersion
+ */
 function assertPoCanReceive(po, expectedVersion) {
   if (!po) throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
   if (po.version !== expectedVersion) {
@@ -26,6 +36,18 @@ function assertPoCanReceive(po, expectedVersion) {
 }
 
 export const purchaseOrderService = {
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   version: number,
+   *   supplierId: string,
+   *   expectedDeliveryDate: Date,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async convertToPo({
     orgId,
     actorUserId,
@@ -112,6 +134,7 @@ export const purchaseOrderService = {
     });
   },
 
+  /** @param {ListPurchaseOrdersQuery & { orgId: IdLike }} params */
   async listPurchaseOrders({ orgId, page, limit, status }) {
     const { items, total } = await procurementRepository.findPurchaseOrdersPaginated({
       orgId,
@@ -122,6 +145,7 @@ export const purchaseOrderService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {{ orgId: IdLike, id: string }} params */
   async getPurchaseOrder({ orgId, id }) {
     const po = await procurementRepository.findPurchaseOrderByIdPopulated(id, orgId);
     if (!po) throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
@@ -132,10 +156,21 @@ export const purchaseOrderService = {
     return { ...po, receipts };
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   data: ReceiveGoodsInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async receiveGoods({ orgId, actorUserId, actorRole, id, data, requestId }) {
     return withTransaction(async (session) => {
       const po = await procurementRepository.findPurchaseOrderByIdAndOrg(id, orgId, session);
       assertPoCanReceive(po, data.version);
+      if (!po) throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
 
       const receivedAt = data.receivedAt ? new Date(data.receivedAt) : new Date();
       const receiptNumber = genProcurementCode('GRN');
@@ -143,7 +178,11 @@ export const purchaseOrderService = {
         orgId,
         actorUserId,
         actorRole,
-        po,
+        po: {
+          poNumber: po.poNumber,
+          warehouseId: po.warehouseId,
+          items: po.items,
+        },
         items: data.items,
         receiptNumber,
         notes: data.notes,
@@ -222,6 +261,16 @@ export const purchaseOrderService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   version: number,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async closePurchaseOrder({ orgId, actorUserId, actorRole, id, version, requestId }) {
     return withTransaction(async (session) => {
       const po = await procurementRepository.findPurchaseOrderByIdAndOrg(id, orgId, session);

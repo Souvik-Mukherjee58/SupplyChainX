@@ -6,16 +6,18 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
     "skipLibCheck": true,
-    "strict": false,
-    "noImplicitAny": false,
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
     "resolveJsonModule": true
   },
   "include": [
-    "backend/src/modules/**/*service.js",
-    "backend/src/modules/**/*Service.js",
-    "backend/src/modules/**/*repository.js",
-    "backend/src/utils/*.js",
+    "backend/src/**/*.js",
+    "backend/src/**/*.d.ts",
+    "shared/**/*.js",
     "frontend/src/api/*.js",
     "frontend/src/context/hooks.js"
   ]

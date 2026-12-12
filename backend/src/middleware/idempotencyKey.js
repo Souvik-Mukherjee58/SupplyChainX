@@ -1,6 +1,19 @@
+// @ts-check
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { AppError } from '../utils/envelope.js';
+
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * @typedef {object} IdempotencyDoc
+ * @property {string} requestHash
+ * @property {string} status
+ * @property {number} statusCode
+ * @property {unknown} [responseBody]
+ */
 
 const idempotencyRecordSchema = new mongoose.Schema(
   {
@@ -25,22 +38,35 @@ export const HttpIdempotencyRecord = mongoose.model(
   idempotencyRecordSchema
 );
 
+/**
+ * @param {unknown} obj
+ * @returns {string}
+ */
 function stableStringify(obj) {
   if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
   if (Array.isArray(obj)) return `[${obj.map(stableStringify).join(',')}]`;
-  const keys = Object.keys(obj).sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`).join(',')}}`;
+  const entries = Object.entries(obj).sort(([a], [b]) => a.localeCompare(b));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`).join(',')}}`;
 }
 
+/**
+ * @param {AuthenticatedRequest} req
+ * @returns {string}
+ */
 function hashRequest(req) {
+  const orgId = req.user?.orgId ?? '';
   return crypto
     .createHash('sha256')
-    .update(
-      `${req.user.orgId}:${req.method}:${req.baseUrl}${req.path}:${stableStringify(req.body || {})}`
-    )
+    .update(`${orgId}:${req.method}:${req.baseUrl}${req.path}:${stableStringify(req.body || {})}`)
     .digest('hex');
 }
 
+/**
+ * @param {IdempotencyDoc} existing
+ * @param {string} requestHash
+ * @param {ExpressResponse} res
+ * @param {ExpressNextFunction} next
+ */
 function resolveExistingRecord(existing, requestHash, res, next) {
   if (existing.requestHash !== requestHash) {
     return next(
@@ -64,8 +90,13 @@ function resolveExistingRecord(existing, requestHash, res, next) {
   return res.status(existing.statusCode).json(existing.responseBody);
 }
 
+/**
+ * @param {ExpressResponse} res
+ * @param {import('mongoose').Types.ObjectId} recordId
+ */
 function attachResponsePersistence(res, recordId) {
   const originalJson = res.json.bind(res);
+  /** @param {unknown} body */
   res.json = (body) => {
     if (res.statusCode >= 200 && res.statusCode < 300) {
       HttpIdempotencyRecord.updateOne(
@@ -84,19 +115,34 @@ function attachResponsePersistence(res, recordId) {
   });
 }
 
+/**
+ * @param {string | string[] | undefined} rawKey
+ * @returns {string | null}
+ */
+function parseIdempotencyKeyHeader(rawKey) {
+  if (rawKey === undefined) return null;
+  const key = String(rawKey).trim();
+  if (key.length < 4 || key.length > 128) {
+    throw new AppError(400, 'VALIDATION_ERROR', 'Idempotency-Key header must be 4..128 characters');
+  }
+  return key;
+}
+
+/**
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<unknown>}
+ */
 export function idempotencyKeyMiddleware() {
   return async (req, res, next) => {
-    const rawKey = req.headers['idempotency-key'];
-    if (rawKey === undefined) return next();
-
-    const key = String(rawKey).trim();
-    if (key.length < 4 || key.length > 128) {
-      return next(
-        new AppError(400, 'VALIDATION_ERROR', 'Idempotency-Key header must be 4..128 characters')
-      );
+    /** @type {string | null} */
+    let key;
+    try {
+      key = parseIdempotencyKeyHeader(req.headers['idempotency-key']);
+    } catch (err) {
+      return next(err);
     }
+    if (key === null) return next();
 
-    const orgId = req.user.orgId;
+    const orgId = req.user?.orgId ?? '';
     const method = req.method.toUpperCase();
     const path = `${req.baseUrl || ''}${req.path}`;
     const requestHash = hashRequest(req);
@@ -118,7 +164,8 @@ export function idempotencyKeyMiddleware() {
       attachResponsePersistence(res, record._id);
       return next();
     } catch (err) {
-      if (err?.code === 11000) {
+      const mongoErr = /** @type {{ code?: number }} */ (err);
+      if (mongoErr?.code === 11000) {
         return next(
           new AppError(
             409,

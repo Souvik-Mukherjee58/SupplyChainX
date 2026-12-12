@@ -5,7 +5,15 @@ import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
 import { anomalyRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').ListAnomaliesQuery} ListAnomaliesQuery */
+/** @typedef {import('../../types/requests.js').ListPredictionsQuery} ListPredictionsQuery */
+
 export const anomalyService = {
+  /**
+   * @param {ListAnomaliesQuery & { orgId: IdLike }} params
+   */
   async listAlerts({ orgId, page, limit, status, severity, productId, warehouseId }) {
     const { items, total } = await anomalyRepository.findAlertsPaginated({
       orgId,
@@ -19,6 +27,9 @@ export const anomalyService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /**
+   * @param {{ orgId: IdLike, id: string }} params
+   */
   async getAlertById({ orgId, id }) {
     const doc = await anomalyRepository.findAlertByIdPopulated(id, orgId);
     if (!doc) {
@@ -27,6 +38,16 @@ export const anomalyService = {
     return doc;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   notes?: string | undefined,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async acknowledgeAlert({ orgId, id, actorUserId, actorRole, notes, requestId }) {
     return withTransaction(async (session) => {
       const current = await anomalyRepository.findAlertByIdAndOrg(id, orgId, session);
@@ -40,6 +61,9 @@ export const anomalyService = {
         { userId: actorUserId, notes },
         session
       );
+      if (!updated) {
+        throw new AppError(404, 'NOT_FOUND', 'Anomaly alert not found');
+      }
 
       await auditService.record(
         {
@@ -59,6 +83,9 @@ export const anomalyService = {
     });
   },
 
+  /**
+   * @param {ListPredictionsQuery & { orgId: IdLike }} params
+   */
   async listPredictionLogs({ orgId, page, limit, modelName }) {
     const { items, total } = await anomalyRepository.findPredictionsPaginated({
       orgId,
