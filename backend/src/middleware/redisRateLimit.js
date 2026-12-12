@@ -67,6 +67,25 @@ async function consumeKey(limiter, key, points) {
 
 /**
  * @param {{
+ *   limiter: RateLimiterMemory | RateLimiterRedis,
+ *   key: string,
+ *   maxPoints: number,
+ *   res: ExpressResponse,
+ *   exceededMessage: string
+ * }} params
+ */
+async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessage }) {
+  const outcome = await consumeKey(limiter, key, maxPoints);
+  res.setHeader('X-RateLimit-Limit', String(outcome.limit));
+  res.setHeader('X-RateLimit-Remaining', String(outcome.remaining));
+  if (!outcome.allowed) {
+    res.setHeader('Retry-After', String(outcome.retryAfterSeconds));
+    throw new AppError(429, 'RATE_LIMIT_EXCEEDED', exceededMessage);
+  }
+}
+
+/**
+ * @param {{
  *   redisClient?: RedisClientLike | null | undefined,
  *   prefix?: string,
  *   windowSeconds?: number,
@@ -96,53 +115,43 @@ export function createRedisRateLimiter({
     duration: windowSeconds,
   });
 
-  const refreshLimitersIfNeeded = () => {
+  const syncLimiters = () => {
     const isNowReady = Boolean(redisClient && redisClient.status === 'ready');
-    if (isNowReady !== activeRedis) {
-      activeRedis = isNowReady;
-      ipLimiter = createLimiter({
-        redisClient,
-        keyPrefix: `${prefix}:ip`,
-        points: maxPerIp,
-        duration: windowSeconds,
-      });
-      userLimiter = createLimiter({
-        redisClient,
-        keyPrefix: `${prefix}:user`,
-        points: maxPerUser,
-        duration: windowSeconds,
-      });
-    }
+    if (isNowReady === activeRedis) return;
+    activeRedis = isNowReady;
+    ipLimiter = createLimiter({
+      redisClient,
+      keyPrefix: `${prefix}:ip`,
+      points: maxPerIp,
+      duration: windowSeconds,
+    });
+    userLimiter = createLimiter({
+      redisClient,
+      keyPrefix: `${prefix}:user`,
+      points: maxPerUser,
+      duration: windowSeconds,
+    });
   };
 
   return async (req, res, next) => {
-    refreshLimitersIfNeeded();
-
+    syncLimiters();
     try {
-      const ipOutcome = await consumeKey(ipLimiter, req.ip || 'unknown', maxPerIp);
-      res.setHeader('X-RateLimit-Limit', String(ipOutcome.limit));
-      res.setHeader('X-RateLimit-Remaining', String(ipOutcome.remaining));
-
-      if (!ipOutcome.allowed) {
-        res.setHeader('Retry-After', String(ipOutcome.retryAfterSeconds));
-        return next(
-          new AppError(429, 'RATE_LIMIT_EXCEEDED', 'IP rate limit exceeded. Try again shortly.')
-        );
-      }
-
+      await enforceRateLimitKey({
+        limiter: ipLimiter,
+        key: req.ip || 'unknown',
+        maxPoints: maxPerIp,
+        res,
+        exceededMessage: 'IP rate limit exceeded. Try again shortly.',
+      });
       if (req.user?.userId) {
-        const userOutcome = await consumeKey(userLimiter, String(req.user.userId), maxPerUser);
-        res.setHeader('X-RateLimit-Limit', String(userOutcome.limit));
-        res.setHeader('X-RateLimit-Remaining', String(userOutcome.remaining));
-
-        if (!userOutcome.allowed) {
-          res.setHeader('Retry-After', String(userOutcome.retryAfterSeconds));
-          return next(
-            new AppError(429, 'RATE_LIMIT_EXCEEDED', 'User rate limit exceeded. Try again shortly.')
-          );
-        }
+        await enforceRateLimitKey({
+          limiter: userLimiter,
+          key: String(req.user.userId),
+          maxPoints: maxPerUser,
+          res,
+          exceededMessage: 'User rate limit exceeded. Try again shortly.',
+        });
       }
-
       return next();
     } catch (err) {
       return next(err);

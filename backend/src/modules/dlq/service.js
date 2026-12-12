@@ -62,14 +62,71 @@ async function executeDlqReplayJob({ record, orgId, config, fetchImpl, session }
 }
 
 /**
+ * @param {{
+ *   orgId: IdLike,
+ *   id: string,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   requestId?: string | null | undefined,
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn
+ * }} params
+ */
+async function replayDlqRecordInTx({
+  orgId,
+  id,
+  actorUserId,
+  actorRole,
+  requestId,
+  config,
+  fetchImpl,
+}) {
+  return withTransaction(async (session) => {
+    const record = await dlqRepository.findByIdAndOrg(id, orgId, session);
+    if (!record) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+    if (record.status === 'REPLAYED') {
+      throw new AppError(409, 'ALREADY_REPLAYED', 'Dead-letter job has already been replayed');
+    }
+
+    await queueRepository.deleteProcessedJobByKey(record.idempotencyKey, session);
+    const replayOutcome = await executeDlqReplayJob({
+      record,
+      orgId,
+      config,
+      fetchImpl,
+      session,
+    });
+    const updated = await dlqRepository.markReplayed({ id, orgId, actorUserId }, session);
+    if (!updated) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+
+    await auditService.record(
+      {
+        orgId,
+        actorUserId,
+        actorRole,
+        action: 'dlq.replay',
+        resource: 'dlq',
+        resourceId: updated._id,
+        details: {
+          jobName: record.jobName,
+          jobId: record.jobId,
+          idempotencyKey: record.idempotencyKey,
+        },
+        requestId,
+      },
+      session
+    );
+    return { record: updated, outcome: replayOutcome };
+  });
+}
+
+/**
  * @param {AppConfig} config
  * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
  */
 export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) {
   return {
-    /**
-     * @param {ListDlqQuery & { orgId: IdLike }} params
-     */
+    /** @param {ListDlqQuery & { orgId: IdLike }} params */
     async list({ orgId, page, limit, status, queueName }) {
       const { items, total } = await dlqRepository.findPaginated({
         orgId,
@@ -81,65 +138,23 @@ export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) 
       return { items, meta: buildPaginationMeta({ page, limit, total }) };
     },
 
-    /**
-     * @param {{ orgId: IdLike, id: string }} params
-     */
+    /** @param {{ orgId: IdLike, id: string }} params */
     async getById({ orgId, id }) {
       const record = await dlqRepository.findByIdAndOrg(id, orgId);
-      if (!record) {
-        throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
-      }
+      if (!record) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
       return record;
     },
 
-    /**
-     * @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: UserRole, requestId?: string | null | undefined }} params
-     */
+    /** @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: UserRole, requestId?: string | null | undefined }} params */
     async replay({ orgId, id, actorUserId, actorRole, requestId }) {
-      return withTransaction(async (session) => {
-        const record = await dlqRepository.findByIdAndOrg(id, orgId, session);
-        if (!record) {
-          throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
-        }
-        if (record.status === 'REPLAYED') {
-          throw new AppError(409, 'ALREADY_REPLAYED', 'Dead-letter job has already been replayed');
-        }
-
-        // Clear any prior idempotency/outbox failure markers for clean replay
-        await queueRepository.deleteProcessedJobByKey(record.idempotencyKey, session);
-
-        const replayOutcome = await executeDlqReplayJob({
-          record,
-          orgId,
-          config,
-          fetchImpl,
-          session,
-        });
-
-        const updated = await dlqRepository.markReplayed({ id, orgId, actorUserId }, session);
-        if (!updated) {
-          throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
-        }
-
-        await auditService.record(
-          {
-            orgId,
-            actorUserId,
-            actorRole,
-            action: 'dlq.replay',
-            resource: 'dlq',
-            resourceId: updated._id,
-            details: {
-              jobName: record.jobName,
-              jobId: record.jobId,
-              idempotencyKey: record.idempotencyKey,
-            },
-            requestId,
-          },
-          session
-        );
-
-        return { record: updated, outcome: replayOutcome };
+      return replayDlqRecordInTx({
+        orgId,
+        id,
+        actorUserId,
+        actorRole,
+        requestId,
+        config,
+        fetchImpl,
       });
     },
   };

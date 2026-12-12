@@ -45,6 +45,33 @@ function extractUploadPayload(req, config) {
   };
 }
 
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleSupplierUpdate(req, res) {
+  const body = getValidated(req, 'body', updateSupplierSchema);
+  const actor = getActorContext(req);
+  const updated = await supplierService.update({
+    ...actor,
+    id: String(req.params.id ?? ''),
+    data: body,
+  });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, updated);
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleSupplierRemove(req, res) {
+  const actor = getActorContext(req);
+  const result = await supplierService.remove({ ...actor, id: String(req.params.id ?? '') });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, result);
+}
+
 /** @param {Pick<AppConfig, 'UPLOAD_DIR'>} config */
 export function createSupplierController(config) {
   return {
@@ -54,10 +81,7 @@ export function createSupplierController(config) {
      */
     async list(req, res) {
       const query = getValidated(req, 'query', listSuppliersQuerySchema);
-      const result = await supplierService.list({
-        orgId: req.user?.orgId ?? '',
-        ...query,
-      });
+      const result = await supplierService.list({ orgId: req.user?.orgId ?? '', ...query });
       return sendSuccess(res, result.items, result.meta);
     },
 
@@ -79,50 +103,19 @@ export function createSupplierController(config) {
      */
     async create(req, res) {
       const body = getValidated(req, 'body', createSupplierSchema);
-      const created = await supplierService.create({
-        ...getActorContext(req),
-        data: body,
-      });
+      const created = await supplierService.create({ ...getActorContext(req), data: body });
       return sendSuccess(res, created, {}, 201);
     },
 
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async update(req, res) {
-      const body = getValidated(req, 'body', updateSupplierSchema);
-      const actor = getActorContext(req);
-      const updated = await supplierService.update({
-        ...actor,
-        id: String(req.params.id ?? ''),
-        data: body,
-      });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
-      return sendSuccess(res, updated);
-    },
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async remove(req, res) {
-      const actor = getActorContext(req);
-      const result = await supplierService.remove({
-        ...actor,
-        id: String(req.params.id ?? ''),
-      });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
-      return sendSuccess(res, result);
-    },
+    update: handleSupplierUpdate,
+    remove: handleSupplierRemove,
 
     /**
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
     async uploadDocument(req, res) {
-      const args = extractUploadPayload(req, config);
-      const result = await supplierService.uploadDocument(args);
+      const result = await supplierService.uploadDocument(extractUploadPayload(req, config));
       return sendSuccess(res, result, {}, 201);
     },
 

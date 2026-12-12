@@ -181,6 +181,42 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
 
 /**
  * @param {{
+ *   orgId: IdLike,
+ *   createdReq: { _id: import('mongoose').Types.ObjectId, reqNumber: string },
+ *   product: { name: string, sku: string, reorderPoint?: number },
+ *   calc: { suggestedQty: number },
+ *   balanceAfter: number,
+ *   metadata: Record<string, unknown>,
+ *   session: MongoSession
+ * }} params
+ */
+async function notifyAutoReorderDraft({
+  orgId,
+  createdReq,
+  product,
+  calc,
+  balanceAfter,
+  metadata,
+  session,
+}) {
+  return notificationRepository.create(
+    {
+      orgId,
+      type: 'low_stock_reorder',
+      severity: 'warning',
+      title: `Low stock reorder draft: ${product.sku}`,
+      message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.`,
+      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager'],
+      entityType: 'requisition',
+      entityId: createdReq._id.toString(),
+      metadata,
+    },
+    session
+  );
+}
+
+/**
+ * @param {{
  *   payload: LowStockEventPayload,
  *   eventKey: string,
  *   config: AppConfig,
@@ -204,7 +240,6 @@ export async function processLowStockReorder({
   const { product, rankedSuppliers } = ctx;
   const bestSupplier = rankedSuppliers[0] ?? null;
   const horizonDays = bestSupplier?.leadTimeDays ?? 14;
-
   const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
     orgId,
     product,
@@ -221,8 +256,6 @@ export async function processLowStockReorder({
     reorderPoint: product.reorderPoint,
     safetyStock: product.safetyStock,
   });
-
-  const lineTotalPaise = calc.suggestedQty * product.unitCostPaise;
   const notes = buildAutoReorderNotes({
     bestSupplier,
     rankedCount: rankedSuppliers.length,
@@ -231,7 +264,6 @@ export async function processLowStockReorder({
     horizonDays,
     calc,
   });
-
   const createdReq = await persistReorderDraft({
     orgId,
     warehouseId: ctx.warehouseId,
@@ -239,12 +271,11 @@ export async function processLowStockReorder({
     product,
     eventKey,
     calc,
-    lineTotalPaise,
+    lineTotalPaise: calc.suggestedQty * product.unitCostPaise,
     notes,
     forecastSource,
     session,
   });
-
   const metadata = buildReorderMetadata({
     createdReq,
     product,
@@ -254,21 +285,15 @@ export async function processLowStockReorder({
     calc,
     rankedSuppliers,
   });
-
-  const notification = await notificationRepository.create(
-    {
-      orgId,
-      type: 'low_stock_reorder',
-      severity: 'warning',
-      title: `Low stock reorder draft: ${product.sku}`,
-      message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.`,
-      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager'],
-      entityType: 'requisition',
-      entityId: createdReq._id.toString(),
-      metadata,
-    },
-    session
-  );
+  const notification = await notifyAutoReorderDraft({
+    orgId,
+    createdReq,
+    product,
+    calc,
+    balanceAfter,
+    metadata,
+    session,
+  });
 
   return {
     deduplicated: false,

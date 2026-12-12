@@ -74,49 +74,25 @@ function resolveRateLimits(config, overrides) {
 }
 
 /**
- * @param {CreateAppOptions} options
- * @returns {import('express').Express}
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, logger: LoggerLike }} params
  */
-export function createApp(options) {
-  const {
-    config,
-    checkReady = checkDbReady,
-    logger: providedLogger,
-    redisClient = null,
-    fetchImpl,
-    onOutboxEvents = null,
-  } = options;
-  const limits = resolveRateLimits(config, options);
-  const { authRateLimitMax, apiRateLimitPerIp, apiRateLimitPerUser, apiRateLimitWindowSeconds } =
-    limits;
-  const logger = providedLogger || createLogger(config.LOG_LEVEL);
-  const app = express();
-  app.locals.onOutboxEvents = onOutboxEvents;
-  app.locals.redisClient = redisClient;
-
-  const rateLimiter = createRedisRateLimiter({
-    redisClient,
-    prefix: 'api_rl',
-    windowSeconds: apiRateLimitWindowSeconds,
-    maxPerIp: apiRateLimitPerIp,
-    maxPerUser: apiRateLimitPerUser,
-  });
-  app.locals.userRateLimiter = rateLimiter;
-
+function registerCoreMiddleware(app, { config, logger }) {
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.use(
-    cors({
-      origin: config.CORS_ORIGIN,
-      credentials: true,
-    })
-  );
+  app.use(cors({ origin: config.CORS_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use(requestIdMiddleware);
   app.use(httpMetricsMiddleware);
   app.use(createRequestLogger(logger));
+}
 
+/**
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>> }} params
+ */
+function registerInfraRoutes(app, { config, checkReady }) {
   app.get(
     '/metrics',
     async (
@@ -135,13 +111,9 @@ export function createApp(options) {
       return res.end(await metricsRegistry.metrics());
     }
   );
-
-  app.use('/api/v1', rateLimiter);
-
-  app.get('/health', (_req, /** @type {ExpressResponse} */ res) => {
-    return sendSuccess(res, { status: 'ok' });
-  });
-
+  app.get('/health', (_req, /** @type {ExpressResponse} */ res) =>
+    sendSuccess(res, { status: 'ok' })
+  );
   app.get(
     '/ready',
     async (_req, /** @type {ExpressResponse} */ res, /** @type {ExpressNextFunction} */ next) => {
@@ -153,7 +125,13 @@ export function createApp(options) {
       }
     }
   );
+}
 
+/**
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, fetchImpl: FetchFn | undefined, authRateLimitMax: number }} params
+ */
+function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax }) {
   app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
   app.use('/api/v1/rbac', createRbacRouter(config));
   app.use('/api/v1/audit', createAuditRouter(config));
@@ -169,12 +147,41 @@ export function createApp(options) {
   app.use('/api/v1/anomalies', createAnomaliesRouter(config));
   app.use('/api/v1/analytics', createAnalyticsRouter(config));
   app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl }));
+}
 
-  app.use((_req, _res, next) => {
-    next(new NotFoundError('Route not found'));
+/**
+ * @param {CreateAppOptions} options
+ * @returns {import('express').Express}
+ */
+export function createApp(options) {
+  const {
+    config,
+    checkReady = checkDbReady,
+    logger: providedLogger,
+    redisClient = null,
+    fetchImpl,
+    onOutboxEvents = null,
+  } = options;
+  const limits = resolveRateLimits(config, options);
+  const logger = providedLogger || createLogger(config.LOG_LEVEL);
+  const app = express();
+  app.locals.onOutboxEvents = onOutboxEvents;
+  app.locals.redisClient = redisClient;
+
+  const rateLimiter = createRedisRateLimiter({
+    redisClient,
+    prefix: 'api_rl',
+    windowSeconds: limits.apiRateLimitWindowSeconds,
+    maxPerIp: limits.apiRateLimitPerIp,
+    maxPerUser: limits.apiRateLimitPerUser,
   });
+  app.locals.userRateLimiter = rateLimiter;
 
+  registerCoreMiddleware(app, { config, logger });
+  registerInfraRoutes(app, { config, checkReady });
+  app.use('/api/v1', rateLimiter);
+  registerApiRoutes(app, { config, fetchImpl, authRateLimitMax: limits.authRateLimitMax });
+  app.use((_req, _res, next) => next(new NotFoundError('Route not found')));
   app.use(createErrorHandler(logger));
-
   return app;
 }

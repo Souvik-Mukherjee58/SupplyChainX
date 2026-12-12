@@ -16,9 +16,11 @@ import { createApp } from './app.js';
 const config = loadRuntimeConfig();
 const logger = createLogger(config.LOG_LEVEL);
 
-async function start() {
-  await connectDb(config.MONGO_URI);
-
+/**
+ * Connect Redis client and initialize BullMQ queues gracefully if Redis is available.
+ * @param {string} redisUrl
+ */
+async function connectInfraClients(redisUrl) {
   /** @type {RedisClientLike | null} */
   let redisClient = null;
   /** @type {WorkflowQueueLike | null} */
@@ -26,21 +28,26 @@ async function start() {
   /** @type {(() => Promise<void>) | null} */
   let closeQueues = null;
   try {
-    redisClient = await createRedisClient(config.REDIS_URL, logger);
-    const queues = createQueues(config.REDIS_URL);
+    redisClient = await createRedisClient(redisUrl, logger);
+    const queues = createQueues(redisUrl);
     workflowsQueue = queues.workflowsQueue;
     closeQueues = queues.close;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     logger.warn({ err: msg }, 'Redis initial connect failed; /ready will report degraded');
   }
+  return { redisClient, workflowsQueue, closeQueues };
+}
 
-  const checkReady = async () => {
-    const dbChecks = await checkDbReady();
-    const redis = await checkRedisReady(redisClient);
-    const ml = await checkMlReady(config.ML_SERVICE_URL, globalThis.fetch, 1500);
-    return { ...dbChecks, redis, ml };
-  };
+async function start() {
+  await connectDb(config.MONGO_URI);
+  const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(config.REDIS_URL);
+
+  const checkReady = async () => ({
+    ...(await checkDbReady()),
+    redis: await checkRedisReady(redisClient),
+    ml: await checkMlReady(config.ML_SERVICE_URL, globalThis.fetch, 1500),
+  });
 
   const app = createApp({ config, checkReady, logger, redisClient });
   app.locals.workflowsQueue = workflowsQueue;

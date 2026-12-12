@@ -9,15 +9,12 @@ import { observeJobDuration } from './observability/metrics.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
 import { queueRepository } from './queues/repository.js';
 import { dispatchOutboxEvents, executeIdempotently, recordDeadLetter } from './queues/processor.js';
-import { publishOrgNotification } from './realtime/socket.js';
-import { createGracefulShutdown } from './utils/gracefulShutdown.js';
-import { processAnomalyCheck } from './workflows/anomalyWorkflow.js';
 import {
-  extractOutcomeNotification,
-  toAnomalyCheckEventPayload,
-  toLowStockEventPayload,
-} from './workflows/eventPayloads.js';
-import { processLowStockReorder } from './workflows/reorderWorkflow.js';
+  createWorkflowHandlers,
+  extractJobRequestId,
+  resolveWorkerJobKey,
+} from './queues/workerHandlers.js';
+import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 
 /** @typedef {import('./types/common.js').AppConfig} AppConfig */
 /** @typedef {import('./types/common.js').FetchFn} FetchFn */
@@ -29,99 +26,7 @@ import { processLowStockReorder } from './workflows/reorderWorkflow.js';
 /** @typedef {import('bullmq').Job<WorkflowJobData>} WorkflowJob */
 /** @typedef {(job: WorkflowJob, session: MongoSession) => Promise<unknown>} WorkflowHandlerFn */
 
-/**
- * @param {RedisClientLike | null} redisPublisher
- * @param {object} outcome
- */
-async function publishNotificationIfNew(redisPublisher, outcome) {
-  if ('deduplicated' in outcome && outcome.deduplicated) return;
-  const target = extractOutcomeNotification(outcome);
-  if (target && redisPublisher) {
-    await publishOrgNotification(
-      redisPublisher,
-      target.orgId,
-      'notification:created',
-      target.notification
-    );
-  }
-}
-
-/**
- * @param {WorkflowJob} job
- * @returns {string | null}
- */
-function extractRequestId(job) {
-  const payload = /** @type {{ requestId?: string | null }} */ (job.data?.payload ?? {});
-  return job.data?.requestId || payload.requestId || null;
-}
-
-/**
- * @param {WorkflowJob} job
- * @returns {string}
- */
-function extractEventKey(job) {
-  return job.data?.eventKey || job.data?.idempotencyKey || String(job.id ?? '');
-}
-
-/**
- * @param {{
- *   config: AppConfig,
- *   logger?: LoggerLike | null | undefined,
- *   fetchImpl?: FetchFn,
- *   redisPublisher?: RedisClientLike | null | undefined
- * }} params
- * @returns {Record<string, WorkflowHandlerFn>}
- */
-export function createWorkflowHandlers({
-  config,
-  logger = null,
-  fetchImpl = globalThis.fetch,
-  redisPublisher = null,
-}) {
-  return {
-    'inventory.low_stock': async (job, session) => {
-      const requestId = extractRequestId(job);
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing low-stock workflow');
-      const outcome = await processLowStockReorder({
-        payload: toLowStockEventPayload(job.data?.payload || job.data),
-        eventKey: extractEventKey(job),
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
-    'inventory.anomaly_check': async (job, session) => {
-      const requestId = extractRequestId(job);
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing anomaly workflow');
-      const outcome = await processAnomalyCheck({
-        payload: toAnomalyCheckEventPayload(job.data?.payload || job.data),
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
-    'test.echo': async (job) => {
-      return { echoed: job.data?.payload ?? null };
-    },
-    'test.fail_always': async () => {
-      throw new Error('Intentional terminal worker test failure');
-    },
-  };
-}
-
-/**
- * @param {WorkflowJob} job
- * @returns {string}
- */
-function resolveJobKey(job) {
-  return job.data?.eventKey || job.data?.idempotencyKey || `${job.name}:${String(job.id ?? '')}`;
-}
+export { createWorkflowHandlers };
 
 /**
  * @param {{
@@ -143,7 +48,7 @@ async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterComm
       orgId: job.data?.orgId || null,
       queueName: QUEUE_NAMES.WORKFLOWS,
       jobId: job.id,
-      idempotencyKey: resolveJobKey(job),
+      idempotencyKey: resolveWorkerJobKey(job),
       onBeforeCommitHook: onBeforeCommitHook ? (ctx) => onBeforeCommitHook({ job, ...ctx }) : null,
       onAfterCommitHook: onAfterCommitHook ? (ctx) => onAfterCommitHook({ job, ...ctx }) : null,
       handler: async (session) => {
@@ -184,7 +89,7 @@ async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
     queueName: QUEUE_NAMES.WORKFLOWS,
     jobName: job.name,
     jobId: job.id,
-    idempotencyKey: resolveJobKey(job),
+    idempotencyKey: resolveWorkerJobKey(job),
     payload: data,
     attemptsMade: job.attemptsMade,
     errorMessage: err.message,
@@ -206,7 +111,7 @@ async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
   const maxAttempts = job.opts?.attempts ?? 1;
   logger?.warn(
     {
-      requestId: extractRequestId(job),
+      requestId: extractJobRequestId(job),
       jobId: job.id,
       name: job.name,
       attemptsMade: job.attemptsMade,

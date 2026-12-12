@@ -18,6 +18,43 @@ import { shipmentService } from './service.js';
 
 /**
  * @param {AppConfig} config
+ * @param {FetchFn} fetchImpl
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handlePredictDelay(config, fetchImpl, req, res) {
+  const body = getValidated(req, 'body', predictDelayBodySchema);
+  const prediction = await shipmentService.predictDeliveryDelay({
+    ...getActorContext(req),
+    id: String(req.params.id ?? ''),
+    config,
+    fetchImpl,
+    io: req.app?.locals?.io || null,
+    weatherRiskScore: body.weatherRiskScore,
+    isPeakSeason: body.isPeakSeason ?? null,
+  });
+  return sendSuccess(res, prediction);
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentTrack(req, res) {
+  const body = getValidated(req, 'body', trackShipmentSchema);
+  const actor = getActorContext(req);
+  const updated = await shipmentService.syncTracking({
+    ...actor,
+    id: String(req.params.id ?? ''),
+    data: body,
+    io: req.app?.locals?.io || null,
+  });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, updated);
+}
+
+/**
+ * @param {AppConfig} config
  * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
  */
 export function createShipmentController(config, { fetchImpl = globalThis.fetch } = {}) {
@@ -28,10 +65,7 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
      */
     async list(req, res) {
       const query = getValidated(req, 'query', listShipmentsQuerySchema);
-      const result = await shipmentService.list({
-        orgId: req.user?.orgId ?? '',
-        ...query,
-      });
+      const result = await shipmentService.list({ orgId: req.user?.orgId ?? '', ...query });
       return sendSuccess(res, result.items, result.meta);
     },
 
@@ -65,37 +99,13 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
-    async track(req, res) {
-      const body = getValidated(req, 'body', trackShipmentSchema);
-      const actor = getActorContext(req);
-      const updated = await shipmentService.syncTracking({
-        ...actor,
-        id: String(req.params.id ?? ''),
-        data: body,
-        io: req.app?.locals?.io || null,
-      });
-      await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
-      return sendSuccess(res, updated);
-    },
+    track: handleShipmentTrack,
 
     /**
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
-    async predictDelay(req, res) {
-      const body = getValidated(req, 'body', predictDelayBodySchema);
-      const actor = getActorContext(req);
-      const prediction = await shipmentService.predictDeliveryDelay({
-        ...actor,
-        id: String(req.params.id ?? ''),
-        config,
-        fetchImpl,
-        io: req.app?.locals?.io || null,
-        weatherRiskScore: body.weatherRiskScore,
-        isPeakSeason: body.isPeakSeason ?? null,
-      });
-      return sendSuccess(res, prediction);
-    },
+    predictDelay: (req, res) => handlePredictDelay(config, fetchImpl, req, res),
 
     /**
      * @param {AuthenticatedRequest} req

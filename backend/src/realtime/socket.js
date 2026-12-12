@@ -28,6 +28,72 @@ export function extractSocketToken(socket) {
 }
 
 /**
+ * @param {import('socket.io').Socket} socket
+ * @param {string} secret
+ */
+function authenticateSocketHandshake(socket, secret) {
+  const token = extractSocketToken(socket);
+  if (!token) {
+    throw new Error('UNAUTHORIZED');
+  }
+  try {
+    const payload = jwt.verify(token, secret);
+    if (!payload || typeof payload === 'string') {
+      throw new Error('UNAUTHORIZED');
+    }
+    return {
+      userId: String(payload.sub ?? ''),
+      orgId: String(payload.orgId ?? ''),
+      role: String(payload.role ?? ''),
+      email: String(payload.email ?? ''),
+    };
+  } catch {
+    throw new Error('UNAUTHORIZED');
+  }
+}
+
+/**
+ * @param {import('socket.io').Socket} socket
+ * @param {LoggerLike | null} logger
+ */
+async function handleSocketConnection(socket, logger) {
+  const { orgId, userId } = socket.data.user;
+  await socket.join(`org:${orgId}`);
+  logger?.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined org room');
+
+  const since = socket.handshake.auth?.since;
+  if (since) {
+    try {
+      const missed = await notificationRepository.findSince({ orgId, since });
+      socket.emit('notifications:synced', { notifications: missed });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      logger?.warn({ err: msg }, 'Socket reconnect catchup failed');
+    }
+  }
+
+  socket.on(
+    'notifications:sync',
+    async (
+      /** @type {{ since?: string | null | undefined }} */ data = {},
+      /** @type {((res: { success: boolean, count?: number, error?: string }) => void) | undefined} */ ack
+    ) => {
+      try {
+        const missed = await notificationRepository.findSince({
+          orgId,
+          since: data?.since || null,
+        });
+        socket.emit('notifications:synced', { notifications: missed });
+        if (typeof ack === 'function') ack({ success: true, count: missed.length });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (typeof ack === 'function') ack({ success: false, error: msg });
+      }
+    }
+  );
+}
+
+/**
  * @param {import('node:http').Server} httpServer
  * @param {AppConfig} config
  * @param {LoggerLike | null} [logger]
@@ -35,78 +101,19 @@ export function extractSocketToken(socket) {
  */
 export function attachSocketServer(httpServer, config, logger = null) {
   const io = new SocketIOServer(httpServer, {
-    cors: {
-      origin: config.CORS_ORIGIN,
-      credentials: true,
-    },
+    cors: { origin: config.CORS_ORIGIN, credentials: true },
   });
 
   io.use((socket, next) => {
-    const token = extractSocketToken(socket);
-    if (!token) {
-      return next(new Error('UNAUTHORIZED'));
-    }
     try {
-      const payload = jwt.verify(token, config.JWT_ACCESS_SECRET);
-      if (!payload || typeof payload === 'string') {
-        return next(new Error('UNAUTHORIZED'));
-      }
-      socket.data.user = {
-        userId: String(payload.sub ?? ''),
-        orgId: String(payload.orgId ?? ''),
-        role: String(payload.role ?? ''),
-        email: String(payload.email ?? ''),
-      };
+      socket.data.user = authenticateSocketHandshake(socket, config.JWT_ACCESS_SECRET);
       return next();
-    } catch {
-      return next(new Error('UNAUTHORIZED'));
+    } catch (err) {
+      return next(err instanceof Error ? err : new Error('UNAUTHORIZED'));
     }
   });
 
-  io.on('connection', async (socket) => {
-    const { orgId, userId } = socket.data.user;
-    await socket.join(`org:${orgId}`);
-
-    if (logger) {
-      logger.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined org room');
-    }
-
-    const since = socket.handshake.auth?.since;
-    if (since) {
-      try {
-        const missed = await notificationRepository.findSince({ orgId, since });
-        socket.emit('notifications:synced', { notifications: missed });
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (logger) logger.warn({ err: msg }, 'Socket reconnect catchup failed');
-      }
-    }
-
-    socket.on(
-      'notifications:sync',
-      async (
-        /** @type {{ since?: string | null | undefined }} */ data = {},
-        /** @type {((res: { success: boolean, count?: number, error?: string }) => void) | undefined} */ ack
-      ) => {
-        try {
-          const missed = await notificationRepository.findSince({
-            orgId,
-            since: data?.since || null,
-          });
-          socket.emit('notifications:synced', { notifications: missed });
-          if (typeof ack === 'function') {
-            ack({ success: true, count: missed.length });
-          }
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err);
-          if (typeof ack === 'function') {
-            ack({ success: false, error: msg });
-          }
-        }
-      }
-    );
-  });
-
+  io.on('connection', (socket) => handleSocketConnection(socket, logger));
   return io;
 }
 

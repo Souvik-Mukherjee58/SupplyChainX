@@ -39,6 +39,73 @@ function clearRefreshCookie(res, config) {
   });
 }
 
+/** @typedef {ReturnType<typeof createAuthService>} AuthService */
+
+/**
+ * @param {AuthService} authService
+ * @param {AppConfig} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAuthRegister(authService, config, req, res) {
+  const body = getValidated(req, 'body', registerSchema);
+  const result = await authService.register({ ...body, requestId: getRequestId(req) });
+  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
+  return sendSuccess(
+    res,
+    {
+      accessToken: result.accessToken,
+      user: result.user,
+      organization: result.organization,
+      permissions: result.permissions,
+    },
+    {},
+    201
+  );
+}
+
+/**
+ * @param {AuthService} authService
+ * @param {AppConfig} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAuthRefresh(authService, config, req, res) {
+  const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
+  const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
+  try {
+    const result = await authService.refresh({ rawRefreshToken });
+    setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
+    return sendSuccess(res, { accessToken: result.accessToken });
+  } catch (err) {
+    clearRefreshCookie(res, config);
+    throw err;
+  }
+}
+
+/**
+ * @param {AuthService} authService
+ * @param {AppConfig} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAcceptInvite(authService, config, req, res) {
+  const body = getValidated(req, 'body', acceptInviteSchema);
+  const result = await authService.acceptInvite({ ...body, requestId: getRequestId(req) });
+  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
+  return sendSuccess(
+    res,
+    {
+      accessToken: result.accessToken,
+      user: result.user,
+      organization: result.organization,
+      permissions: result.permissions,
+    },
+    {},
+    201
+  );
+}
+
 /** @param {AppConfig} config */
 export function createAuthController(config) {
   const authService = createAuthService(config);
@@ -48,25 +115,7 @@ export function createAuthController(config) {
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
-    async register(req, res) {
-      const body = getValidated(req, 'body', registerSchema);
-      const result = await authService.register({
-        ...body,
-        requestId: getRequestId(req),
-      });
-      setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-      return sendSuccess(
-        res,
-        {
-          accessToken: result.accessToken,
-          user: result.user,
-          organization: result.organization,
-          permissions: result.permissions,
-        },
-        {},
-        201
-      );
-    },
+    register: (req, res) => handleAuthRegister(authService, config, req, res),
 
     /**
      * @param {AuthenticatedRequest} req
@@ -88,18 +137,7 @@ export function createAuthController(config) {
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
-    async refresh(req, res) {
-      const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
-      const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
-      try {
-        const result = await authService.refresh({ rawRefreshToken });
-        setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-        return sendSuccess(res, { accessToken: result.accessToken });
-      } catch (err) {
-        clearRefreshCookie(res, config);
-        throw err;
-      }
-    },
+    refresh: (req, res) => handleAuthRefresh(authService, config, req, res),
 
     /**
      * @param {AuthenticatedRequest} req
@@ -117,25 +155,7 @@ export function createAuthController(config) {
      * @param {AuthenticatedRequest} req
      * @param {ExpressResponse} res
      */
-    async acceptInvite(req, res) {
-      const body = getValidated(req, 'body', acceptInviteSchema);
-      const result = await authService.acceptInvite({
-        ...body,
-        requestId: getRequestId(req),
-      });
-      setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-      return sendSuccess(
-        res,
-        {
-          accessToken: result.accessToken,
-          user: result.user,
-          organization: result.organization,
-          permissions: result.permissions,
-        },
-        {},
-        201
-      );
-    },
+    acceptInvite: (req, res) => handleAcceptInvite(authService, config, req, res),
 
     /**
      * @param {AuthenticatedRequest} req
