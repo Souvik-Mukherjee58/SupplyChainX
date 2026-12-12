@@ -39,4 +39,3 @@ Using `grafana/k6` (`loadtests/smoke.js` and `loadtests/load.js`), MongoDB `.exp
 
 - **Positive**: 5x–8x system-wide RPS increase on identical hardware, eliminating V8 GC/populate stalls and keeping `0.00%` error rate up to 90 VUs.
 - **Trade-off**: `workers` executing background PO/supplier changes rely on the 15s TTL if a mutation skips an API controller (acceptable bounded eventual consistency for overview metrics, zero staleness on all interactive UI writes).
-
