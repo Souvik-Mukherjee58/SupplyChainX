@@ -23,6 +23,11 @@ export const PERMISSIONS = {
     purchase_orders: ['read', 'create', 'receive', 'close'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read', 'create', 'update'],
+    analytics: ['read'],
+    anomalies: ['read', 'acknowledge'],
+    dlq: ['read', 'replay'],
   },
   supply_chain_manager: {
     org: ['read'],
@@ -36,6 +41,11 @@ export const PERMISSIONS = {
     purchase_orders: ['read', 'create', 'receive', 'close'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read', 'create', 'update'],
+    analytics: ['read'],
+    anomalies: ['read', 'acknowledge'],
+    dlq: ['read', 'replay'],
   },
   procurement_manager: {
     warehouses: ['read'],
@@ -46,6 +56,10 @@ export const PERMISSIONS = {
     purchase_orders: ['read', 'create', 'close'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read', 'create', 'update'],
+    analytics: ['read'],
+    anomalies: ['read'],
   },
   inventory_manager: {
     warehouses: ['read'],
@@ -56,6 +70,10 @@ export const PERMISSIONS = {
     purchase_orders: ['read'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read'],
+    analytics: ['read'],
+    anomalies: ['read', 'acknowledge'],
   },
   warehouse_manager: {
     warehouses: ['read', 'create', 'update'],
@@ -66,6 +84,10 @@ export const PERMISSIONS = {
     purchase_orders: ['read', 'receive'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read', 'create', 'update'],
+    analytics: ['read'],
+    anomalies: ['read'],
   },
   analyst: {
     audit: ['read'],
@@ -77,6 +99,10 @@ export const PERMISSIONS = {
     purchase_orders: ['read'],
     dashboard: ['read'],
     forecasts: ['read'],
+    notifications: ['read', 'update'],
+    shipments: ['read'],
+    analytics: ['read'],
+    anomalies: ['read'],
   },
 };
 
