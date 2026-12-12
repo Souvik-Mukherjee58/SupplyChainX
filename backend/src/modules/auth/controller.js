@@ -106,67 +106,67 @@ async function handleAcceptInvite(authService, config, req, res) {
   );
 }
 
+/**
+ * @param {ReturnType<typeof createAuthService>} authService
+ * @param {AppConfig} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAuthLogin(authService, config, req, res) {
+  const body = getValidated(req, 'body', loginSchema);
+  const result = await authService.login(body);
+  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
+  return sendSuccess(res, {
+    accessToken: result.accessToken,
+    user: result.user,
+    organization: result.organization,
+    permissions: result.permissions,
+  });
+}
+
+/**
+ * @param {ReturnType<typeof createAuthService>} authService
+ * @param {AppConfig} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAuthLogout(authService, config, req, res) {
+  const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
+  const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
+  await authService.logout({ rawRefreshToken });
+  clearRefreshCookie(res, config);
+  return sendSuccess(res, { loggedOut: true });
+}
+
+/**
+ * @param {ReturnType<typeof createAuthService>} authService
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleAuthMe(authService, req, res) {
+  const result = await authService.getMe({
+    userId: req.user?.userId ?? '',
+    orgId: req.user?.orgId ?? '',
+  });
+  return sendSuccess(res, result);
+}
+
 /** @param {AppConfig} config */
 export function createAuthController(config) {
   const authService = createAuthService(config);
 
   return {
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    register: (req, res) => handleAuthRegister(authService, config, req, res),
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async login(req, res) {
-      const body = getValidated(req, 'body', loginSchema);
-      const result = await authService.login(body);
-      setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-      return sendSuccess(res, {
-        accessToken: result.accessToken,
-        user: result.user,
-        organization: result.organization,
-        permissions: result.permissions,
-      });
-    },
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    refresh: (req, res) => handleAuthRefresh(authService, config, req, res),
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async logout(req, res) {
-      const rawCookie = req.cookies?.[REFRESH_COOKIE_NAME];
-      const rawRefreshToken = typeof rawCookie === 'string' ? rawCookie : undefined;
-      await authService.logout({ rawRefreshToken });
-      clearRefreshCookie(res, config);
-      return sendSuccess(res, { loggedOut: true });
-    },
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    acceptInvite: (req, res) => handleAcceptInvite(authService, config, req, res),
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async me(req, res) {
-      const result = await authService.getMe({
-        userId: req.user?.userId ?? '',
-        orgId: req.user?.orgId ?? '',
-      });
-      return sendSuccess(res, result);
-    },
+    register: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAuthRegister(authService, config, req, res),
+    login: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAuthLogin(authService, config, req, res),
+    refresh: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAuthRefresh(authService, config, req, res),
+    logout: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAuthLogout(authService, config, req, res),
+    acceptInvite: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAcceptInvite(authService, config, req, res),
+    me: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handleAuthMe(authService, req, res),
   };
 }

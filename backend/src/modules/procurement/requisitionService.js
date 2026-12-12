@@ -1,26 +1,18 @@
 // @ts-check
-import crypto from 'node:crypto';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
-import { productRepository } from '../products/repository.js';
-import { warehouseRepository } from '../warehouses/repository.js';
-import { supplierRepository } from '../suppliers/repository.js';
 import { canTransitionRequisition } from './schema.js';
 import { procurementRepository } from './repository.js';
+import { genProcurementCode, resolveRequisitionRefsAndItems } from './requisitionHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').CreateRequisitionInput} CreateRequisitionInput */
 /** @typedef {import('../../types/requests.js').ListRequisitionsQuery} ListRequisitionsQuery */
 
-/** @param {string} prefix */
-export function genProcurementCode(prefix) {
-  const ts = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const rnd = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `${prefix}-${ts}-${rnd}`;
-}
+export { genProcurementCode };
 
 export const requisitionService = {
   /** @param {ListRequisitionsQuery & { orgId: IdLike }} params */
@@ -52,32 +44,11 @@ export const requisitionService = {
    */
   async createRequisition({ orgId, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
-      const warehouse = await warehouseRepository.findByIdAndOrg(data.warehouseId, orgId, session);
-      if (!warehouse) throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
-
-      if (data.supplierId) {
-        const supplier = await supplierRepository.findByIdAndOrg(data.supplierId, orgId, session);
-        if (!supplier) throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
-      }
-
-      const resolvedItems = [];
-      let totalAmountPaise = 0;
-
-      for (const item of data.items) {
-        const product = await productRepository.findByIdAndOrg(item.productId, orgId, session);
-        if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');
-        const unitCostPaise = item.unitCostPaise ?? product.unitCostPaise;
-        const lineTotalPaise = item.quantity * unitCostPaise;
-        totalAmountPaise += lineTotalPaise;
-        resolvedItems.push({
-          productId: product._id,
-          sku: product.sku,
-          name: product.name,
-          quantity: item.quantity,
-          unitCostPaise,
-          lineTotalPaise,
-        });
-      }
+      const { warehouse, resolvedItems, totalAmountPaise } = await resolveRequisitionRefsAndItems({
+        orgId,
+        data,
+        session,
+      });
 
       const status = data.submit ? 'SUBMITTED' : 'DRAFT';
       const created = await procurementRepository.createRequisition(
@@ -109,7 +80,6 @@ export const requisitionService = {
         },
         session
       );
-
       return created;
     });
   },

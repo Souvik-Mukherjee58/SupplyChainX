@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Invite } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -27,7 +28,7 @@ export const rbacRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number }} params
    */
   async findPendingInvitesByOrg({ orgId, page, limit }) {
-    const filter = { orgId, acceptedAt: null };
+    const filter = scopedOrgFilter(orgId, { acceptedAt: null });
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
       Invite.find(filter)

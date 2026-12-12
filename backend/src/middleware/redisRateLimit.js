@@ -86,6 +86,41 @@ async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessa
 
 /**
  * @param {{
+ *   syncLimiters: () => { ipLimiter: RateLimiterMemory | RateLimiterRedis, userLimiter: RateLimiterMemory | RateLimiterRedis },
+ *   maxPerIp: number,
+ *   maxPerUser: number
+ * }} params
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
+ */
+function buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser }) {
+  return async (req, res, next) => {
+    const { ipLimiter, userLimiter } = syncLimiters();
+    try {
+      await enforceRateLimitKey({
+        limiter: ipLimiter,
+        key: req.ip || 'unknown',
+        maxPoints: maxPerIp,
+        res,
+        exceededMessage: 'IP rate limit exceeded. Try again shortly.',
+      });
+      if (req.user?.userId) {
+        await enforceRateLimitKey({
+          limiter: userLimiter,
+          key: String(req.user.userId),
+          maxPoints: maxPerUser,
+          res,
+          exceededMessage: 'User rate limit exceeded. Try again shortly.',
+        });
+      }
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  };
+}
+
+/**
+ * @param {{
  *   redisClient?: RedisClientLike | null | undefined,
  *   prefix?: string,
  *   windowSeconds?: number,
@@ -117,44 +152,23 @@ export function createRedisRateLimiter({
 
   const syncLimiters = () => {
     const isNowReady = Boolean(redisClient && redisClient.status === 'ready');
-    if (isNowReady === activeRedis) return;
-    activeRedis = isNowReady;
-    ipLimiter = createLimiter({
-      redisClient,
-      keyPrefix: `${prefix}:ip`,
-      points: maxPerIp,
-      duration: windowSeconds,
-    });
-    userLimiter = createLimiter({
-      redisClient,
-      keyPrefix: `${prefix}:user`,
-      points: maxPerUser,
-      duration: windowSeconds,
-    });
+    if (isNowReady !== activeRedis) {
+      activeRedis = isNowReady;
+      ipLimiter = createLimiter({
+        redisClient,
+        keyPrefix: `${prefix}:ip`,
+        points: maxPerIp,
+        duration: windowSeconds,
+      });
+      userLimiter = createLimiter({
+        redisClient,
+        keyPrefix: `${prefix}:user`,
+        points: maxPerUser,
+        duration: windowSeconds,
+      });
+    }
+    return { ipLimiter, userLimiter };
   };
 
-  return async (req, res, next) => {
-    syncLimiters();
-    try {
-      await enforceRateLimitKey({
-        limiter: ipLimiter,
-        key: req.ip || 'unknown',
-        maxPoints: maxPerIp,
-        res,
-        exceededMessage: 'IP rate limit exceeded. Try again shortly.',
-      });
-      if (req.user?.userId) {
-        await enforceRateLimitKey({
-          limiter: userLimiter,
-          key: String(req.user.userId),
-          maxPoints: maxPerUser,
-          res,
-          exceededMessage: 'User rate limit exceeded. Try again shortly.',
-        });
-      }
-      return next();
-    } catch (err) {
-      return next(err);
-    }
-  };
+  return buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser });
 }

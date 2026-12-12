@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Organization, RefreshToken, User } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -43,20 +44,21 @@ export const authRepository = {
    * @param {IdLike} orgId
    */
   async findUserByIdAndOrg(userId, orgId) {
-    return User.findOne({ _id: userId, orgId }).select('-passwordHash').lean();
+    return User.findOne(scopedByIdFilter(userId, orgId)).select('-passwordHash').lean();
   },
 
   /** @param {{ orgId: IdLike, page: number, limit: number }} params */
   async listUsersByOrg({ orgId, page, limit }) {
     const skip = (page - 1) * limit;
+    const filter = scopedOrgFilter(orgId);
     const [items, total] = await Promise.all([
-      User.find({ orgId })
+      User.find(filter)
         .select('-passwordHash')
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .lean(),
-      User.countDocuments({ orgId }),
+      User.countDocuments(filter),
     ]);
     return { items, total };
   },
@@ -67,7 +69,7 @@ export const authRepository = {
    */
   async updateUserRoleByOrg({ userId, orgId, role }, session = null) {
     return User.findOneAndUpdate(
-      { _id: userId, orgId },
+      scopedByIdFilter(userId, orgId),
       { $set: { role } },
       { returnDocument: 'after', ...(session ? { session } : {}) }
     )

@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Notification } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -26,17 +27,17 @@ export const notificationRepository = {
    * }} params
    */
   async findPaginated({ orgId, page, limit, unreadOnly, type, since }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (unreadOnly) filter.isRead = false;
-    if (type) filter.type = type;
-    if (since) filter.createdAt = { $gt: since };
+    const filter = scopedOrgFilter(orgId, {
+      ...(unreadOnly ? { isRead: false } : {}),
+      ...(type ? { type } : {}),
+      ...(since ? { createdAt: { $gt: since } } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total, unreadCount] = await Promise.all([
       Notification.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
       Notification.countDocuments(filter),
-      Notification.countDocuments({ orgId, isRead: false }),
+      Notification.countDocuments(scopedOrgFilter(orgId, { isRead: false })),
     ]);
 
     return { items, total, unreadCount };
@@ -46,11 +47,7 @@ export const notificationRepository = {
    * @param {{ orgId: IdLike, since?: Date | string | null | undefined, limit?: number }} params
    */
   async findSince({ orgId, since, limit = 50 }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (since) {
-      filter.createdAt = { $gt: new Date(since) };
-    }
+    const filter = scopedOrgFilter(orgId, since ? { createdAt: { $gt: new Date(since) } } : {});
     return Notification.find(filter).sort({ createdAt: -1 }).limit(limit).lean();
   },
 
@@ -62,7 +59,7 @@ export const notificationRepository = {
    */
   async markReadByIdAndOrg(id, orgId, userId, session = null) {
     return Notification.findOneAndUpdate(
-      { _id: id, orgId },
+      scopedByIdFilter(id, orgId),
       {
         $set: {
           isRead: true,
@@ -81,7 +78,7 @@ export const notificationRepository = {
    */
   async markAllReadByOrg(orgId, userId, session = null) {
     const result = await Notification.updateMany(
-      { orgId, isRead: false },
+      scopedOrgFilter(orgId, { isRead: false }),
       {
         $set: {
           isRead: true,

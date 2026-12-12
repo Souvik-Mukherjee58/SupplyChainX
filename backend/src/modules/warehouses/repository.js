@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Warehouse } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -22,22 +23,25 @@ export const warehouseRepository = {
    * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
-    return Warehouse.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return Warehouse.findOne(scopedByIdFilter(id, orgId), null, session ? { session } : {}).lean();
   },
 
   /**
    * @param {{ orgId: IdLike, page: number, limit: number, search?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, search }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (search) {
-      filter.$or = [
-        { code: { $regex: search, $options: 'i' } },
-        { name: { $regex: search, $options: 'i' } },
-        { 'location.city': { $regex: search, $options: 'i' } },
-      ];
-    }
+    const filter = scopedOrgFilter(
+      orgId,
+      search
+        ? {
+            $or: [
+              { code: { $regex: search, $options: 'i' } },
+              { name: { $regex: search, $options: 'i' } },
+              { 'location.city': { $regex: search, $options: 'i' } },
+            ],
+          }
+        : {}
+    );
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
@@ -55,7 +59,7 @@ export const warehouseRepository = {
    */
   async updateByIdAndOrg(id, orgId, updates, session = null) {
     return Warehouse.findOneAndUpdate(
-      { _id: id, orgId },
+      scopedByIdFilter(id, orgId),
       { $set: updates },
       { returnDocument: 'after', runValidators: true, ...(session ? { session } : {}) }
     ).lean();
@@ -67,6 +71,9 @@ export const warehouseRepository = {
    * @param {MongoSession | null} [session]
    */
   async deleteByIdAndOrg(id, orgId, session = null) {
-    return Warehouse.findOneAndDelete({ _id: id, orgId }, session ? { session } : {}).lean();
+    return Warehouse.findOneAndDelete(
+      scopedByIdFilter(id, orgId),
+      session ? { session } : {}
+    ).lean();
   },
 };

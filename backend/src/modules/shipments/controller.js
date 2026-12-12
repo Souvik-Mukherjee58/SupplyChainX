@@ -54,20 +54,62 @@ async function handleShipmentTrack(req, res) {
 }
 
 /**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentList(req, res) {
+  const query = getValidated(req, 'query', listShipmentsQuerySchema);
+  const result = await shipmentService.list({ orgId: req.user?.orgId ?? '', ...query });
+  return sendSuccess(res, result.items, result.meta);
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentCreate(req, res) {
+  const body = getValidated(req, 'body', createShipmentSchema);
+  const created = await shipmentService.create({
+    ...getActorContext(req),
+    data: body,
+    io: req.app?.locals?.io || null,
+  });
+  return sendSuccess(res, created, {}, 201);
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentUpdate(req, res) {
+  const body = getValidated(req, 'body', updateShipmentSchema);
+  const updated = await shipmentService.update({
+    ...getActorContext(req),
+    id: String(req.params.id ?? ''),
+    data: body,
+  });
+  return sendSuccess(res, updated);
+}
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentRemove(req, res) {
+  const result = await shipmentService.remove({
+    ...getActorContext(req),
+    id: String(req.params.id ?? ''),
+  });
+  return sendSuccess(res, result);
+}
+
+/**
  * @param {AppConfig} config
  * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
  */
 export function createShipmentController(config, { fetchImpl = globalThis.fetch } = {}) {
   return {
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async list(req, res) {
-      const query = getValidated(req, 'query', listShipmentsQuerySchema);
-      const result = await shipmentService.list({ orgId: req.user?.orgId ?? '', ...query });
-      return sendSuccess(res, result.items, result.meta);
-    },
+    list: handleShipmentList,
 
     /**
      * @param {AuthenticatedRequest} req
@@ -81,56 +123,11 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
       return sendSuccess(res, doc);
     },
 
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async create(req, res) {
-      const body = getValidated(req, 'body', createShipmentSchema);
-      const created = await shipmentService.create({
-        ...getActorContext(req),
-        data: body,
-        io: req.app?.locals?.io || null,
-      });
-      return sendSuccess(res, created, {}, 201);
-    },
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
+    create: handleShipmentCreate,
     track: handleShipmentTrack,
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    predictDelay: (req, res) => handlePredictDelay(config, fetchImpl, req, res),
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async update(req, res) {
-      const body = getValidated(req, 'body', updateShipmentSchema);
-      const updated = await shipmentService.update({
-        ...getActorContext(req),
-        id: String(req.params.id ?? ''),
-        data: body,
-      });
-      return sendSuccess(res, updated);
-    },
-
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async remove(req, res) {
-      const result = await shipmentService.remove({
-        ...getActorContext(req),
-        id: String(req.params.id ?? ''),
-      });
-      return sendSuccess(res, result);
-    },
+    predictDelay: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
+      handlePredictDelay(config, fetchImpl, req, res),
+    update: handleShipmentUpdate,
+    remove: handleShipmentRemove,
   };
 }

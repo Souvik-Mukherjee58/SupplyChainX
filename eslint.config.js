@@ -36,6 +36,8 @@ export default [
     files: ['backend/src/**/*.js'],
     rules: {
       'no-console': 'error',
+      'max-lines': ['error', 300],
+      'max-lines-per-function': ['error', 60],
     },
   },
   {

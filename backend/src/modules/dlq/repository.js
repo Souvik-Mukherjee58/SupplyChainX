@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { DeadLetterRecord } from '../../queues/models.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -9,10 +10,10 @@ export const dlqRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined, queueName?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, status, queueName }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (status) filter.status = status;
-    if (queueName) filter.queueName = queueName;
+    const filter = scopedOrgFilter(orgId, {
+      ...(status ? { status } : {}),
+      ...(queueName ? { queueName } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
@@ -28,7 +29,11 @@ export const dlqRepository = {
    * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
-    return DeadLetterRecord.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return DeadLetterRecord.findOne(
+      scopedByIdFilter(id, orgId),
+      null,
+      session ? { session } : {}
+    ).lean();
   },
 
   /**
@@ -37,7 +42,7 @@ export const dlqRepository = {
    */
   async markReplayed({ id, orgId, actorUserId }, session = null) {
     return DeadLetterRecord.findOneAndUpdate(
-      { _id: id, orgId },
+      scopedByIdFilter(id, orgId),
       {
         $set: {
           status: 'REPLAYED',

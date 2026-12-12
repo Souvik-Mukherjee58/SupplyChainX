@@ -1,4 +1,5 @@
 // @ts-check
+import { scopedOrgFilter } from '../../utils/tenantScope.js';
 import { AuditLog } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -26,10 +27,10 @@ export const auditRepository = {
    * }} params
    */
   async findPaginated({ orgId, page, limit, resource, action }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (resource) filter.resource = resource;
-    if (action) filter.action = action;
+    const filter = scopedOrgFilter(orgId, {
+      ...(resource ? { resource } : {}),
+      ...(action ? { action } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

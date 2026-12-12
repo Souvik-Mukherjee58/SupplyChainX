@@ -72,6 +72,24 @@ async function handleSupplierRemove(req, res) {
   return sendSuccess(res, result);
 }
 
+/**
+ * @param {Pick<AppConfig, 'UPLOAD_DIR'>} config
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleSupplierDocumentDownload(config, req, res) {
+  const params = getValidated(req, 'params', supplierDocumentParamSchema);
+  const { doc, data } = await supplierService.downloadDocument({
+    orgId: req.user?.orgId ?? '',
+    id: params.id,
+    docId: params.docId,
+    uploadDir: config.UPLOAD_DIR,
+  });
+  res.setHeader('Content-Type', doc.mimeType || 'application/octet-stream');
+  res.setHeader('Content-Disposition', `attachment; filename="${doc.name}"`);
+  return res.status(200).send(data);
+}
+
 /** @param {Pick<AppConfig, 'UPLOAD_DIR'>} config */
 export function createSupplierController(config) {
   return {
@@ -110,31 +128,18 @@ export function createSupplierController(config) {
     update: handleSupplierUpdate,
     remove: handleSupplierRemove,
 
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async uploadDocument(req, res) {
+    uploadDocument: async (
+      /** @type {AuthenticatedRequest} */ req,
+      /** @type {ExpressResponse} */ res
+    ) => {
       const result = await supplierService.uploadDocument(extractUploadPayload(req, config));
       return sendSuccess(res, result, {}, 201);
     },
 
-    /**
-     * @param {AuthenticatedRequest} req
-     * @param {ExpressResponse} res
-     */
-    async downloadDocument(req, res) {
-      const params = getValidated(req, 'params', supplierDocumentParamSchema);
-      const { doc, data } = await supplierService.downloadDocument({
-        orgId: req.user?.orgId ?? '',
-        id: params.id,
-        docId: params.docId,
-        uploadDir: config.UPLOAD_DIR,
-      });
-      res.setHeader('Content-Type', doc.mimeType || 'application/octet-stream');
-      res.setHeader('Content-Disposition', `attachment; filename="${doc.name}"`);
-      return res.status(200).send(data);
-    },
+    downloadDocument: (
+      /** @type {AuthenticatedRequest} */ req,
+      /** @type {ExpressResponse} */ res
+    ) => handleSupplierDocumentDownload(config, req, res),
   };
 }
 

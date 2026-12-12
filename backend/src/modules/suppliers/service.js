@@ -16,6 +16,69 @@ import { supplierRepository } from './repository.js';
 /** @typedef {import('../../types/requests.js').UpdateSupplierInput} UpdateSupplierInput */
 /** @typedef {import('../../types/requests.js').ListSuppliersQuery} ListSuppliersQuery */
 
+/**
+ * @param {{
+ *   orgId: string,
+ *   id: string,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   docType: string,
+ *   prepared: { safeName: string, normalizedMime: string, sizeBytes: number },
+ *   storageKey: string,
+ *   requestId?: string | null | undefined
+ * }} params
+ */
+async function persistSupplierDocumentInTx({
+  orgId,
+  id,
+  actorUserId,
+  actorRole,
+  docType,
+  prepared,
+  storageKey,
+  requestId,
+}) {
+  return withTransaction(async (session) => {
+    const updated = await supplierRepository.pushDocument(
+      {
+        id,
+        orgId,
+        document: {
+          name: prepared.safeName,
+          docType: String(docType || 'compliance').slice(0, 60),
+          mimeType: prepared.normalizedMime,
+          sizeBytes: prepared.sizeBytes,
+          storageKey,
+          uploadedAt: new Date(),
+        },
+      },
+      session
+    );
+    if (!updated) throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
+
+    const addedDoc = updated.documents[updated.documents.length - 1];
+    await auditService.record(
+      {
+        orgId,
+        actorUserId,
+        actorRole,
+        action: 'supplier.document_upload',
+        resource: 'suppliers',
+        resourceId: updated._id,
+        details: {
+          documentId: addedDoc?._id?.toString(),
+          name: prepared.safeName,
+          mimeType: prepared.normalizedMime,
+          sizeBytes: prepared.sizeBytes,
+        },
+        requestId,
+      },
+      session
+    );
+    return { supplier: updated, document: addedDoc };
+  });
+}
+
 export const supplierService = {
   /** @param {ListSuppliersQuery & { orgId: IdLike }} params */
   async list({ orgId, page, limit, search, category }) {
@@ -160,9 +223,7 @@ export const supplierService = {
   }) {
     const prepared = await validateAndPrepareUpload({ buffer, mimeType, originalName });
     const supplier = await supplierRepository.findByIdAndOrg(id, orgId);
-    if (!supplier) {
-      throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
-    }
+    if (!supplier) throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
 
     const stored = await saveUploadedFile({
       uploadDir,
@@ -171,48 +232,15 @@ export const supplierService = {
       ext: prepared.ext,
     });
 
-    return withTransaction(async (session) => {
-      const updated = await supplierRepository.pushDocument(
-        {
-          id,
-          orgId,
-          document: {
-            name: prepared.safeName,
-            docType: String(docType || 'compliance').slice(0, 60),
-            mimeType: prepared.normalizedMime,
-            sizeBytes: prepared.sizeBytes,
-            storageKey: stored.storageKey,
-            uploadedAt: new Date(),
-          },
-        },
-        session
-      );
-
-      if (!updated) {
-        throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
-      }
-
-      const addedDoc = updated.documents[updated.documents.length - 1];
-      await auditService.record(
-        {
-          orgId,
-          actorUserId,
-          actorRole,
-          action: 'supplier.document_upload',
-          resource: 'suppliers',
-          resourceId: updated._id,
-          details: {
-            documentId: addedDoc?._id?.toString(),
-            name: prepared.safeName,
-            mimeType: prepared.normalizedMime,
-            sizeBytes: prepared.sizeBytes,
-          },
-          requestId,
-        },
-        session
-      );
-
-      return { supplier: updated, document: addedDoc };
+    return persistSupplierDocumentInTx({
+      orgId,
+      id,
+      actorUserId,
+      actorRole,
+      docType,
+      prepared,
+      storageKey: stored.storageKey,
+      requestId,
     });
   },
 
