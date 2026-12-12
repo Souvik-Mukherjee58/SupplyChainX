@@ -1,6 +1,8 @@
 name: K6 Benchmark & Profiling
 
 on:
+  push:
+    branches: ['build/phase2']
   workflow_dispatch:
     inputs:
       mode:
@@ -21,7 +23,7 @@ jobs:
 
       - name: Capture machine & commit metadata
         run: |
-          echo "PHASE=${{ inputs.mode }}"
+          echo "PHASE=${{ inputs.mode || 'benchmark' }}"
           echo "COMMIT=$(git rev-parse HEAD)"
           uname -a
           nproc
@@ -67,7 +69,7 @@ jobs:
           echo "Docker network: $NET"
           echo "=== K6 SMOKE (loadtests/smoke.js) ==="
           docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/smoke.js || true
-          if [ "${{ inputs.run_stress }}" = "true" ]; then
+          if [ "${{ inputs.run_stress || 'true' }}" = "true" ]; then
             echo "=== K6 LOAD (loadtests/load.js) ==="
             docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/load.js || true
             echo "=== K6 STRESS (loadtests/stress.js) ==="
