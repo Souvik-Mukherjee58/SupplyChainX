@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplyChainX ML API Contracts",
+  "contracts": {
+    "forecast": {
+      "endpoint": "/forecast",
+      "method": "POST",
+      "requestRequired": ["sku", "horizonDays", "history"],
+      "responseRequired": [
+        "sku",
+        "horizonDays",
+        "granularity",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "metrics",
+        "totalPredictedQty",
+        "forecast",
+        "featureContributions"
+      ],
+      "responseTypes": {
+        "sku": "string",
+        "horizonDays": "number",
+        "granularity": "string",
+        "modelName": "string",
+        "modelVersion": "string",
+        "algorithm": "string",
+        "isBaseline": "boolean",
+        "metrics": "object",
+        "totalPredictedQty": "number",
+        "forecast": "array",
+        "featureContributions": "array"
+      }
+    },
+    "delivery_delay": {
+      "endpoint": "/predict/delivery-delay",
+      "method": "POST",
+      "requestRequired": [
+        "leadTimeDays",
+        "distanceKm",
+        "carrierReliability",
+        "supplierOnTimeRate",
+        "orderQty",
+        "orderValuePaise",
+        "isPeakSeason",
+        "weatherRiskScore"
+      ],
+      "responseRequired": [
+        "delayedProbability",
+        "predictedDelayed",
+        "riskLevel",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "isSyntheticData",
+        "datasetLabel",
+        "metrics",
+        "featureContributions"
+      ],
+      "responseTypes": {
+        "delayedProbability": "number",
+        "predictedDelayed": "boolean",
+        "riskLevel": "string",
+        "modelName": "string",
+        "modelVersion": "string",
+        "algorithm": "string",
+        "isBaseline": "boolean",
+        "isSyntheticData": "boolean",
+        "datasetLabel": "string",
+        "metrics": "object",
+        "featureContributions": "array"
+      }
+    },
+    "inventory_anomaly": {
+      "endpoint": "/predict/inventory-anomaly",
+      "method": "POST",
+      "requestRequired": [
+        "absQty",
+        "qtyToAvgRatio",
+        "qtyZVsProduct",
+        "isNegativeAdjustment",
+        "hourOfDay",
+        "unitCostRatio"
+      ],
+      "responseRequired": [
+        "isAnomaly",
+        "anomalyScore",
+        "severity",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "isSyntheticData",
+        "datasetLabel",
+        "metrics",
+        "featureContributions"
+      ],
+      "responseTypes": {
+        "isAnomaly": "boolean",
+        "anomalyScore": "number",
+        "severity": "string",
+        "modelName": "string",
+        "modelVersion": "string",
+        "algorithm": "string",
+        "isBaseline": "boolean",
+        "isSyntheticData": "boolean",
+        "datasetLabel": "string",
+        "metrics": "object",
+        "featureContributions": "array"
+      }
+    }
+  }
+}

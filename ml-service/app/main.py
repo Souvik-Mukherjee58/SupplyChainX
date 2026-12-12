@@ -7,100 +7,31 @@ from typing import Any
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, Field
 
 from app.config import Settings
+from app.explain import (
+    aggregate_daily_history_to_weekly as _aggregate_daily_history_to_weekly,
+    compute_feature_contributions as _compute_feature_contributions,
+    predict_single as _predict_single,
+)
 from app.features import build_single_step_weekly_features
+from app.features_v2 import (
+    ANOMALY_FEATURE_COLUMNS,
+    DELAY_FEATURE_COLUMNS,
+    anomaly_payload_to_vector,
+    delay_payload_to_vector,
+)
 from app.registry import ModelRegistry
-
-
-class HistoryPoint(BaseModel):
-    date: date
-    quantity: int = Field(..., ge=0)
-
-
-class ForecastRequest(BaseModel):
-    sku: str = Field(..., min_length=1, max_length=64)
-    horizonDays: int = Field(default=14, ge=1, le=60)
-    history: list[HistoryPoint] = Field(default_factory=list)
-
-
-class ForecastPoint(BaseModel):
-    date: date
-    predictedQty: float
-    lowerBound: float
-    upperBound: float
-
-
-class FeatureContribution(BaseModel):
-    feature: str
-    value: float
-    contribution: float
-
-
-class ForecastResponse(BaseModel):
-    sku: str
-    horizonDays: int
-    granularity: str
-    modelName: str
-    modelVersion: str
-    algorithm: str
-    isBaseline: bool
-    metrics: dict[str, float]
-    totalPredictedQty: float
-    forecast: list[ForecastPoint]
-    featureContributions: list[FeatureContribution]
-
-
-def _predict_single(estimator: Any, X_step: np.ndarray, use_log_target: bool) -> float:
-    raw = float(estimator.predict(X_step)[0])
-    val = float(np.expm1(raw)) if use_log_target else raw
-    return max(0.0, val)
-
-
-def _compute_feature_contributions(
-    estimator: Any,
-    feature_row: np.ndarray,
-    feature_columns: list[str],
-    feature_means: dict[str, float],
-    base_prediction: float,
-    use_log_target: bool,
-) -> list[FeatureContribution]:
-    contributions: list[FeatureContribution] = []
-    for idx, col in enumerate(feature_columns):
-        perturbed = feature_row.copy()
-        perturbed[0, idx] = feature_means.get(col, float(feature_row[0, idx]))
-        baseline_pred = _predict_single(estimator, perturbed, use_log_target)
-        contrib = float(base_prediction - baseline_pred)
-        contributions.append(
-            FeatureContribution(
-                feature=col,
-                value=round(float(feature_row[0, idx]), 3),
-                contribution=round(contrib, 3),
-            )
-        )
-    contributions.sort(key=lambda c: abs(c.contribution), reverse=True)
-    return contributions
-
-
-def _aggregate_daily_history_to_weekly(history: list[HistoryPoint], default_mean: float) -> tuple[date, list[float]]:
-    if not history:
-        today = date.today()
-        monday = today - timedelta(days=today.weekday())
-        return monday, [default_mean] * 8
-
-    df = pd.DataFrame([{"date": pd.Timestamp(h.date), "qty": float(h.quantity)} for h in history])
-    df["week_start"] = df["date"] - pd.to_timedelta(df["date"].dt.day_of_week, unit="D")
-    weekly = df.groupby("week_start", as_index=True)["qty"].sum().sort_index()
-    full_weeks = pd.date_range(weekly.index.min(), weekly.index.max(), freq="W-MON")
-    series = weekly.reindex(full_weeks, fill_value=0.0).tolist()
-    last_week_start = full_weeks[-1].date()
-
-    if len(series) < 8:
-        pad_val = float(np.mean(series)) if series else default_mean
-        series = [pad_val] * (8 - len(series)) + series
-
-    return last_week_start, series
+from app.schemas import (
+    AnomalyRequest,
+    AnomalyResponse,
+    DeliveryDelayRequest,
+    DeliveryDelayResponse,
+    FeatureContribution,
+    ForecastPoint,
+    ForecastRequest,
+    ForecastResponse,
+)
 
 
 def create_app(custom_settings: Settings | None = None) -> FastAPI:
@@ -110,14 +41,15 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         registry = ModelRegistry(settings.ML_REGISTRY_DIR)
-        artifact, metadata = registry.load_active("demand_forecast")
-        state["registry"] = registry
-        state["models"] = {
-            "demand_forecast": {
+        loaded_models: dict[str, dict[str, Any]] = {}
+        for model_name in ("demand_forecast", "delivery_delay", "inventory_anomaly"):
+            artifact, metadata = registry.load_active(model_name)
+            loaded_models[model_name] = {
                 "artifact": artifact,
                 "metadata": metadata,
             }
-        }
+        state["registry"] = registry
+        state["models"] = loaded_models
         yield
         state.clear()
 
@@ -202,6 +134,131 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             totalPredictedQty=total_pred,
             forecast=forecast_points,
             featureContributions=first_step_contribs,
+        )
+
+    @app.post(
+        "/predict/delivery-delay",
+        response_model=DeliveryDelayResponse,
+        dependencies=[Depends(verify_internal_token)],
+    )
+    def predict_delivery_delay(req: DeliveryDelayRequest):
+        entry = state["models"]["delivery_delay"]
+        artifact = entry["artifact"]
+        meta = entry["metadata"]
+
+        estimator = artifact["estimator"]
+        feature_columns: list[str] = artifact.get("feature_columns", DELAY_FEATURE_COLUMNS)
+        feature_means: dict[str, float] = artifact.get("feature_means", {})
+
+        payload = {
+            "lead_time_days": req.leadTimeDays,
+            "distance_km": req.distanceKm,
+            "carrier_reliability": req.carrierReliability,
+            "supplier_on_time_rate": req.supplierOnTimeRate,
+            "order_qty": req.orderQty,
+            "order_value_paise": req.orderValuePaise,
+            "is_peak_season": req.isPeakSeason,
+            "weather_risk_score": req.weatherRiskScore,
+        }
+        X = delay_payload_to_vector(payload)
+        prob = float(estimator.predict_proba(X)[0, 1])
+
+        contribs: list[FeatureContribution] = []
+        for idx, col in enumerate(feature_columns):
+            perturbed = X.copy()
+            perturbed[0, idx] = feature_means.get(col, float(X[0, idx]))
+            base_prob = float(estimator.predict_proba(perturbed)[0, 1])
+            contribs.append(
+                FeatureContribution(
+                    feature=col,
+                    value=round(float(X[0, idx]), 4),
+                    contribution=round(prob - base_prob, 4),
+                )
+            )
+        contribs.sort(key=lambda c: abs(c.contribution), reverse=True)
+
+        predicted_delayed = prob >= 0.5
+        risk_level = "high" if prob >= 0.65 else "medium" if prob >= 0.35 else "low"
+        selected_metrics = {
+            k: round(float(v), 4)
+            for k, v in meta.get("selected_metrics", {}).items()
+            if isinstance(v, (int, float))
+        }
+
+        return DeliveryDelayResponse(
+            delayedProbability=round(prob, 4),
+            predictedDelayed=predicted_delayed,
+            riskLevel=risk_level,
+            modelName="delivery_delay",
+            modelVersion=meta["version"],
+            algorithm=meta["algorithm"],
+            isBaseline=bool(meta.get("is_baseline", False)),
+            isSyntheticData=bool(meta.get("is_synthetic", True)),
+            datasetLabel=str(meta.get("dataset_label", "synthetic")),
+            metrics=selected_metrics,
+            featureContributions=contribs,
+        )
+
+    @app.post(
+        "/predict/inventory-anomaly",
+        response_model=AnomalyResponse,
+        dependencies=[Depends(verify_internal_token)],
+    )
+    def predict_inventory_anomaly(req: AnomalyRequest):
+        entry = state["models"]["inventory_anomaly"]
+        artifact = entry["artifact"]
+        meta = entry["metadata"]
+
+        estimator = artifact["estimator"]
+        feature_columns: list[str] = artifact.get("feature_columns", ANOMALY_FEATURE_COLUMNS)
+        feature_means: dict[str, float] = artifact.get("feature_means", {})
+
+        payload = {
+            "abs_qty": req.absQty,
+            "qty_to_avg_ratio": req.qtyToAvgRatio,
+            "qty_z_vs_product": req.qtyZVsProduct,
+            "is_negative_adjustment": req.isNegativeAdjustment,
+            "hour_of_day": req.hourOfDay,
+            "unit_cost_ratio": req.unitCostRatio,
+        }
+        X = anomaly_payload_to_vector(payload)
+        pred_label = int(estimator.predict(X)[0])
+        is_anomaly = pred_label == -1
+        raw_score = float(-estimator.decision_function(X)[0])
+
+        contribs: list[FeatureContribution] = []
+        for idx, col in enumerate(feature_columns):
+            perturbed = X.copy()
+            perturbed[0, idx] = feature_means.get(col, float(X[0, idx]))
+            base_score = float(-estimator.decision_function(perturbed)[0])
+            contribs.append(
+                FeatureContribution(
+                    feature=col,
+                    value=round(float(X[0, idx]), 4),
+                    contribution=round(raw_score - base_score, 4),
+                )
+            )
+        contribs.sort(key=lambda c: abs(c.contribution), reverse=True)
+
+        severity = "critical" if (is_anomaly and raw_score >= 0.12) else "warning" if is_anomaly else "normal"
+        selected_metrics = {
+            k: round(float(v), 4)
+            for k, v in meta.get("selected_metrics", {}).items()
+            if isinstance(v, (int, float))
+        }
+
+        return AnomalyResponse(
+            isAnomaly=is_anomaly,
+            anomalyScore=round(raw_score, 4),
+            severity=severity,
+            modelName="inventory_anomaly",
+            modelVersion=meta["version"],
+            algorithm=meta["algorithm"],
+            isBaseline=bool(meta.get("is_baseline", False)),
+            isSyntheticData=bool(meta.get("is_synthetic", True)),
+            datasetLabel=str(meta.get("dataset_label", "synthetic")),
+            metrics=selected_metrics,
+            featureContributions=contribs,
         )
 
     return app

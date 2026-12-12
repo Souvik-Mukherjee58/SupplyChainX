@@ -7,6 +7,8 @@ if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
 from app.registry import ModelRegistry  # noqa: E402
+from scripts.train_anomaly import train_anomaly, write_anomaly_model_card  # noqa: E402
+from scripts.train_delivery_delay import train_delivery_delay, write_delivery_delay_model_card  # noqa: E402
 from scripts.train_forecast import train_and_register, write_model_card  # noqa: E402
 
 
@@ -50,6 +52,78 @@ def retrain_and_compare(
     return {
         "promoted": False,
         "reason": f"Candidate {metric_key}={cand_score} did not improve over active {metric_key}={current_score}",
+        "active_version": current_meta["version"],
+        "rejected_candidate_version": candidate["version"],
+    }
+
+
+def retrain_and_compare_delivery_delay(
+    registry_dir: Path,
+    card_path: Path,
+    df=None,
+) -> dict:
+    registry = ModelRegistry(registry_dir)
+    _, current_meta = registry.load_active("delivery_delay")
+    current_auc = float(current_meta["selected_metrics"]["roc_auc"])
+
+    candidate = train_delivery_delay(registry_dir, card_path, df=df, promote=False)
+    cand_auc = float(candidate["metrics"][candidate["algorithm"]]["roc_auc"])
+
+    if cand_auc > current_auc:
+        ptr = registry.get_pointer("delivery_delay")
+        registry.promote_cas("delivery_delay", candidate["version"], expected_cas_seq=ptr["cas_seq"])
+        write_delivery_delay_model_card(
+            card_path,
+            candidate["version"],
+            candidate["decision"],
+            candidate["metrics"],
+            candidate["split_summary"],
+        )
+        return {
+            "promoted": True,
+            "reason": f"Candidate roc_auc={cand_auc} improved over active roc_auc={current_auc}",
+            "active_version": candidate["version"],
+        }
+
+    return {
+        "promoted": False,
+        "reason": f"Candidate roc_auc={cand_auc} did not improve over active roc_auc={current_auc}",
+        "active_version": current_meta["version"],
+        "rejected_candidate_version": candidate["version"],
+    }
+
+
+def retrain_and_compare_anomaly(
+    registry_dir: Path,
+    card_path: Path,
+    df=None,
+) -> dict:
+    registry = ModelRegistry(registry_dir)
+    _, current_meta = registry.load_active("inventory_anomaly")
+    current_f1 = float(current_meta["selected_metrics"]["f1"])
+
+    candidate = train_anomaly(registry_dir, card_path, df=df, promote=False)
+    cand_f1 = float(candidate["metrics"][candidate["algorithm"]]["f1"])
+
+    if cand_f1 > current_f1:
+        ptr = registry.get_pointer("inventory_anomaly")
+        registry.promote_cas("inventory_anomaly", candidate["version"], expected_cas_seq=ptr["cas_seq"])
+        write_anomaly_model_card(
+            card_path,
+            candidate["version"],
+            candidate["decision"],
+            candidate["metrics"],
+            candidate["split_summary"],
+        )
+        return {
+            "promoted": True,
+            "reason": f"Candidate f1={cand_f1} improved over active f1={current_f1}",
+            "active_version": candidate["version"],
+        }
+
+    return {
+        "promoted": False,
+        "reason": f"Candidate f1={cand_f1} did not improve over active f1={current_f1}",
         "active_version": current_meta["version"],
         "rejected_candidate_version": candidate["version"],
     }
