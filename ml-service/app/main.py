@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from datetime import date, timedelta
 import hmac
 import math
+import time
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, status
@@ -9,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from app.config import Settings
+from app.observability import install_observability
 from app.explain import (
     aggregate_daily_history_to_weekly as _aggregate_daily_history_to_weekly,
     compute_feature_contributions as _compute_feature_contributions,
@@ -54,6 +56,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         state.clear()
 
     app = FastAPI(title="SupplyChainX ML Service", version="1.1.0", lifespan=lifespan)
+    metrics_store = install_observability(app, state, settings)
 
     def verify_internal_token(x_internal_token: str | None = Header(default=None)):
         if not x_internal_token or not hmac.compare_digest(
@@ -74,6 +77,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
     @app.post("/forecast", response_model=ForecastResponse, dependencies=[Depends(verify_internal_token)])
     def forecast(req: ForecastRequest):
+        t0 = time.perf_counter()
         entry = state["models"]["demand_forecast"]
         artifact = entry["artifact"]
         meta = entry["metadata"]
@@ -121,6 +125,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
         total_pred = round(sum(p.predictedQty for p in forecast_points), 2)
         selected_metrics = meta.get("selected_metrics", {})
+        metrics_store.observe_prediction("demand_forecast", meta["version"], "ok", time.perf_counter() - t0)
 
         return ForecastResponse(
             sku=req.sku,
@@ -142,6 +147,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         dependencies=[Depends(verify_internal_token)],
     )
     def predict_delivery_delay(req: DeliveryDelayRequest):
+        t0 = time.perf_counter()
         entry = state["models"]["delivery_delay"]
         artifact = entry["artifact"]
         meta = entry["metadata"]
@@ -184,6 +190,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             for k, v in meta.get("selected_metrics", {}).items()
             if isinstance(v, (int, float))
         }
+        metrics_store.observe_prediction("delivery_delay", meta["version"], "ok", time.perf_counter() - t0)
 
         return DeliveryDelayResponse(
             delayedProbability=round(prob, 4),
@@ -205,6 +212,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         dependencies=[Depends(verify_internal_token)],
     )
     def predict_inventory_anomaly(req: AnomalyRequest):
+        t0 = time.perf_counter()
         entry = state["models"]["inventory_anomaly"]
         artifact = entry["artifact"]
         meta = entry["metadata"]
@@ -246,6 +254,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             for k, v in meta.get("selected_metrics", {}).items()
             if isinstance(v, (int, float))
         }
+        metrics_store.observe_prediction("inventory_anomaly", meta["version"], "ok", time.perf_counter() - t0)
 
         return AnomalyResponse(
             isAnomaly=is_anomaly,

@@ -1,5 +1,7 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
+import { fetchWithTimeout } from '../utils/httpFetch.js';
+import { observeMlPrediction } from '../observability/metrics.js';
 import { Product } from '../modules/products/model.js';
 import { StockMovement } from '../modules/inventory/model.js';
 import { AnomalyAlert, PredictionLog } from '../modules/anomalies/model.js';
@@ -56,22 +58,49 @@ export async function computeMovementFeatures({ orgId, movement, product, sessio
   };
 }
 
-async function callAnomalyMlService({ config, fetchImpl, features }) {
-  if (!config?.ML_SERVICE_URL || !config?.ML_INTERNAL_TOKEN || typeof fetchImpl !== 'function') {
-    throw new Error('ML_SERVICE_URL is required for Workflow C anomaly detection');
-  }
-  const resp = await fetchImpl(`${config.ML_SERVICE_URL}/predict/inventory-anomaly`, {
+async function postAnomalyRequest({ config, fetchImpl, features, requestId }) {
+  return fetchWithTimeout(fetchImpl, `${config.ML_SERVICE_URL}/predict/inventory-anomaly`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'X-Internal-Token': config.ML_INTERNAL_TOKEN,
     },
     body: JSON.stringify(features),
+    timeoutMs: config.ML_TIMEOUT_MS ?? 5000,
+    requestId,
   });
+}
+
+async function callAnomalyMlService({ config, fetchImpl, features, requestId = null }) {
+  if (!config?.ML_SERVICE_URL || !config?.ML_INTERNAL_TOKEN || typeof fetchImpl !== 'function') {
+    throw new Error('ML_SERVICE_URL is required for Workflow C anomaly detection');
+  }
+  const startNs = process.hrtime.bigint();
+  let resp;
+  try {
+    resp = await postAnomalyRequest({ config, fetchImpl, features, requestId });
+  } catch (err) {
+    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
+    observeMlPrediction({ model: 'inventory_anomaly', outcome: 'error', durationSec });
+    throw err;
+  }
+  const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
   if (!resp.ok) {
+    observeMlPrediction({
+      model: 'inventory_anomaly',
+      outcome: `http_${resp.status}`,
+      durationSec,
+    });
     throw new Error(`ML inventory-anomaly endpoint failed with HTTP ${resp.status}`);
   }
-  return resp.json();
+  const mlResult = await resp.json();
+  observeMlPrediction({
+    model: 'inventory_anomaly',
+    version: mlResult.modelVersion || 'active',
+    outcome: 'ok',
+    durationSec,
+  });
+  return mlResult;
 }
 
 async function createAnomalyAlertAndNotify({
@@ -173,6 +202,7 @@ export async function processAnomalyCheck({
   payload,
   config,
   fetchImpl = globalThis.fetch,
+  requestId = null,
   session,
 }) {
   const { orgId, movementId, productId, warehouseId } = payload;
@@ -190,7 +220,12 @@ export async function processAnomalyCheck({
   }
 
   const features = await computeMovementFeatures({ orgId, movement, product, session });
-  const mlResult = await callAnomalyMlService({ config, fetchImpl, features });
+  const mlResult = await callAnomalyMlService({
+    config,
+    fetchImpl,
+    features,
+    requestId: requestId || payload?.requestId || null,
+  });
 
   await PredictionLog.create(
     [buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult })],

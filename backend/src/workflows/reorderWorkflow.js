@@ -53,65 +53,26 @@ function buildReorderMetadata({
   };
 }
 
-export async function processLowStockReorder({
-  payload,
+async function persistReorderDraft({
+  orgId,
+  warehouseId,
+  bestSupplier,
+  product,
   eventKey,
-  config,
-  fetchImpl = globalThis.fetch,
+  calc,
+  lineTotalPaise,
+  notes,
+  forecastSource,
   session,
 }) {
-  const { orgId, productId, warehouseId, balanceAfter } = payload;
-
-  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
-  if (!product) return { skipped: true, reason: 'product_not_found' };
-
-  const dup = await findExistingAutoReorder({
-    orgId,
-    warehouseId,
-    productId: product._id,
-    eventKey,
-    session,
-  });
-  if (dup) return dup;
-
-  const suppliers = await Supplier.find({ orgId, isActive: true }).session(session).lean();
-  const rankedSuppliers = rankSuppliersByOnTimeRate(suppliers);
-  const bestSupplier = rankedSuppliers[0] ?? null;
-  const horizonDays = bestSupplier ? bestSupplier.leadTimeDays : 14;
-
-  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
-    orgId,
-    product,
-    warehouseId,
-    horizonDays,
-    config,
-    fetchImpl,
-  });
-
-  const calc = computeSuggestedReorderQty({
-    currentStock: balanceAfter,
-    forecastTotalQty,
-    reorderPoint: product.reorderPoint,
-    safetyStock: product.safetyStock,
-  });
-
-  const lineTotalPaise = calc.suggestedQty * product.unitCostPaise;
-  const notes = buildAutoReorderNotes({
-    bestSupplier,
-    rankedCount: rankedSuppliers.length,
-    forecastSource,
-    forecastModelInfo,
-    horizonDays,
-    calc,
-  });
-
+  const supplierId = bestSupplier ? bestSupplier._id : null;
   const [createdReq] = await Requisition.create(
     [
       {
         orgId,
         reqNumber: genAutoReqNumber(),
         warehouseId,
-        supplierId: bestSupplier ? bestSupplier._id : null,
+        supplierId,
         requesterId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
         source: 'auto_reorder',
         sourceEventKey: eventKey,
@@ -146,12 +107,81 @@ export async function processLowStockReorder({
         reqNumber: createdReq.reqNumber,
         sku: product.sku,
         suggestedQty: calc.suggestedQty,
-        supplierId: bestSupplier ? bestSupplier._id.toString() : null,
+        supplierId: supplierId ? supplierId.toString() : null,
         forecastSource,
       },
     },
     session
   );
+  return createdReq;
+}
+
+export async function processLowStockReorder({
+  payload,
+  eventKey,
+  config,
+  fetchImpl = globalThis.fetch,
+  requestId = null,
+  session,
+}) {
+  const { orgId, productId, warehouseId, balanceAfter } = payload;
+
+  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
+  if (!product) return { skipped: true, reason: 'product_not_found' };
+
+  const dup = await findExistingAutoReorder({
+    orgId,
+    warehouseId,
+    productId: product._id,
+    eventKey,
+    session,
+  });
+  if (dup) return dup;
+
+  const suppliers = await Supplier.find({ orgId, isActive: true }).session(session).lean();
+  const rankedSuppliers = rankSuppliersByOnTimeRate(suppliers);
+  const bestSupplier = rankedSuppliers[0] ?? null;
+  const horizonDays = bestSupplier ? bestSupplier.leadTimeDays : 14;
+
+  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
+    orgId,
+    product,
+    warehouseId,
+    horizonDays,
+    config,
+    fetchImpl,
+    requestId: requestId ?? payload?.requestId ?? null,
+  });
+
+  const calc = computeSuggestedReorderQty({
+    currentStock: balanceAfter,
+    forecastTotalQty,
+    reorderPoint: product.reorderPoint,
+    safetyStock: product.safetyStock,
+  });
+
+  const lineTotalPaise = calc.suggestedQty * product.unitCostPaise;
+  const notes = buildAutoReorderNotes({
+    bestSupplier,
+    rankedCount: rankedSuppliers.length,
+    forecastSource,
+    forecastModelInfo,
+    horizonDays,
+    calc,
+  });
+
+  const createdReq = await persistReorderDraft({
+    orgId,
+    warehouseId,
+    bestSupplier,
+    product,
+    eventKey,
+    calc,
+    lineTotalPaise,
+    notes,
+    forecastSource,
+    session,
+  });
 
   const metadata = buildReorderMetadata({
     createdReq,

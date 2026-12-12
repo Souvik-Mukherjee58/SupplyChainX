@@ -111,6 +111,7 @@ async function emitMovementOutbox({
   warehouse,
   sourceBalance,
   quantityDelta,
+  requestId = null,
   session,
 }) {
   const outboxEvents = [];
@@ -120,12 +121,14 @@ async function emitMovementOutbox({
         orgId,
         eventType: 'inventory.anomaly_check',
         eventKey: `anomaly_check:${movement._id.toString()}`,
+        requestId: requestId ? String(requestId) : null,
         payload: {
           orgId: orgId.toString(),
           productId: product._id.toString(),
           warehouseId: warehouse._id.toString(),
           movementId: movement._id.toString(),
           sku: product.sku,
+          requestId: requestId ? String(requestId) : null,
         },
       },
     ],
@@ -140,6 +143,7 @@ async function emitMovementOutbox({
           orgId,
           eventType: 'inventory.low_stock',
           eventKey: `low_stock:${movement._id.toString()}`,
+          requestId: requestId ? String(requestId) : null,
           payload: {
             orgId: orgId.toString(),
             productId: product._id.toString(),
@@ -148,6 +152,7 @@ async function emitMovementOutbox({
             sku: product.sku,
             balanceAfter: sourceBalance.quantity,
             reorderPoint: product.reorderPoint ?? 0,
+            requestId: requestId ? String(requestId) : null,
           },
         },
       ],
@@ -264,6 +269,7 @@ export const inventoryService = {
         warehouse,
         sourceBalance,
         quantityDelta,
+        requestId,
         session,
       });
 

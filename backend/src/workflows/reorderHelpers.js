@@ -1,3 +1,5 @@
+import { fetchWithTimeout } from '../utils/httpFetch.js';
+import { observeMlPrediction } from '../observability/metrics.js';
 import { Requisition } from '../modules/procurement/model.js';
 import { forecastRepository } from '../modules/forecast/repository.js';
 
@@ -75,27 +77,48 @@ function isMlReady(config, fetchImpl) {
   );
 }
 
-async function tryMlForecast({ product, history, horizonDays, config, fetchImpl }) {
+async function tryMlForecast({
+  product,
+  history,
+  horizonDays,
+  config,
+  fetchImpl,
+  requestId = null,
+}) {
   if (!isMlReady(config, fetchImpl)) return null;
+  const startNs = process.hrtime.bigint();
   try {
-    const resp = await fetchImpl(`${config.ML_SERVICE_URL}/forecast`, {
+    const resp = await fetchWithTimeout(fetchImpl, `${config.ML_SERVICE_URL}/forecast`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'X-Internal-Token': config.ML_INTERNAL_TOKEN,
       },
       body: JSON.stringify({ sku: product.sku, horizonDays, history }),
+      timeoutMs: config.ML_TIMEOUT_MS || 5000,
+      requestId,
     });
-    if (!resp.ok) return null;
+    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
+    if (!resp.ok) {
+      observeMlPrediction({
+        model: 'demand_forecast',
+        outcome: `http_${resp.status}`,
+        durationSec,
+      });
+      return null;
+    }
     const mlJson = await resp.json();
     const algo = mlJson.algorithm ?? 'model';
     const ver = mlJson.modelVersion ?? 'active';
+    observeMlPrediction({ model: 'demand_forecast', version: ver, outcome: 'ok', durationSec });
     return {
       forecastTotalQty: Number(mlJson.totalPredictedQty || 0),
       forecastSource: 'ml_forecast',
       forecastModelInfo: `${algo}@${ver}`,
     };
   } catch {
+    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
+    observeMlPrediction({ model: 'demand_forecast', outcome: 'error', durationSec });
     return null;
   }
 }
@@ -107,6 +130,7 @@ export async function resolveForecastDemand({
   horizonDays,
   config,
   fetchImpl,
+  requestId = null,
 }) {
   const history = await forecastRepository.findDailyIssueHistory({
     orgId,
@@ -114,7 +138,14 @@ export async function resolveForecastDemand({
     warehouseId,
   });
 
-  const mlForecast = await tryMlForecast({ product, history, horizonDays, config, fetchImpl });
+  const mlForecast = await tryMlForecast({
+    product,
+    history,
+    horizonDays,
+    config,
+    fetchImpl,
+    requestId,
+  });
   if (mlForecast) return mlForecast;
 
   const totalHistoryQty = history.reduce((acc, row) => acc + (row.quantity || 0), 0);

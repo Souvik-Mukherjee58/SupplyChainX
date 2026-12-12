@@ -158,6 +158,7 @@ export async function dispatchOutboxEvents({ queue, limit = 25, logger = null } 
           orgId: event.orgId.toString(),
           eventType: event.eventType,
           eventKey: event.eventKey,
+          requestId: event.requestId || event.payload?.requestId || null,
           payload: event.payload,
         },
         {

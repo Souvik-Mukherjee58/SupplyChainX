@@ -25,6 +25,7 @@ export async function runOutboxEventsInline({
             config,
             fetchImpl,
             session,
+            requestId: evt.requestId,
           });
           await OutboxEvent.updateOne(
             { _id: evt._id },
@@ -53,6 +54,7 @@ export async function runOutboxEventsInline({
               config,
               fetchImpl,
               session,
+              requestId: evt.requestId,
             });
             await OutboxEvent.updateOne(
               { _id: evt._id },

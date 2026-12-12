@@ -193,3 +193,18 @@ def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
         assert a_body["isAnomaly"] is True
         assert a_body["severity"] in ("warning", "critical")
         assert len(a_body["featureContributions"]) == len(ANOMALY_FEATURE_COLUMNS)
+
+        # Request ID propagation & /metrics internal guard (B1)
+        traced = client.get("/health", headers={"X-Request-Id": "trace-ml-001"})
+        assert traced.status_code == 200
+        assert traced.headers.get("X-Request-Id") == "trace-ml-001"
+
+        ext_metrics = client.get("/metrics", headers={"X-Forwarded-For": "203.0.113.5"})
+        assert ext_metrics.status_code == 403
+
+        ok_metrics = client.get("/metrics", headers={"X-Internal-Token": "secret-token"})
+        assert ok_metrics.status_code == 200
+        text = ok_metrics.text
+        assert "ml_http_requests_total" in text
+        assert "ml_prediction_duration_seconds_count" in text
+        assert 'ml_active_model_info{model="demand_forecast"' in text

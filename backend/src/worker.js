@@ -4,57 +4,66 @@ import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
 import { connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { createRedisClient } from './config/redis.js';
+import { observeJobDuration } from './observability/metrics.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
 import { OutboxEvent } from './queues/models.js';
 import { dispatchOutboxEvents, executeIdempotently, recordDeadLetter } from './queues/processor.js';
 import { publishOrgNotification } from './realtime/socket.js';
+import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 import { processAnomalyCheck } from './workflows/anomalyWorkflow.js';
 import { processLowStockReorder } from './workflows/reorderWorkflow.js';
 
+async function publishNotificationIfNew(redisPublisher, outcome) {
+  if (!outcome.deduplicated && outcome.notification && redisPublisher) {
+    await publishOrgNotification(
+      redisPublisher,
+      outcome.notification.orgId,
+      'notification:created',
+      outcome.notification
+    );
+  }
+}
+
+function extractRequestId(job) {
+  return job.data?.requestId || job.data?.payload?.requestId || null;
+}
+
+function extractEventKey(job) {
+  return job.data?.eventKey || job.data?.idempotencyKey || job.id;
+}
+
 export function createWorkflowHandlers({
   config,
-  logger: _logger,
+  logger = null,
   fetchImpl = globalThis.fetch,
   redisPublisher = null,
 } = {}) {
   return {
     'inventory.low_stock': async (job, session) => {
+      const requestId = extractRequestId(job);
+      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing low-stock workflow');
       const outcome = await processLowStockReorder({
         payload: job.data?.payload || job.data,
-        eventKey: job.data?.eventKey || job.data?.idempotencyKey || job.id,
+        eventKey: extractEventKey(job),
         config,
         fetchImpl,
+        requestId,
         session,
       });
-
-      if (!outcome.deduplicated && outcome.notification && redisPublisher) {
-        await publishOrgNotification(
-          redisPublisher,
-          outcome.notification.orgId,
-          'notification:created',
-          outcome.notification
-        );
-      }
-
+      await publishNotificationIfNew(redisPublisher, outcome);
       return outcome;
     },
     'inventory.anomaly_check': async (job, session) => {
+      const requestId = job.data?.requestId ?? job.data?.payload?.requestId ?? null;
+      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing anomaly workflow');
       const outcome = await processAnomalyCheck({
         payload: job.data?.payload || job.data,
         config,
         fetchImpl,
+        requestId,
         session,
       });
-
-      if (!outcome.deduplicated && outcome.notification && redisPublisher) {
-        await publishOrgNotification(
-          redisPublisher,
-          outcome.notification.orgId,
-          'notification:created',
-          outcome.notification
-        );
-      }
-
+      await publishNotificationIfNew(redisPublisher, outcome);
       return outcome;
     },
     'test.echo': async (job) => {
@@ -76,56 +85,75 @@ async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterComm
     throw new Error(`No handler registered for job type: ${job.name}`);
   }
 
-  return executeIdempotently({
-    orgId: job.data?.orgId || null,
+  const startNs = process.hrtime.bigint();
+  try {
+    const res = await executeIdempotently({
+      orgId: job.data?.orgId || null,
+      queueName: QUEUE_NAMES.WORKFLOWS,
+      jobId: job.id,
+      idempotencyKey: resolveJobKey(job),
+      onBeforeCommitHook: onBeforeCommitHook ? (ctx) => onBeforeCommitHook({ job, ...ctx }) : null,
+      onAfterCommitHook: onAfterCommitHook ? (ctx) => onAfterCommitHook({ job, ...ctx }) : null,
+      handler: async (session) => {
+        const result = await handler(job, session);
+        if (job.data?.outboxEventId) {
+          await OutboxEvent.updateOne(
+            { _id: job.data.outboxEventId },
+            { $set: { status: 'COMPLETED', completedAt: new Date() } },
+            { session }
+          );
+        }
+        return result;
+      },
+    });
+    observeJobDuration({
+      jobName: job.name,
+      outcome: 'ok',
+      durationSec: Number(process.hrtime.bigint() - startNs) / 1e9,
+    });
+    return res;
+  } catch (err) {
+    observeJobDuration({
+      jobName: job.name,
+      outcome: 'error',
+      durationSec: Number(process.hrtime.bigint() - startNs) / 1e9,
+    });
+    throw err;
+  }
+}
+
+async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
+  if (job.attemptsMade < maxAttempts) return;
+  const data = job.data || {};
+  await recordDeadLetter({
+    orgId: data.orgId || null,
     queueName: QUEUE_NAMES.WORKFLOWS,
+    jobName: job.name,
     jobId: job.id,
     idempotencyKey: resolveJobKey(job),
-    onBeforeCommitHook: onBeforeCommitHook ? (ctx) => onBeforeCommitHook({ job, ...ctx }) : null,
-    onAfterCommitHook: onAfterCommitHook ? (ctx) => onAfterCommitHook({ job, ...ctx }) : null,
-    handler: async (session) => {
-      const result = await handler(job, session);
-      if (job.data?.outboxEventId) {
-        await OutboxEvent.updateOne(
-          { _id: job.data.outboxEventId },
-          { $set: { status: 'COMPLETED', completedAt: new Date() } },
-          { session }
-        );
-      }
-      return result;
-    },
+    payload: data,
+    attemptsMade: job.attemptsMade,
+    errorMessage: err.message,
+    dlqQueue,
+    outboxEventId: data.outboxEventId || null,
   });
 }
 
 async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
   if (!job) return;
   const maxAttempts = job.opts?.attempts ?? 1;
-  if (logger) {
-    logger.warn(
-      {
-        jobId: job.id,
-        name: job.name,
-        attemptsMade: job.attemptsMade,
-        maxAttempts,
-        err: err.message,
-      },
-      'Worker job failed'
-    );
-  }
-  if (job.attemptsMade >= maxAttempts) {
-    await recordDeadLetter({
-      orgId: job.data?.orgId || null,
-      queueName: QUEUE_NAMES.WORKFLOWS,
-      jobName: job.name,
+  logger?.warn(
+    {
+      requestId: extractRequestId(job),
       jobId: job.id,
-      idempotencyKey: resolveJobKey(job),
-      payload: job.data,
+      name: job.name,
       attemptsMade: job.attemptsMade,
-      errorMessage: err.message,
-      dlqQueue,
-      outboxEventId: job.data?.outboxEventId || null,
-    });
-  }
+      maxAttempts,
+      err: err.message,
+    },
+    'Worker job failed'
+  );
+  await sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue);
 }
 
 function startOutboxPoller({ workflowsQueue, logger, pollIntervalMs }) {
@@ -166,7 +194,6 @@ export function createWorkerRuntime({
   );
 
   worker.on('failed', (job, err) => handleWorkerFailure({ job, err, logger, dlqQueue }));
-
   const outboxTimer = startOutboxPoller({ workflowsQueue, logger, pollIntervalMs });
 
   return {
@@ -203,15 +230,12 @@ export async function startWorker() {
   const runtime = createWorkerRuntime({ config, logger, redisPublisher });
   logger.info({ env: config.NODE_ENV }, 'SupplyChainX BullMQ worker listening');
 
-  const shutdown = async (signal) => {
-    logger.info({ signal }, 'Shutting down worker gracefully');
-    await runtime.close();
-    if (redisPublisher && redisPublisher.status !== 'end') {
-      await redisPublisher.quit();
-    }
-    await disconnectDb();
-    process.exit(0);
-  };
+  const shutdown = createGracefulShutdown({
+    logger,
+    workerRuntime: runtime,
+    redisClients: [redisPublisher],
+    disconnectDbFn: disconnectDb,
+  });
 
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));

@@ -20,6 +20,10 @@ const outboxEventSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       required: true,
     },
+    requestId: {
+      type: String,
+      default: null,
+    },
     status: {
       type: String,
       enum: ['PENDING', 'DISPATCHED', 'COMPLETED', 'DEAD_LETTER'],
@@ -117,6 +121,10 @@ const deadLetterRecordSchema = new mongoose.Schema(
     payload: {
       type: mongoose.Schema.Types.Mixed,
       required: true,
+    },
+    requestId: {
+      type: String,
+      default: null,
     },
     attemptsMade: {
       type: Number,
