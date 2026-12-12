@@ -18,4 +18,3 @@ Asynchronous worker alerts (Workflow A low-stock drafts, Workflow B shipment del
 ## Consequences
 
 - Strict tenant isolation on real-time broadcasts and zero lost notifications on client network drops.
-

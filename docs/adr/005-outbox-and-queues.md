@@ -18,4 +18,3 @@ Background workflows (low-stock auto-reorder and stock-movement anomaly scoring)
 
 - Effectively-once workflow execution across API -> Outbox -> Redis/BullMQ -> Worker restarts and crash recovery.
 - Requires MongoDB replica set (`rs0`) for multi-document ACID transactions in both API and worker processes.
-

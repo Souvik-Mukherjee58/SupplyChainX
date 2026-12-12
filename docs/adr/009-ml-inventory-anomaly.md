@@ -22,4 +22,3 @@ Workflow C evaluates stock movements asynchronously via Outbox -> BullMQ Worker 
 ## Consequences
 
 - Zero false-positive flood in inventory alerts while preserving full per-feature anomaly explanations (`qtyZVsProduct`, `qtyToAvgRatio`, `unitCostRatio`, etc.) in `AnomalyAlert`.
-

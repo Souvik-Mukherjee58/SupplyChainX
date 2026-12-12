@@ -20,4 +20,3 @@ Retrying browser or client POST requests on network timeouts for inventory movem
 ## Consequences
 
 - Safe client retries without duplicate inventory/money ledger effects, while protecting against accidental key reuse across distinct requests.
-

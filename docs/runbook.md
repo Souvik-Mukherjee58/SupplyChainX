@@ -70,4 +70,3 @@ reg.rollback("delivery_delay", expected_cas_seq=<current_cas_seq>)
 ```
 
 3. Restart `ml-service` (`docker compose restart ml`) so workers immediately load the verified SHA-256 previous version. Startup automatically aborts if any artifact checksum fails verification.
-

@@ -22,4 +22,3 @@ Workflow B scores shipment delivery delay risk from route distance, carrier reli
 ## Consequences
 
 - Calibrated delay probabilities trigger Workflow B alerts on affected POs; PSI drift monitoring (`check_drift.py`) and compare-before-promote (`retrain_and_compare.py`) protect production accuracy.
-
