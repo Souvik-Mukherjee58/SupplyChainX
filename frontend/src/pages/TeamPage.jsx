@@ -11,6 +11,78 @@ import { DataTable } from '../components/DataTable.jsx';
 import { Modal } from '../components/Modal.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
+function TeamSection({
+  title,
+  query,
+  columns,
+  loadingMsg,
+  emptyMsg,
+  keyField = '_id',
+  onPageChange,
+}) {
+  if (query.isLoading) return <LoadingState message={loadingMsg} />;
+  if (query.isError) return <ErrorState message={query.error.message} />;
+  const rows = query.data?.data || [];
+  if (rows.length === 0) return <EmptyState title={emptyMsg} />;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <DataTable
+        columns={columns}
+        rows={rows}
+        keyField={keyField}
+        meta={query.data?.meta}
+        onPageChange={onPageChange}
+      />
+    </section>
+  );
+}
+
+function InviteUserModal({ open, onClose, formError, onSubmit, register, errors, isSubmitting }) {
+  return (
+    <Modal open={open} title="Invite User" onClose={onClose}>
+      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      <form onSubmit={onSubmit} className="space-y-3" noValidate>
+        <div>
+          <label htmlFor="inv-email" className="block text-sm font-medium">
+            Email
+          </label>
+          <input
+            id="inv-email"
+            type="email"
+            {...register('email')}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+          {errors.email && <p className="text-xs text-rose-600">{errors.email.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="inv-role" className="block text-sm font-medium">
+            Role
+          </label>
+          <select
+            id="inv-role"
+            {...register('role')}
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          >
+            {ROLES.map((role) => (
+              <option key={role} value={role}>
+                {ROLE_LABELS[role]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+        >
+          {isSubmitting ? 'Sending invite...' : 'Create Invite'}
+        </button>
+      </form>
+    </Modal>
+  );
+}
+
 export function TeamPage() {
   const { permissions } = useAuth();
   const queryClient = useQueryClient();
@@ -88,7 +160,7 @@ export function TeamPage() {
           <button
             type="button"
             onClick={() => setInviteOpen(true)}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             Invite Team Member
           </button>
@@ -102,85 +174,39 @@ export function TeamPage() {
       )}
 
       {canReadUsers && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">Organization Members</h2>
-          {usersQuery.isLoading && <LoadingState message="Loading team members..." />}
-          {usersQuery.isError && <ErrorState message={usersQuery.error.message} />}
-          {!usersQuery.isLoading && !usersQuery.isError && usersQuery.data.data.length === 0 && (
-            <EmptyState title="No members found" />
-          )}
-          {!usersQuery.isLoading && !usersQuery.isError && usersQuery.data.data.length > 0 && (
-            <DataTable columns={userCols} rows={usersQuery.data.data} keyField="id" />
-          )}
-        </section>
+        <TeamSection
+          title="Organization Members"
+          query={usersQuery}
+          columns={userCols}
+          loadingMsg="Loading team members..."
+          emptyMsg="No members found"
+          keyField="id"
+        />
       )}
 
       {canReadAudit && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">Audit Log</h2>
-          {auditQuery.isLoading && <LoadingState message="Loading audit log..." />}
-          {auditQuery.isError && <ErrorState message={auditQuery.error.message} />}
-          {!auditQuery.isLoading && !auditQuery.isError && auditQuery.data.data.length === 0 && (
-            <EmptyState title="No audit events yet" />
-          )}
-          {!auditQuery.isLoading && !auditQuery.isError && auditQuery.data.data.length > 0 && (
-            <DataTable
-              columns={auditCols}
-              rows={auditQuery.data.data}
-              meta={auditQuery.data.meta}
-              onPageChange={setAuditPage}
-            />
-          )}
-        </section>
+        <TeamSection
+          title="Audit Log"
+          query={auditQuery}
+          columns={auditCols}
+          loadingMsg="Loading audit log..."
+          emptyMsg="No audit events yet"
+          onPageChange={setAuditPage}
+        />
       )}
 
-      <Modal open={inviteOpen} title="Invite User" onClose={() => setInviteOpen(false)}>
-        {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
-        <form
-          onSubmit={handleSubmit((vals) => {
-            setFormError('');
-            return inviteMut.mutateAsync(vals);
-          })}
-          className="space-y-3"
-          noValidate
-        >
-          <div>
-            <label htmlFor="inv-email" className="block text-sm font-medium">
-              Email
-            </label>
-            <input
-              id="inv-email"
-              type="email"
-              {...register('email')}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-            {errors.email && <p className="text-xs text-rose-600">{errors.email.message}</p>}
-          </div>
-          <div>
-            <label htmlFor="inv-role" className="block text-sm font-medium">
-              Role
-            </label>
-            <select
-              id="inv-role"
-              {...register('role')}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            >
-              {ROLES.map((role) => (
-                <option key={role} value={role}>
-                  {ROLE_LABELS[role]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
-          >
-            {isSubmitting ? 'Sending invite...' : 'Create Invite'}
-          </button>
-        </form>
-      </Modal>
+      <InviteUserModal
+        open={inviteOpen}
+        onClose={() => setInviteOpen(false)}
+        formError={formError}
+        register={register}
+        errors={errors}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit((vals) => {
+          setFormError('');
+          return inviteMut.mutateAsync(vals);
+        })}
+      />
     </div>
   );
 }

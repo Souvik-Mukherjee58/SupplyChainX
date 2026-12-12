@@ -1,0 +1,64 @@
+import { formatDate, formatPaise } from '../utils/formatters.js';
+import { StatusBadge } from './StatusBadge.jsx';
+import { PoActionButtons, RequisitionActionButtons } from './ProcurementActionButtons.jsx';
+
+export function buildRequisitionColumns({
+  userId,
+  canCreateReq,
+  canApproveReq,
+  canCreatePo,
+  onAction,
+  onOpenPo,
+}) {
+  return [
+    { key: 'reqNumber', header: 'Req #' },
+    { key: 'warehouse', header: 'Warehouse', render: (r) => r.warehouseId?.code || '—' },
+    { key: 'requester', header: 'Requester', render: (r) => r.requesterId?.name || 'Auto Reorder' },
+    { key: 'totalAmountPaise', header: 'Total', render: (r) => formatPaise(r.totalAmountPaise) },
+    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+    { key: 'version', header: 'Ver' },
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) => (
+        <RequisitionActionButtons
+          row={r}
+          userId={userId}
+          canCreateReq={canCreateReq}
+          canApproveReq={canApproveReq}
+          canCreatePo={canCreatePo}
+          onAction={onAction}
+          onOpenPo={onOpenPo}
+        />
+      ),
+    },
+  ];
+}
+
+export function buildPoColumns({ canReceivePo, canClosePo, onReceive, onClose }) {
+  return [
+    { key: 'poNumber', header: 'PO #' },
+    { key: 'supplier', header: 'Supplier', render: (r) => r.supplierId?.name || '—' },
+    { key: 'warehouse', header: 'Warehouse', render: (r) => r.warehouseId?.code || '—' },
+    { key: 'totalAmountPaise', header: 'Amount', render: (r) => formatPaise(r.totalAmountPaise) },
+    {
+      key: 'expectedDeliveryDate',
+      header: 'Expected Delivery',
+      render: (r) => formatDate(r.expectedDeliveryDate),
+    },
+    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) => (
+        <PoActionButtons
+          row={r}
+          canReceivePo={canReceivePo}
+          canClosePo={canClosePo}
+          onReceive={onReceive}
+          onClose={onClose}
+        />
+      ),
+    },
+  ];
+}

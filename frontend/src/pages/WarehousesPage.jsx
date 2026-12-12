@@ -10,6 +10,108 @@ import { DataTable } from '../components/DataTable.jsx';
 import { Modal } from '../components/Modal.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
+function WarehousesTableSection({ query, columns, onPageChange }) {
+  if (query.isLoading) return <LoadingState message="Loading warehouses..." />;
+  if (query.isError)
+    return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
+  const rows = query.data?.data || [];
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title="No warehouses yet"
+        description="Add your first warehouse to begin tracking stock balances."
+      />
+    );
+  }
+  return (
+    <DataTable columns={columns} rows={rows} meta={query.data.meta} onPageChange={onPageChange} />
+  );
+}
+
+function WarehouseFormModal({
+  open,
+  onClose,
+  formError,
+  onSubmit,
+  register,
+  errors,
+  isSubmitting,
+}) {
+  return (
+    <Modal open={open} title="New Warehouse" onClose={onClose}>
+      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      <form onSubmit={onSubmit} className="space-y-3" noValidate>
+        <div>
+          <label htmlFor="wh-code" className="block text-sm font-medium">
+            Warehouse Code
+          </label>
+          <input
+            id="wh-code"
+            {...register('code')}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+          {errors.code && <p className="text-xs text-rose-600">{errors.code.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="wh-name" className="block text-sm font-medium">
+            Name
+          </label>
+          <input
+            id="wh-name"
+            {...register('name')}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+          {errors.name && <p className="text-xs text-rose-600">{errors.name.message}</p>}
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="wh-city" className="block text-sm font-medium">
+              City
+            </label>
+            <input
+              id="wh-city"
+              {...register('city')}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            />
+            {errors.city && <p className="text-xs text-rose-600">{errors.city.message}</p>}
+          </div>
+          <div>
+            <label htmlFor="wh-country" className="block text-sm font-medium">
+              Country
+            </label>
+            <input
+              id="wh-country"
+              {...register('country')}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="wh-cap" className="block text-sm font-medium">
+            Capacity (Integer Units)
+          </label>
+          <input
+            id="wh-cap"
+            type="number"
+            {...register('capacityUnits')}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+          {errors.capacityUnits && (
+            <p className="text-xs text-rose-600">{errors.capacityUnits.message}</p>
+          )}
+        </div>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+        >
+          {isSubmitting ? 'Saving...' : 'Create Warehouse'}
+        </button>
+      </form>
+    </Modal>
+  );
+}
+
 export function WarehousesPage() {
   const { permissions } = useAuth();
   const queryClient = useQueryClient();
@@ -20,13 +122,11 @@ export function WarehousesPage() {
 
   const canCreate = hasPermission(permissions, 'warehouses', 'create');
   const canDelete = hasPermission(permissions, 'warehouses', 'delete');
+  const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
 
   const query = useQuery({
     queryKey: ['warehouses', page, search],
-    queryFn: () =>
-      apiRequest(
-        `/warehouses?page=${page}&limit=10${search ? `&search=${encodeURIComponent(search)}` : ''}`
-      ),
+    queryFn: () => apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`),
   });
 
   const {
@@ -69,7 +169,7 @@ export function WarehousesPage() {
     });
   };
 
-  const columns = [
+  const baseCols = [
     { key: 'code', header: 'Code' },
     { key: 'name', header: 'Name' },
     {
@@ -78,24 +178,25 @@ export function WarehousesPage() {
       render: (r) => `${r.location?.city || ''}, ${r.location?.country || ''}`,
     },
     { key: 'capacityUnits', header: 'Capacity (Units)' },
-    ...(canDelete
-      ? [
-          {
-            key: 'actions',
-            header: 'Actions',
-            render: (r) => (
-              <button
-                type="button"
-                onClick={() => deleteMut.mutate(r._id)}
-                className="text-xs font-medium text-rose-600 hover:underline"
-              >
-                Delete
-              </button>
-            ),
-          },
-        ]
-      : []),
   ];
+  const columns = canDelete
+    ? [
+        ...baseCols,
+        {
+          key: 'actions',
+          header: 'Actions',
+          render: (r) => (
+            <button
+              type="button"
+              onClick={() => deleteMut.mutate(r._id)}
+              className="text-xs font-medium text-rose-600 hover:underline"
+            >
+              Delete
+            </button>
+          ),
+        },
+      ]
+    : baseCols;
 
   return (
     <div className="space-y-4">
@@ -110,7 +211,7 @@ export function WarehousesPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             Add Warehouse
           </button>
@@ -134,96 +235,17 @@ export function WarehousesPage() {
         />
       </div>
 
-      {query.isLoading && <LoadingState message="Loading warehouses..." />}
-      {query.isError && (
-        <ErrorState message={query.error.message} onRetry={() => query.refetch()} />
-      )}
-      {!query.isLoading && !query.isError && query.data.data.length === 0 && (
-        <EmptyState
-          title="No warehouses yet"
-          description="Add your first warehouse to begin tracking stock balances."
-        />
-      )}
-      {!query.isLoading && !query.isError && query.data.data.length > 0 && (
-        <DataTable
-          columns={columns}
-          rows={query.data.data}
-          meta={query.data.meta}
-          onPageChange={setPage}
-        />
-      )}
+      <WarehousesTableSection query={query} columns={columns} onPageChange={setPage} />
 
-      <Modal open={modalOpen} title="New Warehouse" onClose={() => setModalOpen(false)}>
-        {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
-          <div>
-            <label htmlFor="wh-code" className="block text-sm font-medium">
-              Warehouse Code
-            </label>
-            <input
-              id="wh-code"
-              {...register('code')}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-            {errors.code && <p className="text-xs text-rose-600">{errors.code.message}</p>}
-          </div>
-          <div>
-            <label htmlFor="wh-name" className="block text-sm font-medium">
-              Name
-            </label>
-            <input
-              id="wh-name"
-              {...register('name')}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-            {errors.name && <p className="text-xs text-rose-600">{errors.name.message}</p>}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="wh-city" className="block text-sm font-medium">
-                City
-              </label>
-              <input
-                id="wh-city"
-                {...register('city')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.city && <p className="text-xs text-rose-600">{errors.city.message}</p>}
-            </div>
-            <div>
-              <label htmlFor="wh-country" className="block text-sm font-medium">
-                Country
-              </label>
-              <input
-                id="wh-country"
-                {...register('country')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-            </div>
-          </div>
-          <div>
-            <label htmlFor="wh-cap" className="block text-sm font-medium">
-              Capacity (Integer Units)
-            </label>
-            <input
-              id="wh-cap"
-              type="number"
-              {...register('capacityUnits')}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-            {errors.capacityUnits && (
-              <p className="text-xs text-rose-600">{errors.capacityUnits.message}</p>
-            )}
-          </div>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
-          >
-            {isSubmitting ? 'Saving...' : 'Create Warehouse'}
-          </button>
-        </form>
-      </Modal>
+      <WarehouseFormModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        formError={formError}
+        onSubmit={handleSubmit(onSubmit)}
+        register={register}
+        errors={errors}
+        isSubmitting={isSubmitting}
+      />
     </div>
   );
 }

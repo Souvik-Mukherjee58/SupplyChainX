@@ -107,7 +107,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+            className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
           >
             {isSubmitting ? 'Creating workspace...' : 'Register Organization'}
           </button>
@@ -115,7 +115,7 @@ export function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-sky-600 hover:underline dark:text-sky-400">
+          <Link to="/login" className="font-medium text-sky-700 hover:underline dark:text-sky-400">
             Sign in
           </Link>
         </p>

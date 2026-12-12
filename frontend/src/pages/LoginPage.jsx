@@ -81,7 +81,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+            className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
           >
             {isSubmitting ? 'Signing in...' : 'Sign In'}
           </button>
@@ -91,7 +91,7 @@ export function LoginPage() {
           New organization?{' '}
           <Link
             to="/register"
-            className="font-medium text-sky-600 hover:underline dark:text-sky-400"
+            className="font-medium text-sky-700 hover:underline dark:text-sky-400"
           >
             Create an organization
           </Link>

@@ -1,27 +1,104 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Link } from 'react-router-dom';
-import { apiRequest } from '../api/client.js';
-import { formatPaise } from '../utils/formatters.js';
-import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { apiFetchRaw, apiRequest } from '../api/client.js';
+import {
+  AnalyticsFilterBar,
+  OperationalKpiRow,
+  PrimaryOverviewKpis,
+  SpendChartSection,
+} from '../components/DashboardWidgets.jsx';
+import { ErrorState, LoadingState } from '../components/StateViews.jsx';
 
-function KpiCard({ title, value, subtitle }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        {title}
-      </p>
-      <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{value}</p>
-      {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
-    </div>
-  );
+function buildAnalyticsQuery(filters) {
+  const params = new URLSearchParams();
+  for (const key of ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId']) {
+    if (filters[key]) params.set(key, filters[key]);
+  }
+  const qs = params.toString();
+  return qs ? `?${qs}` : '';
 }
 
-export function DashboardPage() {
+function useDashboardData(filters) {
+  const analyticsQueryString = buildAnalyticsQuery(filters);
   const summaryQuery = useQuery({
     queryKey: ['dashboard', 'summary'],
     queryFn: () => apiRequest('/dashboard/summary'),
   });
+  const analyticsQuery = useQuery({
+    queryKey: ['analytics', 'overview', filters],
+    queryFn: () => apiRequest(`/analytics/overview${analyticsQueryString}`),
+    retry: false,
+  });
+  const warehousesQuery = useQuery({
+    queryKey: ['warehouses-filter'],
+    queryFn: () => apiRequest('/warehouses?page=1&limit=50'),
+    retry: false,
+  });
+  const suppliersQuery = useQuery({
+    queryKey: ['suppliers-filter'],
+    queryFn: () => apiRequest('/suppliers?page=1&limit=50'),
+    retry: false,
+  });
+  const productsQuery = useQuery({
+    queryKey: ['products-filter'],
+    queryFn: () => apiRequest('/products?page=1&limit=50'),
+    retry: false,
+  });
+  return {
+    analyticsQueryString,
+    summaryQuery,
+    analyticsQuery,
+    warehousesQuery,
+    suppliersQuery,
+    productsQuery,
+  };
+}
+
+async function triggerCsvDownload(analyticsQueryString, setExportError) {
+  setExportError('');
+  try {
+    const res = await apiFetchRaw(`/analytics/export${analyticsQueryString}`);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'supplychainx-analytics.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    setExportError(err.message || 'CSV export failed');
+  }
+}
+
+function extractFilterLists({ warehousesQuery, suppliersQuery, productsQuery }) {
+  return {
+    warehouses: warehousesQuery.data?.data ?? [],
+    suppliers: suppliersQuery.data?.data ?? [],
+    products: productsQuery.data?.data ?? [],
+  };
+}
+
+export function DashboardPage() {
+  const [filters, setFilters] = useState({
+    startDate: '',
+    endDate: '',
+    warehouseId: '',
+    supplierId: '',
+    productId: '',
+  });
+  const [exportError, setExportError] = useState('');
+
+  const {
+    analyticsQueryString,
+    summaryQuery,
+    analyticsQuery,
+    warehousesQuery,
+    suppliersQuery,
+    productsQuery,
+  } = useDashboardData(filters);
 
   if (summaryQuery.isLoading) return <LoadingState message="Computing organization KPIs..." />;
   if (summaryQuery.isError) {
@@ -34,12 +111,13 @@ export function DashboardPage() {
   }
 
   const data = summaryQuery.data.data;
-  const chartData = (data.spendByMonth || []).map((row) => ({
+  const chartData = (data.spendByMonth ?? []).map((row) => ({
     month: row.month,
     spendRupees: Math.round(row.spendPaise / 100),
     spendPaise: row.spendPaise,
     orderCount: row.orderCount,
   }));
+  const filterLists = extractFilterLists({ warehousesQuery, suppliersQuery, productsQuery });
 
   return (
     <div className="space-y-6">
@@ -50,68 +128,43 @@ export function DashboardPage() {
             Live metrics aggregated directly from organization inventory and procurement records
           </p>
         </div>
-        <Link
-          to="/forecast"
-          className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
-        >
-          Open Demand Forecast
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => triggerCsvDownload(analyticsQueryString, setExportError)}
+            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+          >
+            Export Analytics CSV
+          </button>
+          <Link
+            to="/forecast"
+            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          >
+            Open Demand Forecast
+          </Link>
+        </div>
       </div>
 
+      {exportError && (
+        <p role="alert" className="text-sm text-rose-600">
+          {exportError}
+        </p>
+      )}
+
+      <PrimaryOverviewKpis data={data} />
+
       <section
-        aria-label="Key Performance Indicators"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        aria-label="Operational Analytics & Filters"
+        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
-        <KpiCard
-          title="Inventory Value"
-          value={formatPaise(data.inventoryValuePaise)}
-          subtitle={`${data.totalUnits} total units on hand`}
-        />
-        <KpiCard
-          title="Low-Stock Alerts"
-          value={String(data.lowStockCount)}
-          subtitle="SKU-warehouse pairs at or below reorder point"
-        />
-        <KpiCard
-          title="Open Purchase Orders"
-          value={String(data.openPosCount)}
-          subtitle="OPEN or PARTIALLY_RECEIVED"
-        />
-        <KpiCard
-          title="Supplier On-Time Rate"
-          value={
-            data.supplierOnTimeRatePct === null ? 'No deliveries' : `${data.supplierOnTimeRatePct}%`
-          }
-          subtitle={`${data.supplierDeliveriesTotal} completed deliveries`}
-        />
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">Operational Analytics</h2>
+          <AnalyticsFilterBar filters={filters} setFilters={setFilters} {...filterLists} />
+        </div>
+        <OperationalKpiRow kpis={analyticsQuery.data?.data?.kpis} />
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-4 text-lg font-semibold">Monthly Procurement Spend</h2>
-        {chartData.length === 0 ? (
-          <EmptyState
-            title="No purchase orders recorded yet"
-            description="Create and convert a requisition into a purchase order to see monthly spend trends."
-          />
-        ) : (
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-                <XAxis dataKey="month" />
-                <YAxis />
-                <Tooltip
-                  formatter={(_val, _name, props) => [
-                    formatPaise(props.payload.spendPaise),
-                    'Spend',
-                  ]}
-                />
-                <Bar dataKey="spendRupees" fill="#0284c7" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-      </section>
+      <SpendChartSection chartData={chartData} />
     </div>
   );
 }

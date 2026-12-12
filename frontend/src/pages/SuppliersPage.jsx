@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { apiRequest } from '../api/client.js';
+import { apiRequest, apiUploadFile } from '../api/client.js';
 import { useAuth } from '../context/hooks.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { supplierSchema } from '../schemas/index.js';
 import { DataTable } from '../components/DataTable.jsx';
-import { Modal } from '../components/Modal.jsx';
+import { SupplierModal } from '../components/SupplierModal.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
 export function SuppliersPage() {
@@ -17,8 +17,10 @@ export function SuppliersPage() {
   const [search, setSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [formError, setFormError] = useState('');
+  const [uploadNotice, setUploadNotice] = useState('');
 
   const canCreate = hasPermission(permissions, 'suppliers', 'create');
+  const canUpdate = hasPermission(permissions, 'suppliers', 'update');
   const canDelete = hasPermission(permissions, 'suppliers', 'delete');
 
   const query = useQuery({
@@ -53,6 +55,18 @@ export function SuppliersPage() {
     mutationFn: (id) => apiRequest(`/suppliers/${id}`, { method: 'DELETE' }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['suppliers'] }),
   });
+
+  const handleFileUpload = async (supplierId, file) => {
+    if (!file) return;
+    setUploadNotice('');
+    try {
+      await apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: 'compliance' });
+      setUploadNotice(`Uploaded ${file.name} safely`);
+      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
+    } catch (err) {
+      setUploadNotice(err.message || 'Document upload failed');
+    }
+  };
 
   const onSubmit = (values) => {
     setFormError('');
@@ -90,6 +104,26 @@ export function SuppliersPage() {
           ? `${Math.round((r.onTimeDeliveries / r.totalDeliveries) * 100)}% (${r.onTimeDeliveries}/${r.totalDeliveries})`
           : 'No deliveries',
     },
+    {
+      key: 'documents',
+      header: 'Documents',
+      render: (r) => (
+        <div className="flex flex-col gap-1 text-xs">
+          <span>{(r.documents || []).length} doc(s)</span>
+          {canUpdate && (
+            <label className="cursor-pointer text-sky-700 hover:underline dark:text-sky-400">
+              Upload PDF/Img
+              <input
+                type="file"
+                accept=".pdf,.png,.jpg,.jpeg"
+                className="sr-only"
+                onChange={(e) => handleFileUpload(r._id, e.target.files?.[0])}
+              />
+            </label>
+          )}
+        </div>
+      ),
+    },
     ...(canDelete
       ? [
           {
@@ -109,6 +143,8 @@ export function SuppliersPage() {
       : []),
   ];
 
+  const rows = query.data?.data || [];
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -122,7 +158,7 @@ export function SuppliersPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             Add Supplier
           </button>
@@ -141,130 +177,35 @@ export function SuppliersPage() {
         className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
       />
 
-      {query.isLoading && <LoadingState message="Loading suppliers..." />}
-      {query.isError && (
-        <ErrorState message={query.error.message} onRetry={() => query.refetch()} />
+      {uploadNotice && (
+        <p role="status" className="text-xs font-medium text-sky-700 dark:text-sky-300">
+          {uploadNotice}
+        </p>
       )}
-      {!query.isLoading && !query.isError && query.data.data.length === 0 && (
+
+      {query.isLoading ? (
+        <LoadingState message="Loading suppliers..." />
+      ) : query.isError ? (
+        <ErrorState message={query.error.message} onRetry={() => query.refetch()} />
+      ) : rows.length === 0 ? (
         <EmptyState
           title="No suppliers found"
           description="Create a supplier to issue purchase orders."
         />
-      )}
-      {!query.isLoading && !query.isError && query.data.data.length > 0 && (
-        <DataTable
-          columns={columns}
-          rows={query.data.data}
-          meta={query.data.meta}
-          onPageChange={setPage}
-        />
+      ) : (
+        <DataTable columns={columns} rows={rows} meta={query.data.meta} onPageChange={setPage} />
       )}
 
-      <Modal open={modalOpen} title="New Supplier" onClose={() => setModalOpen(false)}>
-        {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="sup-code" className="block text-sm font-medium">
-                Supplier Code
-              </label>
-              <input
-                id="sup-code"
-                {...register('code')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.code && <p className="text-xs text-rose-600">{errors.code.message}</p>}
-            </div>
-            <div>
-              <label htmlFor="sup-cat" className="block text-sm font-medium">
-                Category
-              </label>
-              <input
-                id="sup-cat"
-                {...register('category')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.category && (
-                <p className="text-xs text-rose-600">{errors.category.message}</p>
-              )}
-            </div>
-          </div>
-          <div>
-            <label htmlFor="sup-name" className="block text-sm font-medium">
-              Company Name
-            </label>
-            <input
-              id="sup-name"
-              {...register('name')}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-            {errors.name && <p className="text-xs text-rose-600">{errors.name.message}</p>}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="sup-cname" className="block text-sm font-medium">
-                Contact Name
-              </label>
-              <input
-                id="sup-cname"
-                {...register('contactName')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.contactName && (
-                <p className="text-xs text-rose-600">{errors.contactName.message}</p>
-              )}
-            </div>
-            <div>
-              <label htmlFor="sup-cemail" className="block text-sm font-medium">
-                Contact Email
-              </label>
-              <input
-                id="sup-cemail"
-                type="email"
-                {...register('contactEmail')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.contactEmail && (
-                <p className="text-xs text-rose-600">{errors.contactEmail.message}</p>
-              )}
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="sup-lead" className="block text-sm font-medium">
-                Lead Time (Days)
-              </label>
-              <input
-                id="sup-lead"
-                type="number"
-                {...register('leadTimeDays')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-              {errors.leadTimeDays && (
-                <p className="text-xs text-rose-600">{errors.leadTimeDays.message}</p>
-              )}
-            </div>
-            <div>
-              <label htmlFor="sup-doc" className="block text-sm font-medium">
-                Compliance Doc (Optional)
-              </label>
-              <input
-                id="sup-doc"
-                placeholder="ISO-9001.pdf"
-                {...register('docName')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-            </div>
-          </div>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
-          >
-            {isSubmitting ? 'Saving...' : 'Create Supplier'}
-          </button>
-        </form>
-      </Modal>
+      <SupplierModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        formError={formError}
+        handleSubmit={handleSubmit}
+        onSubmit={onSubmit}
+        register={register}
+        errors={errors}
+        isSubmitting={isSubmitting}
+      />
     </div>
   );
 }

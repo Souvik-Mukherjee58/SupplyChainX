@@ -14,7 +14,10 @@ import { SuppliersPage } from './pages/SuppliersPage.jsx';
 import { ProductsPage } from './pages/ProductsPage.jsx';
 import { InventoryPage } from './pages/InventoryPage.jsx';
 import { ProcurementPage } from './pages/ProcurementPage.jsx';
+import { ShipmentsPage } from './pages/ShipmentsPage.jsx';
+import { AnomaliesPage } from './pages/AnomaliesPage.jsx';
 import { ForecastPage } from './pages/ForecastPage.jsx';
+import { DlqPage } from './pages/DlqPage.jsx';
 import { TeamPage } from './pages/TeamPage.jsx';
 
 function ProtectedRoute({ children }) {
@@ -52,7 +55,10 @@ export function AppRoutes() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="inventory" element={<InventoryPage />} />
         <Route path="procurement" element={<ProcurementPage />} />
+        <Route path="shipments" element={<ShipmentsPage />} />
+        <Route path="anomalies" element={<AnomaliesPage />} />
         <Route path="forecast" element={<ForecastPage />} />
+        <Route path="dlq" element={<DlqPage />} />
         <Route path="team" element={<TeamPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

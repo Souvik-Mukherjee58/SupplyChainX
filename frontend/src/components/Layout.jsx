@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth, useTheme } from '../context/hooks.js';
 import { hasPermission, ROLE_LABELS } from '../permissions/rbac.js';
+import { NotificationsBell } from './NotificationsBell.jsx';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', resource: 'dashboard', action: 'read' },
@@ -9,7 +10,10 @@ const NAV_ITEMS = [
   { to: '/products', label: 'Products & SKUs', resource: 'products', action: 'read' },
   { to: '/inventory', label: 'Inventory', resource: 'inventory', action: 'read' },
   { to: '/procurement', label: 'Procurement', resource: 'requisitions', action: 'read' },
+  { to: '/shipments', label: 'Shipments', resource: 'shipments', action: 'read' },
+  { to: '/anomalies', label: 'Anomalies', resource: 'anomalies', action: 'read' },
   { to: '/forecast', label: 'Demand Forecast', resource: 'forecasts', action: 'read' },
+  { to: '/dlq', label: 'DLQ Admin', resource: 'dlq', action: 'read' },
   { to: '/team', label: 'Team & Audit', resource: 'users', action: 'read' },
 ];
 
@@ -30,7 +34,7 @@ export function Layout() {
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-700 focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to main content
       </a>
@@ -39,7 +43,7 @@ export function Layout() {
         <aside className="w-full border-b border-slate-200 bg-white md:w-64 md:border-b-0 md:border-r dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
             <div>
-              <span className="text-lg font-bold tracking-tight text-sky-600 dark:text-sky-400">
+              <span className="text-lg font-bold tracking-tight text-sky-700 dark:text-sky-400">
                 SupplyChainX
               </span>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -76,10 +80,13 @@ export function Layout() {
             </div>
 
             <div className="flex items-center gap-3">
+              <NotificationsBell />
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                aria-label={
+                  theme === 'dark' ? 'Light Mode (switch theme)' : 'Dark Mode (switch theme)'
+                }
                 className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
               >
                 {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
