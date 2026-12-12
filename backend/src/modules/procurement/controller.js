@@ -1,4 +1,5 @@
 import { sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
 import { procurementService } from './service.js';
 
 export const procurementController = {
@@ -77,6 +78,7 @@ export const procurementController = {
       expectedDeliveryDate: req.validated.body.expectedDeliveryDate,
       requestId: req.id,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, po, {}, 201);
   },
 
@@ -105,6 +107,7 @@ export const procurementController = {
       data: req.validated.body,
       requestId: req.id,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, result, {}, 201);
   },
 
@@ -117,6 +120,7 @@ export const procurementController = {
       version: req.validated.body.version,
       requestId: req.id,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, updated);
   },
 };

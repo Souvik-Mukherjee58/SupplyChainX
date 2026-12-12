@@ -6,6 +6,7 @@ export const dashboardController = {
     const data = await dashboardService.getSummary({
       orgId: req.user.orgId,
       months: req.validated.query.months,
+      redisClient: req.app?.locals?.redisClient || null,
     });
     return sendSuccess(res, data);
   },

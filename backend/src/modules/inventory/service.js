@@ -165,8 +165,15 @@ async function emitMovementOutbox({
 
 export const inventoryService = {
   async listBalances({ orgId, page, limit, warehouseId, productId, lowStockOnly }) {
-    const raw = await inventoryRepository.findBalances({ orgId, warehouseId, productId });
-    const enriched = raw
+    const { items: raw, total } = await inventoryRepository.findBalancesPaginated({
+      orgId,
+      page,
+      limit,
+      warehouseId,
+      productId,
+      lowStockOnly,
+    });
+    const items = raw
       .filter((b) => b.productId && b.warehouseId)
       .map((b) => {
         const product = /** @type {any} */ (b.productId);
@@ -183,9 +190,7 @@ export const inventoryService = {
         };
       });
 
-    const filtered = lowStockOnly ? enriched.filter((b) => b.isLowStock) : enriched;
-    const items = filtered.slice((page - 1) * limit, page * limit);
-    return { items, meta: buildPaginationMeta({ page, limit, total: filtered.length }) };
+    return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
   async listMovements({ orgId, page, limit, warehouseId, productId, type }) {

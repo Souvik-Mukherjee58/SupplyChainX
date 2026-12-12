@@ -1,4 +1,5 @@
 import { sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
 import { productService } from './service.js';
 
 export const productController = {
@@ -38,6 +39,7 @@ export const productController = {
       data: req.validated.body,
       requestId: req.id,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, updated);
   },
 
@@ -49,6 +51,7 @@ export const productController = {
       id: req.validated.params.id,
       requestId: req.id,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, result);
   },
 };

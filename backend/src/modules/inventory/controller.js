@@ -1,4 +1,5 @@
 import { sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
 import { inventoryService } from './service.js';
 
 export const inventoryController = {
@@ -30,6 +31,7 @@ export const inventoryController = {
     if (typeof onOutboxEvents === 'function' && result.outboxEvents?.length > 0) {
       await onOutboxEvents(result.outboxEvents);
     }
+    await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
     return sendSuccess(res, result, {}, 201);
   },
 };

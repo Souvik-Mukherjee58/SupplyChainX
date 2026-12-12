@@ -44,37 +44,30 @@ async function runProfile() {
     const orgId = org._id.toString();
     const orgObjId = new mongoose.Types.ObjectId(orgId);
 
-    const [balExplain, lowStockExplain] = await Promise.all([
-      InventoryBalance.find({ orgId: orgObjId }).sort({ updatedAt: -1 }).explain('executionStats'),
-      InventoryBalance.aggregate([
-        { $match: { orgId: orgObjId } },
-        {
-          $lookup: {
-            from: 'products',
-            localField: 'productId',
-            foreignField: '_id',
-            as: 'product',
-          },
-        },
-        { $unwind: '$product' },
-        { $match: { $expr: { $lte: ['$quantity', '$product.reorderPoint'] } } },
-        { $count: 'lowStockCount' },
-      ]).explain('executionStats'),
+    const [balExplain, balScanExplain] = await Promise.all([
+      InventoryBalance.find({ orgId: orgObjId })
+        .sort({ updatedAt: -1 })
+        .limit(20)
+        .explain('executionStats'),
+      InventoryBalance.find({ orgId: orgObjId })
+        .select('productId quantity totalValuePaise')
+        .lean()
+        .explain('executionStats'),
     ]);
 
     const listBalancesTiming = await timeCalls('inventory.listBalances(p1,20)', 10, () =>
       inventoryService.listBalances({ orgId, page: 1, limit: 20 })
     );
-    const dashboardTiming = await timeCalls('dashboard.aggregateSummary', 10, () =>
-      dashboardRepository.aggregateSummary(orgId)
+    const dashboardTiming = await timeCalls('dashboard.aggregateSummary({months:6})', 10, () =>
+      dashboardRepository.aggregateSummary({ orgId, months: 6 })
     );
 
     const report = {
       orgId,
       listBalancesTiming,
       dashboardTiming,
-      explainListBalancesFindAll: summarizeExplain(balExplain),
-      explainDashboardLowStockLookup: summarizeExplain(lowStockExplain),
+      explainListBalancesPaginated: summarizeExplain(balExplain),
+      explainDashboardProjectedBalances: summarizeExplain(balScanExplain),
     };
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } finally {

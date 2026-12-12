@@ -1,4 +1,5 @@
 import { sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
 import { supplierService } from './service.js';
 
 function extractUploadPayload(req, config) {
@@ -58,6 +59,7 @@ export function createSupplierController(config) {
         data: req.validated.body,
         requestId: req.id,
       });
+      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
       return sendSuccess(res, updated);
     },
 
@@ -69,6 +71,7 @@ export function createSupplierController(config) {
         id: req.validated.params.id,
         requestId: req.id,
       });
+      await invalidateDashboardCache(req.app?.locals?.redisClient, req.user.orgId);
       return sendSuccess(res, result);
     },
 

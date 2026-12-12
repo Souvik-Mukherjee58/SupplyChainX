@@ -235,6 +235,7 @@ export async function runSeed() {
     await Supplier.insertMany(suppliers);
     await Product.insertMany(products);
     await InventoryBalance.collection.insertMany(balances, { ordered: false });
+    await InventoryBalance.syncIndexes();
     await insertMovementsInBatches({
       orgId: org._id,
       products,

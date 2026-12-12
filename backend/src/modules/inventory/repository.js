@@ -1,5 +1,70 @@
 // @ts-check
+import mongoose from 'mongoose';
 import { InventoryBalance, StockMovement } from './model.js';
+
+function buildBalanceFilter({ orgId, warehouseId, productId, asObjectId = false }) {
+  const cast = (v) => (asObjectId ? new mongoose.Types.ObjectId(v) : v);
+  /** @type {any} */
+  const filter = { orgId: cast(orgId) };
+  if (warehouseId) filter.warehouseId = cast(warehouseId);
+  if (productId) filter.productId = cast(productId);
+  return filter;
+}
+
+async function aggregateLowStockBalances({ filter, orgObjId, skip, limit }) {
+  const rows = await InventoryBalance.aggregate([
+    { $match: filter },
+    { $lookup: { from: 'products', localField: 'productId', foreignField: '_id', as: 'product' } },
+    { $unwind: '$product' },
+    { $match: { 'product.orgId': orgObjId } },
+    { $match: { $expr: { $lte: ['$quantity', { $ifNull: ['$product.reorderPoint', 0] }] } } },
+    {
+      $lookup: {
+        from: 'warehouses',
+        localField: 'warehouseId',
+        foreignField: '_id',
+        as: 'warehouse',
+      },
+    },
+    { $unwind: '$warehouse' },
+    { $sort: { updatedAt: -1 } },
+    {
+      $facet: {
+        items: [
+          { $skip: skip },
+          { $limit: limit },
+          {
+            $project: {
+              _id: 1,
+              orgId: 1,
+              quantity: 1,
+              totalValuePaise: 1,
+              avgCostPaise: 1,
+              updatedAt: 1,
+              productId: {
+                _id: '$product._id',
+                sku: '$product.sku',
+                name: '$product.name',
+                unit: '$product.unit',
+                reorderPoint: '$product.reorderPoint',
+                safetyStock: '$product.safetyStock',
+                unitCostPaise: '$product.unitCostPaise',
+              },
+              warehouseId: {
+                _id: '$warehouse._id',
+                code: '$warehouse.code',
+                name: '$warehouse.name',
+              },
+            },
+          },
+        ],
+        total: [{ $count: 'count' }],
+      },
+    },
+  ]);
+  const first = rows[0] || { items: [], total: [] };
+  return { items: first.items, total: first.total[0]?.count || 0 };
+}
 
 export const inventoryRepository = {
   async findOrCreateBalance({ orgId, productId, warehouseId }, session) {
@@ -20,15 +85,34 @@ export const inventoryRepository = {
   },
 
   async findBalances({ orgId, warehouseId, productId }) {
-    const filter = { orgId };
-    if (warehouseId) filter.warehouseId = warehouseId;
-    if (productId) filter.productId = productId;
-
+    const filter = buildBalanceFilter({ orgId, warehouseId, productId });
     return InventoryBalance.find(filter)
       .populate('productId', 'sku name unit reorderPoint safetyStock unitCostPaise')
       .populate('warehouseId', 'code name')
       .sort({ updatedAt: -1 })
       .lean();
+  },
+
+  async findBalancesPaginated({ orgId, page, limit, warehouseId, productId, lowStockOnly }) {
+    const skip = (page - 1) * limit;
+    if (lowStockOnly) {
+      const orgObjId = new mongoose.Types.ObjectId(orgId);
+      const aggFilter = buildBalanceFilter({ orgId, warehouseId, productId, asObjectId: true });
+      return aggregateLowStockBalances({ filter: aggFilter, orgObjId, skip, limit });
+    }
+
+    const filter = buildBalanceFilter({ orgId, warehouseId, productId });
+    const [items, total] = await Promise.all([
+      InventoryBalance.find(filter)
+        .sort({ updatedAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .populate('productId', 'sku name unit reorderPoint safetyStock unitCostPaise')
+        .populate('warehouseId', 'code name')
+        .lean(),
+      InventoryBalance.countDocuments(filter),
+    ]);
+    return { items, total };
   },
 
   async findMovementsPaginated({ orgId, page, limit, warehouseId, productId, type }) {

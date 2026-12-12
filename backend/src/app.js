@@ -56,6 +56,7 @@ export function createApp(options = {}) {
   const logger = providedLogger || createLogger(config.LOG_LEVEL);
   const app = express();
   app.locals.onOutboxEvents = onOutboxEvents;
+  app.locals.redisClient = redisClient;
 
   const rateLimiter = createRedisRateLimiter({
     redisClient,
