@@ -1,7 +1,7 @@
 {
-  "active_version": "v20261211200107",
-  "cas_seq": 1,
+  "active_version": "v20261212153000585469",
+  "cas_seq": 2,
   "model_name": "delivery_delay",
-  "previous_version": null,
-  "updated_at": "2026-12-11T20:01:07.908703+00:00"
+  "previous_version": "v20261211200107",
+  "updated_at": "2026-12-12T15:30:00.624934+00:00"
 }

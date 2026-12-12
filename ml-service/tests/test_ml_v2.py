@@ -17,8 +17,10 @@ from scripts.retrain_and_compare import (
 )
 from scripts.train_anomaly import chronological_anomaly_split, decide_anomaly_promotion, train_anomaly
 from scripts.train_delivery_delay import (
+    chronological_3way_split,
     chronological_split,
     decide_delivery_delay_promotion,
+    select_cost_optimal_threshold,
     train_delivery_delay,
 )
 from scripts.train_forecast import compute_psi_bins
@@ -162,3 +164,17 @@ def test_robust_zscore_baseline_detects_outliers_and_psi_flags_drift():
     shifted = pd.DataFrame({"distance_km": rng.normal(1800, 100, size=400)})
     drift = check_feature_drift(psi_ref, shifted, threshold=0.25)
     assert drift["drift_detected"] is True
+
+
+def test_delay_cost_threshold_selection_and_3way_split_leakage():
+    df = generate_synthetic_shipments(n=900, seed=42)
+    train_df, val_df, test_df = chronological_3way_split(df)
+    assert train_df["dispatch_date"].max() < val_df["dispatch_date"].min()
+    assert val_df["dispatch_date"].max() < test_df["dispatch_date"].min()
+
+    y_val = np.array([1, 1, 1, 0, 0, 0])
+    probs = np.array([0.25, 0.65, 0.80, 0.45, 0.15, 0.05])
+    low_fn_thresh, _ = select_cost_optimal_threshold(y_val, probs, fn_cost=5.0, fp_cost=1.0)
+    high_fp_thresh, _ = select_cost_optimal_threshold(y_val, probs, fn_cost=1.0, fp_cost=5.0)
+    assert low_fn_thresh <= 0.25
+    assert high_fp_thresh >= 0.50

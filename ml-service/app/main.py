@@ -183,8 +183,10 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             )
         contribs.sort(key=lambda c: abs(c.contribution), reverse=True)
 
-        predicted_delayed = prob >= 0.5
-        risk_level = "high" if prob >= 0.65 else "medium" if prob >= 0.35 else "low"
+        operating_threshold = float(artifact.get("operating_threshold", 0.5))
+        predicted_delayed = prob >= operating_threshold
+        high_cutoff = max(0.65, round(operating_threshold + 0.15, 2))
+        risk_level = "high" if prob >= high_cutoff else "medium" if predicted_delayed else "low"
         selected_metrics = {
             k: round(float(v), 4)
             for k, v in meta.get("selected_metrics", {}).items()
