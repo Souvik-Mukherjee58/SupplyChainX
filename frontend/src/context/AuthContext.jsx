@@ -1,10 +1,29 @@
+// @ts-check
 import { useCallback, useEffect, useState } from 'react';
-import { apiRequest, refreshAccessToken, setAccessToken, setOnAuthFailure } from '../api/client.js';
+import {
+  acceptInviteRequest,
+  fetchMeRequest,
+  loginRequest,
+  logoutRequest,
+  registerRequest,
+} from '../api/auth.js';
+import { refreshAccessToken, setAccessToken, setOnAuthFailure } from '../api/client.js';
 import { AuthContext } from './hooks.js';
 
+/** @typedef {import('../types/api.js').AuthSessionPayload} AuthSessionPayload */
+/** @typedef {import('../types/api.js').OrgDto} OrgDto */
+/** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
+/** @typedef {import('../types/api.js').UserDto} UserDto */
+
+/**
+ * @param {{ children: import('react').ReactNode }} props
+ */
 export function AuthProvider({ children }) {
+  /** @type {[UserDto | null, import('react').Dispatch<import('react').SetStateAction<UserDto | null>>]} */
   const [user, setUser] = useState(null);
+  /** @type {[OrgDto | null, import('react').Dispatch<import('react').SetStateAction<OrgDto | null>>]} */
   const [organization, setOrganization] = useState(null);
+  /** @type {[PermissionsMap | null, import('react').Dispatch<import('react').SetStateAction<PermissionsMap | null>>]} */
   const [permissions, setPermissions] = useState(null);
   const [bootstrapping, setBootstrapping] = useState(true);
 
@@ -22,11 +41,11 @@ export function AuthProvider({ children }) {
     async function bootstrap() {
       try {
         await refreshAccessToken();
-        const me = await apiRequest('/auth/me', { skipAuthRetry: true });
+        const me = await fetchMeRequest();
         if (active) {
-          setUser(me.data.user);
-          setOrganization(me.data.organization);
-          setPermissions(me.data.permissions);
+          setUser(me.user);
+          setOrganization(me.organization);
+          setPermissions(me.permissions);
         }
       } catch {
         if (active) clearAuth();
@@ -41,7 +60,7 @@ export function AuthProvider({ children }) {
     };
   }, [clearAuth]);
 
-  const applyAuthData = useCallback((data) => {
+  const applyAuthData = useCallback((/** @type {AuthSessionPayload} */ data) => {
     setAccessToken(data.accessToken);
     setUser(data.user);
     setOrganization(data.organization);
@@ -49,47 +68,37 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(
-    async (credentials) => {
-      const res = await apiRequest('/auth/login', {
-        method: 'POST',
-        body: credentials,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
+    async (/** @type {{ email: string, password: string }} */ credentials) => {
+      const data = await loginRequest(credentials);
+      applyAuthData(data);
+      return data;
     },
     [applyAuthData]
   );
 
   const register = useCallback(
-    async (payload) => {
-      const res = await apiRequest('/auth/register', {
-        method: 'POST',
-        body: payload,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
+    async (
+      /** @type {{ orgName: string, name: string, email: string, password: string }} */ payload
+    ) => {
+      const data = await registerRequest(payload);
+      applyAuthData(data);
+      return data;
     },
     [applyAuthData]
   );
 
   const acceptInvite = useCallback(
-    async (payload) => {
-      const res = await apiRequest('/auth/accept-invite', {
-        method: 'POST',
-        body: payload,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
+    async (/** @type {{ token: string, name: string, password: string }} */ payload) => {
+      const data = await acceptInviteRequest(payload);
+      applyAuthData(data);
+      return data;
     },
     [applyAuthData]
   );
 
   const logout = useCallback(async () => {
     try {
-      await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: true });
+      await logoutRequest();
     } finally {
       clearAuth();
     }

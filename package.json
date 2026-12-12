@@ -16,9 +16,11 @@
     "test": "npm run test:backend && npm run test:frontend"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
+    "@eslint/js": "9.39.5",
     "dependency-cruiser": "18.9.1",
-    "eslint": "10.16.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-import-x": "4.20.1",
+    "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
     "globals": "17.15.0",
