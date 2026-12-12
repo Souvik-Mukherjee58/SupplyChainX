@@ -1,8 +1,6 @@
 name: K6 Benchmark & Profiling
 
 on:
-  push:
-    branches: ['build/phase2']
   workflow_dispatch:
     inputs:
       mode:

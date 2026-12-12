@@ -194,3 +194,42 @@ jobs:
       - name: Tear down compose stack
         if: always()
         run: docker compose down -v
+
+  concurrency-10x:
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm --prefix backend ci
+      - name: Run B4 concurrency tests 10 consecutive iterations
+        run: |
+          for i in $(seq 1 10); do
+            echo "=== Concurrency iteration $i/10 ==="
+            npm --prefix backend run test:concurrency
+          done
+
+  k6-smoke:
+    runs-on: ubuntu-latest
+    needs:
+      [lint-typecheck-audit, backend-tests, backend-redis-integration, frontend-tests, ml-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Compose stack with benchmark rate limits
+        env:
+          AUTH_RATE_LIMIT_MAX: '50000'
+          API_RATE_LIMIT_IP: '100000'
+          API_RATE_LIMIT_USER: '100000'
+        run: docker compose up -d --build --wait
+      - name: Seed realistic synthetic org
+        run: docker compose exec -T api node scripts/seedLoadOrg.js >/dev/null
+      - name: Run k6 smoke suite (enforcing p95 <= 2x baseline and errors < 1%)
+        run: |
+          NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+          docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/smoke.js
+      - name: Tear down compose stack
+        if: always()
+        run: docker compose down -v --remove-orphans

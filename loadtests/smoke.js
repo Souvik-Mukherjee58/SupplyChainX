@@ -7,8 +7,8 @@ export const options = {
   thresholds: {
     http_req_failed: ['rate<0.01'],
     supplychainx_errors: ['rate<0.01'],
-    // Updated after baseline measurement per B2 rule (p95 <= 2x measured baseline)
-    http_req_duration: ['p(95)<2000'],
+    // Set strictly <= 2x measured post-B3 baseline p95 (2 * 117.26ms = 234.52ms -> 235ms)
+    http_req_duration: ['p(95)<235'],
   },
 };
 
