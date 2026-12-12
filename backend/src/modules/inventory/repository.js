@@ -1,6 +1,7 @@
 // @ts-check
 import mongoose from 'mongoose';
 import { InventoryBalance, StockMovement } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -18,8 +19,7 @@ import { InventoryBalance, StockMovement } from './model.js';
 function buildBalanceFilter({ orgId, warehouseId, productId, asObjectId = false }) {
   /** @param {IdLike} v */
   const cast = (v) => (asObjectId ? new mongoose.Types.ObjectId(String(v)) : v);
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: cast(orgId) };
+  const filter = scopedOrgFilter(cast(orgId));
   if (warehouseId) filter.warehouseId = cast(warehouseId);
   if (productId) filter.productId = cast(productId);
   return filter;
@@ -85,6 +85,34 @@ async function aggregateLowStockBalances({ filter, orgObjId, skip, limit }) {
 }
 
 export const inventoryRepository = {
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
+  async findMovementByIdAndOrg(id, orgId, session = null) {
+    const query = StockMovement.findOne(scopedByIdFilter(id, orgId));
+    if (session) query.session(session);
+    return query.lean();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, productId: IdLike, excludeMovementId: IdLike, limit?: number }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findRecentMovementsByProduct(
+    { orgId, productId, excludeMovementId, limit = 50 },
+    session = null
+  ) {
+    const query = StockMovement.find(
+      scopedOrgFilter(orgId, { productId, _id: { $ne: excludeMovementId } })
+    )
+      .sort({ createdAt: -1 })
+      .limit(limit);
+    if (session) query.session(session);
+    return query.lean();
+  },
+
   /**
    * @param {{ orgId: IdLike, productId: IdLike, warehouseId: IdLike }} keys
    * @param {MongoSession | null} [session]
@@ -171,8 +199,7 @@ export const inventoryRepository = {
    * }} params
    */
   async findMovementsPaginated({ orgId, page, limit, warehouseId, productId, type }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
+    const filter = scopedOrgFilter(orgId);
     if (warehouseId) {
       filter.$or = [{ warehouseId }, { destinationWarehouseId: warehouseId }];
     }

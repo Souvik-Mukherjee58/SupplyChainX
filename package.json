@@ -9,6 +9,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.check.json --noEmit",
     "circular-check": "madge --circular backend/src frontend/src",
+    "layer-check": "depcruise --config .dependency-cruiser.cjs backend/src",
     "test:backend": "npm --prefix backend test",
     "test:frontend": "npm --prefix frontend test",
     "test:ml": "ml-service/.venv/Scripts/pytest ml-service/tests",

@@ -1,5 +1,6 @@
 // @ts-check
 import { Shipment } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -21,7 +22,7 @@ export const shipmentRepository = {
    * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
-    return Shipment.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return Shipment.findOne(scopedByIdFilter(id, orgId), null, session ? { session } : {}).lean();
   },
 
   /**
@@ -48,8 +49,7 @@ export const shipmentRepository = {
    * }} params
    */
   async findPaginated({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
+    const filter = scopedOrgFilter(orgId);
     if (status) filter.status = status;
     if (typeof delayed === 'boolean') filter.delayed = delayed;
     if (purchaseOrderId) filter.purchaseOrderId = purchaseOrderId;
@@ -112,11 +112,26 @@ export const shipmentRepository = {
   },
 
   /**
+   * @param {{ shipmentId: IdLike, orgId: IdLike, prediction: Record<string, unknown> }} params
+   * @param {MongoSession | null} [session]
+   */
+  async updateLatestDelayPrediction({ shipmentId, orgId, prediction }, session = null) {
+    return Shipment.updateOne(
+      scopedByIdFilter(shipmentId, orgId),
+      { $set: { latestDelayPrediction: prediction } },
+      session ? { session } : undefined
+    );
+  },
+
+  /**
    * @param {IdLike} id
    * @param {IdLike} orgId
    * @param {MongoSession | null} [session]
    */
   async deleteByIdAndOrg(id, orgId, session = null) {
-    return Shipment.findOneAndDelete({ _id: id, orgId }, session ? { session } : {}).lean();
+    return Shipment.findOneAndDelete(
+      scopedByIdFilter(id, orgId),
+      session ? { session } : {}
+    ).lean();
   },
 };

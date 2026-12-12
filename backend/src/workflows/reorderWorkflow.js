@@ -1,11 +1,11 @@
 // @ts-check
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
-import { Supplier } from '../modules/suppliers/model.js';
-import { Product } from '../modules/products/model.js';
-import { Requisition } from '../modules/procurement/model.js';
 import { auditService } from '../modules/audit/service.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
+import { procurementRepository } from '../modules/procurement/repository.js';
+import { productRepository } from '../modules/products/repository.js';
+import { supplierRepository } from '../modules/suppliers/repository.js';
 import {
   buildAutoReorderNotes,
   computeSuggestedReorderQty,
@@ -99,37 +99,32 @@ async function persistReorderDraft({
   session,
 }) {
   const supplierId = bestSupplier ? bestSupplier._id : null;
-  const [createdReq] = await Requisition.create(
-    [
-      {
-        orgId,
-        reqNumber: genAutoReqNumber(),
-        warehouseId,
-        supplierId,
-        requesterId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
-        source: 'auto_reorder',
-        sourceEventKey: eventKey,
-        items: [
-          {
-            productId: product._id,
-            sku: product.sku,
-            name: product.name,
-            quantity: calc.suggestedQty,
-            unitCostPaise: product.unitCostPaise,
-            lineTotalPaise,
-          },
-        ],
-        totalAmountPaise: lineTotalPaise,
-        status: 'DRAFT',
-        notes,
-        version: 1,
-      },
-    ],
-    { session }
+  const createdReq = await procurementRepository.createRequisition(
+    {
+      orgId,
+      reqNumber: genAutoReqNumber(),
+      warehouseId,
+      supplierId,
+      requesterId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
+      source: 'auto_reorder',
+      sourceEventKey: eventKey,
+      items: [
+        {
+          productId: product._id,
+          sku: product.sku,
+          name: product.name,
+          quantity: calc.suggestedQty,
+          unitCostPaise: product.unitCostPaise,
+          lineTotalPaise,
+        },
+      ],
+      totalAmountPaise: lineTotalPaise,
+      status: 'DRAFT',
+      notes,
+      version: 1,
+    },
+    session
   );
-  if (!createdReq) {
-    throw new Error('Failed to create auto-reorder draft requisition');
-  }
 
   await auditService.record(
     {
@@ -165,7 +160,7 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
   if (!productId || !warehouseId) {
     return { skipResult: { skipped: true, reason: 'product_not_found' } };
   }
-  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
+  const product = await productRepository.findByIdAndOrg(productId, orgId, session);
   if (!product) {
     return { skipResult: { skipped: true, reason: 'product_not_found' } };
   }
@@ -179,7 +174,7 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
   if (dup) {
     return { skipResult: dup };
   }
-  const suppliers = await Supplier.find({ orgId, isActive: true }).session(session).lean();
+  const suppliers = await supplierRepository.findActiveByOrg(orgId, session);
   const rankedSuppliers = rankSuppliersByOnTimeRate(suppliers);
   return { product, warehouseId, rankedSuppliers };
 }

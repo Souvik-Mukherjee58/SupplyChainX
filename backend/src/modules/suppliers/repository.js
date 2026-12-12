@@ -1,5 +1,6 @@
 // @ts-check
 import { Supplier } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -22,7 +23,17 @@ export const supplierRepository = {
    * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
-    return Supplier.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return Supplier.findOne(scopedByIdFilter(id, orgId), null, session ? { session } : {}).lean();
+  },
+
+  /**
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
+  async findActiveByOrg(orgId, session = null) {
+    const query = Supplier.find(scopedOrgFilter(orgId, { isActive: true }));
+    if (session) query.session(session);
+    return query.lean();
   },
 
   /**
@@ -92,6 +103,9 @@ export const supplierRepository = {
    * @param {MongoSession | null} [session]
    */
   async deleteByIdAndOrg(id, orgId, session = null) {
-    return Supplier.findOneAndDelete({ _id: id, orgId }, session ? { session } : {}).lean();
+    return Supplier.findOneAndDelete(
+      scopedByIdFilter(id, orgId),
+      session ? { session } : {}
+    ).lean();
   },
 };

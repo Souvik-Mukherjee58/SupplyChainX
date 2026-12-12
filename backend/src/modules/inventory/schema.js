@@ -1,7 +1,8 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
-import { MOVEMENT_TYPES } from './model.js';
+
+export const MOVEMENT_TYPES = ['receipt', 'issue', 'transfer', 'adjustment'];
 
 export const listBalancesQuerySchema = paginationQuerySchema
   .extend({

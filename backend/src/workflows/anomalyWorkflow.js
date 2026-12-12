@@ -3,11 +3,11 @@ import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';
-import { Product } from '../modules/products/model.js';
-import { StockMovement } from '../modules/inventory/model.js';
-import { AnomalyAlert, PredictionLog } from '../modules/anomalies/model.js';
+import { anomalyRepository } from '../modules/anomalies/repository.js';
 import { auditService } from '../modules/audit/service.js';
+import { inventoryRepository } from '../modules/inventory/repository.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
+import { productRepository } from '../modules/products/repository.js';
 import { SYSTEM_REORDER_ACTOR_ID } from './reorderWorkflow.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
@@ -81,15 +81,10 @@ export function hashMlInputs(inputs) {
  */
 export async function computeMovementFeatures({ orgId, movement, product, session }) {
   const absQty = Math.abs(movement.quantityDelta);
-  const priorMovements = await StockMovement.find({
-    orgId,
-    productId: product._id,
-    _id: { $ne: movement._id },
-  })
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .session(session)
-    .lean();
+  const priorMovements = await inventoryRepository.findRecentMovementsByProduct(
+    { orgId, productId: product._id, excludeMovementId: movement._id, limit: 50 },
+    session
+  );
 
   let meanQty = Math.max(10, (product.reorderPoint || 10) * 2);
   let stdQty = Math.max(4, meanQty * 0.25);
@@ -207,29 +202,24 @@ async function createAnomalyAlertAndNotify({
   mlResult,
   session,
 }) {
-  const [alert] = await AnomalyAlert.create(
-    [
-      {
-        orgId,
-        movementId: movement._id,
-        productId: product._id,
-        warehouseId,
-        anomalyScore: mlResult.anomalyScore,
-        severity: mlResult.severity === 'critical' ? 'critical' : 'warning',
-        algorithm: mlResult.algorithm || 'robust_zscore',
-        modelVersion: mlResult.modelVersion || 'unknown',
-        isSyntheticData: mlResult.isSyntheticData ?? true,
-        datasetLabel: mlResult.datasetLabel || 'synthetic',
-        featureContributions: mlResult.featureContributions || [],
-        status: 'OPEN',
-        notes: `Workflow C detected anomalous ${movement.type} of ${features.absQty} units (ratio ${features.qtyToAvgRatio}x avg, z=${features.qtyZVsProduct})`,
-      },
-    ],
-    { session }
+  const alert = await anomalyRepository.createAlert(
+    {
+      orgId,
+      movementId: movement._id,
+      productId: product._id,
+      warehouseId,
+      anomalyScore: mlResult.anomalyScore,
+      severity: mlResult.severity === 'critical' ? 'critical' : 'warning',
+      algorithm: mlResult.algorithm || 'robust_zscore',
+      modelVersion: mlResult.modelVersion || 'unknown',
+      isSyntheticData: mlResult.isSyntheticData ?? true,
+      datasetLabel: mlResult.datasetLabel || 'synthetic',
+      featureContributions: mlResult.featureContributions || [],
+      status: 'OPEN',
+      notes: `Workflow C detected anomalous ${movement.type} of ${features.absQty} units (ratio ${features.qtyToAvgRatio}x avg, z=${features.qtyZVsProduct})`,
+    },
+    session
   );
-  if (!alert) {
-    throw new Error('Failed to persist anomaly alert');
-  }
 
   await auditService.record(
     {
@@ -332,15 +322,15 @@ async function loadAnomalyCheckContext({ orgId, movementId, productId, warehouse
     return { skipResult: { skipped: true, reason: 'movement_or_product_not_found' } };
   }
 
-  const existingAlert = await AnomalyAlert.findOne({ orgId, movementId }).session(session).lean();
+  const existingAlert = await anomalyRepository.findAlertByMovement({ orgId, movementId }, session);
   if (existingAlert) {
     return {
       skipResult: { deduplicated: true, isAnomaly: true, alertId: existingAlert._id.toString() },
     };
   }
 
-  const movement = await StockMovement.findOne({ _id: movementId, orgId }).session(session).lean();
-  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
+  const movement = await inventoryRepository.findMovementByIdAndOrg(movementId, orgId, session);
+  const product = await productRepository.findByIdAndOrg(productId, orgId, session);
   if (!movement || !product) {
     return { skipResult: { skipped: true, reason: 'movement_or_product_not_found' } };
   }
@@ -382,9 +372,9 @@ export async function processAnomalyCheck({
     requestId: requestId || payload.requestId || null,
   });
 
-  await PredictionLog.create(
-    [buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult })],
-    { session }
+  await anomalyRepository.createPredictionLog(
+    buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult }),
+    session
   );
 
   if (!mlResult.isAnomaly) {

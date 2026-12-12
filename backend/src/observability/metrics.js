@@ -152,31 +152,23 @@ export function isInternalMetricsRequest(req, config) {
 }
 
 /**
- * @typedef {object} MetricsOutboxCountable
- * @property {(filter: { status: 'PENDING' }) => PromiseLike<number>} countDocuments
- * @property {(filter: { status: 'PENDING' }) => { sort: (s: { createdAt: 1 }) => { select: (p: string) => { lean: () => PromiseLike<{ createdAt?: Date | null } | null> } } }} findOne
+ * @typedef {object} InfraMetricsSnapshot
+ * @property {number} pendingOutbox
+ * @property {Date | null} oldestPendingCreatedAt
+ * @property {number} pendingDlq
+ * @property {number} replayedDlq
  */
 
 /**
- * @typedef {object} MetricsDlqCountable
- * @property {(filter: { status: 'PENDING' | 'REPLAYED' }) => PromiseLike<number>} countDocuments
+ * @param {(() => Promise<InfraMetricsSnapshot>) | undefined} getInfraMetricsSnapshot
  */
-
-/**
- * @param {MetricsOutboxCountable | undefined} OutboxEvent
- * @param {MetricsDlqCountable | undefined} DeadLetterRecord
- */
-async function refreshMongoGauges(OutboxEvent, DeadLetterRecord) {
-  if (mongoose.connection.readyState !== 1 || !OutboxEvent || !DeadLetterRecord) return;
-  const [pendingCount, oldestPending, pendingDlq, replayedDlq] = await Promise.all([
-    OutboxEvent.countDocuments({ status: 'PENDING' }),
-    OutboxEvent.findOne({ status: 'PENDING' }).sort({ createdAt: 1 }).select('createdAt').lean(),
-    DeadLetterRecord.countDocuments({ status: 'PENDING' }),
-    DeadLetterRecord.countDocuments({ status: 'REPLAYED' }),
-  ]);
-  outboxPendingGauge.set(pendingCount);
-  const lag = oldestPending?.createdAt
-    ? Math.max(0, (Date.now() - new Date(oldestPending.createdAt).getTime()) / 1000)
+async function refreshMongoGauges(getInfraMetricsSnapshot) {
+  if (mongoose.connection.readyState !== 1 || typeof getInfraMetricsSnapshot !== 'function') return;
+  const { pendingOutbox, oldestPendingCreatedAt, pendingDlq, replayedDlq } =
+    await getInfraMetricsSnapshot();
+  outboxPendingGauge.set(pendingOutbox);
+  const lag = oldestPendingCreatedAt
+    ? Math.max(0, (Date.now() - new Date(oldestPendingCreatedAt).getTime()) / 1000)
     : 0;
   outboxLagSeconds.set(lag);
   dlqSizeGauge.set({ status: 'PENDING' }, pendingDlq);
@@ -200,15 +192,11 @@ async function refreshBullmqGauges(workflowsQueue) {
 
 /**
  * Refresh outbox, DLQ, and BullMQ depth gauges prior to metrics exposition.
- * @param {{ OutboxEvent?: MetricsOutboxCountable, DeadLetterRecord?: MetricsDlqCountable, workflowsQueue?: WorkflowQueueLike | null }} [deps]
+ * @param {{ getInfraMetricsSnapshot?: () => Promise<InfraMetricsSnapshot>, workflowsQueue?: WorkflowQueueLike | null }} [deps]
  */
-export async function refreshInfraMetrics({
-  OutboxEvent,
-  DeadLetterRecord,
-  workflowsQueue = null,
-} = {}) {
+export async function refreshInfraMetrics({ getInfraMetricsSnapshot, workflowsQueue = null } = {}) {
   await Promise.all([
-    refreshMongoGauges(OutboxEvent, DeadLetterRecord),
+    refreshMongoGauges(getInfraMetricsSnapshot),
     refreshBullmqGauges(workflowsQueue),
   ]);
 }

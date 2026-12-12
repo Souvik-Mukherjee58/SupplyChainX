@@ -15,7 +15,7 @@ import {
   ServiceUnavailableError,
   sendSuccess,
 } from './utils/envelope.js';
-import { DeadLetterRecord, OutboxEvent } from './queues/models.js';
+import { queueRepository } from './queues/repository.js';
 import {
   httpMetricsMiddleware,
   isInternalMetricsRequest,
@@ -128,8 +128,7 @@ export function createApp(options) {
         return next(new ForbiddenError('Internal only'));
       }
       await refreshInfraMetrics({
-        OutboxEvent,
-        DeadLetterRecord,
+        getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
         workflowsQueue: app.locals.workflowsQueue || null,
       });
       res.set('Content-Type', metricsRegistry.contentType);

@@ -1,7 +1,6 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
-import { Supplier } from '../suppliers/model.js';
-import { PredictionLog } from '../anomalies/model.js';
+import { anomalyRepository } from '../anomalies/repository.js';
 import { notificationRepository } from '../notifications/repository.js';
 import { procurementRepository } from '../procurement/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
@@ -111,20 +110,13 @@ export async function recordDeliveredMetrics({ orgId, current, trackUpdate, sess
   const deliveredOnTime =
     trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime() &&
     !current.delayed;
-  await Supplier.updateOne(
-    { _id: current.supplierId, orgId },
-    { $inc: { totalDeliveries: 1, onTimeDeliveries: deliveredOnTime ? 1 : 0 } },
-    { session }
+  await supplierRepository.incrementDeliveryStats(
+    { id: current.supplierId, orgId, onTime: deliveredOnTime },
+    session
   );
-  await PredictionLog.updateMany(
-    {
-      orgId,
-      modelName: 'delivery_delay',
-      entityType: 'shipment',
-      entityId: current._id.toString(),
-    },
-    { $set: { actualOutcome: { delayed: !deliveredOnTime }, evaluatedAt: new Date() } },
-    { session }
+  await anomalyRepository.markDelayPredictionOutcomes(
+    { orgId, entityId: current._id.toString(), delayed: !deliveredOnTime, evaluatedAt: new Date() },
+    session
   );
   return true;
 }

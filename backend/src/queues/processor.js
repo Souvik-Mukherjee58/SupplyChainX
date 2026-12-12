@@ -1,6 +1,6 @@
 // @ts-check
 import { withTransaction } from '../utils/transactions.js';
-import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
+import { queueRepository } from './repository.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
@@ -31,26 +31,24 @@ async function executeTransactionAttempt({
   onBeforeCommitHook,
 }) {
   return withTransaction(async (session) => {
-    const insideTxExisting = await ProcessedJob.findOne({ idempotencyKey }).session(session).lean();
+    const insideTxExisting = await queueRepository.findProcessedJobByKey(idempotencyKey, session);
     if (insideTxExisting) {
       return { deduplicated: true, result: insideTxExisting.result };
     }
 
     const result = await handler(session);
 
-    await ProcessedJob.create(
-      [
-        {
-          orgId,
-          queueName,
-          jobId: String(jobId),
-          idempotencyKey,
-          status: 'COMPLETED',
-          result,
-          completedAt: new Date(),
-        },
-      ],
-      { session }
+    await queueRepository.createProcessedJob(
+      {
+        orgId,
+        queueName,
+        jobId: String(jobId),
+        idempotencyKey,
+        status: 'COMPLETED',
+        result,
+        completedAt: new Date(),
+      },
+      session
     );
 
     if (typeof onBeforeCommitHook === 'function') {
@@ -79,7 +77,7 @@ async function runWithDuplicateRecovery(idempotencyKey, attemptParams) {
   } catch (err) {
     const mongoErr = /** @type {{ code?: number }} */ (err);
     if (mongoErr?.code === 11000) {
-      const winner = await ProcessedJob.findOne({ idempotencyKey }).lean();
+      const winner = await queueRepository.findProcessedJobByKey(idempotencyKey);
       if (winner) return { deduplicated: true, result: winner.result };
     }
     throw err;
@@ -108,7 +106,7 @@ export async function executeIdempotently({
   onBeforeCommitHook = null,
   onAfterCommitHook = null,
 }) {
-  const existing = await ProcessedJob.findOne({ idempotencyKey }).lean();
+  const existing = await queueRepository.findProcessedJobByKey(idempotencyKey);
   if (existing) {
     return { deduplicated: true, result: existing.result };
   }
@@ -154,7 +152,7 @@ export async function recordDeadLetter({
   dlqQueue = null,
   outboxEventId = null,
 }) {
-  const record = await DeadLetterRecord.create({
+  const record = await queueRepository.createDeadLetterRecord({
     orgId,
     queueName,
     jobName,
@@ -167,16 +165,10 @@ export async function recordDeadLetter({
   });
 
   if (outboxEventId) {
-    await OutboxEvent.updateOne(
-      { _id: outboxEventId },
-      {
-        $set: {
-          status: 'DEAD_LETTER',
-          lastError: errorMessage || 'Unknown error',
-        },
-        $inc: { attempts: 1 },
-      }
-    );
+    await queueRepository.markOutboxDeadLetter({
+      id: outboxEventId,
+      errorMessage: errorMessage || 'Unknown error',
+    });
   }
 
   if (dlqQueue) {
@@ -205,7 +197,7 @@ export async function recordDeadLetter({
  * @returns {Promise<number>}
  */
 export async function dispatchOutboxEvents({ queue, limit = 25, logger = null }) {
-  const pending = await OutboxEvent.find({ status: 'PENDING' }).sort({ createdAt: 1 }).limit(limit);
+  const pending = await queueRepository.findPendingOutbox(limit);
 
   let dispatched = 0;
   for (const event of pending) {
@@ -227,25 +219,11 @@ export async function dispatchOutboxEvents({ queue, limit = 25, logger = null })
         }
       );
 
-      await OutboxEvent.updateOne(
-        { _id: event._id, status: 'PENDING' },
-        {
-          $set: {
-            status: 'DISPATCHED',
-            dispatchedAt: new Date(),
-          },
-        }
-      );
+      await queueRepository.markOutboxDispatched(event._id);
       dispatched += 1;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      await OutboxEvent.updateOne(
-        { _id: event._id },
-        {
-          $inc: { attempts: 1 },
-          $set: { lastError: msg },
-        }
-      );
+      await queueRepository.recordOutboxDispatchFailure({ id: event._id, errorMessage: msg });
       if (logger) {
         logger.warn({ err: msg, outboxEventId: event._id }, 'Outbox dispatch failed');
       }

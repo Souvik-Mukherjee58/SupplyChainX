@@ -7,7 +7,7 @@ import { createLogger } from './config/logger.js';
 import { createRedisClient } from './config/redis.js';
 import { observeJobDuration } from './observability/metrics.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
-import { OutboxEvent } from './queues/models.js';
+import { queueRepository } from './queues/repository.js';
 import { dispatchOutboxEvents, executeIdempotently, recordDeadLetter } from './queues/processor.js';
 import { publishOrgNotification } from './realtime/socket.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
@@ -149,11 +149,7 @@ async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterComm
       handler: async (session) => {
         const result = await handler(job, session);
         if (job.data?.outboxEventId) {
-          await OutboxEvent.updateOne(
-            { _id: job.data.outboxEventId },
-            { $set: { status: 'COMPLETED', completedAt: new Date() } },
-            { session }
-          );
+          await queueRepository.markOutboxCompleted({ id: job.data.outboxEventId }, session);
         }
         return result;
       },

@@ -2,7 +2,7 @@
 import { AppError } from '../../utils/envelope.js';
 import { fetchWithTimeout } from '../../utils/httpFetch.js';
 import { observeMlPrediction } from '../../observability/metrics.js';
-import { PredictionLog } from '../anomalies/model.js';
+import { anomalyRepository } from '../anomalies/repository.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import { forecastRepository } from './repository.js';
 
@@ -50,14 +50,12 @@ function buildProductSummary(product) {
  * @param {{ orgId: IdLike, product: ForecastProductDoc, history: Array<{ date: string, quantity: number }> }} params
  */
 async function fetchLastCachedForecast({ orgId, product, history }) {
-  const lastLog = await PredictionLog.findOne({
+  const lastLog = await anomalyRepository.findLatestPredictionLog({
     orgId,
     modelName: 'demand_forecast',
     entityType: 'product',
     entityId: product._id.toString(),
-  })
-    .sort({ createdAt: -1 })
-    .lean();
+  });
 
   const out =
     /** @type {{ forecast?: unknown[], horizonDays?: number, granularity?: string, isBaseline?: boolean, metrics?: Record<string, number>, totalPredictedQty?: number } | null | undefined} */ (
@@ -168,7 +166,7 @@ async function logForecastPrediction({
   warehouseId,
   mlResult,
 }) {
-  return PredictionLog.create({
+  return anomalyRepository.createPredictionLog({
     orgId,
     modelName: 'demand_forecast',
     modelVersion: mlResult.modelVersion || 'active',

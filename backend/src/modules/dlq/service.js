@@ -2,7 +2,7 @@
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
-import { OutboxEvent, ProcessedJob } from '../../queues/models.js';
+import { queueRepository } from '../../queues/repository.js';
 import { auditService } from '../audit/service.js';
 import { processAnomalyCheck } from '../../workflows/anomalyWorkflow.js';
 import {
@@ -53,10 +53,9 @@ async function executeDlqReplayJob({ record, orgId, config, fetchImpl, session }
   }
 
   if ('outboxEventId' in rawRecord && rawRecord.outboxEventId) {
-    await OutboxEvent.updateOne(
-      { _id: rawRecord.outboxEventId, orgId },
-      { $set: { status: 'COMPLETED', completedAt: new Date(), lastError: null } },
-      { session }
+    await queueRepository.markOutboxCompleted(
+      { id: String(rawRecord.outboxEventId), orgId, clearError: true },
+      session
     );
   }
   return replayOutcome;
@@ -107,7 +106,7 @@ export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) 
         }
 
         // Clear any prior idempotency/outbox failure markers for clean replay
-        await ProcessedJob.deleteOne({ idempotencyKey: record.idempotencyKey }, { session });
+        await queueRepository.deleteProcessedJobByKey(record.idempotencyKey, session);
 
         const replayOutcome = await executeDlqReplayJob({
           record,

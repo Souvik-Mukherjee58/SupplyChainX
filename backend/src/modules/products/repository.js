@@ -1,5 +1,6 @@
 // @ts-check
 import { Product } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -22,16 +23,14 @@ export const productRepository = {
    * @param {MongoSession | null} [session]
    */
   async findByIdAndOrg(id, orgId, session = null) {
-    return Product.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return Product.findOne(scopedByIdFilter(id, orgId), null, session ? { session } : {}).lean();
   },
 
   /**
    * @param {{ orgId: IdLike, page: number, limit: number, search?: string | undefined, category?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, search, category }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (category) filter.category = category;
+    const filter = scopedOrgFilter(orgId, category ? { category } : {});
     if (search) {
       filter.$or = [
         { sku: { $regex: search, $options: 'i' } },
@@ -55,7 +54,7 @@ export const productRepository = {
    */
   async updateByIdAndOrg(id, orgId, updates, session = null) {
     return Product.findOneAndUpdate(
-      { _id: id, orgId },
+      scopedByIdFilter(id, orgId),
       { $set: updates },
       { returnDocument: 'after', runValidators: true, ...(session ? { session } : {}) }
     ).lean();
@@ -67,6 +66,6 @@ export const productRepository = {
    * @param {MongoSession | null} [session]
    */
   async deleteByIdAndOrg(id, orgId, session = null) {
-    return Product.findOneAndDelete({ _id: id, orgId }, session ? { session } : {}).lean();
+    return Product.findOneAndDelete(scopedByIdFilter(id, orgId), session ? { session } : {}).lean();
   },
 };

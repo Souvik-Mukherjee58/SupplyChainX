@@ -1,8 +1,8 @@
 // @ts-check
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';
-import { Requisition } from '../modules/procurement/model.js';
 import { forecastRepository } from '../modules/forecast/repository.js';
+import { procurementRepository } from '../modules/procurement/repository.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
@@ -81,15 +81,10 @@ export async function findExistingAutoReorder({
   eventKey,
   session,
 }) {
-  const existingOpen = await Requisition.findOne({
-    orgId,
-    warehouseId,
-    source: 'auto_reorder',
-    status: { $in: ['DRAFT', 'SUBMITTED'] },
-    'items.productId': productId,
-  })
-    .session(session)
-    .lean();
+  const existingOpen = await procurementRepository.findOpenAutoReorder(
+    { orgId, warehouseId, productId },
+    session
+  );
   if (existingOpen) {
     return {
       deduplicated: true,
@@ -99,9 +94,10 @@ export async function findExistingAutoReorder({
     };
   }
 
-  const sameKeyExisting = await Requisition.findOne({ orgId, sourceEventKey: eventKey })
-    .session(session)
-    .lean();
+  const sameKeyExisting = await procurementRepository.findRequisitionBySourceEventKey(
+    { orgId, sourceEventKey: eventKey },
+    session
+  );
   if (sameKeyExisting) {
     return {
       deduplicated: true,

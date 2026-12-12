@@ -6,11 +6,10 @@ import { withTransaction } from '../../utils/transactions.js';
 import { emitToOrg } from '../../realtime/socket.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import { auditService } from '../audit/service.js';
-import { PredictionLog } from '../anomalies/model.js';
+import { anomalyRepository } from '../anomalies/repository.js';
 import { notificationRepository } from '../notifications/repository.js';
 import { procurementRepository } from '../procurement/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
-import { Shipment } from './model.js';
 import { shipmentRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
@@ -210,43 +209,39 @@ async function persistDelayPredictionInTx({
   requestId,
 }) {
   return withTransaction(async (session) => {
-    const [log] = await PredictionLog.create(
-      [
-        {
-          orgId,
-          modelName: 'delivery_delay',
-          modelVersion: mlResult.modelVersion || 'active',
-          algorithm: mlResult.algorithm || 'xgboost_calibrated',
-          isSyntheticData: mlResult.isSyntheticData ?? true,
-          datasetLabel: mlResult.datasetLabel || 'synthetic',
-          entityType: 'shipment',
-          entityId: shipment._id.toString(),
-          inputsHash: hashMlInputs(mlInputs),
-          inputs: mlInputs,
-          output: {
-            delayedProbability: mlResult.delayedProbability,
-            predictedDelayed: mlResult.predictedDelayed,
-            riskLevel: mlResult.riskLevel,
-          },
-          featureContributions: mlResult.featureContributions || [],
-        },
-      ],
-      { session }
-    );
-    if (!log) throw new Error('Failed to persist delay prediction log');
-
-    await Shipment.updateOne(
-      { _id: shipment._id, orgId },
+    const log = await anomalyRepository.createPredictionLog(
       {
-        $set: {
-          latestDelayPrediction: {
-            predictionLogId: log._id.toString(),
-            ...mlResult,
-            predictedAt: new Date(),
-          },
+        orgId,
+        modelName: 'delivery_delay',
+        modelVersion: mlResult.modelVersion || 'active',
+        algorithm: mlResult.algorithm || 'xgboost_calibrated',
+        isSyntheticData: mlResult.isSyntheticData ?? true,
+        datasetLabel: mlResult.datasetLabel || 'synthetic',
+        entityType: 'shipment',
+        entityId: shipment._id.toString(),
+        inputsHash: hashMlInputs(mlInputs),
+        inputs: mlInputs,
+        output: {
+          delayedProbability: mlResult.delayedProbability,
+          predictedDelayed: mlResult.predictedDelayed,
+          riskLevel: mlResult.riskLevel,
+        },
+        featureContributions: mlResult.featureContributions || [],
+      },
+      session
+    );
+
+    await shipmentRepository.updateLatestDelayPrediction(
+      {
+        shipmentId: shipment._id,
+        orgId,
+        prediction: {
+          predictionLogId: log._id.toString(),
+          ...mlResult,
+          predictedAt: new Date(),
         },
       },
-      { session }
+      session
     );
 
     const notification = await createDelayNotificationIfNeeded({

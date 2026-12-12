@@ -1,5 +1,5 @@
 // @ts-check
-import { OutboxEvent } from '../queues/models.js';
+import { queueRepository } from '../queues/repository.js';
 import { executeIdempotently } from '../queues/processor.js';
 import { emitToOrg } from '../realtime/socket.js';
 import { processAnomalyCheck } from './anomalyWorkflow.js';
@@ -46,11 +46,7 @@ export async function runOutboxEventsInline({
             session,
             requestId: evt.requestId ?? null,
           });
-          await OutboxEvent.updateOne(
-            { _id: evt._id },
-            { $set: { status: 'COMPLETED', completedAt: new Date() } },
-            { session }
-          );
+          await queueRepository.markOutboxCompleted({ id: evt._id }, session);
           return res;
         },
         onAfterCommitHook: async ({ result }) => {
@@ -76,11 +72,7 @@ export async function runOutboxEventsInline({
               session,
               requestId: evt.requestId ?? null,
             });
-            await OutboxEvent.updateOne(
-              { _id: evt._id },
-              { $set: { status: 'COMPLETED', completedAt: new Date() } },
-              { session }
-            );
+            await queueRepository.markOutboxCompleted({ id: evt._id }, session);
             return res;
           },
           onAfterCommitHook: async ({ result }) => {

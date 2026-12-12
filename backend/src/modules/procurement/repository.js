@@ -1,5 +1,6 @@
 // @ts-check
 import { GoodsReceipt, PurchaseOrder, Requisition } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -22,7 +23,38 @@ export const procurementRepository = {
    * @param {MongoSession | null} [session]
    */
   async findRequisitionByIdAndOrg(id, orgId, session = null) {
-    return Requisition.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return Requisition.findOne(
+      scopedByIdFilter(id, orgId),
+      null,
+      session ? { session } : {}
+    ).lean();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, warehouseId: IdLike, productId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findOpenAutoReorder({ orgId, warehouseId, productId }, session = null) {
+    const query = Requisition.findOne(
+      scopedOrgFilter(orgId, {
+        warehouseId,
+        source: 'auto_reorder',
+        status: { $in: ['DRAFT', 'SUBMITTED'] },
+        'items.productId': productId,
+      })
+    );
+    if (session) query.session(session);
+    return query.lean();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, sourceEventKey: string }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findRequisitionBySourceEventKey({ orgId, sourceEventKey }, session = null) {
+    const query = Requisition.findOne(scopedOrgFilter(orgId, { sourceEventKey }));
+    if (session) query.session(session);
+    return query.lean();
   },
 
   /**

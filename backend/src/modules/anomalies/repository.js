@@ -1,5 +1,6 @@
 // @ts-check
 import { AnomalyAlert, PredictionLog } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -16,12 +17,28 @@ export const anomalyRepository = {
   },
 
   /**
+   * @param {{ orgId: IdLike, movementId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findAlertByMovement({ orgId, movementId }, session = null) {
+    return AnomalyAlert.findOne(
+      scopedOrgFilter(orgId, { movementId }),
+      null,
+      session ? { session } : {}
+    ).lean();
+  },
+
+  /**
    * @param {IdLike} id
    * @param {IdLike} orgId
    * @param {MongoSession | null} [session]
    */
   async findAlertByIdAndOrg(id, orgId, session = null) {
-    return AnomalyAlert.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
+    return AnomalyAlert.findOne(
+      scopedByIdFilter(id, orgId),
+      null,
+      session ? { session } : {}
+    ).lean();
   },
 
   /**
@@ -29,7 +46,7 @@ export const anomalyRepository = {
    * @param {IdLike} orgId
    */
   async findAlertByIdPopulated(id, orgId) {
-    return AnomalyAlert.findOne({ _id: id, orgId })
+    return AnomalyAlert.findOne(scopedByIdFilter(id, orgId))
       .populate('productId', 'sku name unit')
       .populate('warehouseId', 'code name')
       .populate('movementId', 'type quantityDelta balanceAfter createdAt')
@@ -102,12 +119,34 @@ export const anomalyRepository = {
   },
 
   /**
+   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string }} params
+   */
+  async findLatestPredictionLog({ orgId, modelName, entityType, entityId }) {
+    return PredictionLog.findOne(scopedOrgFilter(orgId, { modelName, entityType, entityId }))
+      .sort({ createdAt: -1 })
+      .lean();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, entityId: string, delayed: boolean, evaluatedAt?: Date }} params
+   * @param {MongoSession | null} [session]
+   */
+  async markDelayPredictionOutcomes(
+    { orgId, entityId, delayed, evaluatedAt = new Date() },
+    session = null
+  ) {
+    return PredictionLog.updateMany(
+      scopedOrgFilter(orgId, { modelName: 'delivery_delay', entityType: 'shipment', entityId }),
+      { $set: { actualOutcome: { delayed }, evaluatedAt } },
+      session ? { session } : undefined
+    );
+  },
+
+  /**
    * @param {{ orgId: IdLike, page: number, limit: number, modelName?: string | undefined }} params
    */
   async findPredictionsPaginated({ orgId, page, limit, modelName }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (modelName) filter.modelName = modelName;
+    const filter = scopedOrgFilter(orgId, modelName ? { modelName } : {});
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
       PredictionLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),

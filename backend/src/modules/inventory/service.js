@@ -3,7 +3,7 @@ import { AppError } from '../../utils/envelope.js';
 import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
-import { OutboxEvent } from '../../queues/models.js';
+import { queueRepository } from '../../queues/repository.js';
 import { auditService } from '../audit/service.js';
 import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
@@ -161,53 +161,42 @@ async function emitMovementOutbox({
   session,
 }) {
   const normRequestId = requestId ? String(requestId) : null;
-  const outboxEvents = [];
-  const [anomalyOutbox] = await OutboxEvent.create(
-    [
-      {
-        orgId,
-        eventType: 'inventory.anomaly_check',
-        eventKey: `anomaly_check:${movement._id.toString()}`,
+  /** @type {Array<Record<string, unknown>>} */
+  const outboxDocs = [
+    {
+      orgId,
+      eventType: 'inventory.anomaly_check',
+      eventKey: `anomaly_check:${movement._id.toString()}`,
+      requestId: normRequestId,
+      payload: {
+        orgId: orgId.toString(),
+        productId: product._id.toString(),
+        warehouseId: warehouse._id.toString(),
+        movementId: movement._id.toString(),
+        sku: product.sku,
         requestId: normRequestId,
-        payload: {
-          orgId: orgId.toString(),
-          productId: product._id.toString(),
-          warehouseId: warehouse._id.toString(),
-          movementId: movement._id.toString(),
-          sku: product.sku,
-          requestId: normRequestId,
-        },
       },
-    ],
-    { session }
-  );
-  if (anomalyOutbox) outboxEvents.push(anomalyOutbox.toObject());
-
+    },
+  ];
   if (quantityDelta < 0 && sourceBalance.quantity <= (product.reorderPoint ?? 0)) {
-    const [lowStockOutbox] = await OutboxEvent.create(
-      [
-        {
-          orgId,
-          eventType: 'inventory.low_stock',
-          eventKey: `low_stock:${movement._id.toString()}`,
-          requestId: normRequestId,
-          payload: {
-            orgId: orgId.toString(),
-            productId: product._id.toString(),
-            warehouseId: warehouse._id.toString(),
-            movementId: movement._id.toString(),
-            sku: product.sku,
-            balanceAfter: sourceBalance.quantity,
-            reorderPoint: product.reorderPoint ?? 0,
-            requestId: normRequestId,
-          },
-        },
-      ],
-      { session }
-    );
-    if (lowStockOutbox) outboxEvents.push(lowStockOutbox.toObject());
+    outboxDocs.push({
+      orgId,
+      eventType: 'inventory.low_stock',
+      eventKey: `low_stock:${movement._id.toString()}`,
+      requestId: normRequestId,
+      payload: {
+        orgId: orgId.toString(),
+        productId: product._id.toString(),
+        warehouseId: warehouse._id.toString(),
+        movementId: movement._id.toString(),
+        sku: product.sku,
+        balanceAfter: sourceBalance.quantity,
+        reorderPoint: product.reorderPoint ?? 0,
+        requestId: normRequestId,
+      },
+    });
   }
-  return outboxEvents;
+  return queueRepository.createOutboxEvents(outboxDocs, session);
 }
 
 export const inventoryService = {
