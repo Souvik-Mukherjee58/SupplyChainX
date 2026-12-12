@@ -7,6 +7,8 @@ const mlPython =
 
 export default defineConfig({
   testDir: './e2e',
+  fullyParallel: true,
+  workers: process.env.CI ? 4 : 2,
   timeout: 90000,
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://localhost:5173',

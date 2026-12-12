@@ -1,9 +1,11 @@
 import http from 'node:http';
+import express from 'express';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { loadConfig } from '../src/config/env.js';
 import { attachSocketServer } from '../src/realtime/socket.js';
 import { runOutboxEventsInline } from '../src/workflows/outboxRunner.js';
+import { DeadLetterRecord } from '../src/queues/models.js';
 import { createApp } from '../src/app.js';
 
 async function startE2eBackend() {
@@ -32,13 +34,41 @@ async function startE2eBackend() {
   let io = null;
   const app = createApp({
     config,
-    authRateLimitMax: 100,
+    authRateLimitMax: 1000,
+    apiRateLimitPerIp: 10000,
+    apiRateLimitPerUser: 10000,
     onOutboxEvents: async (events) => {
       await runOutboxEventsInline({ outboxEvents: events, config, io });
     },
   });
 
-  const server = http.createServer(app);
+  const root = express();
+  root.post('/api/v1/__e2e/seed-dlq', express.json(), async (req, res, next) => {
+    try {
+      const {
+        orgId,
+        jobName = 'test.echo',
+        errorMessage = 'Simulated DLQ E2E failure',
+      } = req.body || {};
+      const record = await DeadLetterRecord.create({
+        orgId: new mongoose.Types.ObjectId(orgId),
+        queueName: 'supplychainx-workflows',
+        jobName,
+        jobId: `e2e-dlq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        idempotencyKey: `e2e-dlq-key-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        payload: { payload: { test: true } },
+        attemptsMade: 3,
+        errorMessage,
+        status: 'PENDING',
+      });
+      res.status(201).json({ success: true, data: record });
+    } catch (err) {
+      next(err);
+    }
+  });
+  root.use(app);
+
+  const server = http.createServer(root);
   io = attachSocketServer(server, config);
   app.locals.io = io;
 
