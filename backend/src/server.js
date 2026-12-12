@@ -3,7 +3,10 @@ import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { checkRedisReady, createRedisClient } from './config/redis.js';
+import { createQueues } from './queues/queues.js';
 import { attachSocketServer, subscribeRedisNotifications } from './realtime/socket.js';
+import { checkMlReady } from './utils/httpFetch.js';
+import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 import { createApp } from './app.js';
 
 loadEnvFileIfPresent();
@@ -14,20 +17,31 @@ async function start() {
   await connectDb(config.MONGO_URI);
 
   let redisClient = null;
+  let workflowsQueue = null;
+  let closeQueues = null;
   try {
     redisClient = await createRedisClient(config.REDIS_URL, logger);
+    const queues = createQueues(config.REDIS_URL);
+    workflowsQueue = queues.workflowsQueue;
+    closeQueues = queues.close;
   } catch (err) {
     logger.warn({ err: err.message }, 'Redis initial connect failed; /ready will report degraded');
   }
 
   const checkReady = async () => {
-    const checks = await checkDbReady();
+    const dbChecks = await checkDbReady();
     const redis = await checkRedisReady(redisClient);
-    return { ...checks, redis };
+    const ml = await checkMlReady(config.ML_SERVICE_URL, globalThis.fetch, 1500);
+    return { ...dbChecks, redis, ml };
   };
 
   const app = createApp({ config, checkReady, logger, redisClient });
+  app.locals.workflowsQueue = workflowsQueue;
+
   const server = http.createServer(app);
+  server.requestTimeout = 30000;
+  server.headersTimeout = 35000;
+
   const io = attachSocketServer(server, config, logger);
   app.locals.io = io;
 
@@ -42,16 +56,14 @@ async function start() {
     logger.info({ port: config.PORT, env: config.NODE_ENV }, 'Backend API listening');
   });
 
-  const shutdown = async (signal) => {
-    logger.info({ signal }, 'Shutting down gracefully');
-    await new Promise((resolve) => io.close(resolve));
-    server.close(async () => {
-      if (redisSubscriber && redisSubscriber.status !== 'end') await redisSubscriber.quit();
-      if (redisClient && redisClient.status !== 'end') await redisClient.quit();
-      await disconnectDb();
-      process.exit(0);
-    });
-  };
+  const shutdown = createGracefulShutdown({
+    logger,
+    io,
+    server,
+    workerRuntime: closeQueues ? { close: closeQueues } : null,
+    redisClients: [redisSubscriber, redisClient],
+    disconnectDbFn: disconnectDb,
+  });
 
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));

@@ -15,6 +15,8 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
   ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
+  ML_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
+  METRICS_TOKEN: z.string().optional().default(''),
   UPLOAD_DIR: z.string().min(1).default('./uploads'),
 });
 

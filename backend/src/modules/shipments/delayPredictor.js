@@ -1,5 +1,7 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
+import { fetchWithTimeout } from '../../utils/httpFetch.js';
+import { observeMlPrediction } from '../../observability/metrics.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { emitToOrg } from '../../realtime/socket.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
@@ -44,24 +46,46 @@ function buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSe
   };
 }
 
-async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs }) {
+async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId = null }) {
+  const startNs = process.hrtime.bigint();
   let response;
   try {
-    response = await fetchImpl(`${config.ML_SERVICE_URL}/predict/delivery-delay`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Internal-Token': config.ML_INTERNAL_TOKEN,
-      },
-      body: JSON.stringify(mlInputs),
-    });
+    response = await fetchWithTimeout(
+      fetchImpl,
+      `${config.ML_SERVICE_URL}/predict/delivery-delay`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Internal-Token': config.ML_INTERNAL_TOKEN,
+        },
+        body: JSON.stringify(mlInputs),
+        timeoutMs: config.ML_TIMEOUT_MS || 5000,
+        requestId,
+      }
+    );
   } catch {
+    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
+    observeMlPrediction({ model: 'delivery_delay', outcome: 'error', durationSec });
     throw new AppError(503, 'ML_SERVICE_UNAVAILABLE', 'ML delivery-delay service is unreachable');
   }
+  const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
   if (!response.ok) {
+    observeMlPrediction({
+      model: 'delivery_delay',
+      outcome: `http_${response.status}`,
+      durationSec,
+    });
     throw new AppError(502, 'ML_SERVICE_ERROR', 'ML delivery-delay service returned an error');
   }
-  return response.json();
+  const mlResult = await response.json();
+  observeMlPrediction({
+    model: 'delivery_delay',
+    version: mlResult.modelVersion || 'active',
+    outcome: 'ok',
+    durationSec,
+  });
+  return mlResult;
 }
 
 async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, session }) {
@@ -202,7 +226,7 @@ export async function executePredictDeliveryDelay({
   ]);
 
   const mlInputs = buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSeason });
-  const mlResult = await fetchDelayMlPrediction({ config, fetchImpl, mlInputs });
+  const mlResult = await fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId });
   let delayNotification = null;
 
   const result = await persistDelayPredictionInTx({

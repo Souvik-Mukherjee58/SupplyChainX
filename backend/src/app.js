@@ -9,6 +9,13 @@ import { createRequestLogger } from './middleware/requestLogger.js';
 import { createRedisRateLimiter } from './middleware/redisRateLimit.js';
 import { createErrorHandler } from './middleware/errorHandler.js';
 import { AppError, sendSuccess } from './utils/envelope.js';
+import { DeadLetterRecord, OutboxEvent } from './queues/models.js';
+import {
+  httpMetricsMiddleware,
+  isInternalMetricsRequest,
+  metricsRegistry,
+  refreshInfraMetrics,
+} from './observability/metrics.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import { createRbacRouter } from './modules/rbac/routes.js';
 import { createAuditRouter } from './modules/audit/routes.js';
@@ -61,7 +68,27 @@ export function createApp({
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use(requestIdMiddleware);
+  app.use(httpMetricsMiddleware);
   app.use(createRequestLogger(logger));
+
+  app.get('/metrics', async (req, res) => {
+    if (!isInternalMetricsRequest(req, config)) {
+      return res.status(403).json({
+        success: false,
+        data: null,
+        error: { code: 'FORBIDDEN', message: 'Internal only' },
+        meta: { requestId: req.id },
+      });
+    }
+    await refreshInfraMetrics({
+      OutboxEvent,
+      DeadLetterRecord,
+      workflowsQueue: app.locals.workflowsQueue || null,
+    });
+    res.set('Content-Type', metricsRegistry.contentType);
+    return res.end(await metricsRegistry.metrics());
+  });
+
   app.use('/api/v1', rateLimiter);
 
   app.get('/health', (_req, res) => {
