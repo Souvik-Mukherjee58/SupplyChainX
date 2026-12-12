@@ -1,11 +1,11 @@
 import { performance } from 'node:perf_hooks';
+import mongoose from 'mongoose';
 import { loadConfig, loadEnvFileIfPresent } from '../src/config/env.js';
 import { connectDb, disconnectDb } from '../src/config/db.js';
 import { Organization } from '../src/modules/auth/model.js';
 import { InventoryBalance } from '../src/modules/inventory/model.js';
 import { inventoryService } from '../src/modules/inventory/service.js';
 import { dashboardRepository } from '../src/modules/dashboard/repository.js';
-import { toObjectId } from '../src/utils/objectId.js';
 
 function summarizeExplain(exp) {
   const firstStage = Array.isArray(exp?.stages) ? exp.stages[0] : null;
@@ -42,7 +42,7 @@ async function runProfile() {
     const org = await Organization.findOne({ slug: orgSlug }).lean();
     if (!org) throw new Error(`Seed org not found: ${orgSlug}`);
     const orgId = org._id.toString();
-    const orgObjId = toObjectId(orgId);
+    const orgObjId = new mongoose.Types.ObjectId(orgId);
 
     const [balExplain, lowStockExplain] = await Promise.all([
       InventoryBalance.find({ orgId: orgObjId }).sort({ updatedAt: -1 }).explain('executionStats'),
