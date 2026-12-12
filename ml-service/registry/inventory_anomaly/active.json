@@ -1,7 +1,7 @@
 {
-  "active_version": "v20261212121806272765",
-  "cas_seq": 2,
+  "active_version": "v20261212152843248738",
+  "cas_seq": 4,
   "model_name": "inventory_anomaly",
-  "previous_version": "v20261211200128",
-  "updated_at": "2026-12-12T12:18:06.496705+00:00"
+  "previous_version": "v20261212152815259168",
+  "updated_at": "2026-12-12T15:28:43.305072+00:00"
 }

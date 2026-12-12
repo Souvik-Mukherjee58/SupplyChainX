@@ -35,6 +35,8 @@ def test_synthetic_generators_are_deterministic_and_labelled():
     assert a1.equals(a2)
     assert set(a1["data_label"].unique()) == {DATASET_LABEL}
     assert int(a1["is_anomaly"].sum()) >= 10
+    # Verify non-anomalous seasonal spikes exist and problem is non-trivially separable
+    assert int(((a1["is_anomaly"] == 0) & (a1["qty_to_avg_ratio"] >= 1.7)).sum()) >= 3
 
 
 def test_delivery_delay_time_split_has_no_leakage():
@@ -97,10 +99,11 @@ def test_train_and_register_delivery_delay_and_anomaly_end_to_end(tmp_path: Path
     anom_res = train_anomaly(
         reg_dir,
         tmp_path / "anom_card.md",
-        df=generate_synthetic_stock_movements(n=800, anomaly_rate=0.05, seed=42),
+        df=generate_synthetic_stock_movements(n=1000, anomaly_rate=0.06, seed=42),
         promote=True,
     )
-    assert 0.0 <= anom_res["metrics"][anom_res["algorithm"]]["precision"] <= 1.0
+    assert 0.0 < anom_res["metrics"][anom_res["algorithm"]]["precision"] < 1.0
+    assert 0.0 < anom_res["metrics"][anom_res["algorithm"]]["pr_auc"] < 1.0
     assert (tmp_path / "anom_card.md").exists()
 
     registry = ModelRegistry(reg_dir)

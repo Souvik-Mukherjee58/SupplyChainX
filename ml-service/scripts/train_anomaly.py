@@ -56,7 +56,7 @@ def select_best_zscore_threshold(
     X_train: np.ndarray,
     X_val: np.ndarray,
     y_val: np.ndarray,
-    candidates: tuple[float, ...] = (3.0, 3.5, 4.0, 4.5, 5.0),
+    candidates: tuple[float, ...] = (2.0, 2.5, 3.0, 3.5, 4.0, 4.5),
 ) -> tuple[float, RobustZScoreAnomalyDetector, dict]:
     best_thresh = candidates[0]
     best_model = None
@@ -75,7 +75,7 @@ def select_best_isoforest_contamination(
     X_train: np.ndarray,
     X_val: np.ndarray,
     y_val: np.ndarray,
-    candidates: tuple[float, ...] = (0.02, 0.04, 0.05, 0.07),
+    candidates: tuple[float, ...] = (0.04, 0.06, 0.08, 0.10, 0.12),
 ) -> tuple[float, Pipeline, dict]:
     best_contam = candidates[0]
     best_model = None
@@ -162,6 +162,14 @@ def write_anomaly_model_card(
             f"| {name}{tag} | {m['precision']} | {m['recall']} | {m['f1']} | {m['pr_auc']} | {m['flagged_count']} / {m['true_anomalies']} |"
         )
 
+    lines.extend([
+        "",
+        "## Synthetic Generator Difficulty & Design",
+        "- Subtle injected anomalies (`1.4x–3.0x` normal volume, slow multi-step shrinkage drift, billing cost creep `1.15x–2.25x`, off-hours adjustments).",
+        "- Normal non-anomalous seasonal/promotional spikes (`1.7x–2.8x` mean during daytime business hours `09:00–17:00`, `unit_cost_ratio ~ 1.0`) labelled normal (`is_anomaly=0`).",
+        "- Symmetric `~2%` label noise in evaluation span reflecting warehouse audit mislabels.",
+    ])
+
     card_path.parent.mkdir(parents=True, exist_ok=True)
     card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -172,7 +180,11 @@ def train_anomaly(
     df: pd.DataFrame | None = None,
     promote: bool = True,
 ) -> dict:
-    data = df if df is not None else generate_synthetic_stock_movements(n=2000, anomaly_rate=0.05, seed=DEFAULT_SEED)
+    data = (
+        df
+        if df is not None
+        else generate_synthetic_stock_movements(n=2000, anomaly_rate=0.06, seed=DEFAULT_SEED, label_noise_rate=0.02)
+    )
     train_df, val_df, test_df = chronological_anomaly_split(data, train_frac=0.50, val_frac=0.20)
 
     X_train = train_df[ANOMALY_FEATURE_COLUMNS].to_numpy(dtype=float)
