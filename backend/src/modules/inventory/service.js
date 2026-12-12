@@ -1,5 +1,6 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
+import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { OutboxEvent } from '../../queues/models.js';
@@ -26,25 +27,7 @@ import { inventoryRepository } from './repository.js';
  * }} MutableBalanceDoc
  */
 
-/**
- * @param {number} totalValuePaise
- * @param {number} quantity
- */
-export function computeAvgCostPaise(totalValuePaise, quantity) {
-  if (quantity <= 0) return 0;
-  return Number((BigInt(totalValuePaise) * 2n + BigInt(quantity)) / (2n * BigInt(quantity)));
-}
-
-/**
- * @param {number} totalValuePaise
- * @param {number} qtyToIssue
- * @param {number} currentQty
- */
-export function computeProportionalValuePaise(totalValuePaise, qtyToIssue, currentQty) {
-  if (qtyToIssue <= 0 || currentQty <= 0) return 0;
-  if (qtyToIssue >= currentQty) return totalValuePaise;
-  return Number((BigInt(totalValuePaise) * BigInt(qtyToIssue)) / BigInt(currentQty));
-}
+export { computeAvgCostPaise, computeProportionalValuePaise };
 
 /**
  * @param {MutableBalanceDoc} sourceBalance

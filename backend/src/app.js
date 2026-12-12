@@ -9,7 +9,12 @@ import { requestIdMiddleware } from './middleware/requestId.js';
 import { createRequestLogger } from './middleware/requestLogger.js';
 import { createRedisRateLimiter } from './middleware/redisRateLimit.js';
 import { createErrorHandler } from './middleware/errorHandler.js';
-import { AppError, sendSuccess } from './utils/envelope.js';
+import {
+  ForbiddenError,
+  NotFoundError,
+  ServiceUnavailableError,
+  sendSuccess,
+} from './utils/envelope.js';
 import { DeadLetterRecord, OutboxEvent } from './queues/models.js';
 import {
   httpMetricsMiddleware,
@@ -114,14 +119,13 @@ export function createApp(options) {
 
   app.get(
     '/metrics',
-    async (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) => {
+    async (
+      /** @type {AuthenticatedRequest} */ req,
+      /** @type {ExpressResponse} */ res,
+      /** @type {ExpressNextFunction} */ next
+    ) => {
       if (!isInternalMetricsRequest(req, config)) {
-        return res.status(403).json({
-          success: false,
-          data: null,
-          error: { code: 'FORBIDDEN', message: 'Internal only' },
-          meta: { requestId: req.id ?? null },
-        });
+        return next(new ForbiddenError('Internal only'));
       }
       await refreshInfraMetrics({
         OutboxEvent,
@@ -146,7 +150,7 @@ export function createApp(options) {
         const checks = await checkReady();
         return sendSuccess(res, { status: 'ready', checks });
       } catch {
-        return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Service dependencies are not ready'));
+        return next(new ServiceUnavailableError('Service dependencies are not ready'));
       }
     }
   );
@@ -168,7 +172,7 @@ export function createApp(options) {
   app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl }));
 
   app.use((_req, _res, next) => {
-    next(new AppError(404, 'NOT_FOUND', 'Route not found'));
+    next(new NotFoundError('Route not found'));
   });
 
   app.use(createErrorHandler(logger));

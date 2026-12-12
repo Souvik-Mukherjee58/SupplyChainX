@@ -1,6 +1,6 @@
 // @ts-check
 import http from 'node:http';
-import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
+import { loadRuntimeConfig } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { checkRedisReady, createRedisClient } from './config/redis.js';
@@ -13,8 +13,7 @@ import { createApp } from './app.js';
 /** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('./types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 
-loadEnvFileIfPresent();
-const config = loadConfig(process.env);
+const config = loadRuntimeConfig();
 const logger = createLogger(config.LOG_LEVEL);
 
 async function start() {

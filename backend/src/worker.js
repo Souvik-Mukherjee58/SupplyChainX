@@ -1,7 +1,7 @@
 // @ts-check
 import { pathToFileURL } from 'node:url';
 import { Worker } from 'bullmq';
-import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
+import { loadRuntimeConfig } from './config/env.js';
 import { connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { createRedisClient } from './config/redis.js';
@@ -299,8 +299,7 @@ export function createWorkerRuntime({
 }
 
 export async function startWorker() {
-  loadEnvFileIfPresent();
-  const config = loadConfig(process.env);
+  const config = loadRuntimeConfig();
   const logger = createLogger(config.LOG_LEVEL);
 
   await connectDb(config.MONGO_URI);
@@ -333,7 +332,7 @@ export async function startWorker() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startWorker().catch((err) => {
-    console.error('Failed to start worker:', err);
+    createLogger('error').fatal({ err }, 'Failed to start worker');
     process.exit(1);
   });
 }

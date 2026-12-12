@@ -1,24 +1,24 @@
 // @ts-check
+import { AppError } from './errors.js';
+
+export {
+  AppError,
+  ConflictError,
+  DomainError,
+  ForbiddenError,
+  NotFoundError,
+  RateLimitError,
+  ServiceUnavailableError,
+  UnauthorizedError,
+  ValidationError,
+} from './errors.js';
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
 /** @typedef {import('../types/common.js').UserRole} UserRole */
 
-export class AppError extends Error {
-  /**
-   * @param {number} statusCode
-   * @param {string} code
-   * @param {string} message
-   * @param {unknown} [details]
-   */
-  constructor(statusCode, code, message, details = null) {
-    super(message);
-    this.name = 'AppError';
-    this.statusCode = statusCode;
-    this.code = code;
-    this.details = details;
-  }
-}
+/** @type {typeof AppError} */
+export const BaseAppError = AppError;
 
 /**
  * @param {ExpressResponse} res

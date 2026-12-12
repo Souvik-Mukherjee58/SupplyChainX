@@ -16,28 +16,75 @@ import { AppError, sendError } from '../utils/envelope.js';
  */
 
 /**
+ * @param {object} obj
+ * @param {string} key
+ * @returns {string}
+ */
+function readStrProp(obj, key) {
+  const val = Reflect.get(obj, key);
+  return typeof val === 'string' ? val : '';
+}
+
+/**
+ * @param {object} obj
+ * @param {string} key
+ * @returns {number | undefined}
+ */
+function readNumProp(obj, key) {
+  const val = Reflect.get(obj, key);
+  return typeof val === 'number' ? val : undefined;
+}
+
+/**
  * @param {unknown} err
  * @returns {MappedHttpError | null}
  */
 function mapUploadOrParseError(err) {
   if (!err || typeof err !== 'object') return null;
-  const e = /** @type {{ name?: string, code?: string, message?: string, type?: string }} */ (err);
-  if (e.name === 'MulterError') {
-    const isTooLarge = e.code === 'LIMIT_FILE_SIZE';
+  if (readStrProp(err, 'name') === 'MulterError') {
+    const isTooLarge = readStrProp(err, 'code') === 'LIMIT_FILE_SIZE';
     return {
       status: isTooLarge ? 413 : 400,
       code: isTooLarge ? 'FILE_TOO_LARGE' : 'UPLOAD_ERROR',
-      message: e.message || 'Upload failed',
+      message: readStrProp(err, 'message') || 'Upload failed',
       details: null,
     };
   }
-  if (e.type === 'entity.parse.failed' || err instanceof SyntaxError) {
+  if (readStrProp(err, 'type') === 'entity.parse.failed' || err instanceof SyntaxError) {
     return {
       status: 400,
       code: 'INVALID_JSON',
       message: 'Malformed JSON request body',
       details: null,
     };
+  }
+  return null;
+}
+
+/**
+ * @param {object} err
+ * @returns {MappedHttpError | null}
+ */
+function mapMongooseError(err) {
+  const name = readStrProp(err, 'name');
+  if (name === 'ValidationError') {
+    return {
+      status: 400,
+      code: 'VALIDATION_ERROR',
+      message: readStrProp(err, 'message') || 'Validation failed',
+      details: null,
+    };
+  }
+  if (name === 'CastError') {
+    return {
+      status: 400,
+      code: 'INVALID_ID',
+      message: 'Invalid resource identifier',
+      details: null,
+    };
+  }
+  if (readNumProp(err, 'code') === 11000) {
+    return { status: 409, code: 'CONFLICT', message: 'Resource already exists', details: null };
   }
   return null;
 }
@@ -50,8 +97,6 @@ function mapKnownError(err) {
   if (err instanceof AppError) {
     return { status: err.statusCode, code: err.code, message: err.message, details: err.details };
   }
-  const uploadOrParse = mapUploadOrParseError(err);
-  if (uploadOrParse) return uploadOrParse;
   if (err instanceof ZodError) {
     return {
       status: 400,
@@ -61,27 +106,7 @@ function mapKnownError(err) {
     };
   }
   if (!err || typeof err !== 'object') return null;
-  const e = /** @type {{ name?: string, message?: string, code?: number }} */ (err);
-  if (e.name === 'ValidationError') {
-    return {
-      status: 400,
-      code: 'VALIDATION_ERROR',
-      message: e.message || 'Validation failed',
-      details: null,
-    };
-  }
-  if (e.name === 'CastError') {
-    return {
-      status: 400,
-      code: 'INVALID_ID',
-      message: 'Invalid resource identifier',
-      details: null,
-    };
-  }
-  if (e.code === 11000) {
-    return { status: 409, code: 'CONFLICT', message: 'Resource already exists', details: null };
-  }
-  return null;
+  return mapUploadOrParseError(err) ?? mapMongooseError(err);
 }
 
 /**

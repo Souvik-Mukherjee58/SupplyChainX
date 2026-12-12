@@ -28,7 +28,28 @@ export default [
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
       complexity: ['error', 10],
-      'max-depth': ['error', 4],
+      'max-depth': ['error', 3],
+      'max-params': ['error', 4],
+    },
+  },
+  {
+    files: ['backend/src/**/*.js'],
+    rules: {
+      'no-console': 'error',
+    },
+  },
+  {
+    files: ['backend/src/**/*.js'],
+    ignores: ['backend/src/config/env.js'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'process',
+          property: 'env',
+          message: 'Read environment variables only via backend/src/config/env.js',
+        },
+      ],
     },
   },
   {

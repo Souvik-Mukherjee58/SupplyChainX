@@ -52,13 +52,15 @@ export class CarrierAdapterInterface {
 }
 
 /**
- * @param {CarrierShipmentState} shipment
- * @param {number} expectedMs
- * @param {number} delayHours
- * @param {string} location
- * @param {string} message
+ * @param {{
+ *   shipment: CarrierShipmentState,
+ *   expectedMs: number,
+ *   delayHours: number,
+ *   location: string,
+ *   message: string
+ * }} params
  */
-function buildDelayTransition(shipment, expectedMs, delayHours, location, message) {
+function buildDelayTransition({ shipment, expectedMs, delayHours, location, message }) {
   const baseMs = Math.max(expectedMs, new Date(shipment.eta).getTime());
   const nextEta = new Date(baseMs + delayHours * 3600 * 1000);
   const delayReason = message || `Carrier transit delay (+${delayHours}h beyond promised ETA)`;
@@ -177,7 +179,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
     const now = new Date();
     const t =
       action === 'delay'
-        ? buildDelayTransition(shipment, expectedMs, delayHours, location, message)
+        ? buildDelayTransition({ shipment, expectedMs, delayHours, location, message })
         : action === 'deliver'
           ? buildDeliverTransition(shipment, now, location, message)
           : buildAdvanceTransition(shipment, location, message);

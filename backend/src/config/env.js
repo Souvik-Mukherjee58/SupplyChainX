@@ -42,3 +42,8 @@ export function loadConfig(rawEnv = process.env) {
   }
   return parsed.data;
 }
+
+export function loadRuntimeConfig() {
+  loadEnvFileIfPresent();
+  return loadConfig(process.env);
+}
