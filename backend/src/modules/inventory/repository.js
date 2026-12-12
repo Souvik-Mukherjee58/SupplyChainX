@@ -3,17 +3,11 @@ import { InventoryBalance, StockMovement } from './model.js';
 
 export const inventoryRepository = {
   async findOrCreateBalance({ orgId, productId, warehouseId }, session) {
-    let balance = await InventoryBalance.findOne({ orgId, productId, warehouseId }, null, {
-      session,
-    });
-    if (!balance) {
-      const created = await InventoryBalance.create(
-        [{ orgId, productId, warehouseId, quantity: 0, totalValuePaise: 0, avgCostPaise: 0 }],
-        { session }
-      );
-      balance = created[0];
-    }
-    return balance;
+    return InventoryBalance.findOneAndUpdate(
+      { orgId, productId, warehouseId },
+      { $setOnInsert: { quantity: 0, totalValuePaise: 0, avgCostPaise: 0 } },
+      { upsert: true, returnDocument: 'after', session }
+    );
   },
 
   async saveBalance(balanceDoc, session) {
