@@ -7,6 +7,8 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "circular-check": "madge --circular backend/src frontend/src",
     "test:backend": "npm --prefix backend test",
     "test:frontend": "npm --prefix frontend test",
     "test:ml": "ml-service/.venv/Scripts/pytest ml-service/tests",
@@ -18,6 +20,8 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
     "globals": "17.15.0",
-    "prettier": "3.10.2"
+    "madge": "8.0.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
   }
 }

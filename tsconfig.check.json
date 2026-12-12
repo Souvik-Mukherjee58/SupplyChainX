@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "backend/src/modules/**/*service.js",
+    "backend/src/modules/**/*Service.js",
+    "backend/src/modules/**/*repository.js",
+    "backend/src/utils/*.js",
+    "frontend/src/api/*.js",
+    "frontend/src/context/hooks.js"
+  ]
+}

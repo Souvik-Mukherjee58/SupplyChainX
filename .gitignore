@@ -14,9 +14,11 @@ __pycache__/
 dist/
 build/
 coverage/
+.coverage
 .nyc_output/
 playwright-report/
 test-results/
+backend/uploads/
 
 # Raw ML datasets (downloaded by script, never committed)
 ml-service/data/raw/

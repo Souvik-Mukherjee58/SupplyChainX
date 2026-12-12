@@ -27,6 +27,8 @@ export default [
       ...js.configs.recommended.rules,
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
+      complexity: ['error', 10],
+      'max-depth': ['error', 4],
     },
   },
   {
@@ -50,6 +52,8 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^[A-Z_]' }],
+      complexity: ['error', 10],
+      'max-depth': ['error', 4],
     },
   },
   {

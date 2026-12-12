@@ -1,3 +1,4 @@
+// @ts-check
 export class AppError extends Error {
   constructor(statusCode, code, message, details = null) {
     super(message);
