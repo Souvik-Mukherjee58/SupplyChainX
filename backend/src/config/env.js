@@ -7,6 +7,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
+  REDIS_URL: z.string().min(1).default('redis://localhost:6379'),
   JWT_ACCESS_SECRET: z.string().min(16, 'JWT_ACCESS_SECRET must be at least 16 characters'),
   JWT_REFRESH_SECRET: z.string().min(16, 'JWT_REFRESH_SECRET must be at least 16 characters'),
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
@@ -14,6 +15,7 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
   ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
+  UPLOAD_DIR: z.string().min(1).default('./uploads'),
 });
 
 export function loadEnvFileIfPresent() {
