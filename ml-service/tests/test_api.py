@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 import pytest
 
 
-def seed_all_three_models(registry_dir: Path) -> None:
+def seed_all_three_models(registry_dir: Path, delay_threshold: float = 0.25) -> None:
     registry = ModelRegistry(registry_dir)
     rng = np.random.default_rng(42)
 
@@ -38,15 +38,39 @@ def seed_all_three_models(registry_dir: Path) -> None:
             "algorithm": "random_forest",
             "is_baseline": False,
             "granularity": "weekly",
-            "metrics": {"random_forest": {"wape": 0.22, "mase": 0.81}},
-            "selected_metrics": {"wape": 0.22, "mase": 0.81, "mae": 4.2, "rmse": 5.8, "smape": 19.0},
+            "metrics": {
+                "random_forest": {
+                    "wape": 0.22,
+                    "mase": 0.81,
+                    "mae": 4.2,
+                    "rmse": 5.8,
+                    "smape": 19.0,
+                    "empirical_coverage_80": 0.80,
+                },
+                "seasonal_naive": {
+                    "wape": 0.31,
+                    "mase": 1.0,
+                    "mae": 5.2,
+                    "rmse": 7.0,
+                    "smape": 25.0,
+                    "empirical_coverage_80": 0.80,
+                },
+            },
+            "selected_metrics": {
+                "wape": 0.22,
+                "mase": 0.81,
+                "mae": 4.2,
+                "rmse": 5.8,
+                "smape": 19.0,
+                "empirical_coverage_80": 0.80,
+            },
         },
     )
     registry.promote_cas("demand_forecast", "v-test-weekly-1", expected_cas_seq=0)
 
     # 2. delivery_delay
     X_d = rng.normal(0.5, 0.2, size=(60, len(DELAY_FEATURE_COLUMNS)))
-    y_d = (X_d[:, 0] > 0.5).astype(int)
+    y_d = np.array([1 if i % 3 == 0 else 0 for i in range(60)], dtype=int)
     dummy_clf = DummyClassifier(strategy="prior").fit(X_d, y_d)
     registry.save_version(
         model_name="delivery_delay",
@@ -55,6 +79,7 @@ def seed_all_three_models(registry_dir: Path) -> None:
             "estimator": dummy_clf,
             "feature_columns": DELAY_FEATURE_COLUMNS,
             "feature_means": {col: float(X_d[:, idx].mean()) for idx, col in enumerate(DELAY_FEATURE_COLUMNS)},
+            "operating_threshold": delay_threshold,
             "is_synthetic": True,
             "dataset_label": "synthetic",
         },
@@ -63,7 +88,14 @@ def seed_all_three_models(registry_dir: Path) -> None:
             "is_baseline": True,
             "is_synthetic": True,
             "dataset_label": "synthetic",
-            "selected_metrics": {"roc_auc": 0.78, "precision": 0.75, "recall": 0.62, "brier_score": 0.19},
+            "selected_metrics": {
+                "operating_threshold": delay_threshold,
+                "roc_auc": 0.78,
+                "pr_auc": 0.75,
+                "precision": 0.75,
+                "recall": 0.62,
+                "brier_score": 0.19,
+            },
         },
     )
     registry.promote_cas("delivery_delay", "v-test-delay-1", expected_cas_seq=0)
@@ -92,6 +124,11 @@ def seed_all_three_models(registry_dir: Path) -> None:
     registry.promote_cas("inventory_anomaly", "v-test-anom-1", expected_cas_seq=0)
 
 
+def _sample_forecast_history() -> list[dict]:
+    start = date(2026, 10, 5)
+    return [{"date": (start + timedelta(days=i)).isoformat(), "quantity": 5 + (i % 7)} for i in range(60)]
+
+
 def test_app_refuses_startup_when_any_model_missing_or_tampered(tmp_path: Path):
     settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
     app = create_app(settings)
@@ -100,7 +137,7 @@ def test_app_refuses_startup_when_any_model_missing_or_tampered(tmp_path: Path):
             pass
 
 
-def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
+def test_health_and_internal_token_auth_across_endpoints(tmp_path: Path):
     seed_all_three_models(tmp_path)
     settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
     app = create_app(settings)
@@ -113,7 +150,6 @@ def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
         assert active["delivery_delay"] == "v-test-delay-1"
         assert active["inventory_anomaly"] == "v-test-anom-1"
 
-        # Unauthorized check for all 3 POST endpoints
         assert client.post("/forecast", json={"sku": "SKU-1", "horizonDays": 14, "history": []}).status_code == 401
         assert (
             client.post(
@@ -137,19 +173,56 @@ def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
             == 401
         )
 
-        # Forecast
-        start = date(2026, 10, 5)
-        history = [{"date": (start + timedelta(days=i)).isoformat(), "quantity": 5 + (i % 7)} for i in range(60)]
-        f_res = client.post(
+
+def test_forecast_metadata_and_horizon_contract(tmp_path: Path):
+    seed_all_three_models(tmp_path)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
+        res = client.post(
             "/forecast",
             headers={"X-Internal-Token": "secret-token"},
-            json={"sku": "SKU-1", "horizonDays": 14, "history": history},
+            json={"sku": "SKU-1", "horizonDays": 14, "history": _sample_forecast_history()},
         )
-        assert f_res.status_code == 200
-        assert f_res.json()["modelName"] == "demand_forecast"
-        assert len(f_res.json()["forecast"]) == 2
+        assert res.status_code == 200
+        body = res.json()
+        assert body["sku"] == "SKU-1"
+        assert body["horizonDays"] == 14
+        assert body["granularity"] == "weekly"
+        assert body["isBaseline"] is False
+        assert body["modelName"] == "demand_forecast"
+        assert body["modelVersion"] == "v-test-weekly-1"
+        assert body["algorithm"] == "random_forest"
+        assert len(body["forecast"]) == 2
 
-        # Delivery Delay
+
+def test_forecast_bounds_metrics_and_feature_contributions(tmp_path: Path):
+    seed_all_three_models(tmp_path)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
+        res = client.post(
+            "/forecast",
+            headers={"X-Internal-Token": "secret-token"},
+            json={"sku": "SKU-1", "horizonDays": 14, "history": _sample_forecast_history()},
+        )
+        assert res.status_code == 200
+        body = res.json()
+        for point in body["forecast"]:
+            assert 0 <= point["lowerBound"] <= point["predictedQty"] <= point["upperBound"]
+        assert "wape" in body["metrics"]
+        assert "mase" in body["metrics"]
+        assert len(body["featureContributions"]) > 0
+
+
+def test_delivery_delay_contract_and_operating_threshold(tmp_path: Path):
+    seed_all_three_models(tmp_path, delay_threshold=0.25)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
         d_res = client.post(
             "/predict/delivery-delay",
             headers={"X-Internal-Token": "secret-token"},
@@ -167,12 +240,23 @@ def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
         assert d_res.status_code == 200
         d_body = d_res.json()
         assert d_body["modelName"] == "delivery_delay"
+        assert d_body["modelVersion"] == "v-test-delay-1"
+        assert d_body["algorithm"] == "logistic_regression"
+        assert d_body["isBaseline"] is True
         assert d_body["isSyntheticData"] is True
         assert d_body["datasetLabel"] == "synthetic"
         assert 0.0 <= d_body["delayedProbability"] <= 1.0
+        # DummyClassifier prior=0.333 >= operating_threshold=0.25 -> flagged even below 0.50
+        assert d_body["predictedDelayed"] is True
         assert len(d_body["featureContributions"]) == len(DELAY_FEATURE_COLUMNS)
 
-        # Inventory Anomaly (extreme injected spike)
+
+def test_inventory_anomaly_contract_and_explanations(tmp_path: Path):
+    seed_all_three_models(tmp_path)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
         a_res = client.post(
             "/predict/inventory-anomaly",
             headers={"X-Internal-Token": "secret-token"},
@@ -188,16 +272,31 @@ def test_all_ml_endpoints_contract_and_auth(tmp_path: Path):
         assert a_res.status_code == 200
         a_body = a_res.json()
         assert a_body["modelName"] == "inventory_anomaly"
+        assert a_body["modelVersion"] == "v-test-anom-1"
+        assert a_body["algorithm"] == "robust_zscore"
+        assert a_body["isBaseline"] is True
         assert a_body["isSyntheticData"] is True
         assert a_body["datasetLabel"] == "synthetic"
         assert a_body["isAnomaly"] is True
         assert a_body["severity"] in ("warning", "critical")
         assert len(a_body["featureContributions"]) == len(ANOMALY_FEATURE_COLUMNS)
 
-        # Request ID propagation & /metrics internal guard (B1)
+
+def test_request_id_and_internal_metrics_guard(tmp_path: Path):
+    seed_all_three_models(tmp_path)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
         traced = client.get("/health", headers={"X-Request-Id": "trace-ml-001"})
         assert traced.status_code == 200
         assert traced.headers.get("X-Request-Id") == "trace-ml-001"
+
+        client.post(
+            "/predict/inventory-anomaly",
+            headers={"X-Internal-Token": "secret-token"},
+            json={"absQty": 50, "qtyToAvgRatio": 1.0, "qtyZVsProduct": 0.0},
+        )
 
         ext_metrics = client.get("/metrics", headers={"X-Forwarded-For": "203.0.113.5"})
         assert ext_metrics.status_code == 403
