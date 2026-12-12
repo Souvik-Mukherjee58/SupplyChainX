@@ -135,4 +135,3 @@ export function useSupplierMutations(handlers = {}) {
   });
   return { createMut, deleteMut, uploadMut };
 }
-

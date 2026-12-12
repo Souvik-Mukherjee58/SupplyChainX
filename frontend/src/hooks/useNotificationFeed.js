@@ -6,7 +6,7 @@ import { io } from 'socket.io-client';
 import { apiRequest, getAccessToken } from '../api/client.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
-/** @typedef {import('../types/api.js').NotificationsListDto} NotificationsListDto */
+/** @typedef {import('../types/operations.js').NotificationsListDto} NotificationsListDto */
 
 function getSocketBaseUrl() {
   const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1';
@@ -71,4 +71,3 @@ export function useNotificationFeed(isAuthenticated) {
 
   return { notifQuery, markReadMut, markAllMut };
 }
-

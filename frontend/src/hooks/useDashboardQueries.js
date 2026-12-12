@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { apiFetchRaw, apiRequest } from '../api/client.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
-/** @typedef {import('../types/api.js').AnalyticsOverviewDto} AnalyticsOverviewDto */
-/** @typedef {import('../types/api.js').DashboardSummaryDto} DashboardSummaryDto */
+/** @typedef {import('../types/operations.js').AnalyticsOverviewDto} AnalyticsOverviewDto */
+/** @typedef {import('../types/operations.js').DashboardSummaryDto} DashboardSummaryDto */
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
 /** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
@@ -93,4 +93,3 @@ export async function fetchAnalyticsExportBlob(analyticsQueryString) {
   const res = await apiFetchRaw(`/analytics/export${analyticsQueryString}`);
   return res.blob();
 }
-

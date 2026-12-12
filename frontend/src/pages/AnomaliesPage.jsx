@@ -1,52 +1,30 @@
+// @ts-check
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '../api/client.js';
+import { DataTable } from '../components/DataTable.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useAuth } from '../context/hooks.js';
+import { useAcknowledgeAnomaly, useAnomaliesList } from '../hooks/useOperationsQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { formatDate } from '../utils/formatters.js';
-import { DataTable } from '../components/DataTable.jsx';
-import { StatusBadge } from '../components/StatusBadge.jsx';
-import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
-export function AnomaliesPage() {
-  const { permissions } = useAuth();
-  const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
-  const [statusFilter, setStatusFilter] = useState('');
+/** @typedef {import('../types/operations.js').AnomalyAlertDto} AnomalyAlertDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
 
-  const canAck = hasPermission(permissions, 'anomalies', 'acknowledge');
-
-  const query = useQuery({
-    queryKey: ['anomalies', page, statusFilter],
-    queryFn: () =>
-      apiRequest(
-        `/anomalies?page=${page}&limit=10${statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : ''}`
-      ),
-  });
-
-  const ackMut = useMutation({
-    mutationFn: (id) =>
-      apiRequest(`/anomalies/${id}/acknowledge`, {
-        method: 'POST',
-        body: { notes: 'Reviewed by manager' },
-      }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['anomalies'] });
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
-    },
-  });
-
-  const columns = [
+/**
+ * @param {boolean} canAck
+ * @param {(id: string) => void} onAcknowledge
+ * @returns {TableColumn<AnomalyAlertDto>[]}
+ */
+function buildAnomalyColumns(canAck, onAcknowledge) {
+  /** @type {TableColumn<AnomalyAlertDto>[]} */
+  const base = [
     {
       key: 'product',
       header: 'Product SKU',
       render: (r) => (r.productId ? `${r.productId.sku} (${r.productId.name})` : '-'),
     },
-    {
-      key: 'warehouse',
-      header: 'Warehouse',
-      render: (r) => r.warehouseId?.code || '-',
-    },
+    { key: 'warehouse', header: 'Warehouse', render: (r) => r.warehouseId?.code || '-' },
     {
       key: 'score',
       header: 'Score / Model (Synthetic)',
@@ -67,35 +45,70 @@ export function AnomaliesPage() {
       header: 'Severity',
       render: (r) => <StatusBadge status={r.severity?.toUpperCase() || 'WARNING'} />,
     },
-    {
-      key: 'status',
-      header: 'Status',
-      render: (r) => <StatusBadge status={r.status} />,
-    },
+    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
     { key: 'createdAt', header: 'Detected At', render: (r) => formatDate(r.createdAt) },
-    ...(canAck
-      ? [
-          {
-            key: 'actions',
-            header: 'Actions',
-            render: (r) =>
-              r.status === 'OPEN' ? (
-                <button
-                  type="button"
-                  onClick={() => ackMut.mutate(r._id)}
-                  className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
-                >
-                  Acknowledge
-                </button>
-              ) : (
-                <span className="text-xs text-slate-500">Acknowledged</span>
-              ),
-          },
-        ]
-      : []),
   ];
+  if (!canAck) return base;
+  return [
+    ...base,
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) =>
+        r.status === 'OPEN' ? (
+          <button
+            type="button"
+            onClick={() => onAcknowledge(r._id)}
+            className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
+          >
+            Acknowledge
+          </button>
+        ) : (
+          <span className="text-xs text-slate-500">Acknowledged</span>
+        ),
+    },
+  ];
+}
 
+/**
+ * @param {{
+ *   query: ReturnType<typeof useAnomaliesList>,
+ *   columns: TableColumn<AnomalyAlertDto>[],
+ *   onPageChange: (p: number) => void
+ * }} props
+ */
+function AnomaliesTableSection({ query, columns, onPageChange }) {
+  if (query.isLoading) return <LoadingState message="Loading anomaly alerts..." />;
+  if (query.isError) {
+    return (
+      <ErrorState
+        message={query.error?.message || 'Failed to load anomaly alerts'}
+        onRetry={() => query.refetch()}
+      />
+    );
+  }
   const rows = query.data?.data || [];
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title="No inventory anomalies detected"
+        description="Stock movements are operating within baseline statistical thresholds."
+      />
+    );
+  }
+  return (
+    <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={onPageChange} />
+  );
+}
+
+export function AnomaliesPage() {
+  const { permissions } = useAuth();
+  const [page, setPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState('');
+  const canAck = hasPermission(permissions, 'anomalies', 'acknowledge');
+  const query = useAnomaliesList(page, statusFilter);
+  const ackMut = useAcknowledgeAnomaly();
+  const columns = buildAnomalyColumns(canAck, (id) => ackMut.mutate(id));
 
   return (
     <div className="space-y-6">
@@ -122,22 +135,7 @@ export function AnomaliesPage() {
           <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
         </select>
       </div>
-
-      {query.isLoading ? (
-        <LoadingState message="Loading anomaly alerts..." />
-      ) : query.isError ? (
-        <ErrorState
-          message={query.error?.message || 'Failed to load anomaly alerts'}
-          onRetry={() => query.refetch()}
-        />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          title="No inventory anomalies detected"
-          description="Stock movements are operating within baseline statistical thresholds."
-        />
-      ) : (
-        <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={setPage} />
-      )}
+      <AnomaliesTableSection query={query} columns={columns} onPageChange={setPage} />
     </div>
   );
 }

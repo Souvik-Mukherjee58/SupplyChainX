@@ -1,0 +1,135 @@
+// @ts-check
+import { Modal } from './Modal.jsx';
+
+/** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
+/** @typedef {import('../types/api.js').RequisitionDto} RequisitionDto */
+/** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
+
+/**
+ * @param {{
+ *   poModalReq: RequisitionDto | null,
+ *   onClose: () => void,
+ *   poSupplierId: string,
+ *   setPoSupplierId: (id: string) => void,
+ *   poExpectedDate: string,
+ *   setPoExpectedDate: (d: string) => void,
+ *   suppliers: SupplierDto[],
+ *   onIssuePo: () => void
+ * }} props
+ */
+export function ConvertToPoModal({
+  poModalReq,
+  onClose,
+  poSupplierId,
+  setPoSupplierId,
+  poExpectedDate,
+  setPoExpectedDate,
+  suppliers,
+  onIssuePo,
+}) {
+  return (
+    <Modal
+      open={Boolean(poModalReq)}
+      title={`Convert ${poModalReq?.reqNumber || ''} to Purchase Order`}
+      onClose={onClose}
+    >
+      <div className="space-y-3">
+        <div>
+          <label htmlFor="po-sup" className="block text-sm font-medium">
+            Supplier
+          </label>
+          <select
+            id="po-sup"
+            value={poSupplierId}
+            onChange={(e) => setPoSupplierId(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          >
+            <option value="">Select supplier...</option>
+            {suppliers.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.code} — {s.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="po-eta" className="block text-sm font-medium">
+            Expected Delivery Date
+          </label>
+          <input
+            id="po-eta"
+            type="date"
+            value={poExpectedDate}
+            onChange={(e) => setPoExpectedDate(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={onIssuePo}
+          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+        >
+          Issue Purchase Order
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+/**
+ * @param {{
+ *   receivePo: PurchaseOrderDto | null,
+ *   onClose: () => void,
+ *   receiveQty: Record<string, number>,
+ *   setReceiveQty: import('react').Dispatch<import('react').SetStateAction<Record<string, number>>>,
+ *   onConfirm: () => void
+ * }} props
+ */
+export function ReceiveGoodsModal({ receivePo, onClose, receiveQty, setReceiveQty, onConfirm }) {
+  return (
+    <Modal
+      open={Boolean(receivePo)}
+      title={`Receive Goods for ${receivePo?.poNumber || ''}`}
+      onClose={onClose}
+    >
+      {receivePo && (
+        <div className="space-y-3">
+          {receivePo.items.map((item) => {
+            const remaining = item.orderedQty - item.receivedQty;
+            return (
+              <div key={item.productId} className="flex items-center justify-between gap-3">
+                <div className="text-sm">
+                  <p className="font-medium">
+                    {item.sku} — {item.name}
+                  </p>
+                  <p className="text-xs text-slate-500">Remaining: {remaining}</p>
+                </div>
+                <input
+                  type="number"
+                  min={0}
+                  max={remaining}
+                  aria-label={`Receive quantity for ${item.sku}`}
+                  value={receiveQty[item.productId] ?? remaining}
+                  onChange={(e) =>
+                    setReceiveQty((prev) => ({
+                      ...prev,
+                      [item.productId]: Number(e.target.value),
+                    }))
+                  }
+                  className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-950"
+                />
+              </div>
+            );
+          })}
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            Confirm Goods Receipt
+          </button>
+        </div>
+      )}
+    </Modal>
+  );
+}

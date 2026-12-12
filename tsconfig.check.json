@@ -18,7 +18,7 @@
     "backend/src/**/*.js",
     "backend/src/**/*.d.ts",
     "shared/**/*.js",
-    "frontend/src/api/*.js",
-    "frontend/src/context/hooks.js"
+    "frontend/src/**/*.js",
+    "frontend/src/**/*.jsx"
   ]
 }

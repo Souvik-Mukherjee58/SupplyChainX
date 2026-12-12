@@ -3,10 +3,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
-/** @typedef {import('../types/api.js').AnomalyAlertDto} AnomalyAlertDto */
-/** @typedef {import('../types/api.js').AuditLogDto} AuditLogDto */
-/** @typedef {import('../types/api.js').DlqRecordDto} DlqRecordDto */
-/** @typedef {import('../types/api.js').ForecastResponseDto} ForecastResponseDto */
+/** @typedef {import('../types/operations.js').AnomalyAlertDto} AnomalyAlertDto */
+/** @typedef {import('../types/operations.js').AuditLogDto} AuditLogDto */
+/** @typedef {import('../types/operations.js').DlqRecordDto} DlqRecordDto */
+/** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
 /** @typedef {import('../types/api.js').InviteResponseDto} InviteResponseDto */
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @typedef {import('../types/api.js').UserDto} UserDto */

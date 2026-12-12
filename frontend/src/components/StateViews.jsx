@@ -1,3 +1,6 @@
+// @ts-check
+
+/** @param {{ message?: string | undefined }} props */
 export function LoadingState({ message = 'Loading data...' }) {
   return (
     <div
@@ -11,6 +14,13 @@ export function LoadingState({ message = 'Loading data...' }) {
   );
 }
 
+/**
+ * @param {{
+ *   title?: string | undefined,
+ *   description?: string | undefined,
+ *   action?: import('react').ReactNode | undefined
+ * }} props
+ */
 export function EmptyState({ title = 'No records found', description, action }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
@@ -23,6 +33,12 @@ export function EmptyState({ title = 'No records found', description, action }) 
   );
 }
 
+/**
+ * @param {{
+ *   message?: string | undefined,
+ *   onRetry?: (() => void) | undefined
+ * }} props
+ */
 export function ErrorState({ message = 'Something went wrong.', onRetry }) {
   return (
     <div

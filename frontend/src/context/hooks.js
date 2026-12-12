@@ -25,15 +25,18 @@ import { createContext, useContext } from 'react';
  * @property {() => void} toggleTheme
  */
 
-/** @type {AuthContextValue | null} */
-const INITIAL_AUTH = null;
+/** @param {AuthContextValue | null} [initial] */
+function makeAuthContext(initial = null) {
+  return createContext(initial);
+}
 
-/** @type {ThemeContextValue | null} */
-const INITIAL_THEME = null;
+/** @param {ThemeContextValue | null} [initial] */
+function makeThemeContext(initial = null) {
+  return createContext(initial);
+}
 
-export const AuthContext = createContext(INITIAL_AUTH);
-
-export const ThemeContext = createContext(INITIAL_THEME);
+export const AuthContext = makeAuthContext();
+export const ThemeContext = makeThemeContext();
 
 /** @returns {AuthContextValue} */
 export function useAuth() {

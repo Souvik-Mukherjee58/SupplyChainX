@@ -1,18 +1,32 @@
+// @ts-check
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '../api/client.js';
-import { useAuth } from '../context/hooks.js';
-import { hasPermission } from '../permissions/rbac.js';
-import { formatDate } from '../utils/formatters.js';
 import { DataTable } from '../components/DataTable.jsx';
+import { CreateShipmentModal } from '../components/ShipmentModals.jsx';
 import {
-  CreateShipmentModal,
   DelayPredictionPanel,
   ShipmentTimelineModal,
-} from '../components/ShipmentModals.jsx';
-import { StatusBadge } from '../components/StatusBadge.jsx';
+} from '../components/ShipmentTimelineModal.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { StatusBadge } from '../components/StatusBadge.jsx';
+import { useAuth } from '../context/hooks.js';
+import { useShipmentMutations, useShipmentQueries } from '../hooks/useShipmentQueries.js';
+import { hasPermission } from '../permissions/rbac.js';
+import { formatDate } from '../utils/formatters.js';
 
+/** @typedef {import('../components/ShipmentModals.jsx').ShipmentFormState} ShipmentFormState */
+/** @typedef {import('../types/operations.js').DelayPredictionDto} DelayPredictionDto */
+/** @typedef {import('../types/operations.js').ShipmentDto} ShipmentDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
+
+/**
+ * @param {{
+ *   row: ShipmentDto,
+ *   canUpdate: boolean,
+ *   onTrack: (args: { id: string, action: string, delayHours?: number }) => void,
+ *   onPredict: (id: string) => void,
+ *   onShowHistory: (row: ShipmentDto) => void
+ * }} props
+ */
 function ShipmentActionButtons({ row, canUpdate, onTrack, onPredict, onShowHistory }) {
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -59,6 +73,13 @@ function ShipmentActionButtons({ row, canUpdate, onTrack, onPredict, onShowHisto
   );
 }
 
+/**
+ * @param {{
+ *   shipmentsQuery: ReturnType<typeof useShipmentQueries>['shipmentsQuery'],
+ *   columns: TableColumn<ShipmentDto>[],
+ *   onPageChange: (p: number) => void
+ * }} props
+ */
 function ShipmentsListSection({ shipmentsQuery, columns, onPageChange }) {
   if (shipmentsQuery.isLoading) return <LoadingState message="Loading shipments..." />;
   if (shipmentsQuery.isError) {
@@ -88,92 +109,17 @@ function ShipmentsListSection({ shipmentsQuery, columns, onPageChange }) {
   );
 }
 
-export function ShipmentsPage() {
-  const { permissions } = useAuth();
-  const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedPrediction, setSelectedPrediction] = useState(null);
-  const [selectedTimeline, setSelectedTimeline] = useState(null);
-  const [formState, setFormState] = useState({
-    purchaseOrderId: '',
-    carrierCode: 'SIM-EXPRESS',
-    origin: '',
-    distanceKm: 450,
-    simulatedDelayHours: 0,
-  });
-  const [actionError, setActionError] = useState('');
-
-  const canCreate = hasPermission(permissions, 'shipments', 'create');
-  const canUpdate = hasPermission(permissions, 'shipments', 'update');
-
-  const shipmentsQuery = useQuery({
-    queryKey: ['shipments', page],
-    queryFn: () => apiRequest(`/shipments?page=${page}&limit=10`),
-  });
-
-  const posQuery = useQuery({
-    queryKey: ['purchase-orders-for-shipment'],
-    queryFn: () => apiRequest('/procurement/purchase-orders?page=1&limit=50'),
-    enabled: modalOpen,
-  });
-
-  const createMut = useMutation({
-    mutationFn: (body) =>
-      apiRequest('/shipments', {
-        method: 'POST',
-        body,
-        headers: { 'Idempotency-Key': `ui-shp-${crypto.randomUUID()}` },
-      }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['shipments'] });
-      setModalOpen(false);
-      setActionError('');
-    },
-    onError: (err) => setActionError(err.message),
-  });
-
-  const trackMut = useMutation({
-    mutationFn: ({ id, action, delayHours }) =>
-      apiRequest(`/shipments/${id}/track`, {
-        method: 'POST',
-        body: { action, ...(delayHours ? { delayHours } : {}) },
-      }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['shipments'] });
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
-      queryClient.invalidateQueries({ queryKey: ['analytics'] });
-    },
-    onError: (err) => setActionError(err.message),
-  });
-
-  const predictMut = useMutation({
-    mutationFn: (id) =>
-      apiRequest(`/shipments/${id}/predict-delay`, {
-        method: 'POST',
-        body: { weatherRiskScore: 0.45 },
-      }),
-    onSuccess: (res) => {
-      setSelectedPrediction(res.data);
-      queryClient.invalidateQueries({ queryKey: ['shipments'] });
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
-    },
-    onError: (err) => setActionError(err.message),
-  });
-
-  const handleCreateSubmit = (e) => {
-    e.preventDefault();
-    setActionError('');
-    createMut.mutate({
-      purchaseOrderId: formState.purchaseOrderId,
-      carrierCode: formState.carrierCode,
-      ...(formState.origin.trim() ? { origin: formState.origin.trim() } : {}),
-      distanceKm: Number(formState.distanceKm) || 450,
-      simulatedDelayHours: Number(formState.simulatedDelayHours) || 0,
-    });
-  };
-
-  const columns = [
+/**
+ * @param {{
+ *   canUpdate: boolean,
+ *   onTrack: (args: { id: string, action: string, delayHours?: number }) => void,
+ *   onPredict: (id: string) => void,
+ *   onShowHistory: (row: ShipmentDto) => void
+ * }} params
+ * @returns {TableColumn<ShipmentDto>[]}
+ */
+function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory }) {
+  return [
     { key: 'shipmentNumber', header: 'Shipment #' },
     { key: 'po', header: 'Purchase Order', render: (r) => r.purchaseOrderId?.poNumber || '-' },
     {
@@ -203,14 +149,88 @@ export function ShipmentsPage() {
         <ShipmentActionButtons
           row={r}
           canUpdate={canUpdate}
-          onTrack={(args) => trackMut.mutate(args)}
-          onPredict={(id) => predictMut.mutate(id)}
-          onShowHistory={setSelectedTimeline}
+          onTrack={onTrack}
+          onPredict={onPredict}
+          onShowHistory={onShowHistory}
         />
       ),
     },
   ];
+}
 
+/** @returns {DelayPredictionDto | null} */
+const nullPrediction = () => null;
+/** @returns {ShipmentDto | null} */
+const nullShipment = () => null;
+/** @returns {ShipmentFormState} */
+const initialShipmentForm = () => ({
+  purchaseOrderId: '',
+  carrierCode: 'SIM-EXPRESS',
+  origin: '',
+  distanceKm: 450,
+  simulatedDelayHours: 0,
+});
+
+function useShipmentsController() {
+  const { permissions } = useAuth();
+  const [page, setPage] = useState(1);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedPrediction, setSelectedPrediction] = useState(nullPrediction);
+  const [selectedTimeline, setSelectedTimeline] = useState(nullShipment);
+  const [formState, setFormState] = useState(initialShipmentForm);
+  const [actionError, setActionError] = useState('');
+
+  const { shipmentsQuery, posQuery } = useShipmentQueries(page, modalOpen);
+  const { createMut, trackMut, predictMut } = useShipmentMutations({
+    onCreateSuccess: () => {
+      setModalOpen(false);
+      setActionError('');
+    },
+    onPredicted: (pred) => setSelectedPrediction(pred),
+    onError: (err) => setActionError(err.message),
+  });
+
+  const handleCreateSubmit = (/** @type {import('react').FormEvent} */ e) => {
+    e.preventDefault();
+    setActionError('');
+    createMut.mutate({
+      purchaseOrderId: formState.purchaseOrderId,
+      carrierCode: formState.carrierCode,
+      ...(formState.origin.trim() ? { origin: formState.origin.trim() } : {}),
+      distanceKm: Number(formState.distanceKm) || 450,
+      simulatedDelayHours: Number(formState.simulatedDelayHours) || 0,
+    });
+  };
+
+  const columns = buildShipmentColumns({
+    canUpdate: hasPermission(permissions, 'shipments', 'update'),
+    onTrack: (args) => trackMut.mutate(args),
+    onPredict: (id) => predictMut.mutate(id),
+    onShowHistory: setSelectedTimeline,
+  });
+
+  return {
+    permissions,
+    setPage,
+    modalOpen,
+    setModalOpen,
+    selectedPrediction,
+    setSelectedPrediction,
+    selectedTimeline,
+    setSelectedTimeline,
+    formState,
+    setFormState,
+    actionError,
+    shipmentsQuery,
+    posQuery,
+    createMut,
+    handleCreateSubmit,
+    columns,
+  };
+}
+
+export function ShipmentsPage() {
+  const ctrl = useShipmentsController();
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -220,49 +240,45 @@ export function ShipmentsPage() {
             Simulated carrier tracking with calibrated ML delivery-delay scoring
           </p>
         </div>
-        {canCreate && (
+        {hasPermission(ctrl.permissions, 'shipments', 'create') && (
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() => ctrl.setModalOpen(true)}
             className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             Create Shipment
           </button>
         )}
       </div>
-
-      {actionError && (
+      {ctrl.actionError && (
         <div
           role="alert"
           className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
         >
-          {actionError}
+          {ctrl.actionError}
         </div>
       )}
-
       <DelayPredictionPanel
-        prediction={selectedPrediction}
-        onDismiss={() => setSelectedPrediction(null)}
+        prediction={ctrl.selectedPrediction}
+        onDismiss={() => ctrl.setSelectedPrediction(null)}
       />
-
       <ShipmentsListSection
-        shipmentsQuery={shipmentsQuery}
-        columns={columns}
-        onPageChange={setPage}
+        shipmentsQuery={ctrl.shipmentsQuery}
+        columns={ctrl.columns}
+        onPageChange={ctrl.setPage}
       />
-
       <CreateShipmentModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        formState={formState}
-        setFormState={setFormState}
-        onSubmit={handleCreateSubmit}
-        isPending={createMut.isPending}
-        purchaseOrders={posQuery.data?.data || []}
+        open={ctrl.modalOpen}
+        onClose={() => ctrl.setModalOpen(false)}
+        formState={ctrl.formState}
+        setFormState={ctrl.setFormState}
+        onSubmit={ctrl.handleCreateSubmit}
+        isPending={ctrl.createMut.isPending}
+        purchaseOrders={ctrl.posQuery.data?.data || []}
       />
       <ShipmentTimelineModal
-        shipment={selectedTimeline}
-        onClose={() => setSelectedTimeline(null)}
+        shipment={ctrl.selectedTimeline}
+        onClose={() => ctrl.setSelectedTimeline(null)}
       />
     </div>
   );

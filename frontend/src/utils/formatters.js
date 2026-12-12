@@ -1,5 +1,12 @@
+// @ts-check
+
+/**
+ * @param {number | null | undefined} paise
+ * @returns {string}
+ */
 export function formatPaise(paise) {
-  const value = Number.isInteger(paise) ? paise : Math.trunc(Number(paise || 0));
+  const value =
+    typeof paise === 'number' && Number.isInteger(paise) ? paise : Math.trunc(Number(paise || 0));
   const negative = value < 0;
   const abs = Math.abs(value);
   const rupees = Math.floor(abs / 100);
@@ -8,6 +15,10 @@ export function formatPaise(paise) {
   return `${negative ? '-' : ''}₹${formattedRupees}.${minor}`;
 }
 
+/**
+ * @param {string | Date | null | undefined} iso
+ * @returns {string}
+ */
 export function formatDate(iso) {
   if (!iso) return '—';
   return new Date(iso).toLocaleDateString('en-IN', {
@@ -17,6 +28,10 @@ export function formatDate(iso) {
   });
 }
 
+/**
+ * @param {string | Date | null | undefined} iso
+ * @returns {string}
+ */
 export function formatDateTime(iso) {
   if (!iso) return '—';
   return new Date(iso).toLocaleString('en-IN', {

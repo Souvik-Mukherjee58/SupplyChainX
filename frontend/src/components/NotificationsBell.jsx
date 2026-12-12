@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/hooks.js';
 import { useNotificationFeed } from '../hooks/useNotificationFeed.js';
 
-/** @typedef {import('../types/api.js').NotificationDto} NotificationDto */
+/** @typedef {import('../types/operations.js').NotificationDto} NotificationDto */
 
 /**
  * @param {{

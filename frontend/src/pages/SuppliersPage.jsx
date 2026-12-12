@@ -1,92 +1,45 @@
+// @ts-check
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { apiRequest, apiUploadFile } from '../api/client.js';
+import { useForm } from 'react-hook-form';
+import { DataTable } from '../components/DataTable.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { SupplierModal } from '../components/SupplierModal.jsx';
 import { useAuth } from '../context/hooks.js';
+import { useSupplierMutations, useSuppliersList } from '../hooks/useMasterDataQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { supplierSchema } from '../schemas/index.js';
-import { DataTable } from '../components/DataTable.jsx';
-import { SupplierModal } from '../components/SupplierModal.jsx';
-import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
-export function SuppliersPage() {
-  const { permissions } = useAuth();
-  const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
-  const [modalOpen, setModalOpen] = useState(false);
-  const [formError, setFormError] = useState('');
-  const [uploadNotice, setUploadNotice] = useState('');
+/** @typedef {import('../schemas/index.js').SupplierFormValues} SupplierFormValues */
+/** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
 
-  const canCreate = hasPermission(permissions, 'suppliers', 'create');
-  const canUpdate = hasPermission(permissions, 'suppliers', 'update');
-  const canDelete = hasPermission(permissions, 'suppliers', 'delete');
-
-  const query = useQuery({
-    queryKey: ['suppliers', page, search],
-    queryFn: () =>
-      apiRequest(
-        `/suppliers?page=${page}&limit=10${search ? `&search=${encodeURIComponent(search)}` : ''}`
-      ),
-  });
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(supplierSchema),
-    defaultValues: { leadTimeDays: 7, docType: 'certification' },
-  });
-
-  const createMut = useMutation({
-    mutationFn: (body) => apiRequest('/suppliers', { method: 'POST', body }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      reset({ leadTimeDays: 7, docType: 'certification' });
-      setModalOpen(false);
-    },
-    onError: (err) => setFormError(err.message),
-  });
-
-  const deleteMut = useMutation({
-    mutationFn: (id) => apiRequest(`/suppliers/${id}`, { method: 'DELETE' }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['suppliers'] }),
-  });
-
-  const handleFileUpload = async (supplierId, file) => {
-    if (!file) return;
-    setUploadNotice('');
-    try {
-      await apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: 'compliance' });
-      setUploadNotice(`Uploaded ${file.name} safely`);
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-    } catch (err) {
-      setUploadNotice(err.message || 'Document upload failed');
-    }
+/** @param {SupplierFormValues} values */
+function buildSupplierPayload(values) {
+  return {
+    code: values.code,
+    name: values.name,
+    category: values.category,
+    contact: { name: values.contactName, email: values.contactEmail, phone: values.contactPhone },
+    leadTimeDays: values.leadTimeDays,
+    documents: values.docName
+      ? [{ name: values.docName, docType: values.docType || 'certification', sizeBytes: 0 }]
+      : [],
   };
+}
 
-  const onSubmit = (values) => {
-    setFormError('');
-    return createMut.mutateAsync({
-      code: values.code,
-      name: values.name,
-      category: values.category,
-      contact: {
-        name: values.contactName,
-        email: values.contactEmail,
-        phone: values.contactPhone,
-      },
-      leadTimeDays: values.leadTimeDays,
-      documents: values.docName
-        ? [{ name: values.docName, docType: values.docType || 'certification', sizeBytes: 0 }]
-        : [],
-    });
-  };
-
-  const columns = [
+/**
+ * @param {{
+ *   canUpdate: boolean,
+ *   canDelete: boolean,
+ *   onUpload: (supplierId: string, file: File | undefined) => void,
+ *   onDelete: (id: string) => void
+ * }} params
+ * @returns {TableColumn<SupplierDto>[]}
+ */
+function buildSupplierColumns({ canUpdate, canDelete, onUpload, onDelete }) {
+  /** @type {TableColumn<SupplierDto>[]} */
+  const base = [
     { key: 'code', header: 'Code' },
     { key: 'name', header: 'Supplier' },
     { key: 'category', header: 'Category' },
@@ -117,34 +70,120 @@ export function SuppliersPage() {
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg"
                 className="sr-only"
-                onChange={(e) => handleFileUpload(r._id, e.target.files?.[0])}
+                onChange={(e) => onUpload(r._id, e.target.files?.[0])}
               />
             </label>
           )}
         </div>
       ),
     },
-    ...(canDelete
-      ? [
-          {
-            key: 'actions',
-            header: 'Actions',
-            render: (r) => (
-              <button
-                type="button"
-                onClick={() => deleteMut.mutate(r._id)}
-                className="text-xs font-medium text-rose-600 hover:underline"
-              >
-                Delete
-              </button>
-            ),
-          },
-        ]
-      : []),
   ];
+  if (!canDelete) return base;
+  return [
+    ...base,
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) => (
+        <button
+          type="button"
+          onClick={() => onDelete(r._id)}
+          className="text-xs font-medium text-rose-600 hover:underline"
+        >
+          Delete
+        </button>
+      ),
+    },
+  ];
+}
 
+/**
+ * @param {{
+ *   query: ReturnType<typeof useSuppliersList>,
+ *   columns: TableColumn<SupplierDto>[],
+ *   onPageChange: (p: number) => void
+ * }} props
+ */
+function SuppliersTableSection({ query, columns, onPageChange }) {
+  if (query.isLoading) return <LoadingState message="Loading suppliers..." />;
+  if (query.isError)
+    return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
   const rows = query.data?.data || [];
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title="No suppliers found"
+        description="Create a supplier to issue purchase orders."
+      />
+    );
+  }
+  return (
+    <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={onPageChange} />
+  );
+}
 
+function useSuppliersController() {
+  const { permissions } = useAuth();
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState('');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [uploadNotice, setUploadNotice] = useState('');
+
+  const canCreate = hasPermission(permissions, 'suppliers', 'create');
+  const query = useSuppliersList(page, search);
+  const form = useForm({
+    resolver: zodResolver(supplierSchema),
+    defaultValues: { leadTimeDays: 7, docType: 'certification' },
+  });
+  const { createMut, deleteMut, uploadMut } = useSupplierMutations({
+    onSuccess: () => {
+      form.reset({ leadTimeDays: 7, docType: 'certification' });
+      setModalOpen(false);
+    },
+    onError: (err) => setFormError(err.message),
+  });
+
+  const handleFileUpload = async (
+    /** @type {string} */ supplierId,
+    /** @type {File | undefined} */ file
+  ) => {
+    if (!file) return;
+    setUploadNotice('');
+    try {
+      await uploadMut.mutateAsync({ supplierId, file });
+      setUploadNotice(`Uploaded ${file.name} safely`);
+    } catch (err) {
+      setUploadNotice(err instanceof Error ? err.message : 'Document upload failed');
+    }
+  };
+
+  const columns = buildSupplierColumns({
+    canUpdate: hasPermission(permissions, 'suppliers', 'update'),
+    canDelete: hasPermission(permissions, 'suppliers', 'delete'),
+    onUpload: handleFileUpload,
+    onDelete: (id) => deleteMut.mutate(id),
+  });
+
+  return {
+    canCreate,
+    search,
+    setSearch,
+    setPage,
+    modalOpen,
+    setModalOpen,
+    formError,
+    setFormError,
+    uploadNotice,
+    query,
+    form,
+    createMut,
+    columns,
+  };
+}
+
+export function SuppliersPage() {
+  const ctrl = useSuppliersController();
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -154,57 +193,49 @@ export function SuppliersPage() {
             Vendor profiles, lead times, compliance document metadata, and delivery reliability
           </p>
         </div>
-        {canCreate && (
+        {ctrl.canCreate && (
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() => ctrl.setModalOpen(true)}
             className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             Add Supplier
           </button>
         )}
       </div>
-
       <input
         type="search"
         aria-label="Search suppliers"
         placeholder="Search suppliers..."
-        value={search}
+        value={ctrl.search}
         onChange={(e) => {
-          setSearch(e.target.value);
-          setPage(1);
+          ctrl.setSearch(e.target.value);
+          ctrl.setPage(1);
         }}
         className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
       />
-
-      {uploadNotice && (
+      {ctrl.uploadNotice && (
         <p role="status" className="text-xs font-medium text-sky-700 dark:text-sky-300">
-          {uploadNotice}
+          {ctrl.uploadNotice}
         </p>
       )}
-
-      {query.isLoading ? (
-        <LoadingState message="Loading suppliers..." />
-      ) : query.isError ? (
-        <ErrorState message={query.error.message} onRetry={() => query.refetch()} />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          title="No suppliers found"
-          description="Create a supplier to issue purchase orders."
-        />
-      ) : (
-        <DataTable columns={columns} rows={rows} meta={query.data.meta} onPageChange={setPage} />
-      )}
-
+      <SuppliersTableSection
+        query={ctrl.query}
+        columns={ctrl.columns}
+        onPageChange={ctrl.setPage}
+      />
       <SupplierModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        formError={formError}
-        handleSubmit={handleSubmit}
-        onSubmit={onSubmit}
-        register={register}
-        errors={errors}
-        isSubmitting={isSubmitting}
+        open={ctrl.modalOpen}
+        onClose={() => ctrl.setModalOpen(false)}
+        formError={ctrl.formError}
+        handleSubmit={ctrl.form.handleSubmit}
+        onSubmit={(vals) => {
+          ctrl.setFormError('');
+          return ctrl.createMut.mutateAsync(buildSupplierPayload(vals));
+        }}
+        register={ctrl.form.register}
+        errors={ctrl.form.formState.errors}
+        isSubmitting={ctrl.form.formState.isSubmitting}
       />
     </div>
   );

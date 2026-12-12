@@ -1,3 +1,6 @@
+// @ts-check
+
+/** @type {Record<string, string>} */
 const TONE_MAP = {
   DRAFT: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   SUBMITTED: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
@@ -12,6 +15,7 @@ const TONE_MAP = {
   OK: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
 };
 
+/** @param {{ status: string, label?: string | undefined }} props */
 export function StatusBadge({ status, label }) {
   const cls =
     TONE_MAP[status] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';

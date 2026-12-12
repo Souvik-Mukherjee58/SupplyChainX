@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
-/** @typedef {import('../types/api.js').DelayPredictionDto} DelayPredictionDto */
+/** @typedef {import('../types/operations.js').DelayPredictionDto} DelayPredictionDto */
 /** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
-/** @typedef {import('../types/api.js').ShipmentDto} ShipmentDto */
+/** @typedef {import('../types/operations.js').ShipmentDto} ShipmentDto */
 
 /**
  * @param {number} page
@@ -89,4 +89,3 @@ export function useShipmentMutations(handlers) {
 
   return { createMut, trackMut, predictMut };
 }
-

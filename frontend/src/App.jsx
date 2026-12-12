@@ -38,33 +38,34 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+/**
+ * @param {string} routeName
+ * @param {import('react').ReactNode} element
+ */
+function guardRoute(routeName, element) {
+  return <RouteErrorBoundary routeName={routeName}>{element}</RouteErrorBoundary>;
+}
+
+const PROTECTED_ROUTES = [
+  { index: true, name: 'Dashboard', element: <DashboardPage /> },
+  { path: 'warehouses', name: 'Warehouses', element: <WarehousesPage /> },
+  { path: 'suppliers', name: 'Suppliers', element: <SuppliersPage /> },
+  { path: 'products', name: 'Products', element: <ProductsPage /> },
+  { path: 'inventory', name: 'Inventory', element: <InventoryPage /> },
+  { path: 'procurement', name: 'Procurement', element: <ProcurementPage /> },
+  { path: 'shipments', name: 'Shipments', element: <ShipmentsPage /> },
+  { path: 'anomalies', name: 'Anomalies', element: <AnomaliesPage /> },
+  { path: 'forecast', name: 'Forecast', element: <ForecastPage /> },
+  { path: 'dlq', name: 'DLQ', element: <DlqPage /> },
+  { path: 'team', name: 'Team', element: <TeamPage /> },
+];
+
 export function AppRoutes() {
   return (
     <Routes>
-      <Route
-        path="/login"
-        element={
-          <RouteErrorBoundary routeName="Login">
-            <LoginPage />
-          </RouteErrorBoundary>
-        }
-      />
-      <Route
-        path="/register"
-        element={
-          <RouteErrorBoundary routeName="Register">
-            <RegisterPage />
-          </RouteErrorBoundary>
-        }
-      />
-      <Route
-        path="/accept-invite"
-        element={
-          <RouteErrorBoundary routeName="Accept Invite">
-            <AcceptInvitePage />
-          </RouteErrorBoundary>
-        }
-      />
+      <Route path="/login" element={guardRoute('Login', <LoginPage />)} />
+      <Route path="/register" element={guardRoute('Register', <RegisterPage />)} />
+      <Route path="/accept-invite" element={guardRoute('Accept Invite', <AcceptInvitePage />)} />
       <Route
         path="/"
         element={
@@ -73,94 +74,13 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route
-          index
-          element={
-            <RouteErrorBoundary routeName="Dashboard">
-              <DashboardPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="warehouses"
-          element={
-            <RouteErrorBoundary routeName="Warehouses">
-              <WarehousesPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="suppliers"
-          element={
-            <RouteErrorBoundary routeName="Suppliers">
-              <SuppliersPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="products"
-          element={
-            <RouteErrorBoundary routeName="Products">
-              <ProductsPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="inventory"
-          element={
-            <RouteErrorBoundary routeName="Inventory">
-              <InventoryPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="procurement"
-          element={
-            <RouteErrorBoundary routeName="Procurement">
-              <ProcurementPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="shipments"
-          element={
-            <RouteErrorBoundary routeName="Shipments">
-              <ShipmentsPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="anomalies"
-          element={
-            <RouteErrorBoundary routeName="Anomalies">
-              <AnomaliesPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="forecast"
-          element={
-            <RouteErrorBoundary routeName="Forecast">
-              <ForecastPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="dlq"
-          element={
-            <RouteErrorBoundary routeName="DLQ">
-              <DlqPage />
-            </RouteErrorBoundary>
-          }
-        />
-        <Route
-          path="team"
-          element={
-            <RouteErrorBoundary routeName="Team">
-              <TeamPage />
-            </RouteErrorBoundary>
-          }
-        />
+        {PROTECTED_ROUTES.map((r) =>
+          r.index ? (
+            <Route key="index" index element={guardRoute(r.name, r.element)} />
+          ) : (
+            <Route key={r.path} path={r.path} element={guardRoute(r.name, r.element)} />
+          )
+        )}
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

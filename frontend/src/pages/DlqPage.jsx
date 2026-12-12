@@ -1,22 +1,28 @@
+// @ts-check
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '../api/client.js';
+import { DataTable } from '../components/DataTable.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useAuth } from '../context/hooks.js';
+import { useDlqRecords, useReplayDlqMutation } from '../hooks/useOperationsQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { formatDate } from '../utils/formatters.js';
-import { DataTable } from '../components/DataTable.jsx';
-import { StatusBadge } from '../components/StatusBadge.jsx';
-import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 
-function ReplayActionCell({ row, replayMut }) {
+/** @typedef {import('../types/operations.js').DlqRecordDto} DlqRecordDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
+
+/**
+ * @param {{ row: DlqRecordDto, isPending: boolean, onReplay: (id: string) => void }} props
+ */
+function ReplayActionCell({ row, isPending, onReplay }) {
   if (row.status === 'REPLAYED') {
     return <span className="text-xs text-slate-500">Replayed</span>;
   }
   return (
     <button
       type="button"
-      onClick={() => replayMut.mutate(row._id)}
-      disabled={replayMut.isPending}
+      onClick={() => onReplay(row._id)}
+      disabled={isPending}
       className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800 disabled:opacity-50"
     >
       Replay Job
@@ -24,7 +30,14 @@ function ReplayActionCell({ row, replayMut }) {
   );
 }
 
-function buildDlqColumns({ canReplay, replayMut }) {
+/**
+ * @param {boolean} canReplay
+ * @param {boolean} isPending
+ * @param {(id: string) => void} onReplay
+ * @returns {TableColumn<DlqRecordDto>[]}
+ */
+function buildDlqColumns(canReplay, isPending, onReplay) {
+  /** @type {TableColumn<DlqRecordDto>[]} */
   const base = [
     { key: 'jobName', header: 'Job Type' },
     { key: 'jobId', header: 'Job ID' },
@@ -43,11 +56,18 @@ function buildDlqColumns({ canReplay, replayMut }) {
     {
       key: 'actions',
       header: 'Actions',
-      render: (r) => <ReplayActionCell row={r} replayMut={replayMut} />,
+      render: (r) => <ReplayActionCell row={r} isPending={isPending} onReplay={onReplay} />,
     },
   ];
 }
 
+/**
+ * @param {{
+ *   query: ReturnType<typeof useDlqRecords>,
+ *   columns: TableColumn<DlqRecordDto>[],
+ *   onPageChange: (p: number) => void
+ * }} props
+ */
 function DlqTableSection({ query, columns, onPageChange }) {
   if (query.isLoading) return <LoadingState message="Loading dead-letter queue..." />;
   if (query.isError) {
@@ -74,31 +94,16 @@ function DlqTableSection({ query, columns, onPageChange }) {
 
 export function DlqPage() {
   const { permissions } = useAuth();
-  const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState('');
   const [feedback, setFeedback] = useState('');
-
   const canReplay = hasPermission(permissions, 'dlq', 'replay');
-  const statusQuery = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : '';
-
-  const query = useQuery({
-    queryKey: ['dlq', page, statusFilter],
-    queryFn: () => apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`),
-  });
-
-  const replayMut = useMutation({
-    mutationFn: (id) => apiRequest(`/dlq/${id}/replay`, { method: 'POST' }),
-    onSuccess: (_res, id) => {
-      setFeedback(`Replayed dead-letter job ${id} cleanly.`);
-      queryClient.invalidateQueries({ queryKey: ['dlq'] });
-      queryClient.invalidateQueries({ queryKey: ['requisitions'] });
-      queryClient.invalidateQueries({ queryKey: ['anomalies'] });
-    },
+  const query = useDlqRecords(page, statusFilter);
+  const replayMut = useReplayDlqMutation({
+    onSuccess: (id) => setFeedback(`Replayed dead-letter job ${id} cleanly.`),
     onError: (err) => setFeedback(err.message || 'Replay failed'),
   });
-
-  const columns = buildDlqColumns({ canReplay, replayMut });
+  const columns = buildDlqColumns(canReplay, replayMut.isPending, (id) => replayMut.mutate(id));
 
   return (
     <div className="space-y-6">
@@ -123,13 +128,11 @@ export function DlqPage() {
           <option value="REPLAYED">REPLAYED</option>
         </select>
       </div>
-
       {feedback && (
         <p role="status" className="text-sm font-medium text-sky-700 dark:text-sky-300">
           {feedback}
         </p>
       )}
-
       <DlqTableSection query={query} columns={columns} onPageChange={setPage} />
     </div>
   );
