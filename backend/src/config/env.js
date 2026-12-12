@@ -17,6 +17,9 @@ const envSchema = z.object({
   ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
   ML_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
   METRICS_TOKEN: z.string().optional().default(''),
+  AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
+  API_RATE_LIMIT_IP: z.coerce.number().int().positive().default(600),
+  API_RATE_LIMIT_USER: z.coerce.number().int().positive().default(300),
   UPLOAD_DIR: z.string().min(1).default('./uploads'),
 });
 

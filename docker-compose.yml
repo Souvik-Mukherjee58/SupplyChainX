@@ -94,6 +94,9 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
       ML_SERVICE_URL: http://ml:8000
       ML_INTERNAL_TOKEN: ${ML_INTERNAL_TOKEN:-dev-internal-ml-token}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      API_RATE_LIMIT_IP: ${API_RATE_LIMIT_IP:-600}
+      API_RATE_LIMIT_USER: ${API_RATE_LIMIT_USER:-300}
     healthcheck:
       test:
         [
@@ -130,6 +133,9 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
       ML_SERVICE_URL: http://ml:8000
       ML_INTERNAL_TOKEN: ${ML_INTERNAL_TOKEN:-dev-internal-ml-token}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      API_RATE_LIMIT_IP: ${API_RATE_LIMIT_IP:-600}
+      API_RATE_LIMIT_USER: ${API_RATE_LIMIT_USER:-300}
 
   web:
     build:

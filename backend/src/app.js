@@ -32,18 +32,27 @@ import { createAnomaliesRouter } from './modules/anomalies/routes.js';
 import { createAnalyticsRouter } from './modules/analytics/routes.js';
 import { createDlqRouter } from './modules/dlq/routes.js';
 
-export function createApp({
-  config,
-  checkReady = checkDbReady,
-  logger: providedLogger,
-  authRateLimitMax = 10,
-  redisClient = null,
-  apiRateLimitPerIp = 600,
-  apiRateLimitPerUser = 300,
-  apiRateLimitWindowSeconds = 60,
-  fetchImpl,
-  onOutboxEvents = null,
-} = {}) {
+function resolveRateLimits(config, overrides) {
+  return {
+    authRateLimitMax: overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10,
+    apiRateLimitPerIp: overrides.apiRateLimitPerIp ?? config.API_RATE_LIMIT_IP ?? 600,
+    apiRateLimitPerUser: overrides.apiRateLimitPerUser ?? config.API_RATE_LIMIT_USER ?? 300,
+    apiRateLimitWindowSeconds: overrides.apiRateLimitWindowSeconds ?? 60,
+  };
+}
+
+export function createApp(options = {}) {
+  const {
+    config,
+    checkReady = checkDbReady,
+    logger: providedLogger,
+    redisClient = null,
+    fetchImpl,
+    onOutboxEvents = null,
+  } = options;
+  const limits = resolveRateLimits(config, options);
+  const { authRateLimitMax, apiRateLimitPerIp, apiRateLimitPerUser, apiRateLimitWindowSeconds } =
+    limits;
   const logger = providedLogger || createLogger(config.LOG_LEVEL);
   const app = express();
   app.locals.onOutboxEvents = onOutboxEvents;
