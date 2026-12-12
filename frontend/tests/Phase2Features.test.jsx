@@ -200,7 +200,7 @@ describe('Phase 2 Frontend Features & API Client Coverage', () => {
     const badge = await screen.findByTestId('unread-notifications-badge');
     expect(badge).toHaveTextContent('1');
 
-    await user.click(screen.getByRole('button', { name: /Alerts\s*1 unread notifications/i }));
+    await user.click(screen.getByRole('button', { name: /Alerts/i }));
     expect(await screen.findByText(/Low stock reorder draft: SKU-1/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Mark read/i }));

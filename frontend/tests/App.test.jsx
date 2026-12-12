@@ -86,7 +86,7 @@ describe('SupplyChainX Frontend Core (1.10)', () => {
     expect(screen.getByRole('link', { name: /^Demand Forecast$/i })).toBeInTheDocument();
 
     // Theme toggle works
-    const themeBtn = screen.getByRole('button', { name: /Switch to dark theme/i });
+    const themeBtn = screen.getByRole('button', { name: /Dark Mode/i });
     await user.click(themeBtn);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
