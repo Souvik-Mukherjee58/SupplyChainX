@@ -307,3 +307,67 @@ def test_request_id_and_internal_metrics_guard(tmp_path: Path):
         assert "ml_http_requests_total" in text
         assert "ml_prediction_duration_seconds_count" in text
         assert 'ml_active_model_info{model="demand_forecast"' in text
+
+
+def test_v1_router_and_standard_error_envelope(tmp_path: Path):
+    seed_all_three_models(tmp_path)
+    settings = Settings(ML_REGISTRY_DIR=str(tmp_path), ML_INTERNAL_TOKEN="secret-token")
+    app = create_app(settings)
+
+    with TestClient(app) as client:
+        v1_health = client.get("/v1/health")
+        assert v1_health.status_code == 200
+        assert set(v1_health.json()["active_models"].keys()) == {
+            "demand_forecast",
+            "delivery_delay",
+            "inventory_anomaly",
+        }
+
+        unauth = client.post("/v1/forecast", json={"sku": "SKU-1", "horizonDays": 14, "history": []})
+        assert unauth.status_code == 401
+        unauth_body = unauth.json()
+        assert unauth_body["success"] is False
+        assert unauth_body["data"] is None
+        assert unauth_body["error"]["code"] == "UNAUTHORIZED"
+
+        invalid = client.post(
+            "/v1/forecast",
+            headers={"X-Internal-Token": "secret-token"},
+            json={"sku": "", "horizonDays": 0, "history": []},
+        )
+        assert invalid.status_code == 422
+        invalid_body = invalid.json()
+        assert invalid_body["success"] is False
+        assert invalid_body["error"]["code"] == "VALIDATION_ERROR"
+
+        v1_fc = client.post(
+            "/v1/forecast",
+            headers={"X-Internal-Token": "secret-token"},
+            json={"sku": "SKU-V1", "horizonDays": 7, "history": _sample_forecast_history()},
+        )
+        assert v1_fc.status_code == 200
+        assert v1_fc.json()["modelVersion"] == "v-test-weekly-1"
+
+        v1_delay = client.post(
+            "/v1/predict/delivery-delay",
+            headers={"X-Internal-Token": "secret-token"},
+            json={
+                "leadTimeDays": 5,
+                "distanceKm": 600,
+                "carrierReliability": 0.9,
+                "supplierOnTimeRate": 0.9,
+                "orderQty": 40,
+                "orderValuePaise": 80000,
+            },
+        )
+        assert v1_delay.status_code == 200
+        assert v1_delay.json()["modelName"] == "delivery_delay"
+
+        v1_anom = client.post(
+            "/v1/predict/inventory-anomaly",
+            headers={"X-Internal-Token": "secret-token"},
+            json={"absQty": 900, "qtyToAvgRatio": 18.0, "qtyZVsProduct": 22.0},
+        )
+        assert v1_anom.status_code == 200
+        assert v1_anom.json()["modelName"] == "inventory_anomaly"
+

@@ -1,38 +1,45 @@
+"""Forecast evaluation metrics, prediction bounds, PSI bins, and promotion rules."""
+
+from typing import Any
+
 import numpy as np
+import numpy.typing as npt
 
 MIN_WAPE_IMPROVEMENT = 0.05
 MIN_FOLDS_WON = 3
 
 
-def compute_wape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+def compute_wape(y_true: npt.NDArray[np.float64], y_pred: npt.NDArray[np.float64]) -> float:
+    """Compute Weighted Absolute Percentage Error (WAPE)."""
     denom = float(np.sum(np.abs(y_true)))
     if denom <= 1e-8:
         return 0.0
     return float(np.sum(np.abs(y_true - y_pred)) / denom)
 
 
-def compute_smape(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+def compute_smape(y_true: npt.NDArray[np.float64], y_pred: npt.NDArray[np.float64]) -> float:
+    """Compute symmetric Mean Absolute Percentage Error (sMAPE %)."""
     denom = np.abs(y_true) + np.abs(y_pred) + 1e-8
     return float(100.0 * np.mean(2.0 * np.abs(y_true - y_pred) / denom))
 
 
 def compute_prediction_bounds(
-    y_pred: np.ndarray,
+    y_pred: npt.NDArray[np.float64],
     q10: float,
     q90: float,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
     """Compute prediction intervals with lower bounds strictly clipped at 0."""
     lower = np.maximum(0.0, y_pred + q10)
     upper = np.maximum(y_pred, y_pred + q90)
-    return lower, upper
+    return np.asarray(lower, dtype=np.float64), np.asarray(upper, dtype=np.float64)
 
 
 def evaluate_out_of_sample_coverage(
-    y_test: np.ndarray,
-    y_pred: np.ndarray,
-    prior_residuals: np.ndarray,
+    y_test: npt.NDArray[np.float64],
+    y_pred: npt.NDArray[np.float64],
+    prior_residuals: npt.NDArray[np.float64],
 ) -> dict[str, float] | None:
-    """Compute q10/q90 strictly from prior_residuals (folds < k) and evaluate coverage on y_test."""
+    """Compute q10/q90 strictly from prior_residuals (folds < k) and evaluate coverage."""
     if len(prior_residuals) == 0:
         return None
     q10 = float(np.quantile(prior_residuals, 0.10))
@@ -46,7 +53,8 @@ def evaluate_out_of_sample_coverage(
     }
 
 
-def compute_psi_bins(series: np.ndarray, n_bins: int = 10) -> dict[str, list[float]]:
+def compute_psi_bins(series: npt.NDArray[np.float64], n_bins: int = 10) -> dict[str, list[float]]:
+    """Compute quantile bin edges and reference proportions for Population Stability Index."""
     quantiles = np.linspace(0, 1, n_bins + 1)
     edges = np.quantile(series, quantiles)
     edges[0] = -np.inf
@@ -58,15 +66,15 @@ def compute_psi_bins(series: np.ndarray, n_bins: int = 10) -> dict[str, list[flo
 
 
 def evaluate_promotion_decision(
-    fold_metrics: list[dict[str, dict[str, float]]],
+    fold_metrics: list[dict[str, dict[str, Any]]],
     mean_metrics: dict[str, dict[str, float]],
     baseline_key: str = "seasonal_naive",
     min_wape_improvement: float = MIN_WAPE_IMPROVEMENT,
     min_folds_won: int = MIN_FOLDS_WON,
-) -> dict:
-    """Promote an ML model only if it beats seasonal_naive by >= 5% on mean WAPE AND wins >= 3 of 4 folds."""
+) -> dict[str, Any]:
+    """Promote ML only when beating seasonal_naive by >= 5% mean WAPE and >= 3/4 folds."""
     baseline_wape = float(mean_metrics[baseline_key]["wape"])
-    eligible = []
+    eligible: list[dict[str, Any]] = []
 
     for model_name, metrics in mean_metrics.items():
         if model_name == baseline_key:
@@ -89,12 +97,13 @@ def evaluate_promotion_decision(
             )
 
     if eligible:
-        winner = min(eligible, key=lambda c: c["wape"])
+        winner = min(eligible, key=lambda c: float(c["wape"]))
         return {
             "selected_algorithm": winner["algorithm"],
             "is_baseline": False,
             "reason": (
-                f"{winner['algorithm']} beat {baseline_key} by {winner['rel_improvement'] * 100:.2f}% WAPE "
+                f"{winner['algorithm']} beat {baseline_key} by "
+                f"{winner['rel_improvement'] * 100:.2f}% WAPE "
                 f"and won {winner['folds_won']}/{len(fold_metrics)} folds"
             ),
             "folds_won": winner["folds_won"],
@@ -111,4 +120,3 @@ def evaluate_promotion_decision(
         "folds_won": 0,
         "relative_wape_improvement": 0.0,
     }
-

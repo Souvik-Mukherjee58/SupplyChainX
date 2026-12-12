@@ -1,7 +1,11 @@
+"""Chronological training and cost-threshold calibration for delivery delay classifier."""
+
 import json
-from datetime import datetime, timezone
-from pathlib import Path
 import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV, calibration_curve
@@ -23,16 +27,38 @@ ML_ROOT = Path(__file__).resolve().parent.parent
 if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
-from app.features_v2 import DELAY_FEATURE_COLUMNS  # noqa: E402
-from app.registry import ModelRegistry  # noqa: E402
-from scripts.generate_synthetic_datasets import DATASET_LABEL, DEFAULT_SEED, generate_synthetic_shipments  # noqa: E402
-from scripts.train_forecast import compute_psi_bins  # noqa: E402
+from app.features_v2 import DELAY_FEATURE_COLUMNS
+from app.registry import ModelRegistry
+from scripts.generate_synthetic_datasets import (
+    DATASET_LABEL,
+    DEFAULT_SEED,
+    generate_synthetic_shipments,
+)
+from scripts.model_cards import write_delivery_delay_model_card
+from scripts.train_forecast import compute_psi_bins
+
+__all__ = [
+    "COST_FALSE_ALARM",
+    "COST_MISSED_DELAY",
+    "chronological_3way_split",
+    "chronological_split",
+    "compute_sampled_pr_curve",
+    "decide_delivery_delay_promotion",
+    "evaluate_classifier",
+    "select_cost_optimal_threshold",
+    "train_delivery_delay",
+    "write_delivery_delay_model_card",
+]
 
 COST_MISSED_DELAY = 5.0
 COST_FALSE_ALARM = 1.0
 
 
-def chronological_split(df: pd.DataFrame, train_frac: float = 0.70) -> tuple[pd.DataFrame, pd.DataFrame]:
+def chronological_split(
+    df: pd.DataFrame,
+    train_frac: float = 0.70,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split shipments chronologically into train and holdout sets."""
     ordered = df.sort_values("dispatch_date").reset_index(drop=True)
     split_idx = int(len(ordered) * train_frac)
     cutoff_date = ordered.loc[split_idx, "dispatch_date"]
@@ -49,6 +75,7 @@ def chronological_3way_split(
     train_frac: float = 0.55,
     val_frac: float = 0.15,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Split shipments strictly by date into train, validation, and test sets."""
     ordered = df.sort_values("dispatch_date").reset_index(drop=True)
     train_end_idx = int(len(ordered) * train_frac)
     val_end_idx = int(len(ordered) * (train_frac + val_frac))
@@ -56,7 +83,9 @@ def chronological_3way_split(
     test_cutoff = ordered.loc[val_end_idx, "dispatch_date"]
 
     train_df = ordered[ordered["dispatch_date"] < val_cutoff].copy()
-    val_df = ordered[(ordered["dispatch_date"] >= val_cutoff) & (ordered["dispatch_date"] < test_cutoff)].copy()
+    val_df = ordered[
+        (ordered["dispatch_date"] >= val_cutoff) & (ordered["dispatch_date"] < test_cutoff)
+    ].copy()
     test_df = ordered[ordered["dispatch_date"] >= test_cutoff].copy()
     if len(train_df) == 0 or len(val_df) == 0 or len(test_df) == 0:
         train_df = ordered.iloc[:train_end_idx].copy()
@@ -71,7 +100,8 @@ def select_cost_optimal_threshold(
     fn_cost: float = COST_MISSED_DELAY,
     fp_cost: float = COST_FALSE_ALARM,
 ) -> tuple[float, float]:
-    candidates = [round(t, 2) for t in np.arange(0.10, 0.86, 0.05)]
+    """Choose classification probability threshold minimizing asymmetric delay cost."""
+    candidates = [round(float(t), 2) for t in np.arange(0.10, 0.86, 0.05)]
     best_thresh = 0.5
     best_cost = float("inf")
     best_f1 = -1.0
@@ -88,26 +118,33 @@ def select_cost_optimal_threshold(
     return best_thresh, round(best_cost / max(1, len(y_val)), 4)
 
 
-def compute_sampled_pr_curve(y_true: np.ndarray, y_prob: np.ndarray, points: int = 8) -> list[dict]:
+def compute_sampled_pr_curve(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    points: int = 8,
+) -> list[dict[str, float]]:
+    """Sample evenly spaced operating points along the precision-recall curve."""
     precisions, recalls, thresholds = precision_recall_curve(y_true, y_prob)
-    # Sample evenly spaced recall operating points
     n = len(thresholds)
     if n == 0:
         return []
     indices = np.unique(np.linspace(0, n - 1, min(points, n), dtype=int))
-    curve = []
-    for idx in indices:
-        curve.append(
-            {
-                "threshold": round(float(thresholds[idx]), 4),
-                "precision": round(float(precisions[idx]), 4),
-                "recall": round(float(recalls[idx]), 4),
-            }
-        )
-    return curve
+    return [
+        {
+            "threshold": round(float(thresholds[idx]), 4),
+            "precision": round(float(precisions[idx]), 4),
+            "recall": round(float(recalls[idx]), 4),
+        }
+        for idx in indices
+    ]
 
 
-def evaluate_classifier(y_true: np.ndarray, y_prob: np.ndarray, threshold: float = 0.5) -> dict:
+def evaluate_classifier(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    threshold: float = 0.5,
+) -> dict[str, Any]:
+    """Compute held-out binary classification, calibration, and PR curve metrics."""
     y_pred = (y_prob >= threshold).astype(int)
     frac_pos, mean_pred = calibration_curve(y_true, y_prob, n_bins=5, strategy="quantile")
     return {
@@ -119,14 +156,18 @@ def evaluate_classifier(y_true: np.ndarray, y_prob: np.ndarray, threshold: float
         "pr_auc": round(float(average_precision_score(y_true, y_prob)), 4),
         "brier_score": round(float(brier_score_loss(y_true, y_prob)), 4),
         "calibration_bins": [
-            {"mean_predicted": round(float(mp), 4), "empirical_positive_rate": round(float(fp), 4)}
-            for mp, fp in zip(mean_pred, frac_pos)
+            {
+                "mean_predicted": round(float(mp), 4),
+                "empirical_positive_rate": round(float(fp), 4),
+            }
+            for mp, fp in zip(mean_pred, frac_pos, strict=True)
         ],
         "pr_curve": compute_sampled_pr_curve(y_true, y_prob),
     }
 
 
-def decide_delivery_delay_promotion(metrics_by_model: dict[str, dict]) -> dict:
+def decide_delivery_delay_promotion(metrics_by_model: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Promote calibrated XGBoost only when beating logistic baseline by >= 0.02 ROC-AUC."""
     base = metrics_by_model["logistic_regression"]
     cand = metrics_by_model["xgboost_calibrated"]
     auc_gain = cand["roc_auc"] - base["roc_auc"]
@@ -136,64 +177,19 @@ def decide_delivery_delay_promotion(metrics_by_model: dict[str, dict]) -> dict:
         return {
             "selected_algorithm": "xgboost_calibrated",
             "is_baseline": False,
-            "reason": f"xgboost_calibrated beat logistic_regression by +{auc_gain:.4f} ROC-AUC (Brier {cand['brier_score']:.4f} vs {base['brier_score']:.4f})",
+            "reason": (
+                f"xgboost_calibrated beat logistic_regression by +{auc_gain:.4f} ROC-AUC "
+                f"(Brier {cand['brier_score']:.4f} vs {base['brier_score']:.4f})"
+            ),
         }
     return {
         "selected_algorithm": "logistic_regression",
         "is_baseline": True,
-        "reason": f"Served logistic_regression baseline (AUC diff {auc_gain:+.4f}, Brier {cand['brier_score']:.4f} vs {base['brier_score']:.4f})",
+        "reason": (
+            f"Served logistic_regression baseline (AUC diff {auc_gain:+.4f}, "
+            f"Brier {cand['brier_score']:.4f} vs {base['brier_score']:.4f})"
+        ),
     }
-
-
-def write_delivery_delay_model_card(
-    card_path: Path,
-    version: str,
-    decision: dict,
-    metrics: dict,
-    split_summary: dict,
-) -> None:
-    lines = [
-        "# Model Card: Delivery Delay Risk Classifier (`delivery_delay`)",
-        "",
-        f"- **Active Version**: `{version}`",
-        f"- **Served Model**: `{decision['selected_algorithm']}` (`is_baseline={decision['is_baseline']}`)",
-        f"- **Dataset Label**: **`{DATASET_LABEL}`** (seeded deterministic generator, `seed={DEFAULT_SEED}`, strictly non-real synthetic shipment records)",
-        (
-            f"- **Chronological 3-Way Split (Zero Threshold Leakage)**: "
-            f"Train `{split_summary['train_rows']}` rows (`<= {split_summary['train_max_date']}`) -> "
-            f"Validation `{split_summary['val_rows']}` rows (`{split_summary['val_min_date']}..{split_summary['val_max_date']}`) -> "
-            f"Held-out Test `{split_summary['test_rows']}` rows (`>= {split_summary['test_min_date']}`)"
-        ),
-        (
-            f"- **Operating Threshold Policy**: Chosen strictly on Validation split minimizing expected cost "
-            f"(`Missed Delay = {COST_MISSED_DELAY:g}x False Alarm`): "
-            f"`threshold={metrics[decision['selected_algorithm']]['operating_threshold']}` "
-            f"(val mean cost/shipment=`{split_summary['val_cost_per_shipment'][decision['selected_algorithm']]}`)"
-        ),
-        f"- **Promotion Rule & Decision**: `{decision['reason']}`",
-        "",
-        "## Holdout Test Metrics at Cost-Optimal Operating Threshold",
-        "",
-        "| Model | Threshold | Precision | Recall | F1 | ROC-AUC | PR-AUC | Brier Score |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    for name in ["logistic_regression", "xgboost_calibrated"]:
-        m = metrics[name]
-        tag = " **(served)**" if name == decision["selected_algorithm"] else ""
-        lines.append(
-            f"| {name}{tag} | {m['operating_threshold']} | {m['precision']} | {m['recall']} | {m['f1']} | {m['roc_auc']} | {m['pr_auc']} | {m['brier_score']} |"
-        )
-
-    lines.extend(["", "## Calibration Reliability Curve (Served Model - 5 Quantile Bins)", "", "| Mean Predicted Prob | Empirical Delayed Rate |", "|---:|---:|"])
-    for b in metrics[decision["selected_algorithm"]]["calibration_bins"]:
-        lines.append(f"| {b['mean_predicted']} | {b['empirical_positive_rate']} |")
-
-    lines.extend(["", "## Precision-Recall Curve Operating Points (Served Model - Held-Out Test)", "", "| Threshold | Precision | Recall |", "|---:|---:|---:|"])
-    for pt in metrics[decision["selected_algorithm"]]["pr_curve"]:
-        lines.append(f"| {pt['threshold']} | {pt['precision']} | {pt['recall']} |")
-
-    card_path.parent.mkdir(parents=True, exist_ok=True)
-    card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def train_delivery_delay(
@@ -201,15 +197,16 @@ def train_delivery_delay(
     card_path: Path,
     df: pd.DataFrame | None = None,
     promote: bool = True,
-) -> dict:
+) -> dict[str, Any]:
+    """Train logistic baseline and calibrated XGBoost delay classifiers and register winner."""
     data = df if df is not None else generate_synthetic_shipments(n=2400, seed=DEFAULT_SEED)
     train_df, val_df, test_df = chronological_3way_split(data, train_frac=0.55, val_frac=0.15)
 
-    X_train = train_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_train = train_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
     y_train = train_df["delayed"].to_numpy(dtype=int)
-    X_val = val_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_val = val_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
     y_val = val_df["delayed"].to_numpy(dtype=int)
-    X_test = test_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_test = test_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
     y_test = test_df["delayed"].to_numpy(dtype=int)
 
     logreg = Pipeline(
@@ -218,9 +215,11 @@ def train_delivery_delay(
             ("clf", LogisticRegression(max_iter=1000, random_state=DEFAULT_SEED)),
         ]
     )
-    logreg.fit(X_train, y_train)
-    logreg_thresh, logreg_val_cost = select_cost_optimal_threshold(y_val, logreg.predict_proba(X_val)[:, 1])
-    logreg_probs = logreg.predict_proba(X_test)[:, 1]
+    logreg.fit(x_train, y_train)
+    logreg_thresh, logreg_val_cost = select_cost_optimal_threshold(
+        y_val, logreg.predict_proba(x_val)[:, 1]
+    )
+    logreg_probs = logreg.predict_proba(x_test)[:, 1]
 
     xgb_base = XGBClassifier(
         n_estimators=180,
@@ -232,9 +231,11 @@ def train_delivery_delay(
         eval_metric="logloss",
     )
     xgb_cal = CalibratedClassifierCV(estimator=xgb_base, method="sigmoid", cv=3)
-    xgb_cal.fit(X_train, y_train)
-    xgb_thresh, xgb_val_cost = select_cost_optimal_threshold(y_val, xgb_cal.predict_proba(X_val)[:, 1])
-    xgb_probs = xgb_cal.predict_proba(X_test)[:, 1]
+    xgb_cal.fit(x_train, y_train)
+    xgb_thresh, xgb_val_cost = select_cost_optimal_threshold(
+        y_val, xgb_cal.predict_proba(x_val)[:, 1]
+    )
+    xgb_probs = xgb_cal.predict_proba(x_test)[:, 1]
 
     metrics = {
         "logistic_regression": evaluate_classifier(y_test, logreg_probs, threshold=logreg_thresh),
@@ -247,10 +248,9 @@ def train_delivery_delay(
 
     feature_means = {col: float(train_df[col].mean()) for col in DELAY_FEATURE_COLUMNS}
     baseline_psi = {
-        col: compute_psi_bins(train_df[col].to_numpy(dtype=float))
-        for col in DELAY_FEATURE_COLUMNS
+        col: compute_psi_bins(train_df[col].to_numpy(dtype=float)) for col in DELAY_FEATURE_COLUMNS
     }
-    split_summary = {
+    split_summary: dict[str, Any] = {
         "train_rows": int(len(train_df)),
         "val_rows": int(len(val_df)),
         "test_rows": int(len(test_df)),
@@ -266,7 +266,7 @@ def train_delivery_delay(
         },
     }
 
-    version = datetime.now(timezone.utc).strftime("v%Y%m%d%H%M%S%f")
+    version = datetime.now(UTC).strftime("v%Y%m%d%H%M%S%f")
     artifact = {
         "estimator": selected_estimator,
         "feature_columns": DELAY_FEATURE_COLUMNS,
@@ -277,9 +277,7 @@ def train_delivery_delay(
         "dataset_label": DATASET_LABEL,
     }
     selected_metrics_flat = {
-        k: v
-        for k, v in metrics[selected_name].items()
-        if isinstance(v, (int, float))
+        k: v for k, v in metrics[selected_name].items() if isinstance(v, int | float)
     }
 
     registry = ModelRegistry(registry_dir)
@@ -297,7 +295,7 @@ def train_delivery_delay(
             "decision": decision,
             "split_summary": split_summary,
             "metrics": {
-                name: {k: v for k, v in m.items() if isinstance(v, (int, float))}
+                name: {k: v for k, v in m.items() if isinstance(v, int | float)}
                 for name, m in metrics.items()
             },
             "calibration_bins": metrics[selected_name]["calibration_bins"],
@@ -318,7 +316,7 @@ def train_delivery_delay(
         "operating_threshold": chosen_threshold,
         "decision": decision,
         "metrics": {
-            name: {k: v for k, v in m.items() if isinstance(v, (int, float))}
+            name: {k: v for k, v in m.items() if isinstance(v, int | float)}
             for name, m in metrics.items()
         },
         "pr_curve": metrics[selected_name]["pr_curve"],
