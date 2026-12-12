@@ -1,20 +1,161 @@
+// @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
+import { OutboxEvent } from '../../queues/models.js';
 import { auditService } from '../audit/service.js';
 import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { inventoryRepository } from './repository.js';
 
+/**
+ * @param {number} totalValuePaise
+ * @param {number} quantity
+ */
 export function computeAvgCostPaise(totalValuePaise, quantity) {
   if (quantity <= 0) return 0;
   return Number((BigInt(totalValuePaise) * 2n + BigInt(quantity)) / (2n * BigInt(quantity)));
 }
 
+/**
+ * @param {number} totalValuePaise
+ * @param {number} qtyToIssue
+ * @param {number} currentQty
+ */
 export function computeProportionalValuePaise(totalValuePaise, qtyToIssue, currentQty) {
   if (qtyToIssue <= 0 || currentQty <= 0) return 0;
   if (qtyToIssue >= currentQty) return totalValuePaise;
   return Number((BigInt(totalValuePaise) * BigInt(qtyToIssue)) / BigInt(currentQty));
+}
+
+function applyReceipt(sourceBalance, product, data) {
+  const quantityDelta = data.quantity;
+  const unitCostPaise = data.unitCostPaise ?? product.unitCostPaise;
+  const totalCostPaise = quantityDelta * unitCostPaise;
+  sourceBalance.quantity += quantityDelta;
+  sourceBalance.totalValuePaise += totalCostPaise;
+  sourceBalance.avgCostPaise = computeAvgCostPaise(
+    sourceBalance.totalValuePaise,
+    sourceBalance.quantity
+  );
+  return { quantityDelta, unitCostPaise, totalCostPaise, destinationBalance: null };
+}
+
+function applyOutbound(sourceBalance, qty, label) {
+  if (sourceBalance.quantity < qty) {
+    throw new AppError(400, 'INSUFFICIENT_STOCK', `Insufficient stock for ${label}`);
+  }
+  const totalCostPaise = computeProportionalValuePaise(
+    sourceBalance.totalValuePaise,
+    qty,
+    sourceBalance.quantity
+  );
+  const unitCostPaise = sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, qty);
+  sourceBalance.quantity -= qty;
+  sourceBalance.totalValuePaise -= totalCostPaise;
+  sourceBalance.avgCostPaise = computeAvgCostPaise(
+    sourceBalance.totalValuePaise,
+    sourceBalance.quantity
+  );
+  return { quantityDelta: -qty, unitCostPaise, totalCostPaise };
+}
+
+async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
+  const destWarehouse = await warehouseRepository.findByIdAndOrg(
+    data.destinationWarehouseId,
+    orgId,
+    session
+  );
+  if (!destWarehouse) {
+    throw new AppError(404, 'NOT_FOUND', 'Destination warehouse not found');
+  }
+  const outbound = applyOutbound(sourceBalance, data.quantity, 'transfer');
+  const destinationBalance = await inventoryRepository.findOrCreateBalance(
+    { orgId, productId: product._id, warehouseId: destWarehouse._id },
+    session
+  );
+  destinationBalance.quantity += data.quantity;
+  destinationBalance.totalValuePaise += outbound.totalCostPaise;
+  destinationBalance.avgCostPaise = computeAvgCostPaise(
+    destinationBalance.totalValuePaise,
+    destinationBalance.quantity
+  );
+  await inventoryRepository.saveBalance(destinationBalance, session);
+  return { ...outbound, destinationBalance };
+}
+
+function applyAdjustment(sourceBalance, product, data) {
+  if (data.quantityDelta > 0) {
+    const unitCostPaise =
+      data.unitCostPaise ??
+      (sourceBalance.quantity > 0 ? sourceBalance.avgCostPaise : product.unitCostPaise);
+    return applyReceipt(sourceBalance, product, { quantity: data.quantityDelta, unitCostPaise });
+  }
+  const res = applyOutbound(sourceBalance, Math.abs(data.quantityDelta), 'adjustment');
+  return { ...res, quantityDelta: data.quantityDelta, destinationBalance: null };
+}
+
+async function applyMovementDelta({ orgId, sourceBalance, product, data, session }) {
+  if (data.type === 'receipt') return applyReceipt(sourceBalance, product, data);
+  if (data.type === 'issue')
+    return { ...applyOutbound(sourceBalance, data.quantity, 'issue'), destinationBalance: null };
+  if (data.type === 'transfer')
+    return applyTransfer({ orgId, sourceBalance, product, data, session });
+  return applyAdjustment(sourceBalance, product, data);
+}
+
+async function emitMovementOutbox({
+  orgId,
+  movement,
+  product,
+  warehouse,
+  sourceBalance,
+  quantityDelta,
+  session,
+}) {
+  const outboxEvents = [];
+  const [anomalyOutbox] = await OutboxEvent.create(
+    [
+      {
+        orgId,
+        eventType: 'inventory.anomaly_check',
+        eventKey: `anomaly_check:${movement._id.toString()}`,
+        payload: {
+          orgId: orgId.toString(),
+          productId: product._id.toString(),
+          warehouseId: warehouse._id.toString(),
+          movementId: movement._id.toString(),
+          sku: product.sku,
+        },
+      },
+    ],
+    { session }
+  );
+  outboxEvents.push(anomalyOutbox.toObject());
+
+  if (quantityDelta < 0 && sourceBalance.quantity <= (product.reorderPoint ?? 0)) {
+    const [lowStockOutbox] = await OutboxEvent.create(
+      [
+        {
+          orgId,
+          eventType: 'inventory.low_stock',
+          eventKey: `low_stock:${movement._id.toString()}`,
+          payload: {
+            orgId: orgId.toString(),
+            productId: product._id.toString(),
+            warehouseId: warehouse._id.toString(),
+            movementId: movement._id.toString(),
+            sku: product.sku,
+            balanceAfter: sourceBalance.quantity,
+            reorderPoint: product.reorderPoint ?? 0,
+          },
+        },
+      ],
+      { session }
+    );
+    outboxEvents.push(lowStockOutbox.toObject());
+  }
+  return outboxEvents;
 }
 
 export const inventoryService = {
@@ -23,26 +164,23 @@ export const inventoryService = {
     const enriched = raw
       .filter((b) => b.productId && b.warehouseId)
       .map((b) => {
-        const reorderPoint = b.productId.reorderPoint ?? 0;
+        const product = /** @type {any} */ (b.productId);
         return {
           _id: b._id,
           orgId: b.orgId,
-          product: b.productId,
+          product,
           warehouse: b.warehouseId,
           quantity: b.quantity,
           totalValuePaise: b.totalValuePaise,
           avgCostPaise: b.avgCostPaise,
-          isLowStock: b.quantity <= reorderPoint,
+          isLowStock: b.quantity <= (product.reorderPoint ?? 0),
           updatedAt: b.updatedAt,
         };
       });
 
     const filtered = lowStockOnly ? enriched.filter((b) => b.isLowStock) : enriched;
-    const total = filtered.length;
-    const start = (page - 1) * limit;
-    const items = filtered.slice(start, start + limit);
-
-    return { items, meta: buildPaginationMeta({ page, limit, total }) };
+    const items = filtered.slice((page - 1) * limit, page * limit);
+    return { items, meta: buildPaginationMeta({ page, limit, total: filtered.length }) };
   },
 
   async listMovements({ orgId, page, limit, warehouseId, productId, type }) {
@@ -60,130 +198,23 @@ export const inventoryService = {
   async recordMovement({ orgId, actorUserId, actorRole, data, requestId }, externalSession = null) {
     const execute = async (session) => {
       const product = await productRepository.findByIdAndOrg(data.productId, orgId, session);
-      if (!product) {
-        throw new AppError(404, 'NOT_FOUND', 'Product not found');
-      }
-
+      if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');
       const warehouse = await warehouseRepository.findByIdAndOrg(data.warehouseId, orgId, session);
-      if (!warehouse) {
-        throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
-      }
+      if (!warehouse) throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
 
       const sourceBalance = await inventoryRepository.findOrCreateBalance(
         { orgId, productId: product._id, warehouseId: warehouse._id },
         session
       );
 
-      let destinationBalance = null;
-      let quantityDelta = 0;
-      let unitCostPaise = 0;
-      let totalCostPaise = 0;
-
-      if (data.type === 'receipt') {
-        quantityDelta = data.quantity;
-        unitCostPaise = data.unitCostPaise ?? product.unitCostPaise;
-        totalCostPaise = quantityDelta * unitCostPaise;
-
-        sourceBalance.quantity += quantityDelta;
-        sourceBalance.totalValuePaise += totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-      } else if (data.type === 'issue') {
-        if (sourceBalance.quantity < data.quantity) {
-          throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for issue');
-        }
-        totalCostPaise = computeProportionalValuePaise(
-          sourceBalance.totalValuePaise,
-          data.quantity,
-          sourceBalance.quantity
-        );
-        unitCostPaise =
-          sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, data.quantity);
-        quantityDelta = -data.quantity;
-
-        sourceBalance.quantity -= data.quantity;
-        sourceBalance.totalValuePaise -= totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-      } else if (data.type === 'transfer') {
-        const destWarehouse = await warehouseRepository.findByIdAndOrg(
-          data.destinationWarehouseId,
+      const { quantityDelta, unitCostPaise, totalCostPaise, destinationBalance } =
+        await applyMovementDelta({
           orgId,
-          session
-        );
-        if (!destWarehouse) {
-          throw new AppError(404, 'NOT_FOUND', 'Destination warehouse not found');
-        }
-        if (sourceBalance.quantity < data.quantity) {
-          throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for transfer');
-        }
-
-        totalCostPaise = computeProportionalValuePaise(
-          sourceBalance.totalValuePaise,
-          data.quantity,
-          sourceBalance.quantity
-        );
-        unitCostPaise =
-          sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, data.quantity);
-        quantityDelta = -data.quantity;
-
-        sourceBalance.quantity -= data.quantity;
-        sourceBalance.totalValuePaise -= totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-
-        destinationBalance = await inventoryRepository.findOrCreateBalance(
-          { orgId, productId: product._id, warehouseId: destWarehouse._id },
-          session
-        );
-        destinationBalance.quantity += data.quantity;
-        destinationBalance.totalValuePaise += totalCostPaise;
-        destinationBalance.avgCostPaise = computeAvgCostPaise(
-          destinationBalance.totalValuePaise,
-          destinationBalance.quantity
-        );
-        await inventoryRepository.saveBalance(destinationBalance, session);
-      } else if (data.type === 'adjustment') {
-        if (data.quantityDelta > 0) {
-          quantityDelta = data.quantityDelta;
-          unitCostPaise =
-            data.unitCostPaise ??
-            (sourceBalance.quantity > 0 ? sourceBalance.avgCostPaise : product.unitCostPaise);
-          totalCostPaise = quantityDelta * unitCostPaise;
-
-          sourceBalance.quantity += quantityDelta;
-          sourceBalance.totalValuePaise += totalCostPaise;
-          sourceBalance.avgCostPaise = computeAvgCostPaise(
-            sourceBalance.totalValuePaise,
-            sourceBalance.quantity
-          );
-        } else {
-          const absQty = Math.abs(data.quantityDelta);
-          if (sourceBalance.quantity < absQty) {
-            throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for adjustment');
-          }
-          totalCostPaise = computeProportionalValuePaise(
-            sourceBalance.totalValuePaise,
-            absQty,
-            sourceBalance.quantity
-          );
-          unitCostPaise = sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, absQty);
-          quantityDelta = data.quantityDelta;
-
-          sourceBalance.quantity -= absQty;
-          sourceBalance.totalValuePaise -= totalCostPaise;
-          sourceBalance.avgCostPaise = computeAvgCostPaise(
-            sourceBalance.totalValuePaise,
-            sourceBalance.quantity
-          );
-        }
-      }
+          sourceBalance,
+          product,
+          data,
+          session,
+        });
 
       await inventoryRepository.saveBalance(sourceBalance, session);
 
@@ -226,16 +257,24 @@ export const inventoryService = {
         session
       );
 
+      const outboxEvents = await emitMovementOutbox({
+        orgId,
+        movement,
+        product,
+        warehouse,
+        sourceBalance,
+        quantityDelta,
+        session,
+      });
+
       return {
         movement,
         balance: sourceBalance.toObject(),
         destinationBalance: destinationBalance ? destinationBalance.toObject() : null,
+        outboxEvents,
       };
     };
 
-    if (externalSession) {
-      return execute(externalSession);
-    }
-    return withTransaction(execute);
+    return externalSession ? execute(externalSession) : withTransaction(execute);
   },
 };

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
+import { idempotencyKeyMiddleware } from '../../middleware/idempotencyKey.js';
 import { requirePermission } from '../../middleware/requirePermission.js';
 import {
   createMovementSchema,
@@ -29,6 +30,7 @@ export function createInventoryRouter(config) {
   router.post(
     '/movements',
     requirePermission('inventory', 'move'),
+    idempotencyKeyMiddleware(),
     validate({ body: createMovementSchema }),
     asyncHandler(inventoryController.createMovement)
   );

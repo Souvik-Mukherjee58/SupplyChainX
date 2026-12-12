@@ -1,0 +1,143 @@
+import { Requisition } from '../modules/procurement/model.js';
+import { forecastRepository } from '../modules/forecast/repository.js';
+
+export function rankSuppliersByOnTimeRate(suppliers) {
+  return [...suppliers]
+    .filter((s) => s.isActive !== false)
+    .map((s) => {
+      const total = s.totalDeliveries ?? 0;
+      const onTime = s.onTimeDeliveries ?? 0;
+      return { ...s, onTimeRate: total > 0 ? onTime / total : 0 };
+    })
+    .sort((a, b) => {
+      if (b.onTimeRate !== a.onTimeRate) return b.onTimeRate - a.onTimeRate;
+      if ((b.totalDeliveries ?? 0) !== (a.totalDeliveries ?? 0)) {
+        return (b.totalDeliveries ?? 0) - (a.totalDeliveries ?? 0);
+      }
+      return (a.leadTimeDays ?? 7) - (b.leadTimeDays ?? 7);
+    });
+}
+
+export function computeSuggestedReorderQty({
+  currentStock,
+  forecastTotalQty,
+  reorderPoint,
+  safetyStock,
+}) {
+  const safetyStockUsed = safetyStock ?? Math.max(1, Math.ceil((reorderPoint || 1) * 0.5));
+  const forecastedDemand = Math.max(0, Math.ceil(forecastTotalQty || 0));
+  const suggestedQty = Math.max(1, forecastedDemand + safetyStockUsed - currentStock);
+  const explanation = `Suggested qty = max(1, ceil(forecastDemand(${forecastedDemand})) + safetyStock(${safetyStockUsed}) - currentStock(${currentStock})) = ${suggestedQty}`;
+  return { suggestedQty, safetyStockUsed, forecastedDemand, explanation };
+}
+
+export async function findExistingAutoReorder({
+  orgId,
+  warehouseId,
+  productId,
+  eventKey,
+  session,
+}) {
+  const existingOpen = await Requisition.findOne({
+    orgId,
+    warehouseId,
+    source: 'auto_reorder',
+    status: { $in: ['DRAFT', 'SUBMITTED'] },
+    'items.productId': productId,
+  })
+    .session(session)
+    .lean();
+  if (existingOpen) {
+    return {
+      deduplicated: true,
+      reason: 'open_auto_reorder_exists',
+      requisitionId: existingOpen._id.toString(),
+      reqNumber: existingOpen.reqNumber,
+    };
+  }
+
+  const sameKeyExisting = await Requisition.findOne({ orgId, sourceEventKey: eventKey })
+    .session(session)
+    .lean();
+  if (sameKeyExisting) {
+    return {
+      deduplicated: true,
+      reason: 'duplicate_event_key',
+      requisitionId: sameKeyExisting._id.toString(),
+    };
+  }
+  return null;
+}
+
+function isMlReady(config, fetchImpl) {
+  return Boolean(
+    config?.ML_SERVICE_URL && config?.ML_INTERNAL_TOKEN && typeof fetchImpl === 'function'
+  );
+}
+
+async function tryMlForecast({ product, history, horizonDays, config, fetchImpl }) {
+  if (!isMlReady(config, fetchImpl)) return null;
+  try {
+    const resp = await fetchImpl(`${config.ML_SERVICE_URL}/forecast`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Internal-Token': config.ML_INTERNAL_TOKEN,
+      },
+      body: JSON.stringify({ sku: product.sku, horizonDays, history }),
+    });
+    if (!resp.ok) return null;
+    const mlJson = await resp.json();
+    const algo = mlJson.algorithm ?? 'model';
+    const ver = mlJson.modelVersion ?? 'active';
+    return {
+      forecastTotalQty: Number(mlJson.totalPredictedQty || 0),
+      forecastSource: 'ml_forecast',
+      forecastModelInfo: `${algo}@${ver}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function resolveForecastDemand({
+  orgId,
+  product,
+  warehouseId,
+  horizonDays,
+  config,
+  fetchImpl,
+}) {
+  const history = await forecastRepository.findDailyIssueHistory({
+    orgId,
+    productId: product._id,
+    warehouseId,
+  });
+
+  const mlForecast = await tryMlForecast({ product, history, horizonDays, config, fetchImpl });
+  if (mlForecast) return mlForecast;
+
+  const totalHistoryQty = history.reduce((acc, row) => acc + (row.quantity || 0), 0);
+  const activeDays = Math.max(1, history.length);
+  const fallbackRate = Math.max(1, (product.reorderPoint || 5) / 7);
+  const avgDaily = history.length > 0 ? totalHistoryQty / activeDays : fallbackRate;
+  return {
+    forecastTotalQty: avgDaily * horizonDays,
+    forecastSource: 'historical_fallback',
+    forecastModelInfo: 'historical-average',
+  };
+}
+
+export function buildAutoReorderNotes({
+  bestSupplier,
+  rankedCount,
+  forecastSource,
+  forecastModelInfo,
+  horizonDays,
+  calc,
+}) {
+  const supplierText = bestSupplier
+    ? `Selected supplier: ${bestSupplier.name} (${Math.round(bestSupplier.onTimeRate * 100)}% on-time, ${bestSupplier.leadTimeDays}d lead time, ranked #1 of ${rankedCount})`
+    : 'No active supplier available; assign supplier before approval';
+  return `Auto-reorder (${forecastSource}: ${forecastModelInfo}, horizon ${horizonDays}d). ${calc.explanation}. ${supplierText}.`;
+}

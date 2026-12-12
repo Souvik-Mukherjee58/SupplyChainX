@@ -26,6 +26,10 @@ export const inventoryController = {
       data: req.validated.body,
       requestId: req.id,
     });
+    const onOutboxEvents = req.app?.locals?.onOutboxEvents;
+    if (typeof onOutboxEvents === 'function' && result.outboxEvents?.length > 0) {
+      await onOutboxEvents(result.outboxEvents);
+    }
     return sendSuccess(res, result, {}, 201);
   },
 };

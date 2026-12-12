@@ -1,3 +1,4 @@
+// @ts-check
 import { InventoryBalance, StockMovement } from './model.js';
 
 export const inventoryRepository = {

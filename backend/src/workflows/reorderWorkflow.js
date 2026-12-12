@@ -1,0 +1,191 @@
+import crypto from 'node:crypto';
+import mongoose from 'mongoose';
+import { Supplier } from '../modules/suppliers/model.js';
+import { Product } from '../modules/products/model.js';
+import { Requisition } from '../modules/procurement/model.js';
+import { auditService } from '../modules/audit/service.js';
+import { notificationRepository } from '../modules/notifications/repository.js';
+import {
+  buildAutoReorderNotes,
+  computeSuggestedReorderQty,
+  findExistingAutoReorder,
+  rankSuppliersByOnTimeRate,
+  resolveForecastDemand,
+} from './reorderHelpers.js';
+
+export const SYSTEM_REORDER_ACTOR_ID = '000000000000000000000000';
+export { computeSuggestedReorderQty, rankSuppliersByOnTimeRate };
+
+function genAutoReqNumber() {
+  const ts = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const rnd = crypto.randomBytes(3).toString('hex').toUpperCase();
+  return `REQ-${ts}-${rnd}`;
+}
+
+function buildReorderMetadata({
+  createdReq,
+  product,
+  warehouseId,
+  balanceAfter,
+  horizonDays,
+  calc,
+  rankedSuppliers,
+}) {
+  return {
+    reqNumber: createdReq.reqNumber,
+    requisitionId: createdReq._id.toString(),
+    productId: product._id.toString(),
+    warehouseId: String(warehouseId),
+    suggestedQty: calc.suggestedQty,
+    formulaInputs: {
+      forecastDemand: calc.forecastedDemand,
+      safetyStock: calc.safetyStockUsed,
+      currentStock: balanceAfter,
+      horizonDays,
+    },
+    explanation: calc.explanation,
+    rankedSuppliers: rankedSuppliers.slice(0, 3).map((s) => ({
+      supplierId: s._id.toString(),
+      name: s.name,
+      onTimeRate: Number(s.onTimeRate.toFixed(4)),
+      leadTimeDays: s.leadTimeDays,
+    })),
+  };
+}
+
+export async function processLowStockReorder({
+  payload,
+  eventKey,
+  config,
+  fetchImpl = globalThis.fetch,
+  session,
+}) {
+  const { orgId, productId, warehouseId, balanceAfter } = payload;
+
+  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
+  if (!product) return { skipped: true, reason: 'product_not_found' };
+
+  const dup = await findExistingAutoReorder({
+    orgId,
+    warehouseId,
+    productId: product._id,
+    eventKey,
+    session,
+  });
+  if (dup) return dup;
+
+  const suppliers = await Supplier.find({ orgId, isActive: true }).session(session).lean();
+  const rankedSuppliers = rankSuppliersByOnTimeRate(suppliers);
+  const bestSupplier = rankedSuppliers[0] ?? null;
+  const horizonDays = bestSupplier ? bestSupplier.leadTimeDays : 14;
+
+  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
+    orgId,
+    product,
+    warehouseId,
+    horizonDays,
+    config,
+    fetchImpl,
+  });
+
+  const calc = computeSuggestedReorderQty({
+    currentStock: balanceAfter,
+    forecastTotalQty,
+    reorderPoint: product.reorderPoint,
+    safetyStock: product.safetyStock,
+  });
+
+  const lineTotalPaise = calc.suggestedQty * product.unitCostPaise;
+  const notes = buildAutoReorderNotes({
+    bestSupplier,
+    rankedCount: rankedSuppliers.length,
+    forecastSource,
+    forecastModelInfo,
+    horizonDays,
+    calc,
+  });
+
+  const [createdReq] = await Requisition.create(
+    [
+      {
+        orgId,
+        reqNumber: genAutoReqNumber(),
+        warehouseId,
+        supplierId: bestSupplier ? bestSupplier._id : null,
+        requesterId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
+        source: 'auto_reorder',
+        sourceEventKey: eventKey,
+        items: [
+          {
+            productId: product._id,
+            sku: product.sku,
+            name: product.name,
+            quantity: calc.suggestedQty,
+            unitCostPaise: product.unitCostPaise,
+            lineTotalPaise,
+          },
+        ],
+        totalAmountPaise: lineTotalPaise,
+        status: 'DRAFT',
+        notes,
+        version: 1,
+      },
+    ],
+    { session }
+  );
+
+  await auditService.record(
+    {
+      orgId,
+      actorUserId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
+      actorRole: 'system_worker',
+      action: 'requisition.auto_reorder_draft',
+      resource: 'requisitions',
+      resourceId: createdReq._id,
+      details: {
+        reqNumber: createdReq.reqNumber,
+        sku: product.sku,
+        suggestedQty: calc.suggestedQty,
+        supplierId: bestSupplier ? bestSupplier._id.toString() : null,
+        forecastSource,
+      },
+    },
+    session
+  );
+
+  const metadata = buildReorderMetadata({
+    createdReq,
+    product,
+    warehouseId,
+    balanceAfter,
+    horizonDays,
+    calc,
+    rankedSuppliers,
+  });
+
+  const notification = await notificationRepository.create(
+    {
+      orgId,
+      type: 'low_stock_reorder',
+      severity: 'warning',
+      title: `Low stock reorder draft: ${product.sku}`,
+      message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.`,
+      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager'],
+      entityType: 'requisition',
+      entityId: createdReq._id.toString(),
+      metadata,
+    },
+    session
+  );
+
+  return {
+    deduplicated: false,
+    requisitionId: createdReq._id.toString(),
+    reqNumber: createdReq.reqNumber,
+    status: createdReq.status,
+    suggestedQty: calc.suggestedQty,
+    formulaInputs: metadata.formulaInputs,
+    explanation: calc.explanation,
+    notification,
+  };
+}
