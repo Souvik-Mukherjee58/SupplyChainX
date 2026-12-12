@@ -34,12 +34,7 @@ function WarehousesTableSection({ query, columns, onPageChange }) {
     );
   }
   return (
-    <DataTable
-      columns={columns}
-      rows={rows}
-      meta={query.data?.meta}
-      onPageChange={onPageChange}
-    />
+    <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={onPageChange} />
   );
 }
 
@@ -167,7 +162,11 @@ export function WarehousesPage() {
           ctrl.setPage(1);
         }}
       />
-      <WarehousesTableSection query={ctrl.query} columns={ctrl.columns} onPageChange={ctrl.setPage} />
+      <WarehousesTableSection
+        query={ctrl.query}
+        columns={ctrl.columns}
+        onPageChange={ctrl.setPage}
+      />
       <WarehouseFormModal
         open={ctrl.modalOpen}
         onClose={() => ctrl.setModalOpen(false)}
