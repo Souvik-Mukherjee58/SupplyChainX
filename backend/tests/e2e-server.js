@@ -1,6 +1,9 @@
+import http from 'node:http';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { loadConfig } from '../src/config/env.js';
+import { attachSocketServer } from '../src/realtime/socket.js';
+import { runOutboxEventsInline } from '../src/workflows/outboxRunner.js';
 import { createApp } from '../src/app.js';
 
 async function startE2eBackend() {
@@ -25,13 +28,26 @@ async function startE2eBackend() {
 
   const config = loadConfig(env);
   await mongoose.connect(config.MONGO_URI);
-  const app = createApp({ config, authRateLimitMax: 100 });
 
-  const server = app.listen(4000, () => {
+  let io = null;
+  const app = createApp({
+    config,
+    authRateLimitMax: 100,
+    onOutboxEvents: async (events) => {
+      await runOutboxEventsInline({ outboxEvents: events, config, io });
+    },
+  });
+
+  const server = http.createServer(app);
+  io = attachSocketServer(server, config);
+  app.locals.io = io;
+
+  server.listen(4000, () => {
     process.stdout.write('E2E Backend listening on http://localhost:4000\n');
   });
 
   const shutdown = async () => {
+    await new Promise((resolve) => io.close(resolve));
     server.close();
     await mongoose.disconnect();
     await replSet.stop();

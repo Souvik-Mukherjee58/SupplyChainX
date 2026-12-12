@@ -1,3 +1,4 @@
+// @ts-check
 import { Product } from './model.js';
 
 export const productRepository = {

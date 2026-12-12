@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
+import { idempotencyKeyMiddleware } from '../../middleware/idempotencyKey.js';
 import { requirePermission } from '../../middleware/requirePermission.js';
 import {
   convertToPoSchema,
@@ -34,6 +35,7 @@ export function createProcurementRouter(config) {
   router.post(
     '/requisitions',
     requirePermission('requisitions', 'create'),
+    idempotencyKeyMiddleware(),
     validate({ body: createRequisitionSchema }),
     asyncHandler(procurementController.createRequisition)
   );
@@ -58,6 +60,7 @@ export function createProcurementRouter(config) {
   router.post(
     '/requisitions/:id/convert-to-po',
     requirePermission('purchase_orders', 'create'),
+    idempotencyKeyMiddleware(),
     validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
     asyncHandler(procurementController.convertToPo)
   );
@@ -77,6 +80,7 @@ export function createProcurementRouter(config) {
   router.post(
     '/purchase-orders/:id/receive',
     requirePermission('purchase_orders', 'receive'),
+    idempotencyKeyMiddleware(),
     validate({ params: procurementIdParamSchema, body: receiveGoodsSchema }),
     asyncHandler(procurementController.receiveGoods)
   );

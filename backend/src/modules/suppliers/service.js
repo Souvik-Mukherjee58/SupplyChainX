@@ -1,6 +1,12 @@
+// @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
+import {
+  readUploadedFile,
+  saveUploadedFile,
+  validateAndPrepareUpload,
+} from '../../utils/fileUpload.js';
 import { auditService } from '../audit/service.js';
 import { supplierRepository } from './repository.js';
 
@@ -88,5 +94,90 @@ export const supplierService = {
       );
       return { deleted: true, id: deleted._id.toString() };
     });
+  },
+
+  async uploadDocument({
+    orgId,
+    id,
+    actorUserId,
+    actorRole,
+    buffer,
+    mimeType,
+    originalName,
+    docType = 'compliance',
+    uploadDir,
+    requestId,
+  }) {
+    const prepared = await validateAndPrepareUpload({ buffer, mimeType, originalName });
+    const supplier = await supplierRepository.findByIdAndOrg(id, orgId);
+    if (!supplier) {
+      throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
+    }
+
+    const stored = await saveUploadedFile({
+      uploadDir,
+      orgId,
+      buffer,
+      ext: prepared.ext,
+    });
+
+    return withTransaction(async (session) => {
+      const updated = await supplierRepository.pushDocument(
+        {
+          id,
+          orgId,
+          document: {
+            name: prepared.safeName,
+            docType: String(docType || 'compliance').slice(0, 60),
+            mimeType: prepared.normalizedMime,
+            sizeBytes: prepared.sizeBytes,
+            storageKey: stored.storageKey,
+            uploadedAt: new Date(),
+          },
+        },
+        session
+      );
+
+      if (!updated) {
+        throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
+      }
+
+      const addedDoc = updated.documents[updated.documents.length - 1];
+      await auditService.record(
+        {
+          orgId,
+          actorUserId,
+          actorRole,
+          action: 'supplier.document_upload',
+          resource: 'suppliers',
+          resourceId: updated._id,
+          details: {
+            documentId: addedDoc?._id?.toString(),
+            name: prepared.safeName,
+            mimeType: prepared.normalizedMime,
+            sizeBytes: prepared.sizeBytes,
+          },
+          requestId,
+        },
+        session
+      );
+
+      return { supplier: updated, document: addedDoc };
+    });
+  },
+
+  async downloadDocument({ orgId, id, docId, uploadDir }) {
+    const supplier = await supplierRepository.findByIdAndOrg(id, orgId);
+    if (!supplier) {
+      throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
+    }
+
+    const doc = (supplier.documents || []).find((d) => String(d._id) === String(docId));
+    if (!doc || !doc.storageKey) {
+      throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
+    }
+
+    const data = await readUploadedFile({ uploadDir, storageKey: doc.storageKey });
+    return { doc, data };
   },
 };

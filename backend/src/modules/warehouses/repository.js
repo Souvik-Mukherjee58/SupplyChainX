@@ -1,3 +1,4 @@
+// @ts-check
 import { Warehouse } from './model.js';
 
 export const warehouseRepository = {
@@ -6,8 +7,13 @@ export const warehouseRepository = {
     return docs[0].toObject();
   },
 
-  async findByIdAndOrg(id, orgId) {
-    return Warehouse.findOne({ _id: id, orgId }).lean();
+  /**
+   * @param {string} id
+   * @param {string} orgId
+   * @param {any} [session]
+   */
+  async findByIdAndOrg(id, orgId, session = null) {
+    return Warehouse.findOne({ _id: id, orgId }, null, session ? { session } : {}).lean();
   },
 
   async findPaginated({ orgId, page, limit, search }) {

@@ -1,3 +1,4 @@
+// @ts-check
 import { AuditLog } from './model.js';
 
 export const auditRepository = {

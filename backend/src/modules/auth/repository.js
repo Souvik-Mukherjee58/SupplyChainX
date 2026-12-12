@@ -1,3 +1,4 @@
+// @ts-check
 import { Organization, RefreshToken, User } from './model.js';
 
 export const authRepository = {

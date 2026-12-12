@@ -1,3 +1,4 @@
+// @ts-check
 import { auditRepository } from './repository.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 

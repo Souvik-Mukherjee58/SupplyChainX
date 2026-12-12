@@ -1,3 +1,4 @@
+// @ts-check
 import { dashboardRepository } from './repository.js';
 
 export const dashboardService = {

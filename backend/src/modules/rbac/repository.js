@@ -1,3 +1,4 @@
+// @ts-check
 import { Invite } from './model.js';
 
 export const rbacRepository = {

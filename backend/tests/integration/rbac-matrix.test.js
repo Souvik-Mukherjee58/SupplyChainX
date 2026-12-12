@@ -37,6 +37,16 @@ const RESOURCE_ACTIONS = [
   ['purchase_orders', 'close'],
   ['dashboard', 'read'],
   ['forecasts', 'read'],
+  ['notifications', 'read'],
+  ['notifications', 'update'],
+  ['shipments', 'read'],
+  ['shipments', 'create'],
+  ['shipments', 'update'],
+  ['analytics', 'read'],
+  ['anomalies', 'read'],
+  ['anomalies', 'acknowledge'],
+  ['dlq', 'read'],
+  ['dlq', 'replay'],
 ];
 
 const MATRIX_CASES = ROLES.flatMap((role) =>
@@ -147,6 +157,41 @@ const HTTP_ENDPOINTS = [
     method: 'get',
     path: '/api/v1/dashboard/summary',
     resource: 'dashboard',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/notifications',
+    method: 'get',
+    path: '/api/v1/notifications',
+    resource: 'notifications',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/shipments',
+    method: 'get',
+    path: '/api/v1/shipments',
+    resource: 'shipments',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/analytics/overview',
+    method: 'get',
+    path: '/api/v1/analytics/overview',
+    resource: 'analytics',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/anomalies',
+    method: 'get',
+    path: '/api/v1/anomalies',
+    resource: 'anomalies',
+    action: 'read',
+  },
+  {
+    label: 'GET /api/v1/dlq',
+    method: 'get',
+    path: '/api/v1/dlq',
+    resource: 'dlq',
     action: 'read',
   },
 ];

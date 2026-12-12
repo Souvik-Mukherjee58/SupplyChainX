@@ -1,3 +1,4 @@
+// @ts-check
 import crypto from 'node:crypto';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';

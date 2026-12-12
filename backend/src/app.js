@@ -6,6 +6,7 @@ import { createLogger } from './config/logger.js';
 import { checkDbReady } from './config/db.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { createRequestLogger } from './middleware/requestLogger.js';
+import { createRedisRateLimiter } from './middleware/redisRateLimit.js';
 import { createErrorHandler } from './middleware/errorHandler.js';
 import { AppError, sendSuccess } from './utils/envelope.js';
 import { createAuthRouter } from './modules/auth/routes.js';
@@ -18,16 +19,36 @@ import { createInventoryRouter } from './modules/inventory/routes.js';
 import { createProcurementRouter } from './modules/procurement/routes.js';
 import { createDashboardRouter } from './modules/dashboard/routes.js';
 import { createForecastRouter } from './modules/forecast/routes.js';
+import { createNotificationsRouter } from './modules/notifications/routes.js';
+import { createShipmentsRouter } from './modules/shipments/routes.js';
+import { createAnomaliesRouter } from './modules/anomalies/routes.js';
+import { createAnalyticsRouter } from './modules/analytics/routes.js';
+import { createDlqRouter } from './modules/dlq/routes.js';
 
 export function createApp({
   config,
   checkReady = checkDbReady,
   logger: providedLogger,
   authRateLimitMax = 10,
+  redisClient = null,
+  apiRateLimitPerIp = 600,
+  apiRateLimitPerUser = 300,
+  apiRateLimitWindowSeconds = 60,
   fetchImpl,
+  onOutboxEvents = null,
 } = {}) {
   const logger = providedLogger || createLogger(config.LOG_LEVEL);
   const app = express();
+  app.locals.onOutboxEvents = onOutboxEvents;
+
+  const rateLimiter = createRedisRateLimiter({
+    redisClient,
+    prefix: 'api_rl',
+    windowSeconds: apiRateLimitWindowSeconds,
+    maxPerIp: apiRateLimitPerIp,
+    maxPerUser: apiRateLimitPerUser,
+  });
+  app.locals.userRateLimiter = rateLimiter;
 
   app.set('trust proxy', 1);
   app.use(helmet());
@@ -41,6 +62,7 @@ export function createApp({
   app.use(cookieParser());
   app.use(requestIdMiddleware);
   app.use(createRequestLogger(logger));
+  app.use('/api/v1', rateLimiter);
 
   app.get('/health', (_req, res) => {
     return sendSuccess(res, { status: 'ok' });
@@ -65,6 +87,11 @@ export function createApp({
   app.use('/api/v1/procurement', createProcurementRouter(config));
   app.use('/api/v1/dashboard', createDashboardRouter(config));
   app.use('/api/v1/forecast', createForecastRouter(config, { fetchImpl }));
+  app.use('/api/v1/notifications', createNotificationsRouter(config));
+  app.use('/api/v1/shipments', createShipmentsRouter(config, { fetchImpl }));
+  app.use('/api/v1/anomalies', createAnomaliesRouter(config));
+  app.use('/api/v1/analytics', createAnalyticsRouter(config));
+  app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl }));
 
   app.use((_req, _res, next) => {
     next(new AppError(404, 'NOT_FOUND', 'Route not found'));

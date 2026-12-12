@@ -1,3 +1,4 @@
+// @ts-check
 import { Supplier } from './model.js';
 
 export const supplierRepository = {
@@ -42,6 +43,14 @@ export const supplierRepository = {
       { _id: id, orgId },
       { $inc: { totalDeliveries: 1, onTimeDeliveries: onTime ? 1 : 0 } },
       { returnDocument: 'after', session }
+    ).lean();
+  },
+
+  async pushDocument({ id, orgId, document }, session = null) {
+    return Supplier.findOneAndUpdate(
+      { _id: id, orgId },
+      { $push: { documents: document } },
+      { returnDocument: 'after', runValidators: true, session }
     ).lean();
   },
 

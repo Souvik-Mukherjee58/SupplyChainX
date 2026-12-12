@@ -21,6 +21,10 @@ export function authenticate(config) {
         role: payload.role,
         email: payload.email,
       };
+      const userRateLimiter = req.app?.locals?.userRateLimiter;
+      if (typeof userRateLimiter === 'function') {
+        return userRateLimiter(req, _res, next);
+      }
       return next();
     } catch {
       return next(new AppError(401, 'UNAUTHORIZED', 'Invalid or expired access token'));

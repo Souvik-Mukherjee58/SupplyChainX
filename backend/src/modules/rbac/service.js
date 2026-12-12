@@ -1,3 +1,4 @@
+// @ts-check
 import crypto from 'node:crypto';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
@@ -88,12 +89,13 @@ export function createRbacService(config) {
         );
       }
 
+      const inviteDoc = /** @type {any} */ (invite);
       return {
         invite: {
-          id: invite._id.toString(),
-          email: invite.email,
-          role: invite.role,
-          expiresAt: invite.expiresAt,
+          id: inviteDoc._id.toString(),
+          email: inviteDoc.email,
+          role: inviteDoc.role,
+          expiresAt: inviteDoc.expiresAt,
         },
         ...(config.NODE_ENV !== 'production' ? { inviteToken: rawToken, invitePath } : {}),
       };
@@ -104,31 +106,33 @@ export function createRbacService(config) {
         throw new AppError(400, 'SELF_ROLE_CHANGE', 'Users cannot change their own role');
       }
 
-      const updated = await withTransaction(async (session) => {
-        const user = await authRepository.updateUserRoleByOrg(
-          { userId: targetUserId, orgId, role },
-          session
-        );
-        if (!user) {
-          throw new AppError(404, 'NOT_FOUND', 'User not found');
-        }
+      const updated = /** @type {any} */ (
+        await withTransaction(async (session) => {
+          const user = await authRepository.updateUserRoleByOrg(
+            { userId: targetUserId, orgId, role },
+            session
+          );
+          if (!user) {
+            throw new AppError(404, 'NOT_FOUND', 'User not found');
+          }
 
-        await auditService.record(
-          {
-            orgId,
-            actorUserId,
-            actorRole,
-            action: 'user.role_update',
-            resource: 'users',
-            resourceId: targetUserId,
-            details: { role },
-            requestId,
-          },
-          session
-        );
+          await auditService.record(
+            {
+              orgId,
+              actorUserId,
+              actorRole,
+              action: 'user.role_update',
+              resource: 'users',
+              resourceId: targetUserId,
+              details: { role },
+              requestId,
+            },
+            session
+          );
 
-        return user;
-      });
+          return user;
+        })
+      );
 
       return {
         id: updated._id.toString(),

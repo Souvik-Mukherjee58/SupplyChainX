@@ -1,3 +1,4 @@
+// @ts-check
 import { GoodsReceipt, PurchaseOrder, Requisition } from './model.js';
 
 export const procurementRepository = {

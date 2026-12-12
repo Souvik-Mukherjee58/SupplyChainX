@@ -7,14 +7,19 @@ export default defineConfig({
     isolate: false,
     testTimeout: 30000,
     hookTimeout: 60000,
+    exclude: ['node_modules/**', 'tests/integration-redis/**'],
     globalSetup: ['./tests/globalSetup.js'],
     setupFiles: ['./tests/setup.js'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: ['src/modules/**/service.js'],
+      include: [
+        'src/modules/**/service.js',
+        'src/modules/**/*Service.js',
+        'src/modules/**/delayPredictor.js',
+      ],
       thresholds: {
-        lines: 90,
+        lines: 92,
       },
     },
   },
