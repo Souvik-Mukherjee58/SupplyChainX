@@ -92,6 +92,8 @@ Services:
 - [ADR-013: Strict checkJs Typing Policy](docs/adr/013-typing-policy.md)
 - [ADR-014: Frontend Data Layer & Boundaries](docs/adr/014-frontend-data-layer.md)
 - [ADR-015: ML Typing, Ruff C901 & /v1 API](docs/adr/015-ml-typing-and-versioning.md)
+- [ADR-016: k6 Smoke Warm-Up & Latency Budget](docs/adr/016-k6-smoke-latency-budget.md)
+- [Quality Before/After Audit](docs/quality/after.md)
 
 ## How It Works: Automated Low-Stock Reorder (Workflow A)
 

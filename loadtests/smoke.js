@@ -1,5 +1,8 @@
 import { runWorkloadIteration, setupBenchmarkData } from './common.js';
 
+const SMOKE_MODE = (__ENV.K6_SMOKE_MODE || 'strict').toLowerCase();
+const DURATION_THRESHOLD = SMOKE_MODE === 'pr' ? ['p(99)<1500'] : ['p(95)<235'];
+
 export const options = {
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
   scenarios: {
@@ -23,8 +26,8 @@ export const options = {
   thresholds: {
     'http_req_failed{phase:steady}': ['rate<0.01'],
     supplychainx_errors: ['rate<0.01'],
-    // Set strictly <= 2x measured post-B3 baseline p95 (2 * 117.26ms = 234.52ms -> 235ms)
-    'http_req_duration{phase:steady}': ['p(95)<235'],
+    // Main-branch benchmark keeps strict p95 < 235ms; shared CI runner PR smoke enforces error-rate + p99 budget (ADR-016).
+    'http_req_duration{phase:steady}': DURATION_THRESHOLD,
   },
 };
 

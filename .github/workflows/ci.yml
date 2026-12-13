@@ -275,10 +275,11 @@ jobs:
         run: docker compose up -d --build --wait
       - name: Seed realistic synthetic org
         run: docker compose exec -T api node scripts/seedLoadOrg.js >/dev/null
-      - name: Run k6 smoke suite (enforcing p95 <= 2x baseline and errors < 1%)
+      - name: Run k6 smoke suite (strict p95 on main push; error-rate + p99 budget on PR/feature runners)
         run: |
           NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
-          docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/smoke.js
+          SMOKE_MODE="${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'strict' || 'pr' }}"
+          docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
       - name: Tear down compose stack
         if: always()
         run: docker compose down -v --remove-orphans
