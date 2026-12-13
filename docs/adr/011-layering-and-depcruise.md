@@ -10,7 +10,7 @@ As SupplyChainX grew across 15 backend modules and 3 BullMQ workflows, several d
 
 ## Decision
 
-1. Enforce strict directional layering via [.dependency-cruiser.cjs](file:///a:/SupplyChainX/.dependency-cruiser.cjs) (`npm run layer-check`) and `madge --circular` (`npm run circular-check`):
+1. Enforce strict directional layering via [.dependency-cruiser.cjs](../../.dependency-cruiser.cjs) (`npm run layer-check`) and `madge --circular` (`npm run circular-check`):
    - `routes.js` cannot import `model.js` or `repository.js`.
    - `controller.js` cannot import `model.js` or `repository.js`.
    - `*service.js`, `*Service.js`, `*Helpers.js`, and `workflows/*.js` cannot import `express`; they accept plain values plus `ServiceActor` (`backend/src/types/common.js::ServiceActor`).

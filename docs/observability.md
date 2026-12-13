@@ -11,7 +11,7 @@ Both services expose `GET /metrics` in Prometheus text format **strictly for int
 
 ## 2. Backend API Metrics (`GET /metrics`)
 
-Implemented in [metrics.js](file:///backend/src/observability/metrics.js) using `prom-client` (default Node.js metrics prefixed with `supplychainx_`):
+Implemented in [metrics.js](../backend/src/observability/metrics.js) using `prom-client` (default Node.js metrics prefixed with `supplychainx_`):
 
 | Metric Name                                   | Type      | Labels                           | Description                                                  |
 | :-------------------------------------------- | :-------- | :------------------------------- | :----------------------------------------------------------- |
@@ -27,7 +27,7 @@ Implemented in [metrics.js](file:///backend/src/observability/metrics.js) using 
 
 ## 3. ML Service Metrics (`GET http://ml:8000/metrics`)
 
-Implemented in [observability.py](file:///ml-service/app/observability.py):
+Implemented in [observability.py](../ml-service/app/observability.py):
 
 | Metric Name                      | Type      | Labels                                         | Description                                              |
 | :------------------------------- | :-------- | :--------------------------------------------- | :------------------------------------------------------- |
