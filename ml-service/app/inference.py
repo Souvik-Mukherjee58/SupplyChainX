@@ -8,7 +8,6 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
-import pandas as pd
 
 from app.exceptions import ModelUnavailableError
 from app.explain import (
@@ -58,6 +57,10 @@ class ModelRegistryBundle:
         loaded: dict[str, LoadedModel] = {}
         for model_name in MODEL_NAMES:
             artifact, metadata = self.registry.load_active(model_name)
+            estimator = artifact.get("estimator")
+            if estimator is not None and hasattr(estimator, "n_jobs"):
+                # Avoid OpenMP/joblib worker thrashing under concurrent API requests.
+                estimator.n_jobs = 1
             loaded[model_name] = LoadedModel(artifact=artifact, metadata=metadata)
         self._models = loaded
 
@@ -142,7 +145,7 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
 
     for step in range(1, horizon_weeks + 1):
         target_week = last_week_start + timedelta(weeks=step)
-        feat_dict = build_single_step_weekly_features(pd.Timestamp(target_week), working_history)
+        feat_dict = build_single_step_weekly_features(target_week, working_history)
         x_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=np.float64)
         pred = predict_single(estimator, x_step, use_log_target)
 

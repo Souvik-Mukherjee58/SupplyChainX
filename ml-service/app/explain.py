@@ -1,11 +1,11 @@
 """Pure prediction helpers and feature contribution attribution utilities."""
 
+from collections import defaultdict
 from datetime import date, timedelta
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
-import pandas as pd
 
 from app.schemas import FeatureContribution, HistoryPoint
 
@@ -29,13 +29,21 @@ def compute_feature_contributions(
     base_prediction: float,
     use_log_target: bool,
 ) -> list[FeatureContribution]:
-    """Compute ablation-based feature contributions sorted by absolute impact."""
+    """Compute ablation-based feature contributions in a single batched estimator pass."""
+    if not feature_columns:
+        return []
+
+    batch = np.repeat(feature_row, len(feature_columns), axis=0)
+    for idx, col in enumerate(feature_columns):
+        batch[idx, idx] = feature_means.get(col, float(feature_row[0, idx]))
+
+    raw_preds = np.asarray(estimator.predict(batch), dtype=np.float64)
+    baseline_preds = np.expm1(raw_preds) if use_log_target else raw_preds
+    baseline_preds = np.maximum(0.0, baseline_preds)
+
     contributions: list[FeatureContribution] = []
     for idx, col in enumerate(feature_columns):
-        perturbed = feature_row.copy()
-        perturbed[0, idx] = feature_means.get(col, float(feature_row[0, idx]))
-        baseline_pred = predict_single(estimator, perturbed, use_log_target)
-        contrib = float(base_prediction - baseline_pred)
+        contrib = float(base_prediction - float(baseline_preds[idx]))
         contributions.append(
             FeatureContribution(
                 feature=col,
@@ -57,17 +65,21 @@ def aggregate_daily_history_to_weekly(
         monday = today - timedelta(days=today.weekday())
         return monday, [default_mean] * 8
 
-    df = pd.DataFrame(
-        [{"date": pd.Timestamp(item.date), "qty": float(item.quantity)} for item in history]
-    )
-    df["week_start"] = df["date"] - pd.to_timedelta(df["date"].dt.day_of_week, unit="D")
-    weekly = df.groupby("week_start", as_index=True)["qty"].sum().sort_index()
-    full_weeks = pd.date_range(weekly.index.min(), weekly.index.max(), freq="W-MON")
-    series = [float(v) for v in weekly.reindex(full_weeks, fill_value=0.0).tolist()]
-    last_week_start = full_weeks[-1].date()
+    weekly_totals: dict[date, float] = defaultdict(float)
+    for item in history:
+        week_start = item.date - timedelta(days=item.date.weekday())
+        weekly_totals[week_start] += float(item.quantity)
+
+    min_week = min(weekly_totals)
+    max_week = max(weekly_totals)
+    span_weeks = ((max_week - min_week).days // 7) + 1
+    series = [
+        float(weekly_totals.get(min_week + timedelta(weeks=offset), 0.0))
+        for offset in range(span_weeks)
+    ]
 
     if len(series) < 8:
         pad_val = float(np.mean(series)) if series else default_mean
         series = [pad_val] * (8 - len(series)) + series
 
-    return last_week_start, series
+    return max_week, series

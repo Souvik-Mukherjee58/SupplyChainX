@@ -124,6 +124,8 @@ stockMovementSchema.index({ orgId: 1, createdAt: -1 });
 stockMovementSchema.index({ orgId: 1, productId: 1, createdAt: -1 });
 stockMovementSchema.index({ orgId: 1, warehouseId: 1, createdAt: -1 });
 stockMovementSchema.index({ orgId: 1, warehouseId: 1, productId: 1, createdAt: -1 });
+stockMovementSchema.index({ orgId: 1, productId: 1, type: 1, createdAt: 1 });
+stockMovementSchema.index({ orgId: 1, warehouseId: 1, productId: 1, type: 1, createdAt: 1 });
 
 export const InventoryBalance = mongoose.model('InventoryBalance', inventoryBalanceSchema);
 export const StockMovement = mongoose.model('StockMovement', stockMovementSchema);

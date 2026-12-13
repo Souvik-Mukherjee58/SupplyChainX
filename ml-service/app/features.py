@@ -1,5 +1,7 @@
 """Pure causal feature engineering utilities for demand forecasting."""
 
+from datetime import date
+
 import numpy as np
 import numpy.typing as npt
 import pandas as pd
@@ -210,7 +212,7 @@ def generate_walk_forward_splits(
 
 
 def build_single_step_weekly_features(
-    target_week_start: pd.Timestamp,
+    target_week_start: date | pd.Timestamp,
     weekly_history: list[float],
 ) -> dict[str, float]:
     """Build one causal feature row for inference given trailing weekly demand values."""
