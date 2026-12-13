@@ -16,6 +16,8 @@ export default {
     fileName: 'reports/mutation/mutation.json',
   },
   coverageAnalysis: 'perTest',
+  incremental: true,
+  incrementalFile: 'reports/mutation/stryker-incremental.json',
   thresholds: {
     high: 85,
     low: 80,

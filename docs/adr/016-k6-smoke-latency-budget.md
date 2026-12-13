@@ -22,8 +22,8 @@ Across all 3 runs (`6,825` steady requests, `7,984` checks passing `100%`), medi
 
 ## Decision
 
-1. Keep the excluded `15s` warm-up stage + pinned `5 VUs / 1m` steady stage in [smoke.js](file:///a:/SupplyChainX/loadtests/smoke.js).
-2. Enforce strict `p(95) < 235ms` (`<= 2x` measured baseline) when `K6_SMOKE_MODE=strict` (on `push` to `main` in [.github/workflows/ci.yml](file:///a:/SupplyChainX/.github/workflows/ci.yml)).
+1. Keep the excluded `15s` warm-up stage + pinned `5 VUs / 1m` steady stage in [smoke.js](../../loadtests/smoke.js).
+2. Enforce strict `p(95) < 235ms` (`<= 2x` measured baseline) when `K6_SMOKE_MODE=strict` (on `push` / `workflow_dispatch` to `main` in [.github/workflows/ci.yml](../../.github/workflows/ci.yml)).
 3. On shared-runner pull requests and feature-branch smoke checks (`K6_SMOKE_MODE=pr`), enforce zero-error reliability (`http_req_failed{phase:steady} < 1%`, `supplychainx_errors < 1%`) plus a tail ceiling of `http_req_duration{phase:steady} p(99) < 1500ms`.
 
 ## Consequences

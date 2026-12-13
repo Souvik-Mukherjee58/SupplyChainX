@@ -5,6 +5,7 @@ on:
     branches: [main, 'build/**', 'src/**']
   pull_request:
     branches: [main, 'build/**', 'src/**']
+  workflow_dispatch:
 
 jobs:
   lint-typecheck-audit:
@@ -23,6 +24,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run layer-check
       - run: npm run circular-check
+      - run: npm run docs:check
       - name: Enforce max 300 lines on production source files
         run: |
           node -e "
@@ -124,6 +126,12 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm --prefix backend ci
+      - uses: actions/cache@v4
+        with:
+          path: backend/reports/mutation/stryker-incremental.json
+          key: stryker-backend-${{ hashFiles('backend/src/**', 'backend/tests/**', 'backend/stryker.config.mjs') }}
+          restore-keys: |
+            stryker-backend-
       - run: npm --prefix backend run test:mutation
 
   ml-mutation:
@@ -278,7 +286,7 @@ jobs:
       - name: Run k6 smoke suite (strict p95 on main push; error-rate + p99 budget on PR/feature runners)
         run: |
           NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
-          SMOKE_MODE="${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'strict' || 'pr' }}"
+          SMOKE_MODE="${{ ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main') && 'strict' || 'pr' }}"
           docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
       - name: Tear down compose stack
         if: always()
