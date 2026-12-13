@@ -124,16 +124,23 @@ function ProcurementPoActionLayer({ ctrl }) {
         suppliers={ctrl.suppliers}
         onIssuePo={() => {
           if (!ctrl.poModalReq) return;
-          ctrl.muts.reqActionMut.mutate({
-            id: ctrl.poModalReq._id,
-            action: 'convert-to-po',
-            body: {
-              version: ctrl.poModalReq.version,
-              supplierId: ctrl.poSupplierId,
-              expectedDeliveryDate: new Date(ctrl.poExpectedDate).toISOString(),
-            },
-          });
-          ctrl.setTab('purchase-orders');
+          void ctrl.muts.reqActionMut
+            .mutateAsync({
+              id: ctrl.poModalReq._id,
+              action: 'convert-to-po',
+              body: {
+                version: ctrl.poModalReq.version,
+                supplierId: ctrl.poSupplierId,
+                expectedDeliveryDate: new Date(ctrl.poExpectedDate).toISOString(),
+              },
+            })
+            .then(
+              () => {
+                ctrl.setPage(1);
+                ctrl.setTab('purchase-orders');
+              },
+              () => {}
+            );
         }}
       />
       <ReceiveGoodsModal

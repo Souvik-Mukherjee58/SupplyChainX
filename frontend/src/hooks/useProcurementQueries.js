@@ -69,11 +69,12 @@ export function useProcurementQueries({ tab, page }) {
  */
 export function useProcurementMutations(handlers) {
   const queryClient = useQueryClient();
-  const invalidateAll = () => {
-    queryClient.invalidateQueries({ queryKey: ['procurement'] });
-    queryClient.invalidateQueries({ queryKey: ['inventory'] });
-    queryClient.invalidateQueries({ queryKey: ['dashboard'] });
-  };
+  const invalidateAll = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['procurement'] }),
+      queryClient.invalidateQueries({ queryKey: ['inventory'] }),
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+    ]);
 
   const createReqMut = useMutation({
     mutationFn: (/** @type {Record<string, unknown>} */ body) =>
@@ -93,8 +94,8 @@ export function useProcurementMutations(handlers) {
         method: 'POST',
         body: args.body,
       }),
-    onSuccess: () => {
-      invalidateAll();
+    onSuccess: async () => {
+      await invalidateAll();
       handlers.onReqActionSuccess?.();
     },
     onError: (/** @type {Error} */ err) => handlers.onError?.(err),
@@ -108,8 +109,8 @@ export function useProcurementMutations(handlers) {
         method: 'POST',
         body: args.body,
       }),
-    onSuccess: () => {
-      invalidateAll();
+    onSuccess: async () => {
+      await invalidateAll();
       handlers.onPoActionSuccess?.();
     },
     onError: (/** @type {Error} */ err) => handlers.onError?.(err),
