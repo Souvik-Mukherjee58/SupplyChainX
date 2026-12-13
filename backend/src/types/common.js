@@ -45,6 +45,13 @@
  */
 
 /**
+ * @typedef {object} CursorPageMeta
+ * @property {number} limit
+ * @property {boolean} hasMore
+ * @property {string | null} nextCursor
+ */
+
+/**
  * @typedef {object} ApiResponseMeta
  * @property {string | null} requestId
  * @property {number} [page]

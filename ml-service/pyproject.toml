@@ -22,3 +22,13 @@ strict = true
 files = ["app"]
 explicit_package_bases = true
 mypy_path = "."
+
+[tool.mutmut]
+source_paths = ["app", "scripts"]
+only_mutate = ["app/features.py", "scripts/forecast_metrics.py"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_drift_and_retrain.py",
+    "tests/test_features_leakage.py",
+    "tests/test_hypothesis_properties.py",
+    "tests/test_promotion_and_intervals.py",
+]
