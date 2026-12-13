@@ -64,7 +64,10 @@ export function setupBenchmarkData() {
   };
 }
 
-export function runWorkloadIteration(data, { includeLogin = false, includeForecast = true } = {}) {
+export function runWorkloadIteration(
+  data,
+  { includeLogin = false, includeForecast = true, recordMetrics = true } = {}
+) {
   let token = data.token;
   if (includeLogin) {
     const loginRes = http.post(
@@ -72,9 +75,11 @@ export function runWorkloadIteration(data, { includeLogin = false, includeForeca
       JSON.stringify({ email: BENCH_EMAIL, password: BENCH_PASSWORD }),
       jsonHeaders(null)
     );
-    trendLogin.add(loginRes.timings.duration);
     const loginOk = check(loginRes, { 'login ok': (r) => r.status === 200 });
-    errorRate.add(!loginOk);
+    if (recordMetrics) {
+      trendLogin.add(loginRes.timings.duration);
+      errorRate.add(!loginOk);
+    }
     if (loginOk) token = loginRes.json('data.accessToken');
   }
 
@@ -82,17 +87,20 @@ export function runWorkloadIteration(data, { includeLogin = false, includeForeca
   const supId = data.supplierIds[(__VU + __ITER) % data.supplierIds.length];
   const prodId = data.safeProductIds[(__VU + __ITER) % data.safeProductIds.length];
 
-  // 1. Inventory balances paginated read
   const invRes = http.get(`${BASE_URL}/inventory/balances?page=1&limit=20`, jsonHeaders(token));
-  trendInventoryList.add(invRes.timings.duration);
-  errorRate.add(!check(invRes, { 'inventory list 200': (r) => r.status === 200 }));
+  const invOk = check(invRes, { 'inventory list 200': (r) => r.status === 200 });
+  if (recordMetrics) {
+    trendInventoryList.add(invRes.timings.duration);
+    errorRate.add(!invOk);
+  }
 
-  // 2. Dashboard summary aggregation
   const dashRes = http.get(`${BASE_URL}/dashboard/summary`, jsonHeaders(token));
-  trendDashboard.add(dashRes.timings.duration);
-  errorRate.add(!check(dashRes, { 'dashboard 200': (r) => r.status === 200 }));
+  const dashOk = check(dashRes, { 'dashboard 200': (r) => r.status === 200 });
+  if (recordMetrics) {
+    trendDashboard.add(dashRes.timings.duration);
+    errorRate.add(!dashOk);
+  }
 
-  // 3. Stock movement transactional receipt write (every 2nd iter)
   if (__ITER % 2 === 0) {
     const movRes = http.post(
       `${BASE_URL}/inventory/movements`,
@@ -106,11 +114,13 @@ export function runWorkloadIteration(data, { includeLogin = false, includeForeca
       }),
       jsonHeaders(token, { 'Idempotency-Key': `k6-mov-${__VU}-${__ITER}-${Date.now()}` })
     );
-    trendStockMovement.add(movRes.timings.duration);
-    errorRate.add(!check(movRes, { 'movement 201': (r) => r.status === 201 }));
+    const movOk = check(movRes, { 'movement 201': (r) => r.status === 201 });
+    if (recordMetrics) {
+      trendStockMovement.add(movRes.timings.duration);
+      errorRate.add(!movOk);
+    }
   }
 
-  // 4. Requisition draft create (every 3rd iter)
   if (__ITER % 3 === 0) {
     const reqRes = http.post(
       `${BASE_URL}/procurement/requisitions`,
@@ -122,19 +132,24 @@ export function runWorkloadIteration(data, { includeLogin = false, includeForeca
       }),
       jsonHeaders(token, { 'Idempotency-Key': `k6-req-${__VU}-${__ITER}-${Date.now()}` })
     );
-    trendRequisitionCreate.add(reqRes.timings.duration);
-    errorRate.add(!check(reqRes, { 'requisition 201': (r) => r.status === 201 }));
+    const reqOk = check(reqRes, { 'requisition 201': (r) => r.status === 201 });
+    if (recordMetrics) {
+      trendRequisitionCreate.add(reqRes.timings.duration);
+      errorRate.add(!reqOk);
+    }
   }
 
-  // 5. Forecast demand RPC -> FastAPI ML service (every 4th iter)
   if (includeForecast && __ITER % 4 === 0) {
     const fcRes = http.post(
       `${BASE_URL}/forecast/demand`,
       JSON.stringify({ productId: prodId, warehouseId: whId, horizonDays: 14 }),
       jsonHeaders(token)
     );
-    trendForecast.add(fcRes.timings.duration);
-    errorRate.add(!check(fcRes, { 'forecast 200': (r) => r.status === 200 }));
+    const fcOk = check(fcRes, { 'forecast 200': (r) => r.status === 200 });
+    if (recordMetrics) {
+      trendForecast.add(fcRes.timings.duration);
+      errorRate.add(!fcOk);
+    }
   }
 
   sleep(0.1);
