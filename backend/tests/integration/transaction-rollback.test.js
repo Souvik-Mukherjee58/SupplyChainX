@@ -67,16 +67,13 @@ describe('transaction rollback on a forced mid-write failure', () => {
     const auditBefore = await AuditLog.countDocuments();
     failNextAuditWrite();
 
-    const res = await request(app)
-      .post('/api/v1/inventory/movements')
-      .set(auth)
-      .send({
-        type: 'receipt',
-        productId: product,
-        warehouseId: wh1,
-        quantity: 40,
-        unitCostPaise: 1000,
-      });
+    const res = await request(app).post('/api/v1/inventory/movements').set(auth).send({
+      type: 'receipt',
+      productId: product,
+      warehouseId: wh1,
+      quantity: 40,
+      unitCostPaise: 1000,
+    });
 
     expect(res.status).toBe(500);
     expect(res.body.error.code).toBe('INTERNAL_ERROR');
@@ -88,16 +85,13 @@ describe('transaction rollback on a forced mid-write failure', () => {
 
   it('transfer: source and destination balances keep their committed values', async () => {
     const { app, auth, wh1, wh2, product } = await setup('xfer');
-    const seeded = await request(app)
-      .post('/api/v1/inventory/movements')
-      .set(auth)
-      .send({
-        type: 'receipt',
-        productId: product,
-        warehouseId: wh1,
-        quantity: 100,
-        unitCostPaise: 1000,
-      });
+    const seeded = await request(app).post('/api/v1/inventory/movements').set(auth).send({
+      type: 'receipt',
+      productId: product,
+      warehouseId: wh1,
+      quantity: 100,
+      unitCostPaise: 1000,
+    });
     expect(seeded.status).toBe(201);
     const movementsBefore = await StockMovement.countDocuments({ productId: product });
     failNextAuditWrite();
