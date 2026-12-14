@@ -1,3 +1,4 @@
+// Purpose: Maps queue job names to workflow handlers and derives each job's idempotency key.
 // @ts-check
 import { publishOrgNotification } from '../realtime/socket.js';
 import { processAnomalyCheck } from '../workflows/anomalyWorkflow.js';

@@ -1,3 +1,4 @@
+// Purpose: Auth API calls (login, register, invite, logout, me) isolated from the generic client.
 // @ts-check
 import { apiRequest } from './client.js';
 

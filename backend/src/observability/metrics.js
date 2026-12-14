@@ -1,3 +1,4 @@
+// Purpose: Prometheus metrics registry and HTTP middleware; internal-only so metrics never leak publicly.
 // @ts-check
 import client from 'prom-client';
 import mongoose from 'mongoose';

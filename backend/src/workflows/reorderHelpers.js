@@ -1,3 +1,4 @@
+// Purpose: Reorder maths: supplier ranking, forecast-backed demand and suggested quantity, kept pure for testing.
 // @ts-check
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';

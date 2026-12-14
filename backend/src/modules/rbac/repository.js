@@ -1,3 +1,4 @@
+// Purpose: Persistence for rbac; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Invite } from './model.js';

@@ -1,3 +1,4 @@
+// Purpose: Stock-movement form fields whose visibility depends on movement type.
 // @ts-check
 
 /** @typedef {import('../schemas/index.js').MovementFormInput} MovementFormInput */

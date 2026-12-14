@@ -1,3 +1,4 @@
+// Purpose: Goods-receipt transaction: PO status, stock receipts and outbox events succeed or fail together.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';

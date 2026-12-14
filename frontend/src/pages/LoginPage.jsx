@@ -1,3 +1,4 @@
+// Purpose: Sign-in form; redirects to the requested page after authentication.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

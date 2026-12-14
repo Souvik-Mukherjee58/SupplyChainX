@@ -1,3 +1,4 @@
+// Purpose: Shipment side effects (delay notifications, delivery metrics) kept out of the transactional core.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { anomalyRepository } from '../anomalies/repository.js';

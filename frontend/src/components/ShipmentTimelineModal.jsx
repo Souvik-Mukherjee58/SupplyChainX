@@ -1,3 +1,4 @@
+// Purpose: Shipment tracking timeline and ML delay prediction panel.
 // @ts-check
 import { formatDate } from '../utils/formatters.js';
 import { Modal } from './Modal.jsx';

@@ -1,3 +1,4 @@
+// Purpose: The only reader of process.env: validates configuration once at startup so bad config fails fast.
 // @ts-check
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';

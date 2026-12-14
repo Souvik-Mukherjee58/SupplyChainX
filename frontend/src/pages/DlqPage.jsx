@@ -1,3 +1,4 @@
+// Purpose: Dead-letter queue admin: inspect failed jobs and replay them.
 // @ts-check
 import { useState } from 'react';
 import { DataTable } from '../components/DataTable.jsx';

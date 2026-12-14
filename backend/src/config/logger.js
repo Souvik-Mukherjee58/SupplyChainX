@@ -1,3 +1,4 @@
+// Purpose: Pino logger factory with redaction so secrets never reach log sinks.
 // @ts-check
 import pino from 'pino';
 

@@ -1,3 +1,4 @@
+// Purpose: Token issuing and refresh-rotation helpers shared by register, login, refresh and invite acceptance.
 // @ts-check
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';

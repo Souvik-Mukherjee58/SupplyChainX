@@ -1,3 +1,4 @@
+// Purpose: API process entry point: load config, connect dependencies, start HTTP, and shut down gracefully.
 // @ts-check
 import http from 'node:http';
 import { loadRuntimeConfig } from './config/env.js';

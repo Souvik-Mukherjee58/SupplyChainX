@@ -1,3 +1,4 @@
+// Purpose: Per-route error boundary so one failing page shows a recoverable error, not a blank app.
 // @ts-check
 import { Component } from 'react';
 import { ErrorState } from './StateViews.jsx';

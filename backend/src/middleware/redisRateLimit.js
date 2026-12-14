@@ -1,3 +1,4 @@
+// Purpose: Per-user rate limiting backed by Redis so limits hold across API replicas.
 // @ts-check
 import { RateLimiterMemory, RateLimiterRedis } from 'rate-limiter-flexible';
 import { AppError } from '../utils/envelope.js';

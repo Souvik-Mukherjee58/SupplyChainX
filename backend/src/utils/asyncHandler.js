@@ -1,3 +1,4 @@
+// Purpose: Forwards async handler rejections to the error middleware (Express 4 does not).
 // @ts-check
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */

@@ -1,3 +1,4 @@
+// Purpose: Validates and applies received quantities per PO line so over-receipt is rejected before stock moves.
 // @ts-check
 import { Money } from '../../domain/money.js';
 import { Quantity } from '../../domain/quantity.js';

@@ -1,3 +1,4 @@
+// Purpose: Builds org-scoped Mongo filters so no query can forget the tenant boundary.
 // @ts-check
 import { ValidationError } from './errors.js';
 

@@ -1,3 +1,4 @@
+// Purpose: Persistence for products; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { Product } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';

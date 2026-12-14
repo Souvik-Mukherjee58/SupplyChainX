@@ -1,3 +1,4 @@
+// Purpose: Applies receipt/issue/transfer deltas through Money and Quantity so valuation rounding is defined once.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { Money } from '../../domain/money.js';

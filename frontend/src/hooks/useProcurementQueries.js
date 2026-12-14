@@ -1,3 +1,4 @@
+// Purpose: React Query hooks for requisitions and purchase orders and their transitions.
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';

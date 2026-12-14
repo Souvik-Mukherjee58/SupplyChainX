@@ -1,3 +1,4 @@
+// Purpose: Anomaly-check workflow: score a movement, persist the anomaly and notify, idempotently per event.
 // @ts-check
 import mongoose from 'mongoose';
 import { anomalyRepository } from '../modules/anomalies/repository.js';

@@ -1,3 +1,4 @@
+// Purpose: Invitation acceptance: sets a password and starts a session from an invite token.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

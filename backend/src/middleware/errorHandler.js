@@ -1,3 +1,4 @@
+// Purpose: Last-resort error boundary: maps every thrown error to the catalogued envelope and hides internals in 5xx.
 // @ts-check
 import { ZodError } from 'zod';
 import { AppError, sendError } from '../utils/envelope.js';

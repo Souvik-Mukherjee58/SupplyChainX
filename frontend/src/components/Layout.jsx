@@ -1,3 +1,4 @@
+// Purpose: App shell (navigation filtered by permission, theme, notifications) around routed pages.
 // @ts-check
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth, useTheme } from '../context/hooks.js';

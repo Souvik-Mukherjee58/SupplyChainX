@@ -1,3 +1,4 @@
+// Purpose: Idempotent job execution and dead-lettering so retries never repeat a committed side effect.
 // @ts-check
 import { withTransaction } from '../utils/transactions.js';
 import { queueRepository } from './repository.js';

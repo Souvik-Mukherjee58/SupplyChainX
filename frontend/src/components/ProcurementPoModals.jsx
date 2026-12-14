@@ -1,3 +1,4 @@
+// Purpose: Convert-to-PO and receive-goods dialogs for the purchase-order flow.
 // @ts-check
 import { Modal } from './Modal.jsx';
 

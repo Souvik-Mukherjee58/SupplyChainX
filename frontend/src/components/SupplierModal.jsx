@@ -1,3 +1,4 @@
+// Purpose: Create/edit supplier dialog bound to the shared supplier schema.
 // @ts-check
 import { Modal } from './Modal.jsx';
 

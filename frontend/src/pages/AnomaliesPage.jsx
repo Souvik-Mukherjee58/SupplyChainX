@@ -1,3 +1,4 @@
+// Purpose: Inventory anomaly list with filters and acknowledgement.
 // @ts-check
 import { useState } from 'react';
 import { DataTable } from '../components/DataTable.jsx';

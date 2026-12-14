@@ -1,3 +1,4 @@
+// Purpose: Builds the Express app from injected dependencies so tests, the API server and e2e harness share one wiring.
 // @ts-check
 import express from 'express';
 import helmet from 'helmet';

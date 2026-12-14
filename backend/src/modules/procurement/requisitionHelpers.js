@@ -1,3 +1,4 @@
+// Purpose: Resolves requisition references and line totals so the service only orchestrates.
 // @ts-check
 import crypto from 'node:crypto';
 import { Money } from '../../domain/money.js';

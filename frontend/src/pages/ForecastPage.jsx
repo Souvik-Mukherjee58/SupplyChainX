@@ -1,3 +1,4 @@
+// Purpose: Demand forecast lookup by product and warehouse.
 // @ts-check
 import { useState } from 'react';
 import { ForecastResultSection } from '../components/ForecastResultSection.jsx';

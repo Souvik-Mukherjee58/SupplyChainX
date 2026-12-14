@@ -1,3 +1,4 @@
+// Purpose: Context objects and accessor hooks, separated so providers stay fast-refresh friendly.
 // @ts-check
 import { createContext, useContext } from 'react';
 

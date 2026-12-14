@@ -1,3 +1,4 @@
+// Purpose: HTTP adapter for notifications: reads validated input and the actor, calls the service, and shapes the envelope so services stay free of Express.
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { sendSuccess } from '../../utils/envelope.js';

@@ -1,3 +1,4 @@
+// Purpose: JSDoc entity shapes returned by repositories, kept apart from Mongoose documents.
 // @ts-check
 
 /** @typedef {import('./common.js').IdLike} IdLike */

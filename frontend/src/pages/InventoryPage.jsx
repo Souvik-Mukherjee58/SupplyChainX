@@ -1,3 +1,4 @@
+// Purpose: Inventory balances and movement history, with movement recording for permitted roles.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

@@ -1,3 +1,4 @@
+// Purpose: Assigns or propagates X-Request-Id so logs, audit rows and ML calls can be correlated.
 // @ts-check
 import crypto from 'node:crypto';
 

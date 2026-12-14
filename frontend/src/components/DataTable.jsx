@@ -1,3 +1,4 @@
+// Purpose: Generic accessible table with empty state so list pages share one rendering path.
 // @ts-check
 
 /** @typedef {import('../types/api.js').PaginationMeta} PaginationMeta */

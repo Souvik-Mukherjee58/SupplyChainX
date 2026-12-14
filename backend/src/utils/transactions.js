@@ -1,3 +1,4 @@
+// Purpose: Runs a callback in a Mongo transaction (with driver retries) so multi-collection writes are atomic.
 // @ts-check
 import mongoose from 'mongoose';
 

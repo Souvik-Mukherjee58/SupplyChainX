@@ -1,3 +1,4 @@
+// Purpose: One success/error response envelope and actor extraction so every endpoint answers in the same shape.
 // @ts-check
 import { AppError } from './errors.js';
 

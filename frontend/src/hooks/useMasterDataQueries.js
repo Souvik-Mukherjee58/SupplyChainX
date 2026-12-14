@@ -1,3 +1,4 @@
+// Purpose: React Query hooks for warehouses, products and suppliers lists and mutations.
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest, apiUploadFile } from '../api/client.js';

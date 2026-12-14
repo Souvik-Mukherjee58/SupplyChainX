@@ -1,3 +1,4 @@
+// Purpose: Business rules for audit; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { auditRepository } from './repository.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';

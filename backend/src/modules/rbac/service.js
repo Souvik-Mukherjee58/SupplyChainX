@@ -1,3 +1,4 @@
+// Purpose: Business rules for rbac; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import crypto from 'node:crypto';
 import { AppError } from '../../utils/envelope.js';

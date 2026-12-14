@@ -1,3 +1,4 @@
+// Purpose: JSDoc shapes for API envelopes and entities used by hooks and pages.
 // @ts-check
 
 /**

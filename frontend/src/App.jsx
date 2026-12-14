@@ -1,3 +1,4 @@
+// Purpose: Route table with auth and permission guards so pages never render for a user who cannot use them.
 // @ts-check
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';

@@ -1,3 +1,4 @@
+// Purpose: Persistence for outbox, processed-job and dead-letter records.
 // @ts-check
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
 import { scopedOrgFilter } from '../utils/tenantScope.js';

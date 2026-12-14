@@ -1,3 +1,4 @@
+// Purpose: Defensive parsers for outbox payloads so a malformed event fails loudly instead of acting on defaults.
 // @ts-check
 
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */

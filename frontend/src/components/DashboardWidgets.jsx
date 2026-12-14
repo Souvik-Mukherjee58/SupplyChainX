@@ -1,3 +1,4 @@
+// Purpose: Dashboard filter bar, KPI rows and spend chart, split out so the page only composes data.
 // @ts-check
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatPaise } from '../utils/formatters.js';

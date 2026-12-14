@@ -1,3 +1,4 @@
+// Purpose: fetch with timeout and the ML readiness probe so a slow ML service cannot hang requests.
 // @ts-check
 /**
  * Performs an outbound HTTP call with a hard timeout and optional X-Request-Id propagation.

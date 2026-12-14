@@ -1,3 +1,4 @@
+// Purpose: Browser entry point: mounts providers (query client, theme, auth, router) around the app.
 // @ts-check
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

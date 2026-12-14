@@ -1,3 +1,4 @@
+// Purpose: Carrier abstraction so tracking logic is independent of the (simulated) carrier implementation.
 // @ts-check
 import crypto from 'node:crypto';
 

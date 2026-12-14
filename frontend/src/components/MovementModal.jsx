@@ -1,3 +1,4 @@
+// Purpose: Record-movement dialog: form state, validation and submit for inventory changes.
 // @ts-check
 import { Modal } from './Modal.jsx';
 import { MovementQuantityAndDestFields, MovementSourceFields } from './MovementFormFields.jsx';

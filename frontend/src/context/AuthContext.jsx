@@ -1,3 +1,4 @@
+// Purpose: Auth session provider: bootstraps from the refresh cookie and exposes user, permissions and logout.
 // @ts-check
 import { useCallback, useEffect, useState } from 'react';
 import {

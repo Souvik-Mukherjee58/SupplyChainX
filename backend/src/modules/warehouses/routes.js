@@ -1,3 +1,4 @@
+// Purpose: Express routes for warehouses: authenticate, check permission, validate, then delegate to the controller.
 // @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';

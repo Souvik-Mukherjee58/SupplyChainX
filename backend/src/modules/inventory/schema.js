@@ -1,3 +1,4 @@
+// Purpose: Zod request schemas for inventory; the single source of input validation at the HTTP boundary.
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';

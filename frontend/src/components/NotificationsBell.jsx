@@ -1,3 +1,4 @@
+// Purpose: Live notification menu fed by the socket feed, with unread count and mark-as-read.
 // @ts-check
 import { useState } from 'react';
 import { useAuth } from '../context/hooks.js';

@@ -1,3 +1,4 @@
+// Purpose: Persistence for inventory; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import mongoose from 'mongoose';
 import { InventoryBalance, StockMovement } from './model.js';

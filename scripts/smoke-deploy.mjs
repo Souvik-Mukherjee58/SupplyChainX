@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Purpose: Post-deploy smoke test hitting health and auth endpoints against a live base URL.
 /**
  * Post-deploy smoke verification script for SupplyChainX AI.
  * Usage: BASE_URL=https://api.example.com node scripts/smoke-deploy.mjs

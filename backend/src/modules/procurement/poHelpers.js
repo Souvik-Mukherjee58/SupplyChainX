@@ -1,3 +1,4 @@
+// Purpose: Converts an approved requisition into a purchase order inside the caller's transaction.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';

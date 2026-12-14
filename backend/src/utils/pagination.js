@@ -1,3 +1,4 @@
+// Purpose: Offset and cursor pagination schemas and helpers so every list endpoint pages the same way.
 // @ts-check
 import { z } from 'zod';
 import { AppError } from './envelope.js';

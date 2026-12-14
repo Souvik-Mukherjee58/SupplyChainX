@@ -1,3 +1,4 @@
+// Purpose: Structured access logging tied to the request id, with health/metrics noise excluded.
 // @ts-check
 import { pinoHttp } from 'pino-http';
 

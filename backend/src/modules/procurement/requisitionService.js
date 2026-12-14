@@ -1,3 +1,4 @@
+// Purpose: Requisition lifecycle (draft, submit, approve, reject) with separation-of-duties checks.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';

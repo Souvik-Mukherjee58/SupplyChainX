@@ -1,3 +1,4 @@
+// Purpose: Mongo connection lifecycle and readiness probe, kept separate so health checks never import models.
 // @ts-check
 import mongoose from 'mongoose';
 

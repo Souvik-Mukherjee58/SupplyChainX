@@ -1,3 +1,4 @@
+// Purpose: Express routes for auth: authenticate, check permission, validate, then delegate to the controller.
 // @ts-check
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';

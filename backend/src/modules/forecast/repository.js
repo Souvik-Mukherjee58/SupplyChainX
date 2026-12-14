@@ -1,3 +1,4 @@
+// Purpose: Persistence for forecast; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import mongoose from 'mongoose';
 import { DateRange } from '../../domain/dateRange.js';

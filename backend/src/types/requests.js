@@ -1,3 +1,4 @@
+// Purpose: JSDoc request types inferred from Zod schemas so controllers and services share input shapes.
 // @ts-check
 
 /** @typedef {import('zod').infer<typeof import('../modules/auth/schema.js').registerSchema>} RegisterInput */

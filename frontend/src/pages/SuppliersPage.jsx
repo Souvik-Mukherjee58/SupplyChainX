@@ -1,3 +1,4 @@
+// Purpose: Supplier list, CRUD and compliance document upload/download.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

@@ -1,3 +1,4 @@
+// Purpose: Builds ML delay-prediction inputs and calls the ML service with timeout and typed error mapping.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { fetchWithTimeout } from '../../utils/httpFetch.js';

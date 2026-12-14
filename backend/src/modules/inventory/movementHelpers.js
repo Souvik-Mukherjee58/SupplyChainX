@@ -1,3 +1,4 @@
+// Purpose: Runs a stock movement inside one transaction: balance, ledger row, audit and outbox events commit together.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { queueRepository } from '../../queues/repository.js';

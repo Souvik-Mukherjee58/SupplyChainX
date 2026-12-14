@@ -1,3 +1,4 @@
+// Purpose: Client-side copy of the role/permission matrix, used only to hide UI the server would reject.
 // @ts-check
 
 /** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */

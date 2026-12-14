@@ -1,3 +1,4 @@
+// Purpose: Delivery-delay prediction use case: calls ML, logs the prediction, and audits it for later accuracy checks.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';

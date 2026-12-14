@@ -1,3 +1,4 @@
+// Purpose: Create-shipment dialog tied to an open purchase order.
 // @ts-check
 import { Modal } from './Modal.jsx';
 

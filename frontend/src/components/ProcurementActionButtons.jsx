@@ -1,3 +1,4 @@
+// Purpose: Requisition/PO action buttons shown only for legal transitions and permitted roles.
 // @ts-check
 
 /** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */

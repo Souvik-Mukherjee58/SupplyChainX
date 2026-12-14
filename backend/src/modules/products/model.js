@@ -1,3 +1,4 @@
+// Purpose: Mongoose schema and indexes for products; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
 

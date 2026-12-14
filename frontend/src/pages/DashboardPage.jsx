@@ -1,3 +1,4 @@
+// Purpose: Operational dashboard: KPIs, spend trend and analytics export.
 // @ts-check
 import { useState } from 'react';
 import { Link } from 'react-router-dom';

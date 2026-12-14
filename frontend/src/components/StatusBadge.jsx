@@ -1,3 +1,4 @@
+// Purpose: Maps domain statuses to consistent badge colours.
 // @ts-check
 
 /** @type {Record<string, string>} */

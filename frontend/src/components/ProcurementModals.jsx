@@ -1,3 +1,4 @@
+// Purpose: Create-requisition dialog with dynamic line items.
 // @ts-check
 import { Modal } from './Modal.jsx';
 

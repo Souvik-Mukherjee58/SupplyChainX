@@ -1,3 +1,4 @@
+// Purpose: Supplier document upload: size limit, magic-byte sniffing and safe storage paths against spoofed files.
 // @ts-check
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';

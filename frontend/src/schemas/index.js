@@ -1,3 +1,4 @@
+// Purpose: Zod form schemas so forms validate before submit with the same rules as the API.
 // @ts-check
 import { z } from 'zod';
 import { ROLES } from '../permissions/rbac.js';

@@ -1,3 +1,4 @@
+// Purpose: JSDoc shapes for operations data (anomalies, dead letters, forecasts).
 // @ts-check
 
 /**

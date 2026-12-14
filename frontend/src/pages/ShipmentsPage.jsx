@@ -1,3 +1,4 @@
+// Purpose: Shipment list, creation, tracking sync and delay prediction.
 // @ts-check
 import { useState } from 'react';
 import { DataTable } from '../components/DataTable.jsx';

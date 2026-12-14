@@ -1,3 +1,4 @@
+// Purpose: Business rules for inventory; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
 import { withTransaction } from '../../utils/transactions.js';

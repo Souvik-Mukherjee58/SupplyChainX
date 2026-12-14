@@ -1,3 +1,4 @@
+// Purpose: Shipment create and tracking-sync writes that must commit atomically with audit and outbox rows.
 // @ts-check
 import crypto from 'node:crypto';
 import { AppError } from '../../utils/envelope.js';

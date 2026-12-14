@@ -1,3 +1,4 @@
+// Purpose: Column definitions for requisition and PO tables, kept declarative and testable.
 // @ts-check
 import { formatDate, formatPaise } from '../utils/formatters.js';
 import { PoActionButtons, RequisitionActionButtons } from './ProcurementActionButtons.jsx';

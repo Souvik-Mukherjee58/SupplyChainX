@@ -1,3 +1,4 @@
+// Purpose: Writes the auto-reorder draft requisition and its notification in the workflow transaction.
 // @ts-check
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';

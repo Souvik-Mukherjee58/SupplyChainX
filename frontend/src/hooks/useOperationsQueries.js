@@ -1,3 +1,4 @@
+// Purpose: React Query hooks for anomalies, dead letters and forecasts.
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';

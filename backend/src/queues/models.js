@@ -1,3 +1,4 @@
+// Purpose: Outbox, processed-job and dead-letter collections that make background work exactly-once and replayable.
 // @ts-check
 import mongoose from 'mongoose';
 

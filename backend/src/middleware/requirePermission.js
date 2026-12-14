@@ -1,3 +1,4 @@
+// Purpose: RBAC gate: rejects requests whose role lacks the resource/action pair before any handler runs.
 // @ts-check
 import { AppError } from '../utils/envelope.js';
 import { hasPermission } from '../modules/rbac/schema.js';

@@ -1,3 +1,4 @@
+// Purpose: Low-stock workflow: decide whether to reorder and create one draft requisition per event.
 // @ts-check
 import { computeLineTotalPaise } from '../utils/money.js';
 import { productRepository } from '../modules/products/repository.js';

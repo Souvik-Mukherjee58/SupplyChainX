@@ -1,3 +1,4 @@
+// Purpose: Business rules for analytics; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { analyticsRepository } from './repository.js';
 

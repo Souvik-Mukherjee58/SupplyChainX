@@ -1,3 +1,4 @@
+// Purpose: Organisation sign-up: creates the org and its owner account.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

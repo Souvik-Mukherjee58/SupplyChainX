@@ -1,3 +1,4 @@
+// Purpose: Runs outbox events inline (tests, single-process mode) through the same handlers the worker uses.
 // @ts-check
 import { executeIdempotently } from '../queues/processor.js';
 import { queueRepository } from '../queues/repository.js';

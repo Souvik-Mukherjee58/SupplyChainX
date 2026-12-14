@@ -1,3 +1,4 @@
+// Purpose: Worker process entry point: consumes queues and runs outbox workflows outside the request path.
 // @ts-check
 import { pathToFileURL } from 'node:url';
 import { Worker } from 'bullmq';

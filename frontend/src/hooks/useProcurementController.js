@@ -1,3 +1,4 @@
+// Purpose: Procurement page state (tabs, dialogs, selected rows) kept out of the page component.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

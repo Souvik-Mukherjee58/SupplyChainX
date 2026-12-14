@@ -1,3 +1,4 @@
+// Purpose: Business rules for notifications; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';

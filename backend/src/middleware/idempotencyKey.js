@@ -1,3 +1,4 @@
+// Purpose: Replays stored responses for repeated Idempotency-Key requests so client retries cannot double-write.
 // @ts-check
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';

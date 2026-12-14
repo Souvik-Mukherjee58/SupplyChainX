@@ -1,3 +1,4 @@
+// Purpose: BullMQ queue construction with shared retry/backoff options.
 // @ts-check
 import { Queue } from 'bullmq';
 import { parseRedisUrl } from '../config/redis.js';

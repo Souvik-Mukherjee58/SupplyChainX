@@ -1,3 +1,4 @@
+// Purpose: Display formatting for paise and dates so every page renders money and time the same way.
 // @ts-check
 
 /**

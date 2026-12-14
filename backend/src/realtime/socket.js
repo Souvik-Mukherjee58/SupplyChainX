@@ -1,3 +1,4 @@
+// Purpose: Socket.IO server with JWT handshake and Redis fan-out so notifications reach every API replica.
 // @ts-check
 import jwt from 'jsonwebtoken';
 import { Server as SocketIOServer } from 'socket.io';

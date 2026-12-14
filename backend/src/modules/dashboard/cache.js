@@ -1,3 +1,4 @@
+// Purpose: Best-effort Redis cache for dashboard summaries; failures degrade to a fresh query, never an error.
 // @ts-check
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */

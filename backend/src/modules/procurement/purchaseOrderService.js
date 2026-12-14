@@ -1,3 +1,4 @@
+// Purpose: Purchase-order use cases (list, get, cancel, receive) with state-machine checks and audit.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';

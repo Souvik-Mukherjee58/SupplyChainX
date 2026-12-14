@@ -1,3 +1,4 @@
+// Purpose: Create/edit product dialog bound to the shared product schema.
 // @ts-check
 import { formatPaise } from '../utils/formatters.js';
 import { Modal } from './Modal.jsx';

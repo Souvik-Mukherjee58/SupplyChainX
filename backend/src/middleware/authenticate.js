@@ -1,3 +1,4 @@
+// Purpose: Verifies the bearer token and builds a branded AuthUser so downstream code never trusts raw JWT claims.
 // @ts-check
 import jwt from 'jsonwebtoken';
 import { OrgId, UserId } from '../shared/ids.js';

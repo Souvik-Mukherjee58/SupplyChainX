@@ -1,3 +1,4 @@
+// Purpose: Shared procurement table section (loading, error, empty, rows) used by both tabs.
 // @ts-check
 import { DataTable } from './DataTable.jsx';
 import { EmptyState, ErrorState, LoadingState } from './StateViews.jsx';

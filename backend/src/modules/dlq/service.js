@@ -1,3 +1,4 @@
+// Purpose: Business rules for dlq; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';

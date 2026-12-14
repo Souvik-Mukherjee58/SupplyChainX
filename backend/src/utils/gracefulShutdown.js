@@ -1,3 +1,4 @@
+// Purpose: Drains HTTP, queues and connections on SIGTERM so deploys do not drop in-flight work.
 // @ts-check
 
 /** @typedef {import('../types/common.js').LoggerLike} LoggerLike */

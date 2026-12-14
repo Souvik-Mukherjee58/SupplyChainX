@@ -1,3 +1,4 @@
+// Purpose: Shared JSDoc types (actor, branded ids, config) so modules agree on shapes without runtime cost.
 // @ts-check
 
 /** @typedef {import('express').Request} ExpressRequest */

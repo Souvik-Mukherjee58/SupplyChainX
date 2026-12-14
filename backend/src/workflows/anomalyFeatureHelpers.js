@@ -1,3 +1,4 @@
+// Purpose: Builds anomaly-detection features from movement history and calls the ML anomaly endpoint.
 // @ts-check
 import crypto from 'node:crypto';
 import { fetchWithTimeout } from '../utils/httpFetch.js';

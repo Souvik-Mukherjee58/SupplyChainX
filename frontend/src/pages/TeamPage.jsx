@@ -1,3 +1,4 @@
+// Purpose: Team management: invite users and change roles (owner only).
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

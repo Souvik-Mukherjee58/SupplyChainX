@@ -1,3 +1,4 @@
+// Purpose: React Query hooks for balances, movements and recording a movement with cache invalidation.
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';

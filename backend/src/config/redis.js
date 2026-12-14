@@ -1,3 +1,4 @@
+// Purpose: Redis client factory and readiness probe; Redis is optional, so callers must tolerate a missing client.
 // @ts-check
 import { Redis } from 'ioredis';
 

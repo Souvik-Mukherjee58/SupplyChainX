@@ -1,3 +1,4 @@
+// Purpose: Product catalogue list and CRUD for permitted roles.
 // @ts-check
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';

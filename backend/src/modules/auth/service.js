@@ -1,3 +1,4 @@
+// Purpose: Business rules for auth; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import bcrypt from 'bcrypt';
 import { AppError } from '../../utils/envelope.js';

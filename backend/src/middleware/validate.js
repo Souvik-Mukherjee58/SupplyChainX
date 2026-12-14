@@ -1,3 +1,4 @@
+// Purpose: Parses params/query/body with Zod once and stores typed results so controllers never re-validate.
 // @ts-check
 import { AppError } from '../utils/envelope.js';
 

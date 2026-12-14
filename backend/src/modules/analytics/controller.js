@@ -1,3 +1,4 @@
+// Purpose: HTTP adapter for analytics: reads validated input and the actor, calls the service, and shapes the envelope so services stay free of Express.
 // @ts-check
 import { Readable } from 'node:stream';
 import { getValidated } from '../../middleware/validate.js';

@@ -1,3 +1,4 @@
+// Purpose: Persistence for procurement; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { GoodsReceipt, PurchaseOrder, Requisition } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';

@@ -1,3 +1,4 @@
+// Purpose: Augments Express Request and Locals with the auth user, validated input and injected dependencies.
 import type { RequestHandler } from 'express';
 import type { Server } from 'socket.io';
 import type { AuthUser, RedisClientLike, WorkflowQueueLike } from './common.js';

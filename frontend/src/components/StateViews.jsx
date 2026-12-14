@@ -1,3 +1,4 @@
+// Purpose: Shared loading, empty and error views so every page reports state the same way.
 // @ts-check
 
 /** @param {{ message?: string | undefined }} props */

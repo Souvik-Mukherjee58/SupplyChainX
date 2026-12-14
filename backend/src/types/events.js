@@ -1,3 +1,4 @@
+// Purpose: JSDoc shapes for outbox events and their payloads, shared by producers and the worker.
 // @ts-check
 
 /** @typedef {import('./common.js').IdLike} IdLike */

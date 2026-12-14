@@ -1,3 +1,4 @@
+// Purpose: Persistence for notifications; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Notification } from './model.js';

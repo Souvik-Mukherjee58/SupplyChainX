@@ -1,3 +1,4 @@
+// Purpose: JSDoc types for backend <-> ML service payloads, mirrored by shared/ml-contracts.schema.json.
 // @ts-check
 
 /**

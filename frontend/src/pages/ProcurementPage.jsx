@@ -1,3 +1,4 @@
+// Purpose: Requisitions and purchase orders in one workspace.
 // @ts-check
 import { ProcurementTableSection } from '../components/ProcurementHelpers.jsx';
 import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';

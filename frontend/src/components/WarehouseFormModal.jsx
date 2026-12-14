@@ -1,3 +1,4 @@
+// Purpose: Create/edit warehouse dialog bound to the shared warehouse schema.
 // @ts-check
 import { Modal } from './Modal.jsx';
 

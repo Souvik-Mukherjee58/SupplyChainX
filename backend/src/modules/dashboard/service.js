@@ -1,3 +1,4 @@
+// Purpose: Business rules for dashboard; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { dashboardRepository } from './repository.js';
 import { getCachedDashboardSummary, setCachedDashboardSummary } from './cache.js';

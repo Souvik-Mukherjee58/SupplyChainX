@@ -1,3 +1,4 @@
+// Purpose: Renders a demand forecast with intervals and explanations separately from the query form.
 // @ts-check
 import {
   Area,

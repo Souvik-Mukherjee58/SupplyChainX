@@ -1,3 +1,4 @@
+// Purpose: Socket-driven notification feed with catch-up on reconnect so no event is missed.
 // @ts-check
 /// <reference types="vite/client" />
 import { useEffect } from 'react';

@@ -1,3 +1,4 @@
+// Purpose: React Query hooks for dashboard and analytics data, including CSV export.
 // @ts-check
 import { useQuery } from '@tanstack/react-query';
 import { apiFetchRaw, apiRequest } from '../api/client.js';

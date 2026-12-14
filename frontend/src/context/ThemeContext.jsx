@@ -1,3 +1,4 @@
+// Purpose: Light/dark theme provider persisted per browser.
 // @ts-check
 import { useEffect, useState } from 'react';
 import { ThemeContext } from './hooks.js';

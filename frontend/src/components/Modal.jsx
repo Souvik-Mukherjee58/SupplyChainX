@@ -1,3 +1,4 @@
+// Purpose: Accessible dialog primitive (focus, Escape, labelled title) reused by every form modal.
 // @ts-check
 import { useEffect } from 'react';
 
