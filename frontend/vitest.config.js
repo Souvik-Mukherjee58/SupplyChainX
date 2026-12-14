@@ -12,9 +12,11 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: ['src/api/**/*.js', 'src/context/hooks.js'],
+      // All of src except the browser bootstrap, which only mounts providers.
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/main.jsx'],
       thresholds: {
-        lines: 80,
+        lines: 90,
       },
     },
   },
