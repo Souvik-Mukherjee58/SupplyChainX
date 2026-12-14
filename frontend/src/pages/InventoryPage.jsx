@@ -3,9 +3,7 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
-import { DataTable } from '../components/DataTable.jsx';
 import { MovementModal } from '../components/MovementModal.jsx';
-import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useAuth } from '../context/hooks.js';
 import { useInventoryQueries, useRecordMovementMutation } from '../hooks/useInventoryQueries.js';
@@ -13,6 +11,11 @@ import { hasPermission } from '../permissions/rbac.js';
 import { movementSchema } from '../schemas/index.js';
 import { formatDateTime, formatPaise } from '../utils/formatters.js';
 import { settleHandled } from '../utils/mutations.js';
+import {
+  InventoryHeader,
+  InventoryTableView,
+  InventoryToolbar,
+} from '../components/InventoryParts.jsx';
 
 /** @typedef {import('../schemas/index.js').MovementFormValues} MovementFormValues */
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -89,86 +92,6 @@ const MOVEMENT_COLUMNS = [
   { key: 'referenceType', header: 'Ref' },
 ];
 
-/**
- * @template {Record<string, unknown>} T
- * @param {{
- *   query: import('@tanstack/react-query').UseQueryResult<ApiEnvelope<T[]>, Error>,
- *   columns: TableColumn<T>[],
- *   onPageChange: (p: number) => void
- * }} props
- */
-function InventoryTableView({ query, columns, onPageChange }) {
-  if (query.isLoading) return <LoadingState message="Loading inventory..." />;
-  if (query.isError) {
-    return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
-  }
-  const rows = query.data?.data || [];
-  if (rows.length === 0) {
-    return (
-      <EmptyState
-        title="No inventory records yet"
-        description="Record a stock receipt or receive a purchase order to populate balances."
-      />
-    );
-  }
-  return (
-    <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={onPageChange} />
-  );
-}
-
-/**
- * @param {{
- *   tab: 'balances' | 'movements',
- *   setTab: (t: 'balances' | 'movements') => void,
- *   lowStockOnly: boolean,
- *   setLowStockOnly: (v: boolean) => void,
- *   setPage: (p: number) => void
- * }} props
- */
-function InventoryToolbar({ tab, setTab, lowStockOnly, setLowStockOnly, setPage }) {
-  const cls = (/** @type {boolean} */ active) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium ${active ? 'bg-sky-700 text-white' : 'border border-slate-300 dark:border-slate-700'}`;
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            setTab('balances');
-            setPage(1);
-          }}
-          className={cls(tab === 'balances')}
-        >
-          Balances
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setTab('movements');
-            setPage(1);
-          }}
-          className={cls(tab === 'movements')}
-        >
-          Movement History
-        </button>
-      </div>
-      {tab === 'balances' && (
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={lowStockOnly}
-            onChange={(e) => {
-              setLowStockOnly(e.target.checked);
-              setPage(1);
-            }}
-          />
-          Low-stock only
-        </label>
-      )}
-    </div>
-  );
-}
-
 /** @returns {'balances' | 'movements'} */
 const initialInventoryTab = () => 'balances';
 
@@ -190,29 +113,6 @@ function useInventoryModalForm({ canMove, tab, page, lowStockOnly }) {
     onError: (err) => setFormError(err.message),
   });
   return { modalOpen, setModalOpen, formError, setFormError, queries, form, moveType, moveMut };
-}
-
-/** @param {{ canMove: boolean, onOpenModal: () => void }} props */
-function InventoryHeader({ canMove, onOpenModal }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 className="text-2xl font-bold">Inventory &amp; Stock Movements</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Weighted average cost valuation and transactional stock ledger
-        </p>
-      </div>
-      {canMove && (
-        <button
-          type="button"
-          onClick={onOpenModal}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
-        >
-          Record Movement
-        </button>
-      )}
-    </div>
-  );
 }
 
 export function InventoryPage() {
