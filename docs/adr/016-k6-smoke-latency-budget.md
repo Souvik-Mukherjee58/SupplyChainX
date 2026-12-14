@@ -30,3 +30,16 @@ Across all 3 runs (`6,825` steady requests, `7,984` checks passing `100%`), medi
 
 - Shared GitHub-hosted PR checks stay deterministic against functional or catastrophic tail regressions without spurious shared-CPU `p(95)` flakiness.
 - `main`-branch benchmarks continue guarding the strict `2x` `p(95)` latency SLA (`235ms`).
+
+## Strict `main` Optimization & Verification (Part A1)
+
+When strict mode (`p(95) < 235ms`) first ran on `main` push (`49151899843`, commit `f52c305`), steady requests passed with `0.00%` errors (`0 / 2,086`) at `32.62ms` median, **but failed `p(95)` (`588.49ms`)** due to `ep_forecast_demand_ms` averaging `734.9ms` (`p(95) = 1.41s`). Profiling identified OpenMP `n_jobs=-1` thread contention, unbatched `9`-step feature ablation calls, per-request `pandas.DataFrame` reconstruction, single-worker `uvicorn`, and `StockMovement` queries missing `type` in the compound index.
+
+We applied four non-semantic fixes in commit `dee15c4` (`ml-service/app/explain.py::compute_feature_contributions`, `ml-service/app/explain.py::aggregate_daily_history_to_weekly`, `ml-service/app/inference.py::ModelRegistryBundle`, `ml-service/Dockerfile`, `backend/src/modules/inventory/model.js`) and recorded 3 consecutive strict `k6-smoke` runs on `main`:
+
+| Strict Run    | Trigger             | Commit    | Steady Requests |  Errors | Steady Median | Steady `p(95)` | `ep_forecast_demand_ms` `p(95)` | Result |
+| ------------- | ------------------- | --------- | --------------: | ------: | ------------: | -------------: | ------------------------------: | ------ |
+| `49151899843` | `push` (baseline)   | `f52c305` |         `2,086` | `0.00%` |     `32.62ms` |     `588.49ms` |                         `1.41s` | FAIL   |
+| `49153101741` | `push` (post-fix)   | `dee15c4` |         `3,092` | `0.00%` |     `34.34ms` |     `230.62ms` |                      `356.67ms` | PASS   |
+| `49154158756` | `push` (post-fix)   | `b78937e` |         `3,342` | `0.00%` |     `30.09ms` |     `205.85ms` |                      `310.12ms` | PASS   |
+| `49154653372` | `workflow_dispatch` | `b78937e` |         `3,376` | `0.00%` |     `29.92ms` |     `202.96ms` |                      `385.96ms` | PASS   |
