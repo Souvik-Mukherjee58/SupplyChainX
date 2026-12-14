@@ -43,3 +43,4 @@ We applied four non-semantic fixes in commit `dee15c4` (`ml-service/app/explain.
 | `49153101741` | `push` (post-fix)   | `dee15c4` |         `3,092` | `0.00%` |     `34.34ms` |     `230.62ms` |                      `356.67ms` | PASS   |
 | `49154158756` | `push` (post-fix)   | `b78937e` |         `3,342` | `0.00%` |     `30.09ms` |     `205.85ms` |                      `310.12ms` | PASS   |
 | `49154653372` | `workflow_dispatch` | `b78937e` |         `3,376` | `0.00%` |     `29.92ms` |     `202.96ms` |                      `385.96ms` | PASS   |
+| `49309355044` | `push` (final)      | `2ce8a71` |         `4,332` | `0.00%` |     `21.46ms` |        `127ms` |                      `165.43ms` | PASS   |
