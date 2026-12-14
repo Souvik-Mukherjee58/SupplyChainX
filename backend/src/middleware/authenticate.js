@@ -58,7 +58,8 @@ function verifyAccessHeader(header, secret) {
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void}
  */
 export function authenticate(config) {
-  return (req, _res, next) => {
+  /** @type {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void} */
+  const middleware = (req, _res, next) => {
     try {
       req.user = verifyAccessHeader(req.headers.authorization, config.JWT_ACCESS_SECRET);
       const userRateLimiter = req.app?.locals?.userRateLimiter;
@@ -70,4 +71,6 @@ export function authenticate(config) {
       return next(err);
     }
   };
+  // Route metadata only (read by backend/scripts/generateOpenApi.js); request handling ignores it.
+  return Object.assign(middleware, { routeDoc: { requiresAuth: true } });
 }

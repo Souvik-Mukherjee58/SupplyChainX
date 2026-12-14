@@ -49,7 +49,8 @@ const APPLY_PARSED = {
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void}
  */
 export function validate(schemas) {
-  return (req, _res, next) => {
+  /** @type {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void} */
+  const middleware = (req, _res, next) => {
     /** @type {Array<{ location: string } & import('zod').ZodIssue>} */
     const details = [];
     const validated = req.validated || {};
@@ -73,4 +74,6 @@ export function validate(schemas) {
 
     return next();
   };
+  // Route metadata only (read by backend/scripts/generateOpenApi.js); request handling ignores it.
+  return Object.assign(middleware, { routeDoc: { schemas } });
 }

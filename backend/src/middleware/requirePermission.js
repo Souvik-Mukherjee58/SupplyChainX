@@ -13,7 +13,8 @@ import { hasPermission } from '../modules/rbac/schema.js';
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void}
  */
 export function requirePermission(resource, action) {
-  return (req, _res, next) => {
+  /** @type {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void} */
+  const middleware = (req, _res, next) => {
     if (!req.user) {
       return next(new AppError(401, 'UNAUTHORIZED', 'Authentication required'));
     }
@@ -24,4 +25,6 @@ export function requirePermission(resource, action) {
     }
     return next();
   };
+  // Route metadata only (read by backend/scripts/generateOpenApi.js); request handling ignores it.
+  return Object.assign(middleware, { routeDoc: { permission: `${resource}:${action}` } });
 }
