@@ -1,84 +1,41 @@
+// @ts-check
 import { pathToFileURL } from 'node:url';
 import { Worker } from 'bullmq';
-import { loadConfig, loadEnvFileIfPresent } from './config/env.js';
+import { loadRuntimeConfig } from './config/env.js';
 import { connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { createRedisClient } from './config/redis.js';
 import { observeJobDuration } from './observability/metrics.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
-import { OutboxEvent } from './queues/models.js';
+import { queueRepository } from './queues/repository.js';
 import { dispatchOutboxEvents, executeIdempotently, recordDeadLetter } from './queues/processor.js';
-import { publishOrgNotification } from './realtime/socket.js';
+import {
+  createWorkflowHandlers,
+  extractJobRequestId,
+  resolveWorkerJobKey,
+} from './queues/workerHandlers.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
-import { processAnomalyCheck } from './workflows/anomalyWorkflow.js';
-import { processLowStockReorder } from './workflows/reorderWorkflow.js';
 
-async function publishNotificationIfNew(redisPublisher, outcome) {
-  if (!outcome.deduplicated && outcome.notification && redisPublisher) {
-    await publishOrgNotification(
-      redisPublisher,
-      outcome.notification.orgId,
-      'notification:created',
-      outcome.notification
-    );
-  }
-}
+/** @typedef {import('./types/common.js').AppConfig} AppConfig */
+/** @typedef {import('./types/common.js').FetchFn} FetchFn */
+/** @typedef {import('./types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('./types/common.js').MongoSession} MongoSession */
+/** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('./types/common.js').WorkflowQueueLike} WorkflowQueueLike */
+/** @typedef {import('./types/events.js').WorkflowJobData} WorkflowJobData */
+/** @typedef {import('bullmq').Job<WorkflowJobData>} WorkflowJob */
+/** @typedef {(job: WorkflowJob, session: MongoSession) => Promise<unknown>} WorkflowHandlerFn */
 
-function extractRequestId(job) {
-  return job.data?.requestId || job.data?.payload?.requestId || null;
-}
+export { createWorkflowHandlers };
 
-function extractEventKey(job) {
-  return job.data?.eventKey || job.data?.idempotencyKey || job.id;
-}
-
-export function createWorkflowHandlers({
-  config,
-  logger = null,
-  fetchImpl = globalThis.fetch,
-  redisPublisher = null,
-} = {}) {
-  return {
-    'inventory.low_stock': async (job, session) => {
-      const requestId = extractRequestId(job);
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing low-stock workflow');
-      const outcome = await processLowStockReorder({
-        payload: job.data?.payload || job.data,
-        eventKey: extractEventKey(job),
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
-    'inventory.anomaly_check': async (job, session) => {
-      const requestId = job.data?.requestId ?? job.data?.payload?.requestId ?? null;
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing anomaly workflow');
-      const outcome = await processAnomalyCheck({
-        payload: job.data?.payload || job.data,
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
-    'test.echo': async (job) => {
-      return { echoed: job.data?.payload ?? null };
-    },
-    'test.fail_always': async () => {
-      throw new Error('Intentional terminal worker test failure');
-    },
-  };
-}
-
-function resolveJobKey(job) {
-  return job.data?.eventKey || job.data?.idempotencyKey || `${job.name}:${job.id}`;
-}
-
+/**
+ * @param {{
+ *   job: WorkflowJob,
+ *   registry: Record<string, WorkflowHandlerFn>,
+ *   onBeforeCommitHook?: ((ctx: { job: WorkflowJob, result: unknown, session: MongoSession }) => Promise<void>) | null | undefined,
+ *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined
+ * }} params
+ */
 async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterCommitHook }) {
   const handler = registry[job.name];
   if (!handler) {
@@ -91,17 +48,13 @@ async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterComm
       orgId: job.data?.orgId || null,
       queueName: QUEUE_NAMES.WORKFLOWS,
       jobId: job.id,
-      idempotencyKey: resolveJobKey(job),
+      idempotencyKey: resolveWorkerJobKey(job),
       onBeforeCommitHook: onBeforeCommitHook ? (ctx) => onBeforeCommitHook({ job, ...ctx }) : null,
       onAfterCommitHook: onAfterCommitHook ? (ctx) => onAfterCommitHook({ job, ...ctx }) : null,
       handler: async (session) => {
         const result = await handler(job, session);
         if (job.data?.outboxEventId) {
-          await OutboxEvent.updateOne(
-            { _id: job.data.outboxEventId },
-            { $set: { status: 'COMPLETED', completedAt: new Date() } },
-            { session }
-          );
+          await queueRepository.markOutboxCompleted({ id: job.data.outboxEventId }, session);
         }
         return result;
       },
@@ -122,6 +75,12 @@ async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterComm
   }
 }
 
+/**
+ * @param {WorkflowJob} job
+ * @param {Error} err
+ * @param {number} maxAttempts
+ * @param {WorkflowQueueLike} dlqQueue
+ */
 async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
   if (job.attemptsMade < maxAttempts) return;
   const data = job.data || {};
@@ -130,7 +89,7 @@ async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
     queueName: QUEUE_NAMES.WORKFLOWS,
     jobName: job.name,
     jobId: job.id,
-    idempotencyKey: resolveJobKey(job),
+    idempotencyKey: resolveWorkerJobKey(job),
     payload: data,
     attemptsMade: job.attemptsMade,
     errorMessage: err.message,
@@ -139,12 +98,20 @@ async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
   });
 }
 
+/**
+ * @param {{
+ *   job: WorkflowJob | undefined,
+ *   err: Error,
+ *   logger?: LoggerLike | null | undefined,
+ *   dlqQueue: WorkflowQueueLike
+ * }} params
+ */
 async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
   if (!job) return;
   const maxAttempts = job.opts?.attempts ?? 1;
   logger?.warn(
     {
-      requestId: extractRequestId(job),
+      requestId: extractJobRequestId(job),
       jobId: job.id,
       name: job.name,
       attemptsMade: job.attemptsMade,
@@ -156,18 +123,39 @@ async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
   await sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue);
 }
 
+/**
+ * @param {{
+ *   workflowsQueue: WorkflowQueueLike,
+ *   logger?: LoggerLike | null | undefined,
+ *   pollIntervalMs: number
+ * }} params
+ */
 function startOutboxPoller({ workflowsQueue, logger, pollIntervalMs }) {
   if (pollIntervalMs <= 0) return null;
   return setInterval(() => {
-    dispatchOutboxEvents({ queue: workflowsQueue, logger }).catch((err) => {
-      if (logger) logger.error({ err: err.message }, 'Outbox poll error');
+    dispatchOutboxEvents({ queue: workflowsQueue, logger }).catch((/** @type {unknown} */ err) => {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (logger) logger.error({ err: msg }, 'Outbox poll error');
     });
   }, pollIntervalMs);
 }
 
+/**
+ * @param {{
+ *   config: AppConfig,
+ *   logger?: LoggerLike | null | undefined,
+ *   handlers?: Record<string, WorkflowHandlerFn> | null | undefined,
+ *   pollIntervalMs?: number,
+ *   workerOptions?: Record<string, unknown>,
+ *   fetchImpl?: FetchFn,
+ *   redisPublisher?: RedisClientLike | null | undefined,
+ *   onBeforeCommitHook?: ((ctx: { job: WorkflowJob, result: unknown, session: MongoSession }) => Promise<void>) | null | undefined,
+ *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined
+ * }} params
+ */
 export function createWorkerRuntime({
   config,
-  logger,
+  logger = null,
   handlers = null,
   pollIntervalMs = 2000,
   workerOptions = {},
@@ -175,7 +163,7 @@ export function createWorkerRuntime({
   redisPublisher = null,
   onBeforeCommitHook = null,
   onAfterCommitHook = null,
-} = {}) {
+}) {
   const {
     connection,
     workflowsQueue,
@@ -212,17 +200,18 @@ export function createWorkerRuntime({
 }
 
 export async function startWorker() {
-  loadEnvFileIfPresent();
-  const config = loadConfig(process.env);
+  const config = loadRuntimeConfig();
   const logger = createLogger(config.LOG_LEVEL);
 
   await connectDb(config.MONGO_URI);
+  /** @type {RedisClientLike | null} */
   let redisPublisher = null;
   try {
     redisPublisher = await createRedisClient(config.REDIS_URL, logger);
   } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
     logger.warn(
-      { err: err.message },
+      { err: msg },
       'Worker Redis publisher connection failed; continuing without pubsub'
     );
   }
@@ -244,7 +233,7 @@ export async function startWorker() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startWorker().catch((err) => {
-    console.error('Failed to start worker:', err);
+    createLogger('error').fatal({ err }, 'Failed to start worker');
     process.exit(1);
   });
 }

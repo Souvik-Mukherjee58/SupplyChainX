@@ -1,6 +1,21 @@
+// @ts-check
 import { RateLimiterMemory, RateLimiterRedis } from 'rate-limiter-flexible';
 import { AppError } from '../utils/envelope.js';
 
+/** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * @param {{
+ *   redisClient: RedisClientLike | null,
+ *   keyPrefix: string,
+ *   points: number,
+ *   duration: number
+ * }} params
+ * @returns {RateLimiterMemory | RateLimiterRedis}
+ */
 function createLimiter({ redisClient, keyPrefix, points, duration }) {
   if (redisClient && redisClient.status === 'ready') {
     return new RateLimiterRedis({
@@ -18,6 +33,12 @@ function createLimiter({ redisClient, keyPrefix, points, duration }) {
   });
 }
 
+/**
+ * @param {RateLimiterMemory | RateLimiterRedis} limiter
+ * @param {string} key
+ * @param {number} points
+ * @returns {Promise<{ allowed: boolean, remaining: number, limit: number, retryAfterSeconds: number }>}
+ */
 async function consumeKey(limiter, key, points) {
   try {
     const res = await limiter.consume(key, 1);
@@ -31,15 +52,83 @@ async function consumeKey(limiter, key, points) {
     if (rejRes instanceof Error) {
       throw rejRes;
     }
+    const msBeforeNext =
+      rejRes && typeof rejRes === 'object' && 'msBeforeNext' in rejRes
+        ? Number(/** @type {{ msBeforeNext?: number }} */ (rejRes).msBeforeNext ?? 1000)
+        : 1000;
     return {
       allowed: false,
       remaining: 0,
       limit: points,
-      retryAfterSeconds: Math.max(1, Math.ceil((rejRes.msBeforeNext || 1000) / 1000)),
+      retryAfterSeconds: Math.max(1, Math.ceil(msBeforeNext / 1000)),
     };
   }
 }
 
+/**
+ * @param {{
+ *   limiter: RateLimiterMemory | RateLimiterRedis,
+ *   key: string,
+ *   maxPoints: number,
+ *   res: ExpressResponse,
+ *   exceededMessage: string
+ * }} params
+ */
+async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessage }) {
+  const outcome = await consumeKey(limiter, key, maxPoints);
+  res.setHeader('X-RateLimit-Limit', String(outcome.limit));
+  res.setHeader('X-RateLimit-Remaining', String(outcome.remaining));
+  if (!outcome.allowed) {
+    res.setHeader('Retry-After', String(outcome.retryAfterSeconds));
+    throw new AppError(429, 'RATE_LIMIT_EXCEEDED', exceededMessage);
+  }
+}
+
+/**
+ * @param {{
+ *   syncLimiters: () => { ipLimiter: RateLimiterMemory | RateLimiterRedis, userLimiter: RateLimiterMemory | RateLimiterRedis },
+ *   maxPerIp: number,
+ *   maxPerUser: number
+ * }} params
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
+ */
+function buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser }) {
+  return async (req, res, next) => {
+    const { ipLimiter, userLimiter } = syncLimiters();
+    try {
+      await enforceRateLimitKey({
+        limiter: ipLimiter,
+        key: req.ip || 'unknown',
+        maxPoints: maxPerIp,
+        res,
+        exceededMessage: 'IP rate limit exceeded. Try again shortly.',
+      });
+      if (req.user?.userId) {
+        await enforceRateLimitKey({
+          limiter: userLimiter,
+          key: String(req.user.userId),
+          maxPoints: maxPerUser,
+          res,
+          exceededMessage: 'User rate limit exceeded. Try again shortly.',
+        });
+      }
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  };
+}
+
+/**
+ * @param {{
+ *   redisClient?: RedisClientLike | null | undefined,
+ *   prefix?: string,
+ *   windowSeconds?: number,
+ *   maxPerIp?: number,
+ *   maxPerUser?: number
+ * }} [options]
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
+ */
 export function createRedisRateLimiter({
   redisClient = null,
   prefix = 'rl',
@@ -61,7 +150,7 @@ export function createRedisRateLimiter({
     duration: windowSeconds,
   });
 
-  const refreshLimitersIfNeeded = () => {
+  const syncLimiters = () => {
     const isNowReady = Boolean(redisClient && redisClient.status === 'ready');
     if (isNowReady !== activeRedis) {
       activeRedis = isNowReady;
@@ -78,39 +167,8 @@ export function createRedisRateLimiter({
         duration: windowSeconds,
       });
     }
+    return { ipLimiter, userLimiter };
   };
 
-  return async (req, res, next) => {
-    refreshLimitersIfNeeded();
-
-    try {
-      const ipOutcome = await consumeKey(ipLimiter, req.ip || 'unknown', maxPerIp);
-      res.setHeader('X-RateLimit-Limit', String(ipOutcome.limit));
-      res.setHeader('X-RateLimit-Remaining', String(ipOutcome.remaining));
-
-      if (!ipOutcome.allowed) {
-        res.setHeader('Retry-After', String(ipOutcome.retryAfterSeconds));
-        return next(
-          new AppError(429, 'RATE_LIMIT_EXCEEDED', 'IP rate limit exceeded. Try again shortly.')
-        );
-      }
-
-      if (req.user?.userId) {
-        const userOutcome = await consumeKey(userLimiter, String(req.user.userId), maxPerUser);
-        res.setHeader('X-RateLimit-Limit', String(userOutcome.limit));
-        res.setHeader('X-RateLimit-Remaining', String(userOutcome.remaining));
-
-        if (!userOutcome.allowed) {
-          res.setHeader('Retry-After', String(userOutcome.retryAfterSeconds));
-          return next(
-            new AppError(429, 'RATE_LIMIT_EXCEEDED', 'User rate limit exceeded. Try again shortly.')
-          );
-        }
-      }
-
-      return next();
-    } catch (err) {
-      return next(err);
-    }
-  };
+  return buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser });
 }

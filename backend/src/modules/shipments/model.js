@@ -1,3 +1,4 @@
+// @ts-check
 import mongoose from 'mongoose';
 
 const shipmentCheckpointSchema = new mongoose.Schema(

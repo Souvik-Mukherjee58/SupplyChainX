@@ -2,7 +2,13 @@
 import { dashboardRepository } from './repository.js';
 import { getCachedDashboardSummary, setCachedDashboardSummary } from './cache.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
+
 export const dashboardService = {
+  /**
+   * @param {{ orgId: IdLike, months: number, redisClient?: RedisClientLike | null | undefined }} params
+   */
   async getSummary({ orgId, months, redisClient = null }) {
     const cached = await getCachedDashboardSummary(redisClient, { orgId, months });
     if (cached) return cached;

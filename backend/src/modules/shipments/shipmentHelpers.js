@@ -1,20 +1,34 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
-import { Supplier } from '../suppliers/model.js';
-import { PredictionLog } from '../anomalies/model.js';
+import { anomalyRepository } from '../anomalies/repository.js';
 import { notificationRepository } from '../notifications/repository.js';
 import { procurementRepository } from '../procurement/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
+/**
+ * @param {{ name?: string | undefined, location?: { city?: string | undefined, country?: string | undefined } | null | undefined } | null} warehouse
+ * @returns {string}
+ */
 function formatWarehouseDestination(warehouse) {
-  const loc = /** @type {any} */ (warehouse?.location);
+  const loc = warehouse?.location;
   if (loc?.city) {
     return `${loc.city}, ${loc.country || 'IN'}`;
   }
   return warehouse?.name || 'Destination Warehouse';
 }
 
+/**
+ * @param {{
+ *   purchaseOrderId: string,
+ *   orgId: IdLike,
+ *   data: { origin?: string | undefined },
+ *   session: MongoSession
+ * }} params
+ */
 export async function resolveShipmentContext({ purchaseOrderId, orgId, data, session }) {
   const po = await procurementRepository.findPurchaseOrderByIdAndOrg(
     purchaseOrderId,
@@ -47,6 +61,14 @@ export async function resolveShipmentContext({ purchaseOrderId, orgId, data, ses
   };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   shipment: { _id: import('mongoose').Types.ObjectId, shipmentNumber: string, trackingNumber: string, carrierCode: string, delayed?: boolean | undefined },
+ *   po: { _id: import('mongoose').Types.ObjectId, poNumber: string },
+ *   session: MongoSession
+ * }} params
+ */
 export async function notifyCreateDelayIfNeeded({ orgId, shipment, po, session }) {
   if (!shipment.delayed) return null;
   return notificationRepository.create(
@@ -69,31 +91,44 @@ export async function notifyCreateDelayIfNeeded({ orgId, shipment, po, session }
   );
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   current: { _id: import('mongoose').Types.ObjectId, supplierId: import('mongoose').Types.ObjectId, supplierMetricsRecorded?: boolean | undefined, expectedDeliveryDate: Date | string, delayed?: boolean | undefined },
+ *   trackUpdate: { status: string, deliveredAt: Date | null },
+ *   session: MongoSession
+ * }} params
+ */
 export async function recordDeliveredMetrics({ orgId, current, trackUpdate, session }) {
-  if (trackUpdate.status !== 'DELIVERED' || current.supplierMetricsRecorded) {
+  if (
+    trackUpdate.status !== 'DELIVERED' ||
+    current.supplierMetricsRecorded ||
+    !trackUpdate.deliveredAt
+  ) {
     return false;
   }
   const deliveredOnTime =
     trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime() &&
     !current.delayed;
-  await Supplier.updateOne(
-    { _id: current.supplierId, orgId },
-    { $inc: { totalDeliveries: 1, onTimeDeliveries: deliveredOnTime ? 1 : 0 } },
-    { session }
+  await supplierRepository.incrementDeliveryStats(
+    { id: current.supplierId, orgId, onTime: deliveredOnTime },
+    session
   );
-  await PredictionLog.updateMany(
-    {
-      orgId,
-      modelName: 'delivery_delay',
-      entityType: 'shipment',
-      entityId: current._id.toString(),
-    },
-    { $set: { actualOutcome: { delayed: !deliveredOnTime }, evaluatedAt: new Date() } },
-    { session }
+  await anomalyRepository.markDelayPredictionOutcomes(
+    { orgId, entityId: current._id.toString(), delayed: !deliveredOnTime, evaluatedAt: new Date() },
+    session
   );
   return true;
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   current: { delayed?: boolean | undefined },
+ *   nextDoc: { _id: import('mongoose').Types.ObjectId, delayed?: boolean | undefined, shipmentNumber: string, trackingNumber?: string | undefined, delayReason?: string | undefined, eta?: Date | string | undefined },
+ *   session: MongoSession
+ * }} params
+ */
 export async function notifyTrackDelayIfTriggered({ orgId, current, nextDoc, session }) {
   if (current.delayed || !nextDoc.delayed) return null;
   return notificationRepository.create(

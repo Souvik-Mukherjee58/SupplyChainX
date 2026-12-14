@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
@@ -14,6 +15,13 @@ import {
 } from './schema.js';
 import { createShipmentController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').RouterDeps} RouterDeps */
+
+/**
+ * @param {AppConfig} config
+ * @param {RouterDeps} [deps]
+ */
 export function createShipmentsRouter(config, { fetchImpl } = {}) {
   const router = Router();
   const controller = createShipmentController(config, { fetchImpl });

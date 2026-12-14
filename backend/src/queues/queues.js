@@ -1,3 +1,4 @@
+// @ts-check
 import { Queue } from 'bullmq';
 import { parseRedisUrl } from '../config/redis.js';
 
@@ -6,6 +7,7 @@ export const QUEUE_NAMES = {
   DLQ: 'supplychainx-dlq',
 };
 
+/** @type {import('bullmq').JobsOptions} */
 export const DEFAULT_JOB_OPTIONS = {
   attempts: 3,
   backoff: {
@@ -20,6 +22,10 @@ export const DEFAULT_JOB_OPTIONS = {
   },
 };
 
+/**
+ * @param {string} redisUrl
+ * @param {import('bullmq').JobsOptions} [overrides]
+ */
 export function createQueues(redisUrl, overrides = {}) {
   const connection = parseRedisUrl(redisUrl);
   const defaultJobOptions = {

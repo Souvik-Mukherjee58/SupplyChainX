@@ -1,11 +1,22 @@
 // @ts-check
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
+
 const DASHBOARD_CACHE_TTL_SEC = 15;
 
+/**
+ * @param {IdLike} orgId
+ * @returns {string}
+ */
 function cacheKey(orgId) {
-  return `scx:dash:${orgId}`;
+  return `scx:dash:${String(orgId)}`;
 }
 
+/**
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @returns {boolean}
+ */
 function isRedisReady(redisClient) {
   return Boolean(redisClient && redisClient.status === 'ready');
 }
@@ -13,11 +24,11 @@ function isRedisReady(redisClient) {
 /**
  * Read cached dashboard summary for a tenant + months window from Redis Hash.
  * Fails open to null when Redis is absent or throws.
- * @param {any} redisClient
- * @param {{ orgId: string, months: number }} params
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @param {{ orgId: IdLike, months: number }} params
  */
 export async function getCachedDashboardSummary(redisClient, { orgId, months }) {
-  if (!isRedisReady(redisClient)) return null;
+  if (!redisClient || !isRedisReady(redisClient)) return null;
   try {
     const raw = await redisClient.hget(cacheKey(orgId), String(months));
     return raw ? JSON.parse(raw) : null;
@@ -28,9 +39,9 @@ export async function getCachedDashboardSummary(redisClient, { orgId, months }) 
 
 /**
  * Store computed dashboard summary in tenant-scoped Redis Hash with short TTL.
- * @param {any} redisClient
- * @param {{ orgId: string, months: number }} params
- * @param {any} payload
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @param {{ orgId: IdLike, months: number }} params
+ * @param {Record<string, unknown>} payload
  * @param {number} [ttlSec]
  */
 export async function setCachedDashboardSummary(
@@ -39,7 +50,7 @@ export async function setCachedDashboardSummary(
   payload,
   ttlSec = DASHBOARD_CACHE_TTL_SEC
 ) {
-  if (!isRedisReady(redisClient)) return;
+  if (!redisClient || !isRedisReady(redisClient)) return;
   try {
     const key = cacheKey(orgId);
     await redisClient.hset(key, String(months), JSON.stringify(payload));
@@ -51,11 +62,11 @@ export async function setCachedDashboardSummary(
 
 /**
  * Invalidate all cached dashboard windows for a single tenant on data mutation.
- * @param {any} redisClient
- * @param {string} orgId
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @param {IdLike | null | undefined} orgId
  */
 export async function invalidateDashboardCache(redisClient, orgId) {
-  if (!isRedisReady(redisClient) || !orgId) return;
+  if (!redisClient || !isRedisReady(redisClient) || !orgId) return;
   try {
     await redisClient.del(cacheKey(orgId));
   } catch {

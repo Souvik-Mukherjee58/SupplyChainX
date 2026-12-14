@@ -1,6 +1,10 @@
+// @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+
+/** @type {readonly UserRole[]} */
 export const ROLES = [
   'owner',
   'supply_chain_manager',
@@ -10,6 +14,7 @@ export const ROLES = [
   'analyst',
 ];
 
+/** @type {Record<UserRole, Record<string, readonly string[]>>} */
 export const PERMISSIONS = {
   owner: {
     org: ['read', 'update'],
@@ -106,8 +111,24 @@ export const PERMISSIONS = {
   },
 };
 
+/**
+ * @param {string} role
+ * @returns {UserRole | null}
+ */
+export function toUserRole(role) {
+  return ROLES.find((r) => r === role) ?? null;
+}
+
+/**
+ * @param {UserRole | string} role
+ * @param {string} resource
+ * @param {string} action
+ * @returns {boolean}
+ */
 export function hasPermission(role, resource, action) {
-  const rolePerms = PERMISSIONS[role];
+  const validRole = toUserRole(role);
+  if (!validRole) return false;
+  const rolePerms = PERMISSIONS[validRole];
   if (!rolePerms) return false;
   const actions = rolePerms[resource];
   if (!actions) return false;

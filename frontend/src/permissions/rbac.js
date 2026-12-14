@@ -1,3 +1,9 @@
+// @ts-check
+
+/** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
+/** @typedef {import('../types/api.js').UserRole} UserRole */
+
+/** @type {readonly UserRole[]} */
 export const ROLES = [
   'owner',
   'supply_chain_manager',
@@ -7,6 +13,7 @@ export const ROLES = [
   'analyst',
 ];
 
+/** @type {Record<UserRole | string, string>} */
 export const ROLE_LABELS = {
   owner: 'Owner',
   supply_chain_manager: 'Supply Chain Manager',
@@ -16,7 +23,14 @@ export const ROLE_LABELS = {
   analyst: 'Analyst',
 };
 
+/**
+ * @param {PermissionsMap | null | undefined} permissions
+ * @param {string} resource
+ * @param {string} action
+ * @returns {boolean}
+ */
 export function hasPermission(permissions, resource, action) {
-  if (!permissions || !permissions[resource]) return false;
-  return permissions[resource].includes(action);
+  const allowed = permissions?.[resource];
+  if (!allowed) return false;
+  return allowed.includes(action);
 }

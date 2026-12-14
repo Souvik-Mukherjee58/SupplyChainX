@@ -1,11 +1,97 @@
+// @ts-check
 import { useCallback, useEffect, useState } from 'react';
-import { apiRequest, refreshAccessToken, setAccessToken, setOnAuthFailure } from '../api/client.js';
+import {
+  acceptInviteRequest,
+  fetchMeRequest,
+  loginRequest,
+  logoutRequest,
+  registerRequest,
+} from '../api/auth.js';
+import { refreshAccessToken, setAccessToken, setOnAuthFailure } from '../api/client.js';
 import { AuthContext } from './hooks.js';
 
+/** @typedef {import('../types/api.js').AuthSessionPayload} AuthSessionPayload */
+/** @typedef {import('../types/api.js').OrgDto} OrgDto */
+/** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
+/** @typedef {import('../types/api.js').UserDto} UserDto */
+
+/** @returns {UserDto | null} */
+const nullUser = () => null;
+/** @returns {OrgDto | null} */
+const nullOrg = () => null;
+/** @returns {PermissionsMap | null} */
+const nullPermissions = () => null;
+
+/**
+ * @param {{
+ *   isActive: () => boolean,
+ *   onLoaded: (me: import('../types/api.js').MePayload) => void,
+ *   onClear: () => void,
+ *   onDone: () => void
+ * }} params
+ */
+async function restoreAuthSession({ isActive, onLoaded, onClear, onDone }) {
+  try {
+    await refreshAccessToken();
+    const me = await fetchMeRequest();
+    if (isActive()) onLoaded(me);
+  } catch {
+    if (isActive()) onClear();
+  } finally {
+    if (isActive()) onDone();
+  }
+}
+
+/**
+ * @param {(data: AuthSessionPayload) => void} applyAuthData
+ * @param {() => void} clearAuth
+ */
+function useAuthActions(applyAuthData, clearAuth) {
+  const login = useCallback(
+    async (/** @type {{ email: string, password: string }} */ credentials) => {
+      const data = await loginRequest(credentials);
+      applyAuthData(data);
+      return data;
+    },
+    [applyAuthData]
+  );
+
+  const register = useCallback(
+    async (
+      /** @type {{ orgName: string, name: string, email: string, password: string }} */ payload
+    ) => {
+      const data = await registerRequest(payload);
+      applyAuthData(data);
+      return data;
+    },
+    [applyAuthData]
+  );
+
+  const acceptInvite = useCallback(
+    async (/** @type {{ token: string, name: string, password: string }} */ payload) => {
+      const data = await acceptInviteRequest(payload);
+      applyAuthData(data);
+      return data;
+    },
+    [applyAuthData]
+  );
+
+  const logout = useCallback(async () => {
+    try {
+      await logoutRequest();
+    } finally {
+      clearAuth();
+    }
+  }, [clearAuth]);
+
+  return { login, register, acceptInvite, logout };
+}
+
+/** @param {{ children: import('react').ReactNode }} props */
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [organization, setOrganization] = useState(null);
-  const [permissions, setPermissions] = useState(null);
+  const [user, setUser] = useState(nullUser);
+  const [organization, setOrganization] = useState(nullOrg);
+  const [permissions, setPermissions] = useState(nullPermissions);
   const [bootstrapping, setBootstrapping] = useState(true);
 
   const clearAuth = useCallback(() => {
@@ -18,82 +104,29 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     setOnAuthFailure(clearAuth);
     let active = true;
-
-    async function bootstrap() {
-      try {
-        await refreshAccessToken();
-        const me = await apiRequest('/auth/me', { skipAuthRetry: true });
-        if (active) {
-          setUser(me.data.user);
-          setOrganization(me.data.organization);
-          setPermissions(me.data.permissions);
-        }
-      } catch {
-        if (active) clearAuth();
-      } finally {
-        if (active) setBootstrapping(false);
-      }
-    }
-
-    bootstrap();
+    restoreAuthSession({
+      isActive: () => active,
+      onLoaded: (me) => {
+        setUser(me.user);
+        setOrganization(me.organization);
+        setPermissions(me.permissions);
+      },
+      onClear: clearAuth,
+      onDone: () => setBootstrapping(false),
+    });
     return () => {
       active = false;
     };
   }, [clearAuth]);
 
-  const applyAuthData = useCallback((data) => {
+  const applyAuthData = useCallback((/** @type {AuthSessionPayload} */ data) => {
     setAccessToken(data.accessToken);
     setUser(data.user);
     setOrganization(data.organization);
     setPermissions(data.permissions);
   }, []);
 
-  const login = useCallback(
-    async (credentials) => {
-      const res = await apiRequest('/auth/login', {
-        method: 'POST',
-        body: credentials,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
-    },
-    [applyAuthData]
-  );
-
-  const register = useCallback(
-    async (payload) => {
-      const res = await apiRequest('/auth/register', {
-        method: 'POST',
-        body: payload,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
-    },
-    [applyAuthData]
-  );
-
-  const acceptInvite = useCallback(
-    async (payload) => {
-      const res = await apiRequest('/auth/accept-invite', {
-        method: 'POST',
-        body: payload,
-        skipAuthRetry: true,
-      });
-      applyAuthData(res.data);
-      return res.data;
-    },
-    [applyAuthData]
-  );
-
-  const logout = useCallback(async () => {
-    try {
-      await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: true });
-    } finally {
-      clearAuth();
-    }
-  }, [clearAuth]);
+  const actions = useAuthActions(applyAuthData, clearAuth);
 
   return (
     <AuthContext.Provider
@@ -103,10 +136,7 @@ export function AuthProvider({ children }) {
         permissions,
         bootstrapping,
         isAuthenticated: Boolean(user),
-        login,
-        register,
-        acceptInvite,
-        logout,
+        ...actions,
       }}
     >
       {children}

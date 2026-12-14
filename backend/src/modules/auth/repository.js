@@ -1,66 +1,115 @@
 // @ts-check
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Organization, RefreshToken, User } from './model.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+
 export const authRepository = {
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createOrganization(data, session = null) {
     const docs = await Organization.create([data], session ? { session } : {});
-    return docs[0];
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create organization');
+    return created;
   },
 
+  /** @param {IdLike} orgId */
   async findOrganizationById(orgId) {
     return Organization.findById(orgId).lean();
   },
 
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createUser(data, session = null) {
     const docs = await User.create([data], session ? { session } : {});
-    return docs[0];
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create user');
+    return created;
   },
 
+  /** @param {string} email */
   async findUserByEmail(email) {
     return User.findOne({ email: email.toLowerCase() });
   },
 
+  /**
+   * @param {IdLike} userId
+   * @param {IdLike} orgId
+   */
   async findUserByIdAndOrg(userId, orgId) {
-    return User.findOne({ _id: userId, orgId }).select('-passwordHash').lean();
+    return User.findOne(scopedByIdFilter(userId, orgId)).select('-passwordHash').lean();
   },
 
+  /** @param {{ orgId: IdLike, page: number, limit: number }} params */
   async listUsersByOrg({ orgId, page, limit }) {
     const skip = (page - 1) * limit;
+    const filter = scopedOrgFilter(orgId);
     const [items, total] = await Promise.all([
-      User.find({ orgId })
+      User.find(filter)
         .select('-passwordHash')
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .lean(),
-      User.countDocuments({ orgId }),
+      User.countDocuments(filter),
     ]);
     return { items, total };
   },
 
+  /**
+   * @param {{ userId: IdLike, orgId: IdLike, role: UserRole }} params
+   * @param {MongoSession | null} [session]
+   */
   async updateUserRoleByOrg({ userId, orgId, role }, session = null) {
-    return User.findOneAndUpdate({ _id: userId, orgId }, { $set: { role } }, { new: true, session })
+    return User.findOneAndUpdate(
+      scopedByIdFilter(userId, orgId),
+      { $set: { role } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    )
       .select('-passwordHash')
       .lean();
   },
 
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
   async createRefreshToken(data, session = null) {
     const docs = await RefreshToken.create([data], session ? { session } : {});
-    return docs[0];
+    const created = docs[0];
+    if (!created) throw new Error('Failed to create refresh token');
+    return created;
   },
 
+  /** @param {string} tokenHash */
   async findRefreshTokenByHash(tokenHash) {
     return RefreshToken.findOne({ tokenHash });
   },
 
+  /**
+   * @param {{ id: IdLike, replacedByTokenHash: string, revokedAt: Date }} params
+   * @param {MongoSession | null} [session]
+   */
   async markRefreshTokenRotated({ id, replacedByTokenHash, revokedAt }, session = null) {
     return RefreshToken.findByIdAndUpdate(
       id,
       { $set: { replacedByTokenHash, revokedAt } },
-      { new: true, session }
+      { returnDocument: 'after', ...(session ? { session } : {}) }
     );
   },
 
+  /**
+   * @param {string} familyId
+   * @param {Date} [revokedAt]
+   * @param {MongoSession | null} [session]
+   */
   async revokeTokenFamily(familyId, revokedAt = new Date(), session = null) {
     return RefreshToken.updateMany(
       { familyId, revokedAt: null },

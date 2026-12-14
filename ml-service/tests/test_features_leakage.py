@@ -123,3 +123,92 @@ def test_walk_forward_splits_are_strictly_chronological():
         max_train_date = feat_df.loc[train_idx, "week_start"].max()
         min_test_date = feat_df.loc[test_idx, "week_start"].min()
         assert max_train_date < min_test_date
+
+
+def test_midweek_alignment_exact_lag_values_and_boundary_errors():
+    # Two transactions in the same ISO week (Wed + Sun) must merge onto Monday 2025-01-06;
+    # Monday 2025-01-13 belongs to the next week.
+    midweek_df = pd.DataFrame(
+        [
+            {"Invoice": "1", "StockCode": "A", "Quantity": 12, "InvoiceDate": "2025-01-08"},
+            {"Invoice": "2", "StockCode": "A", "Quantity": 8, "InvoiceDate": "2025-01-12"},
+            {"Invoice": "3", "StockCode": "A", "Quantity": 30, "InvoiceDate": "2025-01-13"},
+            {"Invoice": "4", "StockCode": "B", "Quantity": 100, "InvoiceDate": "2025-01-08"},
+        ]
+    )
+    with pytest.raises(ValueError, match="No SKU history available"):
+        select_eligible_skus(midweek_df, selection_cutoff_week=pd.Timestamp("2025-01-06"))
+
+    selected, sel_rep = select_eligible_skus(
+        midweek_df,
+        top_n_skus=1,
+        min_active_weeks=1,
+        min_span_weeks=1,
+        min_mean_weekly_qty=5.0,
+    )
+    assert selected == ["B"]
+    assert sel_rep == {
+        "candidate_skus": 2,
+        "eligible_skus": 2,
+        "selected_skus": 1,
+        "selection_window_weeks": 2,
+    }
+
+    panel, panel_rep = build_weekly_panel(
+        midweek_df,
+        holdout_weeks=1,
+        top_n_skus=2,
+        min_active_weeks=1,
+        min_span_weeks=1,
+        min_mean_weekly_qty=5.0,
+    )
+    assert panel_rep["total_weeks"] == 2
+    assert panel_rep["selection_cutoff_week"] == "2025-01-13"
+    # Pre-selected SKU with short weeks preserves selection_cutoff_week=None when weeks <= holdout
+    panel2, panel2_rep = build_weekly_panel(midweek_df, holdout_weeks=10, selected_skus=["A"])
+    assert panel2_rep["selection_cutoff_week"] is None
+    assert panel2["Quantity"].tolist() == [20.0, 30.0]
+
+    # Exact lag / rolling feature verification on deterministic 9-week series
+    weeks = pd.date_range("2025-01-06", periods=9, freq="W-MON")
+    qty_panel = pd.DataFrame(
+        {"StockCode": ["SKU1"] * 9, "week_start": weeks, "Quantity": [10, 20, 30, 40, 50, 60, 70, 80, 90]}
+    )
+    feats = build_forecast_features(qty_panel)
+    assert len(feats) == 1
+    row = feats.iloc[0]
+    assert row["lag_1w"] == 80.0
+    assert row["lag_2w"] == 70.0
+    assert row["lag_4w"] == 50.0
+    assert row["lag_8w"] == 10.0
+    assert row["rolling_mean_4w"] == pytest.approx(65.0)
+    assert row["rolling_std_4w"] == pytest.approx(float(np.std([50, 60, 70, 80], ddof=0)))
+    assert row["rolling_mean_8w"] == pytest.approx(45.0)
+
+    # Walk-forward insufficient weeks vs exact minimum boundary
+    small_feats = pd.DataFrame({"week_start": pd.date_range("2025-01-06", periods=11, freq="W-MON")})
+    with pytest.raises(ValueError, match="Not enough unique weeks"):
+        generate_walk_forward_splits(small_feats, n_splits=2, test_weeks=2, min_train_weeks=8)
+
+    exact_feats = pd.DataFrame({"week_start": pd.date_range("2025-01-06", periods=12, freq="W-MON")})
+    exact_splits = generate_walk_forward_splits(exact_feats, n_splits=2, test_weeks=2, min_train_weeks=8)
+    assert len(exact_splits) == 2
+    assert len(exact_splits[0][0]) == 8 and len(exact_splits[0][1]) == 2
+    assert len(exact_splits[1][0]) == 10 and len(exact_splits[1][1]) == 2
+
+    from app.features import build_single_step_weekly_features
+
+    empty_step = build_single_step_weekly_features(pd.Timestamp("2025-03-03"), [])
+    assert empty_step["lag_1w"] == 0.0
+    assert empty_step["rolling_mean_8w"] == 0.0
+    step = build_single_step_weekly_features(pd.Timestamp("2025-03-10"), [10, 20, 30, 40, 50, 60, 70, 80])
+    assert step["week_of_year"] == 11.0
+    assert step["month"] == 3.0
+    assert step["lag_1w"] == 80.0
+    assert step["lag_2w"] == 70.0
+    assert step["lag_4w"] == 50.0
+    assert step["lag_8w"] == 10.0
+    assert step["rolling_mean_4w"] == pytest.approx(65.0)
+    assert step["rolling_std_4w"] == pytest.approx(float(np.std([50, 60, 70, 80], ddof=0)))
+    assert step["rolling_mean_8w"] == pytest.approx(45.0)
+

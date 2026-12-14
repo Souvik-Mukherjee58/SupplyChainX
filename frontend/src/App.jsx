@@ -1,25 +1,28 @@
+// @ts-check
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { useAuth } from './context/hooks.js';
+import { Layout } from './components/Layout.jsx';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary.jsx';
+import { LoadingState } from './components/StateViews.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
-import { Layout } from './components/Layout.jsx';
-import { LoadingState } from './components/StateViews.jsx';
-import { LoginPage } from './pages/LoginPage.jsx';
-import { RegisterPage } from './pages/RegisterPage.jsx';
+import { useAuth } from './context/hooks.js';
 import { AcceptInvitePage } from './pages/AcceptInvitePage.jsx';
-import { DashboardPage } from './pages/DashboardPage.jsx';
-import { WarehousesPage } from './pages/WarehousesPage.jsx';
-import { SuppliersPage } from './pages/SuppliersPage.jsx';
-import { ProductsPage } from './pages/ProductsPage.jsx';
-import { InventoryPage } from './pages/InventoryPage.jsx';
-import { ProcurementPage } from './pages/ProcurementPage.jsx';
-import { ShipmentsPage } from './pages/ShipmentsPage.jsx';
 import { AnomaliesPage } from './pages/AnomaliesPage.jsx';
-import { ForecastPage } from './pages/ForecastPage.jsx';
+import { DashboardPage } from './pages/DashboardPage.jsx';
 import { DlqPage } from './pages/DlqPage.jsx';
+import { ForecastPage } from './pages/ForecastPage.jsx';
+import { InventoryPage } from './pages/InventoryPage.jsx';
+import { LoginPage } from './pages/LoginPage.jsx';
+import { ProcurementPage } from './pages/ProcurementPage.jsx';
+import { ProductsPage } from './pages/ProductsPage.jsx';
+import { RegisterPage } from './pages/RegisterPage.jsx';
+import { ShipmentsPage } from './pages/ShipmentsPage.jsx';
+import { SuppliersPage } from './pages/SuppliersPage.jsx';
 import { TeamPage } from './pages/TeamPage.jsx';
+import { WarehousesPage } from './pages/WarehousesPage.jsx';
 
+/** @param {{ children: import('react').ReactNode }} props */
 function ProtectedRoute({ children }) {
   const { isAuthenticated, bootstrapping } = useAuth();
   if (bootstrapping) {
@@ -35,12 +38,34 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+/**
+ * @param {string} routeName
+ * @param {import('react').ReactNode} element
+ */
+function guardRoute(routeName, element) {
+  return <RouteErrorBoundary routeName={routeName}>{element}</RouteErrorBoundary>;
+}
+
+const PROTECTED_ROUTES = [
+  { index: true, name: 'Dashboard', element: <DashboardPage /> },
+  { path: 'warehouses', name: 'Warehouses', element: <WarehousesPage /> },
+  { path: 'suppliers', name: 'Suppliers', element: <SuppliersPage /> },
+  { path: 'products', name: 'Products', element: <ProductsPage /> },
+  { path: 'inventory', name: 'Inventory', element: <InventoryPage /> },
+  { path: 'procurement', name: 'Procurement', element: <ProcurementPage /> },
+  { path: 'shipments', name: 'Shipments', element: <ShipmentsPage /> },
+  { path: 'anomalies', name: 'Anomalies', element: <AnomaliesPage /> },
+  { path: 'forecast', name: 'Forecast', element: <ForecastPage /> },
+  { path: 'dlq', name: 'DLQ', element: <DlqPage /> },
+  { path: 'team', name: 'Team', element: <TeamPage /> },
+];
+
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/accept-invite" element={<AcceptInvitePage />} />
+      <Route path="/login" element={guardRoute('Login', <LoginPage />)} />
+      <Route path="/register" element={guardRoute('Register', <RegisterPage />)} />
+      <Route path="/accept-invite" element={guardRoute('Accept Invite', <AcceptInvitePage />)} />
       <Route
         path="/"
         element={
@@ -49,17 +74,13 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<DashboardPage />} />
-        <Route path="warehouses" element={<WarehousesPage />} />
-        <Route path="suppliers" element={<SuppliersPage />} />
-        <Route path="products" element={<ProductsPage />} />
-        <Route path="inventory" element={<InventoryPage />} />
-        <Route path="procurement" element={<ProcurementPage />} />
-        <Route path="shipments" element={<ShipmentsPage />} />
-        <Route path="anomalies" element={<AnomaliesPage />} />
-        <Route path="forecast" element={<ForecastPage />} />
-        <Route path="dlq" element={<DlqPage />} />
-        <Route path="team" element={<TeamPage />} />
+        {PROTECTED_ROUTES.map((r) =>
+          r.index ? (
+            <Route key="index" index element={guardRoute(r.name, r.element)} />
+          ) : (
+            <Route key={r.path} path={r.path} element={guardRoute(r.name, r.element)} />
+          )
+        )}
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

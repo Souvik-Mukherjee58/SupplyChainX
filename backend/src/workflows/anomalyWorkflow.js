@@ -1,109 +1,42 @@
-import crypto from 'node:crypto';
+// @ts-check
 import mongoose from 'mongoose';
-import { fetchWithTimeout } from '../utils/httpFetch.js';
-import { observeMlPrediction } from '../observability/metrics.js';
-import { Product } from '../modules/products/model.js';
-import { StockMovement } from '../modules/inventory/model.js';
-import { AnomalyAlert, PredictionLog } from '../modules/anomalies/model.js';
+import { anomalyRepository } from '../modules/anomalies/repository.js';
 import { auditService } from '../modules/audit/service.js';
+import { inventoryRepository } from '../modules/inventory/repository.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
+import { productRepository } from '../modules/products/repository.js';
 import { SYSTEM_REORDER_ACTOR_ID } from './reorderWorkflow.js';
+import {
+  callAnomalyMlService,
+  computeMovementFeatures,
+  hashMlInputs,
+} from './anomalyFeatureHelpers.js';
 
-export function hashMlInputs(inputs) {
-  const canonical = JSON.stringify(
-    Object.keys(inputs)
-      .sort()
-      .reduce((acc, k) => {
-        acc[k] = inputs[k];
-        return acc;
-      }, {})
-  );
-  return crypto.createHash('sha256').update(canonical).digest('hex');
-}
+export { hashMlInputs, computeMovementFeatures };
 
-export async function computeMovementFeatures({ orgId, movement, product, session }) {
-  const absQty = Math.abs(movement.quantityDelta);
-  const priorMovements = await StockMovement.find({
-    orgId,
-    productId: product._id,
-    _id: { $ne: movement._id },
-  })
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .session(session)
-    .lean();
+/** @typedef {import('../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../types/common.js').IdLike} IdLike */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../types/entities.js').FeatureContributionDto} FeatureContributionDto */
+/** @typedef {import('../types/events.js').AnomalyCheckEventPayload} AnomalyCheckEventPayload */
+/** @typedef {import('./anomalyFeatureHelpers.js').MovementAnomalyFeatures} MovementAnomalyFeatures */
+/** @typedef {import('./anomalyFeatureHelpers.js').MlAnomalyResponse} MlAnomalyResponse */
+/** @typedef {import('./anomalyFeatureHelpers.js').MovementLike} MovementLike */
+/** @typedef {import('./anomalyFeatureHelpers.js').AnomalyProductLike} AnomalyProductLike */
 
-  let meanQty = Math.max(10, (product.reorderPoint || 10) * 2);
-  let stdQty = Math.max(4, meanQty * 0.25);
-
-  if (priorMovements.length >= 3) {
-    const vals = priorMovements.map((m) => Math.abs(m.quantityDelta));
-    meanQty = Math.max(1, vals.reduce((a, b) => a + b, 0) / vals.length);
-    const variance = vals.reduce((acc, v) => acc + (v - meanQty) ** 2, 0) / vals.length;
-    stdQty = Math.max(2, Math.sqrt(variance));
-  }
-
-  return {
-    absQty,
-    qtyToAvgRatio: Number((absQty / meanQty).toFixed(4)),
-    qtyZVsProduct: Number(((absQty - meanQty) / stdQty).toFixed(4)),
-    isNegativeAdjustment: movement.type === 'adjustment' && movement.quantityDelta < 0 ? 1 : 0,
-    hourOfDay: new Date(movement.createdAt || Date.now()).getUTCHours(),
-    unitCostRatio:
-      product.unitCostPaise > 0
-        ? Number(
-            ((movement.unitCostPaise ?? product.unitCostPaise) / product.unitCostPaise).toFixed(4)
-          )
-        : 1.0,
-  };
-}
-
-async function postAnomalyRequest({ config, fetchImpl, features, requestId }) {
-  return fetchWithTimeout(fetchImpl, `${config.ML_SERVICE_URL}/predict/inventory-anomaly`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Internal-Token': config.ML_INTERNAL_TOKEN,
-    },
-    body: JSON.stringify(features),
-    timeoutMs: config.ML_TIMEOUT_MS ?? 5000,
-    requestId,
-  });
-}
-
-async function callAnomalyMlService({ config, fetchImpl, features, requestId = null }) {
-  if (!config?.ML_SERVICE_URL || !config?.ML_INTERNAL_TOKEN || typeof fetchImpl !== 'function') {
-    throw new Error('ML_SERVICE_URL is required for Workflow C anomaly detection');
-  }
-  const startNs = process.hrtime.bigint();
-  let resp;
-  try {
-    resp = await postAnomalyRequest({ config, fetchImpl, features, requestId });
-  } catch (err) {
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    observeMlPrediction({ model: 'inventory_anomaly', outcome: 'error', durationSec });
-    throw err;
-  }
-  const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-  if (!resp.ok) {
-    observeMlPrediction({
-      model: 'inventory_anomaly',
-      outcome: `http_${resp.status}`,
-      durationSec,
-    });
-    throw new Error(`ML inventory-anomaly endpoint failed with HTTP ${resp.status}`);
-  }
-  const mlResult = await resp.json();
-  observeMlPrediction({
-    model: 'inventory_anomaly',
-    version: mlResult.modelVersion || 'active',
-    outcome: 'ok',
-    durationSec,
-  });
-  return mlResult;
-}
-
-async function createAnomalyAlertAndNotify({
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   movement: MovementLike,
+ *   product: AnomalyProductLike,
+ *   warehouseId: IdLike,
+ *   features: MovementAnomalyFeatures,
+ *   mlResult: MlAnomalyResponse,
+ *   session: MongoSession
+ * }} params
+ */
+async function createAnomalyAlertRecord({
   orgId,
   movement,
   product,
@@ -112,27 +45,46 @@ async function createAnomalyAlertAndNotify({
   mlResult,
   session,
 }) {
-  const [alert] = await AnomalyAlert.create(
-    [
-      {
-        orgId,
-        movementId: movement._id,
-        productId: product._id,
-        warehouseId,
-        anomalyScore: mlResult.anomalyScore,
-        severity: mlResult.severity === 'critical' ? 'critical' : 'warning',
-        algorithm: mlResult.algorithm || 'robust_zscore',
-        modelVersion: mlResult.modelVersion || 'unknown',
-        isSyntheticData: mlResult.isSyntheticData ?? true,
-        datasetLabel: mlResult.datasetLabel || 'synthetic',
-        featureContributions: mlResult.featureContributions || [],
-        status: 'OPEN',
-        notes: `Workflow C detected anomalous ${movement.type} of ${features.absQty} units (ratio ${features.qtyToAvgRatio}x avg, z=${features.qtyZVsProduct})`,
-      },
-    ],
-    { session }
+  return anomalyRepository.createAlert(
+    {
+      orgId,
+      movementId: movement._id,
+      productId: product._id,
+      warehouseId,
+      anomalyScore: mlResult.anomalyScore,
+      severity: mlResult.severity === 'critical' ? 'critical' : 'warning',
+      algorithm: mlResult.algorithm || 'robust_zscore',
+      modelVersion: mlResult.modelVersion || 'unknown',
+      isSyntheticData: mlResult.isSyntheticData ?? true,
+      datasetLabel: mlResult.datasetLabel || 'synthetic',
+      featureContributions: mlResult.featureContributions || [],
+      status: 'OPEN',
+      notes: `Workflow C detected anomalous ${movement.type} of ${features.absQty} units (ratio ${features.qtyToAvgRatio}x avg, z=${features.qtyZVsProduct})`,
+    },
+    session
   );
+}
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   movement: MovementLike,
+ *   product: AnomalyProductLike,
+ *   alert: { _id: import('mongoose').Types.ObjectId, severity: 'warning' | 'critical', anomalyScore: number, algorithm: string, datasetLabel: string, isSyntheticData: boolean },
+ *   features: MovementAnomalyFeatures,
+ *   mlResult: MlAnomalyResponse,
+ *   session: MongoSession
+ * }} params
+ */
+async function recordAnomalyAuditAndNotification({
+  orgId,
+  movement,
+  product,
+  alert,
+  features,
+  mlResult,
+  session,
+}) {
   await auditService.record(
     {
       orgId,
@@ -152,7 +104,7 @@ async function createAnomalyAlertAndNotify({
     session
   );
 
-  const notification = await notificationRepository.create(
+  return notificationRepository.create(
     {
       orgId,
       type: 'anomaly_alert',
@@ -173,19 +125,39 @@ async function createAnomalyAlertAndNotify({
     },
     session
   );
-
-  return { alert, notification };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   movement: MovementLike,
+ *   features: MovementAnomalyFeatures,
+ *   mlResult: MlAnomalyResponse
+ * }} params
+ * @returns {{
+ *   orgId: IdLike,
+ *   modelName: 'inventory_anomaly',
+ *   modelVersion: string,
+ *   algorithm: string,
+ *   isSyntheticData: boolean,
+ *   datasetLabel: string,
+ *   entityType: 'stock_movement',
+ *   entityId: string,
+ *   inputsHash: string,
+ *   inputs: MovementAnomalyFeatures,
+ *   output: { isAnomaly: boolean, anomalyScore: number, severity: 'normal' | 'warning' | 'critical' | undefined },
+ *   featureContributions: FeatureContributionDto[]
+ * }}
+ */
 function buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult }) {
   return {
     orgId,
-    modelName: /** @type {'inventory_anomaly'} */ ('inventory_anomaly'),
+    modelName: 'inventory_anomaly',
     modelVersion: mlResult.modelVersion || 'unknown',
     algorithm: mlResult.algorithm || 'robust_zscore',
     isSyntheticData: mlResult.isSyntheticData ?? true,
     datasetLabel: mlResult.datasetLabel || 'synthetic',
-    entityType: /** @type {'stock_movement'} */ ('stock_movement'),
+    entityType: 'stock_movement',
     entityId: movement._id.toString(),
     inputsHash: hashMlInputs(features),
     inputs: features,
@@ -198,6 +170,44 @@ function buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult }) {
   };
 }
 
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   movementId: string | undefined,
+ *   productId: string | undefined,
+ *   warehouseId: string | undefined,
+ *   session: MongoSession
+ * }} params
+ */
+async function loadAnomalyCheckContext({ orgId, movementId, productId, warehouseId, session }) {
+  if (!movementId || !productId || !warehouseId) {
+    return { skipResult: { skipped: true, reason: 'movement_or_product_not_found' } };
+  }
+
+  const existingAlert = await anomalyRepository.findAlertByMovement({ orgId, movementId }, session);
+  if (existingAlert) {
+    return {
+      skipResult: { deduplicated: true, isAnomaly: true, alertId: existingAlert._id.toString() },
+    };
+  }
+
+  const movement = await inventoryRepository.findMovementByIdAndOrg(movementId, orgId, session);
+  const product = await productRepository.findByIdAndOrg(productId, orgId, session);
+  if (!movement || !product) {
+    return { skipResult: { skipped: true, reason: 'movement_or_product_not_found' } };
+  }
+  return { movement, product, warehouseId };
+}
+
+/**
+ * @param {{
+ *   payload: AnomalyCheckEventPayload,
+ *   config: AppConfig,
+ *   fetchImpl?: FetchFn,
+ *   requestId?: string | null,
+ *   session: MongoSession
+ * }} params
+ */
 export async function processAnomalyCheck({
   payload,
   config,
@@ -206,41 +216,41 @@ export async function processAnomalyCheck({
   session,
 }) {
   const { orgId, movementId, productId, warehouseId } = payload;
+  const ctx = await loadAnomalyCheckContext({ orgId, movementId, productId, warehouseId, session });
+  if ('skipResult' in ctx) return ctx.skipResult;
 
-  const existingAlert = await AnomalyAlert.findOne({ orgId, movementId }).session(session).lean();
-  if (existingAlert) {
-    return { deduplicated: true, isAnomaly: true, alertId: existingAlert._id.toString() };
-  }
-
-  const movement = await StockMovement.findOne({ _id: movementId, orgId }).session(session).lean();
-  const product = await Product.findOne({ _id: productId, orgId }).session(session).lean();
-
-  if (!movement || !product) {
-    return { skipped: true, reason: 'movement_or_product_not_found' };
-  }
-
+  const { movement, product } = ctx;
   const features = await computeMovementFeatures({ orgId, movement, product, session });
   const mlResult = await callAnomalyMlService({
     config,
     fetchImpl,
     features,
-    requestId: requestId || payload?.requestId || null,
+    requestId: requestId || payload.requestId || null,
   });
 
-  await PredictionLog.create(
-    [buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult })],
-    { session }
+  await anomalyRepository.createPredictionLog(
+    buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult }),
+    session
   );
 
   if (!mlResult.isAnomaly) {
     return { deduplicated: false, isAnomaly: false, anomalyScore: mlResult.anomalyScore };
   }
 
-  const { alert, notification } = await createAnomalyAlertAndNotify({
+  const alert = await createAnomalyAlertRecord({
     orgId,
     movement,
     product,
-    warehouseId,
+    warehouseId: ctx.warehouseId,
+    features,
+    mlResult,
+    session,
+  });
+  const notification = await recordAnomalyAuditAndNotification({
+    orgId,
+    movement,
+    product,
+    alert,
     features,
     mlResult,
     session,

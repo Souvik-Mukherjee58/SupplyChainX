@@ -1,138 +1,19 @@
+// @ts-check
 import { useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import {
-  Area,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
-import { apiRequest } from '../api/client.js';
+import { ForecastResultSection } from '../components/ForecastResultSection.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { useDemandForecastMutation, useForecastLookups } from '../hooks/useOperationsQueries.js';
 
-function ForecastKpiCard({ label, value, subtitle }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-xs uppercase text-slate-500">{label}</p>
-      <p className="mt-1 text-lg font-bold">{value}</p>
-      <p className="text-xs text-slate-500">{subtitle}</p>
-    </div>
-  );
-}
+/** @typedef {import('../types/api.js').ProductDto} ProductDto */
+/** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
+/** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
 
-function formatForecastModel(result) {
-  return result.isBaseline || result.algorithm === 'seasonal_naive'
-    ? 'Baseline (seasonal_naive)'
-    : result.algorithm;
-}
-
-function ForecastKpiCards({ result }) {
-  const m = result.metrics ?? {};
-  const wapeText = m.wape !== undefined ? `${(m.wape * 100).toFixed(1)}%` : '—';
-  const covText =
-    m.empirical_coverage_80 !== undefined ? `${(m.empirical_coverage_80 * 100).toFixed(1)}%` : '—';
-  const maeText = m.mae ?? '—';
-  const rmseText = m.rmse ?? '—';
-
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <ForecastKpiCard
-        label="Total Predicted Demand"
-        value={String(result.totalPredictedQty)}
-        subtitle={`Next ${result.horizonDays} days (${result.historyDaysCount} org history days)`}
-      />
-      <ForecastKpiCard
-        label="Active ML Model"
-        value={formatForecastModel(result)}
-        subtitle={`${result.modelName} (${result.modelVersion}) · ${result.granularity ?? 'weekly'}`}
-      />
-      <ForecastKpiCard
-        label="Primary: WAPE / MASE"
-        value={`${wapeText} / ${m.mase ?? '—'}`}
-        subtitle={`MAE ${maeText} · RMSE ${rmseText}`}
-      />
-      <ForecastKpiCard
-        label="Interval Coverage / sMAPE"
-        value={`${covText} / ${m.smape ?? '—'}%`}
-        subtitle="Empirical 80% interval coverage"
-      />
-    </div>
-  );
-}
-
-function ForecastResultSection({ result }) {
-  if (!result) return null;
-  const chartData = (result.forecast || []).map((pt) => ({
-    date: pt.date,
-    predictedQty: pt.predictedQty,
-    interval: [pt.lowerBound, pt.upperBound],
-    lowerBound: pt.lowerBound,
-    upperBound: pt.upperBound,
-  }));
-
-  return (
-    <div className="space-y-6">
-      <ForecastKpiCards result={result} />
-
-      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-4 text-lg font-semibold">
-          Daily Forecast &amp; 80% Prediction Interval ({result.product?.sku})
-        </h2>
-        <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-              <XAxis dataKey="date" />
-              <YAxis />
-              <Tooltip />
-              <Area
-                type="monotone"
-                dataKey="interval"
-                stroke="none"
-                fill="#38bdf8"
-                fillOpacity={0.2}
-                name="80% Interval"
-              />
-              <Line
-                type="monotone"
-                dataKey="predictedQty"
-                stroke="#0284c7"
-                strokeWidth={2}
-                name="Predicted Qty"
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-3 text-lg font-semibold">Step-1 Feature Contributions</h2>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {(result.featureContributions || []).map((fc) => (
-            <div
-              key={fc.feature}
-              className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-800"
-            >
-              <div>
-                <span className="font-mono text-xs font-semibold">{fc.feature}</span>
-                <span className="ml-2 text-xs text-slate-500">val={fc.value}</span>
-              </div>
-              <span
-                className={`font-semibold ${fc.contribution >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}
-              >
-                {fc.contribution >= 0 ? `+${fc.contribution}` : fc.contribution}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
+/**
+ * @param {{
+ *   forecastMut: ReturnType<typeof useDemandForecastMutation>,
+ *   result: ForecastResponseDto | undefined
+ * }} props
+ */
 function ForecastStatusSection({ forecastMut, result }) {
   if (forecastMut.isPending)
     return <LoadingState message="Querying FastAPI ML model registry..." />;
@@ -148,16 +29,23 @@ function ForecastStatusSection({ forecastMut, result }) {
   return <ForecastResultSection result={result} />;
 }
 
-function ForecastSelectControls({
+/**
+ * @param {{
+ *   products: ProductDto[],
+ *   warehouses: WarehouseDto[],
+ *   activeProductId: string,
+ *   setProductId: (id: string) => void,
+ *   warehouseId: string,
+ *   setWarehouseId: (id: string) => void
+ * }} props
+ */
+function ForecastEntitySelectors({
   products,
   warehouses,
   activeProductId,
   setProductId,
   warehouseId,
   setWarehouseId,
-  horizonDays,
-  setHorizonDays,
-  isPending,
 }) {
   return (
     <>
@@ -197,6 +85,21 @@ function ForecastSelectControls({
           ))}
         </select>
       </div>
+    </>
+  );
+}
+
+/**
+ * @param {{
+ *   horizonDays: number,
+ *   setHorizonDays: (h: number) => void,
+ *   canSubmit: boolean,
+ *   isPending: boolean
+ * }} props
+ */
+function ForecastHorizonAndSubmit({ horizonDays, setHorizonDays, canSubmit, isPending }) {
+  return (
+    <>
       <div>
         <label htmlFor="fc-horizon" className="block text-sm font-medium">
           Horizon (Days)
@@ -215,7 +118,7 @@ function ForecastSelectControls({
       <div className="flex items-end">
         <button
           type="submit"
-          disabled={!activeProductId || isPending}
+          disabled={!canSubmit || isPending}
           className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
         >
           {isPending ? 'Running ML Inference...' : 'Generate Forecast'}
@@ -229,31 +132,21 @@ export function ForecastPage() {
   const [productId, setProductId] = useState('');
   const [warehouseId, setWarehouseId] = useState('');
   const [horizonDays, setHorizonDays] = useState(14);
-
-  const productsQuery = useQuery({
-    queryKey: ['products', 'forecast'],
-    queryFn: () => apiRequest('/products?page=1&limit=100'),
-  });
-
-  const warehousesQuery = useQuery({
-    queryKey: ['warehouses', 'forecast'],
-    queryFn: () => apiRequest('/warehouses?page=1&limit=100'),
-  });
-
-  const forecastMut = useMutation({
-    mutationFn: (body) => apiRequest('/forecast/demand', { method: 'POST', body }),
-  });
+  const { productsQuery, warehousesQuery } = useForecastLookups();
+  const forecastMut = useDemandForecastMutation();
 
   const products = productsQuery.data?.data ?? [];
   const warehouses = warehousesQuery.data?.data ?? [];
   const activeProductId = productId || products[0]?._id || '';
 
-  const handleRun = (e) => {
+  const handleRun = (/** @type {import('react').FormEvent} */ e) => {
     e.preventDefault();
     if (!activeProductId) return;
-    const payload = { productId: activeProductId, horizonDays: Number(horizonDays) };
-    if (warehouseId) payload.warehouseId = warehouseId;
-    forecastMut.mutate(payload);
+    forecastMut.mutate({
+      productId: activeProductId,
+      horizonDays: Number(horizonDays),
+      ...(warehouseId ? { warehouseId } : {}),
+    });
   };
 
   return (
@@ -265,24 +158,25 @@ export function ForecastPage() {
           intervals and feature attributions
         </p>
       </div>
-
       <form
         onSubmit={handleRun}
         className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-4 dark:border-slate-800 dark:bg-slate-900"
       >
-        <ForecastSelectControls
+        <ForecastEntitySelectors
           products={products}
           warehouses={warehouses}
           activeProductId={activeProductId}
           setProductId={setProductId}
           warehouseId={warehouseId}
           setWarehouseId={setWarehouseId}
+        />
+        <ForecastHorizonAndSubmit
           horizonDays={horizonDays}
           setHorizonDays={setHorizonDays}
+          canSubmit={Boolean(activeProductId)}
           isPending={forecastMut.isPending}
         />
       </form>
-
       <ForecastStatusSection forecastMut={forecastMut} result={forecastMut.data?.data} />
     </div>
   );

@@ -1,7 +1,18 @@
+// @ts-check
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatPaise } from '../utils/formatters.js';
 import { EmptyState } from './StateViews.jsx';
 
+/** @typedef {import('../hooks/useDashboardQueries.js').AnalyticsFilterState} AnalyticsFilterState */
+/** @typedef {import('../types/api.js').ProductDto} ProductDto */
+/** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
+/** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
+/** @typedef {import('../types/operations.js').AnalyticsKpisDto} AnalyticsKpisDto */
+/** @typedef {import('../types/operations.js').DashboardSummaryDto} DashboardSummaryDto */
+
+/**
+ * @param {{ title: string, value: string, subtitle?: string | undefined }} props
+ */
 export function KpiCard({ title, value, subtitle }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -14,6 +25,15 @@ export function KpiCard({ title, value, subtitle }) {
   );
 }
 
+/**
+ * @param {{
+ *   filters: AnalyticsFilterState,
+ *   setFilters: import('react').Dispatch<import('react').SetStateAction<AnalyticsFilterState>>,
+ *   warehouses: WarehouseDto[],
+ *   suppliers: SupplierDto[],
+ *   products: ProductDto[]
+ * }} props
+ */
 export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers, products }) {
   return (
     <div className="flex flex-wrap gap-2">
@@ -74,6 +94,7 @@ export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers,
   );
 }
 
+/** @param {{ kpis?: AnalyticsKpisDto | undefined }} props */
 export function OperationalKpiRow({ kpis }) {
   if (!kpis) return null;
   const forecastText =
@@ -89,6 +110,15 @@ export function OperationalKpiRow({ kpis }) {
   );
 }
 
+/**
+ * @typedef {object} ChartSpendPoint
+ * @property {string} month
+ * @property {number} spendRupees
+ * @property {number} spendPaise
+ * @property {number} orderCount
+ */
+
+/** @param {{ chartData: ChartSpendPoint[] }} props */
 export function SpendChartSection({ chartData }) {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -106,7 +136,10 @@ export function SpendChartSection({ chartData }) {
               <XAxis dataKey="month" />
               <YAxis />
               <Tooltip
-                formatter={(_val, _name, props) => [formatPaise(props.payload.spendPaise), 'Spend']}
+                formatter={(_val, _name, item) => [
+                  formatPaise(item?.payload?.spendPaise ?? 0),
+                  'Spend',
+                ]}
               />
               <Bar dataKey="spendRupees" fill="#0284c7" radius={[6, 6, 0, 0]} />
             </BarChart>
@@ -117,6 +150,7 @@ export function SpendChartSection({ chartData }) {
   );
 }
 
+/** @param {{ data: DashboardSummaryDto }} props */
 export function PrimaryOverviewKpis({ data }) {
   const onTimeLabel =
     data.supplierOnTimeRatePct === null ? 'No deliveries' : `${data.supplierOnTimeRatePct}%`;

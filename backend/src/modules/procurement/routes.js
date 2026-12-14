@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
@@ -16,10 +17,10 @@ import {
 } from './schema.js';
 import { procurementController } from './controller.js';
 
-export function createProcurementRouter(config) {
-  const router = Router();
-  router.use(authenticate(config));
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 
+/** @param {import('express').Router} router */
+function registerRequisitionRoutes(router) {
   router.get(
     '/requisitions',
     requirePermission('requisitions', 'read'),
@@ -64,7 +65,10 @@ export function createProcurementRouter(config) {
     validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
     asyncHandler(procurementController.convertToPo)
   );
+}
 
+/** @param {import('express').Router} router */
+function registerPurchaseOrderRoutes(router) {
   router.get(
     '/purchase-orders',
     requirePermission('purchase_orders', 'read'),
@@ -90,6 +94,13 @@ export function createProcurementRouter(config) {
     validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
     asyncHandler(procurementController.closePurchaseOrder)
   );
+}
 
+/** @param {AppConfig} config */
+export function createProcurementRouter(config) {
+  const router = Router();
+  router.use(authenticate(config));
+  registerRequisitionRoutes(router);
+  registerPurchaseOrderRoutes(router);
   return router;
 }

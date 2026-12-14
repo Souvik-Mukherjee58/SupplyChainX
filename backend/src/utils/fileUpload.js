@@ -6,6 +6,7 @@ import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
 import { AppError } from './envelope.js';
 
+/** @type {Record<string, string>} */
 export const ALLOWED_MIME_TYPES = {
   'application/pdf': 'pdf',
   'image/png': 'png',
@@ -25,7 +26,7 @@ export const supplierUploadMiddleware = multer({
 /**
  * Sniff actual magic bytes using `file-type` library (independent of user extension/headers).
  * @param {Buffer} buffer
- * @param {string | undefined} declaredMime
+ * @param {string | undefined} [declaredMime]
  * @returns {Promise<{ detectedMime: string, ext: string }>}
  */
 export async function sniffAndValidateFileType(buffer, declaredMime) {
@@ -39,7 +40,8 @@ export async function sniffAndValidateFileType(buffer, declaredMime) {
   const normalizedDeclared = normalizeDeclaredMime(declaredMime);
   const detected = await fileTypeFromBuffer(buffer);
   const detectedMime = detected?.mime;
-  if (!detectedMime || !ALLOWED_MIME_TYPES[detectedMime]) {
+  const ext = detectedMime ? ALLOWED_MIME_TYPES[detectedMime] : undefined;
+  if (!detectedMime || !ext) {
     throw new AppError(
       400,
       'INVALID_FILE_SIGNATURE',
@@ -56,15 +58,20 @@ export async function sniffAndValidateFileType(buffer, declaredMime) {
 
   return {
     detectedMime,
-    ext: ALLOWED_MIME_TYPES[detectedMime],
+    ext,
   };
 }
 
+/**
+ * @param {string | undefined} declaredMime
+ * @returns {string}
+ */
 function normalizeDeclaredMime(declaredMime) {
-  const normalized = String(declaredMime || '')
-    .split(';')[0]
-    .trim()
-    .toLowerCase();
+  const normalized =
+    String(declaredMime || '')
+      .split(';')[0]
+      ?.trim()
+      .toLowerCase() ?? '';
   if (normalized && !ALLOWED_MIME_TYPES[normalized]) {
     throw new AppError(
       415,
@@ -76,7 +83,7 @@ function normalizeDeclaredMime(declaredMime) {
 }
 
 /**
- * @param {string} rawName
+ * @param {string | undefined} rawName
  * @returns {string}
  */
 export function sanitizeFilename(rawName) {
@@ -86,7 +93,7 @@ export function sanitizeFilename(rawName) {
 }
 
 /**
- * @param {{ buffer: Buffer, mimeType?: string, originalName?: string }} input
+ * @param {{ buffer: Buffer, mimeType?: string | undefined, originalName?: string | undefined }} input
  */
 export async function validateAndPrepareUpload({ buffer, mimeType, originalName }) {
   const { detectedMime, ext } = await sniffAndValidateFileType(buffer, mimeType);
@@ -99,7 +106,7 @@ export async function validateAndPrepareUpload({ buffer, mimeType, originalName 
 }
 
 /**
- * @param {{ uploadDir?: string, orgId: string, buffer: Buffer, ext: string }} input
+ * @param {{ uploadDir?: string | undefined, orgId: string, buffer: Buffer, ext: string }} input
  */
 export async function saveUploadedFile({ uploadDir, orgId, buffer, ext }) {
   const rootDir = path.resolve(uploadDir || './uploads');
@@ -120,7 +127,7 @@ export async function saveUploadedFile({ uploadDir, orgId, buffer, ext }) {
 }
 
 /**
- * @param {{ uploadDir?: string, storageKey: string }} input
+ * @param {{ uploadDir?: string | undefined, storageKey: string }} input
  */
 export async function readUploadedFile({ uploadDir, storageKey }) {
   const rootDir = path.resolve(uploadDir || './uploads');

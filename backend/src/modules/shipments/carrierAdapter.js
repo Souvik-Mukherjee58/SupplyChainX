@@ -1,26 +1,66 @@
 // @ts-check
 import crypto from 'node:crypto';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+
+/**
+ * @typedef {object} CarrierCreateTrackingParams
+ * @property {IdLike} orgId
+ * @property {string} poNumber
+ * @property {string} origin
+ * @property {string} destination
+ * @property {Date | string} expectedDeliveryDate
+ * @property {number} [simulatedDelayHours]
+ */
+
+/**
+ * @typedef {object} CarrierShipmentState
+ * @property {string} status
+ * @property {string} carrierCode
+ * @property {Date | string} eta
+ * @property {Date | string} expectedDeliveryDate
+ * @property {string} [destination]
+ * @property {string} [delayReason]
+ */
+
+/**
+ * @typedef {object} CarrierTrackingUpdateOptions
+ * @property {'advance' | 'delay' | 'deliver'} [action]
+ * @property {number} [delayHours]
+ * @property {string | undefined} [location]
+ * @property {string | undefined} [message]
+ */
+
+/** @type {readonly ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR']} */
 export const CARRIER_CODES = ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR'];
 
 const ADVANCE_FLOW = ['LABEL_CREATED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
 
 export class CarrierAdapterInterface {
-  /** @param {any} _params */
+  /** @param {CarrierCreateTrackingParams} _params */
   createTracking(_params) {
     throw new Error('Not implemented');
   }
 
   /**
-   * @param {any} _shipment
-   * @param {any} [_options]
+   * @param {CarrierShipmentState} _shipment
+   * @param {CarrierTrackingUpdateOptions} [_options]
    */
   fetchTrackingUpdate(_shipment, _options) {
     throw new Error('Not implemented');
   }
 }
 
-function buildDelayTransition(shipment, expectedMs, delayHours, location, message) {
+/**
+ * @param {{
+ *   shipment: CarrierShipmentState,
+ *   expectedMs: number,
+ *   delayHours: number,
+ *   location: string,
+ *   message: string
+ * }} params
+ */
+function buildDelayTransition({ shipment, expectedMs, delayHours, location, message }) {
   const baseMs = Math.max(expectedMs, new Date(shipment.eta).getTime());
   const nextEta = new Date(baseMs + delayHours * 3600 * 1000);
   const delayReason = message || `Carrier transit delay (+${delayHours}h beyond promised ETA)`;
@@ -34,6 +74,12 @@ function buildDelayTransition(shipment, expectedMs, delayHours, location, messag
   };
 }
 
+/**
+ * @param {CarrierShipmentState} shipment
+ * @param {Date} now
+ * @param {string} location
+ * @param {string} message
+ */
 function buildDeliverTransition(shipment, now, location, message) {
   const dest = location || shipment.destination || 'Receiving Dock';
   return {
@@ -46,15 +92,19 @@ function buildDeliverTransition(shipment, now, location, message) {
   };
 }
 
+/**
+ * @param {CarrierShipmentState} shipment
+ * @param {string} location
+ * @param {string} message
+ */
 function buildAdvanceTransition(shipment, location, message) {
   let nextStatus = shipment.status;
   if (shipment.status === 'DELAYED') {
     nextStatus = 'IN_TRANSIT';
   } else {
     const idx = ADVANCE_FLOW.indexOf(shipment.status);
-    if (idx >= 0 && idx < ADVANCE_FLOW.length - 1) {
-      nextStatus = ADVANCE_FLOW[idx + 1];
-    }
+    const candidate = idx >= 0 && idx < ADVANCE_FLOW.length - 1 ? ADVANCE_FLOW[idx + 1] : undefined;
+    if (candidate) nextStatus = candidate;
   }
   return {
     nextStatus,
@@ -73,6 +123,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
     this.carrierCode = carrierCode;
   }
 
+  /** @param {CarrierCreateTrackingParams} params */
   createTracking({
     orgId,
     poNumber,
@@ -116,6 +167,10 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
     };
   }
 
+  /**
+   * @param {CarrierShipmentState} shipment
+   * @param {CarrierTrackingUpdateOptions} [options]
+   */
   fetchTrackingUpdate(
     shipment,
     { action = 'advance', delayHours = 48, location = '', message = '' } = {}
@@ -124,7 +179,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
     const now = new Date();
     const t =
       action === 'delay'
-        ? buildDelayTransition(shipment, expectedMs, delayHours, location, message)
+        ? buildDelayTransition({ shipment, expectedMs, delayHours, location, message })
         : action === 'deliver'
           ? buildDeliverTransition(shipment, now, location, message)
           : buildAdvanceTransition(shipment, location, message);
@@ -156,6 +211,7 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
     this.carrierCode = 'SIM-BACKUP-AIR';
   }
 
+  /** @param {CarrierCreateTrackingParams} params */
   createTracking({ poNumber, origin, destination, expectedDeliveryDate, simulatedDelayHours = 0 }) {
     const token = crypto
       .createHash('md5')
@@ -186,6 +242,10 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
     };
   }
 
+  /**
+   * @param {CarrierShipmentState} shipment
+   * @param {CarrierTrackingUpdateOptions} [options]
+   */
   fetchTrackingUpdate(shipment, options = {}) {
     return new SimulatedCarrierAdapter(this.carrierCode).fetchTrackingUpdate(shipment, {
       delayHours: 24,
@@ -196,7 +256,7 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
 
 /** @param {string} carrierCode */
 export function createCarrierAdapter(carrierCode) {
-  if (!CARRIER_CODES.includes(carrierCode)) {
+  if (!CARRIER_CODES.some((c) => c === carrierCode)) {
     throw new Error(`Unsupported simulated carrier: ${carrierCode}`);
   }
   return carrierCode === 'SIM-BACKUP-AIR'

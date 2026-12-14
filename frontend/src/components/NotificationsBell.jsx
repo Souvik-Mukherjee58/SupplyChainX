@@ -1,21 +1,18 @@
-import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { io } from 'socket.io-client';
-import { apiRequest, getAccessToken } from '../api/client.js';
+// @ts-check
+import { useState } from 'react';
 import { useAuth } from '../context/hooks.js';
+import { useNotificationFeed } from '../hooks/useNotificationFeed.js';
 
-function getSocketBaseUrl() {
-  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1';
-  if (apiBase.startsWith('/')) {
-    return window.location.origin;
-  }
-  try {
-    return new URL(apiBase).origin;
-  } catch {
-    return 'http://localhost:4000';
-  }
-}
+/** @typedef {import('../types/operations.js').NotificationDto} NotificationDto */
 
+/**
+ * @param {{
+ *   notifications: NotificationDto[],
+ *   unreadCount: number,
+ *   onMarkAll: () => void,
+ *   onMarkOne: (id: string) => void
+ * }} props
+ */
 function NotificationsPanel({ notifications, unreadCount, onMarkAll, onMarkOne }) {
   return (
     <div
@@ -74,48 +71,8 @@ function NotificationsPanel({ notifications, unreadCount, onMarkAll, onMarkOne }
 
 export function NotificationsBell() {
   const { isAuthenticated } = useAuth();
-  const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
-
-  const notifQuery = useQuery({
-    queryKey: ['notifications'],
-    queryFn: () => apiRequest('/notifications?page=1&limit=15'),
-    enabled: isAuthenticated,
-    refetchInterval: 30000,
-  });
-
-  const markReadMut = useMutation({
-    mutationFn: (id) => apiRequest(`/notifications/${id}/read`, { method: 'PATCH' }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
-  });
-
-  const markAllMut = useMutation({
-    mutationFn: () => apiRequest('/notifications/read-all', { method: 'POST' }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
-  });
-
-  useEffect(() => {
-    const token = getAccessToken();
-    if (!isAuthenticated || !token) return undefined;
-
-    const socket = io(getSocketBaseUrl(), {
-      auth: { token },
-      transports: ['websocket', 'polling'],
-    });
-
-    const refreshAll = () => {
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
-      queryClient.invalidateQueries({ queryKey: ['requisitions'] });
-      queryClient.invalidateQueries({ queryKey: ['anomalies'] });
-    };
-
-    socket.on('notification:created', refreshAll);
-    socket.on('notifications:synced', refreshAll);
-
-    return () => {
-      socket.disconnect();
-    };
-  }, [isAuthenticated, queryClient]);
+  const { notifQuery, markReadMut, markAllMut } = useNotificationFeed(isAuthenticated);
 
   const notifications = notifQuery.data?.data?.notifications || [];
   const unreadCount = notifQuery.data?.data?.unreadCount || 0;

@@ -1,3 +1,5 @@
+"""Structured request tracing and Prometheus metrics exposition."""
+
 import hmac
 import ipaddress
 import json
@@ -7,7 +9,12 @@ import time
 import uuid
 from typing import Any
 
-from fastapi import FastAPI, Request, Response, status
+from fastapi import FastAPI, Request, Response
+from starlette.middleware.base import RequestResponseEndpoint
+
+from app.config import Settings
+from app.exceptions import AccessForbiddenError
+from app.inference import ModelRegistryBundle
 
 logger = logging.getLogger("supplychainx.ml")
 
@@ -24,13 +31,21 @@ class MlMetricsStore:
         self.pred_hist: dict[tuple[str, str, str], dict[str, Any]] = {}
 
     def record_http(self, method: str, path: str, status_code: int) -> None:
+        """Increment HTTP request and error counters."""
         with self._lock:
             key = (method, path, status_code)
             self.http_total[key] = self.http_total.get(key, 0) + 1
             if status_code >= 500:
                 self.http_errors[key] = self.http_errors.get(key, 0) + 1
 
-    def observe_prediction(self, model: str, version: str, outcome: str, duration_sec: float) -> None:
+    def observe_prediction(
+        self,
+        model: str,
+        version: str,
+        outcome: str,
+        duration_sec: float,
+    ) -> None:
+        """Record model prediction duration into latency histogram buckets."""
         with self._lock:
             key = (model, version, outcome)
             entry = self.pred_hist.setdefault(
@@ -43,43 +58,67 @@ class MlMetricsStore:
                 if duration_sec <= b:
                     entry["buckets"][b] += 1
 
-    def render_prometheus(self, models_state: dict[str, dict[str, Any]]) -> str:
+    def _render_http_lines(self) -> list[str]:
         lines: list[str] = [
             "# HELP ml_http_requests_total Total HTTP requests handled by ML service",
             "# TYPE ml_http_requests_total counter",
         ]
-        with self._lock:
-            for (m, p, s), val in sorted(self.http_total.items()):
-                lines.append(f'ml_http_requests_total{{method="{m}",path="{p}",status_code="{s}"}} {val}')
-            lines.extend([
+        for (method, path, code), val in sorted(self.http_total.items()):
+            lines.append(
+                f'ml_http_requests_total{{method="{method}",'
+                f'path="{path}",status_code="{code}"}} {val}'
+            )
+        lines.extend(
+            [
                 "# HELP ml_http_errors_total Total 5xx errors in ML service",
                 "# TYPE ml_http_errors_total counter",
-            ])
-            for (m, p, s), val in sorted(self.http_errors.items()):
-                lines.append(f'ml_http_errors_total{{method="{m}",path="{p}",status_code="{s}"}} {val}')
-            lines.extend([
-                "# HELP ml_prediction_duration_seconds ML prediction inference latency in seconds",
-                "# TYPE ml_prediction_duration_seconds histogram",
-            ])
-            for (model, ver, out), entry in sorted(self.pred_hist.items()):
-                lbl = f'model="{model}",version="{ver}",outcome="{out}"'
-                for b in _BUCKETS:
-                    lines.append(f'ml_prediction_duration_seconds_bucket{{{lbl},le="{b}"}} {entry["buckets"][b]}')
-                lines.append(f'ml_prediction_duration_seconds_bucket{{{lbl},le="+Inf"}} {entry["count"]}')
-                lines.append(f'ml_prediction_duration_seconds_sum{{{lbl}}} {entry["sum"]:.6f}')
-                lines.append(f'ml_prediction_duration_seconds_count{{{lbl}}} {entry["count"]}')
+            ]
+        )
+        for (method, path, code), val in sorted(self.http_errors.items()):
+            lines.append(
+                f'ml_http_errors_total{{method="{method}",'
+                f'path="{path}",status_code="{code}"}} {val}'
+            )
+        return lines
 
-        lines.extend([
-            "# HELP ml_active_model_info Active model metadata",
-            "# TYPE ml_active_model_info gauge",
-        ])
-        for name, entry in sorted(models_state.items()):
-            meta = entry.get("metadata", {})
+    def _render_prediction_lines(self) -> list[str]:
+        lines: list[str] = [
+            "# HELP ml_prediction_duration_seconds ML prediction inference latency in seconds",
+            "# TYPE ml_prediction_duration_seconds histogram",
+        ]
+        for (model, ver, out), entry in sorted(self.pred_hist.items()):
+            lbl = f'model="{model}",version="{ver}",outcome="{out}"'
+            for bucket in _BUCKETS:
+                count = entry["buckets"][bucket]
+                lines.append(
+                    f'ml_prediction_duration_seconds_bucket{{{lbl},le="{bucket}"}} {count}'
+                )
+            lines.append(
+                f'ml_prediction_duration_seconds_bucket{{{lbl},le="+Inf"}} {entry["count"]}'
+            )
+            lines.append(f'ml_prediction_duration_seconds_sum{{{lbl}}} {entry["sum"]:.6f}')
+            lines.append(f'ml_prediction_duration_seconds_count{{{lbl}}} {entry["count"]}')
+        return lines
+
+    def render_prometheus(self, models_metadata: dict[str, dict[str, Any]]) -> str:
+        """Render all HTTP, inference latency, and active model info metrics."""
+        with self._lock:
+            lines = self._render_http_lines()
+            lines.extend(self._render_prediction_lines())
+
+        lines.extend(
+            [
+                "# HELP ml_active_model_info Active model metadata",
+                "# TYPE ml_active_model_info gauge",
+            ]
+        )
+        for name, meta in sorted(models_metadata.items()):
             ver = meta.get("version", "unknown")
             algo = meta.get("algorithm", "unknown")
             is_base = str(bool(meta.get("is_baseline", False))).lower()
             lines.append(
-                f'ml_active_model_info{{model="{name}",version="{ver}",algorithm="{algo}",is_baseline="{is_base}"}} 1'
+                f'ml_active_model_info{{model="{name}",version="{ver}",'
+                f'algorithm="{algo}",is_baseline="{is_base}"}} 1'
             )
         return "\n".join(lines) + "\n"
 
@@ -95,17 +134,24 @@ def _is_internal_caller(request: Request, expected_token: str) -> bool:
         return True
     try:
         ip = ipaddress.ip_address(host)
-        return ip.is_loopback or ip.is_private
     except ValueError:
         return False
+    return ip.is_loopback or ip.is_private
 
 
-def install_observability(app: FastAPI, state: dict[str, Any], settings: Any) -> MlMetricsStore:
+def install_observability(
+    app: FastAPI,
+    bundle: ModelRegistryBundle,
+    settings: Settings,
+) -> MlMetricsStore:
+    """Attach request tracing middleware and internal Prometheus /metrics endpoint."""
     store = MlMetricsStore()
-    state["metrics"] = store
 
     @app.middleware("http")
-    async def request_tracing_middleware(request: Request, call_next):
+    async def request_tracing_middleware(
+        request: Request,
+        call_next: RequestResponseEndpoint,
+    ) -> Response:
         req_id = request.headers.get("x-request-id") or str(uuid.uuid4())
         start = time.perf_counter()
         response = await call_next(request)
@@ -127,11 +173,10 @@ def install_observability(app: FastAPI, state: dict[str, Any], settings: Any) ->
         return response
 
     @app.get("/metrics")
-    def metrics(request: Request):
-        if not _is_internal_caller(request, settings.ML_INTERNAL_TOKEN):
-            return Response(status_code=status.HTTP_403_FORBIDDEN, content="Internal only")
-        body = store.render_prometheus(state.get("models", {}))
+    def metrics(request: Request) -> Response:
+        if not _is_internal_caller(request, settings.ml_internal_token):
+            raise AccessForbiddenError.internal_only()
+        body = store.render_prometheus(bundle.snapshot_metadata())
         return Response(content=body, media_type="text/plain; version=0.0.4; charset=utf-8")
 
     return store
-

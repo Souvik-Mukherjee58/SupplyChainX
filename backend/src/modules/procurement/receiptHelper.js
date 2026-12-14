@@ -2,6 +2,94 @@
 import { AppError } from '../../utils/envelope.js';
 import { inventoryService } from '../inventory/service.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+
+/**
+ * @typedef {object} PoLineItem
+ * @property {import('mongoose').Types.ObjectId} productId
+ * @property {string} sku
+ * @property {string} name
+ * @property {number} orderedQty
+ * @property {number} receivedQty
+ * @property {number} unitCostPaise
+ * @property {number} lineTotalPaise
+ */
+
+/**
+ * @typedef {object} SingleReceiptContext
+ * @property {IdLike} orgId
+ * @property {IdLike} actorUserId
+ * @property {UserRole} actorRole
+ * @property {{ poNumber: string, warehouseId: import('mongoose').Types.ObjectId }} po
+ * @property {Map<string, PoLineItem>} itemsMap
+ * @property {string} receiptNumber
+ * @property {string | undefined} notes
+ * @property {string | null | undefined} requestId
+ * @property {MongoSession} session
+ */
+
+/**
+ * @param {SingleReceiptContext} ctx
+ * @param {{ productId: string, quantityReceived: number }} reqItem
+ */
+async function processSingleReceiptLine(ctx, reqItem) {
+  const poItem = ctx.itemsMap.get(reqItem.productId);
+  if (!poItem) {
+    throw new AppError(400, 'INVALID_RECEIPT_ITEM', 'Product is not part of this PO');
+  }
+  if (poItem.receivedQty + reqItem.quantityReceived > poItem.orderedQty) {
+    throw new AppError(
+      400,
+      'OVER_RECEIPT',
+      `Cannot receive more than ordered quantity for SKU ${poItem.sku}`
+    );
+  }
+  poItem.receivedQty += reqItem.quantityReceived;
+  const lineTotalPaise = reqItem.quantityReceived * poItem.unitCostPaise;
+
+  await inventoryService.recordMovement(
+    {
+      orgId: ctx.orgId,
+      actorUserId: ctx.actorUserId,
+      actorRole: ctx.actorRole,
+      data: {
+        type: 'receipt',
+        productId: poItem.productId.toString(),
+        warehouseId: ctx.po.warehouseId.toString(),
+        quantity: reqItem.quantityReceived,
+        unitCostPaise: poItem.unitCostPaise,
+        referenceType: 'goods_receipt',
+        referenceId: ctx.receiptNumber,
+        notes: ctx.notes || `Goods receipt for ${ctx.po.poNumber}`,
+      },
+      requestId: ctx.requestId,
+    },
+    ctx.session
+  );
+
+  return {
+    productId: poItem.productId,
+    quantityReceived: reqItem.quantityReceived,
+    unitCostPaise: poItem.unitCostPaise,
+    lineTotalPaise,
+  };
+}
+
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   po: { poNumber: string, warehouseId: import('mongoose').Types.ObjectId, items: PoLineItem[] },
+ *   items: Array<{ productId: string, quantityReceived: number }>,
+ *   receiptNumber: string,
+ *   notes?: string | undefined,
+ *   requestId?: string | null | undefined,
+ *   session: MongoSession
+ * }} params
+ */
 export async function applyReceiptLineItems({
   orgId,
   actorUserId,
@@ -18,48 +106,12 @@ export async function applyReceiptLineItems({
   let totalCostPaise = 0;
 
   for (const reqItem of items) {
-    const poItem = itemsMap.get(reqItem.productId);
-    if (!poItem) {
-      throw new AppError(400, 'INVALID_RECEIPT_ITEM', 'Product is not part of this PO');
-    }
-    if (poItem.receivedQty + reqItem.quantityReceived > poItem.orderedQty) {
-      throw new AppError(
-        400,
-        'OVER_RECEIPT',
-        `Cannot receive more than ordered quantity for SKU ${poItem.sku}`
-      );
-    }
-
-    poItem.receivedQty += reqItem.quantityReceived;
-    const lineTotalPaise = reqItem.quantityReceived * poItem.unitCostPaise;
-    totalCostPaise += lineTotalPaise;
-
-    receiptItems.push({
-      productId: poItem.productId,
-      quantityReceived: reqItem.quantityReceived,
-      unitCostPaise: poItem.unitCostPaise,
-      lineTotalPaise,
-    });
-
-    await inventoryService.recordMovement(
-      {
-        orgId,
-        actorUserId,
-        actorRole,
-        data: {
-          type: 'receipt',
-          productId: poItem.productId.toString(),
-          warehouseId: po.warehouseId.toString(),
-          quantity: reqItem.quantityReceived,
-          unitCostPaise: poItem.unitCostPaise,
-          referenceType: 'goods_receipt',
-          referenceId: receiptNumber,
-          notes: notes || `Goods receipt for ${po.poNumber}`,
-        },
-        requestId,
-      },
-      session
+    const entry = await processSingleReceiptLine(
+      { orgId, actorUserId, actorRole, po, itemsMap, receiptNumber, notes, requestId, session },
+      reqItem
     );
+    totalCostPaise += entry.lineTotalPaise;
+    receiptItems.push(entry);
   }
 
   return {

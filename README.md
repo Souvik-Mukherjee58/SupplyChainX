@@ -60,17 +60,22 @@ Services:
 
 ## Scripts
 
-- `npm run lint` — ESLint across backend and frontend (`--max-warnings=0`)
+- `npm run lint` — ESLint across backend and frontend (`--max-warnings=0`, complexity `<= 10`, `max-lines` & `jsx-a11y`)
 - `npm run format:check` — Prettier formatting check
-- `npm --prefix backend test` — Backend unit & integration tests (Vitest + Supertest + `mongodb-memory-server`)
-- `npm --prefix backend run test:coverage` — Backend test coverage report
-- `npm --prefix frontend test` — Frontend unit/component tests (Vitest + Testing Library + MSW)
-- `npm --prefix frontend run test:e2e` — Playwright end-to-end tests
-- `ml-service/.venv/Scripts/pytest ml-service/tests` — ML service tests
+- `npm run typecheck` — Strict `tsc --noEmit` `// @ts-check` across backend, shared, and frontend
+- `npm run layer-check` — `dependency-cruiser` backend layering boundary check
+- `npm run circular-check` — `madge --circular` cycle check across backend and frontend
+- `npm --prefix backend run test:unit` & `test:mutation` — Fast unit/property tests & Stryker mutation suite
+- `npm --prefix backend test` & `test:coverage` — Backend Vitest + Supertest suite (`>= 94%` lines)
+- `npm --prefix frontend test` & `test:e2e` — Frontend Vitest suite + Playwright E2E with Axe
+- `ml-service/.venv/Scripts/ruff check app scripts` & `mypy app` — ML linting (`C901 <= 10`) & strict typing
+- `ml-service/.venv/Scripts/pytest ml-service/tests` — ML pytest & Hypothesis suite
 
 ## Architecture & Decisions
 
+- [Contributing & Quality Gates](CONTRIBUTING.md)
 - [Architecture Overview](docs/architecture.md)
+- [Quality Baseline](docs/quality/baseline.md) & [Type Escapes](docs/quality/type-escapes.md)
 - [Operations Runbook](docs/runbook.md)
 - [ADR-001: Modular Monolith](docs/adr/001-modular-monolith.md)
 - [ADR-002: Multi-Tenancy & Org Scoping](docs/adr/002-multi-tenancy.md)
@@ -81,6 +86,14 @@ Services:
 - [ADR-007: HTTP Idempotency Keys](docs/adr/007-idempotency-keys.md)
 - [ADR-008: ML Delivery Delay Risk Model](docs/adr/008-ml-delivery-delay.md)
 - [ADR-009: ML Inventory Anomaly Model](docs/adr/009-ml-inventory-anomaly.md)
+- [ADR-010: Performance Optimization](docs/adr/010-performance-optimization.md)
+- [ADR-011: Layering & Dependency-Cruiser](docs/adr/011-layering-and-depcruise.md)
+- [ADR-012: Unified Error Model & Boundary](docs/adr/012-error-model-and-boundary.md)
+- [ADR-013: Strict checkJs Typing Policy](docs/adr/013-typing-policy.md)
+- [ADR-014: Frontend Data Layer & Boundaries](docs/adr/014-frontend-data-layer.md)
+- [ADR-015: ML Typing, Ruff C901 & /v1 API](docs/adr/015-ml-typing-and-versioning.md)
+- [ADR-016: k6 Smoke Warm-Up & Latency Budget](docs/adr/016-k6-smoke-latency-budget.md)
+- [Quality Before/After Audit](docs/quality/after.md)
 
 ## How It Works: Automated Low-Stock Reorder (Workflow A)
 

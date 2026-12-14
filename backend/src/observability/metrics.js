@@ -69,11 +69,26 @@ export const mlPredictionDurationSeconds = new client.Histogram({
   registers: [metricsRegistry],
 });
 
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+/** @typedef {import('../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @returns {string}
+ */
 function resolveRouteLabel(req) {
-  if (req.route?.path) return `${req.baseUrl || ''}${req.route.path}`;
+  if (req.route?.path) return `${req.baseUrl || ''}${String(req.route.path)}`;
   return req.baseUrl || req.path || 'unmatched';
 }
 
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ * @param {ExpressNextFunction} next
+ */
 export function httpMetricsMiddleware(req, res, next) {
   if (req.path === '/metrics') return next();
   const startNs = process.hrtime.bigint();
@@ -93,14 +108,24 @@ export function httpMetricsMiddleware(req, res, next) {
   return next();
 }
 
+/**
+ * @param {{ model: string, version?: string, outcome?: string, durationSec: number }} params
+ */
 export function observeMlPrediction({ model, version = 'unknown', outcome = 'ok', durationSec }) {
   mlPredictionDurationSeconds.observe({ model, version: String(version), outcome }, durationSec);
 }
 
+/**
+ * @param {{ jobName: string, outcome?: string, durationSec: number }} params
+ */
 export function observeJobDuration({ jobName, outcome = 'ok', durationSec }) {
   bullmqJobDurationSeconds.observe({ job_name: jobName, outcome }, durationSec);
 }
 
+/**
+ * @param {string | undefined} rawIp
+ * @returns {boolean}
+ */
 function isPrivateOrLoopbackIp(rawIp) {
   const ip = String(rawIp || '').replace(/^::ffff:/, '');
   if (!ip) return false;
@@ -113,6 +138,11 @@ function isPrivateOrLoopbackIp(rawIp) {
   );
 }
 
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {AppConfig | undefined} config
+ * @returns {boolean}
+ */
 export function isInternalMetricsRequest(req, config) {
   const expectedToken = config?.METRICS_TOKEN || config?.ML_INTERNAL_TOKEN;
   const providedToken = req.headers['x-metrics-token'] || req.headers['x-internal-token'];
@@ -121,23 +151,33 @@ export function isInternalMetricsRequest(req, config) {
   return isPrivateOrLoopbackIp(req.socket?.remoteAddress || req.ip);
 }
 
-async function refreshMongoGauges(OutboxEvent, DeadLetterRecord) {
-  if (mongoose.connection.readyState !== 1 || !OutboxEvent || !DeadLetterRecord) return;
-  const [pendingCount, oldestPending, pendingDlq, replayedDlq] = await Promise.all([
-    OutboxEvent.countDocuments({ status: 'PENDING' }),
-    OutboxEvent.findOne({ status: 'PENDING' }).sort({ createdAt: 1 }).select('createdAt').lean(),
-    DeadLetterRecord.countDocuments({ status: 'PENDING' }),
-    DeadLetterRecord.countDocuments({ status: 'REPLAYED' }),
-  ]);
-  outboxPendingGauge.set(pendingCount);
-  const lag = oldestPending?.createdAt
-    ? Math.max(0, (Date.now() - new Date(oldestPending.createdAt).getTime()) / 1000)
+/**
+ * @typedef {object} InfraMetricsSnapshot
+ * @property {number} pendingOutbox
+ * @property {Date | null} oldestPendingCreatedAt
+ * @property {number} pendingDlq
+ * @property {number} replayedDlq
+ */
+
+/**
+ * @param {(() => Promise<InfraMetricsSnapshot>) | undefined} getInfraMetricsSnapshot
+ */
+async function refreshMongoGauges(getInfraMetricsSnapshot) {
+  if (mongoose.connection.readyState !== 1 || typeof getInfraMetricsSnapshot !== 'function') return;
+  const { pendingOutbox, oldestPendingCreatedAt, pendingDlq, replayedDlq } =
+    await getInfraMetricsSnapshot();
+  outboxPendingGauge.set(pendingOutbox);
+  const lag = oldestPendingCreatedAt
+    ? Math.max(0, (Date.now() - new Date(oldestPendingCreatedAt).getTime()) / 1000)
     : 0;
   outboxLagSeconds.set(lag);
   dlqSizeGauge.set({ status: 'PENDING' }, pendingDlq);
   dlqSizeGauge.set({ status: 'REPLAYED' }, replayedDlq);
 }
 
+/**
+ * @param {WorkflowQueueLike | null | undefined} workflowsQueue
+ */
 async function refreshBullmqGauges(workflowsQueue) {
   if (!workflowsQueue || typeof workflowsQueue.getJobCounts !== 'function') return;
   const counts = await workflowsQueue
@@ -152,15 +192,11 @@ async function refreshBullmqGauges(workflowsQueue) {
 
 /**
  * Refresh outbox, DLQ, and BullMQ depth gauges prior to metrics exposition.
- * @param {{ OutboxEvent?: any, DeadLetterRecord?: any, workflowsQueue?: any }} [deps]
+ * @param {{ getInfraMetricsSnapshot?: () => Promise<InfraMetricsSnapshot>, workflowsQueue?: WorkflowQueueLike | null }} [deps]
  */
-export async function refreshInfraMetrics({
-  OutboxEvent,
-  DeadLetterRecord,
-  workflowsQueue = null,
-} = {}) {
+export async function refreshInfraMetrics({ getInfraMetricsSnapshot, workflowsQueue = null } = {}) {
   await Promise.all([
-    refreshMongoGauges(OutboxEvent, DeadLetterRecord),
+    refreshMongoGauges(getInfraMetricsSnapshot),
     refreshBullmqGauges(workflowsQueue),
   ]);
 }

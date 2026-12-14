@@ -1,13 +1,18 @@
+// @ts-check
 import { useEffect, useState } from 'react';
 import { ThemeContext } from './hooks.js';
 
+/** @returns {'light' | 'dark'} */
+function readInitialTheme() {
+  if (typeof window !== 'undefined' && window.localStorage.getItem('scx-theme') === 'dark') {
+    return 'dark';
+  }
+  return 'light';
+}
+
+/** @param {{ children: import('react').ReactNode }} props */
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.localStorage.getItem('scx-theme') || 'light';
-    }
-    return 'light';
-  });
+  const [theme, setTheme] = useState(readInitialTheme);
 
   useEffect(() => {
     const root = document.documentElement;

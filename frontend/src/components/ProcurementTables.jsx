@@ -1,7 +1,24 @@
+// @ts-check
 import { formatDate, formatPaise } from '../utils/formatters.js';
-import { StatusBadge } from './StatusBadge.jsx';
 import { PoActionButtons, RequisitionActionButtons } from './ProcurementActionButtons.jsx';
+import { StatusBadge } from './StatusBadge.jsx';
 
+/** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
+/** @typedef {import('../types/api.js').RequisitionDto} RequisitionDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
+/** @typedef {import('./ProcurementActionButtons.jsx').ReqActionPayload} ReqActionPayload */
+
+/**
+ * @param {{
+ *   userId: string | undefined,
+ *   canCreateReq: boolean,
+ *   canApproveReq: boolean,
+ *   canCreatePo: boolean,
+ *   onAction: (args: ReqActionPayload) => void,
+ *   onOpenPo: (row: RequisitionDto) => void
+ * }} params
+ * @returns {TableColumn<RequisitionDto>[]}
+ */
 export function buildRequisitionColumns({
   userId,
   canCreateReq,
@@ -13,7 +30,11 @@ export function buildRequisitionColumns({
   return [
     { key: 'reqNumber', header: 'Req #' },
     { key: 'warehouse', header: 'Warehouse', render: (r) => r.warehouseId?.code || '—' },
-    { key: 'requester', header: 'Requester', render: (r) => r.requesterId?.name || 'Auto Reorder' },
+    {
+      key: 'requester',
+      header: 'Requester',
+      render: (r) => (typeof r.requesterId === 'object' && r.requesterId?.name) || 'Auto Reorder',
+    },
     { key: 'totalAmountPaise', header: 'Total', render: (r) => formatPaise(r.totalAmountPaise) },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
     { key: 'version', header: 'Ver' },
@@ -35,6 +56,15 @@ export function buildRequisitionColumns({
   ];
 }
 
+/**
+ * @param {{
+ *   canReceivePo: boolean,
+ *   canClosePo: boolean,
+ *   onReceive: (row: PurchaseOrderDto) => void,
+ *   onClose: (row: PurchaseOrderDto) => void
+ * }} params
+ * @returns {TableColumn<PurchaseOrderDto>[]}
+ */
 export function buildPoColumns({ canReceivePo, canClosePo, onReceive, onClose }) {
   return [
     { key: 'poNumber', header: 'PO #' },

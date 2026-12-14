@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { server } from './setup.js';
 import { App } from '../src/App.jsx';
+import { server } from './setup.js';
 
 const API = 'http://localhost:4000/api/v1';
 

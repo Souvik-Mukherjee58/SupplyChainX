@@ -1,3 +1,4 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
@@ -6,6 +7,9 @@ import { requirePermission } from '../../middleware/requirePermission.js';
 import { listAuditQuerySchema } from './schema.js';
 import { auditController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+
+/** @param {AppConfig} config */
 export function createAuditRouter(config) {
   const router = Router();
   router.use(authenticate(config));

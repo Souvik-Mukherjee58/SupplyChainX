@@ -1,56 +1,94 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getRequestId, sendSuccess } from '../../utils/envelope.js';
+import { inviteUserSchema, listUsersQuerySchema, updateUserRoleSchema } from './schema.js';
 import { createRbacService } from './service.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
+/** @typedef {ReturnType<typeof createRbacService>} RbacService */
+
+/**
+ * @param {RbacService} rbacService
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleCreateInvite(rbacService, req, res) {
+  const body = getValidated(req, 'body', inviteUserSchema);
+  const result = await rbacService.createInvite({
+    orgId: req.user?.orgId ?? '',
+    actorUserId: req.user?.userId ?? '',
+    actorRole: req.user?.role ?? 'analyst',
+    email: body.email,
+    role: body.role,
+    requestId: getRequestId(req),
+  });
+  return sendSuccess(res, result, {}, 201);
+}
+
+/**
+ * @param {RbacService} rbacService
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleUpdateUserRole(rbacService, req, res) {
+  const body = getValidated(req, 'body', updateUserRoleSchema);
+  const result = await rbacService.updateUserRole({
+    orgId: req.user?.orgId ?? '',
+    actorUserId: req.user?.userId ?? '',
+    actorRole: req.user?.role ?? 'analyst',
+    targetUserId: String(req.params.id ?? ''),
+    role: body.role,
+    requestId: getRequestId(req),
+  });
+  return sendSuccess(res, result);
+}
+
+/** @param {AppConfig} config */
 export function createRbacController(config) {
   const rbacService = createRbacService(config);
 
   return {
+    /**
+     * @param {AuthenticatedRequest} _req
+     * @param {ExpressResponse} res
+     */
     getPermissions(_req, res) {
       return sendSuccess(res, rbacService.getPermissionsMatrix());
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async listUsers(req, res) {
-      const { page, limit } = req.validated.query;
-      const result = await rbacService.listUsers({
-        orgId: req.user.orgId,
-        page,
-        limit,
-      });
+      const { page, limit } = getValidated(req, 'query', listUsersQuerySchema);
+      const result = await rbacService.listUsers({ orgId: req.user?.orgId ?? '', page, limit });
       return sendSuccess(res, result.items, result.meta);
     },
 
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
     async listInvites(req, res) {
-      const { page, limit } = req.validated.query;
-      const result = await rbacService.listInvites({
-        orgId: req.user.orgId,
-        page,
-        limit,
-      });
+      const { page, limit } = getValidated(req, 'query', listUsersQuerySchema);
+      const result = await rbacService.listInvites({ orgId: req.user?.orgId ?? '', page, limit });
       return sendSuccess(res, result.items, result.meta);
     },
 
-    async createInvite(req, res) {
-      const result = await rbacService.createInvite({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        email: req.validated.body.email,
-        role: req.validated.body.role,
-        requestId: req.id,
-      });
-      return sendSuccess(res, result, {}, 201);
-    },
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
+    createInvite: (req, res) => handleCreateInvite(rbacService, req, res),
 
-    async updateUserRole(req, res) {
-      const result = await rbacService.updateUserRole({
-        orgId: req.user.orgId,
-        actorUserId: req.user.userId,
-        actorRole: req.user.role,
-        targetUserId: req.validated.params.id,
-        role: req.validated.body.role,
-        requestId: req.id,
-      });
-      return sendSuccess(res, result);
-    },
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
+    updateUserRole: (req, res) => handleUpdateUserRole(rbacService, req, res),
   };
 }

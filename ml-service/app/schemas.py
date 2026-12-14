@@ -1,89 +1,144 @@
+"""Pydantic v2 request, response, health, and error envelope contracts."""
+
 from datetime import date
-from pydantic import BaseModel, Field
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.alias_generators import to_camel
 
 
-class HistoryPoint(BaseModel):
+class CamelModel(BaseModel):
+    """Base schema serializing snake_case fields to camelCase JSON keys."""
+
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+
+class ApiErrorDetail(CamelModel):
+    """Structured error payload matching the Node backend envelope."""
+
+    code: str
+    message: str
+    details: dict[str, Any] | list[Any] = Field(default_factory=dict)
+
+
+class ApiErrorResponse(CamelModel):
+    """Shared API error envelope matching backend ResponseEnvelope."""
+
+    success: bool = False
+    data: None = None
+    error: ApiErrorDetail
+    meta: dict[str, Any] = Field(default_factory=dict)
+
+
+class HealthResponse(BaseModel):
+    """Health check payload reporting active loaded model versions."""
+
+    status: str
+    active_models: dict[str, str]
+
+
+class HistoryPoint(CamelModel):
+    """Single historical daily observation for demand forecasting."""
+
     date: date
     quantity: int = Field(..., ge=0)
 
 
-class ForecastRequest(BaseModel):
+class ForecastRequest(CamelModel):
+    """Request payload for SKU demand forecasting."""
+
     sku: str = Field(..., min_length=1, max_length=64)
-    horizonDays: int = Field(default=14, ge=1, le=60)
+    horizon_days: int = Field(default=14, ge=1, le=60)
     history: list[HistoryPoint] = Field(default_factory=list)
 
 
-class ForecastPoint(BaseModel):
+class ForecastPoint(CamelModel):
+    """Predicted weekly/step forecast with 80% interval bounds."""
+
     date: date
-    predictedQty: float
-    lowerBound: float
-    upperBound: float
+    predicted_qty: float
+    lower_bound: float
+    upper_bound: float
 
 
-class FeatureContribution(BaseModel):
+class FeatureContribution(CamelModel):
+    """Per-feature linear or tree-approximated prediction contribution."""
+
     feature: str
     value: float
     contribution: float
 
 
-class ForecastResponse(BaseModel):
+class ForecastResponse(CamelModel):
+    """Demand forecast inference response with bounds, metrics, and explanations."""
+
     sku: str
-    horizonDays: int
+    horizon_days: int
     granularity: str
-    modelName: str
-    modelVersion: str
+    model_name: str
+    model_version: str
     algorithm: str
-    isBaseline: bool
+    is_baseline: bool
     metrics: dict[str, float]
-    totalPredictedQty: float
+    total_predicted_qty: float
     forecast: list[ForecastPoint]
-    featureContributions: list[FeatureContribution]
+    feature_contributions: list[FeatureContribution]
 
 
-class DeliveryDelayRequest(BaseModel):
-    leadTimeDays: int = Field(..., ge=1, le=365)
-    distanceKm: int = Field(..., ge=1, le=30000)
-    carrierReliability: float = Field(..., ge=0.0, le=1.0)
-    supplierOnTimeRate: float = Field(..., ge=0.0, le=1.0)
-    orderQty: int = Field(..., ge=1)
-    orderValuePaise: int = Field(..., ge=0)
-    isPeakSeason: int = Field(default=0, ge=0, le=1)
-    weatherRiskScore: float = Field(default=0.2, ge=0.0, le=1.0)
+class DeliveryDelayRequest(CamelModel):
+    """Request payload for shipment delivery delay risk classification."""
+
+    lead_time_days: int = Field(..., ge=1, le=365)
+    distance_km: int = Field(..., ge=1, le=30000)
+    carrier_reliability: float = Field(..., ge=0.0, le=1.0)
+    supplier_on_time_rate: float = Field(..., ge=0.0, le=1.0)
+    order_qty: int = Field(..., ge=1)
+    order_value_paise: int = Field(..., ge=0)
+    is_peak_season: int = Field(default=0, ge=0, le=1)
+    weather_risk_score: float = Field(default=0.2, ge=0.0, le=1.0)
 
 
-class DeliveryDelayResponse(BaseModel):
-    delayedProbability: float
-    predictedDelayed: bool
-    riskLevel: str
-    modelName: str
-    modelVersion: str
+class DeliveryDelayResponse(CamelModel):
+    """Delivery delay classification response with feature attributions."""
+
+    delayed_probability: float
+    predicted_delayed: bool
+    risk_level: str
+    model_name: str
+    model_version: str
     algorithm: str
-    isBaseline: bool
-    isSyntheticData: bool
-    datasetLabel: str
+    is_baseline: bool
+    is_synthetic_data: bool
+    dataset_label: str
     metrics: dict[str, float]
-    featureContributions: list[FeatureContribution]
+    feature_contributions: list[FeatureContribution]
 
 
-class AnomalyRequest(BaseModel):
-    absQty: float = Field(..., ge=0.0)
-    qtyToAvgRatio: float = Field(..., ge=0.0)
-    qtyZVsProduct: float
-    isNegativeAdjustment: int = Field(default=0, ge=0, le=1)
-    hourOfDay: int = Field(default=12, ge=0, le=23)
-    unitCostRatio: float = Field(default=1.0, ge=0.0)
+class AnomalyRequest(CamelModel):
+    """Request payload for inventory movement anomaly detection."""
+
+    abs_qty: float = Field(..., ge=0.0)
+    qty_to_avg_ratio: float = Field(..., ge=0.0)
+    qty_z_vs_product: float
+    is_negative_adjustment: int = Field(default=0, ge=0, le=1)
+    hour_of_day: int = Field(default=12, ge=0, le=23)
+    unit_cost_ratio: float = Field(default=1.0, ge=0.0)
 
 
-class AnomalyResponse(BaseModel):
-    isAnomaly: bool
-    anomalyScore: float
+class AnomalyResponse(CamelModel):
+    """Inventory anomaly detection response with severity and feature attributions."""
+
+    is_anomaly: bool
+    anomaly_score: float
     severity: str
-    modelName: str
-    modelVersion: str
+    model_name: str
+    model_version: str
     algorithm: str
-    isBaseline: bool
-    isSyntheticData: bool
-    datasetLabel: str
+    is_baseline: bool
+    is_synthetic_data: bool
+    dataset_label: str
     metrics: dict[str, float]
-    featureContributions: list[FeatureContribution]
-
+    feature_contributions: list[FeatureContribution]

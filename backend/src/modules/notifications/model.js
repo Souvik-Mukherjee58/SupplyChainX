@@ -1,3 +1,4 @@
+// @ts-check
 import mongoose from 'mongoose';
 
 const notificationSchema = new mongoose.Schema(

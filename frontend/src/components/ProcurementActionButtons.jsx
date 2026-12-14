@@ -1,3 +1,21 @@
+// @ts-check
+
+/** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
+/** @typedef {import('../types/api.js').RequisitionDto} RequisitionDto */
+
+/**
+ * @typedef {object} ReqActionPayload
+ * @property {string} id
+ * @property {string} action
+ * @property {Record<string, unknown>} body
+ */
+
+/**
+ * @param {{
+ *   row: RequisitionDto,
+ *   onAction: (args: ReqActionPayload) => void
+ * }} props
+ */
 function RequisitionApproveButtons({ row, onAction }) {
   return (
     <>
@@ -25,15 +43,37 @@ function RequisitionApproveButtons({ row, onAction }) {
   );
 }
 
+/**
+ * @param {{
+ *   row: RequisitionDto,
+ *   userId: string | undefined,
+ *   canApproveReq: boolean,
+ *   onAction: (args: ReqActionPayload) => void
+ * }} props
+ */
 function RequisitionReviewCell({ row, userId, canApproveReq, onAction }) {
   if (row.status !== 'SUBMITTED' || !canApproveReq) return null;
-  const isRequester = (row.requesterId?._id || row.requesterId) === userId;
-  if (isRequester) {
+  const requesterKey =
+    typeof row.requesterId === 'object' && row.requesterId !== null
+      ? row.requesterId._id
+      : row.requesterId;
+  if (requesterKey === userId) {
     return <span className="text-xs text-slate-400">Awaiting another approver</span>;
   }
   return <RequisitionApproveButtons row={row} onAction={onAction} />;
 }
 
+/**
+ * @param {{
+ *   row: RequisitionDto,
+ *   userId: string | undefined,
+ *   canCreateReq: boolean,
+ *   canApproveReq: boolean,
+ *   canCreatePo: boolean,
+ *   onAction: (args: ReqActionPayload) => void,
+ *   onOpenPo: (row: RequisitionDto) => void
+ * }} props
+ */
 export function RequisitionActionButtons({
   row,
   userId,
@@ -75,6 +115,15 @@ export function RequisitionActionButtons({
   );
 }
 
+/**
+ * @param {{
+ *   row: PurchaseOrderDto,
+ *   canReceivePo: boolean,
+ *   canClosePo: boolean,
+ *   onReceive: (row: PurchaseOrderDto) => void,
+ *   onClose: (row: PurchaseOrderDto) => void
+ * }} props
+ */
 export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onClose }) {
   const canReceive = (row.status === 'OPEN' || row.status === 'PARTIALLY_RECEIVED') && canReceivePo;
   const canClose = (row.status === 'PARTIALLY_RECEIVED' || row.status === 'RECEIVED') && canClosePo;

@@ -28,3 +28,9 @@ ml-service/data/processed/
 *.log
 npm-debug.log*
 
+# Mutation testing caches & reports
+.stryker-tmp/
+backend/reports/
+ml-service/mutants/
+ml-service/.mutmut-cache
+

@@ -1,6 +1,8 @@
+// @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
+/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO']} */
 export const REQUISITION_STATUSES = [
   'DRAFT',
   'SUBMITTED',
@@ -9,6 +11,7 @@ export const REQUISITION_STATUSES = [
   'CONVERTED_TO_PO',
 ];
 
+/** @type {Record<string, readonly string[]>} */
 export const REQUISITION_TRANSITIONS = {
   DRAFT: ['SUBMITTED'],
   SUBMITTED: ['APPROVED', 'REJECTED'],
@@ -17,8 +20,10 @@ export const REQUISITION_TRANSITIONS = {
   CONVERTED_TO_PO: [],
 };
 
+/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
 export const PO_STATUSES = ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'];
 
+/** @type {Record<string, readonly string[]>} */
 export const PO_TRANSITIONS = {
   OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED'],
   PARTIALLY_RECEIVED: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'],
@@ -26,10 +31,20 @@ export const PO_TRANSITIONS = {
   CLOSED: [],
 };
 
+/**
+ * @param {string} fromStatus
+ * @param {string} toStatus
+ * @returns {boolean}
+ */
 export function canTransitionRequisition(fromStatus, toStatus) {
   return (REQUISITION_TRANSITIONS[fromStatus] || []).includes(toStatus);
 }
 
+/**
+ * @param {string} fromStatus
+ * @param {string} toStatus
+ * @returns {boolean}
+ */
 export function canTransitionPo(fromStatus, toStatus) {
   return (PO_TRANSITIONS[fromStatus] || []).includes(toStatus);
 }

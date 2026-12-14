@@ -1,3 +1,4 @@
+// @ts-check
 import mongoose from 'mongoose';
 import { ROLES } from '../rbac/schema.js';
 

@@ -1,10 +1,32 @@
+"""Typed runtime configuration loaded cleanly via pydantic-settings."""
+
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    ML_INTERNAL_TOKEN: str = "dev-internal-ml-token"
-    ML_REGISTRY_DIR: str = "./registry"
-    ML_LOG_LEVEL: str = "INFO"
+    """Runtime settings for SupplyChainX ML service."""
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    ml_internal_token: str = Field(
+        default="dev-internal-ml-token",
+        validation_alias=AliasChoices("ML_INTERNAL_TOKEN", "ml_internal_token"),
+    )
+    ml_registry_dir: str = Field(
+        default="./registry",
+        validation_alias=AliasChoices("ML_REGISTRY_DIR", "ml_registry_dir"),
+    )
+    ml_log_level: str = Field(
+        default="INFO",
+        validation_alias=AliasChoices("ML_LOG_LEVEL", "ml_log_level"),
+    )
 
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore",
+        populate_by_name=True,
+    )
+
+
+def get_settings() -> Settings:
+    """Create a validated Settings instance from environment."""
+    return Settings()
