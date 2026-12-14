@@ -7,6 +7,7 @@ import { auditService } from '../audit/service.js';
 import { canTransitionRequisition } from './schema.js';
 import { procurementRepository } from './repository.js';
 import { genProcurementCode, resolveRequisitionRefsAndItems } from './requisitionHelpers.js';
+import { executeApproveRequisition, executeRejectRequisition } from './requisitionReview.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
@@ -136,130 +137,9 @@ export const requisitionService = {
     });
   },
 
-  /**
-   * @param {{
-   *   orgId: IdLike,
-   *   actorUserId: IdLike,
-   *   actorRole: UserRole,
-   *   id: string,
-   *   version: number,
-   *   requestId?: string | null | undefined
-   * }} params
-   */
-  async approveRequisition({ orgId, actorUserId, actorRole, id, version, requestId }) {
-    return withTransaction(async (session) => {
-      const current = await procurementRepository.findRequisitionByIdAndOrg(id, orgId, session);
-      if (!current) throw new AppError(404, 'NOT_FOUND', 'Requisition not found');
-      if (current.version !== version) {
-        throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
-      }
+  /** @param {Parameters<typeof executeApproveRequisition>[0]} params */
+  approveRequisition: (params) => executeApproveRequisition(params),
 
-      if (!canTransitionRequisition(current.status, 'APPROVED')) {
-        throw new AppError(
-          409,
-          'INVALID_TRANSITION',
-          `Cannot transition requisition from ${current.status} to APPROVED`
-        );
-      }
-
-      if (String(current.requesterId) === String(actorUserId)) {
-        throw new AppError(
-          403,
-          'SELF_APPROVAL_FORBIDDEN',
-          'Approver cannot be the same user as requester'
-        );
-      }
-
-      const updated = await procurementRepository.updateRequisitionVersioned(
-        {
-          id,
-          orgId,
-          expectedVersion: version,
-          expectedStatus: current.status,
-          updates: { status: 'APPROVED', approverId: actorUserId },
-        },
-        session
-      );
-      if (!updated) {
-        throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
-      }
-
-      await auditService.recordFor(
-        { orgId, actorUserId, actorRole, requestId },
-        {
-          action: 'requisition.approve',
-          resource: 'requisitions',
-          resourceId: updated._id,
-          details: { reqNumber: updated.reqNumber, version: updated.version },
-        },
-        session
-      );
-
-      return updated;
-    });
-  },
-
-  /**
-   * @param {{
-   *   orgId: IdLike,
-   *   actorUserId: IdLike,
-   *   actorRole: UserRole,
-   *   id: string,
-   *   version: number,
-   *   reason?: string | undefined,
-   *   requestId?: string | null | undefined
-   * }} params
-   */
-  async rejectRequisition({ orgId, actorUserId, actorRole, id, version, reason, requestId }) {
-    return withTransaction(async (session) => {
-      const current = await procurementRepository.findRequisitionByIdAndOrg(id, orgId, session);
-      if (!current) throw new AppError(404, 'NOT_FOUND', 'Requisition not found');
-      if (current.version !== version) {
-        throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
-      }
-
-      if (!canTransitionRequisition(current.status, 'REJECTED')) {
-        throw new AppError(
-          409,
-          'INVALID_TRANSITION',
-          `Cannot transition requisition from ${current.status} to REJECTED`
-        );
-      }
-
-      if (String(current.requesterId) === String(actorUserId)) {
-        throw new AppError(
-          403,
-          'SELF_APPROVAL_FORBIDDEN',
-          'Approver cannot reject their own requisition'
-        );
-      }
-
-      const updated = await procurementRepository.updateRequisitionVersioned(
-        {
-          id,
-          orgId,
-          expectedVersion: version,
-          expectedStatus: current.status,
-          updates: { status: 'REJECTED', approverId: actorUserId, rejectionReason: reason || '' },
-        },
-        session
-      );
-      if (!updated) {
-        throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
-      }
-
-      await auditService.recordFor(
-        { orgId, actorUserId, actorRole, requestId },
-        {
-          action: 'requisition.reject',
-          resource: 'requisitions',
-          resourceId: updated._id,
-          details: { reqNumber: updated.reqNumber, reason: reason || '' },
-        },
-        session
-      );
-
-      return updated;
-    });
-  },
+  /** @param {Parameters<typeof executeRejectRequisition>[0]} params */
+  rejectRequisition: (params) => executeRejectRequisition(params),
 };

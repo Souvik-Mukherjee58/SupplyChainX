@@ -8,8 +8,8 @@ import {
   computeSuggestedReorderQty,
   findExistingAutoReorder,
   rankSuppliersByOnTimeRate,
-  resolveForecastDemand,
 } from './reorderHelpers.js';
+import { resolveForecastDemand } from './reorderForecast.js';
 import {
   SYSTEM_REORDER_ACTOR_ID,
   createReorderNotification,

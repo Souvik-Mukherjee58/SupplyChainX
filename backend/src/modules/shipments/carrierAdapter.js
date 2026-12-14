@@ -1,6 +1,11 @@
 // Purpose: Carrier abstraction so tracking logic is independent of the (simulated) carrier implementation.
 // @ts-check
 import crypto from 'node:crypto';
+import {
+  buildAdvanceTransition,
+  buildDelayTransition,
+  buildDeliverTransition,
+} from './carrierTransitions.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 
@@ -35,8 +40,6 @@ import crypto from 'node:crypto';
 /** @type {readonly ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR']} */
 export const CARRIER_CODES = ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR'];
 
-const ADVANCE_FLOW = ['LABEL_CREATED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
-
 class CarrierAdapterInterface {
   /** @param {CarrierCreateTrackingParams} _params */
   createTracking(_params) {
@@ -50,71 +53,6 @@ class CarrierAdapterInterface {
   fetchTrackingUpdate(_shipment, _options) {
     throw new Error('Not implemented');
   }
-}
-
-/**
- * @param {{
- *   shipment: CarrierShipmentState,
- *   expectedMs: number,
- *   delayHours: number,
- *   location: string,
- *   message: string
- * }} params
- */
-function buildDelayTransition({ shipment, expectedMs, delayHours, location, message }) {
-  const baseMs = Math.max(expectedMs, new Date(shipment.eta).getTime());
-  const nextEta = new Date(baseMs + delayHours * 3600 * 1000);
-  const delayReason = message || `Carrier transit delay (+${delayHours}h beyond promised ETA)`;
-  return {
-    nextStatus: 'DELAYED',
-    nextEta,
-    delayReason,
-    defaultLocation: location || 'Customs / Sorting Hub',
-    defaultMsg: delayReason,
-    deliveredAt: null,
-  };
-}
-
-/**
- * @param {CarrierShipmentState} shipment
- * @param {Date} now
- * @param {string} location
- * @param {string} message
- */
-function buildDeliverTransition(shipment, now, location, message) {
-  const dest = location || shipment.destination || 'Receiving Dock';
-  return {
-    nextStatus: 'DELIVERED',
-    nextEta: now,
-    delayReason: shipment.delayReason || '',
-    defaultLocation: dest,
-    defaultMsg: message || `Delivered at ${dest}`,
-    deliveredAt: now,
-  };
-}
-
-/**
- * @param {CarrierShipmentState} shipment
- * @param {string} location
- * @param {string} message
- */
-function buildAdvanceTransition(shipment, location, message) {
-  let nextStatus = shipment.status;
-  if (shipment.status === 'DELAYED') {
-    nextStatus = 'IN_TRANSIT';
-  } else {
-    const idx = ADVANCE_FLOW.indexOf(shipment.status);
-    const candidate = idx >= 0 && idx < ADVANCE_FLOW.length - 1 ? ADVANCE_FLOW[idx + 1] : undefined;
-    if (candidate) nextStatus = candidate;
-  }
-  return {
-    nextStatus,
-    nextEta: new Date(shipment.eta),
-    delayReason: shipment.delayReason || '',
-    defaultLocation: location || 'Linehaul Transit Center',
-    defaultMsg: message || `Simulated status transitioned to ${nextStatus}`,
-    deliveredAt: null,
-  };
 }
 
 export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
