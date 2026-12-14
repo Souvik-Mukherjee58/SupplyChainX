@@ -53,7 +53,7 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @property {LoggerLike} [logger]
  * @property {RedisClientLike | null} [redisClient]
  * @property {FetchFn} [fetchImpl]
- * @property {((events: unknown[], ctx: { io: unknown }) => Promise<unknown>) | null} [onOutboxEvents]
+ * @property {((events: unknown[]) => Promise<unknown>) | null} [onOutboxEvents]
  * @property {number} [authRateLimitMax]
  * @property {number} [apiRateLimitPerIp]
  * @property {number} [apiRateLimitPerUser]

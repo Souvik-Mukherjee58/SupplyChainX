@@ -29,7 +29,7 @@ export const productController = {
   async getById(req, res) {
     const item = await productService.getById({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     return sendSuccess(res, item);
   },
@@ -56,7 +56,7 @@ export const productController = {
     const actor = getActorContext(req);
     const updated = await productService.update({
       ...actor,
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       data: body,
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
@@ -71,7 +71,7 @@ export const productController = {
     const actor = getActorContext(req);
     const result = await productService.remove({
       ...actor,
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result);

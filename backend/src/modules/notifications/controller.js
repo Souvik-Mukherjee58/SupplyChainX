@@ -32,7 +32,7 @@ export const notificationController = {
   async markRead(req, res) {
     const updated = await notificationService.markRead({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       actorUserId: req.user?.userId ?? '',
     });
     return sendSuccess(res, updated);

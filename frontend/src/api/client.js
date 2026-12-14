@@ -3,7 +3,7 @@
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 
-const API_BASE = import.meta.env?.VITE_API_URL || 'http://localhost:4000/api/v1';
+const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
 const DEFAULT_TIMEOUT_MS = 15000;
 
 // Access token lives ONLY in memory (never localStorage/sessionStorage)

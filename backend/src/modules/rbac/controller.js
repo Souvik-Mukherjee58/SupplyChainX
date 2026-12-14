@@ -39,7 +39,7 @@ async function handleUpdateUserRole(rbacService, req, res) {
     orgId: req.user?.orgId ?? '',
     actorUserId: req.user?.userId ?? '',
     actorRole: req.user?.role ?? 'analyst',
-    targetUserId: String(req.params.id ?? ''),
+    targetUserId: String(req.params['id'] ?? ''),
     role: body.role,
     requestId: getRequestId(req),
   });

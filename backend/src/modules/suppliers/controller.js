@@ -36,7 +36,7 @@ function extractUploadPayload(req, config) {
   const actor = getActorContext(req);
   return {
     ...actor,
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
     buffer: file ? file.buffer : rawBuffer,
     mimeType: file ? file.mimetype : headers['content-type'],
     originalName: file ? file.originalname : String(headers['x-file-name'] || 'document'),
@@ -54,7 +54,7 @@ async function handleSupplierUpdate(req, res) {
   const actor = getActorContext(req);
   const updated = await supplierService.update({
     ...actor,
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
     data: body,
   });
   await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
@@ -67,7 +67,7 @@ async function handleSupplierUpdate(req, res) {
  */
 async function handleSupplierRemove(req, res) {
   const actor = getActorContext(req);
-  const result = await supplierService.remove({ ...actor, id: String(req.params.id ?? '') });
+  const result = await supplierService.remove({ ...actor, id: String(req.params['id'] ?? '') });
   await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
   return sendSuccess(res, result);
 }
@@ -110,7 +110,7 @@ export function createSupplierController(config) {
     async getById(req, res) {
       const item = await supplierService.getById({
         orgId: req.user?.orgId ?? '',
-        id: String(req.params.id ?? ''),
+        id: String(req.params['id'] ?? ''),
       });
       return sendSuccess(res, item);
     },

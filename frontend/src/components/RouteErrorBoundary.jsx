@@ -38,6 +38,7 @@ export class RouteErrorBoundary extends Component {
     this.setState({ hasError: false, message: '' });
   };
 
+  /** @override */
   render() {
     if (this.state.hasError) {
       const prefix = this.props.routeName ? `${this.props.routeName}: ` : '';

@@ -37,7 +37,7 @@ export const procurementController = {
   async getRequisition(req, res) {
     const doc = await procurementService.getRequisition({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     return sendSuccess(res, doc);
   },
@@ -63,7 +63,7 @@ export const procurementController = {
     const body = getValidated(req, 'body', versionedActionSchema);
     const updated = await procurementService.submitRequisition({
       ...getActorContext(req),
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       version: body.version,
     });
     return sendSuccess(res, updated);
@@ -77,7 +77,7 @@ export const procurementController = {
     const body = getValidated(req, 'body', versionedActionSchema);
     const updated = await procurementService.approveRequisition({
       ...getActorContext(req),
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       version: body.version,
     });
     return sendSuccess(res, updated);
@@ -91,7 +91,7 @@ export const procurementController = {
     const body = getValidated(req, 'body', rejectRequisitionSchema);
     const updated = await procurementService.rejectRequisition({
       ...getActorContext(req),
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       version: body.version,
       reason: body.reason,
     });
@@ -107,7 +107,7 @@ export const procurementController = {
     const actor = getActorContext(req);
     const po = await procurementService.convertToPo({
       ...actor,
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       version: body.version,
       supplierId: body.supplierId,
       expectedDeliveryDate: body.expectedDeliveryDate,
@@ -136,7 +136,7 @@ export const procurementController = {
   async getPurchaseOrder(req, res) {
     const po = await procurementService.getPurchaseOrder({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     return sendSuccess(res, po);
   },
@@ -150,7 +150,7 @@ export const procurementController = {
     const actor = getActorContext(req);
     const result = await procurementService.receiveGoods({
       ...actor,
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       data: body,
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
@@ -166,7 +166,7 @@ export const procurementController = {
     const actor = getActorContext(req);
     const updated = await procurementService.closePurchaseOrder({
       ...actor,
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       version: body.version,
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);

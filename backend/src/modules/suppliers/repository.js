@@ -40,16 +40,18 @@ export const supplierRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number, search?: string | undefined, category?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, search, category }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (category) filter.category = category;
-    if (search) {
-      filter.$or = [
-        { code: { $regex: search, $options: 'i' } },
-        { name: { $regex: search, $options: 'i' } },
-        { 'contact.name': { $regex: search, $options: 'i' } },
-      ];
-    }
+    const filter = scopedOrgFilter(orgId, {
+      ...(category ? { category } : {}),
+      ...(search
+        ? {
+            $or: [
+              { code: { $regex: search, $options: 'i' } },
+              { name: { $regex: search, $options: 'i' } },
+              { 'contact.name': { $regex: search, $options: 'i' } },
+            ],
+          }
+        : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

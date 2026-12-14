@@ -74,7 +74,7 @@ export function DataTable({ columns, rows, meta, onPageChange, keyField = '_id' 
           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
             {rows.map((row) => (
               <tr
-                key={String(row[keyField] ?? row.id ?? '')}
+                key={String(row[keyField] ?? row['id'] ?? '')}
                 className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
               >
                 {columns.map((col) => (

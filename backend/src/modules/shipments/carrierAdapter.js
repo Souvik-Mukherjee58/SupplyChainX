@@ -123,7 +123,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
     this.carrierCode = carrierCode;
   }
 
-  /** @param {CarrierCreateTrackingParams} params */
+  /** @override @param {CarrierCreateTrackingParams} params */
   createTracking({
     orgId,
     poNumber,
@@ -168,6 +168,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
   }
 
   /**
+   * @override
    * @param {CarrierShipmentState} shipment
    * @param {CarrierTrackingUpdateOptions} [options]
    */
@@ -211,7 +212,7 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
     this.carrierCode = 'SIM-BACKUP-AIR';
   }
 
-  /** @param {CarrierCreateTrackingParams} params */
+  /** @override @param {CarrierCreateTrackingParams} params */
   createTracking({ poNumber, origin, destination, expectedDeliveryDate, simulatedDelayHours = 0 }) {
     const token = crypto
       .createHash('md5')
@@ -243,6 +244,7 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
   }
 
   /**
+   * @override
    * @param {CarrierShipmentState} shipment
    * @param {CarrierTrackingUpdateOptions} [options]
    */

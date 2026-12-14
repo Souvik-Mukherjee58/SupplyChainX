@@ -33,7 +33,7 @@ export function createDlqController(config, { fetchImpl = globalThis.fetch } = {
     async getById(req, res) {
       const doc = await service.getById({
         orgId: req.user?.orgId ?? '',
-        id: String(req.params.id ?? ''),
+        id: String(req.params['id'] ?? ''),
       });
       return sendSuccess(res, doc);
     },
@@ -45,7 +45,7 @@ export function createDlqController(config, { fetchImpl = globalThis.fetch } = {
     async replay(req, res) {
       const result = await service.replay({
         orgId: req.user?.orgId ?? '',
-        id: String(req.params.id ?? ''),
+        id: String(req.params['id'] ?? ''),
         actorUserId: req.user?.userId ?? '',
         actorRole: req.user?.role ?? 'analyst',
         requestId: getRequestId(req),

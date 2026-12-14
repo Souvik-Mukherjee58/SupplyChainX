@@ -42,9 +42,9 @@ export function toLowStockEventPayload(raw) {
     warehouseId: readOptionalString(obj, 'warehouseId'),
     movementId: readOptionalString(obj, 'movementId'),
     sku: readString(obj, 'sku'),
-    balanceAfter: Number(obj.balanceAfter ?? 0),
-    reorderPoint: Number(obj.reorderPoint ?? 0),
-    requestId: typeof obj.requestId === 'string' ? obj.requestId : null,
+    balanceAfter: Number(obj['balanceAfter'] ?? 0),
+    reorderPoint: Number(obj['reorderPoint'] ?? 0),
+    requestId: typeof obj['requestId'] === 'string' ? obj['requestId'] : null,
   };
 }
 
@@ -62,7 +62,7 @@ export function toAnomalyCheckEventPayload(raw) {
     warehouseId: readOptionalString(obj, 'warehouseId'),
     movementId: readOptionalString(obj, 'movementId'),
     sku: readString(obj, 'sku'),
-    requestId: typeof obj.requestId === 'string' ? obj.requestId : null,
+    requestId: typeof obj['requestId'] === 'string' ? obj['requestId'] : null,
   };
 }
 

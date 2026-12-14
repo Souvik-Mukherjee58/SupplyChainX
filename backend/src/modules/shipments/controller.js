@@ -26,7 +26,7 @@ async function handlePredictDelay(config, fetchImpl, req, res) {
   const body = getValidated(req, 'body', predictDelayBodySchema);
   const prediction = await shipmentService.predictDeliveryDelay({
     ...getActorContext(req),
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
     config,
     fetchImpl,
     io: req.app?.locals?.io || null,
@@ -45,7 +45,7 @@ async function handleShipmentTrack(req, res) {
   const actor = getActorContext(req);
   const updated = await shipmentService.syncTracking({
     ...actor,
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
     data: body,
     io: req.app?.locals?.io || null,
   });
@@ -85,7 +85,7 @@ async function handleShipmentUpdate(req, res) {
   const body = getValidated(req, 'body', updateShipmentSchema);
   const updated = await shipmentService.update({
     ...getActorContext(req),
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
     data: body,
   });
   return sendSuccess(res, updated);
@@ -98,7 +98,7 @@ async function handleShipmentUpdate(req, res) {
 async function handleShipmentRemove(req, res) {
   const result = await shipmentService.remove({
     ...getActorContext(req),
-    id: String(req.params.id ?? ''),
+    id: String(req.params['id'] ?? ''),
   });
   return sendSuccess(res, result);
 }
@@ -118,7 +118,7 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
     async getById(req, res) {
       const doc = await shipmentService.getById({
         orgId: req.user?.orgId ?? '',
-        id: String(req.params.id ?? ''),
+        id: String(req.params['id'] ?? ''),
       });
       return sendSuccess(res, doc);
     },

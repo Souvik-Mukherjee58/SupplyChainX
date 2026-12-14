@@ -30,13 +30,17 @@ export const productRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number, search?: string | undefined, category?: string | undefined }} params
    */
   async findPaginated({ orgId, page, limit, search, category }) {
-    const filter = scopedOrgFilter(orgId, category ? { category } : {});
-    if (search) {
-      filter.$or = [
-        { sku: { $regex: search, $options: 'i' } },
-        { name: { $regex: search, $options: 'i' } },
-      ];
-    }
+    const filter = scopedOrgFilter(orgId, {
+      ...(category ? { category } : {}),
+      ...(search
+        ? {
+            $or: [
+              { sku: { $regex: search, $options: 'i' } },
+              { name: { $regex: search, $options: 'i' } },
+            ],
+          }
+        : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

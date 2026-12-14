@@ -33,10 +33,11 @@ function buildDateRange({ startDate, endDate }) {
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchBalanceStats({ orgObjId, warehouseId, productId }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId };
-  if (warehouseId) filter.warehouseId = toObjectId(warehouseId);
-  if (productId) filter.productId = toObjectId(productId);
+  const filter = {
+    orgId: orgObjId,
+    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+    ...(productId ? { productId: toObjectId(productId) } : {}),
+  };
 
   const [stats] = await InventoryBalance.aggregate([
     { $match: filter },
@@ -54,11 +55,13 @@ async function fetchBalanceStats({ orgObjId, warehouseId, productId }) {
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchMovementCogsStats({ orgObjId, warehouseId, productId, dateRange }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId, type: 'issue' };
-  if (warehouseId) filter.warehouseId = toObjectId(warehouseId);
-  if (productId) filter.productId = toObjectId(productId);
-  if (dateRange) filter.createdAt = dateRange;
+  const filter = {
+    orgId: orgObjId,
+    type: 'issue',
+    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+    ...(productId ? { productId: toObjectId(productId) } : {}),
+    ...(dateRange ? { createdAt: dateRange } : {}),
+  };
 
   const [stats] = await StockMovement.aggregate([
     { $match: filter },
@@ -75,12 +78,13 @@ async function fetchMovementCogsStats({ orgObjId, warehouseId, productId, dateRa
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchPoFulfilmentStats({ orgObjId, supplierId, warehouseId, productId, dateRange }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId };
-  if (supplierId) filter.supplierId = toObjectId(supplierId);
-  if (warehouseId) filter.warehouseId = toObjectId(warehouseId);
-  if (productId) filter['items.productId'] = toObjectId(productId);
-  if (dateRange) filter.createdAt = dateRange;
+  const filter = {
+    orgId: orgObjId,
+    ...(supplierId ? { supplierId: toObjectId(supplierId) } : {}),
+    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+    ...(productId ? { 'items.productId': toObjectId(productId) } : {}),
+    ...(dateRange ? { createdAt: dateRange } : {}),
+  };
 
   /** @type {PipelineStage[]} */
   const pipeline = [{ $match: filter }, { $unwind: '$items' }];
@@ -101,13 +105,13 @@ async function fetchPoFulfilmentStats({ orgObjId, supplierId, warehouseId, produ
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchDeliveredShipmentStats({ orgObjId, supplierId, warehouseId, dateRange }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId, status: 'DELIVERED' };
-  if (supplierId) filter.supplierId = toObjectId(supplierId);
-  if (warehouseId) filter.warehouseId = toObjectId(warehouseId);
-  if (dateRange) filter.createdAt = dateRange;
-
-  const rows = await Shipment.find(filter)
+  const rows = await Shipment.find({
+    orgId: orgObjId,
+    status: 'DELIVERED',
+    ...(supplierId ? { supplierId: toObjectId(supplierId) } : {}),
+    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+    ...(dateRange ? { createdAt: dateRange } : {}),
+  })
     .select('delayed deliveredAt expectedDeliveryDate')
     .lean();
   const onTimeShipments = rows.filter(
@@ -126,14 +130,13 @@ async function evaluateSingleForecastLog({ orgObjId, warehouseId, log }) {
   const end = log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date();
   const predQty = Number(log.output?.totalPredictedQty || 0);
 
-  /** @type {Record<string, unknown>} */
   const actMatch = {
     orgId: orgObjId,
     type: 'issue',
     productId: toObjectId(log.entityId),
     createdAt: { $gte: start, $lte: end },
+    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
   };
-  if (warehouseId) actMatch.warehouseId = toObjectId(warehouseId);
 
   const [actAgg] = await StockMovement.aggregate([
     { $match: actMatch },
@@ -147,15 +150,15 @@ async function evaluateSingleForecastLog({ orgObjId, warehouseId, log }) {
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchForecastAccuracyStats({ orgObjId, warehouseId, productId, dateRange }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId, modelName: 'demand_forecast' };
-  if (productId) {
-    filter.entityType = 'product';
-    filter.entityId = String(productId);
-  }
-  if (dateRange) filter.createdAt = dateRange;
-
-  const logs = await PredictionLog.find(filter).sort({ createdAt: -1 }).limit(100).lean();
+  const logs = await PredictionLog.find({
+    orgId: orgObjId,
+    modelName: 'demand_forecast',
+    ...(productId ? { entityType: 'product', entityId: String(productId) } : {}),
+    ...(dateRange ? { createdAt: dateRange } : {}),
+  })
+    .sort({ createdAt: -1 })
+    .limit(100)
+    .lean();
   let absErrorSum = 0;
   let actualSum = 0;
   let predictedSum = 0;
@@ -193,11 +196,14 @@ async function fetchForecastAccuracyStats({ orgObjId, warehouseId, productId, da
 
 /** @param {{ orgObjId: mongoose.Types.ObjectId, dateRange?: { $gte?: Date, $lte?: Date } | null | undefined }} params */
 async function fetchDelayAccuracyStats({ orgObjId, dateRange }) {
-  /** @type {Record<string, unknown>} */
-  const filter = { orgId: orgObjId, modelName: 'delivery_delay', actualOutcome: { $ne: null } };
-  if (dateRange) filter.createdAt = dateRange;
-
-  const logs = await PredictionLog.find(filter).select('output actualOutcome').lean();
+  const logs = await PredictionLog.find({
+    orgId: orgObjId,
+    modelName: 'delivery_delay',
+    actualOutcome: { $ne: null },
+    ...(dateRange ? { createdAt: dateRange } : {}),
+  })
+    .select('output actualOutcome')
+    .lean();
   const hits = logs.filter((l) => {
     const out = /** @type {{ predictedDelayed?: boolean } | null | undefined} */ (l.output);
     const act = /** @type {{ delayed?: boolean } | null | undefined} */ (l.actualOutcome);

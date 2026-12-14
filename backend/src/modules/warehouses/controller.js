@@ -32,7 +32,7 @@ export const warehouseController = {
   async getById(req, res) {
     const item = await warehouseService.getById({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     return sendSuccess(res, item);
   },
@@ -63,7 +63,7 @@ export const warehouseController = {
       orgId: req.user?.orgId ?? '',
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       data: body,
       requestId: getRequestId(req),
     });
@@ -79,7 +79,7 @@ export const warehouseController = {
       orgId: req.user?.orgId ?? '',
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       requestId: getRequestId(req),
     });
     return sendSuccess(res, result);

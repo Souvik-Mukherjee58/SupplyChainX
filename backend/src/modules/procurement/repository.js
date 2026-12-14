@@ -74,9 +74,7 @@ export const procurementRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined }} params
    */
   async findRequisitionsPaginated({ orgId, page, limit, status }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (status) filter.status = status;
+    const filter = scopedOrgFilter(orgId, status ? { status } : {});
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
       Requisition.find(filter)
@@ -153,9 +151,7 @@ export const procurementRepository = {
    * @param {{ orgId: IdLike, page: number, limit: number, status?: string | undefined }} params
    */
   async findPurchaseOrdersPaginated({ orgId, page, limit, status }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (status) filter.status = status;
+    const filter = scopedOrgFilter(orgId, status ? { status } : {});
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
       PurchaseOrder.find(filter)

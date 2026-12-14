@@ -49,11 +49,12 @@ export const shipmentRepository = {
    * }} params
    */
   async findPaginated({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
-    const filter = scopedOrgFilter(orgId);
-    if (status) filter.status = status;
-    if (typeof delayed === 'boolean') filter.delayed = delayed;
-    if (purchaseOrderId) filter.purchaseOrderId = purchaseOrderId;
-    if (supplierId) filter.supplierId = supplierId;
+    const filter = scopedOrgFilter(orgId, {
+      ...(status ? { status } : {}),
+      ...(typeof delayed === 'boolean' ? { delayed } : {}),
+      ...(purchaseOrderId ? { purchaseOrderId } : {}),
+      ...(supplierId ? { supplierId } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

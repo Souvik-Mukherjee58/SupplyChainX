@@ -20,28 +20,35 @@ import { formatDateTime, formatPaise } from '../utils/formatters.js';
 
 /** @param {MovementFormValues} values */
 function buildMovementPayload(values) {
-  /** @type {Record<string, unknown>} */
-  const payload = {
+  const base = {
     type: values.type,
     productId: values.productId,
     warehouseId: values.warehouseId,
     notes: values.notes,
   };
   if (values.type === 'transfer') {
-    payload.destinationWarehouseId = values.destinationWarehouseId;
-    payload.quantity = Number(values.quantity);
-    return payload;
+    return {
+      ...base,
+      destinationWarehouseId: values.destinationWarehouseId,
+      quantity: Number(values.quantity),
+    };
   }
   if (values.type === 'adjustment') {
-    payload.quantityDelta = Number(values.quantityDelta);
-    if (values.unitCostPaise !== undefined) payload.unitCostPaise = Number(values.unitCostPaise);
-    return payload;
+    return {
+      ...base,
+      quantityDelta: Number(values.quantityDelta),
+      ...(values.unitCostPaise !== undefined
+        ? { unitCostPaise: Number(values.unitCostPaise) }
+        : {}),
+    };
   }
-  payload.quantity = Number(values.quantity);
-  if (values.type === 'receipt' && values.unitCostPaise !== undefined) {
-    payload.unitCostPaise = Number(values.unitCostPaise);
-  }
-  return payload;
+  return {
+    ...base,
+    quantity: Number(values.quantity),
+    ...(values.type === 'receipt' && values.unitCostPaise !== undefined
+      ? { unitCostPaise: Number(values.unitCostPaise) }
+      : {}),
+  };
 }
 
 /** @type {TableColumn<InventoryBalanceDto>[]} */

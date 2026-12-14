@@ -32,7 +32,7 @@ export const anomalyController = {
   async getById(req, res) {
     const doc = await anomalyService.getAlertById({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
     });
     return sendSuccess(res, doc);
   },
@@ -45,7 +45,7 @@ export const anomalyController = {
     const body = getValidated(req, 'body', acknowledgeAnomalySchema);
     const updated = await anomalyService.acknowledgeAlert({
       orgId: req.user?.orgId ?? '',
-      id: String(req.params.id ?? ''),
+      id: String(req.params['id'] ?? ''),
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
       notes: body.notes,

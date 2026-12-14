@@ -19,10 +19,10 @@ import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 function buildBalanceFilter({ orgId, warehouseId, productId, asObjectId = false }) {
   /** @param {IdLike} v */
   const cast = (v) => (asObjectId ? new mongoose.Types.ObjectId(String(v)) : v);
-  const filter = scopedOrgFilter(cast(orgId));
-  if (warehouseId) filter.warehouseId = cast(warehouseId);
-  if (productId) filter.productId = cast(productId);
-  return filter;
+  return scopedOrgFilter(cast(orgId), {
+    ...(warehouseId ? { warehouseId: cast(warehouseId) } : {}),
+    ...(productId ? { productId: cast(productId) } : {}),
+  });
 }
 
 /**
@@ -199,12 +199,11 @@ export const inventoryRepository = {
    * }} params
    */
   async findMovementsPaginated({ orgId, page, limit, warehouseId, productId, type }) {
-    const filter = scopedOrgFilter(orgId);
-    if (warehouseId) {
-      filter.$or = [{ warehouseId }, { destinationWarehouseId: warehouseId }];
-    }
-    if (productId) filter.productId = productId;
-    if (type) filter.type = type;
+    const filter = scopedOrgFilter(orgId, {
+      ...(warehouseId ? { $or: [{ warehouseId }, { destinationWarehouseId: warehouseId }] } : {}),
+      ...(productId ? { productId } : {}),
+      ...(type ? { type } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

@@ -65,12 +65,12 @@ export const anomalyRepository = {
    * }} params
    */
   async findAlertsPaginated({ orgId, page, limit, status, severity, productId, warehouseId }) {
-    /** @type {Record<string, unknown>} */
-    const filter = { orgId };
-    if (status) filter.status = status;
-    if (severity) filter.severity = severity;
-    if (productId) filter.productId = productId;
-    if (warehouseId) filter.warehouseId = warehouseId;
+    const filter = scopedOrgFilter(orgId, {
+      ...(status ? { status } : {}),
+      ...(severity ? { severity } : {}),
+      ...(productId ? { productId } : {}),
+      ...(warehouseId ? { warehouseId } : {}),
+    });
 
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([

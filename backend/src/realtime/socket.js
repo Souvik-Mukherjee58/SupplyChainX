@@ -16,7 +16,7 @@ export const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
  * @returns {string | null}
  */
 export function extractSocketToken(socket) {
-  const authToken = socket.handshake.auth?.token;
+  const authToken = socket.handshake.auth?.['token'];
   if (typeof authToken === 'string' && authToken.trim()) {
     return authToken.startsWith('Bearer ') ? authToken.slice(7).trim() : authToken.trim();
   }
@@ -43,9 +43,9 @@ function authenticateSocketHandshake(socket, secret) {
     }
     return {
       userId: String(payload.sub ?? ''),
-      orgId: String(payload.orgId ?? ''),
-      role: String(payload.role ?? ''),
-      email: String(payload.email ?? ''),
+      orgId: String(payload['orgId'] ?? ''),
+      role: String(payload['role'] ?? ''),
+      email: String(payload['email'] ?? ''),
     };
   } catch {
     throw new Error('UNAUTHORIZED');
@@ -61,7 +61,7 @@ async function handleSocketConnection(socket, logger) {
   await socket.join(`org:${orgId}`);
   logger?.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined org room');
 
-  const since = socket.handshake.auth?.since;
+  const since = socket.handshake.auth?.['since'];
   if (since) {
     try {
       const missed = await notificationRepository.findSince({ orgId, since });
