@@ -167,16 +167,13 @@ describe('service guards', () => {
     const { app, auth, actor } = await setupOrg('orphan');
     const { warehouseId } = await createDraftRequisition(app, auth);
     const product = (await request(app).get('/api/v1/products').set(auth)).body.data[0];
-    const moved = await request(app)
-      .post('/api/v1/inventory/movements')
-      .set(auth)
-      .send({
-        type: 'receipt',
-        productId: product._id,
-        warehouseId,
-        quantity: 3,
-        unitCostPaise: 100,
-      });
+    const moved = await request(app).post('/api/v1/inventory/movements').set(auth).send({
+      type: 'receipt',
+      productId: product._id,
+      warehouseId,
+      quantity: 3,
+      unitCostPaise: 100,
+    });
     expect(moved.status).toBe(201);
     expect(
       (await inventoryService.listBalances({ orgId: actor.orgId, page: 1, limit: 20 })).items
