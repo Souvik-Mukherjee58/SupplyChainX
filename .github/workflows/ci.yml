@@ -26,6 +26,10 @@ jobs:
       - run: npm run circular-check
       - run: npm run docs:check
       - run: npm run shared:check
+      - run: npm run purpose:check
+      - run: npm run knip
+      - run: npm run dup
+      - run: npm run audit:prod
       - name: Enforce max 300 lines on production source files
         run: |
           node -e "

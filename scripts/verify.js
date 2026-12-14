@@ -32,6 +32,10 @@ const GATES = [
   { name: 'cycles', cmd: 'npm run circular-check' },
   { name: 'docs', cmd: 'npm run docs:check' },
   { name: 'shared', cmd: 'npm run shared:check' },
+  { name: 'purpose', cmd: 'npm run purpose:check' },
+  { name: 'knip', cmd: 'npm run knip' },
+  { name: 'dup', cmd: 'npm run dup' },
+  { name: 'audit', cmd: 'npm run audit:prod' },
   { name: 'ruff', cmd: `${py('ruff')} check app scripts`, cwd: 'ml-service' },
   { name: 'mypy', cmd: `${py('mypy')} app`, cwd: 'ml-service' },
   { name: 'backend', cmd: 'npm --prefix backend run test:coverage' },
@@ -69,7 +73,8 @@ for (const gate of selected) {
 }
 
 const failed = results.filter((r) => !r.ok);
+const failedNote = failed.length ? ' — failed: ' + failed.map((r) => r.name).join(', ') : '';
 console.log(
-  `\nverify: ${results.length - failed.length}/${results.length} gates passed${failed.length ? ` — failed: ${failed.map((r) => r.name).join(', ')}` : ''}`
+  `\nverify: ${results.length - failed.length}/${results.length} gates passed${failedNote}`
 );
 process.exit(failed.length ? 1 : 0);

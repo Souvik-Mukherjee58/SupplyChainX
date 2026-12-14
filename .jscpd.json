@@ -1,0 +1,9 @@
+{
+  "path": ["backend/src", "frontend/src", "ml-service/app", "ml-service/scripts", "shared"],
+  "ignore": ["**/node_modules/**", "**/src/shared/**", "**/*.json", "**/*.md"],
+  "format": ["javascript", "jsx", "python"],
+  "threshold": 2,
+  "reporters": ["console"],
+  "absolute": false,
+  "gitignore": true
+}

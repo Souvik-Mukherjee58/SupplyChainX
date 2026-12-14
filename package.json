@@ -17,7 +17,11 @@
     "test:frontend": "npm --prefix frontend test",
     "test:ml": "ml-service/.venv/Scripts/pytest ml-service/tests",
     "test": "npm run test:backend && npm run test:frontend",
-    "verify": "node scripts/verify.js"
+    "verify": "node scripts/verify.js",
+    "knip": "knip",
+    "dup": "jscpd",
+    "audit:prod": "npm audit --omit=dev --audit-level=high && npm --prefix backend audit --omit=dev --audit-level=high && npm --prefix frontend audit --omit=dev --audit-level=high",
+    "purpose:check": "node scripts/purpose-check.js"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
@@ -27,7 +31,10 @@
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
+    "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.15.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
     "madge": "8.0.0",
     "prettier": "3.10.2",
     "typescript": "5.9.3"

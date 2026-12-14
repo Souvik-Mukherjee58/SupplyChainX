@@ -4,6 +4,7 @@ import importX from 'eslint-plugin-import-x';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import sonarjs from 'eslint-plugin-sonarjs';
 
 export default [
   {
@@ -105,6 +106,20 @@ export default [
     files: ['frontend/src/components/**/*.jsx'],
     rules: {
       'max-lines': ['error', 200],
+    },
+  },
+  {
+    // Production source only: sonarjs recommended plus a cognitive-complexity ceiling of 12.
+    files: [
+      'backend/src/**/*.js',
+      'frontend/src/**/*.{js,jsx}',
+      'shared/**/*.js',
+      'scripts/**/*.js',
+    ],
+    plugins: { sonarjs },
+    rules: {
+      ...sonarjs.configs.recommended.rules,
+      'sonarjs/cognitive-complexity': ['error', 12],
     },
   },
   {

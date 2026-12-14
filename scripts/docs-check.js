@@ -1,46 +1,75 @@
 #!/usr/bin/env node
 /**
  * Purpose: Fail CI when markdown links, anchors, or ADR path::symbol citations do not resolve.
+ *
+ * Parsing is hand-rolled (indexOf scans) rather than regex so every check stays linear in file size.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'coverage', '.venv', 'registry']);
 
-/** @param {string} dir @param {(p: string) => boolean} pred */
+/** @param {string} dir @param {(p: string) => boolean} pred @returns {string[]} */
 function walk(dir, pred) {
-  /** @type {string[]} */
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (['node_modules', '.git', 'dist', 'coverage', '.venv', 'registry'].includes(entry.name)) {
-        continue;
-      }
-      out.push(...walk(full, pred));
-    } else if (pred(full)) {
-      out.push(full);
-    }
+    if (entry.isDirectory()) return SKIP_DIRS.has(entry.name) ? [] : walk(full, pred);
+    return pred(full) ? [full] : [];
+  });
+}
+
+/**
+ * Every `[text](href)` in a string, found by scanning for "](".
+ * @param {string} text
+ * @returns {Array<{ label: string, href: string, start: number, end: number }>}
+ */
+export function markdownLinks(text) {
+  const links = [];
+  let from = 0;
+  for (;;) {
+    const mid = text.indexOf('](', from);
+    if (mid < 0) return links;
+    const open = text.lastIndexOf('[', mid);
+    const close = text.indexOf(')', mid + 2);
+    const newline = text.indexOf('\n', mid);
+    from = mid + 2;
+    if (open < 0 || close < 0 || (newline >= 0 && newline < close)) continue;
+    const label = text.slice(open + 1, mid);
+    if (label.includes(']') || label.includes('\n')) continue;
+    links.push({ label, href: text.slice(mid + 2, close).trim(), start: open, end: close + 1 });
   }
-  return out;
+}
+
+/** GitHub-style heading anchor slug. @param {string} heading */
+export function slugify(heading) {
+  let plain = heading.replaceAll('`', '');
+  for (const link of markdownLinks(plain).reverse()) {
+    plain = plain.slice(0, link.start) + link.label + plain.slice(link.end);
+  }
+  return plain
+    .trim()
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
+
+/** @param {string} line @returns {string | null} heading text without the leading hashes */
+function headingText(line) {
+  let level = 0;
+  while (level < line.length && line[level] === '#') level += 1;
+  if (level < 1 || level > 6 || line[level] !== ' ') return null;
+  return line.slice(level + 1);
 }
 
 /** @param {string} file */
 function headingIds(file) {
-  const text = fs.readFileSync(file, 'utf8');
   /** @type {Set<string>} */
   const ids = new Set();
-  for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/^#{1,6}\s+(.+)$/);
-    if (!m) continue;
-    const raw = m[1].replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-    const id = raw
-      .trim()
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-');
-    ids.add(id);
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const heading = headingText(line.trimEnd());
+    if (heading !== null) ids.add(slugify(heading));
   }
   return ids;
 }
@@ -50,37 +79,34 @@ function resolveHref(fromFile, href) {
   const hashIndex = href.indexOf('#');
   const filePart = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
   const hash = hashIndex >= 0 ? href.slice(hashIndex + 1) : '';
-  if (!filePart) {
-    return { target: fromFile, hash };
-  }
-  return { target: path.resolve(path.dirname(fromFile), filePart), hash };
+  return { target: filePart ? path.resolve(path.dirname(fromFile), filePart) : fromFile, hash };
 }
 
-/** @param {string} file */
-function exportedSymbols(file) {
-  if (!fs.existsSync(file)) return new Set();
+const DECLARATION_PATTERNS = [
+  /export\s+(?:async\s+)?function\s+(\w+)/g,
+  /(?:^|\n)(?:async\s+)?function\s+(\w+)/g,
+  /(?:^|\n)(?:export\s+)?class\s+(\w+)/g,
+  /export\s+(?:const|let|var)\s+(\w+)/g,
+  /@typedef\s+\{[^}\n]*\}\s+(\w+)/g,
+  /(?:^|\n)(?:async\s+)?def\s+(\w+)/g,
+  /(?:^|\n)class\s+(\w+)/g,
+];
+
+/**
+ * Names a citation may point at: exports, top-level functions/classes, JSDoc typedefs, Python defs/classes.
+ * @param {string} file
+ */
+export function declaredSymbols(file) {
   const text = fs.readFileSync(file, 'utf8');
   /** @type {Set<string>} */
   const names = new Set();
-  const patterns = [
-    /export\s+(?:async\s+)?function\s+(\w+)/g,
-    /export\s+class\s+(\w+)/g,
-    /export\s+(?:const|let|var)\s+(\w+)/g,
-    /export\s+\{([^}]+)\}/g,
-    /def\s+(\w+)\s*\(/g,
-    /class\s+(\w+)\s*[:(]/g,
-  ];
-  for (const re of patterns) {
-    let m;
-    while ((m = re.exec(text))) {
-      if (m[1].includes(',')) {
-        for (const part of m[1].split(',')) {
-          const name = part.replace(/\s+as\s+\w+/g, '').trim();
-          if (name) names.add(name);
-        }
-      } else {
-        names.add(m[1]);
-      }
+  for (const re of DECLARATION_PATTERNS) {
+    for (const m of text.matchAll(re)) names.add(m[1] ?? '');
+  }
+  for (const m of text.matchAll(/export\s+\{([^}]+)\}/g)) {
+    for (const part of (m[1] ?? '').split(',')) {
+      const name = part.trim().split(' as ')[0]?.trim();
+      if (name) names.add(name);
     }
   }
   return names;
@@ -88,92 +114,90 @@ function exportedSymbols(file) {
 
 /** @param {string} file */
 function testTitles(file) {
-  if (!fs.existsSync(file)) return new Set();
   const text = fs.readFileSync(file, 'utf8');
   /** @type {Set<string>} */
   const titles = new Set();
-  const re = /(?:it|test|describe)\(\s*(['"`])([\s\S]*?)\1/g;
-  let m;
-  while ((m = re.exec(text))) {
-    titles.add(m[2]);
+  for (const m of text.matchAll(/(?:it|test|describe)\(\s*(['"`])([\s\S]*?)\1/g)) {
+    titles.add(m[2] ?? '');
   }
-  const py = /def\s+(test_\w+)/g;
-  while ((m = py.exec(text))) {
-    titles.add(m[1]);
-  }
+  for (const m of text.matchAll(/def\s+(test_\w+)/g)) titles.add(m[1] ?? '');
   return titles;
 }
 
-const mdFiles = walk(path.join(ROOT, 'docs'), (p) => p.endsWith('.md')).concat(
-  ['README.md', 'CONTRIBUTING.md'].map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f))
-);
+/** Inline code spans: the odd segments between single backticks. @param {string} text */
+function inlineCodeSpans(text) {
+  return text.split('`').filter((_, index) => index % 2 === 1);
+}
 
-/** @type {string[]} */
-const errors = [];
-
-for (const file of mdFiles) {
-  const text = fs.readFileSync(file, 'utf8');
+/** @param {string} file @param {string} text @returns {string[]} */
+function checkLinks(file, text) {
+  const rel = path.relative(ROOT, file);
+  /** @type {string[]} */
+  const errors = [];
   if (text.includes('file:///')) {
-    errors.push(
-      `${path.relative(ROOT, file)}: contains file:/// link (use a repo-relative markdown link)`
-    );
+    errors.push(`${rel}: contains file:/// link (use a repo-relative markdown link)`);
   }
-
-  const linkRe = /\[([^\]]*)\]\(([^)]+)\)/g;
-  let m;
-  while ((m = linkRe.exec(text))) {
-    const href = m[2].trim();
-    if (/^(https?:|mailto:|javascript:)/i.test(href)) continue;
+  for (const { href } of markdownLinks(text)) {
+    if (/^(https?:|mailto:)/i.test(href)) continue;
     if (href.startsWith('file:')) {
-      errors.push(`${path.relative(ROOT, file)}: illegal file: URL ${href}`);
+      errors.push(`${rel}: illegal file: URL ${href}`);
       continue;
     }
     const { target, hash } = resolveHref(file, href);
     if (!fs.existsSync(target)) {
-      errors.push(`${path.relative(ROOT, file)}: broken link ${href}`);
-      continue;
-    }
-    if (hash && target.endsWith('.md')) {
-      const ids = headingIds(target);
-      if (!ids.has(hash.toLowerCase())) {
-        errors.push(
-          `${path.relative(ROOT, file)}: missing heading #${hash} in ${path.relative(ROOT, target)}`
-        );
-      }
+      errors.push(`${rel}: broken link ${href}`);
+    } else if (hash && target.endsWith('.md') && !headingIds(target).has(hash.toLowerCase())) {
+      errors.push(`${rel}: missing heading #${hash} in ${path.relative(ROOT, target)}`);
     }
   }
+  return errors;
+}
 
-  const citeRe = /`([^`]+?::[^`]+)`/g;
-  while ((m = citeRe.exec(text))) {
-    const cite = m[1];
-    const sep = cite.indexOf('::');
-    const rel = cite.slice(0, sep).replace(/\\/g, '/');
-    const symbol = cite.slice(sep + 2);
-    const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) {
-      errors.push(`${path.relative(ROOT, file)}: citation path missing ${rel}`);
-      continue;
-    }
-    if (symbol.startsWith('"') && symbol.endsWith('"')) {
-      const title = symbol.slice(1, -1);
-      const titles = testTitles(abs);
-      if (!titles.has(title)) {
-        errors.push(`${path.relative(ROOT, file)}: test title not found ${cite}`);
-      }
-    } else {
-      const names = exportedSymbols(abs);
-      const bare = symbol.replace(/\(.*\)$/, '');
-      if (!names.has(bare) && !fs.readFileSync(abs, 'utf8').includes(bare)) {
-        errors.push(`${path.relative(ROOT, file)}: symbol ${bare} not found in ${rel}`);
-      }
-    }
+/** @param {string} cite `path::symbol` or `path::"test title"` @returns {string | null} */
+export function citationError(cite) {
+  const sep = cite.indexOf('::');
+  const rel = cite.slice(0, sep).replaceAll('\\', '/');
+  const symbol = cite.slice(sep + 2);
+  const abs = path.join(ROOT, rel);
+  if (!fs.existsSync(abs)) return `citation path missing ${rel}`;
+  if (symbol.startsWith('"') && symbol.endsWith('"')) {
+    return testTitles(abs).has(symbol.slice(1, -1)) ? null : `test title not found ${cite}`;
   }
+  const paren = symbol.indexOf('(');
+  const bare = paren >= 0 ? symbol.slice(0, paren) : symbol;
+  return declaredSymbols(abs).has(bare) ? null : `symbol ${bare} not declared in ${rel}`;
 }
 
-if (errors.length) {
-  console.error(`docs:check failed (${errors.length}):`);
-  for (const err of errors) console.error(` - ${err}`);
-  process.exit(1);
+/** @param {string} file @param {string} text @returns {string[]} */
+function checkCitations(file, text) {
+  const rel = path.relative(ROOT, file);
+  return inlineCodeSpans(text)
+    .filter((span) => {
+      const sep = span.indexOf('::');
+      const head = span.slice(0, sep);
+      return sep > 0 && head.includes('.') && !head.includes(' ');
+    })
+    .map(citationError)
+    .filter((err) => err !== null)
+    .map((err) => `${rel}: ${err}`);
 }
 
-console.log(`docs:check passed (${mdFiles.length} markdown files)`);
+function main() {
+  const mdFiles = walk(path.join(ROOT, 'docs'), (p) => p.endsWith('.md')).concat(
+    ['README.md', 'CONTRIBUTING.md'].map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f))
+  );
+  const errors = mdFiles.flatMap((file) => {
+    const text = fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+    return [...checkLinks(file, text), ...checkCitations(file, text)];
+  });
+  if (errors.length) {
+    console.error(`docs:check failed (${errors.length}):`);
+    for (const err of errors) console.error(` - ${err}`);
+    process.exit(1);
+  }
+  console.log(`docs:check passed (${mdFiles.length} markdown files)`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
