@@ -21,17 +21,7 @@ import { inventoryRepository } from '../modules/inventory/repository.js';
  * @property {number} unitCostRatio
  */
 
-/**
- * @typedef {object} MlAnomalyResponse
- * @property {boolean} isAnomaly
- * @property {number} anomalyScore
- * @property {'normal' | 'warning' | 'critical'} [severity]
- * @property {string} [algorithm]
- * @property {string} [modelVersion]
- * @property {boolean} [isSyntheticData]
- * @property {string} [datasetLabel]
- * @property {FeatureContributionDto[]} [featureContributions]
- */
+/** @typedef {import('../integrations/mlContracts.js').MlAnomalyResponse} MlAnomalyResponse */
 
 /**
  * @typedef {object} MovementLike

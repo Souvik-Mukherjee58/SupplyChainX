@@ -20,17 +20,7 @@ import { observeMlPrediction } from '../../observability/metrics.js';
  * @property {number} weatherRiskScore
  */
 
-/**
- * @typedef {object} MlDelayResponse
- * @property {number} delayedProbability
- * @property {boolean} predictedDelayed
- * @property {'low' | 'medium' | 'high'} riskLevel
- * @property {string} [modelVersion]
- * @property {string} [algorithm]
- * @property {boolean} [isSyntheticData]
- * @property {string} [datasetLabel]
- * @property {FeatureContributionDto[]} [featureContributions]
- */
+/** @typedef {import('../../integrations/mlContracts.js').MlDelayResponse} MlDelayResponse */
 
 /** @param {string} carrierCode */
 function getCarrierReliability(carrierCode) {

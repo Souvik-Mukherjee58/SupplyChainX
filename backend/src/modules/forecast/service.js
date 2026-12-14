@@ -23,17 +23,7 @@ import { forecastRepository } from './repository.js';
  * @property {number} [safetyStock]
  */
 
-/**
- * @typedef {object} MlForecastPayload
- * @property {string} [modelVersion]
- * @property {string} [algorithm]
- * @property {string} [granularity]
- * @property {boolean} [isBaseline]
- * @property {Record<string, number>} [metrics]
- * @property {number} totalPredictedQty
- * @property {Array<Record<string, unknown>>} [forecast]
- * @property {FeatureContributionDto[]} [featureContributions]
- */
+/** @typedef {import('../../integrations/mlContracts.js').MlForecastResponse} MlForecastPayload */
 
 /** @param {ForecastProductDoc} product */
 function buildProductSummary(product) {

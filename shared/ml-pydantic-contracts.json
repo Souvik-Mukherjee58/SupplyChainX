@@ -1,0 +1,494 @@
+{
+  "delivery_delay": {
+    "endpoint": "/v1/predict/delivery-delay",
+    "request": {
+      "description": "Request payload for shipment delivery delay risk classification.",
+      "properties": {
+        "carrierReliability": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Carrierreliability",
+          "type": "number"
+        },
+        "distanceKm": {
+          "maximum": 30000,
+          "minimum": 1,
+          "title": "Distancekm",
+          "type": "integer"
+        },
+        "isPeakSeason": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Ispeakseason",
+          "type": "integer"
+        },
+        "leadTimeDays": {
+          "maximum": 365,
+          "minimum": 1,
+          "title": "Leadtimedays",
+          "type": "integer"
+        },
+        "orderQty": {
+          "minimum": 1,
+          "title": "Orderqty",
+          "type": "integer"
+        },
+        "orderValuePaise": {
+          "minimum": 0,
+          "title": "Ordervaluepaise",
+          "type": "integer"
+        },
+        "supplierOnTimeRate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Supplierontimerate",
+          "type": "number"
+        },
+        "weatherRiskScore": {
+          "default": 0.2,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weatherriskscore",
+          "type": "number"
+        }
+      },
+      "required": [
+        "leadTimeDays",
+        "distanceKm",
+        "carrierReliability",
+        "supplierOnTimeRate",
+        "orderQty",
+        "orderValuePaise"
+      ],
+      "title": "DeliveryDelayRequest",
+      "type": "object"
+    },
+    "response": {
+      "$defs": {
+        "FeatureContribution": {
+          "description": "Per-feature linear or tree-approximated prediction contribution.",
+          "properties": {
+            "contribution": {
+              "title": "Contribution",
+              "type": "number"
+            },
+            "feature": {
+              "title": "Feature",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "feature",
+            "value",
+            "contribution"
+          ],
+          "title": "FeatureContribution",
+          "type": "object"
+        }
+      },
+      "description": "Delivery delay classification response with feature attributions.",
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "datasetLabel": {
+          "title": "Datasetlabel",
+          "type": "string"
+        },
+        "delayedProbability": {
+          "title": "Delayedprobability",
+          "type": "number"
+        },
+        "featureContributions": {
+          "items": {
+            "$ref": "#/$defs/FeatureContribution"
+          },
+          "title": "Featurecontributions",
+          "type": "array"
+        },
+        "isBaseline": {
+          "title": "Isbaseline",
+          "type": "boolean"
+        },
+        "isSyntheticData": {
+          "title": "Issyntheticdata",
+          "type": "boolean"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "modelName": {
+          "title": "Modelname",
+          "type": "string"
+        },
+        "modelVersion": {
+          "title": "Modelversion",
+          "type": "string"
+        },
+        "predictedDelayed": {
+          "title": "Predicteddelayed",
+          "type": "boolean"
+        },
+        "riskLevel": {
+          "title": "Risklevel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "delayedProbability",
+        "predictedDelayed",
+        "riskLevel",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "isSyntheticData",
+        "datasetLabel",
+        "metrics",
+        "featureContributions"
+      ],
+      "title": "DeliveryDelayResponse",
+      "type": "object"
+    }
+  },
+  "forecast": {
+    "endpoint": "/v1/forecast",
+    "request": {
+      "$defs": {
+        "HistoryPoint": {
+          "description": "Single historical daily observation for demand forecasting.",
+          "properties": {
+            "date": {
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            },
+            "quantity": {
+              "minimum": 0,
+              "title": "Quantity",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "date",
+            "quantity"
+          ],
+          "title": "HistoryPoint",
+          "type": "object"
+        }
+      },
+      "description": "Request payload for SKU demand forecasting.",
+      "properties": {
+        "history": {
+          "items": {
+            "$ref": "#/$defs/HistoryPoint"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "horizonDays": {
+          "default": 14,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Horizondays",
+          "type": "integer"
+        },
+        "sku": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Sku",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku"
+      ],
+      "title": "ForecastRequest",
+      "type": "object"
+    },
+    "response": {
+      "$defs": {
+        "FeatureContribution": {
+          "description": "Per-feature linear or tree-approximated prediction contribution.",
+          "properties": {
+            "contribution": {
+              "title": "Contribution",
+              "type": "number"
+            },
+            "feature": {
+              "title": "Feature",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "feature",
+            "value",
+            "contribution"
+          ],
+          "title": "FeatureContribution",
+          "type": "object"
+        },
+        "ForecastPoint": {
+          "description": "Predicted weekly/step forecast with 80% interval bounds.",
+          "properties": {
+            "date": {
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            },
+            "lowerBound": {
+              "title": "Lowerbound",
+              "type": "number"
+            },
+            "predictedQty": {
+              "title": "Predictedqty",
+              "type": "number"
+            },
+            "upperBound": {
+              "title": "Upperbound",
+              "type": "number"
+            }
+          },
+          "required": [
+            "date",
+            "predictedQty",
+            "lowerBound",
+            "upperBound"
+          ],
+          "title": "ForecastPoint",
+          "type": "object"
+        }
+      },
+      "description": "Demand forecast inference response with bounds, metrics, and explanations.",
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "featureContributions": {
+          "items": {
+            "$ref": "#/$defs/FeatureContribution"
+          },
+          "title": "Featurecontributions",
+          "type": "array"
+        },
+        "forecast": {
+          "items": {
+            "$ref": "#/$defs/ForecastPoint"
+          },
+          "title": "Forecast",
+          "type": "array"
+        },
+        "granularity": {
+          "title": "Granularity",
+          "type": "string"
+        },
+        "horizonDays": {
+          "title": "Horizondays",
+          "type": "integer"
+        },
+        "isBaseline": {
+          "title": "Isbaseline",
+          "type": "boolean"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "modelName": {
+          "title": "Modelname",
+          "type": "string"
+        },
+        "modelVersion": {
+          "title": "Modelversion",
+          "type": "string"
+        },
+        "sku": {
+          "title": "Sku",
+          "type": "string"
+        },
+        "totalPredictedQty": {
+          "title": "Totalpredictedqty",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sku",
+        "horizonDays",
+        "granularity",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "metrics",
+        "totalPredictedQty",
+        "forecast",
+        "featureContributions"
+      ],
+      "title": "ForecastResponse",
+      "type": "object"
+    }
+  },
+  "inventory_anomaly": {
+    "endpoint": "/v1/predict/inventory-anomaly",
+    "request": {
+      "description": "Request payload for inventory movement anomaly detection.",
+      "properties": {
+        "absQty": {
+          "minimum": 0.0,
+          "title": "Absqty",
+          "type": "number"
+        },
+        "hourOfDay": {
+          "default": 12,
+          "maximum": 23,
+          "minimum": 0,
+          "title": "Hourofday",
+          "type": "integer"
+        },
+        "isNegativeAdjustment": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Isnegativeadjustment",
+          "type": "integer"
+        },
+        "qtyToAvgRatio": {
+          "minimum": 0.0,
+          "title": "Qtytoavgratio",
+          "type": "number"
+        },
+        "qtyZVsProduct": {
+          "title": "Qtyzvsproduct",
+          "type": "number"
+        },
+        "unitCostRatio": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Unitcostratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "absQty",
+        "qtyToAvgRatio",
+        "qtyZVsProduct"
+      ],
+      "title": "AnomalyRequest",
+      "type": "object"
+    },
+    "response": {
+      "$defs": {
+        "FeatureContribution": {
+          "description": "Per-feature linear or tree-approximated prediction contribution.",
+          "properties": {
+            "contribution": {
+              "title": "Contribution",
+              "type": "number"
+            },
+            "feature": {
+              "title": "Feature",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "feature",
+            "value",
+            "contribution"
+          ],
+          "title": "FeatureContribution",
+          "type": "object"
+        }
+      },
+      "description": "Inventory anomaly detection response with severity and feature attributions.",
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "anomalyScore": {
+          "title": "Anomalyscore",
+          "type": "number"
+        },
+        "datasetLabel": {
+          "title": "Datasetlabel",
+          "type": "string"
+        },
+        "featureContributions": {
+          "items": {
+            "$ref": "#/$defs/FeatureContribution"
+          },
+          "title": "Featurecontributions",
+          "type": "array"
+        },
+        "isAnomaly": {
+          "title": "Isanomaly",
+          "type": "boolean"
+        },
+        "isBaseline": {
+          "title": "Isbaseline",
+          "type": "boolean"
+        },
+        "isSyntheticData": {
+          "title": "Issyntheticdata",
+          "type": "boolean"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "modelName": {
+          "title": "Modelname",
+          "type": "string"
+        },
+        "modelVersion": {
+          "title": "Modelversion",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "isAnomaly",
+        "anomalyScore",
+        "severity",
+        "modelName",
+        "modelVersion",
+        "algorithm",
+        "isBaseline",
+        "isSyntheticData",
+        "datasetLabel",
+        "metrics",
+        "featureContributions"
+      ],
+      "title": "AnomalyResponse",
+      "type": "object"
+    }
+  }
+}

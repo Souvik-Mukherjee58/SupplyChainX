@@ -6,3 +6,4 @@ test-results/
 ml-service/
 package-lock.json
 docs/openapi.json
+shared/ml-pydantic-contracts.json
