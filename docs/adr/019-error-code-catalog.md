@@ -17,7 +17,7 @@ The services are also built from separate Docker contexts (`./backend`, `./front
 3. Runtime enforcement:
    - backend `AppError` resolves its code through `shared/errorCodes.js::errorCode`, which throws on an uncatalogued code;
    - the frontend client's fallback codes use the same accessor;
-   - every `MlServiceError` subclass is checked at definition time by `ml-service/app/exceptions.py::assert_known_code`.
+   - every `MlServiceError` subclass is checked at definition time by `ml-service/app/error_catalog.py::assert_known_code`.
 4. Tests:
    - `backend/tests/contracts/error-catalog.test.js::"every code emitted by backend, frontend, or ml-service exists in the catalog"`
    - `backend/tests/contracts/error-catalog.test.js::"every catalogued code is emitted somewhere or documented as unreachable"`
