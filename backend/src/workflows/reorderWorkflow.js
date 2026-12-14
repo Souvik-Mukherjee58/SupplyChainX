@@ -23,7 +23,7 @@ import {
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
 
-export { SYSTEM_REORDER_ACTOR_ID, computeSuggestedReorderQty, rankSuppliersByOnTimeRate };
+export { SYSTEM_REORDER_ACTOR_ID };
 
 /**
  * @param {{

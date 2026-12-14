@@ -6,21 +6,21 @@ import mongoose from 'mongoose';
 export const metricsRegistry = new client.Registry();
 client.collectDefaultMetrics({ register: metricsRegistry, prefix: 'supplychainx_' });
 
-export const httpRequestsTotal = new client.Counter({
+const httpRequestsTotal = new client.Counter({
   name: 'supplychainx_http_requests_total',
   help: 'Total HTTP API requests handled',
   labelNames: ['method', 'route', 'status_code'],
   registers: [metricsRegistry],
 });
 
-export const httpRequestErrorsTotal = new client.Counter({
+const httpRequestErrorsTotal = new client.Counter({
   name: 'supplychainx_http_request_errors_total',
   help: 'Total HTTP 5xx and error responses',
   labelNames: ['method', 'route', 'status_code'],
   registers: [metricsRegistry],
 });
 
-export const httpRequestDurationSeconds = new client.Histogram({
+const httpRequestDurationSeconds = new client.Histogram({
   name: 'supplychainx_http_request_duration_seconds',
   help: 'HTTP request latency in seconds',
   labelNames: ['method', 'route', 'status_code'],
@@ -28,14 +28,14 @@ export const httpRequestDurationSeconds = new client.Histogram({
   registers: [metricsRegistry],
 });
 
-export const bullmqQueueDepth = new client.Gauge({
+const bullmqQueueDepth = new client.Gauge({
   name: 'supplychainx_bullmq_queue_depth',
   help: 'Current number of BullMQ jobs by state',
   labelNames: ['queue', 'state'],
   registers: [metricsRegistry],
 });
 
-export const bullmqJobDurationSeconds = new client.Histogram({
+const bullmqJobDurationSeconds = new client.Histogram({
   name: 'supplychainx_bullmq_job_duration_seconds',
   help: 'BullMQ worker job execution duration in seconds',
   labelNames: ['job_name', 'outcome'],
@@ -43,26 +43,26 @@ export const bullmqJobDurationSeconds = new client.Histogram({
   registers: [metricsRegistry],
 });
 
-export const dlqSizeGauge = new client.Gauge({
+const dlqSizeGauge = new client.Gauge({
   name: 'supplychainx_dlq_size',
   help: 'Current dead-letter queue records in MongoDB',
   labelNames: ['status'],
   registers: [metricsRegistry],
 });
 
-export const outboxLagSeconds = new client.Gauge({
+const outboxLagSeconds = new client.Gauge({
   name: 'supplychainx_outbox_lag_seconds',
   help: 'Age in seconds of the oldest PENDING outbox event',
   registers: [metricsRegistry],
 });
 
-export const outboxPendingGauge = new client.Gauge({
+const outboxPendingGauge = new client.Gauge({
   name: 'supplychainx_outbox_pending_total',
   help: 'Total PENDING outbox events waiting for dispatch',
   registers: [metricsRegistry],
 });
 
-export const mlPredictionDurationSeconds = new client.Histogram({
+const mlPredictionDurationSeconds = new client.Histogram({
   name: 'supplychainx_ml_prediction_duration_seconds',
   help: 'ML prediction RPC latency in seconds',
   labelNames: ['model', 'version', 'outcome'],

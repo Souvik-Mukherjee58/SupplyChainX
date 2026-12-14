@@ -14,7 +14,9 @@
  */
 function readString(obj, key, fallback = '') {
   const val = obj[key];
-  return typeof val === 'string' ? val : val !== undefined && val !== null ? String(val) : fallback;
+  if (typeof val === 'string') return val;
+  if (val === undefined || val === null) return fallback;
+  return String(val);
 }
 
 /**

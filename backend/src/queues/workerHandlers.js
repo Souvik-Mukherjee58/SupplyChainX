@@ -48,7 +48,7 @@ export function extractJobRequestId(job) {
 }
 
 /** @param {WorkflowJob} job */
-export function extractJobEventKey(job) {
+function extractJobEventKey(job) {
   return job.data?.eventKey || job.data?.idempotencyKey || String(job.id ?? '');
 }
 

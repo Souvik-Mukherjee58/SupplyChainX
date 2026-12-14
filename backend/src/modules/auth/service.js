@@ -24,8 +24,6 @@ import { authRepository } from './repository.js';
 
 const BCRYPT_ROUNDS = 10;
 
-export { hashToken };
-
 /**
  * @typedef {object} AuthRuntimeContext
  * @property {AppConfig} config

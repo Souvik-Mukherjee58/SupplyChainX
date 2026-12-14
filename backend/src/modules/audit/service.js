@@ -51,6 +51,27 @@ export const auditService = {
   },
 
   /**
+   * Record an entry on behalf of a service actor so write paths pass the actor once instead of
+   * restating orgId/actorUserId/actorRole/requestId at every call site.
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole | 'system_worker' | 'public',
+   *   requestId?: string | null | undefined
+   * }} actor
+   * @param {{
+   *   action: string,
+   *   resource: string,
+   *   resourceId?: IdLike | null | undefined,
+   *   details?: Record<string, unknown> | null | undefined
+   * }} entry
+   * @param {MongoSession | null} [session]
+   */
+  async recordFor({ orgId, actorUserId, actorRole, requestId }, entry, session = null) {
+    return auditService.record({ orgId, actorUserId, actorRole, requestId, ...entry }, session);
+  },
+
+  /**
    * @param {ListAuditQuery & { orgId: IdLike }} params
    */
   async list({ orgId, page, limit, resource, action }) {

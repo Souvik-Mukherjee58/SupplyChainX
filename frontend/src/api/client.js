@@ -37,7 +37,7 @@ export function setOnAuthFailure(cb) {
   onAuthFailureCallback = cb;
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   /**
    * @param {number} status
    * @param {string} code

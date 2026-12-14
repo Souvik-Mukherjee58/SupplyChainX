@@ -37,7 +37,7 @@ export const CARRIER_CODES = ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-
 
 const ADVANCE_FLOW = ['LABEL_CREATED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
 
-export class CarrierAdapterInterface {
+class CarrierAdapterInterface {
   /** @param {CarrierCreateTrackingParams} _params */
   createTracking(_params) {
     throw new Error('Not implemented');
@@ -135,7 +135,7 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
   }) {
     const suffix = crypto
       .createHash('sha256')
-      .update(`${orgId}:${poNumber}:${Date.now()}:${Math.random()}`)
+      .update(`${orgId}:${poNumber}:${Date.now()}:${crypto.randomBytes(8).toString('hex')}`)
       .digest('hex')
       .slice(0, 10)
       .toUpperCase();
@@ -179,12 +179,14 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
   ) {
     const expectedMs = new Date(shipment.expectedDeliveryDate).getTime();
     const now = new Date();
-    const t =
-      action === 'delay'
-        ? buildDelayTransition({ shipment, expectedMs, delayHours, location, message })
-        : action === 'deliver'
-          ? buildDeliverTransition(shipment, now, location, message)
-          : buildAdvanceTransition(shipment, location, message);
+    let t;
+    if (action === 'delay') {
+      t = buildDelayTransition({ shipment, expectedMs, delayHours, location, message });
+    } else if (action === 'deliver') {
+      t = buildDeliverTransition(shipment, now, location, message);
+    } else {
+      t = buildAdvanceTransition(shipment, location, message);
+    }
 
     const isStillLate = t.nextStatus !== 'DELIVERED' && t.nextEta.getTime() > expectedMs;
     const delayed = t.nextStatus === 'DELAYED' || isStillLate;

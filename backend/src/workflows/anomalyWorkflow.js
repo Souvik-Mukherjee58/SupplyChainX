@@ -13,7 +13,7 @@ import {
   hashMlInputs,
 } from './anomalyFeatureHelpers.js';
 
-export { hashMlInputs, computeMovementFeatures };
+export { hashMlInputs };
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */

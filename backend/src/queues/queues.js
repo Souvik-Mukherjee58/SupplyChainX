@@ -9,7 +9,7 @@ export const QUEUE_NAMES = {
 };
 
 /** @type {import('bullmq').JobsOptions} */
-export const DEFAULT_JOB_OPTIONS = {
+const DEFAULT_JOB_OPTIONS = {
   attempts: 3,
   backoff: {
     type: 'exponential',

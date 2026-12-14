@@ -8,13 +8,13 @@ import { fileTypeFromBuffer } from 'file-type';
 import { AppError } from './envelope.js';
 
 /** @type {Record<string, string>} */
-export const ALLOWED_MIME_TYPES = {
+const ALLOWED_MIME_TYPES = {
   'application/pdf': 'pdf',
   'image/png': 'png',
   'image/jpeg': 'jpg',
 };
 
-export const MAX_DOCUMENT_BYTES = 2 * 1024 * 1024; // 2 MB
+const MAX_DOCUMENT_BYTES = 2 * 1024 * 1024; // 2 MB
 
 export const supplierUploadMiddleware = multer({
   storage: multer.memoryStorage(),
@@ -30,7 +30,7 @@ export const supplierUploadMiddleware = multer({
  * @param {string | undefined} [declaredMime]
  * @returns {Promise<{ detectedMime: string, ext: string }>}
  */
-export async function sniffAndValidateFileType(buffer, declaredMime) {
+async function sniffAndValidateFileType(buffer, declaredMime) {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new AppError(400, 'EMPTY_FILE', 'Uploaded file cannot be empty');
   }
@@ -87,7 +87,7 @@ function normalizeDeclaredMime(declaredMime) {
  * @param {string | undefined} rawName
  * @returns {string}
  */
-export function sanitizeFilename(rawName) {
+function sanitizeFilename(rawName) {
   const base = path.basename(String(rawName || 'document'));
   const clean = base.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/^\.+/, '');
   return clean || 'document';

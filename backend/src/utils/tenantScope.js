@@ -9,7 +9,7 @@ import { ValidationError } from './errors.js';
  * @param {IdLike | null | undefined} orgId
  * @returns {IdLike}
  */
-export function assertScopedOrgId(orgId) {
+function assertScopedOrgId(orgId) {
   if (orgId === null || orgId === undefined || String(orgId).trim() === '') {
     throw new ValidationError('Missing tenant orgId scope');
   }

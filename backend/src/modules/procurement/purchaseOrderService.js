@@ -104,16 +104,13 @@ export const purchaseOrderService = {
       );
       if (!updated) throw new AppError(409, 'CONFLICT', 'Purchase order was modified concurrently');
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'purchase_order.close',
           resource: 'purchase_orders',
           resourceId: po._id,
           details: { poNumber: po.poNumber, version: updated.version },
-          requestId,
         },
         session
       );

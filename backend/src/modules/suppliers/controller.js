@@ -143,5 +143,3 @@ export function createSupplierController(config) {
     ) => handleSupplierDocumentDownload(config, req, res),
   };
 }
-
-export const supplierController = createSupplierController({ UPLOAD_DIR: './uploads' });

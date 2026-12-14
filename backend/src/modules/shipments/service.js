@@ -77,16 +77,13 @@ export const shipmentService = {
         session
       );
       if (!updated) throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'shipment.update',
           resource: 'shipments',
           resourceId: updated._id,
           details: updates,
-          requestId,
         },
         session
       );
@@ -107,16 +104,13 @@ export const shipmentService = {
     return withTransaction(async (session) => {
       const deleted = await shipmentRepository.deleteByIdAndOrg(id, orgId, session);
       if (!deleted) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'shipment.delete',
           resource: 'shipments',
           resourceId: deleted._id,
           details: { shipmentNumber: deleted.shipmentNumber },
-          requestId,
         },
         session
       );

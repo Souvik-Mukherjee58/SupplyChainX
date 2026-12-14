@@ -30,7 +30,9 @@ function brand(_brand, value) {
  * @returns {string}
  */
 function assertPattern(label, value, pattern) {
-  const text = typeof value === 'string' ? value : value == null ? '' : String(value);
+  let text = '';
+  if (typeof value === 'string') text = value;
+  else if (value != null) text = String(value);
   if (!pattern.test(text)) {
     const err = new Error(`${label} is not a valid identifier`);
     err.name = errorCode('INVALID_BRAND_ID');

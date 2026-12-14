@@ -68,16 +68,13 @@ export const requisitionService = {
         session
       );
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'requisition.create',
           resource: 'requisitions',
           resourceId: created._id,
           details: { reqNumber: created.reqNumber, status, totalAmountPaise },
-          requestId,
         },
         session
       );
@@ -124,16 +121,13 @@ export const requisitionService = {
         throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
       }
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'requisition.submit',
           resource: 'requisitions',
           resourceId: updated._id,
           details: { reqNumber: updated.reqNumber, version: updated.version },
-          requestId,
         },
         session
       );
@@ -190,16 +184,13 @@ export const requisitionService = {
         throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
       }
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'requisition.approve',
           resource: 'requisitions',
           resourceId: updated._id,
           details: { reqNumber: updated.reqNumber, version: updated.version },
-          requestId,
         },
         session
       );
@@ -257,16 +248,13 @@ export const requisitionService = {
         throw new AppError(409, 'CONFLICT', 'Requisition was modified concurrently');
       }
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'requisition.reject',
           resource: 'requisitions',
           resourceId: updated._id,
           details: { reqNumber: updated.reqNumber, reason: reason || '' },
-          requestId,
         },
         session
       );

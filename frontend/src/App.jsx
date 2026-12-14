@@ -61,7 +61,7 @@ const PROTECTED_ROUTES = [
   { path: 'team', name: 'Team', element: <TeamPage /> },
 ];
 
-export function AppRoutes() {
+function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={guardRoute('Login', <LoginPage />)} />

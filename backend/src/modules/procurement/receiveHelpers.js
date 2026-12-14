@@ -17,7 +17,7 @@ import { applyReceiptLineItems } from './receiptHelper.js';
  * @param {{ version: number, status: string } | null} po
  * @param {number} expectedVersion
  */
-export function assertPoCanReceive(po, expectedVersion) {
+function assertPoCanReceive(po, expectedVersion) {
   if (!po) throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
   if (po.version !== expectedVersion) {
     throw new AppError(409, 'CONFLICT', 'Purchase order was modified concurrently');
@@ -80,16 +80,13 @@ async function createGoodsReceiptRecord({
     session
   );
 
-  await auditService.record(
+  await auditService.recordFor(
+    { orgId, actorUserId, actorRole, requestId },
     {
-      orgId,
-      actorUserId,
-      actorRole,
       action: 'purchase_order.receive',
       resource: 'purchase_orders',
       resourceId: po._id,
       details: { poNumber: po.poNumber, receiptNumber, nextStatus, totalCostPaise },
-      requestId,
     },
     session
   );

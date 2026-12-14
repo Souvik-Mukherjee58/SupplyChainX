@@ -43,6 +43,18 @@ function clearRefreshCookie(res, config) {
 /** @typedef {ReturnType<typeof createAuthService>} AuthService */
 
 /**
+ * Register and accept-invite both start a session: set the refresh cookie, return 201 with the session.
+ * @param {ExpressResponse} res
+ * @param {Awaited<ReturnType<AuthService['register' | 'acceptInvite']>>} result
+ * @param {AppConfig} config
+ */
+function sendNewSession(res, result, config) {
+  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
+  const { accessToken, user, organization, permissions } = result;
+  return sendSuccess(res, { accessToken, user, organization, permissions }, {}, 201);
+}
+
+/**
  * @param {AuthService} authService
  * @param {AppConfig} config
  * @param {AuthenticatedRequest} req
@@ -51,18 +63,7 @@ function clearRefreshCookie(res, config) {
 async function handleAuthRegister(authService, config, req, res) {
   const body = getValidated(req, 'body', registerSchema);
   const result = await authService.register({ ...body, requestId: getRequestId(req) });
-  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-  return sendSuccess(
-    res,
-    {
-      accessToken: result.accessToken,
-      user: result.user,
-      organization: result.organization,
-      permissions: result.permissions,
-    },
-    {},
-    201
-  );
+  return sendNewSession(res, result, config);
 }
 
 /**
@@ -93,18 +94,7 @@ async function handleAuthRefresh(authService, config, req, res) {
 async function handleAcceptInvite(authService, config, req, res) {
   const body = getValidated(req, 'body', acceptInviteSchema);
   const result = await authService.acceptInvite({ ...body, requestId: getRequestId(req) });
-  setRefreshCookie(res, result.refreshToken, result.refreshExpiresAt, config);
-  return sendSuccess(
-    res,
-    {
-      accessToken: result.accessToken,
-      user: result.user,
-      organization: result.organization,
-      permissions: result.permissions,
-    },
-    {},
-    201
-  );
+  return sendNewSession(res, result, config);
 }
 
 /**

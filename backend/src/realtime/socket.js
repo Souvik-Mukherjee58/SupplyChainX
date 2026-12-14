@@ -10,13 +10,13 @@ import { notificationRepository } from '../modules/notifications/repository.js';
 /** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../types/events.js').SocketServerLike} SocketServerLike */
 
-export const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
+const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
 
 /**
  * @param {import('socket.io').Socket} socket
  * @returns {string | null}
  */
-export function extractSocketToken(socket) {
+function extractSocketToken(socket) {
   const authToken = socket.handshake.auth?.['token'];
   if (typeof authToken === 'string' && authToken.trim()) {
     return authToken.startsWith('Bearer ') ? authToken.slice(7).trim() : authToken.trim();

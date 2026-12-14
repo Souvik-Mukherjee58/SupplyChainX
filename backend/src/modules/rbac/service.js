@@ -50,16 +50,13 @@ async function executeCreateInvite(
       { orgId, email, role, tokenHash, invitedBy: actorUserId, expiresAt },
       session
     );
-    await auditService.record(
+    await auditService.recordFor(
+      { orgId, actorUserId, actorRole, requestId },
       {
-        orgId,
-        actorUserId,
-        actorRole,
         action: 'user.invite',
         resource: 'users',
         resourceId: created._id,
         details: { email, role },
-        requestId,
       },
       session
     );
@@ -111,16 +108,13 @@ async function executeUpdateUserRole({
     );
     if (!user) throw new AppError(404, 'NOT_FOUND', 'User not found');
 
-    await auditService.record(
+    await auditService.recordFor(
+      { orgId, actorUserId, actorRole, requestId },
       {
-        orgId,
-        actorUserId,
-        actorRole,
         action: 'user.role_update',
         resource: 'users',
         resourceId: targetUserId,
         details: { role },
-        requestId,
       },
       session
     );

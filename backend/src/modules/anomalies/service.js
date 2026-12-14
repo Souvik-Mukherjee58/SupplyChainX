@@ -66,16 +66,13 @@ export const anomalyService = {
         throw new AppError(404, 'NOT_FOUND', 'Anomaly alert not found');
       }
 
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'anomaly.acknowledge',
           resource: 'anomalies',
           resourceId: updated._id,
           details: { severity: updated.severity, notes: notes || '' },
-          requestId,
         },
         session
       );

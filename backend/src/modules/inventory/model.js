@@ -3,8 +3,6 @@
 import mongoose from 'mongoose';
 import { MOVEMENT_TYPES } from './schema.js';
 
-export { MOVEMENT_TYPES };
-
 const inventoryBalanceSchema = new mongoose.Schema(
   {
     orgId: {

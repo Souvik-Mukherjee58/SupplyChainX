@@ -114,16 +114,13 @@ export const supplierService = {
   async create({ orgId, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
       const created = await supplierRepository.create({ ...data, orgId }, session);
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'supplier.create',
           resource: 'suppliers',
           resourceId: created._id,
           details: { code: created.code, name: created.name },
-          requestId,
         },
         session
       );
@@ -147,16 +144,13 @@ export const supplierService = {
       if (!updated) {
         throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
       }
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'supplier.update',
           resource: 'suppliers',
           resourceId: updated._id,
           details: data,
-          requestId,
         },
         session
       );
@@ -179,16 +173,13 @@ export const supplierService = {
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
       }
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'supplier.delete',
           resource: 'suppliers',
           resourceId: deleted._id,
           details: { code: deleted.code },
-          requestId,
         },
         session
       );

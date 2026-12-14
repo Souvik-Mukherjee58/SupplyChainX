@@ -103,16 +103,13 @@ export async function executeConvertToPoInTx(
     session
   );
 
-  await auditService.record(
+  await auditService.recordFor(
+    { orgId, actorUserId, actorRole, requestId },
     {
-      orgId,
-      actorUserId,
-      actorRole,
       action: 'purchase_order.create',
       resource: 'purchase_orders',
       resourceId: po._id,
       details: { poNumber: po.poNumber, requisitionId: current._id.toString() },
-      requestId,
     },
     session
   );

@@ -4,14 +4,10 @@ import { AppError } from './errors.js';
 
 export {
   AppError,
-  ConflictError,
-  DomainError,
   ForbiddenError,
   NotFoundError,
   RateLimitError,
   ServiceUnavailableError,
-  UnauthorizedError,
-  ValidationError,
 } from './errors.js';
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -19,9 +15,6 @@ export {
 /** @typedef {import('../types/common.js').OrgId} OrgId */
 /** @typedef {import('../types/common.js').UserId} UserId */
 /** @typedef {import('../types/common.js').UserRole} UserRole */
-
-/** @type {typeof AppError} */
-export const BaseAppError = AppError;
 
 /**
  * @param {ExpressResponse} res
@@ -66,18 +59,6 @@ export function getActorContext(req) {
     actorRole: req.user.role,
     requestId: getRequestId(req),
   };
-}
-
-/**
- * Extract numeric Mongo driver error code without casting.
- * @param {unknown} err
- * @returns {number | undefined}
- */
-export function getMongoErrorCode(err) {
-  if (typeof err === 'object' && err !== null && 'code' in err && typeof err.code === 'number') {
-    return err.code;
-  }
-  return undefined;
 }
 
 /**

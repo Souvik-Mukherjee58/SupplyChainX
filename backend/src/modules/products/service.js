@@ -58,16 +58,13 @@ export const productService = {
       }
 
       const created = await productRepository.create({ ...data, orgId }, session);
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'product.create',
           resource: 'products',
           resourceId: created._id,
           details: { sku: created.sku, name: created.name },
-          requestId,
         },
         session
       );
@@ -102,17 +99,9 @@ export const productService = {
       if (!updated) {
         throw new AppError(404, 'NOT_FOUND', 'Product not found');
       }
-      await auditService.record(
-        {
-          orgId,
-          actorUserId,
-          actorRole,
-          action: 'product.update',
-          resource: 'products',
-          resourceId: updated._id,
-          details: data,
-          requestId,
-        },
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
+        { action: 'product.update', resource: 'products', resourceId: updated._id, details: data },
         session
       );
       return updated;
@@ -134,16 +123,13 @@ export const productService = {
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Product not found');
       }
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'product.delete',
           resource: 'products',
           resourceId: deleted._id,
           details: { sku: deleted.sku },
-          requestId,
         },
         session
       );

@@ -20,6 +20,31 @@ export function getValidated(req, part, _schema) {
 }
 
 /**
+ * Each request part is replaced differently: Express keeps `params` by reference, exposes
+ * `query` as a getter (so it must be redefined), and lets `body` be reassigned directly.
+ * @type {Record<'params' | 'query' | 'body', (req: AuthenticatedRequest, data: unknown) => void>}
+ */
+const APPLY_PARSED = {
+  params(req, data) {
+    for (const k of Object.keys(req.params)) {
+      delete req.params[k];
+    }
+    Object.assign(req.params, data);
+  },
+  query(req, data) {
+    Object.defineProperty(req, 'query', {
+      value: data,
+      writable: true,
+      configurable: true,
+      enumerable: true,
+    });
+  },
+  body(req, data) {
+    req.body = data;
+  },
+};
+
+/**
  * @param {{ params?: import('zod').ZodTypeAny, query?: import('zod').ZodTypeAny, body?: import('zod').ZodTypeAny }} schemas
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => void}
  */
@@ -27,44 +52,19 @@ export function validate(schemas) {
   return (req, _res, next) => {
     /** @type {Array<{ location: string } & import('zod').ZodIssue>} */
     const details = [];
-    req.validated = req.validated || {};
+    const validated = req.validated || {};
+    req.validated = validated;
 
-    if (schemas.params) {
-      const parsed = schemas.params.safeParse(req.params);
+    for (const part of /** @type {const} */ (['params', 'query', 'body'])) {
+      const schema = schemas[part];
+      if (!schema) continue;
+      const parsed = schema.safeParse(req[part]);
       if (!parsed.success) {
-        details.push(...parsed.error.issues.map((i) => ({ location: 'params', ...i })));
-      } else {
-        for (const k of Object.keys(req.params)) {
-          delete req.params[k];
-        }
-        Object.assign(req.params, parsed.data);
-        req.validated.params = parsed.data;
+        details.push(...parsed.error.issues.map((i) => ({ location: part, ...i })));
+        continue;
       }
-    }
-
-    if (schemas.query) {
-      const parsed = schemas.query.safeParse(req.query);
-      if (!parsed.success) {
-        details.push(...parsed.error.issues.map((i) => ({ location: 'query', ...i })));
-      } else {
-        Object.defineProperty(req, 'query', {
-          value: parsed.data,
-          writable: true,
-          configurable: true,
-          enumerable: true,
-        });
-        req.validated.query = parsed.data;
-      }
-    }
-
-    if (schemas.body) {
-      const parsed = schemas.body.safeParse(req.body);
-      if (!parsed.success) {
-        details.push(...parsed.error.issues.map((i) => ({ location: 'body', ...i })));
-      } else {
-        req.body = parsed.data;
-        req.validated.body = parsed.data;
-      }
+      APPLY_PARSED[part](req, parsed.data);
+      validated[part] = parsed.data;
     }
 
     if (details.length > 0) {

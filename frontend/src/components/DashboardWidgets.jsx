@@ -14,7 +14,7 @@ import { EmptyState } from './StateViews.jsx';
 /**
  * @param {{ title: string, value: string, subtitle?: string | undefined }} props
  */
-export function KpiCard({ title, value, subtitle }) {
+function KpiCard({ title, value, subtitle }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">

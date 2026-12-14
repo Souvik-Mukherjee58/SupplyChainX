@@ -34,10 +34,7 @@ const idempotencyRecordSchema = new mongoose.Schema(
 idempotencyRecordSchema.index({ orgId: 1, key: 1, method: 1, path: 1 }, { unique: true });
 idempotencyRecordSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-export const HttpIdempotencyRecord = mongoose.model(
-  'HttpIdempotencyRecord',
-  idempotencyRecordSchema
-);
+const HttpIdempotencyRecord = mongoose.model('HttpIdempotencyRecord', idempotencyRecordSchema);
 
 /**
  * @param {unknown} obj
@@ -47,7 +44,8 @@ function stableStringify(obj) {
   if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
   if (Array.isArray(obj)) return `[${obj.map(stableStringify).join(',')}]`;
   const entries = Object.entries(obj).sort(([a], [b]) => a.localeCompare(b));
-  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`).join(',')}}`;
+  const pairs = entries.map(([k, v]) => JSON.stringify(k) + ':' + stableStringify(v));
+  return `{${pairs.join(',')}}`;
 }
 
 /**

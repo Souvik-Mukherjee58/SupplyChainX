@@ -20,7 +20,7 @@ import { apiFetchRaw, apiRequest } from '../api/client.js';
  */
 
 /** @param {AnalyticsFilterState} filters */
-export function buildAnalyticsQuery(filters) {
+function buildAnalyticsQuery(filters) {
   const params = new URLSearchParams();
   /** @type {Array<keyof AnalyticsFilterState>} */
   const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];

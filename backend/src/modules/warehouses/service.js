@@ -44,16 +44,13 @@ export const warehouseService = {
   async create({ orgId, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
       const created = await warehouseRepository.create({ ...data, orgId }, session);
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'warehouse.create',
           resource: 'warehouses',
           resourceId: created._id,
           details: { code: created.code, name: created.name },
-          requestId,
         },
         session
       );
@@ -77,16 +74,13 @@ export const warehouseService = {
       if (!updated) {
         throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
       }
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'warehouse.update',
           resource: 'warehouses',
           resourceId: updated._id,
           details: data,
-          requestId,
         },
         session
       );
@@ -109,16 +103,13 @@ export const warehouseService = {
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
       }
-      await auditService.record(
+      await auditService.recordFor(
+        { orgId, actorUserId, actorRole, requestId },
         {
-          orgId,
-          actorUserId,
-          actorRole,
           action: 'warehouse.delete',
           resource: 'warehouses',
           resourceId: deleted._id,
           details: { code: deleted.code },
-          requestId,
         },
         session
       );

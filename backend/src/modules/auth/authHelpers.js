@@ -52,9 +52,9 @@ export function sanitizeUser(user) {
  * @param {UserRecordLike} user
  * @param {AppConfig} config
  */
-export function signAccessToken(user, config) {
+function signAccessToken(user, config) {
   const expiresIn = /** @type {NonNullable<import('jsonwebtoken').SignOptions['expiresIn']>} */ (
-    config.JWT_ACCESS_SECRET ? config.JWT_ACCESS_TTL : config.JWT_ACCESS_TTL
+    config.JWT_ACCESS_TTL
   );
   return jwt.sign(
     {

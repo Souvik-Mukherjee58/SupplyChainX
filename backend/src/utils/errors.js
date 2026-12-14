@@ -28,16 +28,6 @@ export class ValidationError extends AppError {
   }
 }
 
-export class UnauthorizedError extends AppError {
-  /**
-   * @param {string} [message]
-   * @param {string} [code]
-   */
-  constructor(message = 'Unauthorized', code = 'UNAUTHORIZED') {
-    super(401, code, message);
-  }
-}
-
 export class ForbiddenError extends AppError {
   /**
    * @param {string} [message]
@@ -53,17 +43,6 @@ export class NotFoundError extends AppError {
    */
   constructor(message = 'Resource not found') {
     super(404, 'NOT_FOUND', message);
-  }
-}
-
-export class ConflictError extends AppError {
-  /**
-   * @param {string} [message]
-   * @param {string} [code]
-   * @param {unknown} [details]
-   */
-  constructor(message = 'Conflict', code = 'CONFLICT', details = null) {
-    super(409, code, message, details);
   }
 }
 
