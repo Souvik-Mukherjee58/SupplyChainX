@@ -17,7 +17,7 @@ from app.features_v2 import (
 )
 from app.models.robust_zscore import RobustZScoreAnomalyDetector
 from app.schemas import HistoryPoint
-from scripts.train_anomaly import evaluate_anomaly_detector, select_best_zscore_threshold
+from scripts.anomaly_selection import evaluate_anomaly_detector, select_best_zscore_threshold
 
 finite = st.floats(min_value=-1e6, max_value=1e6, allow_nan=False, allow_infinity=False)
 
