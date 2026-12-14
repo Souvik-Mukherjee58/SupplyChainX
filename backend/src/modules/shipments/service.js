@@ -10,6 +10,8 @@ import { shipmentRepository } from './repository.js';
 import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').OrgIdLike} OrgIdLike */
+/** @typedef {import('../../types/common.js').ShipmentId} ShipmentId */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/events.js').SocketServerLike} SocketServerLike */
 /** @typedef {import('../../types/requests.js').CreateShipmentInput} CreateShipmentInput */
@@ -18,7 +20,7 @@ import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelp
 /** @typedef {import('../../types/requests.js').UpdateShipmentInput} UpdateShipmentInput */
 
 export const shipmentService = {
-  /** @param {ListShipmentsQuery & { orgId: IdLike }} params */
+  /** @param {ListShipmentsQuery & { orgId: OrgIdLike }} params */
   async list({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
     const { items, total } = await shipmentRepository.findPaginated({
       orgId,
@@ -32,7 +34,7 @@ export const shipmentService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
-  /** @param {{ orgId: IdLike, id: string }} params */
+  /** @param {{ orgId: OrgIdLike, id: ShipmentId }} params */
   async getById({ orgId, id }) {
     const doc = await shipmentRepository.findByIdPopulated(id, orgId);
     if (!doc) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
@@ -41,7 +43,7 @@ export const shipmentService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
+   *   orgId: OrgIdLike,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: CreateShipmentInput,
@@ -59,8 +61,8 @@ export const shipmentService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
-   *   id: string,
+   *   orgId: OrgIdLike,
+   *   id: ShipmentId,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: UpdateShipmentInput,
@@ -93,8 +95,8 @@ export const shipmentService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
-   *   id: string,
+   *   orgId: OrgIdLike,
+   *   id: ShipmentId,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   requestId?: string | null | undefined
@@ -120,8 +122,8 @@ export const shipmentService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
-   *   id: string,
+   *   orgId: OrgIdLike,
+   *   id: ShipmentId,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: TrackShipmentInput,

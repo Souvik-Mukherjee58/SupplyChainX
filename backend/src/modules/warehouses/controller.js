@@ -1,11 +1,13 @@
 // Purpose: HTTP adapter for warehouses: reads validated input and the actor, calls the service, and shapes the envelope so services stay free of Express.
 // @ts-check
+import { WarehouseId } from '../../shared/ids.js';
 import { getValidated } from '../../middleware/validate.js';
-import { getRequestId, sendSuccess } from '../../utils/envelope.js';
+import { getActorContext, getRequestId, sendSuccess } from '../../utils/envelope.js';
 import {
   createWarehouseSchema,
   listWarehousesQuerySchema,
   updateWarehouseSchema,
+  warehouseIdParamSchema,
 } from './schema.js';
 import { warehouseService } from './service.js';
 
@@ -20,7 +22,7 @@ export const warehouseController = {
   async list(req, res) {
     const query = getValidated(req, 'query', listWarehousesQuerySchema);
     const result = await warehouseService.list({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       ...query,
     });
     return sendSuccess(res, result.items, result.meta);
@@ -32,8 +34,8 @@ export const warehouseController = {
    */
   async getById(req, res) {
     const item = await warehouseService.getById({
-      orgId: req.user?.orgId ?? '',
-      id: String(req.params['id'] ?? ''),
+      orgId: getActorContext(req).orgId,
+      id: WarehouseId(getValidated(req, 'params', warehouseIdParamSchema).id),
     });
     return sendSuccess(res, item);
   },
@@ -45,7 +47,7 @@ export const warehouseController = {
   async create(req, res) {
     const body = getValidated(req, 'body', createWarehouseSchema);
     const created = await warehouseService.create({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
       data: body,
@@ -61,10 +63,10 @@ export const warehouseController = {
   async update(req, res) {
     const body = getValidated(req, 'body', updateWarehouseSchema);
     const updated = await warehouseService.update({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
-      id: String(req.params['id'] ?? ''),
+      id: WarehouseId(getValidated(req, 'params', warehouseIdParamSchema).id),
       data: body,
       requestId: getRequestId(req),
     });
@@ -77,10 +79,10 @@ export const warehouseController = {
    */
   async remove(req, res) {
     const result = await warehouseService.remove({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       actorUserId: req.user?.userId ?? '',
       actorRole: req.user?.role ?? 'analyst',
-      id: String(req.params['id'] ?? ''),
+      id: WarehouseId(getValidated(req, 'params', warehouseIdParamSchema).id),
       requestId: getRequestId(req),
     });
     return sendSuccess(res, result);

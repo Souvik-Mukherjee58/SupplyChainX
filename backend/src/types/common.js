@@ -15,8 +15,6 @@
 /** @typedef {import('../shared/ids.js').ShipmentId} ShipmentId */
 /** @typedef {OrgId | import('mongoose').Types.ObjectId} OrgIdLike */
 /** @typedef {UserId | import('mongoose').Types.ObjectId} UserIdLike */
-/** @typedef {WarehouseId | import('mongoose').Types.ObjectId} WarehouseIdLike */
-/** @typedef {ShipmentId | import('mongoose').Types.ObjectId} ShipmentIdLike */
 
 /**
  * @typedef {'owner' | 'supply_chain_manager' | 'procurement_manager' | 'inventory_manager' | 'warehouse_manager' | 'analyst'} UserRole

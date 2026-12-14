@@ -7,12 +7,14 @@ import { auditService } from '../audit/service.js';
 import { warehouseRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').OrgIdLike} OrgIdLike */
+/** @typedef {import('../../types/common.js').WarehouseId} WarehouseId */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').CreateWarehouseInput} CreateWarehouseInput */
 /** @typedef {import('../../types/requests.js').UpdateWarehouseInput} UpdateWarehouseInput */
 
 export const warehouseService = {
-  /** @param {{ orgId: IdLike, page: number, limit: number, search?: string | undefined }} params */
+  /** @param {{ orgId: OrgIdLike, page: number, limit: number, search?: string | undefined }} params */
   async list({ orgId, page, limit, search }) {
     const { items, total } = await warehouseRepository.findPaginated({
       orgId,
@@ -23,7 +25,7 @@ export const warehouseService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
-  /** @param {{ orgId: IdLike, id: string }} params */
+  /** @param {{ orgId: OrgIdLike, id: WarehouseId }} params */
   async getById({ orgId, id }) {
     const warehouse = await warehouseRepository.findByIdAndOrg(id, orgId);
     if (!warehouse) {
@@ -34,7 +36,7 @@ export const warehouseService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
+   *   orgId: OrgIdLike,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: CreateWarehouseInput,
@@ -60,10 +62,10 @@ export const warehouseService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
+   *   orgId: OrgIdLike,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
-   *   id: string,
+   *   id: WarehouseId,
    *   data: UpdateWarehouseInput,
    *   requestId?: string | null | undefined
    * }} params
@@ -90,10 +92,10 @@ export const warehouseService = {
 
   /**
    * @param {{
-   *   orgId: IdLike,
+   *   orgId: OrgIdLike,
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
-   *   id: string,
+   *   id: WarehouseId,
    *   requestId?: string | null | undefined
    * }} params
    */

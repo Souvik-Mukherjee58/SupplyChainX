@@ -1,5 +1,6 @@
 // Purpose: HTTP adapter for shipments: reads validated input and the actor, calls the service, and shapes the envelope so services stay free of Express.
 // @ts-check
+import { ShipmentId } from '../../shared/ids.js';
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
@@ -7,6 +8,7 @@ import {
   createShipmentSchema,
   listShipmentsQuerySchema,
   predictDelayBodySchema,
+  shipmentIdParamSchema,
   trackShipmentSchema,
   updateShipmentSchema,
 } from './schema.js';
@@ -27,7 +29,7 @@ async function handlePredictDelay(config, fetchImpl, req, res) {
   const body = getValidated(req, 'body', predictDelayBodySchema);
   const prediction = await shipmentService.predictDeliveryDelay({
     ...getActorContext(req),
-    id: String(req.params['id'] ?? ''),
+    id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
     config,
     fetchImpl,
     io: req.app?.locals?.io || null,
@@ -46,7 +48,7 @@ async function handleShipmentTrack(req, res) {
   const actor = getActorContext(req);
   const updated = await shipmentService.syncTracking({
     ...actor,
-    id: String(req.params['id'] ?? ''),
+    id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
     data: body,
     io: req.app?.locals?.io || null,
   });
@@ -60,7 +62,7 @@ async function handleShipmentTrack(req, res) {
  */
 async function handleShipmentList(req, res) {
   const query = getValidated(req, 'query', listShipmentsQuerySchema);
-  const result = await shipmentService.list({ orgId: req.user?.orgId ?? '', ...query });
+  const result = await shipmentService.list({ orgId: getActorContext(req).orgId, ...query });
   return sendSuccess(res, result.items, result.meta);
 }
 
@@ -86,7 +88,7 @@ async function handleShipmentUpdate(req, res) {
   const body = getValidated(req, 'body', updateShipmentSchema);
   const updated = await shipmentService.update({
     ...getActorContext(req),
-    id: String(req.params['id'] ?? ''),
+    id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
     data: body,
   });
   return sendSuccess(res, updated);
@@ -99,7 +101,7 @@ async function handleShipmentUpdate(req, res) {
 async function handleShipmentRemove(req, res) {
   const result = await shipmentService.remove({
     ...getActorContext(req),
-    id: String(req.params['id'] ?? ''),
+    id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
   });
   return sendSuccess(res, result);
 }
@@ -118,8 +120,8 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
      */
     async getById(req, res) {
       const doc = await shipmentService.getById({
-        orgId: req.user?.orgId ?? '',
-        id: String(req.params['id'] ?? ''),
+        orgId: getActorContext(req).orgId,
+        id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
       });
       return sendSuccess(res, doc);
     },
