@@ -1,0 +1,7 @@
+{
+  "measuredOn": "2026-12-14, commit 657175b, `npm --prefix frontend run build` then `node scripts/bundle-budget.js --measure`",
+  "measuredRawBytes": 1041908,
+  "measuredGzipBytes": 293550,
+  "firstLoadJsRawBytes": 1146099,
+  "firstLoadJsGzipBytes": 322905
+}
