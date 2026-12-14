@@ -60,18 +60,40 @@ Services:
 
 ## Scripts
 
-- `npm run lint` — ESLint across backend and frontend (`--max-warnings=0`, complexity `<= 10`, `max-lines` & `jsx-a11y`)
-- `npm run format:check` — Prettier formatting check
-- `npm run typecheck` — Strict `tsc --noEmit` `// @ts-check` across backend, shared, and frontend
-- `npm run layer-check` — `dependency-cruiser` backend layering boundary check
-- `npm run circular-check` — `madge --circular` cycle check across backend and frontend
-- `npm --prefix backend run test:unit` & `test:mutation` — Fast unit/property tests & Stryker mutation suite
-- `npm --prefix backend test` & `test:coverage` — Backend Vitest + Supertest suite (`>= 94%` lines)
-- `npm --prefix frontend test` & `test:e2e` — Frontend Vitest suite + Playwright E2E with Axe
-- `ml-service/.venv/Scripts/ruff check app scripts` & `mypy app` — ML linting (`C901 <= 10`) & strict typing
-- `ml-service/.venv/Scripts/pytest ml-service/tests` — ML pytest & Hypothesis suite
+Run every gate below in one go with **`npm run verify`** (prints `PASS`/`FAIL` per gate; `npm run verify -- lint typecheck` runs a subset).
+
+| Gate                                                                                                                                           | Command                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Formatting                                                                                                                                     | `npm run format:check`                                            |
+| Lint (ESLint + sonarjs, cognitive complexity ≤ 12, 0 warnings)                                                                                 | `npm run lint`                                                    |
+| Strict types (`checkJs`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`) | `npm run typecheck`                                               |
+| Backend layering / cycles                                                                                                                      | `npm run layer-check` · `npm run circular-check`                  |
+| Docs links, anchors and `path::symbol` citations                                                                                               | `npm run docs:check`                                              |
+| Shared catalog copies are current                                                                                                              | `npm run shared:check` (regenerate with `npm run shared:sync`)    |
+| Purpose comment in every source file                                                                                                           | `npm run purpose:check`                                           |
+| Unused files / exports / deps                                                                                                                  | `npm run knip`                                                    |
+| Duplication < 2%                                                                                                                               | `npm run dup`                                                     |
+| Production dependency audit (0 high/critical)                                                                                                  | `npm run audit:prod` · `pip-audit -r ml-service/requirements.txt` |
+| OpenAPI spec (regenerate after route/schema changes)                                                                                           | `npm run openapi`                                                 |
+| Backend tests + coverage (services ≥ 97% lines)                                                                                                | `npm --prefix backend run test:coverage`                          |
+| Backend mutation (Stryker, break 85)                                                                                                           | `npm --prefix backend run test:mutation`                          |
+| Backend Redis / concurrency suites                                                                                                             | `npm --prefix backend run test:redis` · `test:concurrency`        |
+| Frontend tests + coverage (all `src` ≥ 90% lines)                                                                                              | `npm --prefix frontend run test:coverage`                         |
+| Frontend mutation (Stryker on `api/` + `hooks/`, break 75)                                                                                     | `npm --prefix frontend run test:mutation`                         |
+| Frontend bundle budget                                                                                                                         | `npm --prefix frontend run build && npm run bundle:check`         |
+| Frontend E2E + axe                                                                                                                             | `npm --prefix frontend run test:e2e`                              |
+| ML lint / strict types                                                                                                                         | `cd ml-service && ruff check app scripts && mypy app`             |
+| ML tests + coverage (≥ 95%)                                                                                                                    | `cd ml-service && pytest tests --cov=app --cov-fail-under=95`     |
 
 ## Architecture & Decisions
+
+Three services share one repository:
+
+- **API + worker** (`backend/`, Node/Express, MongoDB, Redis/BullMQ). It is a modular monolith in which each module has routes → controller → service → repository → model, and the layering is enforced by dependency-cruiser. Multi-collection writes run in one Mongo transaction. Side effects leave through a transactional outbox processed idempotently by the worker.
+- **Web app** (`frontend/`, React + React Query). An in-memory access token with a single refresh, and permission-filtered UI.
+- **ML service** (`ml-service/`, FastAPI). SHA-256-verified model registry and versioned `/v1` inference API.
+
+Error codes, branded ids and the ML contracts are defined once in `shared/`. Generated copies are synced into each service's own build context.
 
 - [Contributing & Quality Gates](CONTRIBUTING.md)
 - [Architecture Overview](docs/architecture.md)
@@ -93,6 +115,17 @@ Services:
 - [ADR-014: Frontend Data Layer & Boundaries](docs/adr/014-frontend-data-layer.md)
 - [ADR-015: ML Typing, Ruff C901 & /v1 API](docs/adr/015-ml-typing-and-versioning.md)
 - [ADR-016: k6 Smoke Warm-Up & Latency Budget](docs/adr/016-k6-smoke-latency-budget.md)
+- [ADR-017: Strict Compiler Flags & Branded Identifiers](docs/adr/017-strict-types-and-branded-ids.md)
+- [ADR-018: Money, Quantity & DateRange Value Objects](docs/adr/018-domain-value-objects.md)
+- [ADR-019: Shared Error-Code Catalog](docs/adr/019-error-code-catalog.md)
+- [ADR-020: Zod ↔ Pydantic ML Contract Parity](docs/adr/020-ml-contract-parity.md)
+- [ADR-021: Frontend Form ↔ API Schema Parity](docs/adr/021-frontend-form-schema-parity.md)
+- [ADR-022: OpenAPI from Routes & Zod](docs/adr/022-openapi-from-zod.md)
+- [ADR-023: Code-Health Gates](docs/adr/023-code-health-gates.md)
+- [ADR-024: Coverage, Mutation & Bundle Gates](docs/adr/024-coverage-mutation-and-bundle-gates.md)
+- [ADR-025: Atomic Writes & ML Immutability](docs/adr/025-transactions-and-ml-immutability.md)
+- [OpenAPI spec (generated)](docs/openapi.json)
+- [Owner actions (settings only the repository owner can change)](docs/quality/owner-actions.md)
 - [Quality Before/After Audit](docs/quality/after.md)
 
 ## How It Works: Automated Low-Stock Reorder (Workflow A)

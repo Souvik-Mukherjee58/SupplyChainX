@@ -1,13 +1,21 @@
 # Contributing to SupplyChainX AI
 
-This guide documents every local quality gate enforced in CI before opening or updating a pull request.
+This guide documents the `main`-only workflow and every local quality gate CI enforces.
 
-## Branch & Commit Discipline
+## Workflow: `main` only
 
-- Branch from `build/phase2` (`git checkout -b <type>/<topic>`).
-- Never rewrite history or push directly to default/release branches.
-- Use Conventional Commits (`feat(...)`, `fix(...)`, `refactor(...)`, `test(...)`, `ci(...)`, `docs(...)`).
-- Zero generative AI / LLM features, zero TypeScript `.ts`/`.tsx` files (JavaScript + strict JSDoc `// @ts-check` only).
+- All work lands directly on `main`. Do not open pull requests or create other branches.
+- Keep history linear: commit, then `git pull --rebase`, then `git push`. Never force-push, rewrite history, or create merge commits.
+- One concern per commit, using Conventional Commits (`feat(...)`, `fix(...)`, `refactor(...)`, `test(...)`, `ci(...)`, `docs(...)`).
+- No generative AI / LLM features, and no TypeScript `.ts`/`.tsx` source (JavaScript with strict JSDoc `// @ts-check`).
+- No behaviour change unless the change is the point of the commit. Existing tests stay unchanged: add tests, and never skip, delete or loosen one, or lower a threshold.
+- An API, schema or contract change needs an ADR with the options before any code.
+
+### Pre-push checks
+
+Run `npm run verify` before every push. It must report every gate as `PASS`: format, lint, typecheck, layering, cycles, docs, shared copies, purpose comments, knip, duplication, audits, ruff, mypy, and the backend, frontend and ML test suites with coverage.
+
+If `main` CI goes red after a push, fix it forward before starting anything else.
 
 ## Local Quality Gates
 
