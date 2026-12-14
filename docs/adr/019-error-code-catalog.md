@@ -1,0 +1,29 @@
+# ADR-019: One Error-Code Catalog Shared by Backend, Frontend and ML Service
+
+## Status
+
+Accepted
+
+## Context
+
+Error codes were string literals in about 30 backend files, the ML service's exception classes and the frontend client. Nothing stopped a typo (`NOT_FOUN`) or a code one service emitted and another did not recognise.
+
+The services are also built from separate Docker contexts (`./backend`, `./frontend`, `./ml-service`), so runtime code cannot import `../shared`.
+
+## Decision
+
+1. `shared/errorCodes.js::ERROR_CODE_CATALOG` is the single list: code, HTTP status, family (`4xx`, `5xx`, `client`) and, for codes no source emits directly (`HTTP_404`, `HTTP_405`), `reachable: false` with a note.
+2. `scripts/sync-shared.js::expectedOutputs` writes generated copies into `backend/src/shared/`, `frontend/src/shared/` and `ml-service/app/error_codes.json`. `npm run shared:check` (CI) and `scripts/sync-shared.js::staleTargets` fail when a copy is stale.
+3. Runtime enforcement:
+   - backend `AppError` resolves its code through `shared/errorCodes.js::errorCode`, which throws on an uncatalogued code;
+   - the frontend client's fallback codes use the same accessor;
+   - every `MlServiceError` subclass is checked at definition time by `ml-service/app/exceptions.py::assert_known_code`.
+4. Tests:
+   - `backend/tests/contracts/error-catalog.test.js::"every code emitted by backend, frontend, or ml-service exists in the catalog"`
+   - `backend/tests/contracts/error-catalog.test.js::"every catalogued code is emitted somewhere or documented as unreachable"`
+   - `ml-service/tests/test_error_catalog.py::"test_subclass_with_uncatalogued_code_fails_at_definition"`
+
+## Consequences
+
+- Adding a code means editing `shared/errorCodes.js`, running `npm run shared:sync`, and committing the copies.
+- `docs/openapi.json` enumerates exactly the server-side codes (ADR-022).
