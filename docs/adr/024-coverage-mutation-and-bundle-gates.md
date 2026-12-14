@@ -13,6 +13,10 @@ Accepted
 | ML       | `--cov-fail-under=95`                                          | mutmut ≥ 80% (unchanged)                                                                       | Hypothesis property tests for features and threshold selection                  |
 | Bundle   | first-load JS ≤ measured + 10% (`frontend/bundle-budget.json`) | —                                                                                              | `scripts/bundle-budget.js::measure` sums module entry and modulepreload scripts |
 
+### Frontend mutation set
+
+Stryker mutates `src/api` and `src/hooks` but runs only the focused unit tests in `frontend/tests/unit/` (`frontend/vitest.mutation.config.js`). The first run against the page tests took over 2.5 hours (stopped). Each `api/client.js` mutant re-ran about 99 full-app renders. With the unit set, a local run on 2026-12-14 scored **83.52%** (824 mutants: 678 killed, 1 timeout, 125 survived, 9 without coverage, 11 errors) in about 15 minutes cold and 355 s incremental.
+
 ### Test layout
 
 Backend tests that read files outside `backend/` (OpenAPI, ML parity, form parity, error catalog) live in `backend/tests/contracts/`. Stryker runs `vitest.unit.config.js` inside a sandbox copy of `backend/` where those paths do not exist. The contract tests still run in `backend-tests`, and none of them exercises the mutate list, so moving them does not affect the score.
