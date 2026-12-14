@@ -19,7 +19,7 @@ export default defineConfig({
         'src/modules/**/delayPredictor.js',
       ],
       thresholds: {
-        lines: 94,
+        lines: 97,
       },
     },
   },
