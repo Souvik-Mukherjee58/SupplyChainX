@@ -1,7 +1,7 @@
 // Purpose: Single catalog of API/domain error codes shared by backend, frontend, and ML service.
 // @ts-check
 
-/** @typedef {'4xx' | '5xx'} ErrorFamily */
+/** @typedef {'4xx' | '5xx' | 'client'} ErrorFamily */
 
 /**
  * @typedef {object} ErrorCodeEntry
@@ -174,12 +174,41 @@ export const ERROR_CODE_CATALOG = Object.freeze([
     family: '5xx',
   },
   {
+    code: 'REQUEST_FAILED',
+    status: 0,
+    message: 'Request failed',
+    family: 'client',
+    note: 'Frontend fallback when a non-2xx response carries no error code.',
+  },
+  {
+    code: 'UPLOAD_FAILED',
+    status: 0,
+    message: 'Upload failed',
+    family: 'client',
+    note: 'Frontend fallback when an upload response carries no error code.',
+  },
+  {
+    code: 'DOWNLOAD_FAILED',
+    status: 0,
+    message: 'Download failed',
+    family: 'client',
+    note: 'Frontend error for a non-2xx raw download.',
+  },
+  {
     code: 'HTTP_404',
     status: 404,
     message: 'Starlette HTTPException mapped by ML service',
     family: '4xx',
     reachable: false,
     note: 'FastAPI/Starlette status-to-code mapping; reachable only via unhandled HTTPException.',
+  },
+  {
+    code: 'HTTP_405',
+    status: 405,
+    message: 'Method not allowed (Starlette HTTPException mapped by ML service)',
+    family: '4xx',
+    reachable: false,
+    note: 'FastAPI/Starlette status-to-code mapping for a wrong HTTP method on a known route.',
   },
 ]);
 
@@ -194,4 +223,16 @@ export const ERROR_CODES = Object.freeze(
  */
 export function isKnownErrorCode(code) {
   return Object.prototype.hasOwnProperty.call(ERROR_CODES, code);
+}
+
+/**
+ * Return a catalogued code, failing fast so call sites cannot drift from the catalog.
+ * @param {string} code
+ * @returns {string}
+ */
+export function errorCode(code) {
+  if (!isKnownErrorCode(code)) {
+    throw new Error(`Unknown error code: ${code}`);
+  }
+  return code;
 }

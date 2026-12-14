@@ -1,6 +1,6 @@
 // Purpose: Typed HTTP/domain error hierarchy; codes must exist in the shared catalog.
 // @ts-check
-import { isKnownErrorCode } from '../../../shared/errorCodes.js';
+import { errorCode } from '../shared/errorCodes.js';
 
 export class AppError extends Error {
   /**
@@ -11,12 +11,9 @@ export class AppError extends Error {
    */
   constructor(statusCode, code, message, details = null) {
     super(message);
-    if (!isKnownErrorCode(code)) {
-      throw new Error(`Unknown error code: ${code}`);
-    }
     this.name = new.target.name;
     this.statusCode = statusCode;
-    this.code = code;
+    this.code = errorCode(code);
     this.details = details;
   }
 }

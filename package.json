@@ -11,10 +11,13 @@
     "circular-check": "madge --circular backend/src frontend/src",
     "layer-check": "depcruise --config .dependency-cruiser.cjs backend/src",
     "docs:check": "node scripts/docs-check.js",
+    "shared:sync": "node scripts/sync-shared.js",
+    "shared:check": "node scripts/sync-shared.js --check",
     "test:backend": "npm --prefix backend test",
     "test:frontend": "npm --prefix frontend test",
     "test:ml": "ml-service/.venv/Scripts/pytest ml-service/tests",
-    "test": "npm run test:backend && npm run test:frontend"
+    "test": "npm run test:backend && npm run test:frontend",
+    "verify": "node scripts/verify.js"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

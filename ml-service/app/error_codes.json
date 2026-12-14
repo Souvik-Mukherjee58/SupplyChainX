@@ -1,0 +1,242 @@
+[
+  {
+    "code": "VALIDATION_ERROR",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_JSON",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_ID",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_CURSOR",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_MONEY_AMOUNT",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_QUANTITY",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_DATE_RANGE",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_BRAND_ID",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INSUFFICIENT_STOCK",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_RECEIPT_ITEM",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "OVER_RECEIPT",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_INVITE",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "SELF_ROLE_CHANGE",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "SELF_APPROVAL_FORBIDDEN",
+    "status": 403,
+    "family": "4xx"
+  },
+  {
+    "code": "TOKEN_REUSE_DETECTED",
+    "status": 401,
+    "family": "4xx"
+  },
+  {
+    "code": "EMPTY_FILE",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_FILE_SIGNATURE",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "UNSUPPORTED_MEDIA_TYPE",
+    "status": 415,
+    "family": "4xx"
+  },
+  {
+    "code": "UPLOAD_ERROR",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_PATH",
+    "status": 400,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_TRANSITION",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_STATE",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "UNAUTHORIZED",
+    "status": 401,
+    "family": "4xx"
+  },
+  {
+    "code": "INVALID_CREDENTIALS",
+    "status": 401,
+    "family": "4xx"
+  },
+  {
+    "code": "FORBIDDEN",
+    "status": 403,
+    "family": "4xx"
+  },
+  {
+    "code": "NOT_FOUND",
+    "status": 404,
+    "family": "4xx"
+  },
+  {
+    "code": "CONFLICT",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "EMAIL_EXISTS",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "ALREADY_REPLAYED",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "IDEMPOTENCY_KEY_CONFLICT",
+    "status": 422,
+    "family": "4xx"
+  },
+  {
+    "code": "IDEMPOTENCY_IN_PROGRESS",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "FILE_TOO_LARGE",
+    "status": 413,
+    "family": "4xx"
+  },
+  {
+    "code": "RATE_LIMITED",
+    "status": 429,
+    "family": "4xx"
+  },
+  {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "status": 429,
+    "family": "4xx"
+  },
+  {
+    "code": "INTERNAL_ERROR",
+    "status": 500,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_INTERNAL_ERROR",
+    "status": 500,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_REGISTRY_INTEGRITY",
+    "status": 500,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_REGISTRY_CAS_CONFLICT",
+    "status": 409,
+    "family": "4xx"
+  },
+  {
+    "code": "ML_MODEL_UNAVAILABLE",
+    "status": 503,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_DETECTOR_UNFITTED",
+    "status": 500,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_SERVICE_ERROR",
+    "status": 502,
+    "family": "5xx"
+  },
+  {
+    "code": "ML_SERVICE_UNAVAILABLE",
+    "status": 503,
+    "family": "5xx"
+  },
+  {
+    "code": "SERVICE_UNAVAILABLE",
+    "status": 503,
+    "family": "5xx"
+  },
+  {
+    "code": "REQUEST_FAILED",
+    "status": 0,
+    "family": "client"
+  },
+  {
+    "code": "UPLOAD_FAILED",
+    "status": 0,
+    "family": "client"
+  },
+  {
+    "code": "DOWNLOAD_FAILED",
+    "status": 0,
+    "family": "client"
+  },
+  {
+    "code": "HTTP_404",
+    "status": 404,
+    "family": "4xx"
+  },
+  {
+    "code": "HTTP_405",
+    "status": 405,
+    "family": "4xx"
+  }
+]

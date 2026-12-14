@@ -1,6 +1,6 @@
 // Purpose: Branded identifier constructors so Org/User/SKU/Warehouse/Shipment IDs cannot be swapped at the type level.
 // @ts-check
-import { ERROR_CODES } from './errorCodes.js';
+import { errorCode } from './errorCodes.js';
 
 /** @typedef {string & { readonly __brand: 'OrgId' }} OrgId */
 /** @typedef {string & { readonly __brand: 'UserId' }} UserId */
@@ -33,7 +33,7 @@ function assertPattern(label, value, pattern) {
   const text = typeof value === 'string' ? value : value == null ? '' : String(value);
   if (!pattern.test(text)) {
     const err = new Error(`${label} is not a valid identifier`);
-    err.name = ERROR_CODES['INVALID_BRAND_ID']?.code ?? 'INVALID_BRAND_ID';
+    err.name = errorCode('INVALID_BRAND_ID');
     throw err;
   }
   return text;

@@ -1,5 +1,6 @@
 // @ts-check
 /// <reference types="vite/client" />
+import { errorCode } from '../shared/errorCodes.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 
@@ -66,7 +67,7 @@ export async function refreshAccessToken() {
           setAccessToken(null);
           throw new ApiError(
             res.status,
-            body?.error?.code || 'UNAUTHORIZED',
+            body?.error?.code || errorCode('UNAUTHORIZED'),
             body?.error?.message || 'Session expired'
           );
         }
@@ -238,7 +239,7 @@ export async function apiRequest(path, options = {}) {
     }),
     { skipAuthRetry, ...(signal ? { signal } : {}), timeoutMs }
   );
-  return parseApiJson(res, 'REQUEST_FAILED', 'Request failed');
+  return parseApiJson(res, errorCode('REQUEST_FAILED'), 'Request failed');
 }
 
 /**
@@ -264,7 +265,7 @@ export async function apiUploadFile(
     }),
     { skipAuthRetry, ...(signal ? { signal } : {}) }
   );
-  return parseApiJson(res, 'UPLOAD_FAILED', 'Upload failed');
+  return parseApiJson(res, errorCode('UPLOAD_FAILED'), 'Upload failed');
 }
 
 /**
@@ -278,7 +279,11 @@ export async function apiFetchRaw(path, { skipAuthRetry = false, signal } = {}) 
     { skipAuthRetry, ...(signal ? { signal } : {}) }
   );
   if (!res.ok) {
-    throw new ApiError(res.status, 'DOWNLOAD_FAILED', `Download failed with status ${res.status}`);
+    throw new ApiError(
+      res.status,
+      errorCode('DOWNLOAD_FAILED'),
+      `Download failed with status ${res.status}`
+    );
   }
   return res;
 }

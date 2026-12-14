@@ -1,6 +1,6 @@
 // @ts-check
 import jwt from 'jsonwebtoken';
-import { OrgId, UserId } from '../../../shared/ids.js';
+import { OrgId, UserId } from '../shared/ids.js';
 import { toUserRole } from '../modules/rbac/schema.js';
 import { AppError } from '../utils/envelope.js';
 

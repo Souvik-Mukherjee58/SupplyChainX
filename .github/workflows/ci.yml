@@ -25,6 +25,7 @@ jobs:
       - run: npm run layer-check
       - run: npm run circular-check
       - run: npm run docs:check
+      - run: npm run shared:check
       - name: Enforce max 300 lines on production source files
         run: |
           node -e "
