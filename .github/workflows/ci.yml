@@ -30,7 +30,7 @@ jobs:
       - run: npm run knip
       - run: npm run dup
       - run: npm run audit:prod
-      - name: Enforce max 300 lines on production source files
+      - name: Enforce max 250 lines on production source files
         run: |
           node -e "
             const fs = require('fs'), path = require('path');
@@ -47,11 +47,11 @@ jobs:
             for (const dir of ['backend/src', 'frontend/src', 'ml-service/app', 'ml-service/scripts']) {
               for (const f of walk(dir)) {
                 const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/).length;
-                if (lines > 300) over.push({ f, lines });
+                if (lines > 250) over.push({ f, lines });
               }
             }
-            if (over.length) { console.error('Files exceeding 300 lines:', over); process.exit(1); }
-            console.log('All source files <= 300 lines');
+            if (over.length) { console.error('Files exceeding 250 lines:', over); process.exit(1); }
+            console.log('All source files <= 250 lines');
           "
       - run: npm audit --audit-level=high
       - run: npm --prefix backend audit --audit-level=high

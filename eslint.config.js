@@ -12,6 +12,8 @@ export default [
       '**/node_modules/**',
       '**/dist/**',
       '**/coverage/**',
+      '**/.stryker-tmp/**',
+      '**/reports/**',
       'ml-service/**',
       'playwright-report/**',
       'test-results/**',
@@ -39,7 +41,7 @@ export default [
     files: ['backend/src/**/*.js'],
     rules: {
       'no-console': 'error',
-      'max-lines': ['error', 300],
+      'max-lines': ['error', 250],
       'max-lines-per-function': ['error', 60],
     },
   },
@@ -98,7 +100,7 @@ export default [
     files: ['frontend/src/**/*.{js,jsx}'],
     rules: {
       'no-console': 'error',
-      'max-lines': ['error', 300],
+      'max-lines': ['error', 250],
       'max-lines-per-function': ['error', 60],
     },
   },
