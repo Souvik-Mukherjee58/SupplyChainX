@@ -19,6 +19,9 @@ export function getValidated(req, part, _schema) {
   return /** @type {import('zod').infer<S>} */ (req.validated?.[part] ?? req[part]);
 }
 
+/** @type {ReadonlyArray<'params' | 'query' | 'body'>} */
+const REQUEST_PARTS = ['params', 'query', 'body'];
+
 /**
  * Each request part is replaced differently: Express keeps `params` by reference, exposes
  * `query` as a getter (so it must be redefined), and lets `body` be reassigned directly.
@@ -56,7 +59,7 @@ export function validate(schemas) {
     const validated = req.validated || {};
     req.validated = validated;
 
-    for (const part of /** @type {const} */ (['params', 'query', 'body'])) {
+    for (const part of REQUEST_PARTS) {
       const schema = schemas[part];
       if (!schema) continue;
       const parsed = schema.safeParse(req[part]);
