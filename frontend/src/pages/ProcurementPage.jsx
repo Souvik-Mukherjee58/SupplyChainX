@@ -5,6 +5,7 @@ import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';
 import { ConvertToPoModal, ReceiveGoodsModal } from '../components/ProcurementPoModals.jsx';
 import { useProcurementController } from '../hooks/useProcurementController.js';
 import { hasPermission } from '../permissions/rbac.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @param {boolean} isActive */
 function buildTabBtnClass(isActive) {
@@ -87,19 +88,21 @@ function RequisitionCreateLayer({ ctrl }) {
       handleSubmit={ctrl.form.handleSubmit}
       onCreateReq={(values) => {
         ctrl.setActionError('');
-        return ctrl.muts.createReqMut.mutateAsync({
-          warehouseId: values.warehouseId,
-          supplierId: values.supplierId || null,
-          notes: values.notes,
-          submit: values.submit,
-          items: [
-            {
-              productId: values.productId,
-              quantity: Number(values.quantity),
-              unitCostPaise: Number(values.unitCostPaise),
-            },
-          ],
-        });
+        return settleHandled(
+          ctrl.muts.createReqMut.mutateAsync({
+            warehouseId: values.warehouseId,
+            supplierId: values.supplierId || null,
+            notes: values.notes,
+            submit: values.submit,
+            items: [
+              {
+                productId: values.productId,
+                quantity: Number(values.quantity),
+                unitCostPaise: Number(values.unitCostPaise),
+              },
+            ],
+          })
+        );
       }}
       register={ctrl.form.register}
       errors={ctrl.form.formState.errors}

@@ -10,6 +10,7 @@ import { useAuth } from '../context/hooks.js';
 import { useSupplierMutations, useSuppliersList } from '../hooks/useMasterDataQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { supplierSchema } from '../schemas/index.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @typedef {import('../schemas/index.js').SupplierFormValues} SupplierFormValues */
 /** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
@@ -232,7 +233,7 @@ export function SuppliersPage() {
         handleSubmit={ctrl.form.handleSubmit}
         onSubmit={(vals) => {
           ctrl.setFormError('');
-          return ctrl.createMut.mutateAsync(buildSupplierPayload(vals));
+          return settleHandled(ctrl.createMut.mutateAsync(buildSupplierPayload(vals)));
         }}
         register={ctrl.form.register}
         errors={ctrl.form.formState.errors}

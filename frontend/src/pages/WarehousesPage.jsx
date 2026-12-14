@@ -10,6 +10,7 @@ import { useAuth } from '../context/hooks.js';
 import { useWarehouseMutations, useWarehousesList } from '../hooks/useMasterDataQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { warehouseSchema } from '../schemas/index.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
 /** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
@@ -174,17 +175,19 @@ export function WarehousesPage() {
         formError={ctrl.formError}
         onSubmit={ctrl.form.handleSubmit((vals) => {
           ctrl.setFormError('');
-          return ctrl.createMut.mutateAsync({
-            code: vals.code,
-            name: vals.name,
-            location: {
-              city: vals.city,
-              state: vals.state,
-              country: vals.country,
-              address: vals.address,
-            },
-            capacityUnits: vals.capacityUnits,
-          });
+          return settleHandled(
+            ctrl.createMut.mutateAsync({
+              code: vals.code,
+              name: vals.name,
+              location: {
+                city: vals.city,
+                state: vals.state,
+                country: vals.country,
+                address: vals.address,
+              },
+              capacityUnits: vals.capacityUnits,
+            })
+          );
         })}
         register={ctrl.form.register}
         errors={ctrl.form.formState.errors}

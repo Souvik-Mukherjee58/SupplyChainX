@@ -15,6 +15,7 @@ import {
 import { hasPermission } from '../permissions/rbac.js';
 import { productSchema } from '../schemas/index.js';
 import { formatPaise } from '../utils/formatters.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
@@ -161,10 +162,12 @@ export function ProductsPage() {
         formError={ctrl.formError}
         onSubmit={ctrl.form.handleSubmit((vals) => {
           ctrl.setFormError('');
-          return ctrl.createMut.mutateAsync({
-            ...vals,
-            preferredSupplierId: vals.preferredSupplierId || null,
-          });
+          return settleHandled(
+            ctrl.createMut.mutateAsync({
+              ...vals,
+              preferredSupplierId: vals.preferredSupplierId || null,
+            })
+          );
         })}
         register={ctrl.form.register}
         errors={ctrl.form.formState.errors}

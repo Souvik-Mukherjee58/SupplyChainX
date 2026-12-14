@@ -12,6 +12,7 @@ import { useInventoryQueries, useRecordMovementMutation } from '../hooks/useInve
 import { hasPermission } from '../permissions/rbac.js';
 import { movementSchema } from '../schemas/index.js';
 import { formatDateTime, formatPaise } from '../utils/formatters.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @typedef {import('../schemas/index.js').MovementFormValues} MovementFormValues */
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -252,7 +253,7 @@ export function InventoryPage() {
         handleSubmit={ctrl.form.handleSubmit}
         onSubmit={(values) => {
           ctrl.setFormError('');
-          return ctrl.moveMut.mutateAsync(buildMovementPayload(values));
+          return settleHandled(ctrl.moveMut.mutateAsync(buildMovementPayload(values)));
         }}
         register={ctrl.form.register}
         errors={ctrl.form.formState.errors}

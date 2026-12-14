@@ -11,6 +11,7 @@ import { useCreateInviteMutation, useTeamQueries } from '../hooks/useOperationsQ
 import { hasPermission, ROLE_LABELS, ROLES } from '../permissions/rbac.js';
 import { inviteUserSchema } from '../schemas/index.js';
 import { formatDateTime } from '../utils/formatters.js';
+import { settleHandled } from '../utils/mutations.js';
 
 /** @typedef {import('../schemas/index.js').InviteFormValues} InviteFormValues */
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -244,7 +245,7 @@ export function TeamPage() {
         isSubmitting={ctrl.form.formState.isSubmitting}
         onSubmit={ctrl.form.handleSubmit((vals) => {
           ctrl.setFormError('');
-          return ctrl.inviteMut.mutateAsync(vals);
+          return settleHandled(ctrl.inviteMut.mutateAsync(vals));
         })}
       />
     </div>
