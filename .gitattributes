@@ -1,0 +1,7 @@
+# Prettier expects LF; force it on every platform so Windows checkouts pass format:check.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.joblib binary
+*.pkl binary
