@@ -1,4 +1,7 @@
+// Purpose: Compatibility wrappers that force all ledger arithmetic through Money/Quantity value objects.
 // @ts-check
+import { Money } from '../domain/money.js';
+import { Quantity } from '../domain/quantity.js';
 import { DomainError } from './errors.js';
 
 /**
@@ -21,9 +24,8 @@ export function assertNonNegativeInt(value, label = 'amount') {
  * @returns {number}
  */
 export function computeLineTotalPaise(qty, unitCostPaise) {
-  const safeQty = assertNonNegativeInt(qty, 'quantity');
-  const safeUnit = assertNonNegativeInt(unitCostPaise, 'unitCostPaise');
-  return safeQty * safeUnit;
+  const money = Money.fromMinor(assertNonNegativeInt(unitCostPaise, 'unitCostPaise'));
+  return money.times(Quantity.from(assertNonNegativeInt(qty, 'quantity'))).toMinor();
 }
 
 /**
@@ -34,7 +36,9 @@ export function computeLineTotalPaise(qty, unitCostPaise) {
  */
 export function computeAvgCostPaise(totalValuePaise, quantity) {
   if (quantity <= 0) return 0;
-  return Number((BigInt(totalValuePaise) * 2n + BigInt(quantity)) / (2n * BigInt(quantity)));
+  return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
+    .averagePer(Quantity.from(quantity))
+    .toMinor();
 }
 
 /**
@@ -46,6 +50,7 @@ export function computeAvgCostPaise(totalValuePaise, quantity) {
  */
 export function computeProportionalValuePaise(totalValuePaise, qtyToIssue, currentQty) {
   if (qtyToIssue <= 0 || currentQty <= 0) return 0;
-  if (qtyToIssue >= currentQty) return totalValuePaise;
-  return Number((BigInt(totalValuePaise) * BigInt(qtyToIssue)) / BigInt(currentQty));
+  return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
+    .proportional(Quantity.from(qtyToIssue), Quantity.from(currentQty))
+    .toMinor();
 }

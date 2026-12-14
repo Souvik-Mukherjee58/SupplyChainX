@@ -1,4 +1,5 @@
 // @ts-check
+import { computeLineTotalPaise } from '../utils/money.js';
 import { productRepository } from '../modules/products/repository.js';
 import { supplierRepository } from '../modules/suppliers/repository.js';
 import {
@@ -105,7 +106,7 @@ async function executeAutoReorder({
     product,
     eventKey,
     calc,
-    lineTotalPaise: calc.suggestedQty * product.unitCostPaise,
+    lineTotalPaise: computeLineTotalPaise(calc.suggestedQty, product.unitCostPaise),
     notes: buildAutoReorderNotes({
       bestSupplier,
       rankedCount: rankedSuppliers.length,

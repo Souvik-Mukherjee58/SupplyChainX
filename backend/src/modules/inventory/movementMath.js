@@ -1,6 +1,7 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
-import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
+import { Money } from '../../domain/money.js';
+import { Quantity } from '../../domain/quantity.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { inventoryRepository } from './repository.js';
 
@@ -23,16 +24,20 @@ import { inventoryRepository } from './repository.js';
  * @param {{ quantity: number, unitCostPaise?: number | undefined }} data
  */
 function applyReceipt(sourceBalance, product, data) {
-  const quantityDelta = data.quantity;
-  const unitCostPaise = data.unitCostPaise ?? product.unitCostPaise;
-  const totalCostPaise = quantityDelta * unitCostPaise;
-  sourceBalance.quantity += quantityDelta;
-  sourceBalance.totalValuePaise += totalCostPaise;
-  sourceBalance.avgCostPaise = computeAvgCostPaise(
-    sourceBalance.totalValuePaise,
-    sourceBalance.quantity
-  );
-  return { quantityDelta, unitCostPaise, totalCostPaise, destinationBalance: null };
+  const qty = Quantity.from(data.quantity);
+  const unit = Money.fromMinor(data.unitCostPaise ?? product.unitCostPaise);
+  const total = unit.times(qty);
+  const nextQty = Quantity.from(sourceBalance.quantity).add(qty);
+  const nextValue = Money.fromMinor(sourceBalance.totalValuePaise).add(total);
+  sourceBalance.quantity = nextQty.toNumber();
+  sourceBalance.totalValuePaise = nextValue.toMinor();
+  sourceBalance.avgCostPaise = nextValue.averagePer(nextQty).toMinor();
+  return {
+    quantityDelta: qty.toNumber(),
+    unitCostPaise: unit.toMinor(),
+    totalCostPaise: total.toMinor(),
+    destinationBalance: null,
+  };
 }
 
 /**
@@ -41,22 +46,27 @@ function applyReceipt(sourceBalance, product, data) {
  * @param {string} label
  */
 function applyOutbound(sourceBalance, qty, label) {
-  if (sourceBalance.quantity < qty) {
+  const take = Quantity.from(qty);
+  const onHand = Quantity.from(sourceBalance.quantity);
+  if (onHand.isLessThan(take)) {
     throw new AppError(400, 'INSUFFICIENT_STOCK', `Insufficient stock for ${label}`);
   }
-  const totalCostPaise = computeProportionalValuePaise(
-    sourceBalance.totalValuePaise,
-    qty,
-    sourceBalance.quantity
-  );
-  const unitCostPaise = sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, qty);
-  sourceBalance.quantity -= qty;
-  sourceBalance.totalValuePaise -= totalCostPaise;
-  sourceBalance.avgCostPaise = computeAvgCostPaise(
-    sourceBalance.totalValuePaise,
-    sourceBalance.quantity
-  );
-  return { quantityDelta: -qty, unitCostPaise, totalCostPaise };
+  const onHandValue = Money.fromMinor(sourceBalance.totalValuePaise);
+  const total = onHandValue.proportional(take, onHand);
+  const remainingQty = onHand.subtract(take);
+  const remainingValue = onHandValue.subtract(total);
+  const unit =
+    sourceBalance.avgCostPaise > 0
+      ? Money.fromMinor(sourceBalance.avgCostPaise)
+      : total.averagePer(take);
+  sourceBalance.quantity = remainingQty.toNumber();
+  sourceBalance.totalValuePaise = remainingValue.toMinor();
+  sourceBalance.avgCostPaise = remainingValue.averagePer(remainingQty).toMinor();
+  return {
+    quantityDelta: -take.toNumber(),
+    unitCostPaise: unit.toMinor(),
+    totalCostPaise: total.toMinor(),
+  };
 }
 
 /**
@@ -82,12 +92,13 @@ async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
     { orgId, productId: product._id, warehouseId: destWarehouse._id },
     session
   );
-  destinationBalance.quantity += data.quantity;
-  destinationBalance.totalValuePaise += outbound.totalCostPaise;
-  destinationBalance.avgCostPaise = computeAvgCostPaise(
-    destinationBalance.totalValuePaise,
-    destinationBalance.quantity
-  );
+  const movedQty = Quantity.from(data.quantity);
+  const movedValue = Money.fromMinor(outbound.totalCostPaise);
+  const destQty = Quantity.from(destinationBalance.quantity).add(movedQty);
+  const destValue = Money.fromMinor(destinationBalance.totalValuePaise).add(movedValue);
+  destinationBalance.quantity = destQty.toNumber();
+  destinationBalance.totalValuePaise = destValue.toMinor();
+  destinationBalance.avgCostPaise = destValue.averagePer(destQty).toMinor();
   await inventoryRepository.saveBalance(destinationBalance, session);
   return { ...outbound, destinationBalance };
 }

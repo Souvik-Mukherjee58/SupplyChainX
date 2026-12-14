@@ -1,5 +1,7 @@
 // @ts-check
 import crypto from 'node:crypto';
+import { Money } from '../../domain/money.js';
+import { Quantity } from '../../domain/quantity.js';
 import { AppError } from '../../utils/envelope.js';
 import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
@@ -33,13 +35,14 @@ export async function resolveRequisitionRefsAndItems({ orgId, data, session }) {
   }
 
   const resolvedItems = [];
-  let totalAmountPaise = 0;
+  let totalMoney = Money.fromMinor(0);
   for (const item of data.items) {
     const product = await productRepository.findByIdAndOrg(item.productId, orgId, session);
     if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');
     const unitCostPaise = item.unitCostPaise ?? product.unitCostPaise;
-    const lineTotalPaise = item.quantity * unitCostPaise;
-    totalAmountPaise += lineTotalPaise;
+    const lineMoney = Money.fromMinor(unitCostPaise).times(Quantity.from(item.quantity));
+    const lineTotalPaise = lineMoney.toMinor();
+    totalMoney = totalMoney.add(lineMoney);
     resolvedItems.push({
       productId: product._id,
       sku: product.sku,
@@ -50,5 +53,5 @@ export async function resolveRequisitionRefsAndItems({ orgId, data, session }) {
     });
   }
 
-  return { warehouse, resolvedItems, totalAmountPaise };
+  return { warehouse, resolvedItems, totalAmountPaise: totalMoney.toMinor() };
 }

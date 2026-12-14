@@ -1,4 +1,6 @@
 // @ts-check
+import { Money } from '../../domain/money.js';
+import { Quantity } from '../../domain/quantity.js';
 import { AppError } from '../../utils/envelope.js';
 import { inventoryService } from '../inventory/service.js';
 
@@ -39,15 +41,20 @@ async function processSingleReceiptLine(ctx, reqItem) {
   if (!poItem) {
     throw new AppError(400, 'INVALID_RECEIPT_ITEM', 'Product is not part of this PO');
   }
-  if (poItem.receivedQty + reqItem.quantityReceived > poItem.orderedQty) {
+  const nextReceived = Quantity.from(poItem.receivedQty).add(
+    Quantity.from(reqItem.quantityReceived)
+  );
+  if (Quantity.from(poItem.orderedQty).isLessThan(nextReceived)) {
     throw new AppError(
       400,
       'OVER_RECEIPT',
       `Cannot receive more than ordered quantity for SKU ${poItem.sku}`
     );
   }
-  poItem.receivedQty += reqItem.quantityReceived;
-  const lineTotalPaise = reqItem.quantityReceived * poItem.unitCostPaise;
+  poItem.receivedQty = nextReceived.toNumber();
+  const lineTotalPaise = Money.fromMinor(poItem.unitCostPaise)
+    .times(Quantity.from(reqItem.quantityReceived))
+    .toMinor();
 
   await inventoryService.recordMovement(
     {
