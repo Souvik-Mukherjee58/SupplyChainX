@@ -117,7 +117,7 @@ jobs:
         working-directory: ml-service
       - run: mypy app
         working-directory: ml-service
-      - run: pytest tests --cov=app --cov-fail-under=85 -v
+      - run: pytest tests --cov=app --cov-fail-under=95 -v
         working-directory: ml-service
       - run: pip-audit -r ml-service/requirements.txt
 

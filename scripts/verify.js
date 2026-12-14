@@ -42,7 +42,7 @@ const GATES = [
   { name: 'frontend', cmd: 'npm --prefix frontend run test:coverage' },
   {
     name: 'ml',
-    cmd: `${py('pytest')} tests -q --cov=app --cov-fail-under=85`,
+    cmd: `${py('pytest')} tests -q --cov=app --cov-fail-under=95`,
     cwd: 'ml-service',
   },
 ];
