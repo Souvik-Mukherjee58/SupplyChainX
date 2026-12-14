@@ -10,11 +10,7 @@ import {
   rankSuppliersByOnTimeRate,
 } from './reorderHelpers.js';
 import { resolveForecastDemand } from './reorderForecast.js';
-import {
-  SYSTEM_REORDER_ACTOR_ID,
-  createReorderNotification,
-  persistReorderDraft,
-} from './reorderPersistence.js';
+import { createReorderNotification, persistReorderDraft } from './reorderPersistence.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
@@ -22,8 +18,6 @@ import {
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
-
-export { SYSTEM_REORDER_ACTOR_ID };
 
 /**
  * @param {{
