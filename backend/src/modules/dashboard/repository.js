@@ -1,70 +1,88 @@
+// @ts-check
 import mongoose from 'mongoose';
 import { DashboardModels } from './model.js';
 
-const { InventoryBalance, PurchaseOrder, Supplier } = DashboardModels;
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+
+const { InventoryBalance, Product, PurchaseOrder, Supplier } = DashboardModels;
+
+/**
+ * @param {Array<{ productId?: IdLike, quantity: number, totalValuePaise: number }>} balances
+ * @param {Array<{ _id: IdLike, reorderPoint?: number | undefined }>} products
+ */
+function computeInventoryMetrics(balances, products) {
+  /** @type {Map<string, number>} */
+  const reorderMap = new Map();
+  for (const prod of products) {
+    reorderMap.set(prod._id.toString(), prod.reorderPoint ?? 0);
+  }
+  let inventoryValuePaise = 0;
+  let totalUnits = 0;
+  let lowStockCount = 0;
+  for (const bal of balances) {
+    inventoryValuePaise += bal.totalValuePaise || 0;
+    totalUnits += bal.quantity || 0;
+    const prodKey = bal.productId?.toString();
+    const reorderPoint = prodKey ? reorderMap.get(prodKey) : undefined;
+    if (reorderPoint !== undefined && bal.quantity <= reorderPoint) {
+      lowStockCount += 1;
+    }
+  }
+  return { inventoryValuePaise, totalUnits, lowStockCount };
+}
+
+/**
+ * @param {mongoose.Types.ObjectId} orgObjId
+ * @param {Date} cutoff
+ */
+async function fetchDashboardRawStats(orgObjId, cutoff) {
+  return Promise.all([
+    InventoryBalance.find({ orgId: orgObjId }).select('productId quantity totalValuePaise').lean(),
+    Product.find({ orgId: orgObjId }).select('reorderPoint').lean(),
+    PurchaseOrder.countDocuments({
+      orgId: orgObjId,
+      status: { $in: ['OPEN', 'PARTIALLY_RECEIVED'] },
+    }),
+    PurchaseOrder.aggregate([
+      { $match: { orgId: orgObjId, createdAt: { $gte: cutoff } } },
+      {
+        $group: {
+          _id: { $dateToString: { format: '%Y-%m', date: '$createdAt' } },
+          spendPaise: { $sum: '$totalAmountPaise' },
+          orderCount: { $sum: 1 },
+        },
+      },
+      { $sort: { _id: 1 } },
+    ]),
+    Supplier.aggregate([
+      { $match: { orgId: orgObjId } },
+      {
+        $group: {
+          _id: null,
+          totalDeliveries: { $sum: '$totalDeliveries' },
+          onTimeDeliveries: { $sum: '$onTimeDeliveries' },
+        },
+      },
+    ]),
+  ]);
+}
 
 export const dashboardRepository = {
+  /**
+   * @param {{ orgId: IdLike, months: number }} params
+   */
   async aggregateSummary({ orgId, months }) {
-    const orgObjId = new mongoose.Types.ObjectId(orgId);
+    const orgObjId = new mongoose.Types.ObjectId(String(orgId));
     const cutoff = new Date();
     cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
 
-    const [inventoryTotals, lowStockAgg, openPosCount, spendByMonthAgg, supplierStatsAgg] =
-      await Promise.all([
-        InventoryBalance.aggregate([
-          { $match: { orgId: orgObjId } },
-          {
-            $group: {
-              _id: null,
-              inventoryValuePaise: { $sum: '$totalValuePaise' },
-              totalUnits: { $sum: '$quantity' },
-            },
-          },
-        ]),
-        InventoryBalance.aggregate([
-          { $match: { orgId: orgObjId } },
-          {
-            $lookup: {
-              from: 'products',
-              localField: 'productId',
-              foreignField: '_id',
-              as: 'product',
-            },
-          },
-          { $unwind: '$product' },
-          { $match: { 'product.orgId': orgObjId } },
-          { $match: { $expr: { $lte: ['$quantity', '$product.reorderPoint'] } } },
-          { $count: 'count' },
-        ]),
-        PurchaseOrder.countDocuments({
-          orgId: orgObjId,
-          status: { $in: ['OPEN', 'PARTIALLY_RECEIVED'] },
-        }),
-        PurchaseOrder.aggregate([
-          { $match: { orgId: orgObjId, createdAt: { $gte: cutoff } } },
-          {
-            $group: {
-              _id: { $dateToString: { format: '%Y-%m', date: '$createdAt' } },
-              spendPaise: { $sum: '$totalAmountPaise' },
-              orderCount: { $sum: 1 },
-            },
-          },
-          { $sort: { _id: 1 } },
-        ]),
-        Supplier.aggregate([
-          { $match: { orgId: orgObjId } },
-          {
-            $group: {
-              _id: null,
-              totalDeliveries: { $sum: '$totalDeliveries' },
-              onTimeDeliveries: { $sum: '$onTimeDeliveries' },
-            },
-          },
-        ]),
-      ]);
+    const [balances, products, openPosCount, spendByMonthAgg, supplierStatsAgg] =
+      await fetchDashboardRawStats(orgObjId, cutoff);
 
-    const invRow = inventoryTotals[0] || { inventoryValuePaise: 0, totalUnits: 0 };
-    const lowStockCount = lowStockAgg[0]?.count || 0;
+    const { inventoryValuePaise, totalUnits, lowStockCount } = computeInventoryMetrics(
+      balances,
+      products
+    );
     const supRow = supplierStatsAgg[0] || { totalDeliveries: 0, onTimeDeliveries: 0 };
     const supplierOnTimeRatePct =
       supRow.totalDeliveries > 0
@@ -72,8 +90,8 @@ export const dashboardRepository = {
         : null;
 
     return {
-      inventoryValuePaise: invRow.inventoryValuePaise,
-      totalUnits: invRow.totalUnits,
+      inventoryValuePaise,
+      totalUnits,
       lowStockCount,
       openPosCount,
       spendByMonth: spendByMonthAgg.map((row) => ({

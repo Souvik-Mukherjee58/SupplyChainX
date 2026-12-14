@@ -1,5 +1,10 @@
+// @ts-check
 import pino from 'pino';
 
+/**
+ * @param {'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent'} [level]
+ * @returns {import('pino').Logger}
+ */
 export function createLogger(level = 'info') {
   return pino({
     level,

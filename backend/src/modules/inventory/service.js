@@ -1,50 +1,62 @@
-import { AppError } from '../../utils/envelope.js';
+// @ts-check
+import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
-import { auditService } from '../audit/service.js';
-import { productRepository } from '../products/repository.js';
-import { warehouseRepository } from '../warehouses/repository.js';
 import { inventoryRepository } from './repository.js';
+import { executeMovementInSession } from './movementHelpers.js';
 
-export function computeAvgCostPaise(totalValuePaise, quantity) {
-  if (quantity <= 0) return 0;
-  return Number((BigInt(totalValuePaise) * 2n + BigInt(quantity)) / (2n * BigInt(quantity)));
-}
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').CreateMovementInput} CreateMovementInput */
+/** @typedef {import('../../types/requests.js').ListBalancesQuery} ListBalancesQuery */
+/** @typedef {import('../../types/requests.js').ListMovementsQuery} ListMovementsQuery */
 
-export function computeProportionalValuePaise(totalValuePaise, qtyToIssue, currentQty) {
-  if (qtyToIssue <= 0 || currentQty <= 0) return 0;
-  if (qtyToIssue >= currentQty) return totalValuePaise;
-  return Number((BigInt(totalValuePaise) * BigInt(qtyToIssue)) / BigInt(currentQty));
-}
+export { computeAvgCostPaise, computeProportionalValuePaise };
 
 export const inventoryService = {
+  /** @param {ListBalancesQuery & { orgId: IdLike }} params */
   async listBalances({ orgId, page, limit, warehouseId, productId, lowStockOnly }) {
-    const raw = await inventoryRepository.findBalances({ orgId, warehouseId, productId });
-    const enriched = raw
-      .filter((b) => b.productId && b.warehouseId)
-      .map((b) => {
-        const reorderPoint = b.productId.reorderPoint ?? 0;
-        return {
+    const { items: raw, total } = await inventoryRepository.findBalancesPaginated({
+      orgId,
+      page,
+      limit,
+      warehouseId,
+      productId,
+      lowStockOnly,
+    });
+    const items = raw.flatMap((b) => {
+      if (
+        typeof b.productId !== 'object' ||
+        b.productId === null ||
+        !('sku' in b.productId) ||
+        typeof b.warehouseId !== 'object' ||
+        b.warehouseId === null ||
+        !('code' in b.warehouseId)
+      ) {
+        return [];
+      }
+      const product = b.productId;
+      const warehouse = b.warehouseId;
+      return [
+        {
           _id: b._id,
           orgId: b.orgId,
-          product: b.productId,
-          warehouse: b.warehouseId,
+          product,
+          warehouse,
           quantity: b.quantity,
           totalValuePaise: b.totalValuePaise,
           avgCostPaise: b.avgCostPaise,
-          isLowStock: b.quantity <= reorderPoint,
+          isLowStock: b.quantity <= (product.reorderPoint ?? 0),
           updatedAt: b.updatedAt,
-        };
-      });
-
-    const filtered = lowStockOnly ? enriched.filter((b) => b.isLowStock) : enriched;
-    const total = filtered.length;
-    const start = (page - 1) * limit;
-    const items = filtered.slice(start, start + limit);
+        },
+      ];
+    });
 
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {ListMovementsQuery & { orgId: IdLike }} params */
   async listMovements({ orgId, page, limit, warehouseId, productId, type }) {
     const { items, total } = await inventoryRepository.findMovementsPaginated({
       orgId,
@@ -57,185 +69,19 @@ export const inventoryService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
-  async recordMovement({ orgId, actorUserId, actorRole, data, requestId }, externalSession = null) {
-    const execute = async (session) => {
-      const product = await productRepository.findByIdAndOrg(data.productId, orgId, session);
-      if (!product) {
-        throw new AppError(404, 'NOT_FOUND', 'Product not found');
-      }
-
-      const warehouse = await warehouseRepository.findByIdAndOrg(data.warehouseId, orgId, session);
-      if (!warehouse) {
-        throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
-      }
-
-      const sourceBalance = await inventoryRepository.findOrCreateBalance(
-        { orgId, productId: product._id, warehouseId: warehouse._id },
-        session
-      );
-
-      let destinationBalance = null;
-      let quantityDelta = 0;
-      let unitCostPaise = 0;
-      let totalCostPaise = 0;
-
-      if (data.type === 'receipt') {
-        quantityDelta = data.quantity;
-        unitCostPaise = data.unitCostPaise ?? product.unitCostPaise;
-        totalCostPaise = quantityDelta * unitCostPaise;
-
-        sourceBalance.quantity += quantityDelta;
-        sourceBalance.totalValuePaise += totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-      } else if (data.type === 'issue') {
-        if (sourceBalance.quantity < data.quantity) {
-          throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for issue');
-        }
-        totalCostPaise = computeProportionalValuePaise(
-          sourceBalance.totalValuePaise,
-          data.quantity,
-          sourceBalance.quantity
-        );
-        unitCostPaise =
-          sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, data.quantity);
-        quantityDelta = -data.quantity;
-
-        sourceBalance.quantity -= data.quantity;
-        sourceBalance.totalValuePaise -= totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-      } else if (data.type === 'transfer') {
-        const destWarehouse = await warehouseRepository.findByIdAndOrg(
-          data.destinationWarehouseId,
-          orgId,
-          session
-        );
-        if (!destWarehouse) {
-          throw new AppError(404, 'NOT_FOUND', 'Destination warehouse not found');
-        }
-        if (sourceBalance.quantity < data.quantity) {
-          throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for transfer');
-        }
-
-        totalCostPaise = computeProportionalValuePaise(
-          sourceBalance.totalValuePaise,
-          data.quantity,
-          sourceBalance.quantity
-        );
-        unitCostPaise =
-          sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, data.quantity);
-        quantityDelta = -data.quantity;
-
-        sourceBalance.quantity -= data.quantity;
-        sourceBalance.totalValuePaise -= totalCostPaise;
-        sourceBalance.avgCostPaise = computeAvgCostPaise(
-          sourceBalance.totalValuePaise,
-          sourceBalance.quantity
-        );
-
-        destinationBalance = await inventoryRepository.findOrCreateBalance(
-          { orgId, productId: product._id, warehouseId: destWarehouse._id },
-          session
-        );
-        destinationBalance.quantity += data.quantity;
-        destinationBalance.totalValuePaise += totalCostPaise;
-        destinationBalance.avgCostPaise = computeAvgCostPaise(
-          destinationBalance.totalValuePaise,
-          destinationBalance.quantity
-        );
-        await inventoryRepository.saveBalance(destinationBalance, session);
-      } else if (data.type === 'adjustment') {
-        if (data.quantityDelta > 0) {
-          quantityDelta = data.quantityDelta;
-          unitCostPaise =
-            data.unitCostPaise ??
-            (sourceBalance.quantity > 0 ? sourceBalance.avgCostPaise : product.unitCostPaise);
-          totalCostPaise = quantityDelta * unitCostPaise;
-
-          sourceBalance.quantity += quantityDelta;
-          sourceBalance.totalValuePaise += totalCostPaise;
-          sourceBalance.avgCostPaise = computeAvgCostPaise(
-            sourceBalance.totalValuePaise,
-            sourceBalance.quantity
-          );
-        } else {
-          const absQty = Math.abs(data.quantityDelta);
-          if (sourceBalance.quantity < absQty) {
-            throw new AppError(400, 'INSUFFICIENT_STOCK', 'Insufficient stock for adjustment');
-          }
-          totalCostPaise = computeProportionalValuePaise(
-            sourceBalance.totalValuePaise,
-            absQty,
-            sourceBalance.quantity
-          );
-          unitCostPaise = sourceBalance.avgCostPaise || computeAvgCostPaise(totalCostPaise, absQty);
-          quantityDelta = data.quantityDelta;
-
-          sourceBalance.quantity -= absQty;
-          sourceBalance.totalValuePaise -= totalCostPaise;
-          sourceBalance.avgCostPaise = computeAvgCostPaise(
-            sourceBalance.totalValuePaise,
-            sourceBalance.quantity
-          );
-        }
-      }
-
-      await inventoryRepository.saveBalance(sourceBalance, session);
-
-      const movement = await inventoryRepository.createMovement(
-        {
-          orgId,
-          type: data.type,
-          productId: product._id,
-          warehouseId: warehouse._id,
-          destinationWarehouseId: data.type === 'transfer' ? data.destinationWarehouseId : null,
-          quantityDelta,
-          unitCostPaise,
-          totalCostPaise,
-          balanceAfter: sourceBalance.quantity,
-          referenceType: data.referenceType || 'manual',
-          referenceId: data.referenceId || null,
-          notes: data.notes || '',
-          actorUserId,
-        },
-        session
-      );
-
-      await auditService.record(
-        {
-          orgId,
-          actorUserId,
-          actorRole,
-          action: `inventory.${data.type}`,
-          resource: 'inventory',
-          resourceId: movement._id,
-          details: {
-            productId: product._id.toString(),
-            warehouseId: warehouse._id.toString(),
-            quantityDelta,
-            totalCostPaise,
-            balanceAfter: sourceBalance.quantity,
-          },
-          requestId,
-        },
-        session
-      );
-
-      return {
-        movement,
-        balance: sourceBalance.toObject(),
-        destinationBalance: destinationBalance ? destinationBalance.toObject() : null,
-      };
-    };
-
-    if (externalSession) {
-      return execute(externalSession);
-    }
-    return withTransaction(execute);
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateMovementInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   * @param {MongoSession | null} [externalSession]
+   */
+  async recordMovement(params, externalSession = null) {
+    return externalSession
+      ? executeMovementInSession(params, externalSession)
+      : withTransaction((session) => executeMovementInSession(params, session));
   },
 };

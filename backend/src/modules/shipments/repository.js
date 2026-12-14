@@ -1,0 +1,137 @@
+// @ts-check
+import { Shipment } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
+
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
+export const shipmentRepository = {
+  /**
+   * @param {Record<string, unknown>} data
+   * @param {MongoSession | null} [session]
+   */
+  async create(data, session) {
+    const [doc] = await Shipment.create([data], session ? { session } : {});
+    if (!doc) throw new Error('Failed to create shipment');
+    return doc.toObject();
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
+  async findByIdAndOrg(id, orgId, session = null) {
+    return Shipment.findOne(scopedByIdFilter(id, orgId), null, session ? { session } : {}).lean();
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   */
+  async findByIdPopulated(id, orgId) {
+    return Shipment.findOne({ _id: id, orgId })
+      .populate('purchaseOrderId', 'poNumber status totalAmountPaise expectedDeliveryDate')
+      .populate('supplierId', 'code name leadTimeDays')
+      .populate('warehouseId', 'code name location')
+      .lean();
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   page: number,
+   *   limit: number,
+   *   status?: string | undefined,
+   *   delayed?: boolean | undefined,
+   *   purchaseOrderId?: string | undefined,
+   *   supplierId?: string | undefined
+   * }} params
+   */
+  async findPaginated({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
+    const filter = scopedOrgFilter(orgId);
+    if (status) filter.status = status;
+    if (typeof delayed === 'boolean') filter.delayed = delayed;
+    if (purchaseOrderId) filter.purchaseOrderId = purchaseOrderId;
+    if (supplierId) filter.supplierId = supplierId;
+
+    const skip = (page - 1) * limit;
+    const [items, total] = await Promise.all([
+      Shipment.find(filter)
+        .populate('purchaseOrderId', 'poNumber status expectedDeliveryDate')
+        .populate('supplierId', 'code name')
+        .populate('warehouseId', 'code name')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      Shipment.countDocuments(filter),
+    ]);
+
+    return { items, total };
+  },
+
+  /**
+   * @param {{
+   *   id: IdLike,
+   *   orgId: IdLike,
+   *   version: number,
+   *   updates: Record<string, unknown>,
+   *   checkpoint: Record<string, unknown>
+   * }} params
+   * @param {MongoSession | null} [session]
+   */
+  async pushTrackingUpdate({ id, orgId, version, updates, checkpoint }, session) {
+    return Shipment.findOneAndUpdate(
+      { _id: id, orgId, version },
+      {
+        $set: updates,
+        $push: { statusHistory: checkpoint },
+        $inc: { version: 1 },
+      },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    ).lean();
+  },
+
+  /**
+   * @param {{
+   *   id: IdLike,
+   *   orgId: IdLike,
+   *   updates: Record<string, unknown>,
+   *   version?: number | undefined
+   * }} params
+   * @param {MongoSession | null} [session]
+   */
+  async updateByIdAndOrg({ id, orgId, updates, version }, session = null) {
+    const query = version ? { _id: id, orgId, version } : { _id: id, orgId };
+    return Shipment.findOneAndUpdate(
+      query,
+      { $set: updates, $inc: { version: 1 } },
+      { returnDocument: 'after', runValidators: true, ...(session ? { session } : {}) }
+    ).lean();
+  },
+
+  /**
+   * @param {{ shipmentId: IdLike, orgId: IdLike, prediction: Record<string, unknown> }} params
+   * @param {MongoSession | null} [session]
+   */
+  async updateLatestDelayPrediction({ shipmentId, orgId, prediction }, session = null) {
+    return Shipment.updateOne(
+      scopedByIdFilter(shipmentId, orgId),
+      { $set: { latestDelayPrediction: prediction } },
+      session ? { session } : undefined
+    );
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
+  async deleteByIdAndOrg(id, orgId, session = null) {
+    return Shipment.findOneAndDelete(
+      scopedByIdFilter(id, orgId),
+      session ? { session } : {}
+    ).lean();
+  },
+};

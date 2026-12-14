@@ -1,209 +1,191 @@
-from contextlib import asynccontextmanager
-from datetime import date, timedelta
+"""FastAPI application factory, exception mapping, and versioned inference routers."""
+
 import hmac
-import math
-from typing import Any
+import time
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, status
-import numpy as np
-import pandas as pd
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, FastAPI, Header, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.config import Settings
-from app.features import build_single_step_weekly_features
-from app.registry import ModelRegistry
-
-
-class HistoryPoint(BaseModel):
-    date: date
-    quantity: int = Field(..., ge=0)
-
-
-class ForecastRequest(BaseModel):
-    sku: str = Field(..., min_length=1, max_length=64)
-    horizonDays: int = Field(default=14, ge=1, le=60)
-    history: list[HistoryPoint] = Field(default_factory=list)
-
-
-class ForecastPoint(BaseModel):
-    date: date
-    predictedQty: float
-    lowerBound: float
-    upperBound: float
-
-
-class FeatureContribution(BaseModel):
-    feature: str
-    value: float
-    contribution: float
+from app.config import Settings, get_settings
+from app.exceptions import AuthenticationError, MlServiceError
+from app.inference import (
+    ModelRegistryBundle,
+    run_delivery_delay,
+    run_demand_forecast,
+    run_inventory_anomaly,
+)
+from app.observability import MlMetricsStore, install_observability
+from app.schemas import (
+    AnomalyRequest,
+    AnomalyResponse,
+    ApiErrorDetail,
+    ApiErrorResponse,
+    DeliveryDelayRequest,
+    DeliveryDelayResponse,
+    ForecastRequest,
+    ForecastResponse,
+    HealthResponse,
+)
 
 
-class ForecastResponse(BaseModel):
-    sku: str
-    horizonDays: int
-    granularity: str
-    modelName: str
-    modelVersion: str
-    algorithm: str
-    isBaseline: bool
-    metrics: dict[str, float]
-    totalPredictedQty: float
-    forecast: list[ForecastPoint]
-    featureContributions: list[FeatureContribution]
-
-
-def _predict_single(estimator: Any, X_step: np.ndarray, use_log_target: bool) -> float:
-    raw = float(estimator.predict(X_step)[0])
-    val = float(np.expm1(raw)) if use_log_target else raw
-    return max(0.0, val)
-
-
-def _compute_feature_contributions(
-    estimator: Any,
-    feature_row: np.ndarray,
-    feature_columns: list[str],
-    feature_means: dict[str, float],
-    base_prediction: float,
-    use_log_target: bool,
-) -> list[FeatureContribution]:
-    contributions: list[FeatureContribution] = []
-    for idx, col in enumerate(feature_columns):
-        perturbed = feature_row.copy()
-        perturbed[0, idx] = feature_means.get(col, float(feature_row[0, idx]))
-        baseline_pred = _predict_single(estimator, perturbed, use_log_target)
-        contrib = float(base_prediction - baseline_pred)
-        contributions.append(
-            FeatureContribution(
-                feature=col,
-                value=round(float(feature_row[0, idx]), 3),
-                contribution=round(contrib, 3),
-            )
+def _error_envelope_response(
+    *,
+    status_code: int,
+    code: str,
+    message: str,
+    details: dict[str, object] | list[object] | None = None,
+) -> JSONResponse:
+    envelope = ApiErrorResponse(
+        error=ApiErrorDetail(
+            code=code,
+            message=message,
+            details=details if details is not None else {},
         )
-    contributions.sort(key=lambda c: abs(c.contribution), reverse=True)
-    return contributions
+    )
+    return JSONResponse(status_code=status_code, content=envelope.model_dump(by_alias=True))
 
 
-def _aggregate_daily_history_to_weekly(history: list[HistoryPoint], default_mean: float) -> tuple[date, list[float]]:
-    if not history:
-        today = date.today()
-        monday = today - timedelta(days=today.weekday())
-        return monday, [default_mean] * 8
+def _register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(MlServiceError)
+    async def handle_ml_service_error(
+        _request: Request,
+        exc: MlServiceError,
+    ) -> JSONResponse:
+        return _error_envelope_response(
+            status_code=exc.status_code,
+            code=exc.code,
+            message=exc.message,
+            details=exc.details,
+        )
 
-    df = pd.DataFrame([{"date": pd.Timestamp(h.date), "qty": float(h.quantity)} for h in history])
-    df["week_start"] = df["date"] - pd.to_timedelta(df["date"].dt.day_of_week, unit="D")
-    weekly = df.groupby("week_start", as_index=True)["qty"].sum().sort_index()
-    full_weeks = pd.date_range(weekly.index.min(), weekly.index.max(), freq="W-MON")
-    series = weekly.reindex(full_weeks, fill_value=0.0).tolist()
-    last_week_start = full_weeks[-1].date()
+    @app.exception_handler(RequestValidationError)
+    async def handle_validation_error(
+        _request: Request,
+        exc: RequestValidationError,
+    ) -> JSONResponse:
+        return _error_envelope_response(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            code="VALIDATION_ERROR",
+            message="Request validation failed",
+            details=list(exc.errors()),
+        )
 
-    if len(series) < 8:
-        pad_val = float(np.mean(series)) if series else default_mean
-        series = [pad_val] * (8 - len(series)) + series
+    @app.exception_handler(StarletteHTTPException)
+    async def handle_http_exception(
+        _request: Request,
+        exc: StarletteHTTPException,
+    ) -> JSONResponse:
+        return _error_envelope_response(
+            status_code=exc.status_code,
+            code=f"HTTP_{exc.status_code}",
+            message=str(exc.detail),
+        )
 
-    return last_week_start, series
+
+def _build_inference_routers(
+    bundle: ModelRegistryBundle,
+    metrics_store: MlMetricsStore,
+    settings: Settings,
+) -> tuple[APIRouter, APIRouter]:
+    def verify_internal_token(x_internal_token: str | None = Header(default=None)) -> None:
+        if not x_internal_token or not hmac.compare_digest(
+            x_internal_token, settings.ml_internal_token
+        ):
+            raise AuthenticationError.invalid_internal_token()
+
+    root_router = APIRouter()
+    v1_router = APIRouter(prefix="/v1")
+
+    def health() -> HealthResponse:
+        return HealthResponse(status="ok", active_models=bundle.active_versions())
+
+    def forecast(req: ForecastRequest) -> ForecastResponse:
+        t0 = time.perf_counter()
+        loaded = bundle.get("demand_forecast")
+        response = run_demand_forecast(loaded, req)
+        metrics_store.observe_prediction(
+            "demand_forecast",
+            response.model_version,
+            "ok",
+            time.perf_counter() - t0,
+        )
+        return response
+
+    def predict_delivery_delay(req: DeliveryDelayRequest) -> DeliveryDelayResponse:
+        t0 = time.perf_counter()
+        loaded = bundle.get("delivery_delay")
+        response = run_delivery_delay(loaded, req)
+        metrics_store.observe_prediction(
+            "delivery_delay",
+            response.model_version,
+            "ok",
+            time.perf_counter() - t0,
+        )
+        return response
+
+    def predict_inventory_anomaly(req: AnomalyRequest) -> AnomalyResponse:
+        t0 = time.perf_counter()
+        loaded = bundle.get("inventory_anomaly")
+        response = run_inventory_anomaly(loaded, req)
+        metrics_store.observe_prediction(
+            "inventory_anomaly",
+            response.model_version,
+            "ok",
+            time.perf_counter() - t0,
+        )
+        return response
+
+    for router in (root_router, v1_router):
+        router.add_api_route("/health", health, methods=["GET"], response_model=HealthResponse)
+        router.add_api_route(
+            "/forecast",
+            forecast,
+            methods=["POST"],
+            response_model=ForecastResponse,
+            dependencies=[Depends(verify_internal_token)],
+        )
+        router.add_api_route(
+            "/predict/delivery-delay",
+            predict_delivery_delay,
+            methods=["POST"],
+            response_model=DeliveryDelayResponse,
+            dependencies=[Depends(verify_internal_token)],
+        )
+        router.add_api_route(
+            "/predict/inventory-anomaly",
+            predict_inventory_anomaly,
+            methods=["POST"],
+            response_model=AnomalyResponse,
+            dependencies=[Depends(verify_internal_token)],
+        )
+
+    return root_router, v1_router
 
 
 def create_app(custom_settings: Settings | None = None) -> FastAPI:
-    settings = custom_settings or Settings()
-    state: dict[str, Any] = {}
+    """Create a stateless FastAPI ML inference application with lifespan model verification."""
+    settings = custom_settings or get_settings()
+    bundle = ModelRegistryBundle(Path(settings.ml_registry_dir))
 
     @asynccontextmanager
-    async def lifespan(_app: FastAPI):
-        registry = ModelRegistry(settings.ML_REGISTRY_DIR)
-        artifact, metadata = registry.load_active("demand_forecast")
-        state["registry"] = registry
-        state["models"] = {
-            "demand_forecast": {
-                "artifact": artifact,
-                "metadata": metadata,
-            }
-        }
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        bundle.load_all()
+        application.state.bundle = bundle
         yield
-        state.clear()
+        bundle.clear()
 
-    app = FastAPI(title="SupplyChainX ML Service", version="1.1.0", lifespan=lifespan)
+    app = FastAPI(title="SupplyChainX ML Service", version="1.2.0", lifespan=lifespan)
+    metrics_store = install_observability(app, bundle, settings)
+    _register_exception_handlers(app)
 
-    def verify_internal_token(x_internal_token: str | None = Header(default=None)):
-        if not x_internal_token or not hmac.compare_digest(
-            x_internal_token, settings.ML_INTERNAL_TOKEN
-        ):
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid or missing internal service token",
-            )
-
-    @app.get("/health")
-    def health():
-        active_models = {
-            name: entry["metadata"]["version"]
-            for name, entry in state.get("models", {}).items()
-        }
-        return {"status": "ok", "active_models": active_models}
-
-    @app.post("/forecast", response_model=ForecastResponse, dependencies=[Depends(verify_internal_token)])
-    def forecast(req: ForecastRequest):
-        entry = state["models"]["demand_forecast"]
-        artifact = entry["artifact"]
-        meta = entry["metadata"]
-
-        estimator = artifact["estimator"]
-        feature_columns: list[str] = artifact["feature_columns"]
-        feature_means: dict[str, float] = artifact["feature_means"]
-        use_log_target = bool(artifact.get("use_log_target", False))
-        q10 = float(artifact.get("residual_q10", -2.0))
-        q90 = float(artifact.get("residual_q90", 2.0))
-        default_mean = float(artifact.get("default_sku_mean", 10.0))
-
-        last_week_start, working_history = _aggregate_daily_history_to_weekly(
-            req.history, default_mean
-        )
-        horizon_weeks = max(1, math.ceil(req.horizonDays / 7))
-
-        forecast_points: list[ForecastPoint] = []
-        first_step_contribs: list[FeatureContribution] = []
-
-        for step in range(1, horizon_weeks + 1):
-            target_week = last_week_start + timedelta(weeks=step)
-            feat_dict = build_single_step_weekly_features(pd.Timestamp(target_week), working_history)
-            X_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=float)
-            pred = _predict_single(estimator, X_step, use_log_target)
-
-            if step == 1:
-                first_step_contribs = _compute_feature_contributions(
-                    estimator, X_step, feature_columns, feature_means, pred, use_log_target
-                )
-
-            scale = math.sqrt(step)
-            lower = max(0.0, pred + q10 * scale)
-            upper = max(pred, pred + q90 * scale)
-
-            forecast_points.append(
-                ForecastPoint(
-                    date=target_week,
-                    predictedQty=round(pred, 2),
-                    lowerBound=round(lower, 2),
-                    upperBound=round(upper, 2),
-                )
-            )
-            working_history.append(pred)
-
-        total_pred = round(sum(p.predictedQty for p in forecast_points), 2)
-        selected_metrics = meta.get("selected_metrics", {})
-
-        return ForecastResponse(
-            sku=req.sku,
-            horizonDays=req.horizonDays,
-            granularity="weekly",
-            modelName="demand_forecast",
-            modelVersion=meta["version"],
-            algorithm=meta["algorithm"],
-            isBaseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
-            metrics={k: round(float(v), 4) for k, v in selected_metrics.items()},
-            totalPredictedQty=total_pred,
-            forecast=forecast_points,
-            featureContributions=first_step_contribs,
-        )
-
+    root_router, v1_router = _build_inference_routers(bundle, metrics_store, settings)
+    app.include_router(root_router)
+    app.include_router(v1_router)
     return app
 
 

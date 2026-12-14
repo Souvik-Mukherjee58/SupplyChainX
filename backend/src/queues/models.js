@@ -1,0 +1,163 @@
+// @ts-check
+import mongoose from 'mongoose';
+
+const outboxEventSchema = new mongoose.Schema(
+  {
+    orgId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      index: true,
+    },
+    eventType: {
+      type: String,
+      required: true,
+      index: true,
+    },
+    eventKey: {
+      type: String,
+      required: true,
+    },
+    payload: {
+      type: mongoose.Schema.Types.Mixed,
+      required: true,
+    },
+    requestId: {
+      type: String,
+      default: null,
+    },
+    status: {
+      type: String,
+      enum: ['PENDING', 'DISPATCHED', 'COMPLETED', 'DEAD_LETTER'],
+      default: 'PENDING',
+      index: true,
+    },
+    attempts: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    lastError: {
+      type: String,
+      default: null,
+    },
+    dispatchedAt: {
+      type: Date,
+      default: null,
+    },
+    completedAt: {
+      type: Date,
+      default: null,
+    },
+  },
+  { timestamps: true }
+);
+
+outboxEventSchema.index({ orgId: 1, eventKey: 1 }, { unique: true });
+outboxEventSchema.index({ status: 1, createdAt: 1 });
+
+export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);
+
+const processedJobSchema = new mongoose.Schema(
+  {
+    orgId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+      index: true,
+    },
+    queueName: {
+      type: String,
+      required: true,
+    },
+    jobId: {
+      type: String,
+      required: true,
+    },
+    idempotencyKey: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    status: {
+      type: String,
+      enum: ['COMPLETED'],
+      default: 'COMPLETED',
+    },
+    result: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+    completedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { timestamps: true }
+);
+
+export const ProcessedJob = mongoose.model('ProcessedJob', processedJobSchema);
+
+const deadLetterRecordSchema = new mongoose.Schema(
+  {
+    orgId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+      index: true,
+    },
+    queueName: {
+      type: String,
+      required: true,
+    },
+    jobName: {
+      type: String,
+      required: true,
+    },
+    jobId: {
+      type: String,
+      required: true,
+    },
+    idempotencyKey: {
+      type: String,
+      required: true,
+    },
+    payload: {
+      type: mongoose.Schema.Types.Mixed,
+      required: true,
+    },
+    requestId: {
+      type: String,
+      default: null,
+    },
+    attemptsMade: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    errorMessage: {
+      type: String,
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ['PENDING', 'REPLAYED'],
+      default: 'PENDING',
+      index: true,
+    },
+    replayedAt: {
+      type: Date,
+      default: null,
+    },
+    replayedByUserId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
+    failedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { timestamps: true }
+);
+
+deadLetterRecordSchema.index({ orgId: 1, failedAt: -1 });
+
+export const DeadLetterRecord = mongoose.model('DeadLetterRecord', deadLetterRecordSchema);

@@ -1,3 +1,4 @@
+// @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
@@ -5,7 +6,14 @@ import { auditService } from '../audit/service.js';
 import { supplierRepository } from '../suppliers/repository.js';
 import { productRepository } from './repository.js';
 
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').CreateProductInput} CreateProductInput */
+/** @typedef {import('../../types/requests.js').UpdateProductInput} UpdateProductInput */
+/** @typedef {import('../../types/requests.js').ListProductsQuery} ListProductsQuery */
+
 export const productService = {
+  /** @param {ListProductsQuery & { orgId: IdLike }} params */
   async list({ orgId, page, limit, search, category }) {
     const { items, total } = await productRepository.findPaginated({
       orgId,
@@ -17,6 +25,7 @@ export const productService = {
     return { items, meta: buildPaginationMeta({ page, limit, total }) };
   },
 
+  /** @param {{ orgId: IdLike, id: string }} params */
   async getById({ orgId, id }) {
     const product = await productRepository.findByIdAndOrg(id, orgId);
     if (!product) {
@@ -25,6 +34,15 @@ export const productService = {
     return product;
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateProductInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async create({ orgId, actorUserId, actorRole, data, requestId }) {
     return withTransaction(async (session) => {
       if (data.preferredSupplierId) {
@@ -56,6 +74,16 @@ export const productService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   data: UpdateProductInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async update({ orgId, actorUserId, actorRole, id, data, requestId }) {
     return withTransaction(async (session) => {
       if (data.preferredSupplierId) {
@@ -90,6 +118,15 @@ export const productService = {
     });
   },
 
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   id: string,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
   async remove({ orgId, actorUserId, actorRole, id, requestId }) {
     return withTransaction(async (session) => {
       const deleted = await productRepository.deleteByIdAndOrg(id, orgId, session);

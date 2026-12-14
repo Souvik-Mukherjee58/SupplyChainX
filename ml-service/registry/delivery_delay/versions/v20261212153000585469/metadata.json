@@ -1,0 +1,327 @@
+{
+  "algorithm": "xgboost_calibrated",
+  "baseline_psi": {
+    "carrier_reliability": {
+      "edges": [
+        -Infinity,
+        0.75724,
+        0.79398,
+        0.81498,
+        0.839,
+        0.85685,
+        0.88,
+        0.8959600000000001,
+        0.9216,
+        0.9627300000000001,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.09924242424242424,
+        0.10075757575757575,
+        0.09924242424242424,
+        0.10075757575757575,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "distance_km": {
+      "edges": [
+        -Infinity,
+        354.0,
+        628.6,
+        899.7,
+        1166.8000000000002,
+        1472.0,
+        1692.4000000000005,
+        1961.5000000000005,
+        2246.4,
+        2505.1000000000004,
+        Infinity
+      ],
+      "probs": [
+        0.09924242424242424,
+        0.10075757575757575,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "is_peak_season": {
+      "edges": [
+        -Infinity,
+        0.0,
+        Infinity
+      ],
+      "probs": [
+        0.0,
+        1.0
+      ]
+    },
+    "lead_time_days": {
+      "edges": [
+        -Infinity,
+        4.0,
+        6.0,
+        7.0,
+        10.0,
+        11.0,
+        13.0,
+        16.0,
+        18.0,
+        20.0,
+        Infinity
+      ],
+      "probs": [
+        0.08712121212121213,
+        0.11136363636363636,
+        0.06060606060606061,
+        0.14015151515151514,
+        0.05757575757575758,
+        0.10227272727272728,
+        0.13106060606060607,
+        0.10833333333333334,
+        0.09242424242424242,
+        0.10909090909090909
+      ]
+    },
+    "order_qty": {
+      "edges": [
+        -Infinity,
+        234.0,
+        484.6000000000001,
+        710.7,
+        963.2,
+        1200.0,
+        1475.6000000000008,
+        1730.2000000000003,
+        1965.2,
+        2214.500000000001,
+        Infinity
+      ],
+      "probs": [
+        0.09924242424242424,
+        0.10075757575757575,
+        0.1,
+        0.1,
+        0.09924242424242424,
+        0.10075757575757575,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "order_value_paise": {
+      "edges": [
+        -Infinity,
+        879668.7000000001,
+        1991694.4000000001,
+        3253742.3000000003,
+        4903211.600000001,
+        7050951.0,
+        9189410.000000011,
+        12152489.3,
+        17155242.400000002,
+        22254832.600000013,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "supplier_on_time_rate": {
+      "edges": [
+        -Infinity,
+        0.71182,
+        0.7569,
+        0.79085,
+        0.8152,
+        0.83555,
+        0.86034,
+        0.8961600000000001,
+        0.92856,
+        0.9811,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.09924242424242424,
+        0.10075757575757575,
+        0.09924242424242424,
+        0.10075757575757575,
+        0.1,
+        0.1,
+        0.1,
+        0.09924242424242424,
+        0.10075757575757575
+      ]
+    },
+    "weather_risk_score": {
+      "edges": [
+        -Infinity,
+        0.08642,
+        0.13036,
+        0.17164000000000001,
+        0.21342,
+        0.26015,
+        0.2997,
+        0.34157000000000015,
+        0.41864000000000007,
+        0.5002300000000002,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.09848484848484848,
+        0.10151515151515152,
+        0.1,
+        0.1,
+        0.1
+      ]
+    }
+  },
+  "calibration_bins": [
+    {
+      "empirical_positive_rate": 0.1931,
+      "mean_predicted": 0.0955
+    },
+    {
+      "empirical_positive_rate": 0.2153,
+      "mean_predicted": 0.1643
+    },
+    {
+      "empirical_positive_rate": 0.3819,
+      "mean_predicted": 0.2639
+    },
+    {
+      "empirical_positive_rate": 0.5347,
+      "mean_predicted": 0.4301
+    },
+    {
+      "empirical_positive_rate": 0.8759,
+      "mean_predicted": 0.6749
+    }
+  ],
+  "created_at": "2026-12-12T15:30:00.609923+00:00",
+  "dataset_label": "synthetic",
+  "decision": {
+    "is_baseline": false,
+    "reason": "xgboost_calibrated beat logistic_regression by +0.0222 ROC-AUC (Brier 0.1957 vs 0.2047)",
+    "selected_algorithm": "xgboost_calibrated"
+  },
+  "is_baseline": false,
+  "is_synthetic": true,
+  "metrics": {
+    "logistic_regression": {
+      "brier_score": 0.2047,
+      "f1": 0.6632,
+      "operating_threshold": 0.2,
+      "pr_auc": 0.7559,
+      "precision": 0.5685,
+      "recall": 0.7956,
+      "roc_auc": 0.7626
+    },
+    "xgboost_calibrated": {
+      "brier_score": 0.1957,
+      "f1": 0.6876,
+      "operating_threshold": 0.2,
+      "pr_auc": 0.7788,
+      "precision": 0.5884,
+      "recall": 0.827,
+      "roc_auc": 0.7848
+    }
+  },
+  "model_name": "delivery_delay",
+  "operating_threshold": 0.2,
+  "pr_curve": [
+    {
+      "precision": 0.4404,
+      "recall": 1.0,
+      "threshold": 0.0335
+    },
+    {
+      "precision": 0.4766,
+      "recall": 0.9277,
+      "threshold": 0.1102
+    },
+    {
+      "precision": 0.5349,
+      "recall": 0.8679,
+      "threshold": 0.1543
+    },
+    {
+      "precision": 0.6053,
+      "recall": 0.7862,
+      "threshold": 0.2233
+    },
+    {
+      "precision": 0.6903,
+      "recall": 0.673,
+      "threshold": 0.3043
+    },
+    {
+      "precision": 0.8261,
+      "recall": 0.5377,
+      "threshold": 0.4367
+    },
+    {
+      "precision": 0.9038,
+      "recall": 0.2956,
+      "threshold": 0.5962
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.0031,
+      "threshold": 0.8966
+    }
+  ],
+  "seed": 42,
+  "selected_metrics": {
+    "brier_score": 0.1957,
+    "f1": 0.6876,
+    "operating_threshold": 0.2,
+    "pr_auc": 0.7788,
+    "precision": 0.5884,
+    "recall": 0.827,
+    "roc_auc": 0.7848
+  },
+  "sha256": "311b847802d7e30a2b2edb8c3c108decb5325c507245d5935e4bc766fbb6cde8",
+  "split_summary": {
+    "cost_ratio_missed_vs_false_alarm": 5.0,
+    "positive_rate_test": 0.4404,
+    "test_min_date": "2024-09-14",
+    "test_rows": 722,
+    "train_max_date": "2024-07-17",
+    "train_rows": 1320,
+    "val_cost_per_shipment": {
+      "logistic_regression": 0.581,
+      "xgboost_calibrated": 0.3939
+    },
+    "val_max_date": "2024-09-13",
+    "val_min_date": "2024-07-18",
+    "val_rows": 358
+  },
+  "version": "v20261212153000585469"
+}

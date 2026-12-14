@@ -2,6 +2,10 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
+import { Notification } from '../../src/modules/notifications/model.js';
+import { AnomalyAlert } from '../../src/modules/anomalies/model.js';
+import { DeadLetterRecord } from '../../src/queues/models.js';
+import { StockMovement } from '../../src/modules/inventory/model.js';
 
 const ISOLATION_CASES = [
   {
@@ -126,6 +130,70 @@ const ISOLATION_CASES = [
     url: (ids) => `/api/v1/rbac/users/${ids.pmUserIdA}/role`,
     body: () => ({ role: 'analyst' }),
   },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/shipments/:id',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}`,
+  },
+  {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/shipments/:id',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}`,
+    body: () => ({ version: 1, origin: 'Hijack' }),
+  },
+  {
+    method: 'delete',
+    methodUpper: 'DELETE',
+    path: '/api/v1/shipments/:id',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}`,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/dlq/:id',
+    url: (ids) => `/api/v1/dlq/${ids.dlqId}`,
+  },
+  {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/dlq/:id/replay',
+    url: (ids) => `/api/v1/dlq/${ids.dlqId}/replay`,
+  },
+  {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/shipments/:id/track',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}/track`,
+    body: () => ({ action: 'advance' }),
+  },
+  {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/shipments/:id/predict-delay',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}/predict-delay`,
+    body: () => ({ weatherRiskScore: 0.4 }),
+  },
+  {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/notifications/:id/read',
+    url: (ids) => `/api/v1/notifications/${ids.notifId}/read`,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/anomalies/:id',
+    url: (ids) => `/api/v1/anomalies/${ids.anomalyId}`,
+  },
+  {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/anomalies/:id/acknowledge',
+    url: (ids) => `/api/v1/anomalies/${ids.anomalyId}/acknowledge`,
+    body: () => ({ notes: 'Hijack ack' }),
+  },
 ];
 
 describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
@@ -221,12 +289,62 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
         expectedDeliveryDate: new Date(Date.now() + 86400000).toISOString(),
       });
 
+    const shpA = await request(app)
+      .post('/api/v1/shipments')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ purchaseOrderId: poA.body.data._id, carrierCode: 'SIM-EXPRESS' });
+
+    const notifDoc = await Notification.create({
+      orgId: regA.body.data.user.orgId,
+      type: 'system',
+      title: 'Alpha Private Alert',
+      message: 'Confidential org alert',
+    });
+
+    const fakeMove = await StockMovement.create({
+      orgId: regA.body.data.user.orgId,
+      type: 'receipt',
+      productId: prodA.body.data._id,
+      warehouseId: whA.body.data._id,
+      quantityDelta: 50,
+      unitCostPaise: 1000,
+      totalCostPaise: 50000,
+      balanceAfter: 50,
+      actorUserId: regA.body.data.user.id,
+    });
+
+    const anomDoc = await AnomalyAlert.create({
+      orgId: regA.body.data.user.orgId,
+      movementId: fakeMove._id,
+      productId: prodA.body.data._id,
+      warehouseId: whA.body.data._id,
+      anomalyScore: 0.4,
+      severity: 'warning',
+      algorithm: 'robust_zscore',
+      modelVersion: 'v1',
+    });
+
+    const dlqDoc = await DeadLetterRecord.create({
+      orgId: regA.body.data.user.orgId,
+      queueName: 'supplychainx-workflows',
+      jobName: 'test.echo',
+      jobId: 'dlq-iso-1',
+      idempotencyKey: `iso-${Date.now()}`,
+      payload: { orgId: regA.body.data.user.orgId },
+      attemptsMade: 3,
+      errorMessage: 'Transient error',
+    });
+
     ids = {
       whId: whA.body.data._id,
       supId: supA.body.data._id,
       prodId: prodA.body.data._id,
       reqId: reqA.body.data._id,
       poId: poA.body.data._id,
+      shipmentId: shpA.body.data._id,
+      notifId: notifDoc._id.toString(),
+      anomalyId: anomDoc._id.toString(),
+      dlqId: dlqDoc._id.toString(),
       pmUserIdA: acceptA.body.data.user.id,
     };
   });

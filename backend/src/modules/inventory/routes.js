@@ -1,7 +1,9 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
+import { idempotencyKeyMiddleware } from '../../middleware/idempotencyKey.js';
 import { requirePermission } from '../../middleware/requirePermission.js';
 import {
   createMovementSchema,
@@ -10,6 +12,9 @@ import {
 } from './schema.js';
 import { inventoryController } from './controller.js';
 
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+
+/** @param {AppConfig} config */
 export function createInventoryRouter(config) {
   const router = Router();
   router.use(authenticate(config));
@@ -29,6 +34,7 @@ export function createInventoryRouter(config) {
   router.post(
     '/movements',
     requirePermission('inventory', 'move'),
+    idempotencyKeyMiddleware(),
     validate({ body: createMovementSchema }),
     asyncHandler(inventoryController.createMovement)
   );

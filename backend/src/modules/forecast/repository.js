@@ -1,26 +1,35 @@
+// @ts-check
 import mongoose from 'mongoose';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { ForecastModels } from './model.js';
+
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
 
 const { StockMovement, Product } = ForecastModels;
 
 export const forecastRepository = {
+  /**
+   * @param {IdLike} productId
+   * @param {IdLike} orgId
+   */
   async findProductByIdAndOrg(productId, orgId) {
-    return Product.findOne({ _id: productId, orgId }).lean();
+    return Product.findOne(scopedByIdFilter(productId, orgId)).lean();
   },
 
+  /**
+   * @param {{ orgId: IdLike, productId: IdLike, warehouseId?: IdLike | undefined, days?: number }} params
+   * @returns {Promise<Array<{ date: string, quantity: number }>>}
+   */
   async findDailyIssueHistory({ orgId, productId, warehouseId, days = 90 }) {
     const cutoff = new Date();
     cutoff.setUTCDate(cutoff.getUTCDate() - days);
 
-    const match = {
-      orgId: new mongoose.Types.ObjectId(orgId),
-      productId: new mongoose.Types.ObjectId(productId),
+    const match = scopedOrgFilter(new mongoose.Types.ObjectId(String(orgId)), {
+      productId: new mongoose.Types.ObjectId(String(productId)),
       type: 'issue',
       createdAt: { $gte: cutoff },
-    };
-    if (warehouseId) {
-      match.warehouseId = new mongoose.Types.ObjectId(warehouseId);
-    }
+      ...(warehouseId ? { warehouseId: new mongoose.Types.ObjectId(String(warehouseId)) } : {}),
+    });
 
     const rows = await StockMovement.aggregate([
       { $match: match },

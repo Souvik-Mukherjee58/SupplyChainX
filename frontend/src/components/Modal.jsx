@@ -1,9 +1,18 @@
+// @ts-check
 import { useEffect } from 'react';
 
+/**
+ * @param {{
+ *   open: boolean,
+ *   title: string,
+ *   onClose: () => void,
+ *   children: import('react').ReactNode
+ * }} props
+ */
 export function Modal({ open, title, onClose, children }) {
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => {
+    const onKey = (/** @type {KeyboardEvent} */ e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);

@@ -1,122 +1,175 @@
-import { sendSuccess } from '../../utils/envelope.js';
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { invalidateDashboardCache } from '../dashboard/cache.js';
+import {
+  convertToPoSchema,
+  createRequisitionSchema,
+  listPurchaseOrdersQuerySchema,
+  listRequisitionsQuerySchema,
+  receiveGoodsSchema,
+  rejectRequisitionSchema,
+  versionedActionSchema,
+} from './schema.js';
 import { procurementService } from './service.js';
 
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
 export const procurementController = {
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async listRequisitions(req, res) {
+    const query = getValidated(req, 'query', listRequisitionsQuerySchema);
     const result = await procurementService.listRequisitions({
-      orgId: req.user.orgId,
-      ...req.validated.query,
+      orgId: req.user?.orgId ?? '',
+      ...query,
     });
     return sendSuccess(res, result.items, result.meta);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async getRequisition(req, res) {
     const doc = await procurementService.getRequisition({
-      orgId: req.user.orgId,
-      id: req.validated.params.id,
+      orgId: req.user?.orgId ?? '',
+      id: String(req.params.id ?? ''),
     });
     return sendSuccess(res, doc);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async createRequisition(req, res) {
+    const body = getValidated(req, 'body', createRequisitionSchema);
     const created = await procurementService.createRequisition({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      data: req.validated.body,
-      requestId: req.id,
+      ...getActorContext(req),
+      data: body,
     });
     return sendSuccess(res, created, {}, 201);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async submitRequisition(req, res) {
+    const body = getValidated(req, 'body', versionedActionSchema);
     const updated = await procurementService.submitRequisition({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      version: req.validated.body.version,
-      requestId: req.id,
+      ...getActorContext(req),
+      id: String(req.params.id ?? ''),
+      version: body.version,
     });
     return sendSuccess(res, updated);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async approveRequisition(req, res) {
+    const body = getValidated(req, 'body', versionedActionSchema);
     const updated = await procurementService.approveRequisition({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      version: req.validated.body.version,
-      requestId: req.id,
+      ...getActorContext(req),
+      id: String(req.params.id ?? ''),
+      version: body.version,
     });
     return sendSuccess(res, updated);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async rejectRequisition(req, res) {
+    const body = getValidated(req, 'body', rejectRequisitionSchema);
     const updated = await procurementService.rejectRequisition({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      version: req.validated.body.version,
-      reason: req.validated.body.reason,
-      requestId: req.id,
+      ...getActorContext(req),
+      id: String(req.params.id ?? ''),
+      version: body.version,
+      reason: body.reason,
     });
     return sendSuccess(res, updated);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async convertToPo(req, res) {
+    const body = getValidated(req, 'body', convertToPoSchema);
+    const actor = getActorContext(req);
     const po = await procurementService.convertToPo({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      version: req.validated.body.version,
-      supplierId: req.validated.body.supplierId,
-      expectedDeliveryDate: req.validated.body.expectedDeliveryDate,
-      requestId: req.id,
+      ...actor,
+      id: String(req.params.id ?? ''),
+      version: body.version,
+      supplierId: body.supplierId,
+      expectedDeliveryDate: body.expectedDeliveryDate,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, po, {}, 201);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async listPurchaseOrders(req, res) {
+    const query = getValidated(req, 'query', listPurchaseOrdersQuerySchema);
     const result = await procurementService.listPurchaseOrders({
-      orgId: req.user.orgId,
-      ...req.validated.query,
+      orgId: req.user?.orgId ?? '',
+      ...query,
     });
     return sendSuccess(res, result.items, result.meta);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async getPurchaseOrder(req, res) {
     const po = await procurementService.getPurchaseOrder({
-      orgId: req.user.orgId,
-      id: req.validated.params.id,
+      orgId: req.user?.orgId ?? '',
+      id: String(req.params.id ?? ''),
     });
     return sendSuccess(res, po);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async receiveGoods(req, res) {
+    const body = getValidated(req, 'body', receiveGoodsSchema);
+    const actor = getActorContext(req);
     const result = await procurementService.receiveGoods({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      data: req.validated.body,
-      requestId: req.id,
+      ...actor,
+      id: String(req.params.id ?? ''),
+      data: body,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result, {}, 201);
   },
 
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
   async closePurchaseOrder(req, res) {
+    const body = getValidated(req, 'body', versionedActionSchema);
+    const actor = getActorContext(req);
     const updated = await procurementService.closePurchaseOrder({
-      orgId: req.user.orgId,
-      actorUserId: req.user.userId,
-      actorRole: req.user.role,
-      id: req.validated.params.id,
-      version: req.validated.body.version,
-      requestId: req.id,
+      ...actor,
+      id: String(req.params.id ?? ''),
+      version: body.version,
     });
+    await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, updated);
   },
 };

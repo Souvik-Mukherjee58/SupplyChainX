@@ -1,5 +1,15 @@
+// @ts-check
 import crypto from 'node:crypto';
 
+/** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+
+/**
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ * @param {ExpressNextFunction} next
+ */
 export function requestIdMiddleware(req, res, next) {
   const incoming = req.headers['x-request-id'];
   const id =

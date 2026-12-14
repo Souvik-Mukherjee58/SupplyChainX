@@ -1,0 +1,157 @@
+// @ts-check
+import { AnomalyAlert, PredictionLog } from './model.js';
+import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
+
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+
+export const anomalyRepository = {
+  /**
+   * @param {Record<string, unknown>} doc
+   * @param {MongoSession | null} [session]
+   */
+  async createAlert(doc, session = null) {
+    const [created] = await AnomalyAlert.create([doc], session ? { session } : undefined);
+    if (!created) throw new Error('Failed to create anomaly alert');
+    return created.toObject();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, movementId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findAlertByMovement({ orgId, movementId }, session = null) {
+    return AnomalyAlert.findOne(
+      scopedOrgFilter(orgId, { movementId }),
+      null,
+      session ? { session } : {}
+    ).lean();
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {MongoSession | null} [session]
+   */
+  async findAlertByIdAndOrg(id, orgId, session = null) {
+    return AnomalyAlert.findOne(
+      scopedByIdFilter(id, orgId),
+      null,
+      session ? { session } : {}
+    ).lean();
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   */
+  async findAlertByIdPopulated(id, orgId) {
+    return AnomalyAlert.findOne(scopedByIdFilter(id, orgId))
+      .populate('productId', 'sku name unit')
+      .populate('warehouseId', 'code name')
+      .populate('movementId', 'type quantityDelta balanceAfter createdAt')
+      .lean();
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   page: number,
+   *   limit: number,
+   *   status?: string | undefined,
+   *   severity?: string | undefined,
+   *   productId?: string | undefined,
+   *   warehouseId?: string | undefined
+   * }} params
+   */
+  async findAlertsPaginated({ orgId, page, limit, status, severity, productId, warehouseId }) {
+    /** @type {Record<string, unknown>} */
+    const filter = { orgId };
+    if (status) filter.status = status;
+    if (severity) filter.severity = severity;
+    if (productId) filter.productId = productId;
+    if (warehouseId) filter.warehouseId = warehouseId;
+
+    const skip = (page - 1) * limit;
+    const [items, total] = await Promise.all([
+      AnomalyAlert.find(filter)
+        .populate('productId', 'sku name unit')
+        .populate('warehouseId', 'code name')
+        .populate('movementId', 'type quantityDelta balanceAfter createdAt')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      AnomalyAlert.countDocuments(filter),
+    ]);
+    return { items, total };
+  },
+
+  /**
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {{ userId: IdLike, notes?: string | undefined }} updates
+   * @param {MongoSession | null} [session]
+   */
+  async acknowledgeByIdAndOrg(id, orgId, { userId, notes }, session = null) {
+    return AnomalyAlert.findOneAndUpdate(
+      { _id: id, orgId },
+      {
+        $set: {
+          status: 'ACKNOWLEDGED',
+          acknowledgedBy: userId,
+          acknowledgedAt: new Date(),
+          ...(notes ? { notes } : {}),
+        },
+      },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    ).lean();
+  },
+
+  /**
+   * @param {Record<string, unknown>} doc
+   * @param {MongoSession | null} [session]
+   */
+  async createPredictionLog(doc, session = null) {
+    const [created] = await PredictionLog.create([doc], session ? { session } : undefined);
+    if (!created) throw new Error('Failed to create prediction log');
+    return created.toObject();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string }} params
+   */
+  async findLatestPredictionLog({ orgId, modelName, entityType, entityId }) {
+    return PredictionLog.findOne(scopedOrgFilter(orgId, { modelName, entityType, entityId }))
+      .sort({ createdAt: -1 })
+      .lean();
+  },
+
+  /**
+   * @param {{ orgId: IdLike, entityId: string, delayed: boolean, evaluatedAt?: Date }} params
+   * @param {MongoSession | null} [session]
+   */
+  async markDelayPredictionOutcomes(
+    { orgId, entityId, delayed, evaluatedAt = new Date() },
+    session = null
+  ) {
+    return PredictionLog.updateMany(
+      scopedOrgFilter(orgId, { modelName: 'delivery_delay', entityType: 'shipment', entityId }),
+      { $set: { actualOutcome: { delayed }, evaluatedAt } },
+      session ? { session } : undefined
+    );
+  },
+
+  /**
+   * @param {{ orgId: IdLike, page: number, limit: number, modelName?: string | undefined }} params
+   */
+  async findPredictionsPaginated({ orgId, page, limit, modelName }) {
+    const filter = scopedOrgFilter(orgId, modelName ? { modelName } : {});
+    const skip = (page - 1) * limit;
+    const [items, total] = await Promise.all([
+      PredictionLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      PredictionLog.countDocuments(filter),
+    ]);
+    return { items, total };
+  },
+};

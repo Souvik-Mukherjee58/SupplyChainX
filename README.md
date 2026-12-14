@@ -60,18 +60,67 @@ Services:
 
 ## Scripts
 
-- `npm run lint` — ESLint across backend and frontend (`--max-warnings=0`)
+- `npm run lint` — ESLint across backend and frontend (`--max-warnings=0`, complexity `<= 10`, `max-lines` & `jsx-a11y`)
 - `npm run format:check` — Prettier formatting check
-- `npm --prefix backend test` — Backend unit & integration tests (Vitest + Supertest + `mongodb-memory-server`)
-- `npm --prefix backend run test:coverage` — Backend test coverage report
-- `npm --prefix frontend test` — Frontend unit/component tests (Vitest + Testing Library + MSW)
-- `npm --prefix frontend run test:e2e` — Playwright end-to-end tests
-- `ml-service/.venv/Scripts/pytest ml-service/tests` — ML service tests
+- `npm run typecheck` — Strict `tsc --noEmit` `// @ts-check` across backend, shared, and frontend
+- `npm run layer-check` — `dependency-cruiser` backend layering boundary check
+- `npm run circular-check` — `madge --circular` cycle check across backend and frontend
+- `npm --prefix backend run test:unit` & `test:mutation` — Fast unit/property tests & Stryker mutation suite
+- `npm --prefix backend test` & `test:coverage` — Backend Vitest + Supertest suite (`>= 94%` lines)
+- `npm --prefix frontend test` & `test:e2e` — Frontend Vitest suite + Playwright E2E with Axe
+- `ml-service/.venv/Scripts/ruff check app scripts` & `mypy app` — ML linting (`C901 <= 10`) & strict typing
+- `ml-service/.venv/Scripts/pytest ml-service/tests` — ML pytest & Hypothesis suite
 
 ## Architecture & Decisions
 
+- [Contributing & Quality Gates](CONTRIBUTING.md)
 - [Architecture Overview](docs/architecture.md)
+- [Quality Baseline](docs/quality/baseline.md) & [Type Escapes](docs/quality/type-escapes.md)
+- [Operations Runbook](docs/runbook.md)
 - [ADR-001: Modular Monolith](docs/adr/001-modular-monolith.md)
 - [ADR-002: Multi-Tenancy & Org Scoping](docs/adr/002-multi-tenancy.md)
 - [ADR-003: Integer Money (Paise) & Quantities](docs/adr/003-money-and-quantities.md)
 - [ADR-004: SHA-256 Verified Model Registry](docs/adr/004-model-registry.md)
+- [ADR-005: Transactional Outbox & BullMQ Queues](docs/adr/005-outbox-and-queues.md)
+- [ADR-006: Realtime Notifications (Socket.IO)](docs/adr/006-realtime-notifications.md)
+- [ADR-007: HTTP Idempotency Keys](docs/adr/007-idempotency-keys.md)
+- [ADR-008: ML Delivery Delay Risk Model](docs/adr/008-ml-delivery-delay.md)
+- [ADR-009: ML Inventory Anomaly Model](docs/adr/009-ml-inventory-anomaly.md)
+- [ADR-010: Performance Optimization](docs/adr/010-performance-optimization.md)
+- [ADR-011: Layering & Dependency-Cruiser](docs/adr/011-layering-and-depcruise.md)
+- [ADR-012: Unified Error Model & Boundary](docs/adr/012-error-model-and-boundary.md)
+- [ADR-013: Strict checkJs Typing Policy](docs/adr/013-typing-policy.md)
+- [ADR-014: Frontend Data Layer & Boundaries](docs/adr/014-frontend-data-layer.md)
+- [ADR-015: ML Typing, Ruff C901 & /v1 API](docs/adr/015-ml-typing-and-versioning.md)
+- [ADR-016: k6 Smoke Warm-Up & Latency Budget](docs/adr/016-k6-smoke-latency-budget.md)
+- [Quality Before/After Audit](docs/quality/after.md)
+
+## How It Works: Automated Low-Stock Reorder (Workflow A)
+
+When an outbound inventory movement drops stock at or below a product's `reorderPoint`, the transactional outbox, BullMQ worker, Classic ML forecast service, and Socket.IO realtime layer coordinate effectively-once creation of a human-reviewed `DRAFT` requisition:
+
+```mermaid
+sequenceDiagram
+    actor User as Inventory Manager
+    participant API as Express API
+    participant Mongo as MongoDB Replica Set
+    participant Queue as Redis + BullMQ
+    participant Worker as SupplyChainX Worker
+    participant ML as FastAPI ML Service
+
+    User->>API: POST /api/v1/inventory/movements (issue)
+    API->>Mongo: Begin Transaction
+    API->>Mongo: Update InventoryBalance & create StockMovement
+    API->>Mongo: Insert OutboxEvent (inventory.low_stock)
+    API->>Mongo: Commit Transaction (atomic outbox)
+    API-->>User: 201 Created
+    Worker->>Mongo: Poll PENDING OutboxEvents
+    Worker->>Queue: Enqueue job with eventKey
+    Queue->>Worker: Deliver inventory.low_stock job
+    Worker->>ML: POST /forecast (SKU history + leadTimeDays)
+    ML-->>Worker: Forecasted demand + bounds
+    Worker->>Mongo: Begin Tx (ProcessedJob idempotencyKey + DRAFT Requisition + Notification)
+    Worker->>Mongo: Commit Tx (never auto-approved)
+    Worker->>Queue: Publish notification to Redis Pub/Sub
+    API-->>User: Socket.IO notification:created (org room)
+```

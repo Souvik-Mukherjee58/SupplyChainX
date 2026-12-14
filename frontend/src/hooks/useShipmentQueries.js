@@ -1,0 +1,91 @@
+// @ts-check
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '../api/client.js';
+
+/** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
+/** @typedef {import('../types/operations.js').DelayPredictionDto} DelayPredictionDto */
+/** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
+/** @typedef {import('../types/operations.js').ShipmentDto} ShipmentDto */
+
+/**
+ * @param {number} page
+ * @param {boolean} loadPoOptions
+ */
+export function useShipmentQueries(page, loadPoOptions) {
+  const shipmentsQuery = useQuery({
+    queryKey: ['shipments', page],
+    queryFn: ({ signal }) => {
+      /** @type {Promise<ApiEnvelope<ShipmentDto[]>>} */
+      const req = apiRequest(`/shipments?page=${page}&limit=10`, { signal });
+      return req;
+    },
+  });
+  const posQuery = useQuery({
+    queryKey: ['purchase-orders-for-shipment'],
+    queryFn: ({ signal }) => {
+      /** @type {Promise<ApiEnvelope<PurchaseOrderDto[]>>} */
+      const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', { signal });
+      return req;
+    },
+    enabled: loadPoOptions,
+  });
+  return { shipmentsQuery, posQuery };
+}
+
+/**
+ * @param {{
+ *   onCreateSuccess?: () => void,
+ *   onPredicted?: (prediction: DelayPredictionDto) => void,
+ *   onError?: (err: Error) => void
+ * }} handlers
+ */
+export function useShipmentMutations(handlers) {
+  const queryClient = useQueryClient();
+
+  const createMut = useMutation({
+    mutationFn: (/** @type {Record<string, unknown>} */ body) =>
+      apiRequest('/shipments', {
+        method: 'POST',
+        body,
+        headers: { 'Idempotency-Key': `ui-shp-${crypto.randomUUID()}` },
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['shipments'] });
+      handlers.onCreateSuccess?.();
+    },
+    onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+  });
+
+  const trackMut = useMutation({
+    mutationFn: (/** @type {{ id: string, action: string, delayHours?: number }} */ args) =>
+      apiRequest(`/shipments/${args.id}/track`, {
+        method: 'POST',
+        body: { action: args.action, ...(args.delayHours ? { delayHours: args.delayHours } : {}) },
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['shipments'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['analytics'] });
+    },
+    onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+  });
+
+  const predictMut = useMutation({
+    mutationFn: (/** @type {string} */ id) => {
+      /** @type {Promise<ApiEnvelope<DelayPredictionDto>>} */
+      const req = apiRequest(`/shipments/${id}/predict-delay`, {
+        method: 'POST',
+        body: { weatherRiskScore: 0.45 },
+      });
+      return req;
+    },
+    onSuccess: (res) => {
+      handlers.onPredicted?.(res.data);
+      queryClient.invalidateQueries({ queryKey: ['shipments'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    },
+    onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+  });
+
+  return { createMut, trackMut, predictMut };
+}

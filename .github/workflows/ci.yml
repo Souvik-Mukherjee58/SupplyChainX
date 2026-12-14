@@ -2,12 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main, 'build/**']
+    branches: [main, 'build/**', 'src/**']
   pull_request:
-    branches: [main, 'build/**']
+    branches: [main, 'build/**', 'src/**']
 
 jobs:
-  lint-and-audit:
+  lint-typecheck-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,32 @@ jobs:
       - run: npm --prefix frontend ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run layer-check
+      - run: npm run circular-check
+      - name: Enforce max 300 lines on production source files
+        run: |
+          node -e "
+            const fs = require('fs'), path = require('path');
+            function walk(d) {
+              let out = [];
+              for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                const p = path.join(d, e.name);
+                if (e.isDirectory() && !['node_modules', '.venv', 'dist', 'registry', 'coverage', '.git'].includes(e.name)) out.push(...walk(p));
+                else if (/\.(js|jsx|py)$/.test(e.name)) out.push(p);
+              }
+              return out;
+            }
+            const over = [];
+            for (const dir of ['backend/src', 'frontend/src', 'ml-service/app', 'ml-service/scripts']) {
+              for (const f of walk(dir)) {
+                const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/).length;
+                if (lines > 300) over.push({ f, lines });
+              }
+            }
+            if (over.length) { console.error('Files exceeding 300 lines:', over); process.exit(1); }
+            console.log('All source files <= 300 lines');
+          "
       - run: npm audit --audit-level=high
       - run: npm --prefix backend audit --audit-level=high
       - run: npm --prefix frontend audit --audit-level=high
@@ -35,6 +61,29 @@ jobs:
       - run: npm --prefix backend ci
       - run: npm --prefix backend run test:coverage
 
+  backend-redis-integration:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.4.1-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm --prefix backend ci
+      - run: npm --prefix backend run test:redis
+        env:
+          REDIS_URL: redis://localhost:6379
+
   frontend-tests:
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +93,7 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm --prefix frontend ci
-      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run test:coverage
       - run: npm --prefix frontend run build
 
   ml-tests:
@@ -56,14 +105,18 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
           cache-dependency-path: ml-service/requirements.txt
-      - run: pip install -r ml-service/requirements.txt
-      - run: pytest tests -v
+      - run: pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
+      - run: ruff check app scripts
+        working-directory: ml-service
+      - run: mypy app
+        working-directory: ml-service
+      - run: pytest tests --cov=app --cov-fail-under=85 -v
         working-directory: ml-service
       - run: pip-audit -r ml-service/requirements.txt
 
-  e2e:
+  backend-mutation:
     runs-on: ubuntu-latest
-    needs: [lint-and-audit]
+    needs: [lint-typecheck-audit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -71,9 +124,61 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm --prefix backend ci
+      - run: npm --prefix backend run test:mutation
+
+  ml-mutation:
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: |
+            ml-service/requirements.txt
+            ml-service/requirements-dev.txt
+      - run: pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
+      - name: Run ML mutmut suite and enforce >= 80% mutation score
+        working-directory: ml-service
+        run: |
+          mutmut run || true
+          python - << 'EOF'
+          import collections, subprocess, sys
+          res = subprocess.run(["mutmut", "results", "--all", "true"], capture_output=True, text=True, check=False)
+          counts = collections.Counter()
+          for line in res.stdout.splitlines():
+              if ": " in line:
+                  counts[line.split(": ", 1)[1].strip()] += 1
+          killed = counts.get("killed", 0)
+          total = sum(counts.values())
+          score = (killed / total * 100.0) if total else 0.0
+          print(f"ML mutmut summary: {dict(counts)} | killed={killed}/{total} ({score:.2f}%)")
+          if score < 80.0:
+              sys.exit(1)
+          EOF
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: ml-service/requirements.txt
+      - run: pip install -r ml-service/requirements.txt
+      - run: npm --prefix backend ci
       - run: npm --prefix frontend ci
       - run: npx --prefix frontend playwright install --with-deps chromium
       - run: npm --prefix frontend run test:e2e
+        env:
+          ML_PYTHON: python3
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -84,27 +189,97 @@ jobs:
 
   docker-build:
     runs-on: ubuntu-latest
-    needs: [lint-and-audit, backend-tests, frontend-tests, ml-tests]
+    needs:
+      [lint-typecheck-audit, backend-tests, backend-redis-integration, frontend-tests, ml-tests]
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
 
   compose-smoke:
     runs-on: ubuntu-latest
-    needs: [lint-and-audit, backend-tests, frontend-tests, ml-tests]
+    needs:
+      [lint-typecheck-audit, backend-tests, backend-redis-integration, frontend-tests, ml-tests]
     steps:
       - uses: actions/checkout@v4
-      - name: Start full stack with Docker Compose
+      - name: Start full stack (mongo replSet, redis, ml, api, worker, web)
         run: docker compose up -d --build --wait
-      - name: Verify /health and /ready through nginx
+      - name: Verify /health, /ready, worker status, and outbox -> BullMQ worker round trip
         run: |
           curl -fsS http://localhost:5173/health
           echo ""
           curl -fsS http://localhost:5173/ready
           echo ""
+          docker compose ps --status running worker | grep -q worker
+          node -e "
+            async function run() {
+              const base = 'http://localhost:5173/api/v1';
+              const reg = await fetch(base + '/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orgName: 'SmokeOrg', name: 'Smoke', email: 'smoke-' + Date.now() + '@test.dev', password: 'StrongPassword123!' }),
+              });
+              const rj = await reg.json();
+              if (!reg.ok) throw new Error('Register failed: ' + JSON.stringify(rj));
+              const h = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + rj.data.accessToken };
+              const wh = await (await fetch(base + '/warehouses', { method: 'POST', headers: h, body: JSON.stringify({ code: 'W1', name: 'WH', location: { city: 'Pune', country: 'IN' }, capacityUnits: 500 }) })).json();
+              const prod = await (await fetch(base + '/products', { method: 'POST', headers: h, body: JSON.stringify({ sku: 'SMK-1', name: 'Bolt', category: 'parts', unitCostPaise: 500, reorderPoint: 10, safetyStock: 5 }) })).json();
+              await fetch(base + '/inventory/movements', { method: 'POST', headers: h, body: JSON.stringify({ type: 'receipt', productId: prod.data._id, warehouseId: wh.data._id, quantity: 20 }) });
+              await fetch(base + '/inventory/movements', { method: 'POST', headers: h, body: JSON.stringify({ type: 'issue', productId: prod.data._id, warehouseId: wh.data._id, quantity: 15 }) });
+              for (let i = 0; i < 20; i++) {
+                await new Promise((r) => setTimeout(r, 1000));
+                const reqs = await (await fetch(base + '/procurement/requisitions', { headers: h })).json();
+                if (reqs.data?.some((r) => r.source === 'auto_reorder' && r.status === 'DRAFT')) {
+                  console.log('Worker round trip succeeded: DRAFT auto_reorder requisition created');
+                  return;
+                }
+              }
+              throw new Error('Timed out waiting for worker auto_reorder requisition');
+            }
+            run().catch((e) => { console.error(e); process.exit(1); });
+          "
       - name: Dump compose logs on failure
         if: failure()
         run: docker compose logs
       - name: Tear down compose stack
         if: always()
         run: docker compose down -v
+
+  concurrency-10x:
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm --prefix backend ci
+      - name: Run B4 concurrency tests 10 consecutive iterations
+        run: |
+          for i in $(seq 1 10); do
+            echo "=== Concurrency iteration $i/10 ==="
+            npm --prefix backend run test:concurrency
+          done
+
+  k6-smoke:
+    runs-on: ubuntu-latest
+    needs:
+      [lint-typecheck-audit, backend-tests, backend-redis-integration, frontend-tests, ml-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Compose stack with benchmark rate limits
+        env:
+          AUTH_RATE_LIMIT_MAX: '50000'
+          API_RATE_LIMIT_IP: '100000'
+          API_RATE_LIMIT_USER: '100000'
+        run: docker compose up -d --build --wait
+      - name: Seed realistic synthetic org
+        run: docker compose exec -T api node scripts/seedLoadOrg.js >/dev/null
+      - name: Run k6 smoke suite (strict p95 on main push; error-rate + p99 budget on PR/feature runners)
+        run: |
+          NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+          SMOKE_MODE="${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'strict' || 'pr' }}"
+          docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
+      - name: Tear down compose stack
+        if: always()
+        run: docker compose down -v --remove-orphans

@@ -1,3 +1,4 @@
+// @ts-check
 import mongoose from 'mongoose';
 
 const lineItemSchema = new mongoose.Schema(
@@ -92,6 +93,13 @@ const requisitionSchema = new mongoose.Schema(
 );
 
 requisitionSchema.index({ orgId: 1, reqNumber: 1 }, { unique: true });
+requisitionSchema.index(
+  { orgId: 1, sourceEventKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { sourceEventKey: { $type: 'string' } },
+  }
+);
 
 const poItemSchema = new mongoose.Schema(
   {
@@ -179,6 +187,10 @@ const purchaseOrderSchema = new mongoose.Schema(
 );
 
 purchaseOrderSchema.index({ orgId: 1, poNumber: 1 }, { unique: true });
+purchaseOrderSchema.index({ orgId: 1, createdAt: -1 });
+purchaseOrderSchema.index({ orgId: 1, supplierId: 1, createdAt: -1 });
+purchaseOrderSchema.index({ orgId: 1, warehouseId: 1, createdAt: -1 });
+purchaseOrderSchema.index({ orgId: 1, 'items.productId': 1, createdAt: -1 });
 
 const goodsReceiptItemSchema = new mongoose.Schema(
   {

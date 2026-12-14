@@ -1,3 +1,4 @@
+// @ts-check
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -6,8 +7,21 @@ import { createLogger } from './config/logger.js';
 import { checkDbReady } from './config/db.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { createRequestLogger } from './middleware/requestLogger.js';
+import { createRedisRateLimiter } from './middleware/redisRateLimit.js';
 import { createErrorHandler } from './middleware/errorHandler.js';
-import { AppError, sendSuccess } from './utils/envelope.js';
+import {
+  ForbiddenError,
+  NotFoundError,
+  ServiceUnavailableError,
+  sendSuccess,
+} from './utils/envelope.js';
+import { queueRepository } from './queues/repository.js';
+import {
+  httpMetricsMiddleware,
+  isInternalMetricsRequest,
+  metricsRegistry,
+  refreshInfraMetrics,
+} from './observability/metrics.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import { createRbacRouter } from './modules/rbac/routes.js';
 import { createAuditRouter } from './modules/audit/routes.js';
@@ -18,43 +32,106 @@ import { createInventoryRouter } from './modules/inventory/routes.js';
 import { createProcurementRouter } from './modules/procurement/routes.js';
 import { createDashboardRouter } from './modules/dashboard/routes.js';
 import { createForecastRouter } from './modules/forecast/routes.js';
+import { createNotificationsRouter } from './modules/notifications/routes.js';
+import { createShipmentsRouter } from './modules/shipments/routes.js';
+import { createAnomaliesRouter } from './modules/anomalies/routes.js';
+import { createAnalyticsRouter } from './modules/analytics/routes.js';
+import { createDlqRouter } from './modules/dlq/routes.js';
 
-export function createApp({
-  config,
-  checkReady = checkDbReady,
-  logger: providedLogger,
-  authRateLimitMax = 10,
-  fetchImpl,
-} = {}) {
-  const logger = providedLogger || createLogger(config.LOG_LEVEL);
-  const app = express();
+/** @typedef {import('./types/common.js').AppConfig} AppConfig */
+/** @typedef {import('./types/common.js').FetchFn} FetchFn */
+/** @typedef {import('./types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
+/** @typedef {import('./types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('./types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('./types/common.js').ExpressNextFunction} ExpressNextFunction */
 
+/**
+ * @typedef {object} CreateAppOptions
+ * @property {AppConfig} config
+ * @property {() => Promise<Record<string, unknown>>} [checkReady]
+ * @property {LoggerLike} [logger]
+ * @property {RedisClientLike | null} [redisClient]
+ * @property {FetchFn} [fetchImpl]
+ * @property {((events: unknown[], ctx: { io: unknown }) => Promise<unknown>) | null} [onOutboxEvents]
+ * @property {number} [authRateLimitMax]
+ * @property {number} [apiRateLimitPerIp]
+ * @property {number} [apiRateLimitPerUser]
+ * @property {number} [apiRateLimitWindowSeconds]
+ */
+
+/**
+ * @param {AppConfig} config
+ * @param {Partial<CreateAppOptions>} overrides
+ */
+function resolveRateLimits(config, overrides) {
+  return {
+    authRateLimitMax: overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10,
+    apiRateLimitPerIp: overrides.apiRateLimitPerIp ?? config.API_RATE_LIMIT_IP ?? 600,
+    apiRateLimitPerUser: overrides.apiRateLimitPerUser ?? config.API_RATE_LIMIT_USER ?? 300,
+    apiRateLimitWindowSeconds: overrides.apiRateLimitWindowSeconds ?? 60,
+  };
+}
+
+/**
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, logger: LoggerLike }} params
+ */
+function registerCoreMiddleware(app, { config, logger }) {
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.use(
-    cors({
-      origin: config.CORS_ORIGIN,
-      credentials: true,
-    })
-  );
+  app.use(cors({ origin: config.CORS_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use(requestIdMiddleware);
+  app.use(httpMetricsMiddleware);
   app.use(createRequestLogger(logger));
+}
 
-  app.get('/health', (_req, res) => {
-    return sendSuccess(res, { status: 'ok' });
-  });
-
-  app.get('/ready', async (_req, res, next) => {
-    try {
-      const checks = await checkReady();
-      return sendSuccess(res, { status: 'ready', checks });
-    } catch {
-      return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Service dependencies are not ready'));
+/**
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>> }} params
+ */
+function registerInfraRoutes(app, { config, checkReady }) {
+  app.get(
+    '/metrics',
+    async (
+      /** @type {AuthenticatedRequest} */ req,
+      /** @type {ExpressResponse} */ res,
+      /** @type {ExpressNextFunction} */ next
+    ) => {
+      if (!isInternalMetricsRequest(req, config)) {
+        return next(new ForbiddenError('Internal only'));
+      }
+      await refreshInfraMetrics({
+        getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
+        workflowsQueue: app.locals.workflowsQueue || null,
+      });
+      res.set('Content-Type', metricsRegistry.contentType);
+      return res.end(await metricsRegistry.metrics());
     }
-  });
+  );
+  app.get('/health', (_req, /** @type {ExpressResponse} */ res) =>
+    sendSuccess(res, { status: 'ok' })
+  );
+  app.get(
+    '/ready',
+    async (_req, /** @type {ExpressResponse} */ res, /** @type {ExpressNextFunction} */ next) => {
+      try {
+        const checks = await checkReady();
+        return sendSuccess(res, { status: 'ready', checks });
+      } catch {
+        return next(new ServiceUnavailableError('Service dependencies are not ready'));
+      }
+    }
+  );
+}
 
+/**
+ * @param {import('express').Express} app
+ * @param {{ config: AppConfig, fetchImpl: FetchFn | undefined, authRateLimitMax: number }} params
+ */
+function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax }) {
   app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
   app.use('/api/v1/rbac', createRbacRouter(config));
   app.use('/api/v1/audit', createAuditRouter(config));
@@ -65,12 +142,46 @@ export function createApp({
   app.use('/api/v1/procurement', createProcurementRouter(config));
   app.use('/api/v1/dashboard', createDashboardRouter(config));
   app.use('/api/v1/forecast', createForecastRouter(config, { fetchImpl }));
+  app.use('/api/v1/notifications', createNotificationsRouter(config));
+  app.use('/api/v1/shipments', createShipmentsRouter(config, { fetchImpl }));
+  app.use('/api/v1/anomalies', createAnomaliesRouter(config));
+  app.use('/api/v1/analytics', createAnalyticsRouter(config));
+  app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl }));
+}
 
-  app.use((_req, _res, next) => {
-    next(new AppError(404, 'NOT_FOUND', 'Route not found'));
+/**
+ * @param {CreateAppOptions} options
+ * @returns {import('express').Express}
+ */
+export function createApp(options) {
+  const {
+    config,
+    checkReady = checkDbReady,
+    logger: providedLogger,
+    redisClient = null,
+    fetchImpl,
+    onOutboxEvents = null,
+  } = options;
+  const limits = resolveRateLimits(config, options);
+  const logger = providedLogger || createLogger(config.LOG_LEVEL);
+  const app = express();
+  app.locals.onOutboxEvents = onOutboxEvents;
+  app.locals.redisClient = redisClient;
+
+  const rateLimiter = createRedisRateLimiter({
+    redisClient,
+    prefix: 'api_rl',
+    windowSeconds: limits.apiRateLimitWindowSeconds,
+    maxPerIp: limits.apiRateLimitPerIp,
+    maxPerUser: limits.apiRateLimitPerUser,
   });
+  app.locals.userRateLimiter = rateLimiter;
 
+  registerCoreMiddleware(app, { config, logger });
+  registerInfraRoutes(app, { config, checkReady });
+  app.use('/api/v1', rateLimiter);
+  registerApiRoutes(app, { config, fetchImpl, authRateLimitMax: limits.authRateLimitMax });
+  app.use((_req, _res, next) => next(new NotFoundError('Route not found')));
   app.use(createErrorHandler(logger));
-
   return app;
 }

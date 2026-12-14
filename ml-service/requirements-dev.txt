@@ -1,0 +1,6 @@
+mutmut==3.10.0
+mypy==2.4.1
+pandas-stubs==3.1.2.261202
+ruff==0.17.7
+types-requests==2.33.0.20261030
+

@@ -1,4 +1,8 @@
+// @ts-check
 import mongoose from 'mongoose';
+import { MOVEMENT_TYPES } from './schema.js';
+
+export { MOVEMENT_TYPES };
 
 const inventoryBalanceSchema = new mongoose.Schema(
   {
@@ -42,8 +46,7 @@ const inventoryBalanceSchema = new mongoose.Schema(
 );
 
 inventoryBalanceSchema.index({ orgId: 1, productId: 1, warehouseId: 1 }, { unique: true });
-
-export const MOVEMENT_TYPES = ['receipt', 'issue', 'transfer', 'adjustment'];
+inventoryBalanceSchema.index({ orgId: 1, updatedAt: -1 });
 
 const stockMovementSchema = new mongoose.Schema(
   {
@@ -120,6 +123,7 @@ const stockMovementSchema = new mongoose.Schema(
 stockMovementSchema.index({ orgId: 1, createdAt: -1 });
 stockMovementSchema.index({ orgId: 1, productId: 1, createdAt: -1 });
 stockMovementSchema.index({ orgId: 1, warehouseId: 1, createdAt: -1 });
+stockMovementSchema.index({ orgId: 1, warehouseId: 1, productId: 1, createdAt: -1 });
 
 export const InventoryBalance = mongoose.model('InventoryBalance', inventoryBalanceSchema);
 export const StockMovement = mongoose.model('StockMovement', stockMovementSchema);

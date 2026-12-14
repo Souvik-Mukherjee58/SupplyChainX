@@ -1,0 +1,112 @@
+# Render Blueprint for SupplyChainX AI (API, Worker, ML, Web)
+# Note: Managed MongoDB Atlas (replica set) & Managed Redis (e.g. Upstash / Render Key Value)
+# must be provisioned by the operator and supplied via sync: false env vars (NEEDS-USER).
+
+services:
+  - type: pserv
+    name: supplychainx-ml
+    runtime: docker
+    dockerfilePath: ./ml-service/Dockerfile
+    dockerContext: ./ml-service
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ML_REGISTRY_DIR
+        value: /app/registry
+      - key: ML_LOG_LEVEL
+        value: INFO
+      - key: ML_INTERNAL_TOKEN
+        sync: false # NEEDS-USER: generate 32+ char shared token matching API & worker
+      - key: METRICS_TOKEN
+        sync: false # NEEDS-USER: internal Prometheus scrape secret
+
+  - type: web
+    name: supplychainx-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: LOG_LEVEL
+        value: info
+      - key: MONGO_URI
+        sync: false # NEEDS-USER: MongoDB Atlas SRV replica set URI
+      - key: REDIS_URL
+        sync: false # NEEDS-USER: Managed Redis / Valkey TLS URL
+      - key: JWT_ACCESS_SECRET
+        sync: false # NEEDS-USER: 32+ char random secret
+      - key: JWT_REFRESH_SECRET
+        sync: false # NEEDS-USER: 32+ char distinct random secret
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL_DAYS
+        value: 7
+      - key: CORS_ORIGIN
+        sync: false # NEEDS-USER: public HTTPS origin of supplychainx-web
+      - key: ML_SERVICE_URL
+        fromService:
+          type: pserv
+          name: supplychainx-ml
+          property: hostport
+      - key: ML_INTERNAL_TOKEN
+        sync: false # NEEDS-USER: must match supplychainx-ml ML_INTERNAL_TOKEN
+      - key: METRICS_TOKEN
+        sync: false # NEEDS-USER: internal Prometheus scrape secret
+      - key: ML_TIMEOUT_MS
+        value: 5000
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+
+  - type: worker
+    name: supplychainx-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: node src/worker.js
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: MONGO_URI
+        sync: false # NEEDS-USER: same MongoDB Atlas URI
+      - key: REDIS_URL
+        sync: false # NEEDS-USER: same Managed Redis URL
+      - key: JWT_ACCESS_SECRET
+        sync: false # NEEDS-USER: same JWT secret
+      - key: JWT_REFRESH_SECRET
+        sync: false # NEEDS-USER: same JWT refresh secret
+      - key: CORS_ORIGIN
+        sync: false # NEEDS-USER: public web URL
+      - key: ML_SERVICE_URL
+        fromService:
+          type: pserv
+          name: supplychainx-ml
+          property: hostport
+      - key: ML_INTERNAL_TOKEN
+        sync: false # NEEDS-USER: must match supplychainx-ml
+      - key: ML_TIMEOUT_MS
+        value: 5000
+
+  - type: web
+    name: supplychainx-web
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: starter
+    healthCheckPath: /
+    dockerBuildFilter:
+      paths:
+        - frontend/**
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: VITE_API_URL
+        sync: false # NEEDS-USER: public URL of supplychainx-api + /api/v1
+

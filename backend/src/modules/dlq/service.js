@@ -1,0 +1,161 @@
+// @ts-check
+import { AppError } from '../../utils/envelope.js';
+import { withTransaction } from '../../utils/transactions.js';
+import { buildPaginationMeta } from '../../utils/pagination.js';
+import { queueRepository } from '../../queues/repository.js';
+import { auditService } from '../audit/service.js';
+import { processAnomalyCheck } from '../../workflows/anomalyWorkflow.js';
+import {
+  toAnomalyCheckEventPayload,
+  toLowStockEventPayload,
+} from '../../workflows/eventPayloads.js';
+import { processLowStockReorder } from '../../workflows/reorderWorkflow.js';
+import { dlqRepository } from './repository.js';
+
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
+/** @typedef {import('../../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/requests.js').ListDlqQuery} ListDlqQuery */
+
+/**
+ * @param {{
+ *   record: { jobName: string, idempotencyKey: string, payload?: unknown },
+ *   orgId: IdLike,
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn,
+ *   session: MongoSession
+ * }} params
+ * @returns {Promise<Record<string, unknown>>}
+ */
+async function executeDlqReplayJob({ record, orgId, config, fetchImpl, session }) {
+  const rawRecord =
+    typeof record.payload === 'object' && record.payload !== null ? record.payload : {};
+  const nestedPayload = 'payload' in rawRecord ? rawRecord.payload : rawRecord;
+  /** @type {Record<string, unknown>} */
+  let replayOutcome = { replayedJobName: record.jobName };
+  if (record.jobName === 'inventory.low_stock') {
+    replayOutcome = await processLowStockReorder({
+      payload: toLowStockEventPayload(nestedPayload),
+      eventKey: record.idempotencyKey,
+      config,
+      fetchImpl,
+      session,
+    });
+  } else if (record.jobName === 'inventory.anomaly_check') {
+    replayOutcome = await processAnomalyCheck({
+      payload: toAnomalyCheckEventPayload(nestedPayload),
+      config,
+      fetchImpl,
+      session,
+    });
+  }
+
+  if ('outboxEventId' in rawRecord && rawRecord.outboxEventId) {
+    await queueRepository.markOutboxCompleted(
+      { id: String(rawRecord.outboxEventId), orgId, clearError: true },
+      session
+    );
+  }
+  return replayOutcome;
+}
+
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   id: string,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   requestId?: string | null | undefined,
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn
+ * }} params
+ */
+async function replayDlqRecordInTx({
+  orgId,
+  id,
+  actorUserId,
+  actorRole,
+  requestId,
+  config,
+  fetchImpl,
+}) {
+  return withTransaction(async (session) => {
+    const record = await dlqRepository.findByIdAndOrg(id, orgId, session);
+    if (!record) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+    if (record.status === 'REPLAYED') {
+      throw new AppError(409, 'ALREADY_REPLAYED', 'Dead-letter job has already been replayed');
+    }
+
+    await queueRepository.deleteProcessedJobByKey(record.idempotencyKey, session);
+    const replayOutcome = await executeDlqReplayJob({
+      record,
+      orgId,
+      config,
+      fetchImpl,
+      session,
+    });
+    const updated = await dlqRepository.markReplayed({ id, orgId, actorUserId }, session);
+    if (!updated) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+
+    await auditService.record(
+      {
+        orgId,
+        actorUserId,
+        actorRole,
+        action: 'dlq.replay',
+        resource: 'dlq',
+        resourceId: updated._id,
+        details: {
+          jobName: record.jobName,
+          jobId: record.jobId,
+          idempotencyKey: record.idempotencyKey,
+        },
+        requestId,
+      },
+      session
+    );
+    return { record: updated, outcome: replayOutcome };
+  });
+}
+
+/**
+ * @param {AppConfig} config
+ * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
+ */
+export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) {
+  return {
+    /** @param {ListDlqQuery & { orgId: IdLike }} params */
+    async list({ orgId, page, limit, status, queueName }) {
+      const { items, total } = await dlqRepository.findPaginated({
+        orgId,
+        page,
+        limit,
+        status,
+        queueName,
+      });
+      return { items, meta: buildPaginationMeta({ page, limit, total }) };
+    },
+
+    /** @param {{ orgId: IdLike, id: string }} params */
+    async getById({ orgId, id }) {
+      const record = await dlqRepository.findByIdAndOrg(id, orgId);
+      if (!record) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+      return record;
+    },
+
+    /** @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: UserRole, requestId?: string | null | undefined }} params */
+    async replay({ orgId, id, actorUserId, actorRole, requestId }) {
+      return replayDlqRecordInTx({
+        orgId,
+        id,
+        actorUserId,
+        actorRole,
+        requestId,
+        config,
+        fetchImpl,
+      });
+    },
+  };
+}

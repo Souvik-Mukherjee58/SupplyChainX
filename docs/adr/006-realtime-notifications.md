@@ -1,0 +1,20 @@
+# ADR-006: Tenant-Scoped Realtime Notifications via Socket.IO & Redis Pub/Sub
+
+## Status
+
+Accepted
+
+## Context
+
+Asynchronous worker alerts (Workflow A low-stock drafts, Workflow B shipment delay risk, Workflow C inventory anomalies) originate in either the API or separate worker container and must reach only authenticated browser clients belonging to that `orgId`, without dropping events across temporary disconnects.
+
+## Decision
+
+1. **Persisted Source of Truth (`Notification`)**: Persist all notifications inside MongoDB with indexed `{ orgId, isRead, createdAt }`, exposing REST endpoints (`GET /api/v1/notifications`, `PATCH /:id/read`, `POST /read-all`) for initial hydration and reconnect catch-up.
+2. **JWT Handshake & Org Rooms**: Socket.IO middleware (`backend/src/realtime/socket.js`) verifies the access JWT on connection, derives `orgId` strictly from the verified claims (ignoring any client-supplied room/org query), and joins `org:${orgId}`.
+3. **Reconnect Catch-Up (`notifications:sync`)**: Clients may pass `since` timestamp in auth or emit `notifications:sync` to fetch missed persisted notifications after reconnects.
+4. **Redis Pub/Sub Bridge**: The standalone worker process (`backend/src/worker.js`) publishes org notification events over Redis channel `supplychainx:notifications`; the API Socket.IO server subscribes and emits strictly to `io.to('org:' + orgId)`.
+
+## Consequences
+
+- Strict tenant isolation on real-time broadcasts and zero lost notifications on client network drops.

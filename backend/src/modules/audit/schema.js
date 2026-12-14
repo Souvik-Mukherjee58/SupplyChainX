@@ -1,3 +1,4 @@
+// @ts-check
 import { z } from 'zod';
 import { paginationQuerySchema } from '../../utils/pagination.js';
 

@@ -1,0 +1,25 @@
+/** @type {import('@stryker-mutator/api/core').PartialStrykerOptions} */
+export default {
+  packageManager: 'npm',
+  testRunner: 'vitest',
+  vitest: {
+    configFile: 'vitest.unit.config.js',
+  },
+  mutate: [
+    'src/utils/money.js',
+    'src/utils/pagination.js',
+    'src/modules/procurement/schema.js',
+    'src/modules/inventory/movementMath.js',
+  ],
+  reporters: ['clear-text', 'progress', 'json'],
+  jsonReporter: {
+    fileName: 'reports/mutation/mutation.json',
+  },
+  coverageAnalysis: 'perTest',
+  thresholds: {
+    high: 85,
+    low: 80,
+    break: 80,
+  },
+  concurrency: 2,
+};

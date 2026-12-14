@@ -1,5 +1,10 @@
+// @ts-check
 import mongoose from 'mongoose';
 
+/**
+ * @param {string} uri
+ * @returns {Promise<import('mongoose').Connection>}
+ */
 export async function connectDb(uri) {
   await mongoose.connect(uri);
   return mongoose.connection;

@@ -1,0 +1,149 @@
+// @ts-check
+import { AppError } from '../../utils/envelope.js';
+import { withTransaction } from '../../utils/transactions.js';
+import { buildPaginationMeta } from '../../utils/pagination.js';
+import { emitToOrg } from '../../realtime/socket.js';
+import { auditService } from '../audit/service.js';
+import { executePredictDeliveryDelay } from './delayPredictor.js';
+import { shipmentRepository } from './repository.js';
+import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
+
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/events.js').SocketServerLike} SocketServerLike */
+/** @typedef {import('../../types/requests.js').CreateShipmentInput} CreateShipmentInput */
+/** @typedef {import('../../types/requests.js').ListShipmentsQuery} ListShipmentsQuery */
+/** @typedef {import('../../types/requests.js').TrackShipmentInput} TrackShipmentInput */
+/** @typedef {import('../../types/requests.js').UpdateShipmentInput} UpdateShipmentInput */
+
+export const shipmentService = {
+  /** @param {ListShipmentsQuery & { orgId: IdLike }} params */
+  async list({ orgId, page, limit, status, delayed, purchaseOrderId, supplierId }) {
+    const { items, total } = await shipmentRepository.findPaginated({
+      orgId,
+      page,
+      limit,
+      status,
+      delayed,
+      purchaseOrderId,
+      supplierId,
+    });
+    return { items, meta: buildPaginationMeta({ page, limit, total }) };
+  },
+
+  /** @param {{ orgId: IdLike, id: string }} params */
+  async getById({ orgId, id }) {
+    const doc = await shipmentRepository.findByIdPopulated(id, orgId);
+    if (!doc) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
+    return doc;
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: CreateShipmentInput,
+   *   requestId?: string | null | undefined,
+   *   io?: SocketServerLike | null | undefined
+   * }} params
+   */
+  async create({ orgId, actorUserId, actorRole, data, requestId, io = null }) {
+    const { shipment, notification } = await withTransaction((session) =>
+      createShipmentInSession({ orgId, actorUserId, actorRole, data, requestId }, session)
+    );
+    if (io && notification) emitToOrg(io, orgId, 'notification:created', notification);
+    return shipment;
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: UpdateShipmentInput,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
+  async update({ orgId, id, actorUserId, actorRole, data, requestId }) {
+    return withTransaction(async (session) => {
+      const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
+      if (!current) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
+      const { version, ...updates } = data;
+      const updated = await shipmentRepository.updateByIdAndOrg(
+        { id, orgId, updates, version },
+        session
+      );
+      if (!updated) throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
+      await auditService.record(
+        {
+          orgId,
+          actorUserId,
+          actorRole,
+          action: 'shipment.update',
+          resource: 'shipments',
+          resourceId: updated._id,
+          details: updates,
+          requestId,
+        },
+        session
+      );
+      return updated;
+    });
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   requestId?: string | null | undefined
+   * }} params
+   */
+  async remove({ orgId, id, actorUserId, actorRole, requestId }) {
+    return withTransaction(async (session) => {
+      const deleted = await shipmentRepository.deleteByIdAndOrg(id, orgId, session);
+      if (!deleted) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
+      await auditService.record(
+        {
+          orgId,
+          actorUserId,
+          actorRole,
+          action: 'shipment.delete',
+          resource: 'shipments',
+          resourceId: deleted._id,
+          details: { shipmentNumber: deleted.shipmentNumber },
+          requestId,
+        },
+        session
+      );
+      return { deleted: true, id: deleted._id.toString() };
+    });
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   id: string,
+   *   actorUserId: IdLike,
+   *   actorRole: UserRole,
+   *   data: TrackShipmentInput,
+   *   requestId?: string | null | undefined,
+   *   io?: SocketServerLike | null | undefined
+   * }} params
+   */
+  async syncTracking({ orgId, id, actorUserId, actorRole, data, requestId, io = null }) {
+    const { nextDoc, notification } = await withTransaction((session) =>
+      syncTrackingInSession({ orgId, id, actorUserId, actorRole, data, requestId }, session)
+    );
+    if (io && notification) emitToOrg(io, orgId, 'notification:created', notification);
+    return nextDoc;
+  },
+
+  /** @param {Parameters<typeof executePredictDeliveryDelay>[0]} params */
+  async predictDeliveryDelay(params) {
+    return executePredictDeliveryDelay(params);
+  },
+};

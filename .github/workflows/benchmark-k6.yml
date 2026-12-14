@@ -1,0 +1,82 @@
+name: K6 Benchmark & Profiling
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Benchmark phase label (before or after)'
+        required: true
+        default: 'before'
+      run_stress:
+        description: 'Whether to run load & stress profiles in addition to smoke'
+        required: true
+        default: 'true'
+
+jobs:
+  k6-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Capture machine & commit metadata
+        run: |
+          echo "PHASE=${{ inputs.mode || 'benchmark' }}"
+          echo "COMMIT=$(git rev-parse HEAD)"
+          uname -a
+          nproc
+          lscpu | grep -E "Model name|CPU\(s\):" || true
+          free -h
+
+      - name: Start compose stack with benchmark rate-limit overrides
+        env:
+          AUTH_RATE_LIMIT_MAX: '50000'
+          API_RATE_LIMIT_IP: '100000'
+          API_RATE_LIMIT_USER: '100000'
+        run: |
+          docker compose up -d --build --wait
+          docker compose ps
+
+      - name: Seed realistic synthetic org (5 warehouses, 2000 SKUs, 200k movements)
+        run: |
+          docker compose exec -T api node scripts/seedLoadOrg.js
+
+      - name: Run Mongo explain & Node CPU profile on seeded dataset
+        run: |
+          docker compose exec -T api mkdir -p /tmp/prof
+          docker compose exec -T api node --cpu-prof --cpu-prof-dir=/tmp/prof scripts/profileSlowest.js
+          docker compose exec -T api node -e "
+            const fs = require('fs');
+            const files = fs.readdirSync('/tmp/prof').filter(f => f.endsWith('.cpuprofile'));
+            if (!files.length) process.exit(0);
+            const prof = JSON.parse(fs.readFileSync('/tmp/prof/' + files[0], 'utf8'));
+            const counts = new Map();
+            for (const n of prof.nodes) {
+              const cf = n.callFrame || {};
+              const fn = (cf.functionName || '(anon)') + ' @ ' + (cf.url || '');
+              counts.set(fn, (counts.get(fn) || 0) + (n.hitCount || 0));
+            }
+            const top = [...counts.entries()].filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]).slice(0, 12);
+            console.log('TOP CPU PROFILE SAMPLES:', JSON.stringify(top, null, 2));
+          "
+
+      - name: Run k6 smoke, load, and stress profiles
+        run: |
+          NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+          echo "Docker network: $NET"
+          echo "=== K6 SMOKE (loadtests/smoke.js) ==="
+          docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/smoke.js || true
+          if [ "${{ inputs.run_stress || 'true' }}" = "true" ]; then
+            echo "=== K6 LOAD (loadtests/load.js) ==="
+            docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/load.js || true
+            echo "=== K6 STRESS (loadtests/stress.js) ==="
+            docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/stress.js || true
+          fi
+
+      - name: Capture API Prometheus metrics after benchmark
+        run: |
+          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then(r=>r.text()).then(t=>console.log(t.split('\n').filter(l=>l.startsWith('supplychainx_http_request')||l.startsWith('supplychainx_ml_')).slice(0,80).join('\n')))"
+
+      - name: Teardown compose
+        if: always()
+        run: docker compose down -v --remove-orphans

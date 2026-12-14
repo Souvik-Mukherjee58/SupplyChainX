@@ -1,12 +1,14 @@
+// @ts-check
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 
-const envSchema = z.object({
+export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
+  REDIS_URL: z.string().min(1).default('redis://localhost:6379'),
   JWT_ACCESS_SECRET: z.string().min(16, 'JWT_ACCESS_SECRET must be at least 16 characters'),
   JWT_REFRESH_SECRET: z.string().min(16, 'JWT_REFRESH_SECRET must be at least 16 characters'),
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
@@ -14,6 +16,12 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
   ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
+  ML_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
+  METRICS_TOKEN: z.string().optional().default(''),
+  AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
+  API_RATE_LIMIT_IP: z.coerce.number().int().positive().default(600),
+  API_RATE_LIMIT_USER: z.coerce.number().int().positive().default(300),
+  UPLOAD_DIR: z.string().min(1).default('./uploads'),
 });
 
 export function loadEnvFileIfPresent() {
@@ -33,4 +41,9 @@ export function loadConfig(rawEnv = process.env) {
     throw new Error(`Invalid environment configuration: ${issues}`);
   }
   return parsed.data;
+}
+
+export function loadRuntimeConfig() {
+  loadEnvFileIfPresent();
+  return loadConfig(process.env);
 }

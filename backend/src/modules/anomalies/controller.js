@@ -1,0 +1,69 @@
+// @ts-check
+import { getValidated } from '../../middleware/validate.js';
+import { getRequestId, sendSuccess } from '../../utils/envelope.js';
+import {
+  acknowledgeAnomalySchema,
+  listAnomaliesQuerySchema,
+  listPredictionsQuerySchema,
+} from './schema.js';
+import { anomalyService } from './service.js';
+
+/** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
+/** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
+export const anomalyController = {
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async list(req, res) {
+    const query = getValidated(req, 'query', listAnomaliesQuerySchema);
+    const result = await anomalyService.listAlerts({
+      orgId: req.user?.orgId ?? '',
+      ...query,
+    });
+    return sendSuccess(res, result.items, result.meta);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async getById(req, res) {
+    const doc = await anomalyService.getAlertById({
+      orgId: req.user?.orgId ?? '',
+      id: String(req.params.id ?? ''),
+    });
+    return sendSuccess(res, doc);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async acknowledge(req, res) {
+    const body = getValidated(req, 'body', acknowledgeAnomalySchema);
+    const updated = await anomalyService.acknowledgeAlert({
+      orgId: req.user?.orgId ?? '',
+      id: String(req.params.id ?? ''),
+      actorUserId: req.user?.userId ?? '',
+      actorRole: req.user?.role ?? 'analyst',
+      notes: body.notes,
+      requestId: getRequestId(req),
+    });
+    return sendSuccess(res, updated);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async listPredictions(req, res) {
+    const query = getValidated(req, 'query', listPredictionsQuerySchema);
+    const result = await anomalyService.listPredictionLogs({
+      orgId: req.user?.orgId ?? '',
+      ...query,
+    });
+    return sendSuccess(res, result.items, result.meta);
+  },
+};

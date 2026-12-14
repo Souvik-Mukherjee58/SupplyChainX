@@ -1,7 +1,9 @@
+// @ts-check
 import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
+import { idempotencyKeyMiddleware } from '../../middleware/idempotencyKey.js';
 import { requirePermission } from '../../middleware/requirePermission.js';
 import {
   convertToPoSchema,
@@ -15,10 +17,10 @@ import {
 } from './schema.js';
 import { procurementController } from './controller.js';
 
-export function createProcurementRouter(config) {
-  const router = Router();
-  router.use(authenticate(config));
+/** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 
+/** @param {import('express').Router} router */
+function registerRequisitionRoutes(router) {
   router.get(
     '/requisitions',
     requirePermission('requisitions', 'read'),
@@ -34,6 +36,7 @@ export function createProcurementRouter(config) {
   router.post(
     '/requisitions',
     requirePermission('requisitions', 'create'),
+    idempotencyKeyMiddleware(),
     validate({ body: createRequisitionSchema }),
     asyncHandler(procurementController.createRequisition)
   );
@@ -58,10 +61,14 @@ export function createProcurementRouter(config) {
   router.post(
     '/requisitions/:id/convert-to-po',
     requirePermission('purchase_orders', 'create'),
+    idempotencyKeyMiddleware(),
     validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
     asyncHandler(procurementController.convertToPo)
   );
+}
 
+/** @param {import('express').Router} router */
+function registerPurchaseOrderRoutes(router) {
   router.get(
     '/purchase-orders',
     requirePermission('purchase_orders', 'read'),
@@ -77,6 +84,7 @@ export function createProcurementRouter(config) {
   router.post(
     '/purchase-orders/:id/receive',
     requirePermission('purchase_orders', 'receive'),
+    idempotencyKeyMiddleware(),
     validate({ params: procurementIdParamSchema, body: receiveGoodsSchema }),
     asyncHandler(procurementController.receiveGoods)
   );
@@ -86,6 +94,13 @@ export function createProcurementRouter(config) {
     validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
     asyncHandler(procurementController.closePurchaseOrder)
   );
+}
 
+/** @param {AppConfig} config */
+export function createProcurementRouter(config) {
+  const router = Router();
+  router.use(authenticate(config));
+  registerRequisitionRoutes(router);
+  registerPurchaseOrderRoutes(router);
   return router;
 }

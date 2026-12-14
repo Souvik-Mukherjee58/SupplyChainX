@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { server } from './setup.js';
 import { App } from '../src/App.jsx';
 import { setAccessToken } from '../src/api/client.js';
+import { server } from './setup.js';
 
 const API = 'http://localhost:4000/api/v1';
 
@@ -86,7 +86,7 @@ describe('SupplyChainX Frontend Core (1.10)', () => {
     expect(screen.getByRole('link', { name: /^Demand Forecast$/i })).toBeInTheDocument();
 
     // Theme toggle works
-    const themeBtn = screen.getByRole('button', { name: /Switch to dark theme/i });
+    const themeBtn = screen.getByRole('button', { name: /Dark Mode/i });
     await user.click(themeBtn);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });

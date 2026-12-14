@@ -1,5 +1,10 @@
+"""Retail transaction cleaning and schema validation utilities."""
+
 from typing import Any
+
 import pandas as pd
+
+from app.exceptions import DataValidationError
 
 REQUIRED_COLUMNS = {"Invoice", "StockCode", "Description", "Quantity", "InvoiceDate", "Price"}
 BULK_ORDER_CAP = 500
@@ -10,10 +15,10 @@ def validate_retail_dataframe(
     cap_bulk_orders: bool = True,
     bulk_order_cap: int = BULK_ORDER_CAP,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Validate raw retail transactions, filter cancellations/nulls/non-positives, and flag/cap bulk outliers."""
+    """Validate retail rows, drop cancellations/nulls/non-positives, and flag bulk orders."""
     missing = REQUIRED_COLUMNS - set(df.columns)
     if missing:
-        raise ValueError(f"Missing required columns: {sorted(missing)}")
+        raise DataValidationError.missing_columns(sorted(missing))
 
     initial_rows = len(df)
     work = df.copy()
@@ -52,7 +57,7 @@ def validate_retail_dataframe(
 
     work = work.sort_values("InvoiceDate").reset_index(drop=True)
 
-    report = {
+    report: dict[str, Any] = {
         "initial_rows": initial_rows,
         "cleaned_rows": len(work),
         "dropped_cancellations": dropped_cancellations,

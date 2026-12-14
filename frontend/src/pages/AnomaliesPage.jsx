@@ -1,0 +1,141 @@
+// @ts-check
+import { useState } from 'react';
+import { DataTable } from '../components/DataTable.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
+import { StatusBadge } from '../components/StatusBadge.jsx';
+import { useAuth } from '../context/hooks.js';
+import { useAcknowledgeAnomaly, useAnomaliesList } from '../hooks/useOperationsQueries.js';
+import { hasPermission } from '../permissions/rbac.js';
+import { formatDate } from '../utils/formatters.js';
+
+/** @typedef {import('../types/operations.js').AnomalyAlertDto} AnomalyAlertDto */
+/** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
+
+/**
+ * @param {boolean} canAck
+ * @param {(id: string) => void} onAcknowledge
+ * @returns {TableColumn<AnomalyAlertDto>[]}
+ */
+function buildAnomalyColumns(canAck, onAcknowledge) {
+  /** @type {TableColumn<AnomalyAlertDto>[]} */
+  const base = [
+    {
+      key: 'product',
+      header: 'Product SKU',
+      render: (r) => (r.productId ? `${r.productId.sku} (${r.productId.name})` : '-'),
+    },
+    { key: 'warehouse', header: 'Warehouse', render: (r) => r.warehouseId?.code || '-' },
+    {
+      key: 'score',
+      header: 'Score / Model (Synthetic)',
+      render: (r) => (
+        <div>
+          <span className="font-semibold">{r.anomalyScore}</span>
+          <div className="text-[11px] text-slate-500">
+            {r.algorithm} ·{' '}
+            <span className="text-amber-700 dark:text-amber-300">
+              {r.datasetLabel || 'synthetic'}
+            </span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'severity',
+      header: 'Severity',
+      render: (r) => <StatusBadge status={r.severity?.toUpperCase() || 'WARNING'} />,
+    },
+    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+    { key: 'createdAt', header: 'Detected At', render: (r) => formatDate(r.createdAt) },
+  ];
+  if (!canAck) return base;
+  return [
+    ...base,
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) =>
+        r.status === 'OPEN' ? (
+          <button
+            type="button"
+            onClick={() => onAcknowledge(r._id)}
+            className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
+          >
+            Acknowledge
+          </button>
+        ) : (
+          <span className="text-xs text-slate-500">Acknowledged</span>
+        ),
+    },
+  ];
+}
+
+/**
+ * @param {{
+ *   query: ReturnType<typeof useAnomaliesList>,
+ *   columns: TableColumn<AnomalyAlertDto>[],
+ *   onPageChange: (p: number) => void
+ * }} props
+ */
+function AnomaliesTableSection({ query, columns, onPageChange }) {
+  if (query.isLoading) return <LoadingState message="Loading anomaly alerts..." />;
+  if (query.isError) {
+    return (
+      <ErrorState
+        message={query.error?.message || 'Failed to load anomaly alerts'}
+        onRetry={() => query.refetch()}
+      />
+    );
+  }
+  const rows = query.data?.data || [];
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title="No inventory anomalies detected"
+        description="Stock movements are operating within baseline statistical thresholds."
+      />
+    );
+  }
+  return (
+    <DataTable columns={columns} rows={rows} meta={query.data?.meta} onPageChange={onPageChange} />
+  );
+}
+
+export function AnomaliesPage() {
+  const { permissions } = useAuth();
+  const [page, setPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState('');
+  const canAck = hasPermission(permissions, 'anomalies', 'acknowledge');
+  const query = useAnomaliesList(page, statusFilter);
+  const ackMut = useAcknowledgeAnomaly();
+  const columns = buildAnomalyColumns(canAck, (id) => ackMut.mutate(id));
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">Inventory Anomaly Alerts</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Automated stock-movement outlier detection (trained on{' '}
+            <strong className="text-amber-700 dark:text-amber-300">synthetic</strong> baseline with
+            injected anomalies)
+          </p>
+        </div>
+        <select
+          aria-label="Filter anomalies by status"
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setPage(1);
+          }}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+        >
+          <option value="">All Statuses</option>
+          <option value="OPEN">OPEN</option>
+          <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+        </select>
+      </div>
+      <AnomaliesTableSection query={query} columns={columns} onPageChange={setPage} />
+    </div>
+  );
+}

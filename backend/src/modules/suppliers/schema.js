@@ -1,8 +1,14 @@
+// @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
 export const supplierIdParamSchema = z.object({
   id: objectIdSchema,
+});
+
+export const supplierDocumentParamSchema = z.object({
+  id: objectIdSchema,
+  docId: objectIdSchema,
 });
 
 export const listSuppliersQuerySchema = paginationQuerySchema

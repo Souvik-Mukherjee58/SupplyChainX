@@ -1,3 +1,4 @@
+// @ts-check
 import { z } from 'zod';
 import { ROLES } from '../permissions/rbac.js';
 
@@ -77,3 +78,18 @@ export const inviteUserSchema = z.object({
   email: z.string().trim().email('Valid email required'),
   role: z.enum(ROLES),
 });
+
+/** @typedef {z.infer<typeof loginSchema>} LoginValues */
+/** @typedef {z.infer<typeof registerSchema>} RegisterValues */
+/** @typedef {z.infer<typeof acceptInviteSchema>} AcceptInviteValues */
+/** @typedef {z.input<typeof warehouseSchema>} WarehouseFormInput */
+/** @typedef {z.infer<typeof warehouseSchema>} WarehouseFormValues */
+/** @typedef {z.input<typeof supplierSchema>} SupplierFormInput */
+/** @typedef {z.infer<typeof supplierSchema>} SupplierFormValues */
+/** @typedef {z.input<typeof productSchema>} ProductFormInput */
+/** @typedef {z.infer<typeof productSchema>} ProductFormValues */
+/** @typedef {z.input<typeof movementSchema>} MovementFormInput */
+/** @typedef {z.infer<typeof movementSchema>} MovementFormValues */
+/** @typedef {z.input<typeof requisitionSchema>} RequisitionFormInput */
+/** @typedef {z.infer<typeof requisitionSchema>} RequisitionFormValues */
+/** @typedef {z.infer<typeof inviteUserSchema>} InviteFormValues */

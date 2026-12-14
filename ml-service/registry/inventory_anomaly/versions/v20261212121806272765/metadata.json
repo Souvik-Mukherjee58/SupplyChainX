@@ -1,0 +1,217 @@
+{
+  "algorithm": "robust_zscore",
+  "baseline_psi": {
+    "abs_qty": {
+      "edges": [
+        -Infinity,
+        33.414,
+        39.084,
+        43.392,
+        46.97,
+        50.045,
+        53.134000000000015,
+        56.603,
+        60.654,
+        67.345,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.099,
+        0.101,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "hour_of_day": {
+      "edges": [
+        -Infinity,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        Infinity
+      ],
+      "probs": [
+        0.091,
+        0.087,
+        0.082,
+        0.095,
+        0.088,
+        0.149,
+        0.094,
+        0.069,
+        0.08,
+        0.165
+      ]
+    },
+    "is_negative_adjustment": {
+      "edges": [
+        -Infinity,
+        0.0,
+        Infinity
+      ],
+      "probs": [
+        0.0,
+        1.0
+      ]
+    },
+    "qty_to_avg_ratio": {
+      "edges": [
+        -Infinity,
+        0.6682,
+        0.7817000000000001,
+        0.8677400000000001,
+        0.93936,
+        1.0008,
+        1.0626800000000003,
+        1.13209,
+        1.2131,
+        1.3469,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "qty_z_vs_product": {
+      "edges": [
+        -Infinity,
+        -1.38235,
+        -0.90956,
+        -0.5510999999999997,
+        -0.2526,
+        0.00345,
+        0.2612400000000008,
+        0.5505000000000001,
+        0.8880200000000003,
+        1.4455200000000001,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "unit_cost_ratio": {
+      "edges": [
+        -Infinity,
+        0.92258,
+        0.9497599999999999,
+        0.97131,
+        0.98546,
+        0.9973,
+        1.01224,
+        1.03486,
+        1.0552199999999998,
+        1.08911,
+        Infinity
+      ],
+      "probs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    }
+  },
+  "created_at": "2026-12-12T12:18:06.373649+00:00",
+  "dataset_label": "synthetic",
+  "decision": {
+    "is_baseline": true,
+    "reason": "Served robust_zscore baseline (precision=1.0, F1=1.0) over isolation_forest (precision=0.9545, F1=0.9767)",
+    "selected_algorithm": "robust_zscore"
+  },
+  "is_baseline": true,
+  "is_synthetic": true,
+  "metrics": {
+    "isolation_forest": {
+      "f1": 0.9767,
+      "flagged_count": 44,
+      "pr_auc": 1.0,
+      "precision": 0.9545,
+      "recall": 1.0,
+      "true_anomalies": 42
+    },
+    "robust_zscore": {
+      "f1": 1.0,
+      "flagged_count": 42,
+      "pr_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_anomalies": 42
+    }
+  },
+  "model_name": "inventory_anomaly",
+  "seed": 42,
+  "selected_metrics": {
+    "f1": 1.0,
+    "flagged_count": 42,
+    "pr_auc": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_anomalies": 42
+  },
+  "sha256": "22fbf1af5c6c2d8da34441f1dd69a275978a20f098355d56e92d360745832612",
+  "split_summary": {
+    "chosen_isoforest_contamination": 0.04,
+    "chosen_zscore_threshold": 4.0,
+    "test_anomalies": 42,
+    "test_rows": 600,
+    "train_rows": 1000,
+    "val_anomalies": 22,
+    "val_metrics": {
+      "isolation_forest": {
+        "f1": 1.0,
+        "flagged_count": 22,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_anomalies": 22
+      },
+      "robust_zscore": {
+        "f1": 1.0,
+        "flagged_count": 22,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_anomalies": 22
+      }
+    },
+    "val_rows": 400
+  },
+  "version": "v20261212121806272765"
+}

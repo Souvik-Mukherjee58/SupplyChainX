@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { http, HttpResponse, delay } from 'msw';
-import { server } from './setup.js';
 import { App } from '../src/App.jsx';
 import { setAccessToken } from '../src/api/client.js';
+import { server } from './setup.js';
 
 const API = 'http://localhost:4000/api/v1';
 
