@@ -1,5 +1,6 @@
 // @ts-check
 import jwt from 'jsonwebtoken';
+import { OrgId, UserId } from '../../../shared/ids.js';
 import { toUserRole } from '../modules/rbac/schema.js';
 import { AppError } from '../utils/envelope.js';
 
@@ -18,15 +19,15 @@ function buildAuthUserFromPayload(decoded) {
   if (!decoded || typeof decoded === 'string') {
     throw new AppError(401, 'UNAUTHORIZED', 'Invalid access token payload');
   }
-  const role = toUserRole(String(decoded.role ?? ''));
+  const role = toUserRole(String(decoded['role'] ?? ''));
   if (!role) {
     throw new AppError(401, 'UNAUTHORIZED', 'Invalid access token role');
   }
   return {
-    userId: String(decoded.sub ?? ''),
-    orgId: String(decoded.orgId ?? ''),
+    userId: UserId(decoded.sub),
+    orgId: OrgId(decoded['orgId']),
     role,
-    email: String(decoded.email ?? ''),
+    email: String(decoded['email'] ?? ''),
   };
 }
 

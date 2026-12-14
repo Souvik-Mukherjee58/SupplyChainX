@@ -7,6 +7,15 @@
 /** @typedef {import('pino').Logger} LoggerLike */
 /** @typedef {import('mongoose').ClientSession} MongoSession */
 /** @typedef {string | import('mongoose').Types.ObjectId} IdLike */
+/** @typedef {import('../../../shared/ids.js').OrgId} OrgId */
+/** @typedef {import('../../../shared/ids.js').UserId} UserId */
+/** @typedef {import('../../../shared/ids.js').SkuId} SkuId */
+/** @typedef {import('../../../shared/ids.js').WarehouseId} WarehouseId */
+/** @typedef {import('../../../shared/ids.js').ShipmentId} ShipmentId */
+/** @typedef {OrgId | import('mongoose').Types.ObjectId} OrgIdLike */
+/** @typedef {UserId | import('mongoose').Types.ObjectId} UserIdLike */
+/** @typedef {WarehouseId | import('mongoose').Types.ObjectId} WarehouseIdLike */
+/** @typedef {ShipmentId | import('mongoose').Types.ObjectId} ShipmentIdLike */
 
 /**
  * @typedef {'owner' | 'supply_chain_manager' | 'procurement_manager' | 'inventory_manager' | 'warehouse_manager' | 'analyst'} UserRole
@@ -14,8 +23,8 @@
 
 /**
  * @typedef {object} AuthUser
- * @property {string} userId
- * @property {string} orgId
+ * @property {UserId} userId
+ * @property {OrgId} orgId
  * @property {UserRole} role
  * @property {string} email
  * @property {string} [name]
@@ -23,8 +32,8 @@
 
 /**
  * @typedef {object} ServiceActor
- * @property {IdLike} orgId
- * @property {IdLike} actorUserId
+ * @property {OrgIdLike} orgId
+ * @property {UserIdLike} actorUserId
  * @property {UserRole | 'system_worker'} actorRole
  * @property {string | null | undefined} [requestId]
  */

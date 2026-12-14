@@ -1,7 +1,7 @@
 // @ts-check
 import { analyticsRepository } from './repository.js';
 
-/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').OrgIdLike} OrgIdLike */
 /** @typedef {import('../../types/requests.js').AnalyticsFilterQuery} AnalyticsFilterQuery */
 
 /**
@@ -18,14 +18,14 @@ function escapeCsv(val) {
 
 export const analyticsService = {
   /**
-   * @param {AnalyticsFilterQuery & { orgId: IdLike }} params
+   * @param {AnalyticsFilterQuery & { orgId: OrgIdLike }} params
    */
   async getOverview(params) {
     return analyticsRepository.aggregateAnalytics(params);
   },
 
   /**
-   * @param {AnalyticsFilterQuery & { orgId: IdLike }} params
+   * @param {AnalyticsFilterQuery & { orgId: OrgIdLike }} params
    */
   async exportCsv(params) {
     const data = await analyticsRepository.aggregateAnalytics(params);

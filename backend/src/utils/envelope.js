@@ -15,6 +15,8 @@ export {
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
+/** @typedef {import('../types/common.js').OrgId} OrgId */
+/** @typedef {import('../types/common.js').UserId} UserId */
 /** @typedef {import('../types/common.js').UserRole} UserRole */
 
 /** @type {typeof AppError} */
@@ -51,13 +53,16 @@ export function getRequestId(req) {
 /**
  * Extract typed actor context from an authenticated request.
  * @param {AuthenticatedRequest} req
- * @returns {{ orgId: string, actorUserId: string, actorRole: UserRole, requestId: string | null }}
+ * @returns {{ orgId: OrgId, actorUserId: UserId, actorRole: UserRole, requestId: string | null }}
  */
 export function getActorContext(req) {
+  if (!req.user) {
+    throw new AppError(401, 'UNAUTHORIZED', 'Authentication context missing');
+  }
   return {
-    orgId: req.user?.orgId ?? '',
-    actorUserId: req.user?.userId ?? '',
-    actorRole: req.user?.role ?? 'analyst',
+    orgId: req.user.orgId,
+    actorUserId: req.user.userId,
+    actorRole: req.user.role,
     requestId: getRequestId(req),
   };
 }

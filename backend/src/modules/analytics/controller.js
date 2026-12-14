@@ -1,7 +1,7 @@
 // @ts-check
 import { Readable } from 'node:stream';
 import { getValidated } from '../../middleware/validate.js';
-import { sendSuccess } from '../../utils/envelope.js';
+import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { analyticsFilterQuerySchema } from './schema.js';
 import { analyticsService } from './service.js';
 
@@ -16,7 +16,7 @@ export const analyticsController = {
   async overview(req, res) {
     const query = getValidated(req, 'query', analyticsFilterQuerySchema);
     const data = await analyticsService.getOverview({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       ...query,
     });
     return sendSuccess(res, data);
@@ -29,7 +29,7 @@ export const analyticsController = {
   async exportCsv(req, res) {
     const query = getValidated(req, 'query', analyticsFilterQuerySchema);
     const csv = await analyticsService.exportCsv({
-      orgId: req.user?.orgId ?? '',
+      orgId: getActorContext(req).orgId,
       ...query,
     });
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
