@@ -1,5 +1,6 @@
 // @ts-check
 import mongoose from 'mongoose';
+import { DateRange } from '../../domain/dateRange.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { ForecastModels } from './model.js';
 
@@ -21,13 +22,12 @@ export const forecastRepository = {
    * @returns {Promise<Array<{ date: string, quantity: number }>>}
    */
   async findDailyIssueHistory({ orgId, productId, warehouseId, days = 90 }) {
-    const cutoff = new Date();
-    cutoff.setUTCDate(cutoff.getUTCDate() - days);
+    const window = DateRange.trailingDays(days);
 
     const match = scopedOrgFilter(new mongoose.Types.ObjectId(String(orgId)), {
       productId: new mongoose.Types.ObjectId(String(productId)),
       type: 'issue',
-      createdAt: { $gte: cutoff },
+      createdAt: { $gte: window.start },
       ...(warehouseId ? { warehouseId: new mongoose.Types.ObjectId(String(warehouseId)) } : {}),
     });
 
