@@ -15,6 +15,10 @@ beforeAll(async () => {
   if (mongoose.connection.readyState === 0) {
     await mongoose.connect(process.env.MONGO_URI);
   }
+  // Create every registered collection and its indexes before any test opens a transaction:
+  // a first-ever insert inside a transaction races mongoose's background index build, which
+  // surfaces as a TransientTransactionError and silently re-runs the transaction callback.
+  await Promise.all(mongoose.modelNames().map((name) => mongoose.model(name).init()));
 });
 
 afterEach(async () => {
