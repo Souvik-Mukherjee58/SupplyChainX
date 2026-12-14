@@ -91,7 +91,7 @@ def train_and_register(
     spec = build_model_factories()[selected_algo]
     use_log = bool(spec["use_log_target"])
 
-    x_full = feat_df[FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_full = feat_df[list(FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_full = feat_df["Quantity"].to_numpy(dtype=float)
     y_fit = np.log1p(y_full) if use_log else y_full
 
@@ -104,7 +104,7 @@ def train_and_register(
     }
     artifact = {
         "estimator": estimator,
-        "feature_columns": FEATURE_COLUMNS,
+        "feature_columns": list(FEATURE_COLUMNS),
         "feature_means": {col: float(feat_df[col].mean()) for col in FEATURE_COLUMNS},
         "use_log_target": use_log,
         "residual_q10": iv["q10"],

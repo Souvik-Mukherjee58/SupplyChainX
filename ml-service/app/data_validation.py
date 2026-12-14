@@ -1,12 +1,14 @@
 """Retail transaction cleaning and schema validation utilities."""
 
-from typing import Any
+from typing import Any, Final
 
 import pandas as pd
 
 from app.exceptions import DataValidationError
 
-REQUIRED_COLUMNS = {"Invoice", "StockCode", "Description", "Quantity", "InvoiceDate", "Price"}
+REQUIRED_COLUMNS: Final[frozenset[str]] = frozenset(
+    {"Invoice", "StockCode", "Description", "Quantity", "InvoiceDate", "Price"}
+)
 BULK_ORDER_CAP = 500
 
 

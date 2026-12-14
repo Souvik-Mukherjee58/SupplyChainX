@@ -176,10 +176,10 @@ def train_anomaly(
     )
     train_df, val_df, test_df = chronological_anomaly_split(data, train_frac=0.50, val_frac=0.20)
 
-    x_train = train_df[ANOMALY_FEATURE_COLUMNS].to_numpy(dtype=float)
-    x_val = val_df[ANOMALY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_train = train_df[list(ANOMALY_FEATURE_COLUMNS)].to_numpy(dtype=float)
+    x_val = val_df[list(ANOMALY_FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_val = val_df["is_anomaly"].to_numpy(dtype=int)
-    x_test = test_df[ANOMALY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_test = test_df[list(ANOMALY_FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_test = test_df["is_anomaly"].to_numpy(dtype=int)
 
     chosen_thresh, zscore, val_z_metrics = select_best_zscore_threshold(x_train, x_val, y_val)
@@ -215,7 +215,7 @@ def train_anomaly(
     version = datetime.now(UTC).strftime("v%Y%m%d%H%M%S%f")
     artifact = {
         "estimator": selected_estimator,
-        "feature_columns": ANOMALY_FEATURE_COLUMNS,
+        "feature_columns": list(ANOMALY_FEATURE_COLUMNS),
         "feature_means": feature_means,
         "is_synthetic": True,
         "dataset_label": DATASET_LABEL,

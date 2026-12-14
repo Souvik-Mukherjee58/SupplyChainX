@@ -61,11 +61,11 @@ def train_delivery_delay(
     data = df if df is not None else generate_synthetic_shipments(n=2400, seed=DEFAULT_SEED)
     train_df, val_df, test_df = chronological_3way_split(data, train_frac=0.55, val_frac=0.15)
 
-    x_train = train_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_train = train_df[list(DELAY_FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_train = train_df["delayed"].to_numpy(dtype=int)
-    x_val = val_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_val = val_df[list(DELAY_FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_val = val_df["delayed"].to_numpy(dtype=int)
-    x_test = test_df[DELAY_FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_test = test_df[list(DELAY_FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_test = test_df["delayed"].to_numpy(dtype=int)
 
     logreg = Pipeline(
@@ -128,7 +128,7 @@ def train_delivery_delay(
     version = datetime.now(UTC).strftime("v%Y%m%d%H%M%S%f")
     artifact = {
         "estimator": selected_estimator,
-        "feature_columns": DELAY_FEATURE_COLUMNS,
+        "feature_columns": list(DELAY_FEATURE_COLUMNS),
         "feature_means": feature_means,
         "operating_threshold": chosen_threshold,
         "cost_ratio_fn_to_fp": COST_MISSED_DELAY,

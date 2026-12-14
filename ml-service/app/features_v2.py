@@ -1,11 +1,11 @@
 """Pure feature vectorization helpers for Phase 2 ML v2 models."""
 
-from typing import Any
+from typing import Any, Final
 
 import numpy as np
 import numpy.typing as npt
 
-DELAY_FEATURE_COLUMNS = [
+DELAY_FEATURE_COLUMNS: Final[tuple[str, ...]] = (
     "lead_time_days",
     "distance_km",
     "carrier_reliability",
@@ -14,16 +14,16 @@ DELAY_FEATURE_COLUMNS = [
     "order_value_paise",
     "is_peak_season",
     "weather_risk_score",
-]
+)
 
-ANOMALY_FEATURE_COLUMNS = [
+ANOMALY_FEATURE_COLUMNS: Final[tuple[str, ...]] = (
     "abs_qty",
     "qty_to_avg_ratio",
     "qty_z_vs_product",
     "is_negative_adjustment",
     "hour_of_day",
     "unit_cost_ratio",
-]
+)
 
 
 def delay_payload_to_vector(payload: dict[str, Any]) -> npt.NDArray[np.float64]:

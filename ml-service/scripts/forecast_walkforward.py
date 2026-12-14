@@ -25,7 +25,7 @@ def build_model_factories() -> dict[str, dict[str, Any]]:
         "seasonal_naive": {
             "use_log_target": False,
             "factory": lambda: SeasonalNaiveRegressor(
-                lag_col_index=FEATURE_COLUMNS.index("lag_4w")
+                lag_col_index=int(FEATURE_COLUMNS.get_loc("lag_4w"))
             ),
         },
         "random_forest": {
@@ -131,7 +131,7 @@ def evaluate_models_walk_forward(
 ) -> dict[str, Any]:
     """Run 4-fold expanding walk-forward evaluation across baseline and tree models."""
     splits = generate_walk_forward_splits(feat_df, n_splits=4, test_weeks=4, min_train_weeks=24)
-    x_all = feat_df[FEATURE_COLUMNS].to_numpy(dtype=float)
+    x_all = feat_df[list(FEATURE_COLUMNS)].to_numpy(dtype=float)
     y_all = feat_df["Quantity"].to_numpy(dtype=float)
     y_uncapped_all = (
         uncapped_feat_df["Quantity"].to_numpy(dtype=float)

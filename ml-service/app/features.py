@@ -1,6 +1,7 @@
 """Pure causal feature engineering utilities for demand forecasting."""
 
 from datetime import date
+from typing import Final
 
 import numpy as np
 import numpy.typing as npt
@@ -16,17 +17,20 @@ MIN_ACTIVE_WEEKS = 26
 MIN_SPAN_WEEKS = 52
 MIN_MEAN_WEEKLY_QTY = 5.0
 
-FEATURE_COLUMNS = [
-    "week_of_year",
-    "month",
-    "lag_1w",
-    "lag_2w",
-    "lag_4w",
-    "lag_8w",
-    "rolling_mean_4w",
-    "rolling_std_4w",
-    "rolling_mean_8w",
-]
+# pd.Index is immutable yet indexes DataFrames like a column list, which callers rely on.
+FEATURE_COLUMNS: Final[pd.Index] = pd.Index(
+    [
+        "week_of_year",
+        "month",
+        "lag_1w",
+        "lag_2w",
+        "lag_4w",
+        "lag_8w",
+        "rolling_mean_4w",
+        "rolling_std_4w",
+        "rolling_mean_8w",
+    ]
+)
 
 
 def select_eligible_skus(
@@ -179,7 +183,7 @@ def build_forecast_features(panel_df: pd.DataFrame) -> pd.DataFrame:
         lambda s: s.rolling(8, min_periods=8).mean()
     )
 
-    return df.dropna(subset=FEATURE_COLUMNS).reset_index(drop=True)
+    return df.dropna(subset=list(FEATURE_COLUMNS)).reset_index(drop=True)
 
 
 def generate_walk_forward_splits(
