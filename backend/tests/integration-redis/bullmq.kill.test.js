@@ -11,6 +11,13 @@ import { createRedisRateLimiter } from '../../src/middleware/redisRateLimit.js';
 
 const REDIS_URL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
 
+/** True once the BullMQ DLQ holds a job pointing back at `jobId`, whatever its state. */
+async function hasDlqJobFor(dlqQueue, jobId) {
+  const states = ['waiting', 'delayed', 'active', 'completed', 'failed'];
+  const dlqJobs = await dlqQueue.getJobs(states);
+  return dlqJobs.some((j) => j.data?.originalJobId === jobId);
+}
+
 describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-limiter-flexible)', () => {
   it('verifies ioredis readiness and rate-limiter-flexible per-IP/per-user 429 with Retry-After', async () => {
     const client = await createRedisClient(REDIS_URL);
@@ -60,36 +67,42 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
       connection: parseRedisUrl(REDIS_URL),
     });
 
-    const orgId = new mongoose.Types.ObjectId().toString();
-    const job = await runtime.workflowsQueue.add(
-      'test.fail_always',
-      {
-        orgId,
-        idempotencyKey: `dlq-real-${Date.now()}`,
-      },
-      {
-        attempts: 2,
-        backoff: { type: 'exponential', delay: 100 },
+    try {
+      const orgId = new mongoose.Types.ObjectId().toString();
+      const job = await runtime.workflowsQueue.add(
+        'test.fail_always',
+        {
+          orgId,
+          idempotencyKey: `dlq-real-${Date.now()}`,
+        },
+        {
+          attempts: 2,
+          backoff: { type: 'exponential', delay: 100 },
+        }
+      );
+
+      // recordDeadLetter writes the Mongo record before it adds the BullMQ DLQ job,
+      // so wait for both instead of reading the queue as soon as the record appears.
+      const jobId = String(job.id);
+      const deadline = Date.now() + 15000;
+      let dlqRecord = null;
+      let inDlqQueue = false;
+      while (Date.now() < deadline) {
+        dlqRecord ??= await DeadLetterRecord.findOne({ jobId }).lean();
+        inDlqQueue = dlqRecord ? await hasDlqJobFor(dlqQueue, jobId) : false;
+        if (inDlqQueue) break;
+        await new Promise((r) => setTimeout(r, 150));
       }
-    );
 
-    const deadline = Date.now() + 15000;
-    let dlqRecord = null;
-    while (Date.now() < deadline) {
-      dlqRecord = await DeadLetterRecord.findOne({ jobId: String(job.id) }).lean();
-      if (dlqRecord) break;
-      await new Promise((r) => setTimeout(r, 150));
+      expect(dlqRecord).not.toBeNull();
+      expect(dlqRecord.attemptsMade).toBe(2);
+      expect(dlqRecord.errorMessage).toContain('Intentional terminal worker test failure');
+      expect(inDlqQueue).toBe(true);
+    } finally {
+      // Always stop this worker: left running, it steals the next test's job.
+      await dlqQueue.close();
+      await runtime.close();
     }
-
-    expect(dlqRecord).not.toBeNull();
-    expect(dlqRecord.attemptsMade).toBe(2);
-    expect(dlqRecord.errorMessage).toContain('Intentional terminal worker test failure');
-
-    const dlqJobs = await dlqQueue.getJobs(['waiting', 'delayed', 'completed']);
-    expect(dlqJobs.some((j) => j.data.originalJobId === String(job.id))).toBe(true);
-
-    await dlqQueue.close();
-    await runtime.close();
   });
 
   it('kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart', async () => {
@@ -139,10 +152,10 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
     });
 
     await new Promise((resolve, reject) => {
-      const timer = setTimeout(
-        () => reject(new Error('Worker 1 did not reach SIGKILL hook')),
-        15000
-      );
+      const timer = setTimeout(() => {
+        child1.kill('SIGKILL');
+        reject(new Error('Worker 1 did not reach SIGKILL hook'));
+      }, 15000);
       child1.stdout.on('data', (chunk) => {
         if (chunk.toString().includes('READY_FOR_SIGKILL')) {
           clearTimeout(timer);
@@ -178,28 +191,30 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
       },
     });
 
-    const deadline = Date.now() + 15000;
-    while (Date.now() < deadline) {
-      const counts = await runtime2.workflowsQueue.getJobCounts(
-        'completed',
-        'waiting',
-        'active',
-        'delayed'
-      );
-      if (
-        counts.waiting === 0 &&
-        counts.active === 0 &&
-        counts.delayed === 0 &&
-        counts.completed >= 1
-      ) {
-        break;
+    try {
+      const deadline = Date.now() + 15000;
+      while (Date.now() < deadline) {
+        const counts = await runtime2.workflowsQueue.getJobCounts(
+          'completed',
+          'waiting',
+          'active',
+          'delayed'
+        );
+        if (
+          counts.waiting === 0 &&
+          counts.active === 0 &&
+          counts.delayed === 0 &&
+          counts.completed >= 1
+        ) {
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 200));
       }
-      await new Promise((r) => setTimeout(r, 200));
+
+      expect(await Warehouse.countDocuments({ orgId, code: 'WH-KILL-1' })).toBe(1);
+      expect(await ProcessedJob.countDocuments({ idempotencyKey })).toBe(1);
+    } finally {
+      await runtime2.close();
     }
-
-    expect(await Warehouse.countDocuments({ orgId, code: 'WH-KILL-1' })).toBe(1);
-    expect(await ProcessedJob.countDocuments({ idempotencyKey })).toBe(1);
-
-    await runtime2.close();
   });
 });
