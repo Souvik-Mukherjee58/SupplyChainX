@@ -1,0 +1,9 @@
+$ npm run layer-check
+
+> supplychainx-monorepo@1.0.0 layer-check
+> depcruise --config .dependency-cruiser.cjs backend/src
+
+
+✔ no dependency violations found (189 modules, 604 dependencies cruised)
+
+EXIT=0

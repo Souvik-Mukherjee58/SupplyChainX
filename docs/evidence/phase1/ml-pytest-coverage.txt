@@ -1,0 +1,39 @@
+.......................................................................  [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_hypothesis_features_thresholds.py: 30 warnings
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+app\__init__.py                    0      0   100%
+app\classifiers.py                33      0   100%
+app\config.py                      9      0   100%
+app\data_validation.py            33      0   100%
+app\error_catalog.py              14      0   100%
+app\exceptions.py                 93      1    99%   56
+app\explain.py                    42      1    98%   34
+app\features.py                   91      0   100%
+app\features_v2.py                 9      0   100%
+app\inference.py                  67      1    99%   59
+app\main.py                       76      1    99%   83
+app\model_runtime.py              23      1    96%   23
+app\models\__init__.py             0      0   100%
+app\models\robust_zscore.py       28      0   100%
+app\models\seasonal_naive.py      15      0   100%
+app\observability.py             100     10    90%   39, 78, 132-139
+app\registry.py                  114      6    95%   39-41, 52-54
+app\schemas.py                    86      0   100%
+app\shared_catalog.py              9      0   100%
+------------------------------------------------------------
+TOTAL                            842     21    98%
+71 passed, 31 warnings in 17.89s
+EXIT=0

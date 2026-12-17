@@ -1,0 +1,15 @@
+﻿$ npm --prefix backend run test:concurrency
+
+> supplychainx-backend@1.0.0 test:concurrency
+> vitest run --config vitest.concurrency.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:58:01
+   Duration  13.97s (tests 75%, import 11%, transform 10%, setup 5%)
+
+EXIT=0

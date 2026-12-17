@@ -6,6 +6,7 @@ import {
   buildDelayTransition,
   buildDeliverTransition,
 } from './carrierTransitions.js';
+import { CARRIER_CODES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 
@@ -37,8 +38,7 @@ import {
  * @property {string | undefined} [message]
  */
 
-/** @type {readonly ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR']} */
-export const CARRIER_CODES = ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR'];
+export { CARRIER_CODES };
 
 class CarrierAdapterInterface {
   /** @param {CarrierCreateTrackingParams} _params */

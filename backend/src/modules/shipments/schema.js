@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { CARRIER_CODES } from './carrierAdapter.js';
+import { QUERY_BOOLEANS, SHIPMENT_STATUSES } from '@supplychainx/shared/domain';
 
 export const shipmentIdParamSchema = z
   .object({
@@ -48,18 +49,9 @@ export const predictDelayBodySchema = z
 
 export const listShipmentsQuerySchema = paginationQuerySchema
   .extend({
-    status: z
-      .enum([
-        'LABEL_CREATED',
-        'IN_TRANSIT',
-        'DELAYED',
-        'OUT_FOR_DELIVERY',
-        'DELIVERED',
-        'CANCELLED',
-      ])
-      .optional(),
+    status: z.enum(SHIPMENT_STATUSES).optional(),
     delayed: z
-      .enum(['true', 'false'])
+      .enum(QUERY_BOOLEANS)
       .optional()
       .transform((v) => (v === undefined ? undefined : v === 'true')),
     purchaseOrderId: objectIdSchema.optional(),

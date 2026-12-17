@@ -1,6 +1,7 @@
 // Purpose: Mongoose schema and indexes for anomalies; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
+import { ANOMALY_SEVERITIES, ANOMALY_STATUSES, ML_MODEL_NAMES } from '@supplychainx/shared/domain';
 
 const featureContributionSchema = new mongoose.Schema(
   {
@@ -20,7 +21,7 @@ const predictionLogSchema = new mongoose.Schema(
     },
     modelName: {
       type: String,
-      enum: ['demand_forecast', 'delivery_delay', 'inventory_anomaly'],
+      enum: ML_MODEL_NAMES,
       required: true,
       index: true,
     },
@@ -113,7 +114,7 @@ const anomalyAlertSchema = new mongoose.Schema(
     },
     severity: {
       type: String,
-      enum: ['warning', 'critical'],
+      enum: ANOMALY_SEVERITIES,
       default: 'warning',
     },
     algorithm: {
@@ -138,7 +139,7 @@ const anomalyAlertSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['OPEN', 'ACKNOWLEDGED', 'RESOLVED'],
+      enum: ANOMALY_STATUSES,
       default: 'OPEN',
       index: true,
     },

@@ -2,15 +2,9 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+import { PO_STATUSES, REQUISITION_STATUSES } from '@supplychainx/shared/domain';
 
-/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO']} */
-export const REQUISITION_STATUSES = [
-  'DRAFT',
-  'SUBMITTED',
-  'APPROVED',
-  'REJECTED',
-  'CONVERTED_TO_PO',
-];
+export { REQUISITION_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const REQUISITION_TRANSITIONS = {
@@ -21,8 +15,7 @@ export const REQUISITION_TRANSITIONS = {
   CONVERTED_TO_PO: [],
 };
 
-/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
-export const PO_STATUSES = ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'];
+export { PO_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const PO_TRANSITIONS = {

@@ -1,6 +1,7 @@
 // Purpose: Mongoose schema and indexes for notifications; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
+import { INVENTORY_ALERT_ROLES, NOTIFICATION_TYPES } from '@supplychainx/shared/domain';
 
 const notificationSchema = new mongoose.Schema(
   {
@@ -11,7 +12,7 @@ const notificationSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ['low_stock_reorder', 'shipment_delayed', 'anomaly_alert', 'system'],
+      enum: NOTIFICATION_TYPES,
       required: true,
       index: true,
     },
@@ -32,7 +33,7 @@ const notificationSchema = new mongoose.Schema(
     },
     recipientRoles: {
       type: [String],
-      default: ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager'],
+      default: () => [...INVENTORY_ALERT_ROLES],
     },
     entityType: {
       type: String,

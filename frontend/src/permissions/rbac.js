@@ -1,18 +1,11 @@
-// Purpose: Client-side copy of the role/permission matrix, used only to hide UI the server would reject.
+// Purpose: Role labels and permission checks used only to hide UI the server would reject; roles come from shared/domain.js.
 // @ts-check
+import { ROLES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
 /** @typedef {import('../types/api.js').UserRole} UserRole */
 
-/** @type {readonly UserRole[]} */
-export const ROLES = [
-  'owner',
-  'supply_chain_manager',
-  'procurement_manager',
-  'inventory_manager',
-  'warehouse_manager',
-  'analyst',
-];
+export { ROLES };
 
 /** @type {Record<UserRole | string, string>} */
 export const ROLE_LABELS = {

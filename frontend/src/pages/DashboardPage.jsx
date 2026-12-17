@@ -2,6 +2,7 @@
 // @ts-check
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MINOR_UNITS_PER_MAJOR } from '@supplychainx/shared/domain';
 import {
   AnalyticsFilterBar,
   OperationalKpiRow,
@@ -84,7 +85,7 @@ function DashboardHeader({ onExport, exportError }) {
 function DashboardBody({ data, filters, setFilters, dashboard }) {
   const chartData = (data.spendByMonth ?? []).map((row) => ({
     month: row.month,
-    spendRupees: Math.round(row.spendPaise / 100),
+    spendRupees: Math.round(row.spendPaise / MINOR_UNITS_PER_MAJOR),
     spendPaise: row.spendPaise,
     orderCount: row.orderCount,
   }));

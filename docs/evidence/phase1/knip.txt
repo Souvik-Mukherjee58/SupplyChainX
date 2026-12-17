@@ -1,0 +1,8 @@
+$ npm run knip
+
+> supplychainx-monorepo@1.0.0 knip
+> knip
+
+Configuration hints (1)
+.css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+EXIT=0

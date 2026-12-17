@@ -1,6 +1,6 @@
 // Purpose: HTTP adapter for warehouses: reads validated input and the actor, calls the service, and shapes the envelope so services stay free of Express.
 // @ts-check
-import { WarehouseId } from '../../shared/ids.js';
+import { WarehouseId } from '@supplychainx/shared/ids';
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, getRequestId, sendSuccess } from '../../utils/envelope.js';
 import {

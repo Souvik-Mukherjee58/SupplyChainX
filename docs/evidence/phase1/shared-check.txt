@@ -1,0 +1,7 @@
+$ npm run shared:check
+
+> supplychainx-monorepo@1.0.0 shared:check
+> node scripts/find-duplicate-enums.js --check
+
+0 literal set(s) defined in more than one file
+EXIT=0

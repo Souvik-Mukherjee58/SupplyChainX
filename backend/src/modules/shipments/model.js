@@ -1,6 +1,7 @@
 // Purpose: Mongoose schema and indexes for shipments; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
+import { CARRIER_CODES, SHIPMENT_STATUSES } from '@supplychainx/shared/domain';
 
 const shipmentCheckpointSchema = new mongoose.Schema(
   {
@@ -45,7 +46,7 @@ const shipmentSchema = new mongoose.Schema(
     },
     carrierCode: {
       type: String,
-      enum: ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR'],
+      enum: CARRIER_CODES,
       required: true,
     },
     trackingNumber: {
@@ -80,14 +81,7 @@ const shipmentSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: [
-        'LABEL_CREATED',
-        'IN_TRANSIT',
-        'DELAYED',
-        'OUT_FOR_DELIVERY',
-        'DELIVERED',
-        'CANCELLED',
-      ],
+      enum: SHIPMENT_STATUSES,
       default: 'LABEL_CREATED',
       index: true,
     },

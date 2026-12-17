@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DateRange } from '../../src/domain/dateRange.js';
 import { Money } from '../../src/domain/money.js';
 import { Quantity } from '../../src/domain/quantity.js';
-import { OrgId, ShipmentId, SkuId, UserId, WarehouseId } from '../../src/shared/ids.js';
+import { OrgId, ShipmentId, SkuId, UserId, WarehouseId } from '@supplychainx/shared/ids';
 
 describe('Money', () => {
   it('rejects negative, fractional, unsafe, and non-ISO inputs', () => {

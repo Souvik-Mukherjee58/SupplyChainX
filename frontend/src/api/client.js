@@ -1,7 +1,7 @@
 // Purpose: Single HTTP client: in-memory access token, one shared refresh, timeouts and typed ApiError.
 // @ts-check
 /// <reference types="vite/client" />
-import { errorCode } from '../shared/errorCodes.js';
+import { errorCode } from '@supplychainx/shared/errorCodes';
 import { ApiError, createLinkedSignal, parseApiJson } from './http.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */

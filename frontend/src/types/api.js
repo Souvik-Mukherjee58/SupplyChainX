@@ -2,7 +2,7 @@
 // @ts-check
 
 /**
- * @typedef {'owner' | 'supply_chain_manager' | 'procurement_manager' | 'inventory_manager' | 'warehouse_manager' | 'analyst'} UserRole
+ * @typedef {import('@supplychainx/shared/domain').UserRole} UserRole
  */
 
 /** @typedef {Record<string, string[]>} PermissionsMap */

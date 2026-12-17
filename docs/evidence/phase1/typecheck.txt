@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> supplychainx-monorepo@1.0.0 typecheck
+> tsc -p tsconfig.check.json --noEmit
+
+EXIT=0

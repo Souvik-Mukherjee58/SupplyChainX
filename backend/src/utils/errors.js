@@ -1,6 +1,6 @@
 // Purpose: Typed HTTP/domain error hierarchy; codes must exist in the shared catalog.
 // @ts-check
-import { errorCode } from '../shared/errorCodes.js';
+import { errorCode } from '@supplychainx/shared/errorCodes';
 
 export class AppError extends Error {
   /**

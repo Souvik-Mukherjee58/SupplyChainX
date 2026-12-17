@@ -2,15 +2,16 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+import { MOVEMENT_TYPES, QUERY_BOOLEANS } from '@supplychainx/shared/domain';
 
-export const MOVEMENT_TYPES = ['receipt', 'issue', 'transfer', 'adjustment'];
+export { MOVEMENT_TYPES };
 
 export const listBalancesQuerySchema = paginationQuerySchema
   .extend({
     warehouseId: objectIdSchema.optional(),
     productId: objectIdSchema.optional(),
     lowStockOnly: z
-      .enum(['true', 'false'])
+      .enum(QUERY_BOOLEANS)
       .optional()
       .transform((v) => v === 'true'),
   })

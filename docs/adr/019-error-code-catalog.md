@@ -2,18 +2,18 @@
 
 ## Status
 
-Accepted
+Accepted. Point 2 (generated copies) is superseded by [ADR-026](026-shared-package-single-source.md).
 
 ## Context
 
 Error codes were string literals in about 30 backend files, the ML service's exception classes and the frontend client. Nothing stopped a typo (`NOT_FOUN`) or a code one service emitted and another did not recognise.
 
-The services are also built from separate Docker contexts (`./backend`, `./frontend`, `./ml-service`), so runtime code cannot import `../shared`.
+The services were also built from separate Docker contexts (`./backend`, `./frontend`, `./ml-service`), so runtime code could not import `../shared`.
 
 ## Decision
 
 1. `shared/errorCodes.js::ERROR_CODE_CATALOG` is the single list: code, HTTP status, family (`4xx`, `5xx`, `client`) and, for codes no source emits directly (`HTTP_404`, `HTTP_405`), `reachable: false` with a note.
-2. `scripts/sync-shared.js::expectedOutputs` writes generated copies into `backend/src/shared/`, `frontend/src/shared/` and `ml-service/app/error_codes.json`. `npm run shared:check` (CI) and `scripts/sync-shared.js::staleTargets` fail when a copy is stale.
+2. ~~Generated copies in each service~~. Since ADR-026 there are no copies: the data lives in `shared/errorCodes.json`, which `shared/errorCodes.js::ERROR_CODE_CATALOG` imports and `ml-service/app/error_catalog.py::_load_known_codes` reads.
 3. Runtime enforcement:
    - backend `AppError` resolves its code through `shared/errorCodes.js::errorCode`, which throws on an uncatalogued code;
    - the frontend client's fallback codes use the same accessor;
@@ -25,5 +25,5 @@ The services are also built from separate Docker contexts (`./backend`, `./front
 
 ## Consequences
 
-- Adding a code means editing `shared/errorCodes.js`, running `npm run shared:sync`, and committing the copies.
+- Adding a code means editing `shared/errorCodes.json` and nothing else.
 - `docs/openapi.json` enumerates exactly the server-side codes (ADR-022).

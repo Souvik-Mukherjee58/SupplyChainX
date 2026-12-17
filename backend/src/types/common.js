@@ -8,16 +8,16 @@
 /** @typedef {import('pino').Logger} LoggerLike */
 /** @typedef {import('mongoose').ClientSession} MongoSession */
 /** @typedef {string | import('mongoose').Types.ObjectId} IdLike */
-/** @typedef {import('../shared/ids.js').OrgId} OrgId */
-/** @typedef {import('../shared/ids.js').UserId} UserId */
-/** @typedef {import('../shared/ids.js').SkuId} SkuId */
-/** @typedef {import('../shared/ids.js').WarehouseId} WarehouseId */
-/** @typedef {import('../shared/ids.js').ShipmentId} ShipmentId */
+/** @typedef {import('@supplychainx/shared/ids').OrgId} OrgId */
+/** @typedef {import('@supplychainx/shared/ids').UserId} UserId */
+/** @typedef {import('@supplychainx/shared/ids').SkuId} SkuId */
+/** @typedef {import('@supplychainx/shared/ids').WarehouseId} WarehouseId */
+/** @typedef {import('@supplychainx/shared/ids').ShipmentId} ShipmentId */
 /** @typedef {OrgId | import('mongoose').Types.ObjectId} OrgIdLike */
 /** @typedef {UserId | import('mongoose').Types.ObjectId} UserIdLike */
 
 /**
- * @typedef {'owner' | 'supply_chain_manager' | 'procurement_manager' | 'inventory_manager' | 'warehouse_manager' | 'analyst'} UserRole
+ * @typedef {import('@supplychainx/shared/domain').UserRole} UserRole
  */
 
 /**

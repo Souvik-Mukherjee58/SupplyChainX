@@ -1,5 +1,6 @@
 // Purpose: Display formatting for paise and dates so every page renders money and time the same way.
 // @ts-check
+import { MINOR_UNITS_PER_MAJOR } from '@supplychainx/shared/domain';
 
 /**
  * @param {number | null | undefined} paise
@@ -10,8 +11,8 @@ export function formatPaise(paise) {
     typeof paise === 'number' && Number.isInteger(paise) ? paise : Math.trunc(Number(paise || 0));
   const negative = value < 0;
   const abs = Math.abs(value);
-  const rupees = Math.floor(abs / 100);
-  const minor = String(abs % 100).padStart(2, '0');
+  const rupees = Math.floor(abs / MINOR_UNITS_PER_MAJOR);
+  const minor = String(abs % MINOR_UNITS_PER_MAJOR).padStart(2, '0');
   const formattedRupees = rupees.toLocaleString('en-IN');
   return `${negative ? '-' : ''}₹${formattedRupees}.${minor}`;
 }

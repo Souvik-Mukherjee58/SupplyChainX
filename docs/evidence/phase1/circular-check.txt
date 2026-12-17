@@ -1,0 +1,11 @@
+$ npm run circular-check
+
+> supplychainx-monorepo@1.0.0 circular-check
+> madge --circular backend/src frontend/src
+
+- Finding files
+Processed 179 files (2.6s) (1 warning)
+
+✔ No circular dependency found!
+
+EXIT=0

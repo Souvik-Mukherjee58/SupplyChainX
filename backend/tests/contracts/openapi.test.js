@@ -1,7 +1,7 @@
 // Purpose: Fail when docs/openapi.json no longer matches the routes and Zod schemas it is generated from.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ERROR_CODE_CATALOG } from '../../../shared/errorCodes.js';
+import { ERROR_CODE_CATALOG } from '@supplychainx/shared/errorCodes';
 import {
   OPENAPI_PATH,
   buildOpenApiDocument,

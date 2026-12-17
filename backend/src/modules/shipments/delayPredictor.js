@@ -11,6 +11,7 @@ import { procurementRepository } from '../procurement/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
 import { shipmentRepository } from './repository.js';
 import { buildDelayMlInputs, fetchDelayMlPrediction } from './delayPredictionHelpers.js';
+import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
@@ -42,7 +43,7 @@ async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, 
       severity: mlResult.riskLevel === 'high' ? 'critical' : 'warning',
       title: `Predicted delivery delay risk: ${shipment.shipmentNumber}`,
       message: `ML predicted ${Math.round(mlResult.delayedProbability * 100)}% delay risk (${mlResult.riskLevel}) impacting PO ${po?.poNumber || shipment.purchaseOrderId}.`,
-      recipientRoles: ['owner', 'supply_chain_manager', 'warehouse_manager', 'procurement_manager'],
+      recipientRoles: [...SHIPMENT_ALERT_ROLES],
       entityType: 'shipment',
       entityId: shipment._id.toString(),
       metadata: {

@@ -1,0 +1,21 @@
+# Build context is the repo root so every image can copy shared/ (the single source of the
+# error-code catalog and domain value sets). Allowlist only what the Dockerfiles COPY.
+*
+!shared/*.js
+!shared/*.json
+!backend/package.json
+!backend/package-lock.json
+!backend/src
+!backend/scripts
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/nginx.conf
+!frontend/src
+!ml-service/requirements.txt
+!ml-service/app
+!ml-service/registry
+!ml-service/docs
+**/node_modules
+**/__pycache__

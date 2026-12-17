@@ -1,7 +1,7 @@
 // Purpose: Verifies the bearer token and builds a branded AuthUser so downstream code never trusts raw JWT claims.
 // @ts-check
 import jwt from 'jsonwebtoken';
-import { OrgId, UserId } from '../shared/ids.js';
+import { OrgId, UserId } from '@supplychainx/shared/ids';
 import { toUserRole } from '../modules/rbac/schema.js';
 import { AppError } from '../utils/envelope.js';
 

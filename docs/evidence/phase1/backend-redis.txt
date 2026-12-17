@@ -1,0 +1,15 @@
+﻿$ npm --prefix backend run test:redis
+
+> supplychainx-backend@1.0.0 test:redis
+> vitest run --config vitest.redis.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:58:37
+   Duration  21.12s (tests 91%, import 5%, setup 3%, transform 1%)
+
+EXIT=0

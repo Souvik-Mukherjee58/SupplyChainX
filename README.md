@@ -69,7 +69,7 @@ Run every gate below in one go with **`npm run verify`** (prints `PASS`/`FAIL` p
 | Strict types (`checkJs`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`) | `npm run typecheck`                                               |
 | Backend layering / cycles                                                                                                                      | `npm run layer-check` · `npm run circular-check`                  |
 | Docs links, anchors and `path::symbol` citations                                                                                               | `npm run docs:check`                                              |
-| Shared catalog copies are current                                                                                                              | `npm run shared:check` (regenerate with `npm run shared:sync`)    |
+| No closed value set (roles, statuses, carriers) defined twice                                                                                  | `npm run shared:check`                                            |
 | Purpose comment in every source file                                                                                                           | `npm run purpose:check`                                           |
 | Unused files / exports / deps                                                                                                                  | `npm run knip`                                                    |
 | Duplication < 2%                                                                                                                               | `npm run dup`                                                     |
@@ -93,7 +93,7 @@ Three services share one repository:
 - **Web app** (`frontend/`, React + React Query). An in-memory access token with a single refresh, and permission-filtered UI.
 - **ML service** (`ml-service/`, FastAPI). SHA-256-verified model registry and versioned `/v1` inference API.
 
-Error codes, branded ids and the ML contracts are defined once in `shared/`. Generated copies are synced into each service's own build context.
+Error codes, branded ids, domain value sets and the ML contracts are defined once in `shared/`, the `@supplychainx/shared` package that backend and frontend depend on and the ML service reads as JSON (ADR-026).
 
 - [Contributing & Quality Gates](CONTRIBUTING.md)
 - [Architecture Overview](docs/architecture.md)

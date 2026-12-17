@@ -1,0 +1,14 @@
+{
+  "name": "@supplychainx/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single source of the error-code catalog, branded ids and domain value sets for backend, frontend and the ML service.",
+  "type": "module",
+  "exports": {
+    "./errorCodes": "./errorCodes.js",
+    "./errorCodes.json": "./errorCodes.json",
+    "./domain": "./domain.js",
+    "./ids": "./ids.js",
+    "./ml-contracts": "./ml-contracts.js"
+  }
+}

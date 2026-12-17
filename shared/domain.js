@@ -1,0 +1,99 @@
+// Purpose: Single source for the closed domain value sets (roles, statuses, types, carriers) used by backend, frontend and tests.
+// @ts-check
+import mlModelNames from './mlModelNames.json' with { type: 'json' };
+
+/** @type {readonly ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager', 'warehouse_manager', 'analyst']} */
+export const ROLES = Object.freeze([
+  'owner',
+  'supply_chain_manager',
+  'procurement_manager',
+  'inventory_manager',
+  'warehouse_manager',
+  'analyst',
+]);
+
+/** @typedef {(typeof ROLES)[number]} UserRole */
+
+/** Roles told about stock and reorder events. */
+/** @type {readonly UserRole[]} */
+export const INVENTORY_ALERT_ROLES = Object.freeze([
+  'owner',
+  'supply_chain_manager',
+  'procurement_manager',
+  'inventory_manager',
+]);
+
+/** Roles told about shipment delays. */
+/** @type {readonly UserRole[]} */
+export const SHIPMENT_ALERT_ROLES = Object.freeze([
+  'owner',
+  'supply_chain_manager',
+  'procurement_manager',
+  'warehouse_manager',
+]);
+
+/** @type {readonly ['receipt', 'issue', 'transfer', 'adjustment']} */
+export const MOVEMENT_TYPES = Object.freeze(['receipt', 'issue', 'transfer', 'adjustment']);
+
+/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO']} */
+export const REQUISITION_STATUSES = Object.freeze([
+  'DRAFT',
+  'SUBMITTED',
+  'APPROVED',
+  'REJECTED',
+  'CONVERTED_TO_PO',
+]);
+
+/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
+export const PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
+
+/** @type {readonly ['LABEL_CREATED', 'IN_TRANSIT', 'DELAYED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED']} */
+export const SHIPMENT_STATUSES = Object.freeze([
+  'LABEL_CREATED',
+  'IN_TRANSIT',
+  'DELAYED',
+  'OUT_FOR_DELIVERY',
+  'DELIVERED',
+  'CANCELLED',
+]);
+
+/** @type {readonly ['SIM-EXPRESS', 'SIM-FREIGHT', 'SIM-COASTAL', 'SIM-BACKUP-AIR']} */
+export const CARRIER_CODES = Object.freeze([
+  'SIM-EXPRESS',
+  'SIM-FREIGHT',
+  'SIM-COASTAL',
+  'SIM-BACKUP-AIR',
+]);
+
+/** @type {readonly ['OPEN', 'ACKNOWLEDGED', 'RESOLVED']} */
+export const ANOMALY_STATUSES = Object.freeze(['OPEN', 'ACKNOWLEDGED', 'RESOLVED']);
+
+/** @type {readonly ['warning', 'critical']} */
+export const ANOMALY_SEVERITIES = Object.freeze(['warning', 'critical']);
+
+/** Model names live in mlModelNames.json so ml-service/app/inference.py reads the same list. */
+/** @typedef {readonly ['demand_forecast', 'delivery_delay', 'inventory_anomaly']} MlModelNames */
+export const ML_MODEL_NAMES = /** @type {MlModelNames} */ (
+  /** @type {unknown} */ (Object.freeze([...mlModelNames]))
+);
+
+/** @type {readonly ['low_stock_reorder', 'shipment_delayed', 'anomaly_alert', 'system']} */
+export const NOTIFICATION_TYPES = Object.freeze([
+  'low_stock_reorder',
+  'shipment_delayed',
+  'anomaly_alert',
+  'system',
+]);
+
+/** @type {readonly ['PENDING', 'REPLAYED']} */
+export const DLQ_STATUSES = Object.freeze(['PENDING', 'REPLAYED']);
+
+/** Query-string booleans, before coercion. */
+/** @type {readonly ['true', 'false']} */
+export const QUERY_BOOLEANS = Object.freeze(['true', 'false']);
+
+/** ISO 4217 code for every amount the system stores; amounts are integer minor units (paise). */
+export const DEFAULT_CURRENCY = 'INR';
+
+/** Minor units per major unit of DEFAULT_CURRENCY (paise per rupee). */
+export const MINOR_UNITS_PER_MAJOR = 100;

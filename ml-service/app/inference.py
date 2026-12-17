@@ -24,8 +24,9 @@ from app.schemas import (
     ForecastRequest,
     ForecastResponse,
 )
+from app.shared_catalog import load_shared_json
 
-MODEL_NAMES: tuple[str, ...] = ("demand_forecast", "delivery_delay", "inventory_anomaly")
+MODEL_NAMES: tuple[str, ...] = tuple(str(name) for name in load_shared_json("mlModelNames.json"))
 
 
 class ModelRegistryBundle:

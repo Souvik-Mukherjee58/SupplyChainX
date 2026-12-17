@@ -1,13 +1,14 @@
 // Purpose: Integer minor-unit money value object so ledger math cannot use raw number operators.
 // @ts-check
 import { DomainError } from '../utils/errors.js';
+import { DEFAULT_CURRENCY } from '@supplychainx/shared/domain';
 
 export class Money {
   /**
    * @param {number} minorUnits
    * @param {string} [currency]
    */
-  constructor(minorUnits, currency = 'INR') {
+  constructor(minorUnits, currency = DEFAULT_CURRENCY) {
     if (!Number.isSafeInteger(minorUnits) || minorUnits < 0) {
       throw new DomainError(
         'INVALID_MONEY_AMOUNT',
@@ -24,7 +25,7 @@ export class Money {
   }
 
   /** @param {number} minorUnits @param {string} [currency] */
-  static fromMinor(minorUnits, currency = 'INR') {
+  static fromMinor(minorUnits, currency = DEFAULT_CURRENCY) {
     return new Money(minorUnits, currency);
   }
 

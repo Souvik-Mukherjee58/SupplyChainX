@@ -2,6 +2,7 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+import { ANOMALY_SEVERITIES, ANOMALY_STATUSES, ML_MODEL_NAMES } from '@supplychainx/shared/domain';
 
 export const anomalyIdParamSchema = z
   .object({
@@ -11,8 +12,8 @@ export const anomalyIdParamSchema = z
 
 export const listAnomaliesQuerySchema = paginationQuerySchema
   .extend({
-    status: z.enum(['OPEN', 'ACKNOWLEDGED', 'RESOLVED']).optional(),
-    severity: z.enum(['warning', 'critical']).optional(),
+    status: z.enum(ANOMALY_STATUSES).optional(),
+    severity: z.enum(ANOMALY_SEVERITIES).optional(),
     productId: objectIdSchema.optional(),
     warehouseId: objectIdSchema.optional(),
   })
@@ -26,6 +27,6 @@ export const acknowledgeAnomalySchema = z
 
 export const listPredictionsQuerySchema = paginationQuerySchema
   .extend({
-    modelName: z.enum(['demand_forecast', 'delivery_delay', 'inventory_anomaly']).optional(),
+    modelName: z.enum(ML_MODEL_NAMES).optional(),
   })
   .strict();

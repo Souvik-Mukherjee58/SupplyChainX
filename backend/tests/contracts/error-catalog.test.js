@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ERROR_CODE_CATALOG, errorCode, isKnownErrorCode } from '../../../shared/errorCodes.js';
-import { staleTargets } from '../../../scripts/sync-shared.js';
+import { ERROR_CODE_CATALOG, errorCode, isKnownErrorCode } from '@supplychainx/shared/errorCodes';
+import { duplicateSets } from '../../../scripts/find-duplicate-enums.js';
 import { AppError, DomainError } from '../../src/utils/errors.js';
 
 const REPO = path.resolve(process.cwd(), '..');
@@ -14,8 +14,7 @@ const SOURCE_EXT = /\.(js|jsx|py)$/;
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    // Generated per-service copies live in */src/shared; the shared/ root itself is scanned once.
-    if (entry.isDirectory()) return entry.name === 'shared' ? [] : walk(full);
+    if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : walk(full);
     return SOURCE_EXT.test(entry.name) ? [full] : [];
   });
 }
@@ -83,8 +82,27 @@ describe('shared error-code catalog', () => {
     expect(orphans).toEqual([]);
   });
 
-  it('generated per-service copies match shared/ sources', () => {
-    expect(staleTargets()).toEqual([]);
+  it('exists only in shared/: no service carries its own copy of the catalog', () => {
+    const definesCatalog = /ERROR_CODE_CATALOG\s*=|code: 'VALIDATION_ERROR',\s*status: 400/;
+    const copies = sources.filter(({ text }) => definesCatalog.test(text)).map(({ file }) => file);
+    expect(copies).toEqual([]);
+
+    /** @param {string} dir @returns {string[]} */
+    const allFiles = (dir) =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (!entry.isDirectory()) return [full];
+        return entry.name === 'node_modules' ? [] : allFiles(full);
+      });
+    const strayCatalogFiles = ['backend/src', 'frontend/src', 'ml-service/app']
+      .flatMap((root) => allFiles(path.join(REPO, root)))
+      .filter((file) => /error_?codes\.(js|json)$/i.test(file))
+      .map((file) => path.relative(REPO, file));
+    expect(strayCatalogFiles).toEqual([]);
+  });
+
+  it('every closed value set (roles, statuses, carriers) is defined once, in shared/domain.js', () => {
+    expect(duplicateSets()).toEqual([]);
   });
 
   it('errorCode returns known codes and rejects unknown ones', () => {

@@ -1,15 +1,13 @@
-"""Shared error-code catalog synced into ml-service by scripts/sync-shared.js (error_codes.json)."""
+"""Error-code catalog read from shared/errorCodes.json, which backend and frontend also import."""
 
-import json
-from pathlib import Path
 from typing import Any
 
-_CATALOG_PATH = Path(__file__).with_name("error_codes.json")
+from app.shared_catalog import load_shared_json
 
 
 def _load_known_codes() -> frozenset[str]:
-    """Read the synced shared error-code catalog (scripts/sync-shared.js writes it)."""
-    entries: list[dict[str, Any]] = json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
+    """Read the code names from shared/errorCodes.json."""
+    entries: list[dict[str, Any]] = load_shared_json("errorCodes.json")
     return frozenset(str(entry["code"]) for entry in entries)
 
 
@@ -25,7 +23,7 @@ class UnknownErrorCodeError(ValueError):
 
 
 def assert_known_code(code: str) -> str:
-    """Return ``code`` if it is catalogued, so ML codes cannot drift from shared/errorCodes.js."""
+    """Return ``code`` if it is catalogued, so ML codes cannot drift from shared/errorCodes.json."""
     if code not in KNOWN_ERROR_CODES:
         raise UnknownErrorCodeError(code)
     return code

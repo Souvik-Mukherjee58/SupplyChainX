@@ -7,7 +7,7 @@ services:
     name: supplychainx-ml
     runtime: docker
     dockerfilePath: ./ml-service/Dockerfile
-    dockerContext: ./ml-service
+    dockerContext: .
     plan: starter
     healthCheckPath: /health
     envVars:
@@ -24,7 +24,7 @@ services:
     name: supplychainx-api
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerContext: .
     plan: starter
     healthCheckPath: /ready
     envVars:
@@ -66,7 +66,7 @@ services:
     name: supplychainx-worker
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerContext: .
     dockerCommand: node src/worker.js
     plan: starter
     envVars:
@@ -98,7 +98,7 @@ services:
     name: supplychainx-web
     runtime: docker
     dockerfilePath: ./frontend/Dockerfile
-    dockerContext: ./frontend
+    dockerContext: .
     plan: starter
     healthCheckPath: /
     dockerBuildFilter:

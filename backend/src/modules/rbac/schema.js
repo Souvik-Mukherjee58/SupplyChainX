@@ -2,18 +2,11 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+import { ROLES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 
-/** @type {readonly UserRole[]} */
-export const ROLES = [
-  'owner',
-  'supply_chain_manager',
-  'procurement_manager',
-  'inventory_manager',
-  'warehouse_manager',
-  'analyst',
-];
+export { ROLES };
 
 /** @type {Record<UserRole, Record<string, readonly string[]>>} */
 export const PERMISSIONS = {

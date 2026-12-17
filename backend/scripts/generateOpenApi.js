@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config/env.js';
-import { ERROR_CODE_CATALOG } from '../src/shared/errorCodes.js';
+import { ERROR_CODE_CATALOG } from '@supplychainx/shared/errorCodes';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const OPENAPI_PATH = path.resolve(HERE, '..', '..', 'docs', 'openapi.json');

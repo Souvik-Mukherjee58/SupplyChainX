@@ -1,0 +1,3 @@
+$ node scripts/find-duplicate-enums.js --check
+0 literal set(s) defined in more than one file
+EXIT=0

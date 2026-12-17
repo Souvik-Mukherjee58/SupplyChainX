@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import { auditService } from '../modules/audit/service.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
 import { procurementRepository } from '../modules/procurement/repository.js';
+import { INVENTORY_ALERT_ROLES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
@@ -175,7 +176,7 @@ export async function createReorderNotification({
       severity: 'warning',
       title: `Low stock reorder draft: ${product.sku}`,
       message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.`,
-      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager'],
+      recipientRoles: [...INVENTORY_ALERT_ROLES],
       entityType: 'requisition',
       entityId: createdReq._id.toString(),
       metadata,

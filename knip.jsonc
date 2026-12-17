@@ -1,7 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  // Generated copies (scripts/sync-shared.js) mirror shared/ verbatim; their unused exports are checked at the source.
-  "ignore": ["backend/src/shared/**", "frontend/src/shared/**"],
   "workspaces": {
     ".": {
       "entry": ["scripts/*.js", "shared/*.js", "loadtests/**/*.js"],

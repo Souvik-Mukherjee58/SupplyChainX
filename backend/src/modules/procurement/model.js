@@ -1,6 +1,7 @@
 // Purpose: Mongoose schema and indexes for procurement; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
+import { PO_STATUSES, REQUISITION_STATUSES } from '@supplychainx/shared/domain';
 
 const lineItemSchema = new mongoose.Schema(
   {
@@ -70,7 +71,7 @@ const requisitionSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO'],
+      enum: REQUISITION_STATUSES,
       default: 'DRAFT',
       index: true,
     },
@@ -162,7 +163,7 @@ const purchaseOrderSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'],
+      enum: PO_STATUSES,
       default: 'OPEN',
       index: true,
     },

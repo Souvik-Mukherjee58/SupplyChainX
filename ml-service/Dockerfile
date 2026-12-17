@@ -4,12 +4,14 @@ RUN groupadd -r appuser && useradd -r -g appuser appuser
 
 WORKDIR /app
 
-COPY requirements.txt ./
+COPY ml-service/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app ./app
-COPY registry ./registry
-COPY docs ./docs
+# Build context is the repo root; shared/ lands at /shared, parents[2] of app/shared_catalog.py.
+COPY shared /shared
+COPY ml-service/app ./app
+COPY ml-service/registry ./registry
+COPY ml-service/docs ./docs
 
 RUN chown -R appuser:appuser /app
 

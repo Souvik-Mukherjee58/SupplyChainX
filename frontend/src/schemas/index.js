@@ -1,6 +1,7 @@
 // Purpose: Zod form schemas so forms validate before submit with the same rules as the API.
 // @ts-check
 import { z } from 'zod';
+import { MOVEMENT_TYPES } from '@supplychainx/shared/domain';
 import { ROLES } from '../permissions/rbac.js';
 
 export const registerSchema = z.object({
@@ -55,7 +56,7 @@ export const productSchema = z.object({
 });
 
 export const movementSchema = z.object({
-  type: z.enum(['receipt', 'issue', 'transfer', 'adjustment']),
+  type: z.enum(MOVEMENT_TYPES),
   productId: z.string().min(1, 'Select a product'),
   warehouseId: z.string().min(1, 'Select a warehouse'),
   destinationWarehouseId: z.string().optional().default(''),

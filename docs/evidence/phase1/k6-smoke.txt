@@ -1,0 +1,163 @@
+$ docker compose up -d --build --wait && seedLoadOrg && k6 0.55.0 smoke.js (K6_SMOKE_MODE=strict)  # root build context
+ Image supplychainx-worker Built 
+ Image supplychainx-ml Built 
+ Image supplychainx-api Built 
+ Image supplychainx-web Built 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-worker-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-web-1 Healthy 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/smoke.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 7 max VUs, 1m45s max duration (incl. graceful stop):
+              * warmup: 2 looping VUs for 15s (exec: warmupIter, gracefulStop: 30s)
+              * steady: 5 looping VUs for 1m0s (exec: steadyIter, startTime: 15s, gracefulStop: 30s)
+
+
+steady • [   0% ] waiting  14.1s
+
+steady • [   0% ] waiting  13.1s
+
+steady • [   0% ] waiting  12.1s
+
+steady • [   0% ] waiting  11.1s
+
+steady • [   0% ] waiting  10.1s
+
+steady • [   0% ] waiting  09.1s
+
+steady • [   0% ] waiting  08.1s
+
+steady • [   0% ] waiting  07.1s
+
+steady • [   0% ] waiting  06.1s
+
+steady • [   0% ] waiting  05.1s
+
+steady • [   0% ] waiting  04.1s
+
+steady • [   0% ] waiting  03.1s
+
+steady • [   0% ] waiting  02.1s
+
+steady • [   0% ] waiting  01.1s
+
+steady • [   0% ] waiting  00.1s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     ✓ login ok
+     ✓ inventory list 200
+     ✓ dashboard 200
+     ✓ movement 201
+     ✓ requisition 201
+     ✓ forecast 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 3579 out of 3579
+     data_received..................: 16 MB   200 kB/s
+     data_sent......................: 1.8 MB  23 kB/s
+     ep_dashboard_summary_ms........: avg=57.15ms  min=2ms      med=30.54ms  p(90)=142.22ms p(95)=174.09ms p(99)=289.41ms max=1.39s   
+     ep_forecast_demand_ms..........: avg=312.21ms min=15.84ms  med=276.13ms p(90)=652.31ms p(95)=752.59ms p(99)=1.14s    max=2.37s   
+     ep_inventory_list_ms...........: avg=24.05ms  min=5.49ms   med=15.5ms   p(90)=50.69ms  p(95)=68.01ms  p(99)=150.78ms max=223.09ms
+     ep_login_ms....................: avg=80.57ms  min=44.71ms  med=60.15ms  p(90)=113.48ms p(95)=137.41ms p(99)=237.9ms  max=760.86ms
+     ep_requisition_create_ms.......: avg=54.47ms  min=11.57ms  med=29.03ms  p(90)=83.88ms  p(95)=104.43ms p(99)=883.98ms max=1.39s   
+     ep_stock_movement_ms...........: avg=45.35ms  min=14.35ms  med=36.78ms  p(90)=70.32ms  p(95)=103.59ms p(99)=137.94ms max=1.35s   
+     http_req_blocked...............: avg=6.24µs   min=1.3µs    med=4.22µs   p(90)=7.41µs   p(95)=9.07µs   p(99)=21.62µs  max=1.12ms  
+     http_req_connecting............: avg=773ns    min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=505.89µs
+     http_req_duration..............: avg=65.26ms  min=2ms      med=29.47ms  p(90)=126.91ms p(95)=219.66ms p(99)=650.88ms max=2.37s   
+       { expected_response:true }...: avg=65.26ms  min=2ms      med=29.47ms  p(90)=126.91ms p(95)=219.66ms p(99)=650.88ms max=2.37s   
+     ✓ { phase:steady }.............: avg=65.66ms  min=2ms      med=28.24ms  p(90)=128.47ms p(95)=228.36ms p(99)=663.31ms max=2.37s   
+     http_req_failed................: 0.00%   0 out of 3582
+     ✓ { phase:steady }.............: 0.00%   0 out of 3224
+     http_req_receiving.............: avg=120.9µs  min=14.1µs   med=111.11µs p(90)=178.43µs p(95)=211.57µs p(99)=354.06µs max=1ms     
+     http_req_sending...............: avg=30.56µs  min=5.16µs   med=21.82µs  p(90)=54.85µs  p(95)=66.49µs  p(99)=102.85µs max=545.54µs
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=65.1ms   min=1.94ms   med=29.33ms  p(90)=126.69ms p(95)=219.42ms p(99)=650.75ms max=2.37s   
+     http_reqs......................: 3582    44.562084/s
+     iteration_duration.............: avg=302.71ms min=109.55ms med=235.21ms p(90)=592.85ms p(95)=818.19ms p(99)=1.1s     max=1.85s   
+     iterations.....................: 1095    13.622412/s
+   ✓ supplychainx_errors............: 0.00%   0 out of 3225
+     vus............................: 5       min=2            max=5
+     vus_max........................: 7       min=7            max=7
+
+
+EXIT=0

@@ -1,6 +1,7 @@
 // Purpose: Outbox, processed-job and dead-letter collections that make background work exactly-once and replayable.
 // @ts-check
 import mongoose from 'mongoose';
+import { DLQ_STATUSES } from '@supplychainx/shared/domain';
 
 const outboxEventSchema = new mongoose.Schema(
   {
@@ -139,7 +140,7 @@ const deadLetterRecordSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['PENDING', 'REPLAYED'],
+      enum: DLQ_STATUSES,
       default: 'PENDING',
       index: true,
     },

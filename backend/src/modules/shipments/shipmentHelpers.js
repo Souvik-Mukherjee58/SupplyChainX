@@ -6,6 +6,7 @@ import { notificationRepository } from '../notifications/repository.js';
 import { procurementRepository } from '../procurement/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
+import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -79,7 +80,7 @@ export async function notifyCreateDelayIfNeeded({ orgId, shipment, po, session }
       severity: 'warning',
       title: `Shipment delayed: ${shipment.shipmentNumber}`,
       message: `${shipment.trackingNumber} (${shipment.carrierCode}) ETA exceeds expected PO delivery date for PO ${po.poNumber}.`,
-      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'warehouse_manager'],
+      recipientRoles: [...SHIPMENT_ALERT_ROLES],
       entityType: 'shipment',
       entityId: shipment._id.toString(),
       metadata: {
@@ -139,7 +140,7 @@ export async function notifyTrackDelayIfTriggered({ orgId, current, nextDoc, ses
       severity: 'warning',
       title: `Shipment delayed: ${nextDoc.shipmentNumber}`,
       message: `${nextDoc.trackingNumber} flagged delayed: ${nextDoc.delayReason || 'ETA shifted past expected date'}.`,
-      recipientRoles: ['owner', 'supply_chain_manager', 'procurement_manager', 'warehouse_manager'],
+      recipientRoles: [...SHIPMENT_ALERT_ROLES],
       entityType: 'shipment',
       entityId: nextDoc._id.toString(),
       metadata: { shipmentNumber: nextDoc.shipmentNumber, eta: nextDoc.eta },

@@ -2,11 +2,13 @@ FROM node:22.14.0-alpine
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+# Build context is the repo root; shared/ lands at /shared so `file:../shared` resolves from /app.
+COPY shared /shared
+COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-COPY src ./src
-COPY scripts ./scripts
+COPY backend/src ./src
+COPY backend/scripts ./scripts
 
 RUN mkdir -p /app/uploads && chown -R node:node /app
 

@@ -13,7 +13,7 @@ This guide documents the `main`-only workflow and every local quality gate CI en
 
 ### Pre-push checks
 
-Run `npm run verify` before every push. It must report every gate as `PASS`: format, lint, typecheck, layering, cycles, docs, shared copies, purpose comments, knip, duplication, audits, ruff, mypy, and the backend, frontend and ML test suites with coverage.
+Run `npm run verify` before every push. It must report every gate as `PASS`: format, lint, typecheck, layering, cycles, docs, single-source shared value sets, purpose comments, knip, duplication, audits, ruff, mypy, and the backend, frontend and ML test suites with coverage.
 
 If `main` CI goes red after a push, fix it forward before starting anything else.
 
