@@ -1,0 +1,113 @@
+﻿$ npx vitest run --config vitest.unit.config.js tests/unit/ml-feature-parity.test.js
+# BEFORE: backend round4 = Number(x.toFixed(4)) (the rounding computeMovementFeatures and calcSupplierOnTimeRate used at 2ad7d65)
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/unit/ml-feature-parity.test.js (5 tests | 3 failed) 26ms
+   ❯ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) (3)
+     × anomaly features agree within 1e-12 on every case, exact rounding ties included 8ms
+   ❯ round4 (2)
+     × rounds exact binary ties half toward +infinity, like feature_math.py::round4 2ms
+     × stays within half a unit of the input and is idempotent (property) 10ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/ml-feature-parity.test.js > Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > 
+anomaly features agree within 1e-12 on every case, exact rounding ties included
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "case 240: qtyZVsProduct: node=-0.0313 python=-0.0312",
++   "case 241: qtyZVsProduct: node=-0.0938 python=-0.0937",
++   "case 242: qtyZVsProduct: node=-0.1563 python=-0.1562",
++   "case 243: qtyZVsProduct: node=-0.2188 python=-0.2187",
++ ]
+
+ ❯ tests/unit/ml-feature-parity.test.js:47:22
+     45|         )
+     46|     );
+     47|     expect(failures).toEqual([]);
+       |                      ^
+     48|   });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/ml-feature-parity.test.js > round4 > rounds exact binary ties half toward +infinity, like 
+feature_math.py::round4
+AssertionError: expected -0.0313 to be -0.0312 // Object.is equality
+
+- Expected
++ Received
+
+- -0.0312
++ -0.0313
+
+ ❯ tests/unit/ml-feature-parity.test.js:71:29
+     69|     expect(round4(1 / 32)).toBe(0.0313);
+     70|     expect(round4(3 / 32)).toBe(0.0938);
+     71|     expect(round4(-1 / 32)).toBe(-0.0312);
+       |                             ^
+     72|     expect(round4(5 / 64)).toBe(0.0781);
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/ml-feature-parity.test.js > round4 > stays within half a unit of the input and is idempotent 
+(property)
+Error: Property failed after 1 tests
+{ seed: 20261217, path: 
+"0:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0", 
+endOnFailure: true }
+Counterexample: [-5e-324]
+Shrunk 56 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ tests/unit/ml-feature-parity.test.js:76:8
+     74|
+     75|   it('stays within half a unit of the input and is idempotent (propert…
+     76|     fc.assert(
+       |        ^
+     77|       fc.property(fc.double({ min: -1e6, max: 1e6, noNaN: true }), (x)…
+     78|         const r = round4(x);
+
+Caused by: AssertionError: expected +0 to be -0 // Object.is equality
+
+- Expected
++ Received
+
+- -0
++ 0
+
+ ❯ tests/unit/ml-feature-parity.test.js:80:27
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ tests/unit/ml-feature-parity.test.js:76:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  17:11:18
+   Duration  328ms (import 38%, transform 32%, tests 24%, worker 6%)
+

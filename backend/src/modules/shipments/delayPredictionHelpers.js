@@ -1,6 +1,11 @@
 // Purpose: Builds ML delay-prediction inputs and calls the ML service with timeout and typed error mapping.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
+import {
+  carrierReliability,
+  isPeakMonth,
+  supplierOnTimeRate,
+} from '../../integrations/mlFeatureMath.js';
 import { fetchWithTimeout } from '../../utils/httpFetch.js';
 import { observeMlPrediction } from '../../observability/metrics.js';
 
@@ -22,18 +27,10 @@ import { observeMlPrediction } from '../../observability/metrics.js';
 
 /** @typedef {import('../../integrations/mlContracts.js').MlDelayResponse} MlDelayResponse */
 
-/** @param {string} carrierCode */
-function getCarrierReliability(carrierCode) {
-  if (carrierCode === 'SIM-EXPRESS' || carrierCode === 'SIM-BACKUP-AIR') return 0.91;
-  if (carrierCode === 'SIM-FREIGHT') return 0.84;
-  return 0.78;
-}
-
 /** @param {{ totalDeliveries?: number | undefined, onTimeDeliveries?: number | undefined } | null} supplier */
-function calcSupplierOnTimeRate(supplier) {
-  const totalDeliveries = supplier?.totalDeliveries ?? 0;
-  if (!supplier || totalDeliveries <= 0) return 0.85;
-  return Number(((supplier.onTimeDeliveries ?? 0) / totalDeliveries).toFixed(4));
+function supplierRate(supplier) {
+  const history = supplier ?? {};
+  return supplierOnTimeRate(history.onTimeDeliveries, history.totalDeliveries);
 }
 
 /**
@@ -42,8 +39,7 @@ function calcSupplierOnTimeRate(supplier) {
  */
 function resolvePeakFlag(shipment, isPeakSeason) {
   if (isPeakSeason !== null && isPeakSeason !== undefined) return isPeakSeason;
-  const month = new Date(shipment.createdAt || Date.now()).getUTCMonth() + 1;
-  return [10, 11, 12].includes(month) ? 1 : 0;
+  return isPeakMonth(new Date(shipment.createdAt || Date.now()).getTime());
 }
 
 /**
@@ -62,8 +58,8 @@ export function buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, i
   return {
     leadTimeDays: supplier?.leadTimeDays ?? 7,
     distanceKm: shipment.distanceKm ?? 450,
-    carrierReliability: getCarrierReliability(shipment.carrierCode),
-    supplierOnTimeRate: calcSupplierOnTimeRate(supplier),
+    carrierReliability: carrierReliability(shipment.carrierCode),
+    supplierOnTimeRate: supplierRate(supplier),
     orderQty,
     orderValuePaise: po?.totalAmountPaise ?? 0,
     isPeakSeason: resolvePeakFlag(shipment, isPeakSeason),

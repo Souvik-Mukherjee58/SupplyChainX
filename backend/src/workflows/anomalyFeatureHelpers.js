@@ -1,6 +1,7 @@
 // Purpose: Builds anomaly-detection features from movement history and calls the ML anomaly endpoint.
 // @ts-check
 import crypto from 'node:crypto';
+import { anomalyFeatures } from '../integrations/mlFeatureMath.js';
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';
 import { inventoryRepository } from '../modules/inventory/repository.js';
@@ -11,15 +12,7 @@ import { inventoryRepository } from '../modules/inventory/repository.js';
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../types/entities.js').FeatureContributionDto} FeatureContributionDto */
 
-/**
- * @typedef {object} MovementAnomalyFeatures
- * @property {number} absQty
- * @property {number} qtyToAvgRatio
- * @property {number} qtyZVsProduct
- * @property {number} isNegativeAdjustment
- * @property {number} hourOfDay
- * @property {number} unitCostRatio
- */
+/** @typedef {import('../integrations/mlFeatureMath.js').MovementAnomalyFeatures} MovementAnomalyFeatures */
 
 /** @typedef {import('../integrations/mlContracts.js').MlAnomalyResponse} MlAnomalyResponse */
 
@@ -64,35 +57,20 @@ export function hashMlInputs(inputs) {
  * @returns {Promise<MovementAnomalyFeatures>}
  */
 export async function computeMovementFeatures({ orgId, movement, product, session }) {
-  const absQty = Math.abs(movement.quantityDelta);
   const priorMovements = await inventoryRepository.findRecentMovementsByProduct(
     { orgId, productId: product._id, excludeMovementId: movement._id, limit: 50 },
     session
   );
 
-  let meanQty = Math.max(10, (product.reorderPoint || 10) * 2);
-  let stdQty = Math.max(4, meanQty * 0.25);
-
-  if (priorMovements.length >= 3) {
-    const vals = priorMovements.map((m) => Math.abs(m.quantityDelta));
-    meanQty = Math.max(1, vals.reduce((a, b) => a + b, 0) / vals.length);
-    const variance = vals.reduce((acc, v) => acc + (v - meanQty) ** 2, 0) / vals.length;
-    stdQty = Math.max(2, Math.sqrt(variance));
-  }
-
-  return {
-    absQty,
-    qtyToAvgRatio: Number((absQty / meanQty).toFixed(4)),
-    qtyZVsProduct: Number(((absQty - meanQty) / stdQty).toFixed(4)),
-    isNegativeAdjustment: movement.type === 'adjustment' && movement.quantityDelta < 0 ? 1 : 0,
-    hourOfDay: new Date(movement.createdAt || Date.now()).getUTCHours(),
-    unitCostRatio:
-      product.unitCostPaise > 0
-        ? Number(
-            ((movement.unitCostPaise ?? product.unitCostPaise) / product.unitCostPaise).toFixed(4)
-          )
-        : 1.0,
-  };
+  return anomalyFeatures({
+    movementType: movement.type,
+    quantityDelta: movement.quantityDelta,
+    unitCostPaise: movement.unitCostPaise,
+    createdAtMs: new Date(movement.createdAt || Date.now()).getTime(),
+    productUnitCostPaise: product.unitCostPaise,
+    reorderPoint: product.reorderPoint,
+    priorQuantityDeltas: priorMovements.map((m) => m.quantityDelta),
+  });
 }
 
 /**

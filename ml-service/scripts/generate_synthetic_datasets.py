@@ -10,6 +10,8 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 
+from app.feature_math import round_half_up_array
+
 DEFAULT_SEED = 42
 DATASET_LABEL = "synthetic"
 
@@ -57,12 +59,12 @@ def generate_synthetic_shipments(n: int = 2400, seed: int = DEFAULT_SEED) -> pd.
             "dispatch_date": pd.to_datetime(dispatch_dates),
             "lead_time_days": lead_time_days.astype(int),
             "distance_km": distance_km.astype(int),
-            "carrier_reliability": np.round(carrier_reliability, 4),
-            "supplier_on_time_rate": np.round(supplier_on_time_rate, 4),
+            "carrier_reliability": round_half_up_array(carrier_reliability, 4),
+            "supplier_on_time_rate": round_half_up_array(supplier_on_time_rate, 4),
             "order_qty": order_qty.astype(int),
             "order_value_paise": order_value_paise.astype(int),
             "is_peak_season": is_peak_season.astype(int),
-            "weather_risk_score": np.round(weather_risk_score, 4),
+            "weather_risk_score": round_half_up_array(weather_risk_score, 4),
             "delayed": delayed,
             "data_label": DATASET_LABEL,
         }
@@ -173,12 +175,12 @@ def generate_synthetic_stock_movements(
     return pd.DataFrame(
         {
             "movement_date": pd.to_datetime(movement_dates),
-            "abs_qty": np.round(abs_qty, 2),
-            "qty_to_avg_ratio": np.round(abs_qty / baseline_mean, 4),
-            "qty_z_vs_product": np.round((abs_qty - baseline_mean) / baseline_std, 4),
+            "abs_qty": round_half_up_array(abs_qty, 2),
+            "qty_to_avg_ratio": round_half_up_array(abs_qty / baseline_mean, 4),
+            "qty_z_vs_product": round_half_up_array((abs_qty - baseline_mean) / baseline_std, 4),
             "is_negative_adjustment": is_negative_adjustment.astype(int),
             "hour_of_day": hour_of_day.astype(int),
-            "unit_cost_ratio": np.round(unit_cost_ratio, 4),
+            "unit_cost_ratio": round_half_up_array(unit_cost_ratio, 4),
             "is_anomaly": is_anomaly,
             "data_label": DATASET_LABEL,
         }

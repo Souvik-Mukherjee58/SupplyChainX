@@ -1,0 +1,11 @@
+﻿$ npx vitest run --config vitest.unit.config.js tests/unit/ml-feature-parity.test.js
+# AFTER: backend round4 = Math.floor(x * 10000 + 0.5) / 10000
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:11:20
+   Duration  339ms (tests 38%, import 29%, transform 27%, worker 6%)
+
