@@ -1,11 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
+import { buildOpenApiDocument } from '../../scripts/generateOpenApi.js';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 import { Notification } from '../../src/modules/notifications/model.js';
 import { AnomalyAlert } from '../../src/modules/anomalies/model.js';
 import { DeadLetterRecord } from '../../src/queues/models.js';
 import { StockMovement } from '../../src/modules/inventory/model.js';
+
+const PDF = Buffer.from('%PDF-1.4\n1 0 obj << >> endobj\ntrailer << >>\n%%EOF\n');
 
 const ISOLATION_CASES = [
   {
@@ -182,6 +185,19 @@ const ISOLATION_CASES = [
     url: (ids) => `/api/v1/notifications/${ids.notifId}/read`,
   },
   {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/suppliers/:id/documents',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}/documents`,
+    attach: true,
+  },
+  {
+    method: 'get',
+    methodUpper: 'GET',
+    path: '/api/v1/suppliers/:id/documents/:docId',
+    url: (ids) => `/api/v1/suppliers/${ids.supId}/documents/${ids.docId}`,
+  },
+  {
     method: 'get',
     methodUpper: 'GET',
     path: '/api/v1/anomalies/:id',
@@ -335,6 +351,12 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
       errorMessage: 'Transient error',
     });
 
+    const docA = await request(app)
+      .post(`/api/v1/suppliers/${supA.body.data._id}/documents`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .attach('file', PDF, { filename: 'iso.pdf', contentType: 'application/pdf' });
+    expect(docA.status).toBe(201);
+
     ids = {
       whId: whA.body.data._id,
       supId: supA.body.data._id,
@@ -346,16 +368,37 @@ describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {
       anomalyId: anomDoc._id.toString(),
       dlqId: dlqDoc._id.toString(),
       pmUserIdA: acceptA.body.data.user.id,
+      docId: docA.body.data.document._id,
     };
   });
 
   it.each(ISOLATION_CASES)(
     '$methodUpper $path from another org -> 404',
-    async ({ method, url, body }) => {
+    async ({ method, url, body, attach }) => {
       const reqCall = request(app)[method](url(ids)).set('Authorization', `Bearer ${tokenB}`);
-      const res = body ? await reqCall.send(body(ids)) : await reqCall;
+      const res = attach
+        ? await reqCall.attach('file', PDF, { filename: 'x.pdf', contentType: 'application/pdf' })
+        : body
+          ? await reqCall.send(body(ids))
+          : await reqCall;
       expect(res.status).toBe(404);
       expect(res.body.error.code).toBe('NOT_FOUND');
+      expect(res.body.data).toBeNull();
     }
   );
+});
+
+describe('Tenant isolation route walker', () => {
+  it('every parameterised route the app mounts has a cross-org case', () => {
+    const mounted = Object.entries(buildOpenApiDocument().paths)
+      .filter(([p]) => p.includes('{'))
+      .flatMap(([p, ops]) =>
+        Object.keys(/** @type {object} */ (ops)).map(
+          (m) => `${m.toUpperCase()} ${p.replace(/\{(\w+)\}/g, ':$1')}`
+        )
+      );
+    const covered = new Set(ISOLATION_CASES.map((c) => `${c.methodUpper} ${c.path}`));
+    expect(mounted.filter((route) => !covered.has(route))).toEqual([]);
+    expect(mounted.length).toBeGreaterThanOrEqual(30);
+  });
 });

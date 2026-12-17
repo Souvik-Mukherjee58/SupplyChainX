@@ -11,7 +11,7 @@ It has since failed on commits that changed no runtime code:
 | Commit    | Change                                             | Steady p95 | Outcome                                                                  |
 | --------- | -------------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
 | `8054890` | ML feature rounding (backend feature helpers only) | 275.64 ms  | Failed. Passed on rerun of the same commit (run 50045160442, attempt 2). |
-| `f74580a` | Tests, docs and CI configuration only              | 334.21 ms  | Failed (run 50068285291). Rerun requested.                               |
+| `f74580a` | Tests, docs and CI configuration only              | 334.21 ms  | Failed. Passed on rerun of the same commit (run 50068285291, attempt 2). |
 
 In both failures the slowdown is spread across CPU-bound endpoints the commits did not touch (login, dashboard, forecast), which points at runner contention rather than a regression. A gate that fails on unchanged code cannot tell a regression from noise. The fix belongs in Phase 4: keep the p95 budget, but measure it where it is stable, and record the runner's CPU so a run can be judged. Until then, a strict-k6 failure on a commit is rerun once before it is treated as real, and both attempts are recorded here.
 

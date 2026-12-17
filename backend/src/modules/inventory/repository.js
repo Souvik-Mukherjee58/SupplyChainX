@@ -32,7 +32,8 @@ function buildBalanceFilter({ orgId, warehouseId, productId, asObjectId = false 
  */
 async function aggregateLowStockBalances({ filter, orgObjId, skip, limit }) {
   const rows = await InventoryBalance.aggregate([
-    { $match: filter },
+    // orgId is restated so the pipeline is scoped on its own, not only through the caller's filter.
+    { $match: { ...filter, orgId: orgObjId } },
     { $lookup: { from: 'products', localField: 'productId', foreignField: '_id', as: 'product' } },
     { $unwind: '$product' },
     { $match: { 'product.orgId': orgObjId } },
