@@ -1,0 +1,36 @@
+# git grep against commit 783b52a (HEAD at baseline), excluding docs/ and lockfiles
+# Note: the 15 '.skip(' hits are Mongoose query pagination (Model.find().skip(n)), not test skips.
+== eslint-disable : 0
+== @ts-ignore : 0
+== @ts-expect-error : 0
+== @ts-nocheck : 0
+== type: *ignore : 0
+== pyright: *ignore : 1
+783b52a:ml-service/tests/test_error_catalog.py:58:        class _Rogue(MlServiceError):  # pyright: ignore[reportUnusedClass]
+== noqa : 0
+== pragma: no cover : 0
+== istanbul ignore|c8 ignore|v8 ignore : 0
+== Stryker disable : 0
+== \.skip\( : 15
+783b52a:backend/src/modules/anomalies/repository.js:83:        .skip(skip)
+783b52a:backend/src/modules/anomalies/repository.js:153:      PredictionLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/audit/repository.js:38:      AuditLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/auth/repository.js:59:        .skip(skip)
+783b52a:backend/src/modules/dlq/repository.js:21:      DeadLetterRecord.find(filter).sort({ failedAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/inventory/repository.js:182:        .skip(skip)
+783b52a:backend/src/modules/inventory/repository.js:216:        .skip(skip)
+783b52a:backend/src/modules/notifications/repository.js:39:      Notification.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/procurement/repository.js:86:        .skip(skip)
+783b52a:backend/src/modules/procurement/repository.js:162:        .skip(skip)
+783b52a:backend/src/modules/products/repository.js:48:      Product.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/rbac/repository.js:38:        .skip(skip)
+783b52a:backend/src/modules/shipments/repository.js:67:        .skip(skip)
+783b52a:backend/src/modules/suppliers/repository.js:59:      Supplier.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+783b52a:backend/src/modules/warehouses/repository.js:49:      Warehouse.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+== \.only\( : 0
+== \bxit\( : 0
+== \bxdescribe\( : 0
+== pytest\.mark\.skip : 0
+== pytest\.skip\( : 0
+== skipif : 0
+== test\.fixme : 0

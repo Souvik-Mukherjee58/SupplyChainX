@@ -1,0 +1,37 @@
+﻿$ npm run test:e2e  # local chromium
+
+> supplychainx-frontend@1.0.0 test:e2e
+> playwright test
+
+node.exe : [WebServer] INFO:     Started server process [25372]
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] INF...process [25372]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:3652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 2 workers
+
+(node:8640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\dlq-admin.spec.js:9:1 › DLQ Admin: inspect pending dead-letter job and trigger idempotent replay (2.8s)
+  ok 2 e2e\analytics-csv.spec.js:4:1 › Analytics & CSV export: warehouse filter updates overview and exports valid org-scoped CSV (3.0s)
+  ok 3 e2e\forecast.spec.js:9:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations (2.9s)
+  ok 5 e2e\rbac-roles.spec.js:4:1 › RBAC role-hidden UI: read-only analyst cannot access DLQ Admin or mutation buttons (3.1s)
+  ok 4 e2e\procurement.spec.js:4:1 › Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory (7.1s)
+  ok 7 e2e\workflow-b-delay.spec.js:9:1 › Workflow B: create shipment with delay flag -> Predict Delay Risk -> synthetic badge + explanation (3.2s)
+  ok 6 e2e\workflow-a.spec.js:4:1 › Workflow A: stock drop below reorderPoint -> auto DRAFT requisition -> human submit & approve -> PO (4.9s)
+  ok 8 e2e\workflow-c-anomaly.spec.js:4:1 › Workflow C: extreme stock spike receipt triggers AnomalyAlert -> inspect and acknowledge (2.6s)
+
+  8 passed (39.7s)
+EXIT=0

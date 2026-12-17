@@ -1,0 +1,7 @@
+$ npm run shared:check  # 783b52a 2026-12-17T10:52:00Z
+
+> supplychainx-monorepo@1.0.0 shared:check
+> node scripts/sync-shared.js --check
+
+shared:sync copies are current
+EXIT=0

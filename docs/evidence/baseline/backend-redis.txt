@@ -1,0 +1,15 @@
+﻿$ npm run test:redis  # local, redis:7.4.1-alpine
+
+> supplychainx-backend@1.0.0 test:redis
+> vitest run --config vitest.redis.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:28:32
+   Duration  25.45s (tests 83%, import 11%, setup 3%, transform 3%)
+
+EXIT=0

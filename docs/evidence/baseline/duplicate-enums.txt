@@ -1,0 +1,49 @@
+[ACKNOWLEDGED, OPEN, RESOLVED]
+  backend/src/modules/anomalies/model.js:141
+  backend/src/modules/anomalies/schema.js:14
+[adjustment, issue, receipt, transfer]
+  backend/src/modules/inventory/schema.js:6
+  frontend/src/schemas/index.js:58
+[analyst, inventory_manager, owner, procurement_manager, supply_chain_manager, warehouse_manager]
+  backend/src/modules/rbac/schema.js:9
+  frontend/src/permissions/rbac.js:8
+[anomaly_alert, low_stock_reorder, shipment_delayed, system]
+  backend/src/modules/notifications/model.js:14
+  backend/src/modules/notifications/schema.js:18
+[APPROVED, CONVERTED_TO_PO, DRAFT, REJECTED, SUBMITTED]
+  backend/src/modules/procurement/model.js:73
+  backend/src/modules/procurement/schema.js:6
+  backend/src/modules/procurement/schema.js:7
+[CANCELLED, DELAYED, DELIVERED, IN_TRANSIT, LABEL_CREATED, OUT_FOR_DELIVERY]
+  backend/src/modules/shipments/model.js:83
+  backend/src/modules/shipments/schema.js:52
+[CLOSED, OPEN, PARTIALLY_RECEIVED, RECEIVED]
+  backend/src/modules/procurement/model.js:165
+  backend/src/modules/procurement/schema.js:24
+  backend/src/modules/procurement/schema.js:25
+[critical, warning]
+  backend/src/modules/anomalies/model.js:116
+  backend/src/modules/anomalies/schema.js:15
+[delivery_delay, demand_forecast, inventory_anomaly]
+  backend/src/modules/anomalies/model.js:23
+  backend/src/modules/anomalies/schema.js:29
+  ml-service/app/inference.py:28
+[false, true]
+  backend/src/modules/inventory/schema.js:13
+  backend/src/modules/notifications/schema.js:15
+  backend/src/modules/shipments/schema.js:62
+[inventory_manager, owner, procurement_manager, supply_chain_manager]
+  backend/src/modules/notifications/model.js:35
+  backend/src/workflows/reorderPersistence.js:178
+[owner, procurement_manager, supply_chain_manager, warehouse_manager]
+  backend/src/modules/shipments/delayPredictor.js:45
+  backend/src/modules/shipments/shipmentHelpers.js:82
+  backend/src/modules/shipments/shipmentHelpers.js:142
+[PENDING, REPLAYED]
+  backend/src/modules/dlq/schema.js:14
+  backend/src/queues/models.js:142
+[SIM-BACKUP-AIR, SIM-COASTAL, SIM-EXPRESS, SIM-FREIGHT]
+  backend/src/modules/shipments/carrierAdapter.js:40
+  backend/src/modules/shipments/carrierAdapter.js:41
+  backend/src/modules/shipments/model.js:48
+14 literal set(s) defined in more than one file

@@ -1,0 +1,1585 @@
+﻿$ npm run test:mutation  # local, cwd A:\SupplyChainX\frontend
+
+> supplychainx-frontend@1.0.0 test:mutation
+> stryker run stryker.config.mjs
+
+[32m16:31:12 (2744) INFO ProjectReader[39m Found 11 of 106 file(s) to be mutated using incremental report with 824 mutant(s), and 159 test(s).
+[32m16:31:12 (2744) INFO Instrumenter[39m Instrumented 11 source file(s) with 824 mutant(s)
+[32m16:31:13 (2744) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m16:31:14 (2744) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m16:31:15 (2744) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m16:32:50 (2744) INFO DryRunExecutor[39m Initial test run succeeded. Ran 159 tests in 1 minute and 34 seconds (net 33005.34649999999 ms, overhead 61815.65350000001 ms).
+[32m16:32:50 (2744) INFO IncrementalDiffer[39m Incremental report:
+	Mutants:	0 files changed (+0 -0)
+	Tests:		0 files changed (+0 -0)
+	Result:		818 of 824 mutant result(s) are reused.
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 0/6 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 0/6 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 0/6 tested (0 survived, 0 timed out)
+Mutation testing 28% (elapsed: <1m, remaining: ~1m) 2/6 tested (2 survived, 0 timed out)
+
+All tests
+  unit
+    api.test.js
+      ✓ token store > keeps the access token in memory only and treats empty as none [line 33] (killed 3)
+      ✓ apiRequest > sends JSON with the bearer token and returns the success envelope [line 43] (killed 32)
+      ✓ apiRequest > omits Content-Type and Authorization when there is no body or token [line 65] (killed 2)
+      ✓ apiRequest > turns an error envelope into an ApiError with status, code, message and details [line 79] (killed 11)
+      ✓ apiRequest > falls back to REQUEST_FAILED with the status when the body is not an envelope [line 101] (killed 8)
+      ~ apiRequest > rejects a 200 whose envelope says success: false [line 111] (covered 82)
+      ✓ apiRequest > refreshes once on 401 and retries with the new token [line 118] (killed 24)
+      ✓ apiRequest > calls the auth-failure hook and clears the token when refresh fails [line 145] (killed 13)
+      ✓ apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty [line 166] (killed 4)
+      ~ apiRequest > never refreshes for /auth/login [line 175] (covered 87)
+      ~ apiRequest > never refreshes for /auth/register [line 175] (covered 90)
+      ✓ apiRequest > does not refresh when skipAuthRetry is set [line 195] (killed 1)
+      ✓ apiRequest > aborts after the timeout [line 210] (killed 3)
+      ✓ apiRequest > honours an external abort signal [line 220] (killed 6)
+      ✓ createLinkedSignal > starts aborted when the external signal already is [line 235] (killed 3)
+      ✓ createLinkedSignal > follows a later external abort, and stops following after cleanup [line 244] (killed 4)
+      ✓ createLinkedSignal > times out with an AbortError and clears the timer on cleanup [line 258] (killed 5)
+      ~ parseApiJson > returns the envelope for an OK success body [line 275] (covered 12)
+      ~ parseApiJson > uses the server code but the fallback message when only a code is sent [line 282] (covered 27)
+      ✓ upload and raw download > uploads multipart form data with the doc type and file name [line 294] (killed 10)
+      ✓ upload and raw download > defaults the doc type to compliance and reports upload failures [line 317] (killed 2)
+      ✓ upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise [line 333] (killed 8)
+      ✓ auth API wrappers > posts credentials without auth retry and unwraps session payloads [line 349] (killed 4)
+    hookContracts.test.jsx
+      ✓ query keys > dashboard caches summary, analytics (per filters) and each filter lookup [line 65] (killed 11)
+      ✓ query keys > analytics and filter lookups fail fast without retrying [line 87] (killed 4)
+      ✓ query keys > inventory caches balances, movements and lookups under their own keys [line 99] (killed 11)
+      ✓ query keys > operations hooks key anomalies, DLQ, forecast lookups and team data [line 121] (killed 13)
+      ✓ query keys > procurement and shipments key their lists and lookups [line 151] (killed 14)
+      ✓ mutations without optional callbacks > inventory, master data and operations [line 185] (killed 5)
+      ✓ mutations without optional callbacks > procurement and shipments [line 203] (killed 5)
+    hooks.test.jsx
+      ✓ dashboard hooks > builds the analytics query string from set filters only [line 105] (killed 31)
+      ✓ dashboard hooks > omits the query string when no filter is set and exports a blob [line 130] (killed 3)
+      ✓ inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab [line 144] (killed 4)
+      ✓ inventory hooks > loads movements plus lookups on the movements tab when the user can move stock [line 154] (killed 7)
+      ✓ inventory hooks > records a movement, invalidates inventory and dashboard, and reports errors [line 171] (killed 10)
+      ✓ master data hooks > lists warehouses with page and an encoded search term [line 198] (killed 5)
+      ✓ master data hooks > lists products with page and an encoded search term [line 198] (killed 5)
+      ✓ master data hooks > lists suppliers with page and an encoded search term [line 198] (killed 5)
+      ✓ master data hooks > lists without a search parameter when search is blank [line 205] (killed 1)
+      ✓ master data hooks > loads the supplier dropdown only when enabled [line 212] (killed 4)
+      ✓ master data hooks > warehouses create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+      ✓ master data hooks > products create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+      ✓ master data hooks > suppliers create/delete call the API, invalidate the list and report errors [line 227] (killed 18)
+      ✓ master data hooks > uploads supplier documents as compliance and refreshes suppliers [line 247] (killed 6)
+      ✓ operations hooks > lists anomalies and DLQ records with an optional status filter [line 259] (killed 10)
+      ✓ operations hooks > acknowledges an anomaly and refreshes anomalies and notifications [line 271] (killed 9)
+      ✓ operations hooks > replays a DLQ job, passes the id to onSuccess and refreshes dependants [line 279] (killed 16)
+      ✓ operations hooks > loads forecast lookups and posts a forecast request [line 294] (killed 14)
+      ✓ operations hooks > loads team data according to permissions and creates invites [line 310] (killed 16)
+      ✓ operations hooks > loads users when permitted [line 331] (killed 3)
+      ✓ procurement hooks > loads the active tab list plus lookups [line 343] (killed 19)
+      ✓ procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations [line 363] (killed 32)
+      ✓ shipment hooks > loads shipments and only loads PO options when asked [line 403] (killed 8)
+      ✓ shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts [line 413] (killed 29)
+      ✓ notification feed > does nothing until authenticated with a token [line 447] (killed 1)
+      ✓ notification feed > loads notifications, subscribes over the socket with the token and refreshes on events [line 455] (killed 44)
+    procurementController.test.jsx
+      ✓ useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults [line 66] (killed 7)
+      ✓ useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier [line 82] (killed 5)
+      ✓ useProcurementController > pre-fills receive quantities with the remaining amount per item [line 102] (killed 2)
+      ✓ useProcurementController > closes a PO and clears errors and the receive dialog on success [line 119] (killed 3)
+      ✓ useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error [line 141] (killed 2)
+      ✓ useProcurementController > creating a requisition resets the form and closes the dialog [line 167] (killed 3)
+      ~ useProcurementController > hides every action without permissions [line 178] (covered 145)
+  App.test.jsx
+    ~ SupplyChainX Frontend Core (1.10) > shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs [line 12] (covered 207)
+    ~ SupplyChainX Frontend Core (1.10) > automatically refreshes access token on 401 and displays error state with retry on failure [line 94] (covered 205)
+  AuthAndNav.test.jsx
+    ~ Auth Flows, Token Refresh & Permission Nav (R2) > shows Zod validation errors on empty login form [line 25] (covered 35)
+    ✓ Auth Flows, Token Refresh & Permission Nav (R2) > shows server error banner on invalid credentials [line 37] (killed 4)
+    ✓ Auth Flows, Token Refresh & Permission Nav (R2) > validates register form fields and registers new organization [line 61] (killed 4)
+    ✓ Auth Flows, Token Refresh & Permission Nav (R2) > logs out and redirects to /login when refresh fails after 401 [line 119] (killed 1)
+    ✓ Auth Flows, Token Refresh & Permission Nav (R2) > hides nav items and action buttons when role lacks permissions [line 167] (killed 3)
+    ~ Auth Flows, Token Refresh & Permission Nav (R2) > logs out cleanly when clicking Logout button [line 219] (covered 224)
+  InventoryPage.test.jsx
+    ✓ InventoryPage > renders balances with valuation and low-stock badges [line 41] (killed 4)
+    ✓ InventoryPage > requests only low-stock balances when the filter is ticked [line 51] (killed 1)
+    ✓ InventoryPage > shows the movement history tab [line 68] (killed 1)
+    ✓ InventoryPage > records a receipt with the typed payload and closes the dialog [line 94] (killed 11)
+    ~ InventoryPage > records a transfer with a destination warehouse [line 127] (covered 196)
+    ~ InventoryPage > records an adjustment as a signed quantity delta [line 159] (covered 196)
+    ✓ InventoryPage > keeps the dialog open and shows the server error when posting fails [line 191] (killed 1)
+    ~ InventoryPage > shows the error state with retry when balances fail to load [line 210] (covered 196)
+    ~ InventoryPage > hides Record Movement from users without inventory:move [line 220] (covered 176)
+  MasterAndOpsPages.test.jsx
+    ~ ProductsPage > creates a product with integer paise and a preferred supplier [line 30] (covered 178)
+    ~ ProductsPage > deletes a product and hides write actions for read-only users [line 72] (covered 173)
+    ~ ProductsPage > shows the API error inside the dialog [line 99] (covered 188)
+    ~ WarehousesPage > creates a warehouse with a nested location and deletes one [line 130] (covered 176)
+    ~ WarehousesPage > hides write actions for read-only users [line 165] (covered 159)
+    ✓ AnomaliesPage > acknowledges an open alert and filters by status [line 192] (killed 5)
+    ~ AnomaliesPage > hides acknowledge for read-only users and shows the empty state [line 217] (covered 154)
+    ✓ DlqPage > replays a pending job, labels replayed ones, and filters by status [line 254] (killed 3)
+    ~ DlqPage > shows the load error and the empty state [line 279] (covered 169)
+    ~ DlqPage > hides replay for users without dlq:replay [line 289] (covered 155)
+    ~ ForecastPage > runs a forecast for the selected product, scope and horizon [line 317] (covered 168)
+    ~ ForecastPage > reports an ML outage [line 339] (covered 182)
+  PagesStates.test.jsx
+    ~ Page Loading, Empty & Error States (R2) > Dashboard renders loading state [line 188] (covered 193)
+    ~ Page Loading, Empty & Error States (R2) > Warehouses renders loading state [line 188] (covered 160)
+    ~ Page Loading, Empty & Error States (R2) > Suppliers renders loading state [line 188] (covered 163)
+    ~ Page Loading, Empty & Error States (R2) > Products renders loading state [line 188] (covered 168)
+    ✓ Page Loading, Empty & Error States (R2) > Inventory renders loading state [line 188] (killed 3)
+    ✓ Page Loading, Empty & Error States (R2) > Procurement renders loading state [line 188] (killed 4)
+    ~ Page Loading, Empty & Error States (R2) > Team & Audit renders loading state [line 188] (covered 162)
+    ~ Page Loading, Empty & Error States (R2) > Dashboard renders empty state [line 209] (covered 193)
+    ~ Page Loading, Empty & Error States (R2) > Warehouses renders empty state [line 209] (covered 160)
+    ~ Page Loading, Empty & Error States (R2) > Suppliers renders empty state [line 209] (covered 163)
+    ~ Page Loading, Empty & Error States (R2) > Products renders empty state [line 209] (covered 168)
+    ✓ Page Loading, Empty & Error States (R2) > Inventory renders empty state [line 209] (killed 2)
+    ✓ Page Loading, Empty & Error States (R2) > Procurement renders empty state [line 209] (killed 1)
+    ~ Page Loading, Empty & Error States (R2) > Team & Audit renders empty state [line 209] (covered 162)
+    ~ Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500 [line 229] (covered 218)
+    ~ Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500 [line 229] (covered 185)
+    ~ Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500 [line 229] (covered 189)
+    ~ Page Loading, Empty & Error States (R2) > Products renders error state on API 500 [line 229] (covered 194)
+    ~ Page Loading, Empty & Error States (R2) > Inventory renders error state on API 500 [line 229] (covered 209)
+    ~ Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500 [line 229] (covered 263)
+    ~ Page Loading, Empty & Error States (R2) > Team & Audit renders error state on API 500 [line 229] (covered 188)
+    ~ Page Loading, Empty & Error States (R2) > Forecast page renders empty state initially [line 248] (covered 162)
+  Phase2Features.test.jsx
+    ✓ Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly [line 119] (killed 3)
+    ~ Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read [line 171] (covered 198)
+    ✓ Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download [line 210] (killed 1)
+    ~ Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions [line 250] (covered 180)
+    ~ Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible [line 305] (covered 169)
+    ~ Phase 2 Frontend Features & API Client Coverage > renders DlqPage and triggers idempotent replay [line 352] (covered 169)
+  ProcurementAndForecast.test.jsx
+    ✓ Procurement Form, Products & Forecast Baseline Rendering (R2) > validates and submits a new requisition in ProcurementPage [line 43] (killed 3)
+    ✓ Procurement Form, Products & Forecast Baseline Rendering (R2) > validates Products integer paise preview and creates product [line 117] (killed 2)
+    ~ Procurement Form, Products & Forecast Baseline Rendering (R2) > displays Baseline label when Forecast API serves seasonal_naive baseline [line 163] (covered 194)
+    ~ Procurement Form, Products & Forecast Baseline Rendering (R2) > shows Forecast error state when ML service fails [line 223] (covered 194)
+  ProcurementPage.test.jsx
+    ✓ ProcurementPage — requisitions > offers only the actions each status and requester allow [line 91] (killed 15)
+    ✓ ProcurementPage — requisitions > submits, approves and rejects with the row version [line 109] (killed 1)
+    ✓ ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab [line 136] (killed 6)
+    ✓ ProcurementPage — requisitions > creates a requisition from the form [line 160] (killed 3)
+    ✓ ProcurementPage — requisitions > shows the API message when an action is rejected [line 186] (killed 1)
+    ~ ProcurementPage — requisitions > hides every write action from read-only users [line 203] (covered 237)
+    ✓ ProcurementPage — purchase orders > receives the remaining quantity by default and an edited quantity when changed [line 218] (killed 7)
+    ✓ ProcurementPage — purchase orders > closes a received PO and hides Receive Goods on it [line 241] (killed 6)
+    ~ ProcurementPage — purchase orders > shows the empty state when there are no purchase orders [line 257] (covered 240)
+  ShipmentsPage.test.jsx
+    ~ ShipmentsPage > lists shipments and offers tracking actions only for undelivered ones [line 87] (covered 164)
+    ~ ShipmentsPage > sends advance, delay and deliver tracking events [line 97] (covered 182)
+    ~ ShipmentsPage > shows the ML delay prediction breakdown and dismisses it [line 114] (covered 180)
+    ~ ShipmentsPage > opens the tracking history timeline [line 134] (covered 164)
+    ~ ShipmentsPage > creates a shipment for an open PO with an idempotency key [line 143] (covered 180)
+    ~ ShipmentsPage > surfaces tracking API errors as an alert [line 173] (covered 186)
+    ~ ShipmentsPage > hides create and tracking actions from read-only users [line 189] (covered 164)
+    ~ ShipmentsPage > shows the empty state [line 201] (covered 164)
+  SuppliersPage.test.jsx
+    ~ SuppliersPage > lists suppliers with on-time rate and document counts [line 33] (covered 162)
+    ✓ SuppliersPage > sends the search term to the API [line 43] (killed 1)
+    ✓ SuppliersPage > creates a supplier with nested contact and document metadata [line 59] (killed 1)
+    ~ SuppliersPage > shows validation errors and keeps the dialog open on an API error [line 95] (covered 183)
+    ✓ SuppliersPage > uploads a compliance document and reports success or the API error [line 117] (killed 2)
+    ✓ SuppliersPage > deletes a supplier [line 141] (killed 2)
+    ~ SuppliersPage > hides create, upload and delete from read-only users [line 158] (covered 162)
+    ~ SuppliersPage > shows the error state when the list fails [line 170] (covered 176)
+  TeamAndInvite.test.jsx
+    ~ TeamPage > lists members with role labels and the audit log [line 35] (covered 161)
+    ~ TeamPage > invites a user and shows the dev link notice [line 47] (covered 173)
+    ~ TeamPage > confirms the invited email when no dev link is returned [line 70] (covered 173)
+    ~ TeamPage > keeps the dialog open with the API error [line 83] (covered 183)
+    ~ TeamPage > hides the invite button without users:invite [line 100] (covered 161)
+    ✓ AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard [line 114] (killed 4)
+    ~ AcceptInvitePage > validates locally before calling the API [line 144] (covered 35)
+    ~ AcceptInvitePage > shows the API error for an expired invite [line 151] (covered 115)
+  WarehousesAndForecast.test.jsx
+    ✓ Warehouses & Forecast Pages > renders empty state then creates a warehouse via RHF+Zod modal [line 37] (killed 2)
+    ~ Warehouses & Forecast Pages > renders ML demand forecast with model version, metrics, and feature contributions [line 74] (covered 194)
+
+[Survived] ObjectLiteral
+src/api/auth.js:12:44
+-     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
++     const res = await apiRequest('/auth/me', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 86 more tests!
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:12:61
+-     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
++     const res = await apiRequest('/auth/me', { skipAuthRetry: false });
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 86 more tests!
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:25:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    Auth Flows, Token Refresh & Permission Nav (R2) > shows server error banner on invalid credentials
+    SupplyChainX Frontend Core (1.10) > shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:39:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    Auth Flows, Token Refresh & Permission Nav (R2) > validates register form fields and registers new organization
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:53:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard
+    AcceptInvitePage > shows the API error for an expired invite
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:60:69
+-     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: true });
++     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: false });
+Tests ran:
+    Auth Flows, Token Refresh & Permission Nav (R2) > logs out cleanly when clicking Logout button
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] OptionalChaining
+src/api/client.js:9:18
+-   const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++   const API_BASE = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/api/client.js:9:36
+-   const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++   const API_BASE = import.meta.env?.[""] || 'http://localhost:4000/api/v1';
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/api/client.js:51:45
+-           const body = await res.json().catch(() => null);
++           const body = await res.json().catch(() => undefined);
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 96 more tests!
+
+
+[Survived] LogicalOperator
+src/api/client.js:52:13
+-           if (!res.ok || !body?.success) {
++           if (!res.ok && !body?.success) {
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 96 more tests!
+
+
+[Survived] OptionalChaining
+src/api/client.js:52:25
+-           if (!res.ok || !body?.success) {
++           if (!res.ok || !body.success) {
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 87 more tests!
+
+
+[Survived] OptionalChaining
+src/api/client.js:56:13
+-               body?.error?.code || errorCode('UNAUTHORIZED'),
++               body?.error.code || errorCode('UNAUTHORIZED'),
+Tests ran:
+    AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard
+    AcceptInvitePage > validates locally before calling the API
+    AcceptInvitePage > shows the API error for an expired invite
+  and 8 more tests!
+
+
+[Survived] OptionalChaining
+src/api/client.js:57:13
+-               body?.error?.message || 'Session expired'
++               body?.error.message || 'Session expired'
+Tests ran:
+    AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard
+    AcceptInvitePage > validates locally before calling the API
+    AcceptInvitePage > shows the API error for an expired invite
+  and 8 more tests!
+
+
+[NoCoverage] BooleanLiteral
+src/api/client.js:75:60
+-   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
++   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = true) {
+
+[NoCoverage] BooleanLiteral
+src/api/client.js:107:21
+-     { skipAuthRetry = false, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
++     { skipAuthRetry = true, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+
+[Survived] BlockStatement
+src/api/client.js:118:13
+-     } finally {
+-       linked.cleanup();
+-     }
++     } finally {}
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 146 more tests!
+
+
+[Survived] CallExpression
+src/api/client.js:119:5
+-       linked.cleanup();
++       ;
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 146 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.js:131:11
+-         if (onAuthFailureCallback) onAuthFailureCallback();
++         if (true) onAuthFailureCallback();
+Tests ran:
+    Auth Flows, Token Refresh & Permission Nav (R2) > logs out and redirects to /login when refresh fails after 401
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+
+
+[Survived] ConditionalExpression
+src/api/client.js:160:22
+-     const serialized = body !== undefined ? JSON.stringify(body) : undefined;
++     const serialized = true ? JSON.stringify(body) : undefined;
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 141 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.js:166:11
+-         ...(serialized !== undefined ? { body: serialized } : {}),
++         ...(true ? { body: serialized } : {}),
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 141 more tests!
+
+
+[NoCoverage] StringLiteral
+src/api/client.js:184:46
+-     formData.append('file', file, file.name || 'document');
++     formData.append('file', file, file.name || "");
+
+[Survived] ObjectLiteral
+src/api/client.js:194:5
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       {}
+Tests ran:
+    SuppliersPage > uploads a compliance document and reports success or the API error
+    master data hooks > uploads supplier documents as compliance and refreshes suppliers
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+  and 2 more tests!
+
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:194:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+
+[Survived] ArrowFunction
+src/api/client.js:206:5
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => undefined,
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+    Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/api/client.js:206:12
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => ({}),
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+    Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download
+  and 1 more test!
+
+
+[Survived] BooleanLiteral
+src/api/client.js:206:59
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => ({ method: 'GET', headers: buildAuthHeaders({}, true) }),
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+    Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/api/client.js:207:5
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       {}
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+    Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download
+  and 1 more test!
+
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:207:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+
+[Survived] ObjectLiteral
+src/api/client.js:127:22
+-           ...(signal ? { signal } : {}),
++           ...(signal ? {} : {}),
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] BooleanLiteral
+src/api/client.js:126:24
+-           skipAuthRetry: true,
++           skipAuthRetry: false,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 14 more tests!
+
+
+[Survived] MethodExpression
+src/api/client.js:93:6
+-       !path.startsWith('/auth/login') &&
++       !path.endsWith('/auth/login') &&
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 18 more tests!
+
+
+[Survived] ObjectLiteral
+src/api/client.js:125:57
+-         return fetchWithAuthRetry(path, buildRequestInit, {
+-           skipAuthRetry: true,
+-           ...(signal ? { signal } : {}),
+-           timeoutMs,
+-         });
++         return fetchWithAuthRetry(path, buildRequestInit, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 14 more tests!
+
+
+[Survived] MethodExpression
+src/api/client.js:94:6
+-       !path.startsWith('/auth/register')
++       !path.endsWith('/auth/register')
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 17 more tests!
+
+
+[Survived] ObjectLiteral
+src/api/http.js:32:65
+-         externalSignal.addEventListener('abort', onExternalAbort, { once: true });
++         externalSignal.addEventListener('abort', onExternalAbort, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 118 more tests!
+
+
+[Survived] BooleanLiteral
+src/api/http.js:32:73
+-         externalSignal.addEventListener('abort', onExternalAbort, { once: true });
++         externalSignal.addEventListener('abort', onExternalAbort, { once: false });
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 118 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/http.js:36:5
+-       timeoutMs > 0
++       true
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 149 more tests!
+
+
+[Survived] EqualityOperator
+src/api/http.js:36:5
+-       timeoutMs > 0
++       timeoutMs >= 0
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 149 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/http.js:46:11
+-         if (timer !== null) clearTimeout(timer);
++         if (true) clearTimeout(timer);
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 149 more tests!
+
+
+[Survived] ArrowFunction
+src/api/http.js:74:80
+-     const payload = /** @type {ApiEnvelope<T> | null} */ (await res.json().catch(() => null));
++     const payload = /** @type {ApiEnvelope<T> | null} */ (await res.json().catch(() => undefined));
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 142 more tests!
+
+
+[Survived] LogicalOperator
+src/api/http.js:75:7
+-     if (res.ok && payload && payload.success) return payload;
++     if (res.ok || payload && payload.success) return payload;
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 142 more tests!
+
+
+[Survived] OptionalChaining
+src/api/http.js:27:50
+-     const onExternalAbort = () => controller.abort(externalSignal?.reason);
++     const onExternalAbort = () => controller.abort(externalSignal.reason);
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 26 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useDashboardQueries.js:26:30
+-     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
++     const keys = ['startDate', "", 'warehouseId', 'supplierId', 'productId'];
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useDashboardQueries.js:26:56
+-     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
++     const keys = ['startDate', 'endDate', 'warehouseId', "", 'productId'];
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:41:52
+-         const req = apiRequest('/dashboard/summary', { signal });
++         const req = apiRequest('/dashboard/summary', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:49:76
+-         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, { signal });
++         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:58:61
+-         const req = apiRequest('/warehouses?page=1&limit=50', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=50', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:67:60
+-         const req = apiRequest('/suppliers?page=1&limit=50', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=50', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:76:59
+-         const req = apiRequest('/products?page=1&limit=50', { signal });
++         const req = apiRequest('/products?page=1&limit=50', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Dashboard renders empty state
+    Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500
+  and 12 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:27:9
+-           {
+-             signal,
+-           }
++           {}
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Inventory renders loading state
+    Page Loading, Empty & Error States (R2) > Inventory renders empty state
+    Page Loading, Empty & Error States (R2) > Inventory renders error state on API 500
+  and 11 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:39:76
+-         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, {});
+Tests ran:
+    InventoryPage > shows the movement history tab
+    inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+    query keys > inventory caches balances, movements and lookups under their own keys
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:48:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Inventory renders loading state
+    Page Loading, Empty & Error States (R2) > Inventory renders empty state
+    Page Loading, Empty & Error States (R2) > Inventory renders error state on API 500
+  and 10 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:57:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Inventory renders loading state
+    Page Loading, Empty & Error States (R2) > Inventory renders empty state
+    Page Loading, Empty & Error States (R2) > Inventory renders error state on API 500
+  and 10 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:21:81
+-         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders empty state
+    Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:53:74
+-     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
++     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 4 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:58:79
+-         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useMasterDataQueries.js:67:15
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: [],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:67:16
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: ["", 'dropdown'],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:67:29
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: ['suppliers', ""],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:70:61
+-         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Products renders loading state
+    Page Loading, Empty & Error States (R2) > Products renders empty state
+    Page Loading, Empty & Error States (R2) > Products renders error state on API 500
+  and 5 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useMasterDataQueries.js:87:7
+-         handlers.onSuccess?.();
++         handlers.onSuccess();
+Tests ran:
+    ProductsPage > creates a product with integer paise and a preferred supplier
+    master data hooks > products create/delete call the API, invalidate the list and report errors
+    Procurement Form, Products & Forecast Baseline Rendering (R2) > validates Products integer paise preview and creates product
+
+
+[Survived] OptionalChaining
+src/hooks/useMasterDataQueries.js:89:44
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: (/** @type {Error} */ err) => handlers.onError(err),
+Tests ran:
+    ProductsPage > shows the API error inside the dialog
+    master data hooks > products create/delete call the API, invalidate the list and report errors
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:103:74
+-     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
++     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders empty state
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 9 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:105:16
+-       queryKey: ['suppliers', page, search],
++       queryKey: ["", page, search],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders empty state
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 10 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:108:80
+-         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders empty state
+    Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500
+  and 10 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:134:76
+-         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: 'compliance' }),
++         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: "" }),
+Tests ran:
+    SuppliersPage > uploads a compliance document and reports success or the API error
+    master data hooks > uploads supplier documents as compliance and refreshes suppliers
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:13:35
+-     const apiBase = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++     const apiBase = import.meta.env[""] || 'http://localhost:4000/api/v1';
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 89 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:13:54
+-     const apiBase = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++     const apiBase = import.meta.env['VITE_API_URL'] || "";
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 89 more tests!
+
+
+[Survived] ConditionalExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (false) {
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 89 more tests!
+
+
+[Survived] MethodExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (apiBase.endsWith('/')) {
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 89 more tests!
+
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:14:32
+-     if (apiBase.startsWith('/')) {
+-       return window.location.origin;
+-     }
++     if (apiBase.startsWith('/')) {}
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:19:11
+-     } catch {
+-       return 'http://localhost:4000';
+-     }
++     } catch {}
+
+[NoCoverage] StringLiteral
+src/hooks/useNotificationFeed.js:20:12
+-       return 'http://localhost:4000';
++       return "";
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:29:15
+-       queryKey: ['notifications'],
++       queryKey: [],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:29:16
+-       queryKey: ['notifications'],
++       queryKey: [""],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:32:64
+-         const req = apiRequest('/notifications?page=1&limit=15', { signal });
++         const req = apiRequest('/notifications?page=1&limit=15', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 89 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useNotificationFeed.js:42:16
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => undefined,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:42:52
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({}),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+    Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:42:64
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+    Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:42:65
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+    Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+
+
+[Survived] ArrowFunction
+src/hooks/useNotificationFeed.js:47:16
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => undefined,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:47:52
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({}),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:47:64
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:47:65
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] LogicalOperator
+src/hooks/useNotificationFeed.js:52:9
+-       if (!isAuthenticated || !token) return undefined;
++       if (!isAuthenticated && !token) return undefined;
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:71:6
+-     }, [isAuthenticated, queryClient]);
++     }, []);
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Dashboard renders loading state
+    Page Loading, Empty & Error States (R2) > Warehouses renders loading state
+    Page Loading, Empty & Error States (R2) > Suppliers renders loading state
+  and 90 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useOperationsQueries.js:21:77
+-     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : '';
++     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : "Stryker was here!";
+Tests ran:
+    AnomaliesPage > acknowledges an open alert and filters by status
+    AnomaliesPage > hides acknowledge for read-only users and shows the empty state
+    Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:26:71
+-         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, { signal });
++         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, {});
+Tests ran:
+    AnomaliesPage > acknowledges an open alert and filters by status
+    AnomaliesPage > hides acknowledge for read-only users and shows the empty state
+    operations hooks > lists anomalies and DLQ records with an optional status filter
+  and 2 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:38:15
+-           body: { notes: 'Reviewed by manager' },
++           body: {},
+Tests ran:
+    AnomaliesPage > acknowledges an open alert and filters by status
+    operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+    Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+
+
+[Survived] StringLiteral
+src/hooks/useOperationsQueries.js:38:24
+-           body: { notes: 'Reviewed by manager' },
++           body: { notes: "" },
+Tests ran:
+    AnomaliesPage > acknowledges an open alert and filters by status
+    operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+    Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:57:74
+-         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, { signal });
++         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, {});
+Tests ran:
+    DlqPage > replays a pending job, labels replayed ones, and filters by status
+    DlqPage > shows the load error and the empty state
+    DlqPage > hides replay for users without dlq:replay
+  and 3 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:85:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Forecast page renders empty state initially
+    ForecastPage > runs a forecast for the selected product, scope and horizon
+    ForecastPage > reports an ML outage
+  and 5 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:93:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Forecast page renders empty state initially
+    ForecastPage > runs a forecast for the selected product, scope and horizon
+    ForecastPage > reports an ML outage
+  and 5 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:120:61
+-         const req = apiRequest('/rbac/users?page=1&limit=50', { signal });
++         const req = apiRequest('/rbac/users?page=1&limit=50', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Team & Audit renders loading state
+    Page Loading, Empty & Error States (R2) > Team & Audit renders empty state
+    Page Loading, Empty & Error States (R2) > Team & Audit renders error state on API 500
+  and 7 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:129:67
+-         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, { signal });
++         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Team & Audit renders loading state
+    Page Loading, Empty & Error States (R2) > Team & Audit renders empty state
+    Page Loading, Empty & Error States (R2) > Team & Audit renders error state on API 500
+  and 7 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:20:17
+-   const nullReq = () => null;
++   const nullReq = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:22:16
+-   const nullPo = () => null;
++   const nullPo = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:24:21
+-   const emptyQtyMap = () => ({});
++   const emptyQtyMap = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:50:68
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]._id ?? ''),
+Tests ran:
+    ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+
+
+[NoCoverage] StringLiteral
+src/hooks/useProcurementController.js:50:89
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? "Stryker was here!"),
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:72:52
+-     const [poSupplierId, setPoSupplierId] = useState('');
++     const [poSupplierId, setPoSupplierId] = useState("Stryker was here!");
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 17 more tests!
+
+
+[Survived] BooleanLiteral
+src/hooks/useProcurementController.js:107:63
+-         form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
++         form.reset({ quantity: 10, unitCostPaise: 1000, submit: false });
+Tests ran:
+    ProcurementPage — requisitions > creates a requisition from the form
+    Procurement Form, Products & Forecast Baseline Rendering (R2) > validates and submits a new requisition in ProcurementPage
+    useProcurementController > creating a requisition resets the form and closes the dialog
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:111:28
+-         state.setActionError('');
++         state.setActionError("Stryker was here!");
+Tests ran:
+    ProcurementPage — requisitions > submits, approves and rejects with the row version
+    ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+    useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error
+
+
+[Survived] ArrayDeclaration
+src/hooks/useProcurementController.js:120:58
+-     const suppliers = queries.suppliersQuery.data?.data ?? [];
++     const suppliers = queries.suppliersQuery.data?.data ?? ["Stryker was here"];
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 17 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:122:13
+-       userId: user?.id,
++       userId: user.id,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 17 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:21:81
+-         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 18 more tests!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useProcurementQueries.js:27:15
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: [],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:27:16
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: ["", 'purchase-orders', page],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:27:31
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: ['procurement', "", page],
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:30:84
+-         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, {});
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+    ProcurementPage — purchase orders > receives the remaining quantity by default and an edited quantity when changed
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/hooks/useProcurementQueries.js:33:14
+-       enabled: tab === 'purchase-orders',
++       enabled: true,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:39:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:47:61
+-         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:55:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementQueries.js:87:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementQueries.js:117:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    Page Loading, Empty & Error States (R2) > Procurement renders loading state
+    Page Loading, Empty & Error States (R2) > Procurement renders empty state
+    Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500
+  and 19 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:20:66
+-         const req = apiRequest(`/shipments?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/shipments?page=${page}&limit=10`, {});
+Tests ran:
+    shipment hooks > loads shipments and only loads PO options when asked
+    ShipmentsPage > lists shipments and offers tracking actions only for undelivered ones
+    ShipmentsPage > sends advance, delay and deliver tracking events
+  and 8 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:28:78
+-         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', { signal });
++         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', {});
+Tests ran:
+    shipment hooks > loads shipments and only loads PO options when asked
+    ShipmentsPage > creates a shipment for an open PO with an idempotency key
+    query keys > procurement and shipments key their lists and lookups
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:54:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > creates a shipment for an open PO with an idempotency key
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:54:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > creates a shipment for an open PO with an idempotency key
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:54:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > creates a shipment for an open PO with an idempotency key
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrowFunction
+src/hooks/useShipmentQueries.js:57:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > lists shipments and offers tracking actions only for undelivered ones
+    ShipmentsPage > sends advance, delay and deliver tracking events
+  and 8 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:67:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:67:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:67:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:68:37
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:68:49
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:68:50
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > sends advance, delay and deliver tracking events
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:85:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:85:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:85:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:86:37
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:86:49
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:86:50
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > shows the ML delay prediction breakdown and dismisses it
+    Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+  and 1 more test!
+
+
+[Survived] ArrowFunction
+src/hooks/useShipmentQueries.js:88:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    ShipmentsPage > lists shipments and offers tracking actions only for undelivered ones
+    ShipmentsPage > sends advance, delay and deliver tracking events
+  and 8 more tests!
+
+
+Ran 7.71 tests per mutant on average.
+------------------------------|------------------|----------|-----------|------------|----------|----------|
+                              | % Mutation score |          |           |            |          |          |
+File                          |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files                     |  83.52 |   84.45 |      678 |         1 |        125 |        9 |       11 |
+ api                          |  80.84 |   82.78 |      172 |         1 |         36 |        5 |        0 |
+  auth.js                     |  75.00 |   75.00 |       18 |         0 |          6 |        0 |        0 |
+  client.js                   |  80.43 |   83.46 |      110 |         1 |         22 |        5 |        0 |
+  http.js                     |  84.62 |   84.62 |       44 |         0 |          8 |        0 |        0 |
+ hooks                        |  84.47 |   85.04 |      506 |         0 |         89 |        4 |       11 |
+  useDashboardQueries.js      |  86.79 |   86.79 |       46 |         0 |          7 |        0 |        0 |
+  useInventoryQueries.js      |  92.45 |   92.45 |       49 |         0 |          4 |        0 |        1 |
+  useMasterDataQueries.js     |  88.29 |   88.29 |       98 |         0 |         13 |        0 |        2 |
+  useNotificationFeed.js      |  69.70 |   73.02 |       46 |         0 |         17 |        3 |        0 |
+  useOperationsQueries.js     |  91.00 |   91.00 |       91 |         0 |          9 |        0 |        2 |
+  useProcurementController.js |  85.92 |   87.14 |       61 |         0 |          9 |        1 |        0 |
+  useProcurementQueries.js    |  86.75 |   86.75 |       72 |         0 |         11 |        0 |        3 |
+  useShipmentQueries.js       |  69.35 |   69.35 |       43 |         0 |         19 |        0 |        3 |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m16:33:34 (2744) INFO JsonReporter[39m Your report can be found at: file:///A:/SupplyChainX/frontend/reports/mutation/mutation.json
+[32m16:33:34 (2744) INFO MutationTestReportHelper[39m Final mutation score of 83.52 is greater than or equal to break threshold 75
+[32m16:33:34 (2744) INFO MutationTestExecutor[39m Done in 2 minutes and 22 seconds.
+EXIT=0

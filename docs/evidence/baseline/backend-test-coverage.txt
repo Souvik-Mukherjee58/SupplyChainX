@@ -1,0 +1,54 @@
+﻿$ npm --prefix backend run test:coverage  # cwd A:\SupplyChainX
+
+> supplychainx-backend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+      Coverage enabled with v8
+
+
+ Test Files  32 passed (32)
+      Tests  527 passed (527)
+   Start at  16:23:47
+   Duration  70.25s (tests 91%, import 7%, transform 1%, setup 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    97.3 |    83.33 |     100 |   98.16 |                   
+ analytics         |      90 |    72.72 |     100 |   88.88 |                   
+  service.js       |      90 |    72.72 |     100 |   88.88 | 15                
+ anomalies         |   94.44 |       75 |     100 |   94.44 |                   
+  service.js       |   94.44 |       75 |     100 |   94.44 | 39                
+ audit             |     100 |    85.71 |     100 |     100 |                   
+  service.js       |     100 |    85.71 |     100 |     100 | 45                
+ auth              |   98.07 |    82.75 |     100 |      98 |                   
+  service.js       |   98.07 |    82.75 |     100 |      98 | 147               
+ dlq               |   96.77 |    83.33 |     100 |     100 |                   
+  service.js       |   96.77 |    83.33 |     100 |     100 | 35-36,47,101      
+ forecast          |     100 |    82.05 |     100 |     100 |                   
+  service.js       |     100 |    82.05 |     100 |     100 | 62-96,108,113     
+ inventory         |     100 |     92.3 |     100 |     100 |                   
+  service.js       |     100 |     92.3 |     100 |     100 | 51                
+ products          |   96.77 |    85.71 |     100 |   96.77 |                   
+  service.js       |   96.77 |    85.71 |     100 |   96.77 | 35                
+ rbac              |     100 |       90 |     100 |     100 |                   
+  service.js       |     100 |       90 |     100 |     100 | 78                
+ shipments         |   91.07 |       66 |     100 |   95.91 |                   
+  ...yPredictor.js |    90.9 |     62.5 |     100 |   95.23 | 234               
+  service.js       |   91.17 |    72.22 |     100 |   96.42 | 41                
+ suppliers         |     100 |    94.11 |     100 |     100 |                   
+  service.js       |     100 |    94.11 |     100 |     100 | 186               
+ warehouses        |   95.65 |    83.33 |     100 |   95.65 |                   
+  service.js       |   95.65 |    83.33 |     100 |   95.65 | 34                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.3% ( 397/408 )
+Branches     : 83.33% ( 225/270 )
+Functions    : 100% ( 118/118 )
+Lines        : 98.16% ( 375/382 )
+================================================================================
+EXIT=0

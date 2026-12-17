@@ -1,0 +1,7 @@
+$ npm run purpose:check  # 783b52a 2026-12-17T10:52:01Z
+
+> supplychainx-monorepo@1.0.0 purpose:check
+> node scripts/purpose-check.js
+
+purpose:check passed
+EXIT=0

@@ -1,0 +1,286 @@
+﻿$ npm run test:mutation  # local, cwd A:\SupplyChainX\backend
+
+> supplychainx-backend@1.0.0 test:mutation
+> stryker run stryker.config.mjs
+
+[32m16:27:59 (28240) INFO ProjectReader[39m No incremental result file found at reports/mutation/stryker-incremental.json, a full mutation testing run will be performed.
+[32m16:27:59 (28240) INFO ProjectReader[39m Found 4 of 217 file(s) to be mutated.
+[32m16:27:59 (28240) INFO Instrumenter[39m Instrumented 4 source file(s) with 236 mutant(s)
+[32m16:28:00 (28240) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m16:28:02 (28240) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m16:28:04 (28240) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m16:28:10 (28240) INFO DryRunExecutor[39m Initial test run succeeded. Ran 17 tests in 5 seconds (net 132.08720000000267 ms, overhead 5831.912799999997 ms).
+[33m16:28:10 (28240) WARN MutantTestPlanner[39m Detected 76 static mutants (32% of total) that are estimated to take 71% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 1% (elapsed: <1m, remaining: ~9m) 10/236 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: <1m, remaining: ~11m) 23/236 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: <1m, remaining: ~10m) 36/236 tested (2 survived, 0 timed out)
+Mutation testing 7% (elapsed: <1m, remaining: ~8m) 51/236 tested (3 survived, 0 timed out)
+Mutation testing 8% (elapsed: <1m, remaining: ~9m) 63/236 tested (4 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~1m, remaining: ~7m) 81/236 tested (5 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~1m, remaining: ~7m) 94/236 tested (7 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~1m, remaining: ~7m) 108/236 tested (12 survived, 0 timed out)
+Mutation testing 20% (elapsed: ~1m, remaining: ~5m) 123/236 tested (15 survived, 0 timed out)
+Mutation testing 24% (elapsed: ~1m, remaining: ~5m) 137/236 tested (15 survived, 0 timed out)
+Mutation testing 26% (elapsed: ~1m, remaining: ~5m) 151/236 tested (17 survived, 0 timed out)
+Mutation testing 37% (elapsed: ~2m, remaining: ~3m) 170/236 tested (17 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~2m, remaining: ~1m) 186/236 tested (17 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~2m, remaining: ~1m) 203/236 tested (18 survived, 0 timed out)
+Mutation testing 84% (elapsed: ~2m, remaining: <1m) 219/236 tested (23 survived, 0 timed out)
+Mutation testing 97% (elapsed: ~2m, remaining: <1m) 233/236 tested (23 survived, 0 timed out)
+
+All tests
+  domain-services.test.js
+    ✓ Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels) [line 51] (killed 26)
+    ✓ Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors [line 72] (killed 67)
+    ✓ Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly [line 160] (killed 61)
+    ✓ Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath [line 267] (killed 35)
+    ✘ Domain unit tests for mutation strength > ranks active suppliers deterministically and computes reorder suggestion math [line 442] (covered 0)
+  inventory-valuation.test.js
+    ~ Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift [line 8] (covered 25)
+    ~ Inventory Weighted Average Cost (integer paise math) > returns 0 avg cost when quantity is 0 [line 24] (covered 5)
+  procurement-statemachine.test.js
+    ~ Procurement State Machines (1.7) > validates every allowed and forbidden Requisition transition [line 12] (covered 4)
+    ~ Procurement State Machines (1.7) > validates every allowed and forbidden PurchaseOrder transition [line 29] (covered 4)
+  property-invariants.test.js
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > maintains safe integer exactness and commutativity for line totals [line 23] (covered 11)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > rejects negative or fractional money amounts cleanly [line 43] (covered 12)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches [line 59] (covered 14)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue [line 84] (covered 19)
+    ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly [line 111] (covered 35)
+    ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages [line 125] (killed 5)
+    ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > satisfies page pagination upper-bound capacity [line 160] (covered 4)
+    ✓ Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams [line 177] (killed 19)
+
+[Survived] ConditionalExpression
+src/modules/inventory/movementMath.js:60:5
+-       sourceBalance.avgCostPaise > 0
++       false
+Tests ran:
+    Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+    Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+
+
+[Survived] EqualityOperator
+src/modules/inventory/movementMath.js:113:7
+-     if (data.quantityDelta > 0) {
++     if (data.quantityDelta >= 0) {
+Tests ran:
+    Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+    Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+
+
+[Survived] StringLiteral
+src/modules/inventory/movementMath.js:119:74
+-     const res = applyOutbound(sourceBalance, Math.abs(data.quantityDelta), 'adjustment');
++     const res = applyOutbound(sourceBalance, Math.abs(data.quantityDelta), "");
+Tests ran:
+    Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+    Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+
+
+[Survived] ArrayDeclaration
+src/modules/procurement/schema.js:41:50
+-     return (REQUISITION_TRANSITIONS[fromStatus] || []).includes(toStatus);
++     return (REQUISITION_TRANSITIONS[fromStatus] || ["Stryker was here"]).includes(toStatus);
+Tests ran:
+    Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly
+
+
+[Survived] ArrayDeclaration
+src/modules/procurement/schema.js:50:41
+-     return (PO_TRANSITIONS[fromStatus] || []).includes(toStatus);
++     return (PO_TRANSITIONS[fromStatus] || ["Stryker was here"]).includes(toStatus);
+Tests ran:
+    Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly
+
+
+[Survived] MethodExpression
+src/modules/procurement/schema.js:72:10
+-     notes: z.string().trim().max(400).optional().default(''),
++     notes: z.string().max(400).optional().default(''),
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/modules/procurement/schema.js:90:12
+-     version: z.number().int().min(1),
++     version: z.number().int().max(1),
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/modules/procurement/schema.js:95:12
+-     version: z.number().int().min(1),
++     version: z.number().int().max(1),
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/modules/procurement/schema.js:101:12
+-     version: z.number().int().min(1),
++     version: z.number().int().max(1),
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/modules/procurement/schema.js:104:10
+-     items: z
+-       .array(
+-         z.object({
+-           productId: objectIdSchema,
+-           quantityReceived: z.number().int().positive(),
+-         })
+-       )
+-       .min(1),
++     items: z.array(z.object({
++     productId: objectIdSchema,
++     quantityReceived: z.number().int().positive()
++   })).max(1),
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/modules/procurement/schema.js:106:16
+-         z.object({
+-           productId: objectIdSchema,
+-           quantityReceived: z.number().int().positive(),
+-         })
++         z.object({})
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/utils/money.js:38:7
+-     if (quantity <= 0) return 0;
++     if (quantity < 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/utils/money.js:39:64
+-     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
++     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, ""))
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+
+
+[Survived] EqualityOperator
+src/utils/money.js:52:7
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue < 0 || currentQty <= 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+
+
+[Survived] ConditionalExpression
+src/utils/money.js:52:26
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue <= 0 || false) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+
+
+[Survived] EqualityOperator
+src/utils/money.js:52:26
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue <= 0 || currentQty < 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+
+
+[Survived] StringLiteral
+src/utils/money.js:53:64
+-     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
++     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, ""))
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+
+
+[Survived] StringLiteral
+src/utils/pagination.js:49:55
+-     return Buffer.from(JSON.stringify({ id, sortKey }), 'utf8').toString('base64url');
++     return Buffer.from(JSON.stringify({ id, sortKey }), "").toString('base64url');
+Tests ran:
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+[Survived] ConditionalExpression
+src/utils/pagination.js:61:7
+-         !parsed ||
+-         typeof parsed !== 'object' ||
++         false ||
+Tests ran:
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+[Survived] LogicalOperator
+src/utils/pagination.js:61:7
+-         !parsed ||
+-         typeof parsed !== 'object' ||
++         !parsed && typeof parsed !== 'object' ||
+Tests ran:
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+[Survived] ConditionalExpression
+src/utils/pagination.js:62:7
+-         typeof parsed !== 'object' ||
++         false ||
+Tests ran:
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+    Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+[Survived] StringLiteral
+src/utils/pagination.js:67:31
+-         throw new AppError(400, 'INVALID_CURSOR', 'Malformed pagination cursor');
++         throw new AppError(400, "", 'Malformed pagination cursor');
+Tests ran:
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+[Survived] ConditionalExpression
+src/utils/pagination.js:71:9
+-       if (err instanceof AppError) throw err;
++       if (false) throw err;
+Tests ran:
+    Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+
+
+Ran 1.88 tests per mutant on average.
+-------------------|------------------|----------|-----------|------------|----------|----------|
+                   | % Mutation score |          |           |            |          |          |
+File               |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files          |  90.25 |   90.25 |      213 |         0 |         23 |        0 |        0 |
+ modules           |  91.27 |   91.27 |      115 |         0 |         11 |        0 |        0 |
+  inventory        |  94.74 |   94.74 |       54 |         0 |          3 |        0 |        0 |
+   movementMath.js |  94.74 |   94.74 |       54 |         0 |          3 |        0 |        0 |
+  procurement      |  88.41 |   88.41 |       61 |         0 |          8 |        0 |        0 |
+   schema.js       |  88.41 |   88.41 |       61 |         0 |          8 |        0 |        0 |
+ utils             |  89.09 |   89.09 |       98 |         0 |         12 |        0 |        0 |
+  money.js         |  81.25 |   81.25 |       26 |         0 |          6 |        0 |        0 |
+  pagination.js    |  92.31 |   92.31 |       72 |         0 |          6 |        0 |        0 |
+-------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m16:30:51 (28240) INFO JsonReporter[39m Your report can be found at: file:///A:/SupplyChainX/backend/reports/mutation/mutation.json
+[32m16:30:51 (28240) INFO MutationTestReportHelper[39m Final mutation score of 90.25 is greater than or equal to break threshold 85
+[32m16:30:51 (28240) INFO MutationTestExecutor[39m Done in 2 minutes and 54 seconds.
+EXIT=0
