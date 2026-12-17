@@ -1,0 +1,28 @@
+== setup
+  ok   registered a synthetic org
+  ok   baseline write (201)
+== Redis down
+ Container supplychainx-redis-1 Stopping 
+ Container supplychainx-redis-1 Stopped 
+  ok   health while Redis is down (200)
+  ok   ready reports degraded (503)
+  ok   reads keep working (200)
+  ok   writes still commit (outbox keeps the events) (201)
+ Container supplychainx-redis-1 Starting 
+ Container supplychainx-redis-1 Started 
+  ok   ready recovers without a restart (200)
+  ok   outbox drains after Redis returns (0)
+== ML service down
+ Container supplychainx-ml-1 Stopping 
+ Container supplychainx-ml-1 Stopped 
+  ok   ready reports ML down (503)
+  ok   core reads unaffected (200)
+  ok   core writes unaffected (201)
+  ok   forecast fails cleanly, not 500 (503)
+ Container supplychainx-ml-1 Starting 
+ Container supplychainx-ml-1 Started 
+  ok   ready recovers after ML returns (200)
+== MongoDB primary step-down
+  ok   during the election only 200/201/503 were returned (80 requests)
+  ok   writes recover after the new primary is elected (201)
+== summary: 15/15 checks passed

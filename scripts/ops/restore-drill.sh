@@ -36,11 +36,11 @@ echo "$BEFORE"
 [[ $(echo "$BEFORE" | grep -c ' ') -ge 3 ]] || { echo "too few collections to make the drill meaningful"; exit 1; }
 
 echo "== back up, destroy, restore"
-scripts/ops/backup.sh "$ARCHIVE"
+bash scripts/ops/backup.sh "$ARCHIVE"
 docker compose exec -T mongo mongosh --quiet supplychainx --eval 'db.dropDatabase()' >/dev/null
 EMPTY=$(fingerprint)
 [[ -z "$EMPTY" ]] || { echo "database was not destroyed: $EMPTY"; exit 1; }
-scripts/ops/restore.sh "$ARCHIVE"
+bash scripts/ops/restore.sh "$ARCHIVE"
 
 echo "== fingerprint after"
 AFTER=$(fingerprint)
