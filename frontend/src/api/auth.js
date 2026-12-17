@@ -19,11 +19,7 @@ export async function fetchMeRequest() {
  */
 export async function loginRequest(credentials) {
   /** @type {ApiEnvelope<AuthSessionPayload>} */
-  const res = await apiRequest('/auth/login', {
-    method: 'POST',
-    body: credentials,
-    skipAuthRetry: true,
-  });
+  const res = await apiRequest('/auth/login', { method: 'POST', body: credentials });
   return res.data;
 }
 
@@ -33,11 +29,7 @@ export async function loginRequest(credentials) {
  */
 export async function registerRequest(payload) {
   /** @type {ApiEnvelope<AuthSessionPayload>} */
-  const res = await apiRequest('/auth/register', {
-    method: 'POST',
-    body: payload,
-    skipAuthRetry: true,
-  });
+  const res = await apiRequest('/auth/register', { method: 'POST', body: payload });
   return res.data;
 }
 

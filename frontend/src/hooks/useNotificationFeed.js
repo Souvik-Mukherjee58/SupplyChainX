@@ -4,13 +4,13 @@
 import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { io } from 'socket.io-client';
-import { apiRequest, getAccessToken } from '../api/client.js';
+import { API_BASE, apiRequest, getAccessToken } from '../api/client.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/operations.js').NotificationsListDto} NotificationsListDto */
 
 function getSocketBaseUrl() {
-  const apiBase = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
+  const apiBase = API_BASE;
   if (apiBase.startsWith('/')) {
     return window.location.origin;
   }

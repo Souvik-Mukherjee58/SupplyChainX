@@ -25,28 +25,36 @@ export class ApiError extends Error {
 export function createLinkedSignal(externalSignal, timeoutMs) {
   const controller = new AbortController();
   const onExternalAbort = () => controller.abort(externalSignal?.reason);
-  if (externalSignal) {
-    if (externalSignal.aborted) {
-      controller.abort(externalSignal.reason);
-    } else {
-      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
-    }
+  if (externalSignal?.aborted) {
+    controller.abort(externalSignal.reason);
+  } else {
+    externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
   }
+  // clearTimeout(undefined) is a no-op, so cleanup needs no branch for "no timer".
   const timer =
     timeoutMs > 0
       ? setTimeout(
           () => controller.abort(new DOMException('Request timeout', 'AbortError')),
           timeoutMs
         )
-      : null;
+      : undefined;
 
   return {
     signal: controller.signal,
     cleanup() {
-      if (timer !== null) clearTimeout(timer);
-      if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+      clearTimeout(timer);
+      externalSignal?.removeEventListener('abort', onExternalAbort);
     },
   };
+}
+
+/**
+ * The parsed JSON body, or null when the body is empty or not JSON.
+ * @param {Response} res
+ * @returns {Promise<any>}
+ */
+export function readJsonOrNull(res) {
+  return res.json().catch(() => null);
 }
 
 /**
@@ -71,7 +79,7 @@ function buildResponseError(res, payload, fallbackCode, fallbackMsg) {
  * @returns {Promise<ApiEnvelope<T>>}
  */
 export async function parseApiJson(res, fallbackCode, fallbackMsg) {
-  const payload = /** @type {ApiEnvelope<T> | null} */ (await res.json().catch(() => null));
+  const payload = /** @type {ApiEnvelope<T> | null} */ (await readJsonOrNull(res));
   if (res.ok && payload && payload.success) return payload;
   throw buildResponseError(res, payload, fallbackCode, fallbackMsg);
 }

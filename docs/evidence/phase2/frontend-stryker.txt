@@ -1,0 +1,474 @@
+﻿$ npm --prefix frontend run test:mutation  # full run, incremental off, break 90
+
+> supplychainx-frontend@1.0.0 test:mutation
+> stryker run stryker.config.mjs
+
+[32m18:06:23 (30836) INFO ProjectReader[39m Found 11 of 108 file(s) to be mutated.
+[32m18:06:23 (30836) INFO Instrumenter[39m Instrumented 11 source file(s) with 807 mutant(s)
+[32m18:06:23 (30836) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m18:06:24 (30836) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m18:06:25 (30836) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m18:06:40 (30836) INFO DryRunExecutor[39m Initial test run succeeded. Ran 145 tests in 15 seconds (net 6776.655800000006 ms, overhead 8477.344199999994 ms).
+Mutation testing 1% (elapsed: <1m, remaining: ~10m) 42/807 tested (1 survived, 0 timed out)
+Mutation testing 13% (elapsed: <1m, remaining: ~2m) 86/807 tested (2 survived, 0 timed out)
+Mutation testing 30% (elapsed: <1m, remaining: ~1m) 126/807 tested (4 survived, 2 timed out)
+Mutation testing 34% (elapsed: <1m, remaining: ~1m) 156/807 tested (6 survived, 2 timed out)
+Mutation testing 54% (elapsed: <1m, remaining: <1m) 190/807 tested (9 survived, 2 timed out)
+Mutation testing 62% (elapsed: ~1m, remaining: <1m) 225/807 tested (9 survived, 4 timed out)
+Mutation testing 65% (elapsed: ~1m, remaining: <1m) 258/807 tested (10 survived, 4 timed out)
+Mutation testing 67% (elapsed: ~1m, remaining: <1m) 295/807 tested (10 survived, 4 timed out)
+Mutation testing 68% (elapsed: ~1m, remaining: <1m) 327/807 tested (10 survived, 4 timed out)
+Mutation testing 69% (elapsed: ~1m, remaining: <1m) 365/807 tested (10 survived, 4 timed out)
+Mutation testing 70% (elapsed: ~1m, remaining: <1m) 399/807 tested (10 survived, 4 timed out)
+Mutation testing 71% (elapsed: ~2m, remaining: <1m) 435/807 tested (12 survived, 4 timed out)
+Mutation testing 72% (elapsed: ~2m, remaining: <1m) 475/807 tested (12 survived, 4 timed out)
+Mutation testing 73% (elapsed: ~2m, remaining: <1m) 514/807 tested (12 survived, 4 timed out)
+Mutation testing 74% (elapsed: ~2m, remaining: <1m) 546/807 tested (12 survived, 4 timed out)
+Mutation testing 75% (elapsed: ~2m, remaining: <1m) 584/807 tested (14 survived, 4 timed out)
+Mutation testing 78% (elapsed: ~2m, remaining: <1m) 627/807 tested (19 survived, 4 timed out)
+Mutation testing 81% (elapsed: ~3m, remaining: <1m) 664/807 tested (21 survived, 4 timed out)
+Mutation testing 84% (elapsed: ~3m, remaining: <1m) 693/807 tested (21 survived, 4 timed out)
+Mutation testing 87% (elapsed: ~3m, remaining: <1m) 721/807 tested (21 survived, 4 timed out)
+Mutation testing 88% (elapsed: ~3m, remaining: <1m) 751/807 tested (21 survived, 4 timed out)
+Mutation testing 90% (elapsed: ~3m, remaining: <1m) 782/807 tested (21 survived, 4 timed out)
+Mutation testing 98% (elapsed: ~3m, remaining: <1m) 805/807 tested (24 survived, 4 timed out)
+
+All tests
+  api-edges.test.js
+    ✓ refreshAccessToken failure parsing > rejects a 200 whose envelope is not a success, and clears the token [line 42] (killed 3)
+    ~ refreshAccessToken failure parsing > uses fallbacks for a non-JSON or error-less failure body [line 53] (covered 38)
+    ~ refreshAccessToken failure parsing > passes the server error code and message through [line 64] (covered 36)
+    ~ 401 handling > refreshes once and retries once; a second 401 is returned, not looped [line 76] (covered 110)
+    ✓ 401 handling > a failed refresh without a callback rethrows the refresh error [line 90] (killed 1)
+    ✓ 401 handling > fetchMeRequest never triggers a refresh on 401 [line 102] (killed 2)
+    ~ 401 handling > loginRequest never triggers a refresh on 401 [line 102] (covered 90)
+    ✓ 401 handling > logoutRequest never triggers a refresh on 401 [line 102] (killed 1)
+    ✓ 401 handling > uploads and raw downloads do refresh and retry on 401 [line 113] (killed 3)
+    ✓ 401 handling > upload and raw honour skipAuthRetry and the caller signal [line 142] (killed 3)
+    ✓ request shape > raw GET sends the bearer token and no JSON content type [line 166] (killed 3)
+    ✓ request shape > an unnamed blob is appended as "document" with the default docType [line 182] (killed 1)
+    ✓ request shape > leaves no timer behind once a request settles [line 193] (killed 2)
+    ✓ createLinkedSignal > a zero timeout never aborts [line 202] (killed 2)
+    ~ createLinkedSignal > follows the external signal and stops following after cleanup [line 210] (covered 25)
+    ~ createLinkedSignal > an already aborted external signal aborts immediately with its reason [line 224] (covered 22)
+    ✓ parseApiJson > an HTTP error is an error even if the body claims success [line 233] (killed 1)
+  api.test.js
+    ✓ token store > keeps the access token in memory only and treats empty as none [line 33] (killed 5)
+    ✓ apiRequest > sends JSON with the bearer token and returns the success envelope [line 43] (killed 30)
+    ✓ apiRequest > omits Content-Type and Authorization when there is no body or token [line 65] (killed 2)
+    ✓ apiRequest > turns an error envelope into an ApiError with status, code, message and details [line 79] (killed 10)
+    ✓ apiRequest > falls back to REQUEST_FAILED with the status when the body is not an envelope [line 101] (killed 7)
+    ~ apiRequest > rejects a 200 whose envelope says success: false [line 111] (covered 77)
+    ✓ apiRequest > refreshes once on 401 and retries with the new token [line 118] (killed 23)
+    ✓ apiRequest > calls the auth-failure hook and clears the token when refresh fails [line 145] (killed 14)
+    ✓ apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty [line 166] (killed 4)
+    ✓ apiRequest > never refreshes for /auth/login [line 175] (killed 3)
+    ~ apiRequest > never refreshes for /auth/register [line 175] (covered 88)
+    ✓ apiRequest > does not refresh when skipAuthRetry is set [line 195] (killed 1)
+    ✓ apiRequest > aborts after the timeout [line 210] (killed 3)
+    ✓ apiRequest > honours an external abort signal [line 220] (killed 4)
+    ✓ createLinkedSignal > starts aborted when the external signal already is [line 235] (killed 3)
+    ✓ createLinkedSignal > follows a later external abort, and stops following after cleanup [line 244] (killed 2)
+    ✓ createLinkedSignal > times out with an AbortError and clears the timer on cleanup [line 258] (killed 3)
+    ~ parseApiJson > returns the envelope for an OK success body [line 275] (covered 13)
+    ~ parseApiJson > uses the server code but the fallback message when only a code is sent [line 282] (covered 28)
+    ✓ upload and raw download > uploads multipart form data with the doc type and file name [line 294] (killed 11)
+    ✓ upload and raw download > defaults the doc type to compliance and reports upload failures [line 317] (killed 2)
+    ✓ upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise [line 333] (killed 8)
+    ✓ auth API wrappers > posts credentials without auth retry and unwraps session payloads [line 349] (killed 18)
+  hookContracts.test.jsx
+    ~ query keys > dashboard caches summary, analytics (per filters) and each filter lookup [line 65] (covered 112)
+    ✓ query keys > analytics and filter lookups fail fast without retrying [line 87] (killed 4)
+    ~ query keys > inventory caches balances, movements and lookups under their own keys [line 99] (covered 100)
+    ~ query keys > operations hooks key anomalies, DLQ, forecast lookups and team data [line 121] (covered 109)
+    ~ query keys > procurement and shipments key their lists and lookups [line 151] (covered 118)
+    ~ mutations without optional callbacks > inventory, master data and operations [line 185] (covered 158)
+    ✓ mutations without optional callbacks > procurement and shipments [line 203] (killed 5)
+  hooks.test.jsx
+    ✓ dashboard hooks > builds the analytics query string from set filters only [line 105] (killed 13)
+    ✓ dashboard hooks > omits the query string when no filter is set and exports a blob [line 130] (killed 5)
+    ✓ inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab [line 144] (killed 1)
+    ✓ inventory hooks > loads movements plus lookups on the movements tab when the user can move stock [line 154] (killed 1)
+    ✓ inventory hooks > records a movement, invalidates inventory and dashboard, and reports errors [line 171] (killed 2)
+    ~ master data hooks > lists warehouses with page and an encoded search term [line 198] (covered 74)
+    ~ master data hooks > lists products with page and an encoded search term [line 198] (covered 74)
+    ~ master data hooks > lists suppliers with page and an encoded search term [line 198] (covered 74)
+    ~ master data hooks > lists without a search parameter when search is blank [line 205] (covered 74)
+    ~ master data hooks > loads the supplier dropdown only when enabled [line 212] (covered 74)
+    ~ master data hooks > warehouses create/delete call the API, invalidate the list and report errors [line 227] (covered 100)
+    ~ master data hooks > products create/delete call the API, invalidate the list and report errors [line 227] (covered 100)
+    ~ master data hooks > suppliers create/delete call the API, invalidate the list and report errors [line 227] (covered 103)
+    ~ master data hooks > uploads supplier documents as compliance and refreshes suppliers [line 247] (covered 75)
+    ~ operations hooks > lists anomalies and DLQ records with an optional status filter [line 259] (covered 82)
+    ~ operations hooks > acknowledges an anomaly and refreshes anomalies and notifications [line 271] (covered 78)
+    ~ operations hooks > replays a DLQ job, passes the id to onSuccess and refreshes dependants [line 279] (covered 93)
+    ✓ operations hooks > loads forecast lookups and posts a forecast request [line 294] (killed 7)
+    ✓ operations hooks > loads team data according to permissions and creates invites [line 310] (killed 1)
+    ~ operations hooks > loads users when permitted [line 331] (covered 78)
+    ✓ procurement hooks > loads the active tab list plus lookups [line 343] (killed 1)
+    ~ procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations [line 363] (covered 116)
+    ✓ shipment hooks > loads shipments and only loads PO options when asked [line 403] (killed 1)
+    ~ shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts [line 413] (covered 126)
+    ✓ notification feed > does nothing until authenticated with a token [line 447] (killed 1)
+    ✓ notification feed > needs both a session and an access token before opening the socket [line 455] (killed 2)
+    ✓ notification feed > reconnects when the session flag flips and closes the old socket [line 463] (killed 6)
+    ✓ notification feed > loads notifications, subscribes over the socket with the token and refreshes on events [line 477] (killed 21)
+  hookWiring.test.jsx
+    ✓ query hooks > warehouses list with an encoded search [line 306] (killed 8)
+    ✓ query hooks > warehouses list without search [line 306] (killed 1)
+    ✓ query hooks > products list [line 306] (killed 8)
+    ✓ query hooks > products list without search [line 306] (killed 1)
+    ✓ query hooks > suppliers list [line 306] (killed 8)
+    ✓ query hooks > suppliers list without search [line 306] (killed 1)
+    ✓ query hooks > supplier dropdown [line 306] (killed 8)
+    ~ query hooks > supplier dropdown disabled [line 306] (covered 5)
+    ✓ query hooks > procurement on the requisitions tab [line 306] (killed 38)
+    ✓ query hooks > procurement on the purchase-orders tab [line 306] (killed 6)
+    ✓ query hooks > inventory balances without move rights [line 306] (killed 25)
+    ✓ query hooks > inventory movements with move rights [line 306] (killed 11)
+    ✓ query hooks > shipments without PO options [line 306] (killed 10)
+    ✓ query hooks > shipments with PO options [line 306] (killed 3)
+    ✓ query hooks > anomalies without a status filter [line 306] (killed 8)
+    ✓ query hooks > anomalies filtered by status [line 306] (killed 1)
+    ✓ query hooks > dead letters without a status filter [line 306] (killed 8)
+    ✓ query hooks > dead letters filtered by status [line 306] (killed 1)
+    ✓ query hooks > forecast lookups [line 306] (killed 15)
+    ✓ query hooks > team users only [line 306] (killed 11)
+    ✓ query hooks > team audit only [line 306] (killed 3)
+    ✓ query hooks > notification feed signed in [line 306] (killed 7)
+    ~ query hooks > notification feed signed out [line 306] (covered 18)
+    ✓ query hooks > dashboard [line 306] (killed 35)
+    ✓ query hooks > each analytics filter key is forwarded only when set [line 318] (killed 1)
+    ✓ mutation hooks > create warehouse calls the API, invalidates and reports success [line 517] (killed 15)
+    ✓ mutation hooks > delete warehouse calls the API, invalidates and reports success [line 517] (killed 9)
+    ✓ mutation hooks > create product calls the API, invalidates and reports success [line 517] (killed 11)
+    ✓ mutation hooks > delete product calls the API, invalidates and reports success [line 517] (killed 9)
+    ✓ mutation hooks > create supplier calls the API, invalidates and reports success [line 517] (killed 11)
+    ✓ mutation hooks > delete supplier calls the API, invalidates and reports success [line 517] (killed 9)
+    ✓ mutation hooks > upload supplier document calls the API, invalidates and reports success [line 517] (killed 9)
+    ✓ mutation hooks > record movement calls the API, invalidates and reports success [line 517] (killed 13)
+    ✓ mutation hooks > create shipment calls the API, invalidates and reports success [line 517] (killed 13)
+    ✓ mutation hooks > track shipment with a delay calls the API, invalidates and reports success [line 517] (killed 17)
+    ~ mutation hooks > track shipment without a delay calls the API, invalidates and reports success [line 517] (covered 83)
+    ✓ mutation hooks > predict delay calls the API, invalidates and reports success [line 517] (killed 13)
+    ✓ mutation hooks > acknowledge anomaly calls the API, invalidates and reports success [line 517] (killed 15)
+    ✓ mutation hooks > replay dead letter calls the API, invalidates and reports success [line 517] (killed 16)
+    ✓ mutation hooks > create invite calls the API, invalidates and reports success [line 517] (killed 10)
+    ✓ mutation hooks > create requisition calls the API, invalidates and reports success [line 517] (killed 20)
+    ✓ mutation hooks > requisition action calls the API, invalidates and reports success [line 517] (killed 6)
+    ✓ mutation hooks > purchase order action calls the API, invalidates and reports success [line 517] (killed 6)
+    ✓ mutation hooks > create warehouse forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > create product forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > create supplier forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > record movement forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > create shipment forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > track shipment with a delay forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > predict delay forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > replay dead letter forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > create invite forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > create requisition forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > requisition action forwards the API error and invalidates nothing [line 533] (killed 1)
+    ✓ mutation hooks > purchase order action forwards the API error and invalidates nothing [line 533] (killed 1)
+    ~ mutation hooks > predict hands the prediction payload to onPredicted [line 551] (covered 82)
+    ✓ mutation hooks > notification read and read-all invalidate the feed [line 559] (killed 19)
+    ✓ mutation hooks > warehouses mutations work without any handlers, on success and on error [line 579] (killed 1)
+    ✓ mutation hooks > products mutations work without any handlers, on success and on error [line 579] (killed 1)
+    ✓ mutation hooks > suppliers mutations work without any handlers, on success and on error [line 579] (killed 1)
+    ✓ mutation hooks > movements mutations work without any handlers, on success and on error [line 579] (killed 1)
+    ✓ mutation hooks > dead letters mutations work without any handlers, on success and on error [line 579] (killed 1)
+    ✓ mutation hooks > invites mutations work without any handlers, on success and on error [line 579] (killed 1)
+  procurementController.test.jsx
+    ✓ useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults [line 66] (killed 16)
+    ✓ useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier [line 82] (killed 14)
+    ✓ useProcurementController > pre-fills receive quantities with the remaining amount per item [line 102] (killed 9)
+    ✓ useProcurementController > closes a PO and clears errors and the receive dialog on success [line 119] (killed 10)
+    ✓ useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error [line 141] (killed 6)
+    ✓ useProcurementController > creating a requisition resets the form and closes the dialog [line 167] (killed 3)
+    ~ useProcurementController > hides every action without permissions [line 178] (covered 140)
+
+[Survived] BooleanLiteral
+src/api/auth.js:45:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:124:22
+-           ...(signal ? { signal } : {}),
++           ...(signal ? {} : {}),
+
+[Survived] OptionalChaining
+src/api/client.js:53:25
+-           if (!res.ok || !body?.success) {
++           if (!res.ok || !body.success) {
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    refreshAccessToken failure parsing > rejects a 200 whose envelope is not a success, and clears the token
+    401 handling > refreshes once and retries once; a second 401 is returned, not looped
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/api/client.js:90:10
+-     return path.startsWith('/auth/login') || path.startsWith('/auth/register');
++     return path.endsWith('/auth/login') || path.startsWith('/auth/register');
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > never refreshes for /auth/login
+  and 5 more tests!
+
+
+[Survived] MethodExpression
+src/api/client.js:90:44
+-     return path.startsWith('/auth/login') || path.startsWith('/auth/register');
++     return path.startsWith('/auth/login') || path.endsWith('/auth/register');
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > never refreshes for /auth/register
+  and 3 more tests!
+
+
+[Survived] ObjectLiteral
+src/api/client.js:191:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+Tests ran:
+    401 handling > upload and raw honour skipAuthRetry and the caller signal
+
+
+[Survived] ObjectLiteral
+src/api/client.js:204:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+Tests ran:
+    401 handling > upload and raw honour skipAuthRetry and the caller signal
+
+
+[Survived] ConditionalExpression
+src/api/client.js:157:22
+-     const serialized = body !== undefined ? JSON.stringify(body) : undefined;
++     const serialized = true ? JSON.stringify(body) : undefined;
+Tests ran:
+    query hooks > warehouses list with an encoded search
+    query hooks > warehouses list without search
+    query hooks > products list
+  and 116 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.js:163:11
+-         ...(serialized !== undefined ? { body: serialized } : {}),
++         ...(true ? { body: serialized } : {}),
+Tests ran:
+    query hooks > warehouses list with an encoded search
+    query hooks > warehouses list without search
+    query hooks > products list
+  and 116 more tests!
+
+
+[Survived] StringLiteral
+src/api/client.js:10:41
+-   export const API_BASE = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++   export const API_BASE = import.meta.env[""] || 'http://localhost:4000/api/v1';
+Ran all tests for this mutant.
+
+[Survived] OptionalChaining
+src/api/http.js:27:50
+-     const onExternalAbort = () => controller.abort(externalSignal?.reason);
++     const onExternalAbort = () => controller.abort(externalSignal.reason);
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > hides every action without permissions
+    apiRequest > honours an external abort signal
+  and 2 more tests!
+
+
+[Survived] ArrowFunction
+src/api/http.js:57:27
+-     return res.json().catch(() => null);
++     return res.json().catch(() => undefined);
+Tests ran:
+    query hooks > warehouses list with an encoded search
+    query hooks > warehouses list without search
+    query hooks > products list
+  and 126 more tests!
+
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:14:32
+-     if (apiBase.startsWith('/')) {
+-       return window.location.origin;
+-     }
++     if (apiBase.startsWith('/')) {}
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:19:11
+-     } catch {
+-       return 'http://localhost:4000';
+-     }
++     } catch {}
+
+[NoCoverage] StringLiteral
+src/hooks/useNotificationFeed.js:20:12
+-       return 'http://localhost:4000';
++       return "";
+
+[Survived] ConditionalExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (false) {
+Tests ran:
+    notification feed > reconnects when the session flag flips and closes the old socket
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] MethodExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (apiBase.endsWith('/')) {
+Tests ran:
+    notification feed > reconnects when the session flag flips and closes the old socket
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[NoCoverage] StringLiteral
+src/hooks/useProcurementController.js:50:89
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? "Stryker was here!"),
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:47:47
+-       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
++       canApproveReq: hasPermission(permissions, "", 'approve'),
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:47:63
+-       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
++       canApproveReq: hasPermission(permissions, 'requisitions', ""),
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:50:68
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]._id ?? ''),
+Tests ran:
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:72:52
+-     const [poSupplierId, setPoSupplierId] = useState('');
++     const [poSupplierId, setPoSupplierId] = useState("Stryker was here!");
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementController.js:104:41
+-     const queries = useProcurementQueries({ tab, page });
++     const queries = useProcurementQueries({});
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] BooleanLiteral
+src/hooks/useProcurementController.js:107:63
+-         form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
++         form.reset({ quantity: 10, unitCostPaise: 1000, submit: false });
+Tests ran:
+    useProcurementController > creating a requisition resets the form and closes the dialog
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:111:28
+-         state.setActionError('');
++         state.setActionError("Stryker was here!");
+Tests ran:
+    useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error
+
+
+[Survived] ArrayDeclaration
+src/hooks/useProcurementController.js:120:58
+-     const suppliers = queries.suppliersQuery.data?.data ?? [];
++     const suppliers = queries.suppliersQuery.data?.data ?? ["Stryker was here"];
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:122:13
+-       userId: user?.id,
++       userId: user.id,
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:20:17
+-   const nullReq = () => null;
++   const nullReq = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:24:21
+-   const emptyQtyMap = () => ({});
++   const emptyQtyMap = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:22:16
+-   const nullPo = () => null;
++   const nullPo = () => undefined;
+Ran all tests for this mutant.
+
+Ran 2.97 tests per mutant on average.
+------------------------------|------------------|----------|-----------|------------|----------|----------|
+                              | % Mutation score |          |           |            |          |          |
+File                          |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files                     |  96.23 |   96.84 |      761 |         4 |         25 |        5 |       12 |
+ api                          |  94.06 |   94.53 |      186 |         4 |         11 |        1 |        0 |
+  auth.js                     |  95.45 |   95.45 |       21 |         0 |          1 |        0 |        0 |
+  client.js                   |  93.18 |   93.89 |      121 |         2 |          8 |        1 |        0 |
+  http.js                     |  95.83 |   95.83 |       44 |         2 |          2 |        0 |        0 |
+ hooks                        |  96.96 |   97.62 |      575 |         0 |         14 |        4 |       12 |
+  useDashboardQueries.js      | 100.00 |  100.00 |       53 |         0 |          0 |        0 |        0 |
+  useInventoryQueries.js      | 100.00 |  100.00 |       53 |         0 |          0 |        0 |        1 |
+  useMasterDataQueries.js     | 100.00 |  100.00 |      110 |         0 |          0 |        0 |        3 |
+  useNotificationFeed.js      |  91.80 |   96.55 |       56 |         0 |          2 |        3 |        0 |
+  useOperationsQueries.js     | 100.00 |  100.00 |      100 |         0 |          0 |        0 |        2 |
+  useProcurementController.js |  81.69 |   82.86 |       58 |         0 |         12 |        1 |        0 |
+  useProcurementQueries.js    | 100.00 |  100.00 |       83 |         0 |          0 |        0 |        3 |
+  useShipmentQueries.js       | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        3 |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m18:10:37 (30836) INFO MutationTestReportHelper[39m Final mutation score of 96.23 is greater than or equal to break threshold 90
+[32m18:10:37 (30836) INFO JsonReporter[39m Your report can be found at: file:///A:/SupplyChainX/frontend/reports/mutation/mutation.json
+[32m18:10:37 (30836) INFO MutationTestExecutor[39m Done in 4 minutes and 14 seconds.
+EXIT=0

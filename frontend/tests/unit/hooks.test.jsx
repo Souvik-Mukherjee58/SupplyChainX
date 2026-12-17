@@ -452,6 +452,28 @@ describe('notification feed', () => {
     expect(ioMock).not.toHaveBeenCalled();
   });
 
+  it('needs both a session and an access token before opening the socket', async () => {
+    setAccessToken(null);
+    const { wrapper } = setup();
+    renderHook(() => useNotificationFeed(true), { wrapper });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(ioMock).not.toHaveBeenCalled();
+  });
+
+  it('reconnects when the session flag flips and closes the old socket', async () => {
+    setAccessToken('tok-flip');
+    const { wrapper } = setup();
+    const { rerender } = renderHook(({ on }) => useNotificationFeed(on), {
+      wrapper,
+      initialProps: { on: true },
+    });
+    await waitFor(() => expect(ioMock).toHaveBeenCalledTimes(1));
+    rerender({ on: false });
+    expect(socketMock.disconnect).toHaveBeenCalledTimes(1);
+    rerender({ on: true });
+    await waitFor(() => expect(ioMock).toHaveBeenCalledTimes(2));
+  });
+
   it('loads notifications, subscribes over the socket with the token and refreshes on events', async () => {
     setAccessToken('tok-sock');
     const { wrapper, invalidated } = setup();

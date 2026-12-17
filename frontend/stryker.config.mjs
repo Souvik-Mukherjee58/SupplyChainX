@@ -16,8 +16,8 @@ export default {
   // (docs/quality/mutation-survivors.md).
   incremental: false,
   thresholds: {
-    high: 85,
-    low: 75,
-    break: 75,
+    high: 95,
+    low: 90,
+    break: 90,
   },
 };

@@ -2,11 +2,12 @@
 // @ts-check
 /// <reference types="vite/client" />
 import { errorCode } from '@supplychainx/shared/errorCodes';
-import { ApiError, createLinkedSignal, parseApiJson } from './http.js';
+import { ApiError, createLinkedSignal, parseApiJson, readJsonOrNull } from './http.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 
-const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
+/** Base URL of the API, from VITE_API_URL at build time. */
+export const API_BASE = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
 const DEFAULT_TIMEOUT_MS = 15000;
 
 // Access token lives ONLY in memory (never localStorage/sessionStorage)
@@ -48,7 +49,7 @@ export async function refreshAccessToken() {
       credentials: 'include',
     })
       .then(async (res) => {
-        const body = await res.json().catch(() => null);
+        const body = await readJsonOrNull(res);
         if (!res.ok || !body?.success) {
           setAccessToken(null);
           throw new ApiError(
@@ -68,11 +69,11 @@ export async function refreshAccessToken() {
 }
 
 /**
- * @param {Record<string, string>} [extraHeaders]
- * @param {boolean} [hasJsonBody]
+ * @param {Record<string, string>} extraHeaders
+ * @param {boolean} hasJsonBody
  * @returns {Record<string, string>}
  */
-function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
+function buildAuthHeaders(extraHeaders, hasJsonBody) {
   return {
     ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}),
     ...(inMemoryAccessToken ? { Authorization: `Bearer ${inMemoryAccessToken}` } : {}),
@@ -81,30 +82,26 @@ function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
 }
 
 /**
- * @param {number} status
+ * Login and register answer 401 for bad credentials; refreshing there would be meaningless.
  * @param {string} path
- * @param {boolean} skipAuthRetry
  * @returns {boolean}
  */
-function shouldAttemptRefresh(status, path, skipAuthRetry) {
-  return (
-    status === 401 &&
-    !skipAuthRetry &&
-    !path.startsWith('/auth/login') &&
-    !path.startsWith('/auth/register')
-  );
+function isCredentialEndpoint(path) {
+  return path.startsWith('/auth/login') || path.startsWith('/auth/register');
 }
 
 /**
  * @param {string} path
  * @param {() => RequestInit} buildRequestInit
- * @param {{ skipAuthRetry?: boolean, signal?: AbortSignal | undefined, timeoutMs?: number }} [opts]
+ * A 401 triggers one shared refresh and one retry, except on the credential endpoints or when
+ * the caller opts out (the other auth calls pass skipAuthRetry).
+ * @param {{ skipAuthRetry: boolean, signal?: AbortSignal | undefined, timeoutMs?: number }} opts
  * @returns {Promise<Response>}
  */
 async function fetchWithAuthRetry(
   path,
   buildRequestInit,
-  { skipAuthRetry = false, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+  { skipAuthRetry, signal, timeoutMs = DEFAULT_TIMEOUT_MS }
 ) {
   const linked = createLinkedSignal(signal, timeoutMs);
   /** @type {Response} */
@@ -119,7 +116,7 @@ async function fetchWithAuthRetry(
     linked.cleanup();
   }
 
-  if (shouldAttemptRefresh(res.status, path, skipAuthRetry)) {
+  if (res.status === 401 && !skipAuthRetry && !isCredentialEndpoint(path)) {
     try {
       await refreshAccessToken();
       return fetchWithAuthRetry(path, buildRequestInit, {

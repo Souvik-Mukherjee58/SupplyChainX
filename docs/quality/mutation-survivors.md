@@ -15,6 +15,31 @@ Score 99.17%: 480 killed, 4 survived, 0 without coverage.
 
 The guards stay because `backend/tests/unit/domain-services.test.js` pins the public contract that negative quantities return 0 instead of throwing. Removing the zero half of each guard would only move the equivalence to the `<` form.
 
+## Frontend (Stryker), [frontend-stryker.txt](../evidence/phase2/frontend-stryker.txt)
+
+Score 96.23%: 761 killed, 4 timed out, 25 survived or uncovered, 12 runtime errors (not scored). Unlike the backend, not every frontend survivor is equivalent: 21 could be killed and have not been yet. They are listed so the gap is visible.
+
+Equivalent:
+
+| Location                         | Mutant                                                                            | Why it is equivalent                                                    |
+| -------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `frontend/src/api/client.js:157` | `body !== undefined ? JSON.stringify(body) : undefined` to `JSON.stringify(body)` | `JSON.stringify(undefined)` is already `undefined`.                     |
+| `frontend/src/api/client.js:163` | `serialized !== undefined ? { body } : {}` to `{ body: serialized }`              | A `body: undefined` fetch option is the same as no body.                |
+| `frontend/src/api/http.js:27`    | `externalSignal?.reason` to `externalSignal.reason`                               | The handler is only attached when `externalSignal` exists.              |
+| `frontend/src/api/http.js:57`    | `catch(() => null)` to `catch(() => undefined)`                                   | Every caller reads the result through `?.`, which treats both the same. |
+
+Killable, not yet killed:
+
+| Location                                              | What is missing                                                                                                                                                         |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `frontend/src/api/client.js:10`                       | Fallback API base: a static module constant, never re-evaluated per mutant.                                                                                             |
+| `frontend/src/api/client.js:53`, `:191`, `:204`       | Should already be killed by `api-edges.test.js` (non-JSON refresh body; `skipAuthRetry` on upload and raw). Unexplained; investigate the per-test coverage attribution. |
+| `frontend/src/api/client.js:90` (x2)                  | `startsWith` vs `endsWith` on the credential paths: needs a 401 on `/auth/login?…`.                                                                                     |
+| `frontend/src/api/client.js:124`                      | Signal forwarding on the retry after a refresh.                                                                                                                         |
+| `frontend/src/api/auth.js:45`                         | `skipAuthRetry` on accept-invite: needs a 401 there with a refresh counter.                                                                                             |
+| `frontend/src/hooks/useNotificationFeed.js:14-20` (5) | Socket base URL for a relative or invalid `VITE_API_URL`: needs the module re-imported with a different env.                                                            |
+| `frontend/src/hooks/useProcurementController.js` (13) | Permission names, default form values and reset callbacks in the page controller.                                                                                       |
+
 ## Incremental mode
 
 `backend/stryker.config.mjs` and `frontend/stryker.config.mjs` previously ran with `incremental: true`, and CI restored the incremental file from cache with a fallback key. On the same tree, an incremental run reported 96.13% with 14 survivors and 5 mutants without coverage. A forced full run reported 98.37% with 8 survivors. The difference came from static (module-level) mutants, such as Zod schema definitions and module constants, whose earlier results were reused after their tests changed. A gate that can reuse stale results in either direction is not a gate, so both configs now run in full and CI no longer caches the file.

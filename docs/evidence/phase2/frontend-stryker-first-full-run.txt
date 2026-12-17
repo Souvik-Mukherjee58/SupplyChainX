@@ -1,0 +1,1389 @@
+﻿[32m17:51:48 (6816) INFO ProjectReader[39m Found 11 of 106 file(s) to be mutated.
+[32m17:51:48 (6816) INFO Instrumenter[39m Instrumented 11 source file(s) with 824 mutant(s)
+[32m17:51:48 (6816) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m17:51:49 (6816) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m17:51:50 (6816) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m17:51:59 (6816) INFO DryRunExecutor[39m Initial test run succeeded. Ran 63 tests in 9 seconds (net 3074.7878000000132 ms, overhead 6232.212199999987 ms).
+Mutation testing 2% (elapsed: <1m, remaining: ~7m) 43/824 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: <1m, remaining: ~2m) 89/824 tested (11 survived, 0 timed out)
+Mutation testing 25% (elapsed: <1m, remaining: ~1m) 125/824 tested (16 survived, 0 timed out)
+Mutation testing 30% (elapsed: <1m, remaining: ~1m) 156/824 tested (20 survived, 2 timed out)
+Mutation testing 47% (elapsed: <1m, remaining: <1m) 193/824 tested (25 survived, 4 timed out)
+Mutation testing 56% (elapsed: ~1m, remaining: <1m) 222/824 tested (28 survived, 6 timed out)
+Mutation testing 61% (elapsed: ~1m, remaining: <1m) 248/824 tested (32 survived, 8 timed out)
+Mutation testing 64% (elapsed: ~1m, remaining: <1m) 276/824 tested (36 survived, 8 timed out)
+Mutation testing 66% (elapsed: ~1m, remaining: <1m) 313/824 tested (39 survived, 8 timed out)
+Mutation testing 67% (elapsed: ~1m, remaining: <1m) 356/824 tested (45 survived, 8 timed out)
+Mutation testing 67% (elapsed: ~1m, remaining: <1m) 402/824 tested (54 survived, 8 timed out)
+Mutation testing 68% (elapsed: ~2m, remaining: <1m) 448/824 tested (62 survived, 8 timed out)
+Mutation testing 69% (elapsed: ~2m, remaining: <1m) 496/824 tested (73 survived, 8 timed out)
+Mutation testing 70% (elapsed: ~2m, remaining: <1m) 543/824 tested (78 survived, 8 timed out)
+Mutation testing 71% (elapsed: ~2m, remaining: ~1m) 570/824 tested (80 survived, 8 timed out)
+Mutation testing 74% (elapsed: ~2m, remaining: <1m) 610/824 tested (85 survived, 8 timed out)
+Mutation testing 77% (elapsed: ~2m, remaining: <1m) 646/824 tested (89 survived, 8 timed out)
+Mutation testing 81% (elapsed: ~3m, remaining: <1m) 673/824 tested (94 survived, 8 timed out)
+Mutation testing 85% (elapsed: ~3m, remaining: <1m) 699/824 tested (102 survived, 8 timed out)
+Mutation testing 90% (elapsed: ~3m, remaining: <1m) 741/824 tested (104 survived, 8 timed out)
+Mutation testing 91% (elapsed: ~3m, remaining: <1m) 769/824 tested (109 survived, 8 timed out)
+Mutation testing 92% (elapsed: ~3m, remaining: <1m) 802/824 tested (119 survived, 8 timed out)
+
+All tests
+  api.test.js
+    ✓ token store > keeps the access token in memory only and treats empty as none [line 33] (killed 5)
+    ✓ apiRequest > sends JSON with the bearer token and returns the success envelope [line 43] (killed 36)
+    ✓ apiRequest > omits Content-Type and Authorization when there is no body or token [line 65] (killed 2)
+    ✓ apiRequest > turns an error envelope into an ApiError with status, code, message and details [line 79] (killed 11)
+    ✓ apiRequest > falls back to REQUEST_FAILED with the status when the body is not an envelope [line 101] (killed 8)
+    ~ apiRequest > rejects a 200 whose envelope says success: false [line 111] (covered 82)
+    ✓ apiRequest > refreshes once on 401 and retries with the new token [line 118] (killed 25)
+    ✓ apiRequest > calls the auth-failure hook and clears the token when refresh fails [line 145] (killed 14)
+    ✓ apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty [line 166] (killed 4)
+    ~ apiRequest > never refreshes for /auth/login [line 175] (covered 87)
+    ~ apiRequest > never refreshes for /auth/register [line 175] (covered 90)
+    ✓ apiRequest > does not refresh when skipAuthRetry is set [line 195] (killed 1)
+    ✓ apiRequest > aborts after the timeout [line 210] (killed 3)
+    ✓ apiRequest > honours an external abort signal [line 220] (killed 6)
+    ✓ createLinkedSignal > starts aborted when the external signal already is [line 235] (killed 3)
+    ✓ createLinkedSignal > follows a later external abort, and stops following after cleanup [line 244] (killed 4)
+    ✓ createLinkedSignal > times out with an AbortError and clears the timer on cleanup [line 258] (killed 5)
+    ~ parseApiJson > returns the envelope for an OK success body [line 275] (covered 12)
+    ~ parseApiJson > uses the server code but the fallback message when only a code is sent [line 282] (covered 27)
+    ✓ upload and raw download > uploads multipart form data with the doc type and file name [line 294] (killed 11)
+    ✓ upload and raw download > defaults the doc type to compliance and reports upload failures [line 317] (killed 2)
+    ✓ upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise [line 333] (killed 8)
+    ✓ auth API wrappers > posts credentials without auth retry and unwraps session payloads [line 349] (killed 18)
+  hookContracts.test.jsx
+    ✓ query keys > dashboard caches summary, analytics (per filters) and each filter lookup [line 65] (killed 15)
+    ✓ query keys > analytics and filter lookups fail fast without retrying [line 87] (killed 4)
+    ✓ query keys > inventory caches balances, movements and lookups under their own keys [line 99] (killed 15)
+    ✓ query keys > operations hooks key anomalies, DLQ, forecast lookups and team data [line 121] (killed 15)
+    ✓ query keys > procurement and shipments key their lists and lookups [line 151] (killed 17)
+    ✓ mutations without optional callbacks > inventory, master data and operations [line 185] (killed 5)
+    ✓ mutations without optional callbacks > procurement and shipments [line 203] (killed 5)
+  hooks.test.jsx
+    ✓ dashboard hooks > builds the analytics query string from set filters only [line 105] (killed 28)
+    ✓ dashboard hooks > omits the query string when no filter is set and exports a blob [line 130] (killed 3)
+    ✓ inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab [line 144] (killed 10)
+    ✓ inventory hooks > loads movements plus lookups on the movements tab when the user can move stock [line 154] (killed 9)
+    ✓ inventory hooks > records a movement, invalidates inventory and dashboard, and reports errors [line 171] (killed 14)
+    ✓ master data hooks > lists warehouses with page and an encoded search term [line 198] (killed 5)
+    ✓ master data hooks > lists products with page and an encoded search term [line 198] (killed 5)
+    ✓ master data hooks > lists suppliers with page and an encoded search term [line 198] (killed 5)
+    ✓ master data hooks > lists without a search parameter when search is blank [line 205] (killed 1)
+    ✓ master data hooks > loads the supplier dropdown only when enabled [line 212] (killed 4)
+    ✓ master data hooks > warehouses create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+    ✓ master data hooks > products create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+    ✓ master data hooks > suppliers create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+    ✓ master data hooks > uploads supplier documents as compliance and refreshes suppliers [line 247] (killed 8)
+    ✓ operations hooks > lists anomalies and DLQ records with an optional status filter [line 259] (killed 10)
+    ✓ operations hooks > acknowledges an anomaly and refreshes anomalies and notifications [line 271] (killed 13)
+    ✓ operations hooks > replays a DLQ job, passes the id to onSuccess and refreshes dependants [line 279] (killed 17)
+    ✓ operations hooks > loads forecast lookups and posts a forecast request [line 294] (killed 14)
+    ✓ operations hooks > loads team data according to permissions and creates invites [line 310] (killed 16)
+    ✓ operations hooks > loads users when permitted [line 331] (killed 3)
+    ✓ procurement hooks > loads the active tab list plus lookups [line 343] (killed 19)
+    ✓ procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations [line 363] (killed 32)
+    ✓ shipment hooks > loads shipments and only loads PO options when asked [line 403] (killed 8)
+    ✓ shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts [line 413] (killed 29)
+    ✓ notification feed > does nothing until authenticated with a token [line 447] (killed 1)
+    ✓ notification feed > loads notifications, subscribes over the socket with the token and refreshes on events [line 455] (killed 45)
+  procurementController.test.jsx
+    ✓ useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults [line 66] (killed 16)
+    ✓ useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier [line 82] (killed 14)
+    ✓ useProcurementController > pre-fills receive quantities with the remaining amount per item [line 102] (killed 9)
+    ✓ useProcurementController > closes a PO and clears errors and the receive dialog on success [line 119] (killed 10)
+    ✓ useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error [line 141] (killed 6)
+    ✓ useProcurementController > creating a requisition resets the form and closes the dialog [line 167] (killed 3)
+    ~ useProcurementController > hides every action without permissions [line 178] (covered 145)
+
+[Survived] ObjectLiteral
+src/api/auth.js:12:44
+-     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
++     const res = await apiRequest('/auth/me', {});
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:12:61
+-     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
++     const res = await apiRequest('/auth/me', { skipAuthRetry: false });
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:25:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:39:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:53:20
+-       skipAuthRetry: true,
++       skipAuthRetry: false,
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[Survived] BooleanLiteral
+src/api/auth.js:60:69
+-     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: true });
++     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: false });
+Tests ran:
+    auth API wrappers > posts credentials without auth retry and unwraps session payloads
+
+
+[NoCoverage] BooleanLiteral
+src/api/client.js:75:60
+-   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
++   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = true) {
+
+[NoCoverage] BooleanLiteral
+src/api/client.js:107:21
+-     { skipAuthRetry = false, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
++     { skipAuthRetry = true, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:127:22
+-           ...(signal ? { signal } : {}),
++           ...(signal ? {} : {}),
+
+[NoCoverage] StringLiteral
+src/api/client.js:184:46
+-     formData.append('file', file, file.name || 'document');
++     formData.append('file', file, file.name || "");
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:194:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+
+[NoCoverage] ObjectLiteral
+src/api/client.js:207:35
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       { skipAuthRetry, ...(signal ? {} : {}) }
+
+[Survived] ArrowFunction
+src/api/client.js:51:45
+-           const body = await res.json().catch(() => null);
++           const body = await res.json().catch(() => undefined);
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+
+
+[Survived] LogicalOperator
+src/api/client.js:52:13
+-           if (!res.ok || !body?.success) {
++           if (!res.ok && !body?.success) {
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+
+
+[Survived] OptionalChaining
+src/api/client.js:52:25
+-           if (!res.ok || !body?.success) {
++           if (!res.ok || !body.success) {
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+
+
+[Survived] OptionalChaining
+src/api/client.js:56:13
+-               body?.error?.code || errorCode('UNAUTHORIZED'),
++               body?.error.code || errorCode('UNAUTHORIZED'),
+Tests ran:
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+
+
+[Survived] OptionalChaining
+src/api/client.js:57:13
+-               body?.error?.message || 'Session expired'
++               body?.error.message || 'Session expired'
+Tests ran:
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+
+
+[Survived] MethodExpression
+src/api/client.js:93:6
+-       !path.startsWith('/auth/login') &&
++       !path.endsWith('/auth/login') &&
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > never refreshes for /auth/login
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/api/client.js:94:6
+-       !path.startsWith('/auth/register')
++       !path.endsWith('/auth/register')
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+    apiRequest > never refreshes for /auth/register
+
+
+[Survived] ObjectLiteral
+src/api/client.js:125:57
+-         return fetchWithAuthRetry(path, buildRequestInit, {
+-           skipAuthRetry: true,
+-           ...(signal ? { signal } : {}),
+-           timeoutMs,
+-         });
++         return fetchWithAuthRetry(path, buildRequestInit, {});
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+
+
+[Survived] BooleanLiteral
+src/api/client.js:126:24
+-           skipAuthRetry: true,
++           skipAuthRetry: false,
+Tests ran:
+    apiRequest > refreshes once on 401 and retries with the new token
+
+
+[Survived] ConditionalExpression
+src/api/client.js:131:11
+-         if (onAuthFailureCallback) onAuthFailureCallback();
++         if (true) onAuthFailureCallback();
+Tests ran:
+    apiRequest > calls the auth-failure hook and clears the token when refresh fails
+
+
+[Survived] CallExpression
+src/api/client.js:119:5
+-       linked.cleanup();
++       ;
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+  and 52 more tests!
+
+
+[Survived] BooleanLiteral
+src/api/client.js:181:51
+-     { file, docType = 'compliance', skipAuthRetry = false, signal }
++     { file, docType = 'compliance', skipAuthRetry = true, signal }
+Tests ran:
+    master data hooks > uploads supplier documents as compliance and refreshes suppliers
+    upload and raw download > uploads multipart form data with the doc type and file name
+    upload and raw download > defaults the doc type to compliance and reports upload failures
+
+
+[Survived] BooleanLiteral
+src/api/client.js:203:59
+-   export async function apiFetchRaw(path, { skipAuthRetry = false, signal } = {}) {
++   export async function apiFetchRaw(path, { skipAuthRetry = true, signal } = {}) {
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+
+
+[Survived] ObjectLiteral
+src/api/client.js:194:5
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       {}
+Tests ran:
+    master data hooks > uploads supplier documents as compliance and refreshes suppliers
+    upload and raw download > uploads multipart form data with the doc type and file name
+    upload and raw download > defaults the doc type to compliance and reports upload failures
+
+
+[Survived] ObjectLiteral
+src/api/client.js:206:12
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => ({}),
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+
+
+[Survived] ArrowFunction
+src/api/client.js:206:5
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => undefined,
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+
+
+[Survived] ObjectLiteral
+src/api/client.js:207:5
+-       { skipAuthRetry, ...(signal ? { signal } : {}) }
++       {}
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+
+
+[Survived] BooleanLiteral
+src/api/client.js:206:59
+-       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
++       () => ({ method: 'GET', headers: buildAuthHeaders({}, true) }),
+Tests ran:
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+
+
+[Survived] StringLiteral
+src/api/client.js:9:36
+-   const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++   const API_BASE = import.meta.env?.[""] || 'http://localhost:4000/api/v1';
+Ran all tests for this mutant.
+
+[Survived] OptionalChaining
+src/api/client.js:9:18
+-   const API_BASE = import.meta.env?.['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++   const API_BASE = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
+Ran all tests for this mutant.
+
+[Survived] OptionalChaining
+src/api/http.js:27:50
+-     const onExternalAbort = () => controller.abort(externalSignal?.reason);
++     const onExternalAbort = () => controller.abort(externalSignal.reason);
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > hides every action without permissions
+    apiRequest > honours an external abort signal
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/api/http.js:36:5
+-       timeoutMs > 0
++       timeoutMs >= 0
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+  and 55 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/http.js:46:11
+-         if (timer !== null) clearTimeout(timer);
++         if (true) clearTimeout(timer);
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+  and 55 more tests!
+
+
+[Survived] LogicalOperator
+src/api/http.js:75:7
+-     if (res.ok && payload && payload.success) return payload;
++     if (res.ok || payload && payload.success) return payload;
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+  and 48 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useDashboardQueries.js:26:30
+-     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
++     const keys = ['startDate', "", 'warehouseId', 'supplierId', 'productId'];
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/hooks/useDashboardQueries.js:26:56
+-     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
++     const keys = ['startDate', 'endDate', 'warehouseId', "", 'productId'];
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:41:52
+-         const req = apiRequest('/dashboard/summary', { signal });
++         const req = apiRequest('/dashboard/summary', {});
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:49:76
+-         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, { signal });
++         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, {});
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:58:61
+-         const req = apiRequest('/warehouses?page=1&limit=50', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=50', {});
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:67:60
+-         const req = apiRequest('/suppliers?page=1&limit=50', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=50', {});
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useDashboardQueries.js:76:59
+-         const req = apiRequest('/products?page=1&limit=50', { signal });
++         const req = apiRequest('/products?page=1&limit=50', {});
+Tests ran:
+    dashboard hooks > builds the analytics query string from set filters only
+    dashboard hooks > omits the query string when no filter is set and exports a blob
+    query keys > dashboard caches summary, analytics (per filters) and each filter lookup
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:27:9
+-           {
+-             signal,
+-           }
++           {}
+Tests ran:
+    inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+    query keys > inventory caches balances, movements and lookups under their own keys
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:39:76
+-         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, {});
+Tests ran:
+    inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+    query keys > inventory caches balances, movements and lookups under their own keys
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:48:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+    query keys > inventory caches balances, movements and lookups under their own keys
+
+
+[Survived] ObjectLiteral
+src/hooks/useInventoryQueries.js:57:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+    query keys > inventory caches balances, movements and lookups under their own keys
+
+
+[NoCoverage] StringLiteral
+src/hooks/useMasterDataQueries.js:53:74
+-     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
++     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+
+[NoCoverage] StringLiteral
+src/hooks/useMasterDataQueries.js:103:74
+-     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
++     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+
+[Survived] ArrayDeclaration
+src/hooks/useMasterDataQueries.js:18:15
+-       queryKey: ['warehouses', page, search],
++       queryKey: [],
+Tests ran:
+    master data hooks > lists warehouses with page and an encoded search term
+    master data hooks > lists without a search parameter when search is blank
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:18:16
+-       queryKey: ['warehouses', page, search],
++       queryKey: ["", page, search],
+Tests ran:
+    master data hooks > lists warehouses with page and an encoded search term
+    master data hooks > lists without a search parameter when search is blank
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:21:81
+-         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    master data hooks > lists warehouses with page and an encoded search term
+    master data hooks > lists without a search parameter when search is blank
+
+
+[Survived] ArrayDeclaration
+src/hooks/useMasterDataQueries.js:55:15
+-       queryKey: ['products', page, search],
++       queryKey: [],
+Tests ran:
+    master data hooks > lists products with page and an encoded search term
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:55:16
+-       queryKey: ['products', page, search],
++       queryKey: ["", page, search],
+Tests ran:
+    master data hooks > lists products with page and an encoded search term
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:58:79
+-         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    master data hooks > lists products with page and an encoded search term
+
+
+[Survived] ArrayDeclaration
+src/hooks/useMasterDataQueries.js:67:15
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: [],
+Tests ran:
+    master data hooks > loads the supplier dropdown only when enabled
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:67:16
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: ["", 'dropdown'],
+Tests ran:
+    master data hooks > loads the supplier dropdown only when enabled
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:67:29
+-       queryKey: ['suppliers', 'dropdown'],
++       queryKey: ['suppliers', ""],
+Tests ran:
+    master data hooks > loads the supplier dropdown only when enabled
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:70:61
+-         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=100', {});
+Tests ran:
+    master data hooks > loads the supplier dropdown only when enabled
+
+
+[Survived] OptionalChaining
+src/hooks/useMasterDataQueries.js:87:7
+-         handlers.onSuccess?.();
++         handlers.onSuccess();
+Tests ran:
+    master data hooks > products create/delete call the API, invalidate the list and report errors
+
+
+[Survived] OptionalChaining
+src/hooks/useMasterDataQueries.js:89:44
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: (/** @type {Error} */ err) => handlers.onError(err),
+Tests ran:
+    master data hooks > products create/delete call the API, invalidate the list and report errors
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:105:16
+-       queryKey: ['suppliers', page, search],
++       queryKey: ["", page, search],
+Tests ran:
+    master data hooks > lists suppliers with page and an encoded search term
+
+
+[Survived] ArrayDeclaration
+src/hooks/useMasterDataQueries.js:105:15
+-       queryKey: ['suppliers', page, search],
++       queryKey: [],
+Tests ran:
+    master data hooks > lists suppliers with page and an encoded search term
+
+
+[Survived] ObjectLiteral
+src/hooks/useMasterDataQueries.js:108:80
+-         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, { signal });
++         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, {});
+Tests ran:
+    master data hooks > lists suppliers with page and an encoded search term
+
+
+[Survived] StringLiteral
+src/hooks/useMasterDataQueries.js:134:76
+-         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: 'compliance' }),
++         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: "" }),
+Tests ran:
+    master data hooks > uploads supplier documents as compliance and refreshes suppliers
+
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:14:32
+-     if (apiBase.startsWith('/')) {
+-       return window.location.origin;
+-     }
++     if (apiBase.startsWith('/')) {}
+
+[NoCoverage] BlockStatement
+src/hooks/useNotificationFeed.js:19:11
+-     } catch {
+-       return 'http://localhost:4000';
+-     }
++     } catch {}
+
+[NoCoverage] StringLiteral
+src/hooks/useNotificationFeed.js:20:12
+-       return 'http://localhost:4000';
++       return "";
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:13:35
+-     const apiBase = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++     const apiBase = import.meta.env[""] || 'http://localhost:4000/api/v1';
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ConditionalExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (false) {
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:13:54
+-     const apiBase = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
++     const apiBase = import.meta.env['VITE_API_URL'] || "";
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] MethodExpression
+src/hooks/useNotificationFeed.js:14:7
+-     if (apiBase.startsWith('/')) {
++     if (apiBase.endsWith('/')) {
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:29:16
+-       queryKey: ['notifications'],
++       queryKey: [""],
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:29:15
+-       queryKey: ['notifications'],
++       queryKey: [],
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:32:64
+-         const req = apiRequest('/notifications?page=1&limit=15', { signal });
++         const req = apiRequest('/notifications?page=1&limit=15', {});
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrowFunction
+src/hooks/useNotificationFeed.js:42:16
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => undefined,
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:42:52
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({}),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:42:64
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:42:65
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrowFunction
+src/hooks/useNotificationFeed.js:47:16
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => undefined,
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ObjectLiteral
+src/hooks/useNotificationFeed.js:47:52
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({}),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:47:64
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useNotificationFeed.js:47:65
+-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
++       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+Tests ran:
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] LogicalOperator
+src/hooks/useNotificationFeed.js:52:9
+-       if (!isAuthenticated || !token) return undefined;
++       if (!isAuthenticated && !token) return undefined;
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] ArrayDeclaration
+src/hooks/useNotificationFeed.js:71:6
+-     }, [isAuthenticated, queryClient]);
++     }, []);
+Tests ran:
+    notification feed > does nothing until authenticated with a token
+    notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+
+
+[Survived] StringLiteral
+src/hooks/useOperationsQueries.js:21:77
+-     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : '';
++     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : "Stryker was here!";
+Tests ran:
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:38:15
+-           body: { notes: 'Reviewed by manager' },
++           body: {},
+Tests ran:
+    operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:26:71
+-         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, { signal });
++         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, {});
+Tests ran:
+    operations hooks > lists anomalies and DLQ records with an optional status filter
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] StringLiteral
+src/hooks/useOperationsQueries.js:38:24
+-           body: { notes: 'Reviewed by manager' },
++           body: { notes: "" },
+Tests ran:
+    operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+
+
+[Survived] StringLiteral
+src/hooks/useOperationsQueries.js:52:38
+-     const statusQuery = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : '';
++     const statusQuery = statusFilter ? `` : '';
+Tests ran:
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:57:74
+-         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, { signal });
++         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, {});
+Tests ran:
+    operations hooks > lists anomalies and DLQ records with an optional status filter
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:85:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    operations hooks > loads forecast lookups and posts a forecast request
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:93:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    operations hooks > loads forecast lookups and posts a forecast request
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:120:61
+-         const req = apiRequest('/rbac/users?page=1&limit=50', { signal });
++         const req = apiRequest('/rbac/users?page=1&limit=50', {});
+Tests ran:
+    operations hooks > loads users when permitted
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[Survived] ObjectLiteral
+src/hooks/useOperationsQueries.js:129:67
+-         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, { signal });
++         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, {});
+Tests ran:
+    operations hooks > loads team data according to permissions and creates invites
+    query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+
+
+[NoCoverage] StringLiteral
+src/hooks/useProcurementController.js:50:89
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? "Stryker was here!"),
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:47:47
+-       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
++       canApproveReq: hasPermission(permissions, "", 'approve'),
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:47:63
+-       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
++       canApproveReq: hasPermission(permissions, 'requisitions', ""),
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:50:68
+-       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
++       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]._id ?? ''),
+Tests ran:
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:72:52
+-     const [poSupplierId, setPoSupplierId] = useState('');
++     const [poSupplierId, setPoSupplierId] = useState("Stryker was here!");
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementController.js:104:41
+-     const queries = useProcurementQueries({ tab, page });
++     const queries = useProcurementQueries({});
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] BooleanLiteral
+src/hooks/useProcurementController.js:107:63
+-         form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
++         form.reset({ quantity: 10, unitCostPaise: 1000, submit: false });
+Tests ran:
+    useProcurementController > creating a requisition resets the form and closes the dialog
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementController.js:111:28
+-         state.setActionError('');
++         state.setActionError("Stryker was here!");
+Tests ran:
+    useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error
+
+
+[Survived] ArrayDeclaration
+src/hooks/useProcurementController.js:120:58
+-     const suppliers = queries.suppliersQuery.data?.data ?? [];
++     const suppliers = queries.suppliersQuery.data?.data ?? ["Stryker was here"];
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] OptionalChaining
+src/hooks/useProcurementController.js:122:13
+-       userId: user?.id,
++       userId: user.id,
+Tests ran:
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+    useProcurementController > pre-fills receive quantities with the remaining amount per item
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:20:17
+-   const nullReq = () => null;
++   const nullReq = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:22:16
+-   const nullPo = () => null;
++   const nullPo = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/hooks/useProcurementController.js:24:21
+-   const emptyQtyMap = () => ({});
++   const emptyQtyMap = () => undefined;
+Ran all tests for this mutant.
+
+[Survived] BlockStatement
+src/hooks/useProcurementQueries.js:19:30
+-       queryFn: ({ signal }) => {
+-         /** @type {Promise<ApiEnvelope<RequisitionDto[]>>} */
+-         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, { signal });
+-         return req;
+-       },
++       queryFn: ({ signal }) => {},
+Tests ran:
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:21:30
+-         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, { signal });
++         const req = apiRequest(``, { signal });
+Tests ran:
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+  and 5 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:21:81
+-         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, {});
+Tests ran:
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+    useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+  and 5 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:30:84
+-         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, {});
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+
+
+[Survived] ConditionalExpression
+src/hooks/useProcurementQueries.js:24:14
+-       enabled: tab === 'requisitions',
++       enabled: false,
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:24:22
+-       enabled: tab === 'requisitions',
++       enabled: tab === "",
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/hooks/useProcurementQueries.js:27:15
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: [],
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:27:16
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: ["", 'purchase-orders', page],
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/hooks/useProcurementQueries.js:27:31
+-       queryKey: ['procurement', 'purchase-orders', page],
++       queryKey: ['procurement', "", page],
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/hooks/useProcurementQueries.js:33:14
+-       enabled: tab === 'purchase-orders',
++       enabled: true,
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:39:62
+-         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
++         const req = apiRequest('/warehouses?page=1&limit=100', {});
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:47:61
+-         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
++         const req = apiRequest('/suppliers?page=1&limit=100', {});
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useProcurementQueries.js:55:60
+-         const req = apiRequest('/products?page=1&limit=100', { signal });
++         const req = apiRequest('/products?page=1&limit=100', {});
+Tests ran:
+    procurement hooks > loads the active tab list plus lookups
+    query keys > procurement and shipments key their lists and lookups
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] CallExpression
+src/hooks/useProcurementQueries.js:84:7
+-         invalidateAll();
++         ;
+Tests ran:
+    procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations
+    mutations without optional callbacks > procurement and shipments
+    useProcurementController > creating a requisition resets the form and closes the dialog
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementQueries.js:87:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations
+    mutations without optional callbacks > procurement and shipments
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ArrowFunction
+src/hooks/useProcurementQueries.js:117:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations
+    mutations without optional callbacks > procurement and shipments
+    useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:20:66
+-         const req = apiRequest(`/shipments?page=${page}&limit=10`, { signal });
++         const req = apiRequest(`/shipments?page=${page}&limit=10`, {});
+Tests ran:
+    shipment hooks > loads shipments and only loads PO options when asked
+    query keys > procurement and shipments key their lists and lookups
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:28:78
+-         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', { signal });
++         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', {});
+Tests ran:
+    shipment hooks > loads shipments and only loads PO options when asked
+    query keys > procurement and shipments key their lists and lookups
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:54:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:54:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:54:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrowFunction
+src/hooks/useShipmentQueries.js:57:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:68:49
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:67:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:68:37
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:67:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:67:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:68:50
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:85:49
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:85:37
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrowFunction
+src/hooks/useShipmentQueries.js:88:14
+-       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
++       onError: () => undefined,
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:86:50
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ArrayDeclaration
+src/hooks/useShipmentQueries.js:86:49
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({ queryKey: [] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] StringLiteral
+src/hooks/useShipmentQueries.js:85:50
+-         queryClient.invalidateQueries({ queryKey: ['shipments'] });
++         queryClient.invalidateQueries({ queryKey: [""] });
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+[Survived] ObjectLiteral
+src/hooks/useShipmentQueries.js:86:37
+-         queryClient.invalidateQueries({ queryKey: ['notifications'] });
++         queryClient.invalidateQueries({});
+Tests ran:
+    shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+    mutations without optional callbacks > procurement and shipments
+
+
+Ran 2.13 tests per mutant on average.
+------------------------------|------------------|----------|-----------|------------|----------|----------|
+                              | % Mutation score |          |           |            |          |          |
+File                          |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files                     |  82.41 |   83.65 |      662 |         8 |        131 |       12 |       11 |
+ api                          |  83.18 |   85.58 |      170 |         8 |         30 |        6 |        0 |
+  auth.js                     |  75.00 |   75.00 |       18 |         0 |          6 |        0 |        0 |
+  client.js                   |  81.16 |   84.85 |      108 |         4 |         20 |        6 |        0 |
+  http.js                     |  92.31 |   92.31 |       44 |         4 |          4 |        0 |        0 |
+ hooks                        |  82.14 |   82.97 |      492 |         0 |        101 |        6 |       11 |
+  useDashboardQueries.js      |  86.79 |   86.79 |       46 |         0 |          7 |        0 |        0 |
+  useInventoryQueries.js      |  92.45 |   92.45 |       49 |         0 |          4 |        0 |        1 |
+  useMasterDataQueries.js     |  83.78 |   85.32 |       93 |         0 |         16 |        2 |        2 |
+  useNotificationFeed.js      |  69.70 |   73.02 |       46 |         0 |         17 |        3 |        0 |
+  useOperationsQueries.js     |  90.00 |   90.00 |       90 |         0 |         10 |        0 |        2 |
+  useProcurementController.js |  81.69 |   82.86 |       58 |         0 |         12 |        1 |        0 |
+  useProcurementQueries.js    |  80.72 |   80.72 |       67 |         0 |         16 |        0 |        3 |
+  useShipmentQueries.js       |  69.35 |   69.35 |       43 |         0 |         19 |        0 |        3 |
+------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m17:55:49 (6816) INFO MutationTestReportHelper[39m Final mutation score of 82.41 is greater than or equal to break threshold 75
+[32m17:55:49 (6816) INFO JsonReporter[39m Your report can be found at: file:///A:/SupplyChainX/frontend/reports/mutation/mutation.json
+[32m17:55:49 (6816) INFO MutationTestExecutor[39m Done in 4 minutes and 1 second.
