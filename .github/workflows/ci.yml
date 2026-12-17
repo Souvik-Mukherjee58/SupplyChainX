@@ -301,6 +301,8 @@ jobs:
           NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
           SMOKE_MODE="${{ ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main') && 'strict' || 'pr' }}"
           docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
+      - name: Fuzz every list and filter parameter (0 x 5xx required)
+        run: node scripts/fuzz/fuzz-api.mjs http://localhost:4000
       - name: Tear down compose stack
         if: always()
         run: docker compose down -v --remove-orphans

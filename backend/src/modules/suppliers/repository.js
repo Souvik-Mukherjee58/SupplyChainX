@@ -2,6 +2,7 @@
 // @ts-check
 import { Supplier } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
+import { literalMatch } from '../../utils/search.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -46,9 +47,9 @@ export const supplierRepository = {
       ...(search
         ? {
             $or: [
-              { code: { $regex: search, $options: 'i' } },
-              { name: { $regex: search, $options: 'i' } },
-              { 'contact.name': { $regex: search, $options: 'i' } },
+              { code: literalMatch(search) },
+              { name: literalMatch(search) },
+              { 'contact.name': literalMatch(search) },
             ],
           }
         : {}),

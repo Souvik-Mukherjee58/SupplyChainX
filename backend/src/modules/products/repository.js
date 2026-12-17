@@ -2,6 +2,7 @@
 // @ts-check
 import { Product } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
+import { literalMatch } from '../../utils/search.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -35,10 +36,7 @@ export const productRepository = {
       ...(category ? { category } : {}),
       ...(search
         ? {
-            $or: [
-              { sku: { $regex: search, $options: 'i' } },
-              { name: { $regex: search, $options: 'i' } },
-            ],
+            $or: [{ sku: literalMatch(search) }, { name: literalMatch(search) }],
           }
         : {}),
     });

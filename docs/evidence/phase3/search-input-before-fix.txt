@@ -1,0 +1,21 @@
+﻿$ npx vitest run tests/integration/search-input.test.js  # search passed raw to $regex (f8434bb)
+
+     × treats "(" as literal text, never a pattern 53ms
+     × treats "[" as literal text, never a pattern 25ms
+     × treats "\\" as literal text, never a pattern 30ms
+     × treats "[]" as literal text, never a pattern 34ms
+     × rejects a NUL byte and an over-long term with a 400 25ms
+     × treats "(" as literal text, never a pattern 22ms
+     × treats "[" as literal text, never a pattern 25ms
+     × treats "\\" as literal text, never a pattern 20ms
+     × treats "[]" as literal text, never a pattern 22ms
+     × rejects a NUL byte and an over-long term with a 400 21ms
+     × treats "(" as literal text, never a pattern 22ms
+     × treats "[" as literal text, never a pattern 23ms
+     × treats "\\" as literal text, never a pattern 21ms
+     × treats "[]" as literal text, never a pattern 22ms
+     × rejects a NUL byte and an over-long term with a 400 24ms
+     × finds names containing regex metacharacters and nothing for a wildcard 22ms
+      Tests  16 failed | 15 passed (31)
+
+

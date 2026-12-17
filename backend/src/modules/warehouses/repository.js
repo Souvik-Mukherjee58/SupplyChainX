@@ -2,6 +2,7 @@
 // @ts-check
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 import { Warehouse } from './model.js';
+import { literalMatch } from '../../utils/search.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -36,9 +37,9 @@ export const warehouseRepository = {
       search
         ? {
             $or: [
-              { code: { $regex: search, $options: 'i' } },
-              { name: { $regex: search, $options: 'i' } },
-              { 'location.city': { $regex: search, $options: 'i' } },
+              { code: literalMatch(search) },
+              { name: literalMatch(search) },
+              { 'location.city': literalMatch(search) },
             ],
           }
         : {}

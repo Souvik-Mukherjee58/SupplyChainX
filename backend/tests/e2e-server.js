@@ -35,8 +35,9 @@ async function startE2eBackend() {
   const app = createApp({
     config,
     authRateLimitMax: 1000,
-    apiRateLimitPerIp: 10000,
-    apiRateLimitPerUser: 10000,
+    // E2E_API_RATE_LIMIT lets the fuzzer (scripts/fuzz/fuzz-api.mjs) send more than one window allows.
+    apiRateLimitPerIp: Number(process.env['E2E_API_RATE_LIMIT'] || 10000),
+    apiRateLimitPerUser: Number(process.env['E2E_API_RATE_LIMIT'] || 10000),
     onOutboxEvents: async (events) => {
       await runOutboxEventsInline({ outboxEvents: events, config, io });
     },

@@ -1,0 +1,24 @@
+$ node scripts/fuzz/fuzz-api.mjs http://localhost:4000  # before the search fix (f8434bb): search passed raw to $regex
+fuzz target http://localhost:4000, seed 20261217, 20 routes, 13522 requests
+  200: 3283
+  400: 10221
+  500: 18
+5xx or dropped: 18
+  500 GET /api/v1/products?search=%5B%5D
+  500 GET /api/v1/products?search=(
+  500 GET /api/v1/products?search=%5B
+  500 GET /api/v1/products?search=%5C
+  500 GET /api/v1/products?search=%00
+  500 GET /api/v1/products?search=(
+  500 GET /api/v1/products?search=%00&category=-1e309
+  500 GET /api/v1/suppliers?search=%5B%5D
+  500 GET /api/v1/suppliers?search=(
+  500 GET /api/v1/suppliers?search=%5B
+  500 GET /api/v1/suppliers?search=%5C
+  500 GET /api/v1/suppliers?search=%00
+  500 GET /api/v1/warehouses?search=%5B%5D
+  500 GET /api/v1/warehouses?search=(
+  500 GET /api/v1/warehouses?search=%5B
+  500 GET /api/v1/warehouses?search=%5C
+  500 GET /api/v1/warehouses?search=%00
+  500 GET /api/v1/warehouses?search=%5C

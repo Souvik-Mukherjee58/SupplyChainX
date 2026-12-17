@@ -1,0 +1,6 @@
+$ node scripts/fuzz/fuzz-api.mjs http://localhost:4000  # backend/tests/e2e-server.js (in-memory Mongo), E2E_API_RATE_LIMIT=1000000
+fuzz target http://localhost:4000, seed 20261217, 20 routes, 13522 requests
+  200: 3237
+  400: 10285
+5xx or dropped: 0
+EXIT=0
