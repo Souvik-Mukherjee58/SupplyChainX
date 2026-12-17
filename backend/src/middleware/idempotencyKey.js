@@ -95,17 +95,24 @@ function resolveExistingRecord(existing, requestHash, res, next) {
  */
 function attachResponsePersistence(res, recordId) {
   const originalJson = res.json.bind(res);
-  /** @param {unknown} body */
+  /**
+   * The response is sent only after the record is settled, so a client that retries the moment
+   * it sees a 2xx is replayed instead of told the request is still in progress. If storing the
+   * completed record fails it stays IN_PROGRESS: a retry then gets 409 rather than running twice.
+   * @param {unknown} body
+   */
   res.json = (body) => {
-    if (res.statusCode >= 200 && res.statusCode < 300) {
-      HttpIdempotencyRecord.updateOne(
-        { _id: recordId },
-        { $set: { status: 'COMPLETED', statusCode: res.statusCode, responseBody: body } }
-      ).catch(() => {});
-    } else {
-      HttpIdempotencyRecord.deleteOne({ _id: recordId }).catch(() => {});
-    }
-    return originalJson(body);
+    const settle =
+      res.statusCode >= 200 && res.statusCode < 300
+        ? HttpIdempotencyRecord.updateOne(
+            { _id: recordId },
+            { $set: { status: 'COMPLETED', statusCode: res.statusCode, responseBody: body } }
+          )
+        : HttpIdempotencyRecord.deleteOne({ _id: recordId });
+    Promise.resolve(settle)
+      .catch(() => {})
+      .finally(() => originalJson(body));
+    return res;
   };
   res.on('close', () => {
     if (!res.writableEnded) {

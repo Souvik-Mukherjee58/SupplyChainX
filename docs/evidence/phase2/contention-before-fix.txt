@@ -1,0 +1,42 @@
+﻿$ npx vitest run --config vitest.concurrency.config.js tests/concurrency/contention.test.js  # middleware at 8054890 (fire-and-forget record update)
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/concurrency/contention.test.js (5 tests | 1 failed) 3514ms
+   ❯ Idempotency-Key under parallel requests (3)
+     × acknowledges success only after the completed record is stored, even when the store is slow 119ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/concurrency/contention.test.js > Idempotency-Key under parallel requests > acknowledges success only 
+after the completed record is stored, even when the store is slow
+AssertionError: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ tests/concurrency/contention.test.js:153:28
+    151|       expect(first.status).toBe(201);
+    152|       const retry = await issue(5, headers);
+    153|       expect(retry.status).toBe(201);
+       |                            ^
+    154|       expect(retry.headers['x-idempotency-replayed']).toBe('true');
+    155|       expect(await balance()).toBe(45);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  17:17:52
+   Duration  7.15s (tests 60%, import 21%, setup 10%, transform 8%)
+
