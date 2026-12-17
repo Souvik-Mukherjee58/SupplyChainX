@@ -25,6 +25,17 @@ export function parseRedisUrl(redisUrl) {
 }
 
 /**
+ * Reconnect delay for the nth attempt: 200 ms steps capped at 5 s, and never null. Returning null
+ * would make ioredis stop for good, so the API stayed degraded after any outage longer than a few
+ * seconds until it was restarted.
+ * @param {number} times
+ * @returns {number}
+ */
+export function redisRetryDelay(times) {
+  return Math.min(times * 200, 5000);
+}
+
+/**
  * @param {string} redisUrl
  * @param {LoggerLike | null} [logger]
  * @returns {Promise<RedisClientLike>}
@@ -33,11 +44,7 @@ export async function createRedisClient(redisUrl, logger = null) {
   const client = new Redis(redisUrl, {
     maxRetriesPerRequest: null,
     lazyConnect: true,
-    /** @param {number} times */
-    retryStrategy(times) {
-      if (times > 10) return null;
-      return Math.min(times * 100, 2000);
-    },
+    retryStrategy: redisRetryDelay,
   });
 
   client.on('error', (/** @type {Error} */ err) => {
@@ -47,6 +54,24 @@ export async function createRedisClient(redisUrl, logger = null) {
   });
 
   await client.connect();
+  return client;
+}
+
+/**
+ * A client that connects in the background and keeps reconnecting. Used when the first connect
+ * failed, so the API recovers on its own once Redis is reachable instead of needing a restart.
+ * @param {string} redisUrl
+ * @param {LoggerLike | null} [logger]
+ * @returns {RedisClientLike}
+ */
+export function createReconnectingRedisClient(redisUrl, logger = null) {
+  const client = new Redis(redisUrl, {
+    maxRetriesPerRequest: null,
+    retryStrategy: redisRetryDelay,
+  });
+  client.on('error', (/** @type {Error} */ err) => {
+    logger?.warn({ err: err.message }, 'Redis client error');
+  });
   return client;
 }
 

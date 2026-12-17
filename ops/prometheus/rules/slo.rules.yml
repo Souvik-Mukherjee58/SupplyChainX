@@ -1,0 +1,119 @@
+# SupplyChainX SLO recording rules and multi-window, multi-burn-rate alerts (docs/slo.md).
+# Availability SLO: 99.9% of /api/v1 requests are not 5xx (error budget 0.001).
+# Latency SLO: 99% of /api/v1 requests finish within 0.5 s (bucket le="0.5"; budget 0.01).
+# Burn-rate pairs follow the SRE workbook: 14.4x over 1h and 5m pages, 6x over 6h and 30m pages,
+# 1x over 3d and 6h opens a ticket. Every alert links its runbook in docs/runbooks/.
+groups:
+  - name: supplychainx-slo-recording
+    interval: 30s
+    rules:
+      - record: slo:api_errors:ratio_rate5m
+        expr: sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*",status_code=~"5.."}[5m])) / sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*"}[5m]))
+      - record: slo:api_errors:ratio_rate30m
+        expr: sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*",status_code=~"5.."}[30m])) / sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*"}[30m]))
+      - record: slo:api_errors:ratio_rate1h
+        expr: sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*",status_code=~"5.."}[1h])) / sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*"}[1h]))
+      - record: slo:api_errors:ratio_rate6h
+        expr: sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*",status_code=~"5.."}[6h])) / sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*"}[6h]))
+      - record: slo:api_errors:ratio_rate3d
+        expr: sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*",status_code=~"5.."}[3d])) / sum(rate(supplychainx_http_requests_total{route=~"/api/v1/.*"}[3d]))
+      - record: slo:api_slow:ratio_rate5m
+        expr: 1 - (sum(rate(supplychainx_http_request_duration_seconds_bucket{route=~"/api/v1/.*",le="0.5"}[5m])) / sum(rate(supplychainx_http_request_duration_seconds_count{route=~"/api/v1/.*"}[5m])))
+      - record: slo:api_slow:ratio_rate30m
+        expr: 1 - (sum(rate(supplychainx_http_request_duration_seconds_bucket{route=~"/api/v1/.*",le="0.5"}[30m])) / sum(rate(supplychainx_http_request_duration_seconds_count{route=~"/api/v1/.*"}[30m])))
+      - record: slo:api_slow:ratio_rate1h
+        expr: 1 - (sum(rate(supplychainx_http_request_duration_seconds_bucket{route=~"/api/v1/.*",le="0.5"}[1h])) / sum(rate(supplychainx_http_request_duration_seconds_count{route=~"/api/v1/.*"}[1h])))
+      - record: slo:api_slow:ratio_rate6h
+        expr: 1 - (sum(rate(supplychainx_http_request_duration_seconds_bucket{route=~"/api/v1/.*",le="0.5"}[6h])) / sum(rate(supplychainx_http_request_duration_seconds_count{route=~"/api/v1/.*"}[6h])))
+
+  - name: supplychainx-slo-alerts
+    rules:
+      - alert: ApiAvailabilityFastBurn
+        expr: slo:api_errors:ratio_rate1h > (14.4 * 0.001) and slo:api_errors:ratio_rate5m > (14.4 * 0.001)
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: API 5xx ratio is burning the 30-day error budget at 14.4x or more
+          description: Over 1.44% of /api/v1 requests failed in both the last hour and the last 5 minutes.
+          runbook: docs/runbooks/api-availability-burn.md
+
+      - alert: ApiAvailabilitySlowBurn
+        expr: slo:api_errors:ratio_rate6h > (6 * 0.001) and slo:api_errors:ratio_rate30m > (6 * 0.001)
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: API 5xx ratio is burning the error budget at 6x or more
+          description: Over 0.6% of /api/v1 requests failed in both the last 6 hours and the last 30 minutes.
+          runbook: docs/runbooks/api-availability-burn.md
+
+      - alert: ApiAvailabilityBudgetDrain
+        expr: slo:api_errors:ratio_rate3d > 0.001 and slo:api_errors:ratio_rate6h > 0.001
+        for: 1h
+        labels:
+          severity: ticket
+        annotations:
+          summary: API 5xx ratio has exceeded the SLO for three days
+          description: The error budget will be exhausted before the 30-day window ends.
+          runbook: docs/runbooks/api-availability-burn.md
+
+      - alert: ApiLatencyFastBurn
+        expr: slo:api_slow:ratio_rate1h > (14.4 * 0.01) and slo:api_slow:ratio_rate5m > (14.4 * 0.01)
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: Too many /api/v1 requests take longer than 0.5 s
+          description: Over 14.4% of /api/v1 requests took longer than 0.5 s in the last hour and the last 5 minutes.
+          runbook: docs/runbooks/api-latency-burn.md
+
+      - alert: ApiLatencySlowBurn
+        expr: slo:api_slow:ratio_rate6h > (6 * 0.01) and slo:api_slow:ratio_rate30m > (6 * 0.01)
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: Slow /api/v1 requests are burning the latency budget at 6x or more
+          description: Over 6% of /api/v1 requests took longer than 0.5 s in the last 6 hours and the last 30 minutes.
+          runbook: docs/runbooks/api-latency-burn.md
+
+      - alert: OutboxLagHigh
+        expr: supplychainx_outbox_lag_seconds > 30
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: The oldest pending outbox event is more than 30 s old
+          description: Background work (reorders, anomaly checks) is not being processed.
+          runbook: docs/runbooks/outbox-lag.md
+
+      - alert: DeadLetterQueueGrowing
+        expr: increase(supplychainx_dlq_size{status="PENDING"}[30m]) > 0 and supplychainx_dlq_size{status="PENDING"} > 0
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: New jobs are landing in the dead-letter queue
+          description: PENDING dead letters grew over the last 30 minutes; their aggregates are parked until replayed.
+          runbook: docs/runbooks/dead-letter-queue.md
+
+      - alert: MlPredictionErrors
+        expr: sum(rate(supplychainx_ml_prediction_duration_seconds_count{outcome="error"}[10m])) / sum(rate(supplychainx_ml_prediction_duration_seconds_count[10m])) > 0.05
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: More than 5% of ML predictions are failing
+          description: Forecast, delay and anomaly features degrade to their fallbacks.
+          runbook: docs/runbooks/ml-degraded.md
+
+      - alert: ApiScrapeDown
+        expr: up{job="supplychainx-api"} == 0
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: Prometheus cannot scrape the API
+          description: Either the API is down or METRICS_TOKEN no longer matches the scrape config.
+          runbook: docs/runbooks/api-down.md

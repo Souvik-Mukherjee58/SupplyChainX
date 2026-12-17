@@ -15,6 +15,10 @@ class Settings(BaseSettings):
         default="./registry",
         validation_alias=AliasChoices("ML_REGISTRY_DIR", "ml_registry_dir"),
     )
+    metrics_token: str = Field(
+        default="",
+        validation_alias=AliasChoices("METRICS_TOKEN", "metrics_token"),
+    )
     ml_log_level: str = Field(
         default="INFO",
         validation_alias=AliasChoices("ML_LOG_LEVEL", "ml_log_level"),

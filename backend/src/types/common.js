@@ -92,6 +92,7 @@
  * @property {() => Promise<string>} ping
  * @property {() => Promise<void>} connect
  * @property {() => Promise<unknown>} quit
+ * @property {() => void} [disconnect]
  * @property {(event: string, listener: (...args: string[]) => void) => unknown} on
  * @property {(channel: string, message: string) => Promise<number>} publish
  * @property {(channel: string) => Promise<unknown>} subscribe

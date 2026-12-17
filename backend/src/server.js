@@ -5,7 +5,11 @@ import { pathToFileURL } from 'node:url';
 import { assertProductionSecrets, loadRuntimeConfig } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
-import { checkRedisReady, createRedisClient } from './config/redis.js';
+import {
+  checkRedisReady,
+  createReconnectingRedisClient,
+  createRedisClient,
+} from './config/redis.js';
 import { createQueues } from './queues/queues.js';
 import { attachSocketServer, subscribeRedisNotifications } from './realtime/socket.js';
 import { checkMlReady } from './utils/httpFetch.js';
@@ -31,7 +35,13 @@ async function connectInfraClients(redisUrl, logger) {
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     logger.warn({ err: msg }, 'Redis initial connect failed; /ready will report degraded');
-    return { redisClient: null, workflowsQueue: null, closeQueues: null };
+    // Keep trying in the background, so /ready and rate limiting recover without a restart.
+    // Queues and the in-process worker still need a restart once Redis is back.
+    return {
+      redisClient: createReconnectingRedisClient(redisUrl, logger),
+      workflowsQueue: null,
+      closeQueues: null,
+    };
   }
 }
 
@@ -60,7 +70,7 @@ async function subscribeOrNull(redisUrl, io, logger) {
  */
 function startInProcessWorker(config, logger, redisClient) {
   if (!config.WORKER_IN_PROCESS) return null;
-  if (!redisClient) {
+  if (redisClient?.status !== 'ready') {
     logger.warn({}, 'WORKER_IN_PROCESS is set but Redis is unavailable; worker not started');
     return null;
   }

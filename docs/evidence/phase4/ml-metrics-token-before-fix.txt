@@ -1,0 +1,12 @@
+$ pytest tests/test_metrics_token.py  # ML /metrics guard at ff7f8c1
+E           AssertionError: assert 200 == 403
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = get('/metrics')
+E            +      where get = <starlette.testclient.TestClient object at 0x00000295BCF06660>.get
+E           AssertionError: assert 200 == 403
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = get('/metrics', headers={'X-Internal-Token': 'internal-token-for-the-api'})
+E            +      where get = <starlette.testclient.TestClient object at 0x00000295BCFD1810>.get
+FAILED tests/test_metrics_token.py::test_metrics_token_is_required_once_configured
+FAILED tests/test_metrics_token.py::test_without_a_metrics_token_only_local_callers_scrape
+2 failed, 1 warning in 5.89s

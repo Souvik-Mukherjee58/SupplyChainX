@@ -1,0 +1,9 @@
+$ promtool check rules ops/prometheus/rules/slo.rules.yml
+Checking ops/prometheus/rules/slo.rules.yml
+  SUCCESS: 18 rules found
+
+$ promtool test rules ops/prometheus/tests/slo.rules.test.yml  # promtool 3.17.0
+Processing test file: ops/prometheus/tests/slo.rules.test.yml
+  SUCCESS
+
+EXIT=0

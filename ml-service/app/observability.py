@@ -123,11 +123,21 @@ class MlMetricsStore:
         return "\n".join(lines) + "\n"
 
 
-def _is_internal_caller(request: Request, expected_token: str) -> bool:
-    provided = request.headers.get("x-metrics-token") or request.headers.get("x-internal-token")
-    if provided:
-        return hmac.compare_digest(provided, expected_token)
-    if request.headers.get("x-forwarded-for"):
+def _scrape_token(request: Request) -> str:
+    """METRICS_TOKEN as sent by Prometheus: X-Metrics-Token or an Authorization Bearer header."""
+    header = request.headers.get("x-metrics-token")
+    if header:
+        return header
+    auth = request.headers.get("authorization", "")
+    return auth[len("Bearer ") :] if auth.startswith("Bearer ") else ""
+
+
+def _is_internal_caller(request: Request, metrics_token: str) -> bool:
+    """Only METRICS_TOKEN opens /metrics, and once it is set it is always required."""
+    provided = _scrape_token(request)
+    if metrics_token:
+        return bool(provided) and hmac.compare_digest(provided, metrics_token)
+    if provided or request.headers.get("x-forwarded-for"):
         return False
     host = request.client.host if request.client else ""
     if host in ("testclient", "localhost"):
@@ -174,7 +184,7 @@ def install_observability(
 
     @app.get("/metrics")
     def metrics(request: Request) -> Response:
-        if not _is_internal_caller(request, settings.ml_internal_token):
+        if not _is_internal_caller(request, settings.metrics_token):
             raise AccessForbiddenError.internal_only()
         body = store.render_prometheus(bundle.snapshot_metadata())
         return Response(content=body, media_type="text/plain; version=0.0.4; charset=utf-8")

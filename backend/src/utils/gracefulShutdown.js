@@ -30,8 +30,12 @@ async function closeCallbackResource(resource) {
  */
 async function closeRedisClients(redisClients) {
   for (const client of redisClients) {
-    if (client?.status !== 'end' && typeof client?.quit === 'function') {
+    if (!client || client.status === 'end') continue;
+    // quit() on a client that is not connected waits for a connection that may never come.
+    if (client.status === 'ready' && typeof client.quit === 'function') {
       await client.quit().catch(() => {});
+    } else if (typeof client.disconnect === 'function') {
+      client.disconnect();
     }
   }
 }

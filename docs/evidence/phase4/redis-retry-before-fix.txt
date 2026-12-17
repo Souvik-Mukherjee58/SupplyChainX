@@ -1,0 +1,7 @@
+﻿$ npx vitest run tests/unit/redis-retry.test.js  # retryStrategy at ff7f8c1, extracted unchanged
+
+AssertionError: expected null to deeply equal Any<Number>
+AssertionError: expected 100 to be 200 // Object.is equality
+      Tests  2 failed (2)
+
+

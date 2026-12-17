@@ -90,6 +90,32 @@ function mapMongooseError(err) {
   return null;
 }
 
+/** Server codes MongoDB returns while a replica set elects a new primary or a node shuts down. */
+const FAILOVER_CODES = new Set([6, 7, 89, 91, 189, 9001, 10107, 11600, 11602, 13435, 13436]);
+const NETWORK_ERROR_NAMES = new Set([
+  'MongoNetworkError',
+  'MongoNetworkTimeoutError',
+  'MongoServerSelectionError',
+]);
+
+/**
+ * True for a database error that a retry can fix: a failover, a dropped connection, or one the
+ * driver itself labels retryable. These become 503 with Retry-After, not an opaque 500.
+ * @param {object} err
+ */
+function isTransientDbError(err) {
+  if (NETWORK_ERROR_NAMES.has(readStrProp(err, 'name') ?? '')) return true;
+  const code = readNumProp(err, 'code');
+  if (code !== undefined && FAILOVER_CODES.has(code)) return true;
+  const hasLabel = Reflect.get(err, 'hasErrorLabel');
+  return (
+    typeof hasLabel === 'function' &&
+    ['RetryableWriteError', 'TransientTransactionError'].some((label) =>
+      Boolean(hasLabel.call(err, label))
+    )
+  );
+}
+
 /**
  * @param {unknown} err
  * @returns {MappedHttpError | null}
@@ -107,6 +133,14 @@ function mapKnownError(err) {
     };
   }
   if (!err || typeof err !== 'object') return null;
+  if (isTransientDbError(err)) {
+    return {
+      status: 503,
+      code: 'SERVICE_UNAVAILABLE',
+      message: 'The database is briefly unavailable; retry shortly',
+      details: null,
+    };
+  }
   return mapUploadOrParseError(err) ?? mapMongooseError(err);
 }
 
@@ -117,6 +151,7 @@ function mapKnownError(err) {
 export function createErrorHandler(logger) {
   return (err, req, res, _next) => {
     const mapped = mapKnownError(err);
+    if (mapped?.status === 503) res.setHeader('Retry-After', '1');
     if (mapped) {
       return sendError(
         res,

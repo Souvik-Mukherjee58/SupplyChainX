@@ -301,7 +301,9 @@ def test_request_id_and_internal_metrics_guard(tmp_path: Path):
         ext_metrics = client.get("/metrics", headers={"X-Forwarded-For": "203.0.113.5"})
         assert ext_metrics.status_code == 403
 
-        ok_metrics = client.get("/metrics", headers={"X-Internal-Token": "secret-token"})
+        # No METRICS_TOKEN here, so a local caller scrapes (tests/test_metrics_token.py covers the
+        # configured case, where the internal token is refused).
+        ok_metrics = client.get("/metrics")
         assert ok_metrics.status_code == 200
         text = ok_metrics.text
         assert "ml_http_requests_total" in text

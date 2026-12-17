@@ -1,0 +1,4 @@
+fuzz target http://localhost:4000, seed 20261217, 20 routes, 13522 requests
+  200: 3237
+  400: 10285
+5xx or dropped: 0

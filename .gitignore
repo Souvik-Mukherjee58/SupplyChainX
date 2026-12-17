@@ -35,3 +35,4 @@ frontend/reports/
 ml-service/mutants/
 ml-service/.mutmut-cache
 
+backups/

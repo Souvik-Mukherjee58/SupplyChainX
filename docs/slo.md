@@ -1,31 +1,39 @@
-# Service Level Objectives (SLOs) & Error Budget Policy (B7)
+# Service level objectives
 
-Targets below are grounded in our measured `load.js` baseline (15 VUs, `122.47 RPS`, aggregate `p95=218.46ms`, `0.00%` errors) and `smoke.js` (`p95=117.26ms`).
+Alerting rules: `ops/prometheus/rules/slo.rules.yml`. Unit tests: `ops/prometheus/tests/slo.rules.test.yml` (run by the `prometheus-rules` CI job; [promtool.txt](evidence/phase4/promtool.txt)). Every alert links a runbook in `docs/runbooks/`.
 
-## 1. Service Level Indicators (SLIs) & Targets (30-Day Rolling Window)
+## Objectives (30-day window)
 
-| Service / Journey                        | SLI Definition                                                                                | Objective Target                                               | Measured Baseline                                              |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| **API Availability**                     | Non-5xx HTTP ratio `1 - (5xx / total)` across `/api/v1/*`                                     | **`>= 99.9%`** (43.2m budget / 30d)                            | `100.00%` across 29,960 requests (`smoke` + `load` + `stress`) |
-| **Read Latency (Dashboard & Inventory)** | `p95` duration on `GET /api/v1/dashboard/summary`, `GET /api/v1/inventory/balances`           | **`p95 <= 350ms`**                                             | `245.34ms` / `182.18ms` under 15-VU steady load                |
-| **Write Latency (Movements & POs)**      | `p95` duration on `POST /api/v1/inventory/movements`, `POST /api/v1/procurement/requisitions` | **`p95 <= 400ms`**                                             | `230.06ms` / `199.59ms` under 15-VU steady load                |
-| **ML Forecast RPC**                      | `p95` duration on `POST /api/v1/forecast/demand` (`ML_TIMEOUT_MS=5000`)                       | **`p95 <= 350ms`**, fallback cache availability **`>= 99.9%`** | `186.91ms` under 15-VU steady load                             |
-| **Outbox -> Worker Completion**          | Time from `OutboxEvent` creation (`PENDING`) to BullMQ job completion (`COMPLETED`)           | **`p95 <= 5s`** (`outbox_lag_seconds < 30s`)                   | Verified in Compose worker round-trip (`< 3s` typical)         |
-| **Background Job Delivery**              | Percentage of non-poison jobs completing without DLQ                                          | **`>= 99.95%`**                                                | `100%` excluding intentional injected failures                 |
+| SLI             | Definition                                                                                                        | Objective                | Error budget                |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------- |
+| Availability    | Share of `/api/v1` requests not answered with 5xx (`supplychainx_http_requests_total`)                            | 99.9%                    | 0.1% of requests            |
+| Latency         | Share of `/api/v1` requests finished within 0.5 s (`supplychainx_http_request_duration_seconds_bucket{le="0.5"}`) | 99%                      | 1% of requests              |
+| Background work | Oldest PENDING outbox event (`supplychainx_outbox_lag_seconds`)                                                   | under 30 s               | alert after 5 minutes over  |
+| ML dependency   | Share of failed ML predictions (`supplychainx_ml_prediction_duration_seconds_count{outcome="error"}`)             | under 5% over 10 minutes | alert after 10 minutes over |
 
-## 2. Error Budget Policy
+The latency SLI uses the 0.5 s bucket because the duration histogram has no 0.35 s bucket, and an SLI must be a ratio of real bucket counts.
 
-Monthly error budget for API availability (`99.9%`) is **0.1% failed requests** (`43.2` minutes equivalent outage):
+## Alerts (multi-window, multi-burn-rate)
 
-1. **Budget Remaining `> 50%` (Normal Velocity)**: Feature releases, ML shadow evaluations, and schema migrations proceed normally.
-2. **Budget Remaining `10%–50%` (Caution)**: Freeze non-critical deploys; prioritize latency regressions and retry storms.
-3. **Budget Exhausted (`<= 10%` remaining)**: Feature freeze enforced; engineering effort dedicated exclusively to reliability fixes, post-mortems, and reverting offending commits/models.
+| Alert                                       | Fires when                                                      | Severity | Runbook                                                       |
+| ------------------------------------------- | --------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `ApiAvailabilityFastBurn`                   | Error ratio above 14.4x budget over 1 h **and** 5 min           | page     | [api-availability-burn.md](runbooks/api-availability-burn.md) |
+| `ApiAvailabilitySlowBurn`                   | Above 6x over 6 h **and** 30 min                                | page     | same                                                          |
+| `ApiAvailabilityBudgetDrain`                | Above 1x over 3 d **and** 6 h                                   | ticket   | same                                                          |
+| `ApiLatencyFastBurn` / `ApiLatencySlowBurn` | Slow ratio above 14.4x / 6x of the latency budget, same windows | page     | [api-latency-burn.md](runbooks/api-latency-burn.md)           |
+| `OutboxLagHigh`                             | Lag above 30 s for 5 min                                        | page     | [outbox-lag.md](runbooks/outbox-lag.md)                       |
+| `DeadLetterQueueGrowing`                    | PENDING dead letters grew over 30 min, for 10 min               | ticket   | [dead-letter-queue.md](runbooks/dead-letter-queue.md)         |
+| `MlPredictionErrors`                        | Over 5% failed for 10 min                                       | page     | [ml-degraded.md](runbooks/ml-degraded.md)                     |
+| `ApiScrapeDown`                             | `up == 0` for 2 min                                             | page     | [api-down.md](runbooks/api-down.md)                           |
 
-## 3. Multi-Window Alert Rules (Prometheus Query Expressions)
+What the unit tests prove: each alert fires on a breaching series and stays silent on a healthy one. A 10-minute spike at 5% errors does not page, while a 10-minute spike at 50% pages and then resolves.
 
-| Alert                     | Window & Threshold                                                                                                 | Action                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| `SloAvailabilityFastBurn` | `5m` error rate `> 1.44%` (14.4x burn rate) **AND** `1h` `> 0.72%`                                                 | **Page on-call immediately**; evaluate rollback (`docs/runbooks/deploy.md`) |
-| `SloReadLatencyBreach`    | `histogram_quantile(0.95, ... supplychainx_http_request_duration_seconds_bucket{route=~"/api/v1/(dashboard         | inventory).*"}) > 0.35`for`10m`                                             | Warning; verify Redis cache hit rate & Mongo `IXSCAN` health |
-| `SloOutboxLagBreach`      | `supplychainx_outbox_lag_seconds > 30` for `3m`                                                                    | Warning -> inspect `worker` container health & BullMQ backlog               |
-| `SloMlDependencyDegraded` | `histogram_quantile(0.95, ... ml_prediction_duration_seconds_bucket) > 0.5` OR ML HTTP error ratio `> 2%` for `5m` | Page; confirm stale forecast cache fallback & check `ml-service` health     |
+## Error budget policy
+
+1. Over half the budget left: normal releases.
+2. 10% to 50% left: no risky releases; work on whatever is burning the budget.
+3. Under 10% left: releases stop except for reliability fixes and rollbacks.
+
+## Load and latency evidence
+
+The CI gate is the strict k6 smoke (`loadtests/smoke.js`, steady-phase p95 under 235 ms). Its baseline run is in [k6-smoke.txt](evidence/baseline/ci-49314881784/k6-smoke.txt), and its flakiness on shared runners is recorded in [blockers.md](quality/blockers.md). The rate-based load profile (`loadtests/load.js`: 20 iterations/s for 2 minutes, p95 under 400 ms, p99 under 800 ms, no dropped iterations) runs in the `K6 Benchmark & Profiling` workflow.

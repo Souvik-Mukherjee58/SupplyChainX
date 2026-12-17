@@ -1,0 +1,24 @@
+# Prometheus scrape config for SupplyChainX. The API's /metrics needs METRICS_TOKEN as a Bearer
+# token (backend/src/observability/metrics.js); mount it as a file, never inline it here.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - rules/slo.rules.yml
+
+scrape_configs:
+  - job_name: supplychainx-api
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/secrets/metrics_token
+    static_configs:
+      - targets: ['api:4000']
+  - job_name: supplychainx-ml
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/secrets/metrics_token
+    static_configs:
+      - targets: ['ml:8000']
