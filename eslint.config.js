@@ -22,7 +22,7 @@ export default [
   {
     files: ['backend/**/*.js'],
     languageOptions: {
-      ecmaVersion: 2024,
+      ecmaVersion: 2025,
       sourceType: 'module',
       globals: {
         ...globals.node,
@@ -62,7 +62,7 @@ export default [
   {
     files: ['frontend/**/*.{js,jsx}'],
     languageOptions: {
-      ecmaVersion: 2024,
+      ecmaVersion: 2025,
       sourceType: 'module',
       parserOptions: {
         ecmaFeatures: { jsx: true },

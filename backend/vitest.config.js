@@ -7,7 +7,7 @@ export default defineConfig({
     isolate: false,
     testTimeout: 30000,
     hookTimeout: 60000,
-    exclude: ['node_modules/**', 'tests/integration-redis/**'],
+    exclude: ['node_modules/**', '.stryker-tmp/**', 'tests/integration-redis/**'],
     globalSetup: ['./tests/globalSetup.js'],
     setupFiles: ['./tests/setup.js'],
     coverage: {

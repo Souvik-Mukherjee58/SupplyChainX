@@ -56,7 +56,8 @@ export function buildAdvanceTransition(shipment, location, message) {
     nextStatus = 'IN_TRANSIT';
   } else {
     const idx = ADVANCE_FLOW.indexOf(shipment.status);
-    const candidate = idx >= 0 && idx < ADVANCE_FLOW.length - 1 ? ADVANCE_FLOW[idx + 1] : undefined;
+    // Past the last step ADVANCE_FLOW[idx + 1] is undefined, so DELIVERED stays DELIVERED.
+    const candidate = idx >= 0 ? ADVANCE_FLOW[idx + 1] : undefined;
     if (candidate) nextStatus = candidate;
   }
   return {

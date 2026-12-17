@@ -1,0 +1,183 @@
+﻿$ npm --prefix backend run test:mutation  # full run, incremental off, break 95
+
+> supplychainx-backend@1.0.0 test:mutation
+> stryker run stryker.config.mjs
+
+[32m17:29:57 (30244) INFO ProjectReader[39m Found 9 of 227 file(s) to be mutated.
+[32m17:29:57 (30244) INFO Instrumenter[39m Instrumented 9 source file(s) with 484 mutant(s)
+[32m17:29:57 (30244) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m17:29:58 (30244) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m17:29:59 (30244) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m17:30:04 (30244) INFO DryRunExecutor[39m Initial test run succeeded. Ran 70 tests in 4 seconds (net 183.8781000000015 ms, overhead 4523.121899999998 ms).
+[33m17:30:04 (30244) WARN MutantTestPlanner[39m Detected 72 static mutants (15% of total) that are estimated to take 68% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 6% (elapsed: <1m, remaining: ~2m) 78/484 tested (0 survived, 0 timed out)
+Mutation testing 15% (elapsed: <1m, remaining: ~1m) 143/484 tested (0 survived, 0 timed out)
+Mutation testing 17% (elapsed: <1m, remaining: ~2m) 206/484 tested (0 survived, 0 timed out)
+Mutation testing 19% (elapsed: <1m, remaining: ~2m) 221/484 tested (0 survived, 0 timed out)
+Mutation testing 20% (elapsed: <1m, remaining: ~3m) 242/484 tested (0 survived, 0 timed out)
+Mutation testing 21% (elapsed: ~1m, remaining: ~3m) 257/484 tested (0 survived, 0 timed out)
+Mutation testing 22% (elapsed: ~1m, remaining: ~4m) 276/484 tested (0 survived, 0 timed out)
+Mutation testing 23% (elapsed: ~1m, remaining: ~4m) 339/484 tested (0 survived, 0 timed out)
+Mutation testing 24% (elapsed: ~1m, remaining: ~4m) 355/484 tested (1 survived, 0 timed out)
+Mutation testing 25% (elapsed: ~1m, remaining: ~4m) 366/484 tested (4 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~1m, remaining: ~4m) 386/484 tested (4 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~2m, remaining: ~4m) 405/484 tested (4 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~2m, remaining: ~2m) 424/484 tested (4 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~2m, remaining: ~1m) 443/484 tested (4 survived, 0 timed out)
+Mutation testing 73% (elapsed: ~2m, remaining: <1m) 456/484 tested (4 survived, 0 timed out)
+Mutation testing 93% (elapsed: ~2m, remaining: <1m) 477/484 tested (4 survived, 0 timed out)
+
+All tests
+  carrier-transitions.test.js
+    ✓ buildAdvanceTransition > LABEL_CREATED advances to IN_TRANSIT [line 22] (killed 11)
+    ✓ buildAdvanceTransition > IN_TRANSIT advances to OUT_FOR_DELIVERY [line 22] (killed 3)
+    ✓ buildAdvanceTransition > OUT_FOR_DELIVERY advances to DELIVERED [line 22] (killed 1)
+    ✓ buildAdvanceTransition > DELIVERED advances to DELIVERED [line 22] (killed 1)
+    ✓ buildAdvanceTransition > DELAYED advances to IN_TRANSIT [line 22] (killed 4)
+    ✓ buildAdvanceTransition > CANCELLED advances to CANCELLED [line 22] (killed 1)
+    ✓ buildAdvanceTransition > keeps the delay reason and ETA, fills default location and message [line 26] (killed 12)
+    ~ buildAdvanceTransition > prefers the caller location, message and existing delay reason [line 38] (covered 17)
+    ✓ buildDelayTransition > pushes the later of the promised date and current ETA forward by the delay [line 51] (killed 15)
+    ~ buildDelayTransition > uses the current ETA when it is already past the promised date [line 68] (covered 13)
+    ✓ buildDeliverTransition > delivers at the destination with a default message [line 86] (killed 16)
+    ✓ buildDeliverTransition > falls back to the receiving dock and keeps caller overrides [line 97] (killed 1)
+  domain-services.test.js
+    ✓ Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels) [line 51] (killed 26)
+    ✓ Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors [line 72] (killed 62)
+    ✓ Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly [line 160] (killed 48)
+    ✓ Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath [line 267] (killed 48)
+    ✘ Domain unit tests for mutation strength > ranks active suppliers deterministically and computes reorder suggestion math [line 442] (covered 0)
+  inventory-valuation.test.js
+    ~ Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift [line 8] (covered 72)
+    ~ Inventory Weighted Average Cost (integer paise math) > returns 0 avg cost when quantity is 0 [line 24] (covered 5)
+  ml-feature-parity.test.js
+    ✘ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > covers at least 200 generated cases per feature family [line 27] (covered 0)
+    ✓ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > anomaly features agree within 1e-12 on every case, exact rounding ties included [line 33] (killed 47)
+    ✓ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > delay features agree within 1e-12 on every case [line 46] (killed 14)
+    ~ round4 > rounds exact binary ties half toward +infinity, like feature_math.py::round4 [line 67] (covered 4)
+    ~ round4 > stays within half a unit of the input and is idempotent (property) [line 74] (covered 4)
+  procurement-statemachine.test.js
+    ~ Procurement State Machines (1.7) > validates every allowed and forbidden Requisition transition [line 12] (covered 3)
+    ~ Procurement State Machines (1.7) > validates every allowed and forbidden PurchaseOrder transition [line 29] (covered 3)
+  property-invariants.test.js
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > maintains safe integer exactness and commutativity for line totals [line 23] (covered 43)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > rejects negative or fractional money amounts cleanly [line 43] (covered 12)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches [line 59] (covered 53)
+    ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue [line 84] (covered 57)
+    ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly [line 111] (covered 29)
+    ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages [line 125] (killed 5)
+    ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > satisfies page pagination upper-bound capacity [line 160] (covered 4)
+    ✓ Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams [line 177] (killed 3)
+  valuation-and-schema-edges.test.js
+    ~ Money edges > accepts only three ASCII letters as a currency [line 23] (covered 21)
+    ✓ Money edges > names the failure when a subtraction would go negative [line 31] (killed 2)
+    ~ Money edges > proportional share of an empty total is zero, never the whole [line 38] (covered 38)
+    ✓ money utils > reports which argument is invalid [line 48] (killed 2)
+    ~ cursor codec > round-trips and rejects every malformed payload with INVALID_CURSOR [line 55] (covered 32)
+    ✓ anomaly features > a zero-quantity adjustment is not a negative adjustment [line 79] (killed 1)
+    ✓ applyMovementDelta outbound valuation > an issue reports the running average cost, not the floored proportional share [line 97] (killed 4)
+    ~ applyMovementDelta outbound valuation > an issue from a zero-average balance prices from the moved value [line 111] (covered 90)
+    ✓ applyMovementDelta outbound valuation > a zero adjustment is an outbound no-op priced at the running average [line 124] (killed 1)
+    ✓ applyMovementDelta outbound valuation > a negative adjustment beyond stock names the adjustment [line 138] (killed 1)
+    ~ procurement schemas > unknown source states allow no transition [line 153] (covered 8)
+    ✓ procurement schemas > accept any version from 1 upward [line 158] (killed 2)
+    ✓ procurement schemas > trims notes and keeps line items intact [line 170] (killed 5)
+    ✓ procurement schemas > a receipt needs at least one well-formed line [line 186] (killed 1)
+  value-objects.test.js
+    ✓ Money > rejects negative, fractional, unsafe, and non-ISO inputs [line 10] (killed 18)
+    ✓ Money > defaults to INR and upper-cases the currency [line 17] (killed 4)
+    ✓ Money > is immutable [line 22] (killed 6)
+    ✓ Money > multiplies by a quantity exactly [line 29] (killed 10)
+    ✓ Money > adds and subtracts within one currency only [line 34] (killed 14)
+    ✓ Money > averagePer rounds half up and returns zero for an empty quantity [line 45] (killed 9)
+    ✓ Money > proportional floors the share and caps at the whole [line 52] (killed 8)
+    ~ Money > proportional shares of a split never exceed the whole (property) [line 66] (covered 52)
+    ✓ Quantity > rejects negative and fractional counts [line 86] (killed 6)
+    ✓ Quantity > adds, subtracts, and compares [line 91] (killed 17)
+    ~ Quantity > uses the catalogued error codes [line 101] (covered 21)
+    ✓ DateRange > accepts an inclusive range and counts UTC days [line 110] (killed 23)
+    ✓ DateRange > accepts a single-instant range [line 120] (killed 1)
+    ✓ DateRange > trailingDays ends at now and starts exactly N UTC days earlier [line 124] (killed 13)
+    ✓ DateRange > rejects invalid or inverted bounds [line 136] (killed 14)
+    ✘ branded ids > OrgId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+    ✘ branded ids > UserId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+    ✘ branded ids > WarehouseId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+    ✘ branded ids > ShipmentId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+    ✘ branded ids > SkuId accepts SKU codes and rejects colons and over-long values [line 162] (covered 0)
+    ✘ branded ids > names the thrown error with the catalogued code [line 168] (covered 0)
+    ✘ branded ids > stringifies non-string inputs before validation [line 172] (covered 0)
+
+[Survived] EqualityOperator
+src/utils/money.js:38:7
+-     if (quantity <= 0) return 0;
++     if (quantity < 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    money utils > reports which argument is invalid
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+src/utils/money.js:52:7
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue < 0 || currentQty <= 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    money utils > reports which argument is invalid
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/utils/money.js:52:26
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue <= 0 || false) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    money utils > reports which argument is invalid
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/utils/money.js:52:26
+-     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
++     if (qtyToIssue <= 0 || currentQty < 0) return 0;
+Tests ran:
+    Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+    Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+    money utils > reports which argument is invalid
+  and 1 more test!
+
+
+Ran 1.91 tests per mutant on average.
+-------------------------|------------------|----------|-----------|------------|----------|----------|
+                         | % Mutation score |          |           |            |          |          |
+File                     |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files                |  99.17 |   99.17 |      480 |         0 |          4 |        0 |        0 |
+ domain                  | 100.00 |  100.00 |      145 |         0 |          0 |        0 |        0 |
+  dateRange.js           | 100.00 |  100.00 |       51 |         0 |          0 |        0 |        0 |
+  money.js               | 100.00 |  100.00 |       64 |         0 |          0 |        0 |        0 |
+  quantity.js            | 100.00 |  100.00 |       30 |         0 |          0 |        0 |        0 |
+ integrations            | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        0 |
+  mlFeatureMath.js       | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        0 |
+ modules                 | 100.00 |  100.00 |      178 |         0 |          0 |        0 |        0 |
+  inventory              | 100.00 |  100.00 |       57 |         0 |          0 |        0 |        0 |
+   movementMath.js       | 100.00 |  100.00 |       57 |         0 |          0 |        0 |        0 |
+  procurement            | 100.00 |  100.00 |       56 |         0 |          0 |        0 |        0 |
+   schema.js             | 100.00 |  100.00 |       56 |         0 |          0 |        0 |        0 |
+  shipments              | 100.00 |  100.00 |       65 |         0 |          0 |        0 |        0 |
+   carrierTransitions.js | 100.00 |  100.00 |       65 |         0 |          0 |        0 |        0 |
+ utils                   |  95.96 |   95.96 |       95 |         0 |          4 |        0 |        0 |
+  money.js               |  87.50 |   87.50 |       28 |         0 |          4 |        0 |        0 |
+  pagination.js          | 100.00 |  100.00 |       67 |         0 |          0 |        0 |        0 |
+-------------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m17:32:48 (30244) INFO MutationTestReportHelper[39m Final mutation score of 99.17 is greater than or equal to break threshold 95
+[32m17:32:48 (30244) INFO JsonReporter[39m Your report can be found at: file:///A:/SupplyChainX/backend/reports/mutation/mutation.json
+[32m17:32:48 (30244) INFO MutationTestExecutor[39m Done in 2 minutes and 51 seconds.
+EXIT=0

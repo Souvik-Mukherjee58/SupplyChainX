@@ -16,7 +16,7 @@ export class Money {
         400
       );
     }
-    if (typeof currency !== 'string' || currency.length !== 3) {
+    if (!/^[A-Za-z]{3}$/.test(String(currency))) {
       throw new DomainError('INVALID_MONEY_AMOUNT', 'Money currency must be a 3-letter code', 400);
     }
     this.minorUnits = minorUnits;
@@ -84,12 +84,9 @@ export class Money {
   proportional(take, ofTotal) {
     const takeN = take.toNumber();
     const totalN = ofTotal.toNumber();
-    if (takeN <= 0 || totalN <= 0) return new Money(0, this.currency);
-    if (takeN >= totalN) return this;
-    return new Money(
-      Number((BigInt(this.minorUnits) * BigInt(takeN)) / BigInt(totalN)),
-      this.currency
-    );
+    if (totalN <= 0) return new Money(0, this.currency);
+    const share = BigInt(Math.min(takeN, totalN));
+    return new Money(Number((BigInt(this.minorUnits) * share) / BigInt(totalN)), this.currency);
   }
 
   /**

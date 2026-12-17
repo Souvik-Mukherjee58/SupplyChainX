@@ -46,7 +46,7 @@ export function buildPaginationMeta({ page, limit, total }) {
  * @returns {string}
  */
 export function encodeCursor(id, sortKey) {
-  return Buffer.from(JSON.stringify({ id, sortKey }), 'utf8').toString('base64url');
+  return Buffer.from(JSON.stringify({ id, sortKey })).toString('base64url');
 }
 
 /**
@@ -55,22 +55,20 @@ export function encodeCursor(id, sortKey) {
  * @returns {{ id: string, sortKey: string | number }}
  */
 export function decodeCursor(token) {
+  /** @type {{ id?: unknown, sortKey?: unknown } | null} */
+  let parsed = null;
   try {
-    const parsed = JSON.parse(Buffer.from(token, 'base64url').toString('utf8'));
-    if (
-      !parsed ||
-      typeof parsed !== 'object' ||
-      typeof parsed.id !== 'string' ||
-      parsed.id.length === 0 ||
-      (typeof parsed.sortKey !== 'string' && typeof parsed.sortKey !== 'number')
-    ) {
-      throw new AppError(400, 'INVALID_CURSOR', 'Malformed pagination cursor');
-    }
-    return { id: parsed.id, sortKey: parsed.sortKey };
-  } catch (err) {
-    if (err instanceof AppError) throw err;
+    parsed = JSON.parse(Buffer.from(token, 'base64url').toString());
+  } catch {
+    // Not JSON: left null and rejected below like any other malformed cursor.
+  }
+  const id = parsed?.id;
+  const sortKey = parsed?.sortKey;
+  const validSortKey = typeof sortKey === 'string' || typeof sortKey === 'number';
+  if (typeof id !== 'string' || id.length === 0 || !validSortKey) {
     throw new AppError(400, 'INVALID_CURSOR', 'Malformed pagination cursor');
   }
+  return { id, sortKey };
 }
 
 /**

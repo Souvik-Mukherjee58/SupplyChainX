@@ -132,12 +132,6 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm --prefix backend ci
-      - uses: actions/cache@v4
-        with:
-          path: backend/reports/mutation/stryker-incremental.json
-          key: stryker-backend-${{ hashFiles('backend/src/**', 'backend/tests/**', 'backend/stryker.config.mjs') }}
-          restore-keys: |
-            stryker-backend-
       - run: npm --prefix backend run test:mutation
 
   frontend-mutation:
@@ -151,12 +145,6 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm --prefix frontend ci
-      - uses: actions/cache@v4
-        with:
-          path: frontend/reports/mutation/stryker-incremental.json
-          key: stryker-frontend-${{ hashFiles('frontend/src/api/**', 'frontend/src/hooks/**', 'frontend/tests/unit/**', 'frontend/stryker.config.mjs') }}
-          restore-keys: |
-            stryker-frontend-
       - run: npm --prefix frontend run test:mutation
 
   ml-mutation:

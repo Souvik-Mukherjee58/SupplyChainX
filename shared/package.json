@@ -9,6 +9,7 @@
     "./errorCodes.json": "./errorCodes.json",
     "./domain": "./domain.js",
     "./ids": "./ids.js",
-    "./ml-contracts": "./ml-contracts.js"
+    "./ml-contracts": "./ml-contracts.js",
+    "./fixtures/*": "./fixtures/*"
   }
 }

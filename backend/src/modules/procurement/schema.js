@@ -31,7 +31,7 @@ export const PO_TRANSITIONS = {
  * @returns {boolean}
  */
 export function canTransitionRequisition(fromStatus, toStatus) {
-  return (REQUISITION_TRANSITIONS[fromStatus] || []).includes(toStatus);
+  return REQUISITION_TRANSITIONS[fromStatus]?.includes(toStatus) ?? false;
 }
 
 /**
@@ -40,7 +40,7 @@ export function canTransitionRequisition(fromStatus, toStatus) {
  * @returns {boolean}
  */
 export function canTransitionPo(fromStatus, toStatus) {
-  return (PO_TRANSITIONS[fromStatus] || []).includes(toStatus);
+  return PO_TRANSITIONS[fromStatus]?.includes(toStatus) ?? false;
 }
 
 export const procurementIdParamSchema = z.object({

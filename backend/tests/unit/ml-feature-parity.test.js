@@ -1,6 +1,4 @@
 // Purpose: Prove the backend's ML feature functions match the Python definitions (ml-service/app/feature_math.py) within 1e-12 on a 490-case generated fixture.
-import fs from 'node:fs';
-import path from 'node:path';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
@@ -11,12 +9,7 @@ import {
   supplierOnTimeRate,
 } from '../../src/integrations/mlFeatureMath.js';
 
-const FIXTURE = JSON.parse(
-  fs.readFileSync(
-    path.resolve(process.cwd(), '..', 'shared', 'fixtures', 'ml-feature-parity.json'),
-    'utf8'
-  )
-);
+import FIXTURE from '@supplychainx/shared/fixtures/ml-feature-parity.json' with { type: 'json' };
 
 /**
  * Every field whose Node value differs from the Python value by more than the tolerance.

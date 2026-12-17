@@ -12,8 +12,9 @@ export default {
     fileName: 'reports/mutation/mutation.json',
   },
   coverageAnalysis: 'perTest',
-  incremental: true,
-  incrementalFile: 'reports/mutation/stryker-incremental.json',
+  // Full runs only: incremental reuse kept stale results for static (module-level) mutants
+  // (docs/quality/mutation-survivors.md).
+  incremental: false,
   thresholds: {
     high: 85,
     low: 75,
