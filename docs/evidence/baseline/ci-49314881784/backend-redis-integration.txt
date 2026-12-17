@@ -1,0 +1,282 @@
+backend-redis-integration	UNKNOWN STEP	﻿2026-12-14T14:55:16.5357739Z Current runner version: '2.338.2'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5379414Z ##[group]Runner Image Provisioner
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5380114Z Hosted Compute Agent
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5380669Z Version: 20261111.635
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5381226Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5382122Z Build Date: 2026-11-11T01:49:01Z
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5382697Z Worker ID: {31039bc4-7826-4771-aff5-de29d80b864a}
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5383275Z Region: westus2
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5383789Z Cloud: Azure
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5384238Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5385384Z ##[group]Operating System
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5385964Z Ubuntu
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5386399Z 26.04.1
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5386845Z LTS
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5387321Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5387785Z ##[group]Runner Image
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5388349Z Image: ubuntu-26.04
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5388821Z Version: 20261129.15.1
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5389918Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5391102Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5392610Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5393618Z ##[group]GITHUB_TOKEN Permissions
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5395498Z Contents: read
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5395999Z Metadata: read
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5396514Z Packages: read
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5396979Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5398739Z Secret source: Actions
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5399621Z Cache mode: write
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5400378Z Prepare workflow directory
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5754632Z Prepare all required actions
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.5795006Z Getting action download info
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:16.9721308Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.0905178Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.3606677Z Complete job name: backend-redis-integration
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.4142724Z ##[group]Checking docker version
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.4153507Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.4952798Z '1.54'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.4970791Z Docker daemon API version: '1.54'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.4971703Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5171068Z '1.54'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5204203Z Docker client API version: '1.54'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5208705Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5210701Z ##[group]Clean up resources from previous jobs
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5215291Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=b9c26a"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5384878Z ##[command]/usr/bin/docker network prune --force --filter "label=b9c26a"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5571645Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5572164Z ##[group]Create local container network
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.5580684Z ##[command]/usr/bin/docker network create --label b9c26a github_network_6aa0bcdaa2b048b89d4c36d2f8e64686
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.6813900Z 148e98a5b30858773e7a4e8a85a52f4eb862cbc815c2aa651393b4922b3e6ce0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.6833682Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.6854746Z ##[group]Starting redis service container
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:17.6872247Z ##[command]/usr/bin/docker pull redis:7.4.1-alpine
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.4235817Z 7.4.1-alpine: Pulling from library/redis
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6796556Z da9db072f522: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6800850Z 37d63ae71d35: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6802447Z b3d150cb1b6c: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6803554Z 369ad5b9119b: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6804436Z be83d0fd33a3: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6805150Z 4f4fb700ef54: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6805783Z dd8d46bd4047: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.6806579Z 5057e26f1a86: Pulling fs layer
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:18.7022979Z 4f4fb700ef54: Already exists
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0022698Z da9db072f522: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0023747Z 37d63ae71d35: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0028467Z b3d150cb1b6c: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0031403Z 369ad5b9119b: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0035563Z be83d0fd33a3: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0038191Z dd8d46bd4047: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.0040773Z 5057e26f1a86: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.1039546Z da9db072f522: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.1109305Z dd8d46bd4047: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.2024620Z aa0eb7eb5784: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.2026726Z a753f545fc5f: Download complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.2090708Z be83d0fd33a3: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.2098196Z 5057e26f1a86: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3902375Z 4f4fb700ef54: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3922420Z 37d63ae71d35: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3931865Z b3d150cb1b6c: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3942106Z 369ad5b9119b: Pull complete
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3946606Z Digest: sha256:c1e88455c85225310bbea54816e9c3f4b5295815e6dbf80c34d40afc6df28275
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3949026Z Status: Downloaded newer image for redis:7.4.1-alpine
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.3951971Z docker.io/library/redis:7.4.1-alpine
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:19.4013115Z ##[command]/usr/bin/docker create --name a54abf0b17d34cc9a34757f132eb06b9_redis741alpine_24bc85 --label b9c26a --network github_network_6aa0bcdaa2b048b89d4c36d2f8e64686 --network-alias redis -p 6379:6379 --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10 -e GITHUB_ACTIONS=true -e CI=true redis:7.4.1-alpine
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.0229824Z b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.0276731Z ##[command]/usr/bin/docker start b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.4718299Z b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.4752256Z ##[command]/usr/bin/docker ps --all --filter id=b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.4989813Z b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0 Up Less than a second (health: starting)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5010983Z ##[command]/usr/bin/docker port b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5143336Z 6379/tcp -> 0.0.0.0:6379
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5143733Z 6379/tcp -> [::]:6379
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5189208Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5196318Z ##[group]Waiting for all services to be ready
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5207230Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5335374Z starting
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:21.5359307Z redis service is starting, waiting 2 seconds before checking again.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:23.5358778Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:23.5491018Z starting
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:23.5508495Z redis service is starting, waiting 3 seconds before checking again.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.1787027Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.1924078Z healthy
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.1947550Z redis service is healthy.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.1948404Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2199111Z ##[group]Run actions/checkout@v4
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2199563Z with:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2199783Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2202110Z   token: ***
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2202299Z   ssh-strict: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2202484Z   ssh-user: git
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2202670Z   persist-credentials: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2202876Z   clean: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2203062Z   sparse-checkout-cone-mode: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2203302Z   fetch-depth: 1
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2203516Z   fetch-tags: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2203980Z   show-progress: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2204159Z   lfs: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2204326Z   submodules: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2204509Z   set-safe-directory: true
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2204744Z   allow-unsafe-pr-checkout: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.2205133Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5504763Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5506862Z ##[group]Getting Git version info
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5507342Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5507856Z [command]/usr/bin/git version
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5529029Z git version 2.56.1
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5669532Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5674769Z Temporarily overriding HOME='/home/runner/work/_temp/a2552747-bfc1-41dd-b6ba-c597069ff5d4' before making global git config changes
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5675711Z Adding repository directory to the temporary git global config as a safe directory
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5676514Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5677714Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5678472Z ##[group]Initializing the repository
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5678946Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5723765Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5724764Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5725871Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5726398Z hint: call:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5726671Z hint:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5726932Z hint: 	git config --global init.defaultBranch <name>
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5727224Z hint:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5727493Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5727903Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5728229Z hint:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5728429Z hint: 	git branch -m <name>
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5728635Z hint:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5728905Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5733337Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5746062Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5797961Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5798600Z ##[group]Disabling automatic garbage collection
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5803251Z [command]/usr/bin/git config --local gc.auto 0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5845011Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5845479Z ##[group]Setting up auth
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5852950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.5894113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6324024Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6356368Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6600679Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6632839Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6879157Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6919283Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6919675Z ##[group]Fetching the repository
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:27.6927190Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1746009Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1746687Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1750381Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1750927Z ##[group]Determining the checkout info
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1753662Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1758700Z [command]/usr/bin/git sparse-checkout disable
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1808427Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1839416Z ##[group]Checking out the ref
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.1843745Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.2217803Z Switched to a new branch 'main'
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3234891Z branch 'main' set up to track 'origin/main'.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3240649Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3284943Z [command]/usr/bin/git log -1 --format=%H
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3308240Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3547696Z ##[group]Run actions/setup-node@v4
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3547939Z with:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3548105Z   node-version: 22
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3548277Z   cache: npm
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3548455Z   always-auth: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3548635Z   check-latest: false
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3550528Z   token: ***
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.3550706Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.4893285Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.4897581Z (node:2509) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.4898350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.4900019Z ##[group]Environment details
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.8398691Z node: v22.23.5
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.8398932Z npm: 10.9.9
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.8399140Z yarn: 1.22.22
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.8400263Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:28.8415221Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:29.0040864Z /home/runner/.npm
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:29.2744564Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:29.2836323Z (node:2509) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:30.5685963Z Received 8388608 of 59123506 (14.2%), 8.0 MBs/sec
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.0839985Z Received 59123506 of 59123506 (100.0%), 37.2 MBs/sec
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.0840446Z Cache Size: ~56 MB (59123506 B)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.0864282Z [command]/usr/bin/tar -xf /home/runner/work/_temp/90787e15-48d4-4766-9dd1-4aaf88804f88/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.1881856Z Cache restored successfully
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.1908956Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.2145301Z ##[group]Run npm --prefix backend ci
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.2145643Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.2185479Z shell: /usr/bin/bash -e {0}
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:31.2185731Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:34.6390216Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:35.5312537Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3622652Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3623461Z added 538 packages, and audited 539 packages in 9s
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3624174Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3624388Z 86 packages are looking for funding
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3624748Z   run `npm fund` for details
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3656839Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3657579Z 5 moderate severity vulnerabilities
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3657982Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3658276Z To address issues that do not require attention, run:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3658722Z   npm audit fix
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3658881Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3659134Z Some issues need review, and may require choosing
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3659582Z a different dependency.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3659893Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.3660093Z Run `npm audit` for details.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4216742Z ##[group]Run npm --prefix backend run test:redis
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4217098Z ^[[36;1mnpm --prefix backend run test:redis^[[0m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4247939Z shell: /usr/bin/bash -e {0}
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4248168Z env:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4248376Z   REDIS_URL: redis://localhost:6379
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.4248614Z ##[endgroup]
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.5149459Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.5150393Z > supplychainx-backend@1.0.0 test:redis
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.5150896Z > vitest run --config vitest.redis.config.js
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.5151085Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.7947260Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.7949820Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:40.7950509Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3232585Z  ^[[32m✓^[[39m tests/integration-redis/bullmq.kill.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 17218^[[2mms^[[22m^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3234012Z    ^[[32m✓^[[39m Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-limiter-flexible) ^[[2m(3)^[[22m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3235220Z      ^[[33m^[[2m✓^[[22m^[[39m retries with backoff and sends exhausted jobs to BullMQ DLQ and DeadLetterRecord^[[33m 341^[[2mms^[[22m^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3236591Z      ^[[33m^[[2m✓^[[22m^[[39m kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart^[[33m 15606^[[2mms^[[22m^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3282280Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3283311Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3284016Z ^[[2m      Tests ^[[22m ^[[1m^[[32m3 passed^[[39m^[[22m^[[90m (3)^[[39m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3284526Z ^[[2m   Start at ^[[22m 14:55:40
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3285193Z ^[[2m   Duration ^[[22m 18.53s^[[2m (tests 96%, import 2%, transform 1%, setup 1%)^[[22m
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:55:59.3291280Z 
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.0615995Z Post job cleanup.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.1656382Z (node:2954) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.1657068Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.1659362Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.1809978Z Post job cleanup.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2568558Z [command]/usr/bin/git version
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2613276Z git version 2.56.1
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2650122Z Temporarily overriding HOME='/home/runner/work/_temp/6cf5cc38-5254-4e51-95bf-da681b4ebf64' before making global git config changes
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2651055Z Adding repository directory to the temporary git global config as a safe directory
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2655550Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2703465Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.2743871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3064396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3100489Z http.https://github.com/.extraheader
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3114696Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3173586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3510171Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3553391Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3972633Z Print service container logs: a54abf0b17d34cc9a34757f132eb06b9_redis741alpine_24bc85
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.3976540Z ##[command]/usr/bin/docker logs --details b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4117034Z  1:C 14 Dec 2026 14:55:21.477 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4118486Z  1:C 14 Dec 2026 14:55:21.478 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4118951Z  1:C 14 Dec 2026 14:55:21.478 * Redis version=7.4.1, bits=64, commit=00000000, modified=0, pid=1, just started
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4119662Z  1:C 14 Dec 2026 14:55:21.478 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4120223Z  1:M 14 Dec 2026 14:55:21.478 * monotonic clock: POSIX clock_gettime
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4120563Z  1:M 14 Dec 2026 14:55:21.478 * Running mode=standalone, port=6379.
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4120881Z  1:M 14 Dec 2026 14:55:21.479 * Server initialized
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4121175Z  1:M 14 Dec 2026 14:55:21.479 * Ready to accept connections tcp
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4140021Z Stop and remove container: a54abf0b17d34cc9a34757f132eb06b9_redis741alpine_24bc85
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:00.4144832Z ##[command]/usr/bin/docker rm --force b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:01.9771776Z b400fdf41bb4b40ec51a43771c63e54b8ede62c6130ab70815b546be57c2e8c0
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:01.9806302Z Remove container network: github_network_6aa0bcdaa2b048b89d4c36d2f8e64686
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:01.9809800Z ##[command]/usr/bin/docker network rm github_network_6aa0bcdaa2b048b89d4c36d2f8e64686
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:02.7056175Z github_network_6aa0bcdaa2b048b89d4c36d2f8e64686
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:02.7129021Z Cleaning up orphan processes
+backend-redis-integration	UNKNOWN STEP	2026-12-14T14:56:02.7509850Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

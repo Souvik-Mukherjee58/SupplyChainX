@@ -42,9 +42,9 @@ The backend's configured coverage gate (97% lines) covers service files only. Ac
 
 | Target                               | Scope                                                                                         | CI score                                                | Local score                                  | Break | Evidence                                                                                                            |
 | ------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------- |
-| Backend (Stryker)                    | `utils/money.js`, `utils/pagination.js`, `procurement/schema.js`, `inventory/movementMath.js` | 91.10% (215 killed, 21 survived)                        | 90.25% (213 killed, 23 survived)             | 85    | [CI](../evidence/baseline/ci-49314881784/backend-mutation.log), [local](../evidence/baseline/backend-stryker.txt)   |
-| Frontend (Stryker)                   | `src/api/**`, `src/hooks/**`                                                                  | 86.22% (677 killed, 24 timeout, 103 survived, 9 no-cov) | 83.52% (678 killed, 1 timeout, 125 survived) | 75    | [CI](../evidence/baseline/ci-49314881784/frontend-mutation.log), [local](../evidence/baseline/frontend-stryker.txt) |
-| ML (mutmut, `python:3.12` container) | `app/features.py`, `scripts/forecast_metrics.py`                                              | 84.81% (614 / 724)                                      | 84.81% (614 / 724)                           | 80    | [CI](../evidence/baseline/ci-49314881784/ml-mutation.log), [local](../evidence/baseline/ml-mutmut.txt)              |
+| Backend (Stryker)                    | `utils/money.js`, `utils/pagination.js`, `procurement/schema.js`, `inventory/movementMath.js` | 91.10% (215 killed, 21 survived)                        | 90.25% (213 killed, 23 survived)             | 85    | [CI](../evidence/baseline/ci-49314881784/backend-mutation.txt), [local](../evidence/baseline/backend-stryker.txt)   |
+| Frontend (Stryker)                   | `src/api/**`, `src/hooks/**`                                                                  | 86.22% (677 killed, 24 timeout, 103 survived, 9 no-cov) | 83.52% (678 killed, 1 timeout, 125 survived) | 75    | [CI](../evidence/baseline/ci-49314881784/frontend-mutation.txt), [local](../evidence/baseline/frontend-stryker.txt) |
+| ML (mutmut, `python:3.12` container) | `app/features.py`, `scripts/forecast_metrics.py`                                              | 84.81% (614 / 724)                                      | 84.81% (614 / 724)                           | 80    | [CI](../evidence/baseline/ci-49314881784/ml-mutation.txt), [local](../evidence/baseline/ml-mutmut.txt)              |
 
 The backend scores differ by two mutants between CI and local. The frontend difference in timeouts and survivors is partly environmental: the local run overlapped with a `frontend/package.json` edit. CI is the authoritative baseline. Both are recorded because the same commit does not give a stable score, which is a finding in its own right.
 
@@ -52,7 +52,7 @@ The backend scores differ by two mutants between CI and local. The frontend diff
 
 | Run   | Requests | Failed | p95       | p99       | Checks        | Evidence                                                         |
 | ----- | -------- | ------ | --------- | --------- | ------------- | ---------------------------------------------------------------- |
-| CI    | 3,552    | 0.00%  | 219.83 ms | 330.64 ms | 3,549 / 3,549 | [k6-smoke.log](../evidence/baseline/ci-49314881784/k6-smoke.log) |
+| CI    | 3,552    | 0.00%  | 219.83 ms | 330.64 ms | 3,549 / 3,549 | [k6-smoke.txt](../evidence/baseline/ci-49314881784/k6-smoke.txt) |
 | Local | 3,931    | 0.00%  | 166.87 ms | 547.46 ms | 3,928 / 3,928 | [k6-smoke.txt](../evidence/baseline/k6-smoke.txt)                |
 
 ## Suppressions, skips and duplication

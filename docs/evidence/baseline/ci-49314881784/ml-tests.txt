@@ -1,0 +1,575 @@
+ml-tests	UNKNOWN STEP	﻿2026-12-14T14:55:16.5714738Z Current runner version: '2.338.2'
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5740642Z ##[group]Runner Image Provisioner
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5741460Z Hosted Compute Agent
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5741989Z Version: 20261111.635
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5742610Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5743546Z Build Date: 2026-11-11T01:49:01Z
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5744240Z Worker ID: {e5a29583-e62a-48d9-92d1-16535e227e2f}
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5744886Z Region: westus3
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5745377Z Cloud: Azure
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5745896Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5747519Z ##[group]Operating System
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5748135Z Ubuntu
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5748626Z 26.04.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5749092Z LTS
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5749591Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5750149Z ##[group]Runner Image
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5750694Z Image: ubuntu-26.04
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5751250Z Version: 20261129.15.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5752394Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5754009Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5754855Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5755997Z ##[group]GITHUB_TOKEN Permissions
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5758607Z Contents: read
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5759227Z Metadata: read
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5759750Z Packages: read
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5760307Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5762461Z Secret source: Actions
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5763467Z Cache mode: write
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.5764148Z Prepare workflow directory
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.6106895Z Prepare all required actions
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:16.6160261Z Getting action download info
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.0216781Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.1030963Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.2515046Z Complete job name: ml-tests
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3420719Z ##[group]Run actions/checkout@v4
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3421901Z with:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3422546Z   repository: Souvik-Mukherjee58/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3426993Z   token: ***
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3427674Z   ssh-strict: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3428249Z   ssh-user: git
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3428848Z   persist-credentials: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3429514Z   clean: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3430083Z   sparse-checkout-cone-mode: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3430798Z   fetch-depth: 1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3431369Z   fetch-tags: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3431962Z   show-progress: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3432565Z   lfs: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3433112Z   submodules: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3433921Z   set-safe-directory: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3434576Z   allow-unsafe-pr-checkout: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.3435668Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6308489Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6311529Z ##[group]Getting Git version info
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6312838Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6315373Z [command]/usr/bin/git version
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6317104Z git version 2.56.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6347253Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6354472Z Temporarily overriding HOME='/home/runner/work/_temp/507a7068-fc81-4703-8237-5134f397276a' before making global git config changes
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6356249Z Adding repository directory to the temporary git global config as a safe directory
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6358107Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6428356Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6434898Z ##[group]Initializing the repository
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6440249Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6563114Z hint: Using 'master' as the name for the initial branch. This default branch name
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6565655Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6566820Z hint: to use in all of your new repositories, which will suppress this warning,
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6567736Z hint: call:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6568301Z hint:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6568984Z hint: 	git config --global init.defaultBranch <name>
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6569740Z hint:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6570640Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6572574Z hint: 'development'. The just-created branch can be renamed via this command:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6574594Z hint:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6576059Z hint: 	git branch -m <name>
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6577327Z hint:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6578162Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6579631Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6606212Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6662395Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6664651Z ##[group]Disabling automatic garbage collection
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6666739Z [command]/usr/bin/git config --local gc.auto 0
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6709431Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6711667Z ##[group]Setting up auth
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6717977Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.6756900Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7284940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7356755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7665662Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7704978Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7948910Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7991669Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.7993830Z ##[group]Fetching the repository
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:17.8004231Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7188956Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7192371Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7198660Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7201043Z ##[group]Determining the checkout info
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7203473Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7204704Z [command]/usr/bin/git sparse-checkout disable
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7262506Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7296672Z ##[group]Checking out the ref
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7301411Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7760884Z Switched to a new branch 'main'
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7766254Z branch 'main' set up to track 'origin/main'.
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7775303Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7822192Z [command]/usr/bin/git log -1 --format=%H
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.7846458Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8303932Z ##[group]Run actions/setup-python@v5
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8305801Z with:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8307077Z   python-version: 3.12
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8308979Z   cache: pip
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8310543Z   cache-dependency-path: ml-service/requirements.txt
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8315055Z   check-latest: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8326327Z   token: ***
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8327339Z   update-environment: true
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8328448Z   allow-prereleases: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8329502Z   freethreaded: false
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.8330460Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.9740682Z ##[group]Installed versions
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.9866536Z (node:2508) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.9869340Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.9871083Z Successfully set up CPython (3.12.16)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:18.9873523Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:19.0252129Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:19.3317194Z /home/runner/.cache/pip
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:19.5950526Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:19.6064457Z (node:2508) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:20.8473933Z Received 37748736 of 392086461 (9.6%), 36.0 MBs/sec
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:21.8496106Z Received 159383552 of 392086461 (40.7%), 76.0 MBs/sec
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:22.8514979Z Received 318767104 of 392086461 (81.3%), 101.3 MBs/sec
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:23.6529657Z Received 392086461 of 392086461 (100.0%), 98.3 MBs/sec
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:23.6530339Z Cache Size: ~374 MB (392086461 B)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:23.6675651Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a907d113-4b78-4fb8-8835-e0233496f577/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.0980953Z Cache restored successfully
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1111374Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1286882Z ##[group]Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1287620Z ^[[36;1mpip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt^[[0m
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1317173Z shell: /usr/bin/bash -e {0}
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1317505Z env:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1317819Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1318314Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1318759Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1319162Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1319557Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1319979Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.1320335Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7006940Z Collecting annotated-doc==0.0.7 (from -r ml-service/requirements.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7021191Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7114133Z Collecting annotated-types==0.8.0 (from -r ml-service/requirements.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7126372Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7270530Z Collecting anyio==4.16.0 (from -r ml-service/requirements.txt (line 3))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7285296Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7394271Z Collecting boolean.py==5.0 (from -r ml-service/requirements.txt (line 4))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7439581Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7522697Z Collecting CacheControl==0.15.0 (from -r ml-service/requirements.txt (line 5))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7538074Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7673778Z Collecting certifi==2026.11.20 (from -r ml-service/requirements.txt (line 6))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.7687819Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.8934932Z Collecting charset-normalizer==3.5.3 (from -r ml-service/requirements.txt (line 7))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.8949439Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9104899Z Collecting click==8.5.1 (from -r ml-service/requirements.txt (line 8))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9117760Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9234317Z Collecting cloudpickle==3.1.3 (from -r ml-service/requirements.txt (line 9))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9247673Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9361160Z Collecting colorama==0.4.6 (from -r ml-service/requirements.txt (line 10))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:24.9373996Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.2924285Z Collecting coverage==7.18.0 (from -r ml-service/requirements.txt (line 11))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.2938194Z   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3142850Z Collecting cyclonedx-python-lib==11.14.0 (from -r ml-service/requirements.txt (line 12))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3156963Z   Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3254267Z Collecting defusedxml==0.7.1 (from -r ml-service/requirements.txt (line 13))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3266149Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3364150Z Collecting et_xmlfile==2.0.0 (from -r ml-service/requirements.txt (line 14))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3378041Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3705031Z Collecting fastapi==0.167.0 (from -r ml-service/requirements.txt (line 15))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3718624Z   Using cached fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3928782Z Collecting filelock==4.5.0 (from -r ml-service/requirements.txt (line 16))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.3941177Z   Using cached filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4037269Z Collecting h11==0.16.0 (from -r ml-service/requirements.txt (line 17))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4049676Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4175958Z Collecting httpcore==1.0.9 (from -r ml-service/requirements.txt (line 18))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4184659Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4331022Z Collecting httpx==0.29.0 (from -r ml-service/requirements.txt (line 19))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.4344611Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.8747536Z Collecting hypothesis==6.173.2 (from -r ml-service/requirements.txt (line 20))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.8760124Z   Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.8891608Z Collecting idna==3.22 (from -r ml-service/requirements.txt (line 21))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.8904261Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.8995004Z Collecting iniconfig==2.3.1 (from -r ml-service/requirements.txt (line 22))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9007816Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9154650Z Collecting joblib==1.6.0 (from -r ml-service/requirements.txt (line 23))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9169700Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9307147Z Collecting license-expression==30.4.4 (from -r ml-service/requirements.txt (line 24))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9320692Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9443875Z Collecting markdown-it-py==4.3.0 (from -r ml-service/requirements.txt (line 25))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9457330Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9559064Z Collecting mdurl==0.1.2 (from -r ml-service/requirements.txt (line 26))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:25.9572209Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.0623013Z Collecting msgpack==1.2.4 (from -r ml-service/requirements.txt (line 27))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.0637213Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.0885671Z Collecting narwhals==2.31.0 (from -r ml-service/requirements.txt (line 28))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.0897987Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2549296Z Collecting numpy==2.5.5 (from -r ml-service/requirements.txt (line 29))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2563927Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2696817Z Collecting openpyxl==3.1.5 (from -r ml-service/requirements.txt (line 30))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2711149Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2858603Z Collecting opentelemetry-api==1.46.1 (from -r ml-service/requirements.txt (line 31))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2872454Z   Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.2995719Z Collecting packageurl-python==0.17.6 (from -r ml-service/requirements.txt (line 32))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.3009678Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.3135943Z Collecting packaging==26.4 (from -r ml-service/requirements.txt (line 33))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.3150241Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4167321Z Collecting pandas==3.1.2 (from -r ml-service/requirements.txt (line 34))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4179948Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4320717Z Collecting pip-requirements-parser==32.0.1 (from -r ml-service/requirements.txt (line 35))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4332208Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4445532Z Collecting pip_api==0.0.35 (from -r ml-service/requirements.txt (line 36))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4458005Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4615305Z Collecting pip_audit==2.10.1 (from -r ml-service/requirements.txt (line 37))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4627512Z   Using cached pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4806559Z Collecting platformdirs==4.14.10 (from -r ml-service/requirements.txt (line 38))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4819094Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4921275Z Collecting pluggy==1.7.0 (from -r ml-service/requirements.txt (line 39))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.4934487Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.5056703Z Collecting py-serializable==2.2.0 (from -r ml-service/requirements.txt (line 40))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.5070049Z   Using cached py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.5919521Z Collecting pydantic==2.14.4 (from -r ml-service/requirements.txt (line 41))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.5933918Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.6102715Z Collecting pydantic-settings==2.16.4 (from -r ml-service/requirements.txt (line 42))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:26.6116264Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2189870Z Collecting pydantic_core==2.50.5 (from -r ml-service/requirements.txt (line 43))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2204390Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2374234Z Collecting Pygments==2.21.0 (from -r ml-service/requirements.txt (line 44))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2375181Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2536156Z Collecting pyparsing==3.3.3 (from -r ml-service/requirements.txt (line 45))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2550688Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2763665Z Collecting pytest==9.2.0 (from -r ml-service/requirements.txt (line 46))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2777412Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2916053Z Collecting pytest-cov==7.1.0 (from -r ml-service/requirements.txt (line 47))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.2930621Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3054848Z Collecting python-dateutil==4.0.0 (from -r ml-service/requirements.txt (line 48))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3069259Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3189691Z Collecting python-dotenv==1.2.4 (from -r ml-service/requirements.txt (line 49))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3206977Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3931639Z Collecting requests==2.34.2 (from -r ml-service/requirements.txt (line 50))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.3945567Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.4171973Z Collecting rich==15.0.0 (from -r ml-service/requirements.txt (line 51))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.4185995Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.4887352Z Collecting scikit-learn==1.10.0 (from -r ml-service/requirements.txt (line 52))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.4902628Z   Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.5944367Z Collecting scipy==1.18.1 (from -r ml-service/requirements.txt (line 53))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.5958929Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6172691Z Collecting sortedcontainers==2.4.0 (from -r ml-service/requirements.txt (line 54))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6203868Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6370828Z Collecting starlette==1.10.0 (from -r ml-service/requirements.txt (line 55))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6384734Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6486649Z Collecting threadpoolctl==3.8.0 (from -r ml-service/requirements.txt (line 56))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6500592Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6771690Z Collecting tomli==2.5.0 (from -r ml-service/requirements.txt (line 57))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6787011Z   Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6884771Z Collecting tomli_w==1.2.0 (from -r ml-service/requirements.txt (line 58))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6898664Z   Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.6990051Z Collecting typing-inspection==0.4.5 (from -r ml-service/requirements.txt (line 59))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7004614Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7134923Z Collecting typing_extensions==4.16.0 (from -r ml-service/requirements.txt (line 60))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7149590Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7255375Z Collecting tzdata==2026.6 (from -r ml-service/requirements.txt (line 61))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7269041Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7421141Z Collecting urllib3==2.8.0 (from -r ml-service/requirements.txt (line 62))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7435768Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7639048Z Collecting uvicorn==0.56.0 (from -r ml-service/requirements.txt (line 63))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7652808Z   Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7909429Z Collecting xgboost==3.4.1 (from -r ml-service/requirements.txt (line 64))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.7924836Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.8050549Z Collecting mutmut==3.10.0 (from -r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.8064226Z   Using cached mutmut-3.10.0-py3-none-any.whl.metadata (27 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.8964452Z Collecting mypy==2.4.1 (from -r ml-service/requirements-dev.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.8978444Z   Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.9267793Z Collecting pandas-stubs==3.1.2.261202 (from -r ml-service/requirements-dev.txt (line 3))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:27.9282266Z   Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl.metadata (10 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.2747727Z Collecting ruff==0.17.7 (from -r ml-service/requirements-dev.txt (line 4))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.2761795Z   Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.2966780Z Collecting types-requests==2.33.0.20261030 (from -r ml-service/requirements-dev.txt (line 5))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.2980905Z   Using cached types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.3353885Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip_api==0.0.35->-r ml-service/requirements.txt (line 36)) (26.3)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.3807664Z Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r ml-service/requirements.txt (line 64))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.3821369Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.4373188Z Collecting libcst>=1.9.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.4387464Z   Using cached libcst-1.9.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (15 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.4822938Z Collecting setproctitle>=1.3.7 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.4837947Z   Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5142148Z Collecting textual>=1.0.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5156220Z   Using cached textual-8.2.8-py3-none-any.whl.metadata (9.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5278461Z Collecting mypy_extensions>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5291603Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5399392Z Collecting pathspec>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.5412898Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.6548705Z Collecting librt>=0.16.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.6562356Z   Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7006804Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7021500Z   Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7416417Z Collecting pyyaml>=5.2 (from libcst>=1.9.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7431705Z   Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7606285Z Collecting mdit-py-plugins (from textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7619869Z   Using cached mdit_py_plugins-0.7.0-py3-none-any.whl.metadata (2.9 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7761482Z Collecting linkify-it-py<3,>=1 (from markdown-it-py[linkify]>=2.1.0->textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7774732Z   Using cached linkify_it_py-2.2.1-py3-none-any.whl.metadata (8.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7867056Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7879412Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7891577Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7903471Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7915907Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7928071Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7941309Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7953960Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7965188Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7976796Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7987744Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.7998890Z Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8010895Z Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8024158Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8035445Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8046412Z Using cached py_serializable-2.2.0-py3-none-any.whl (23 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8058051Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8068938Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8079621Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8090443Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8101516Z Using cached fastapi-0.167.0-py3-none-any.whl (161 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8113441Z Using cached filelock-4.5.0-py3-none-any.whl (249 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8124725Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8135366Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8146579Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8158832Z Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8176336Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8187336Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8197864Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8209853Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8220403Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8231132Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8244444Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8322648Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8334526Z Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8345308Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8356163Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8422378Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8433083Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8444091Z Using cached pip_audit-2.10.1-py3-none-any.whl (62 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8454264Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8465275Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8474932Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8487468Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8498022Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8518993Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8534520Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8544535Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8556110Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8566043Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8576535Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8586800Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8597274Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8607492Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8619306Z Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8672070Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8826802Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8838008Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8850440Z Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8860760Z Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8870909Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8880779Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8892364Z Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.8902894Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9164730Z Using cached mutmut-3.10.0-py3-none-any.whl (99 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9175151Z Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9254158Z Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl (182 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9266781Z Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9327005Z Using cached types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9337979Z Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9355941Z Using cached libcst-1.9.0-cp312-cp312-manylinux_2_28_x86_64.whl (2.3 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9378580Z Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9393597Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9403606Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9414571Z Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9429497Z Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (32 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9439831Z Using cached textual-8.2.8-py3-none-any.whl (731 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9458468Z Using cached linkify_it_py-2.2.1-py3-none-any.whl (22 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9464038Z Using cached mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:28.9474565Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:29.9070615Z Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, setproctitle, ruff, pyyaml, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, pathspec, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, mypy_extensions, msgpack, mdurl, linkify-it-py, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, ast-serialize, annotated-types, annotated-doc, uvicorn, typing-inspection, types-requests, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, pandas-stubs, opentelemetry-api, openpyxl, markdown-it-py, librt, libcst, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, mypy, mdit-py-plugins, httpx, cyclonedx-python-lib, CacheControl, textual, pydantic-settings, fastapi, pip_audit, mutmut
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.3443455Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.3505514Z Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 ast-serialize-0.13.1 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 libcst-1.9.0 librt-0.17.0 license-expression-30.4.4 linkify-it-py-2.2.1 markdown-it-py-4.3.0 mdit-py-plugins-0.7.0 mdurl-0.1.2 msgpack-1.2.4 mutmut-3.10.0 mypy-2.4.1 mypy_extensions-1.2.0 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pandas-stubs-3.1.2.261202 pathspec-1.1.1 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.4 requests-2.34.2 rich-15.0.0 ruff-0.17.7 scikit-learn-1.10.0 scipy-1.18.1 setproctitle-1.3.8 sortedcontainers-2.4.0 starlette-1.10.0 textual-8.2.8 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 types-requests-2.33.0.20261030 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.3518145Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.3518588Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.3519189Z [notice] To update, run: pip install --upgrade pip
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7724749Z ##[group]Run ruff check app scripts
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7725165Z ^[[36;1mruff check app scripts^[[0m
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7749808Z shell: /usr/bin/bash -e {0}
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7750129Z env:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7750464Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7750990Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7751519Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7751978Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7752431Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7752927Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7753567Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7906328Z All checks passed!
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7944348Z ##[group]Run mypy app
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7944666Z ^[[36;1mmypy app^[[0m
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7965254Z shell: /usr/bin/bash -e {0}
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7965529Z env:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7965819Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7966260Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7966686Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7967065Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7967454Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7967837Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:52.7968163Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3633811Z Success: no issues found in 18 source files
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3820104Z ##[group]Run pytest tests --cov=app --cov-fail-under=95 -v
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3820632Z ^[[36;1mpytest tests --cov=app --cov-fail-under=95 -v^[[0m
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3843559Z shell: /usr/bin/bash -e {0}
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3843855Z env:
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3844153Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3844594Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3845034Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3845410Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3845786Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3846176Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-tests	UNKNOWN STEP	2026-12-14T14:55:59.3846499Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4251159Z ============================= test session starts ==============================
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4252383Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4253527Z cachedir: .pytest_cache
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4254493Z hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True, suppress_health_check=(HealthCheck.too_slow,)
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4255682Z rootdir: /home/runner/work/SupplyChainX/SupplyChainX/ml-service
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4256501Z configfile: pyproject.toml
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:01.4257270Z plugins: anyio-4.16.0, hypothesis-6.173.2, platformdirs-4.14.10, cov-7.1.0
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.3304745Z collecting ... collected 68 items
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.3305084Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.3695855Z tests/test_api.py::test_app_refuses_startup_when_any_model_missing_or_tampered PASSED [  1%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.4635965Z tests/test_api.py::test_health_and_internal_token_auth_across_endpoints PASSED [  2%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.6222850Z tests/test_api.py::test_forecast_metadata_and_horizon_contract PASSED    [  4%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.6908308Z tests/test_api.py::test_forecast_bounds_metrics_and_feature_contributions PASSED [  5%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.7618120Z tests/test_api.py::test_delivery_delay_contract_and_operating_threshold PASSED [  7%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.8252183Z tests/test_api.py::test_inventory_anomaly_contract_and_explanations PASSED [  8%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:05.9032114Z tests/test_api.py::test_request_id_and_internal_metrics_guard PASSED     [ 10%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.0050733Z tests/test_api.py::test_v1_router_and_standard_error_envelope PASSED     [ 11%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.0210383Z tests/test_contract_export.py::test_committed_pydantic_contract_export_is_current PASSED [ 13%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.0287926Z tests/test_contract_export.py::test_export_covers_every_v1_inference_endpoint PASSED [ 14%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.0376988Z tests/test_contract_export.py::test_request_defaults_are_optional_and_responses_fully_required PASSED [ 16%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1200888Z tests/test_contract_schema.py::test_ml_endpoints_conform_to_shared_contract_schema PASSED [ 17%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1338583Z tests/test_data_validation.py::test_validate_retail_dataframe_filters_cancellations_and_invalid_rows PASSED [ 19%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1424199Z tests/test_data_validation.py::test_validate_retail_dataframe_flags_and_caps_bulk_outliers PASSED [ 20%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1454588Z tests/test_data_validation.py::test_validate_retail_dataframe_rejects_missing_columns PASSED [ 22%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1491107Z tests/test_drift_and_retrain.py::test_psi_drift_detection_flags_shifted_distribution PASSED [ 23%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1556421Z tests/test_drift_and_retrain.py::test_retrain_and_compare_never_promotes_worse_model PASSED [ 25%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1578777Z tests/test_error_catalog.py::test_synced_json_matches_shared_catalog_codes PASSED [ 26%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1589586Z tests/test_error_catalog.py::test_every_exception_class_code_is_catalogued PASSED [ 27%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1639487Z tests/test_error_catalog.py::test_every_literal_code_in_app_is_catalogued PASSED [ 29%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1649877Z tests/test_error_catalog.py::test_http_exception_codes_for_starlette_defaults_are_catalogued PASSED [ 30%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1669325Z tests/test_error_catalog.py::test_assert_known_code_rejects_unknown PASSED [ 32%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.1695174Z tests/test_error_catalog.py::test_subclass_with_uncatalogued_code_fails_at_definition PASSED [ 33%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.2175332Z tests/test_features_leakage.py::test_weekly_panel_filters_sparse_skus_by_history_rule PASSED [ 35%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.2488910Z tests/test_features_leakage.py::test_sku_selection_ignores_data_after_cutoff PASSED [ 36%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.3298640Z tests/test_features_leakage.py::test_features_have_no_future_leakage PASSED [ 38%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.3733658Z tests/test_features_leakage.py::test_walk_forward_splits_are_strictly_chronological PASSED [ 39%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.4405822Z tests/test_features_leakage.py::test_midweek_alignment_exact_lag_values_and_boundary_errors PASSED [ 41%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.6578570Z tests/test_hypothesis_features_thresholds.py::test_delay_vector_preserves_column_order_and_shape PASSED [ 42%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:06.7563193Z tests/test_hypothesis_features_thresholds.py::test_anomaly_vector_preserves_column_order_and_shape PASSED [ 44%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:07.4372252Z tests/test_hypothesis_features_thresholds.py::test_forecast_features_are_strictly_causal_lags PASSED [ 45%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:07.6774094Z tests/test_hypothesis_features_thresholds.py::test_weekly_aggregation_preserves_total_demand PASSED [ 47%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:07.6785897Z tests/test_hypothesis_features_thresholds.py::test_weekly_aggregation_of_empty_history_uses_default_mean PASSED [ 48%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:11.9986552Z tests/test_hypothesis_features_thresholds.py::test_zscore_threshold_selection_returns_best_validation_candidate PASSED [ 50%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:12.1422886Z tests/test_hypothesis_features_thresholds.py::test_higher_zscore_threshold_flags_a_subset PASSED [ 51%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:12.2679371Z tests/test_hypothesis_properties.py::test_single_step_weekly_features_invariants PASSED [ 52%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:12.3480295Z tests/test_hypothesis_properties.py::test_prediction_interval_bounds_always_ordered_and_non_negative PASSED [ 54%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:15.6672844Z tests/test_hypothesis_properties.py::test_cost_optimal_threshold_selection_minimizes_expected_cost PASSED [ 55%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4411786Z tests/test_hypothesis_properties.py::test_oos_coverage_and_walk_forward_chronology_invariants PASSED [ 57%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4428260Z tests/test_hypothesis_properties.py::test_promotion_decision_never_promotes_tie_with_baseline PASSED [ 58%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4579085Z tests/test_ml_v2.py::test_synthetic_generators_are_deterministic_and_labelled PASSED [ 60%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4649454Z tests/test_ml_v2.py::test_delivery_delay_time_split_has_no_leakage PASSED [ 61%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4724434Z tests/test_ml_v2.py::test_anomaly_time_split_keeps_validation_and_test_separate PASSED [ 63%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:16.4736518Z tests/test_ml_v2.py::test_promotion_gates_for_delay_and_anomaly PASSED   [ 64%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:19.5040776Z tests/test_ml_v2.py::test_train_and_register_delivery_delay_and_anomaly_end_to_end PASSED [ 66%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.4311642Z tests/test_ml_v2.py::test_retrain_and_compare_v2_never_promotes_worse_candidate PASSED [ 67%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.4345123Z tests/test_ml_v2.py::test_robust_zscore_baseline_detects_outliers_and_psi_flags_drift PASSED [ 69%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5686811Z tests/test_ml_v2.py::test_delay_cost_threshold_selection_and_3way_split_leakage PASSED [ 70%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5701469Z tests/test_promotion_and_intervals.py::test_promotion_rule_promotes_ml_only_when_beating_wape_by_5pct_and_3_of_4_folds PASSED [ 72%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5714940Z tests/test_promotion_and_intervals.py::test_promotion_rule_falls_back_to_baseline_when_improvement_lt_5pct_or_lt_3_folds PASSED [ 73%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5728960Z tests/test_promotion_and_intervals.py::test_prediction_bounds_clip_lower_at_zero PASSED [ 75%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5747814Z tests/test_promotion_and_intervals.py::test_out_of_sample_coverage_uses_only_prior_residuals PASSED [ 76%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5773889Z tests/test_promotion_and_intervals.py::test_forecast_metrics_exact_formulas_and_tiebreakers PASSED [ 77%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5846034Z tests/test_registry.py::test_registry_save_verify_cas_and_rollback PASSED [ 79%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5906823Z tests/test_registry.py::test_registry_detects_tampered_and_missing_artifact PASSED [ 80%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5932767Z tests/test_registry.py::test_registry_refuses_corrupt_active_pointer PASSED [ 82%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.5971916Z tests/test_registry_integrity_paths.py::test_load_active_without_promotion_refuses PASSED [ 83%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6025720Z tests/test_registry_integrity_paths.py::test_corrupt_pointer_is_reported PASSED [ 85%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6072584Z tests/test_registry_integrity_paths.py::test_pointer_that_is_not_an_object_is_corrupt PASSED [ 86%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6119092Z tests/test_registry_integrity_paths.py::test_missing_metadata_is_reported PASSED [ 88%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6165816Z tests/test_registry_integrity_paths.py::test_corrupt_metadata_is_reported PASSED [ 89%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6214556Z tests/test_registry_integrity_paths.py::test_metadata_without_sha256_is_refused PASSED [ 91%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6259662Z tests/test_registry_integrity_paths.py::test_tampered_artifact_is_never_unpickled PASSED [ 92%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6314558Z tests/test_registry_integrity_paths.py::test_rollback_without_previous_version_refuses PASSED [ 94%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6327758Z tests/test_registry_integrity_paths.py::test_service_error_overrides_code_and_status_per_instance PASSED [ 95%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6349529Z tests/test_registry_integrity_paths.py::test_model_unavailable_and_unfitted_errors_carry_codes PASSED [ 97%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:25.6362313Z tests/test_registry_integrity_paths.py::test_seasonal_naive_uses_lag_column_and_falls_back_to_training_mean PASSED [ 98%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0236627Z tests/test_registry_integrity_paths.py::test_seasonal_naive_with_no_targets_falls_back_to_zero PASSED [100%]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0237526Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0237819Z =============================== warnings summary ===============================
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0238781Z ../../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0240583Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0241728Z     from starlette.testclient import TestClient as TestClient  # noqa
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0242072Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0242274Z tests/test_hypothesis_features_thresholds.py: 20 warnings
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0243576Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0244498Z     warnings.warn(
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0244668Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0244939Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0245502Z ================================ tests coverage ================================
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0246032Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0246376Z 
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0246521Z Name                           Stmts   Miss  Cover
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0246903Z --------------------------------------------------
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0247292Z app/__init__.py                    0      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0247677Z app/classifiers.py                33      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0248059Z app/config.py                      9      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0248441Z app/data_validation.py            33      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0249272Z app/error_catalog.py              16      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0249783Z app/exceptions.py                 93      1    99%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0250164Z app/explain.py                    42      1    98%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0250565Z app/features.py                   91      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0250951Z app/features_v2.py                 9      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0251328Z app/inference.py                  66      1    98%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0251713Z app/main.py                       76      1    99%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0252099Z app/model_runtime.py              23      1    96%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0252473Z app/models/__init__.py             0      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0252855Z app/models/robust_zscore.py       28      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0253429Z app/models/seasonal_naive.py      15      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0254018Z app/observability.py             100     10    90%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0254399Z app/registry.py                  114      6    95%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0254783Z app/schemas.py                    86      0   100%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0255160Z --------------------------------------------------
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0255548Z TOTAL                            834     21    97%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0255973Z Required test coverage of 95% reached. Total coverage: 97.48%
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.0256456Z ======================= 68 passed, 21 warnings in 25.51s =======================
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4437084Z ##[group]Run pip-audit -r ml-service/requirements.txt
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4437522Z ^[[36;1mpip-audit -r ml-service/requirements.txt^[[0m
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4458883Z shell: /usr/bin/bash -e {0}
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4459164Z env:
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4459446Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4459896Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4460339Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4460713Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4461100Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4461482Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:26.4461797Z ##[endgroup]
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.2878162Z No known vulnerabilities found
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.3604564Z Post job cleanup.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.4968133Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3, not saving cache.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.4969965Z (node:2757) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.4970942Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.5116817Z Post job cleanup.
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6059047Z [command]/usr/bin/git version
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6109155Z git version 2.56.1
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6157669Z Temporarily overriding HOME='/home/runner/work/_temp/da3d138b-f377-4ea6-a680-69904274a436' before making global git config changes
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6158430Z Adding repository directory to the temporary git global config as a safe directory
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6165352Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6216514Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6255397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6602429Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6626498Z http.https://github.com/.extraheader
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6663847Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.6722785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.7154582Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.7188587Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.7662190Z Cleaning up orphan processes
+ml-tests	UNKNOWN STEP	2026-12-14T14:56:35.8015743Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,370 @@
+concurrency-10x	UNKNOWN STEP	﻿2026-12-14T14:56:09.7262285Z Current runner version: '2.338.2'
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7290129Z ##[group]Runner Image Provisioner
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7291076Z Hosted Compute Agent
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7291664Z Version: 20261111.635
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7292277Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7292997Z Build Date: 2026-11-11T01:49:01Z
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7293625Z Worker ID: {50634020-a449-48e8-bda0-eb6e56068a6b}
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7294302Z Region: eastus3
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7294813Z Cloud: Azure
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7295389Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7296762Z ##[group]Operating System
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7297327Z Ubuntu
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7298204Z 26.04.1
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7298764Z LTS
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7299224Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7299800Z ##[group]Runner Image
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7300368Z Image: ubuntu-26.04
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7300893Z Version: 20261129.15.1
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7302068Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7303520Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7304412Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7305560Z ##[group]GITHUB_TOKEN Permissions
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7308550Z Contents: read
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7309168Z Metadata: read
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7309681Z Packages: read
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7310220Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7312623Z Secret source: Actions
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7313614Z Cache mode: write
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7314617Z Prepare workflow directory
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7650140Z Prepare all required actions
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:09.7719026Z Getting action download info
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.0616582Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.3459565Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.7799673Z Complete job name: concurrency-10x
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8607010Z ##[group]Run actions/checkout@v4
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8608217Z with:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8608935Z   repository: Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8613192Z   token: ***
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8613760Z   ssh-strict: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8614408Z   ssh-user: git
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8615123Z   persist-credentials: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8615790Z   clean: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8616387Z   sparse-checkout-cone-mode: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8617035Z   fetch-depth: 1
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8617855Z   fetch-tags: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8618480Z   show-progress: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8619069Z   lfs: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8619623Z   submodules: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8620193Z   set-safe-directory: true
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8620854Z   allow-unsafe-pr-checkout: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:10.8621764Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1207752Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1212232Z ##[group]Getting Git version info
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1214521Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1218084Z [command]/usr/bin/git version
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1221653Z git version 2.56.1
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1244162Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1257899Z Temporarily overriding HOME='/home/runner/work/_temp/1eeac4f3-0e31-4d19-b46a-0b930dea83e0' before making global git config changes
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1262777Z Adding repository directory to the temporary git global config as a safe directory
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1266913Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1325039Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1330377Z ##[group]Initializing the repository
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1333469Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1437802Z hint: Using 'master' as the name for the initial branch. This default branch name
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1441745Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1444208Z hint: to use in all of your new repositories, which will suppress this warning,
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1446220Z hint: call:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1447380Z hint:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1449080Z hint: 	git config --global init.defaultBranch <name>
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1451411Z hint:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1453690Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1457272Z hint: 'development'. The just-created branch can be renamed via this command:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1461406Z hint:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1463081Z hint: 	git branch -m <name>
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1465011Z hint:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1467350Z hint: Disable this message with "git config set advice.defaultBranchName false"
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1471245Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1476465Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1526568Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1529641Z ##[group]Disabling automatic garbage collection
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1532257Z [command]/usr/bin/git config --local gc.auto 0
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1566362Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1569322Z ##[group]Setting up auth
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1572279Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.1631319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2059448Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2107525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2331112Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2363836Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2588417Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2631563Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2633844Z ##[group]Fetching the repository
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.2641037Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5907079Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5910045Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5915553Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5918428Z ##[group]Determining the checkout info
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5920698Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5924405Z [command]/usr/bin/git sparse-checkout disable
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.5986700Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6021198Z ##[group]Checking out the ref
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6026658Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6514169Z Switched to a new branch 'main'
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6520154Z branch 'main' set up to track 'origin/main'.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6528389Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6581799Z [command]/usr/bin/git log -1 --format=%H
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.6607726Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7011107Z ##[group]Run actions/setup-node@v4
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7012680Z with:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7013888Z   node-version: 22
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7015227Z   cache: npm
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7016479Z   always-auth: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7018042Z   check-latest: false
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7032474Z   token: ***
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.7033971Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.8560018Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.8563865Z (node:2384) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.8567039Z (Use `node --trace-deprecation ...` to show where the warning was created)
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:11.8569543Z ##[group]Environment details
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.2460169Z node: v22.23.5
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.2461323Z npm: 10.9.9
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.2462262Z yarn: 1.22.22
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.2464484Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.2479691Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.3479931Z /home/runner/.npm
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.4795565Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:12.4902961Z (node:2384) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.0544727Z Received 59123506 of 59123506 (100.0%), 114.4 MBs/sec
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.0545386Z Cache Size: ~56 MB (59123506 B)
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.0566491Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4b84fcb5-852a-4ffa-b549-6880f52cf2c8/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1413620Z Cache restored successfully
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1443822Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1647347Z ##[group]Run npm --prefix backend ci
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1648244Z ^[[36;1mnpm --prefix backend ci^[[0m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1680609Z shell: /usr/bin/bash -e {0}
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:13.1681054Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:15.5915341Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:16.7480606Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5524374Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5525297Z added 538 packages, and audited 539 packages in 8s
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5525892Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5526667Z 86 packages are looking for funding
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5527743Z   run `npm fund` for details
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5582710Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5583215Z 5 moderate severity vulnerabilities
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5583960Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5584433Z To address issues that do not require attention, run:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5585120Z   npm audit fix
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5585373Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5585763Z Some issues need review, and may require choosing
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5586273Z a different dependency.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5586548Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5586789Z Run `npm audit` for details.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5975472Z ##[group]Run for i in $(seq 1 10); do
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5975978Z ^[[36;1mfor i in $(seq 1 10); do^[[0m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5976546Z ^[[36;1m  echo "=== Concurrency iteration $i/10 ==="^[[0m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5977043Z ^[[36;1m  npm --prefix backend run test:concurrency^[[0m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.5977460Z ^[[36;1mdone^[[0m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.6000849Z shell: /usr/bin/bash -e {0}
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.6001261Z ##[endgroup]
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.6083769Z === Concurrency iteration 1/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.7026132Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.7027145Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.7028622Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.9887687Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.9887870Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.9891213Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:21.9891983Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1944470Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 7575^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1945468Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1946501Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5362^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1947922Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 400^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1949195Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 688^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.1997769Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.2003924Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.2004920Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.2005789Z ^[[2m   Start at ^[[22m 14:56:21
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.2008526Z ^[[2m   Duration ^[[22m 9.20s^[[2m (tests 87%, transform 7%, import 4%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.2020333Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.3832001Z === Concurrency iteration 2/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.4678369Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.4679627Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.4680785Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.4681282Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.7541464Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.7547711Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:31.7548703Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0565155Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 7146^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0566408Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0567993Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5456^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0569275Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 373^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0570415Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 717^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0615594Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0621421Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0622512Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0623287Z ^[[2m   Start at ^[[22m 14:56:31
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0625768Z ^[[2m   Duration ^[[22m 8.30s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.0637655Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.2343253Z === Concurrency iteration 3/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.3176293Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.3177353Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.3179058Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.3179535Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.6128688Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.6130952Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:40.6131785Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.6982044Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6936^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.6983600Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.6985275Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5398^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.6987008Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 398^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.6988874Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 586^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7081840Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7087665Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7089033Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7089963Z ^[[2m   Start at ^[[22m 14:56:40
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7092412Z ^[[2m   Duration ^[[22m 8.10s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.7105273Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.8893894Z === Concurrency iteration 4/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.9760095Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.9761499Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.9762638Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:48.9763179Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:49.2553536Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:49.2557669Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:49.2558427Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4301753Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6988^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4303162Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4305015Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 4871^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4306864Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 345^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4308945Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 681^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4383888Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4389308Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4390202Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4390931Z ^[[2m   Start at ^[[22m 14:56:49
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4398681Z ^[[2m   Duration ^[[22m 8.18s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.4402789Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.6078786Z === Concurrency iteration 5/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.6931876Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.6932913Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.6933584Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.6933934Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.9761558Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.9766600Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:56:57.9767740Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8208385Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6696^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8209725Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8211068Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5198^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8212275Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 362^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8213328Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 588^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8264737Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8271428Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8272454Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8273474Z ^[[2m   Start at ^[[22m 14:56:57
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8276879Z ^[[2m   Duration ^[[22m 7.84s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.8291096Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:05.9988841Z === Concurrency iteration 6/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.0892794Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.0894187Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.0895066Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.0895390Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.3696883Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.3699312Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:06.3700321Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1273440Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6595^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1274644Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1275864Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5108^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1277433Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 383^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1278836Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 574^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1331087Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1337076Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1337994Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1338766Z ^[[2m   Start at ^[[22m 14:57:06
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1341616Z ^[[2m   Duration ^[[22m 7.76s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.1353502Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.3016717Z === Concurrency iteration 7/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.3836184Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.3837236Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.3838414Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.3838889Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.6618921Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.6623168Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:14.6624200Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6390045Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6816^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6391592Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6393151Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5240^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6395023Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 392^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6396755Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 606^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6442399Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6448240Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6449572Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6451096Z ^[[2m   Start at ^[[22m 14:57:14
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6452309Z ^[[2m   Duration ^[[22m 7.97s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.6464101Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.8334814Z === Concurrency iteration 8/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.9199629Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.9201091Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.9202044Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:22.9202510Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:23.2088361Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:23.2091553Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:23.2092668Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3519912Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6524^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3520995Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3522854Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5047^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3524079Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 385^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3525196Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 516^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3571909Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3577778Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3578647Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3579320Z ^[[2m   Start at ^[[22m 14:57:23
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3582207Z ^[[2m   Duration ^[[22m 8.14s^[[2m (tests 90%, import 6%, transform 3%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.3593582Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.5357831Z === Concurrency iteration 9/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.6234377Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.6235361Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.6236018Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.6236511Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.9150422Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.9154179Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:31.9155341Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6763658Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6605^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6765366Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6767061Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 4859^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6769127Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 356^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6770845Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 846^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6870142Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6876032Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6877862Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6878968Z ^[[2m   Start at ^[[22m 14:57:31
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6881423Z ^[[2m   Duration ^[[22m 7.77s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.6891665Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.8516862Z === Concurrency iteration 10/10 ===
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.9365558Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.9366828Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.9367990Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:39.9368674Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:40.2319764Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:40.2323519Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:40.2324626Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:47.9964863Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6602^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:47.9965924Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:47.9967079Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 5071^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:47.9968567Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 368^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:47.9969705Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 603^[[2mms^[[22m^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0056109Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0065522Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0067725Z ^[[2m      Tests ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0068953Z ^[[2m   Start at ^[[22m 14:57:40
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0070279Z ^[[2m   Duration ^[[22m 7.77s^[[2m (tests 91%, import 5%, transform 2%, setup 2%)^[[22m
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.0077458Z 
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.1867374Z Post job cleanup.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.3115611Z (node:5242) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.3117143Z (Use `node --trace-deprecation ...` to show where the warning was created)
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.3120892Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.3276862Z Post job cleanup.
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4145119Z [command]/usr/bin/git version
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4183200Z git version 2.56.1
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4218349Z Temporarily overriding HOME='/home/runner/work/_temp/a935c631-d8c1-4c60-9904-1973806eacac' before making global git config changes
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4219853Z Adding repository directory to the temporary git global config as a safe directory
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4223213Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4264641Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4301027Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4567332Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4585513Z http.https://github.com/.extraheader
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4598601Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4654896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4937900Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.4982305Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.5382861Z Cleaning up orphan processes
+concurrency-10x	UNKNOWN STEP	2026-12-14T14:57:48.5693792Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

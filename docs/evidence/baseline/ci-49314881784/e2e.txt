@@ -1,0 +1,799 @@
+e2e	UNKNOWN STEP	﻿2026-12-14T14:56:09.6191789Z Current runner version: '2.338.2'
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6215087Z ##[group]Runner Image Provisioner
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6215887Z Hosted Compute Agent
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6216472Z Version: 20261111.635
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6217029Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6217646Z Build Date: 2026-11-11T01:49:01Z
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6218205Z Worker ID: {f936e19b-0ae3-4312-8946-def3a36ee0ab}
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6218825Z Region: eastus
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6219281Z Cloud: Azure
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6219739Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6220971Z ##[group]Operating System
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6221486Z Ubuntu
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6221972Z 26.04.1
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6222421Z LTS
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6222909Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6223424Z ##[group]Runner Image
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6224186Z Image: ubuntu-26.04
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6225020Z Version: 20261129.15.1
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6226112Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6227367Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6228152Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6229179Z ##[group]GITHUB_TOKEN Permissions
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6231112Z Contents: read
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6231653Z Metadata: read
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6232127Z Packages: read
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6232601Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6234590Z Secret source: Actions
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6235409Z Cache mode: write
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6236272Z Prepare workflow directory
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6509913Z Prepare all required actions
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.6550189Z Getting action download info
+e2e	UNKNOWN STEP	2026-12-14T14:56:09.9642315Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.1663806Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.3027396Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.3886935Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.7989647Z Complete job name: e2e
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8856809Z ##[group]Run actions/checkout@v4
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8858174Z with:
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8859007Z   repository: Souvik-Mukherjee58/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8867225Z   token: ***
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8868087Z   ssh-strict: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8868892Z   ssh-user: git
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8869673Z   persist-credentials: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8870518Z   clean: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8871557Z   sparse-checkout-cone-mode: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8872547Z   fetch-depth: 1
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8873325Z   fetch-tags: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8874195Z   show-progress: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8875115Z   lfs: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8875852Z   submodules: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8876670Z   set-safe-directory: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8877582Z   allow-unsafe-pr-checkout: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:10.8878710Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2368779Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2370592Z ##[group]Getting Git version info
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2371262Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2372077Z [command]/usr/bin/git version
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2382289Z git version 2.56.1
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2398190Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2411369Z Temporarily overriding HOME='/home/runner/work/_temp/0ab2dead-696d-4199-9ad4-48cd258926b9' before making global git config changes
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2412656Z Adding repository directory to the temporary git global config as a safe directory
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2416368Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2472800Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2476657Z ##[group]Initializing the repository
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2480297Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2553460Z hint: Using 'master' as the name for the initial branch. This default branch name
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2554867Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2555922Z hint: to use in all of your new repositories, which will suppress this warning,
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2556699Z hint: call:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2557230Z hint:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2557845Z hint: 	git config --global init.defaultBranch <name>
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2558338Z hint:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2558806Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2559624Z hint: 'development'. The just-created branch can be renamed via this command:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2560555Z hint:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2560950Z hint: 	git branch -m <name>
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2561249Z hint:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2561574Z hint: Disable this message with "git config set advice.defaultBranchName false"
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2562131Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.2572591Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.3993773Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.3994572Z ##[group]Disabling automatic garbage collection
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.3995139Z [command]/usr/bin/git config --local gc.auto 0
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4027293Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4027850Z ##[group]Setting up auth
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4034684Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4068404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4413431Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4443691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4683352Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4715693Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4955898Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4992494Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.4993271Z ##[group]Fetching the repository
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.5000917Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9394892Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9396323Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9399503Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9400057Z ##[group]Determining the checkout info
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9402414Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9409254Z [command]/usr/bin/git sparse-checkout disable
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9459330Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9490570Z ##[group]Checking out the ref
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9496351Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9863785Z Switched to a new branch 'main'
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9868863Z branch 'main' set up to track 'origin/main'.
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9946563Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9947839Z [command]/usr/bin/git log -1 --format=%H
+e2e	UNKNOWN STEP	2026-12-14T14:56:11.9948265Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0177113Z ##[group]Run actions/setup-node@v4
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0177503Z with:
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0177679Z   node-version: 22
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0177863Z   cache: npm
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0178040Z   always-auth: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0178225Z   check-latest: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0180309Z   token: ***
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.0180490Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.1401460Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.1405329Z (node:2188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.1406055Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.1407431Z ##[group]Environment details
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.4705597Z node: v22.23.5
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.4706106Z npm: 10.9.9
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.4706284Z yarn: 1.22.22
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.4706882Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.4721208Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+e2e	UNKNOWN STEP	2026-12-14T14:56:12.5612985Z /home/runner/.npm
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.0643071Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.0728390Z (node:2188) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.6443715Z Received 59123506 of 59123506 (100.0%), 163.0 MBs/sec
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.6444345Z Cache Size: ~56 MB (59123506 B)
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.6469606Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a3d32163-ca59-4f36-a2e3-f32ec0259e4d/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7469941Z Cache restored successfully
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7497371Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7739476Z ##[group]Run actions/setup-python@v5
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7739760Z with:
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7739953Z   python-version: 3.12
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7740142Z   cache: pip
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7740358Z   cache-dependency-path: ml-service/requirements.txt
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7740637Z   check-latest: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7742712Z   token: ***
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7742905Z   update-environment: true
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7743115Z   allow-prereleases: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7743309Z   freethreaded: false
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.7743501Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.8851599Z ##[group]Installed versions
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.8947577Z (node:2236) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.8948685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.8949187Z Successfully set up CPython (3.12.16)
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.8949630Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:13.9249308Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+e2e	UNKNOWN STEP	2026-12-14T14:56:14.7481477Z /home/runner/.cache/pip
+e2e	UNKNOWN STEP	2026-12-14T14:56:14.8342130Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+e2e	UNKNOWN STEP	2026-12-14T14:56:14.8423294Z (node:2236) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+e2e	UNKNOWN STEP	2026-12-14T14:56:15.8685920Z Received 239075328 of 392086461 (61.0%), 227.3 MBs/sec
+e2e	UNKNOWN STEP	2026-12-14T14:56:16.5312742Z Received 392086461 of 392086461 (100.0%), 224.6 MBs/sec
+e2e	UNKNOWN STEP	2026-12-14T14:56:16.5315258Z Cache Size: ~374 MB (392086461 B)
+e2e	UNKNOWN STEP	2026-12-14T14:56:16.5379953Z [command]/usr/bin/tar -xf /home/runner/work/_temp/69326a81-e018-47ea-9991-88a14649b397/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+e2e	UNKNOWN STEP	2026-12-14T14:56:16.9827047Z Cache restored successfully
+e2e	UNKNOWN STEP	2026-12-14T14:56:16.9990253Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0267111Z ##[group]Run pip install -r ml-service/requirements.txt
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0267532Z ^[[36;1mpip install -r ml-service/requirements.txt^[[0m
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0304873Z shell: /usr/bin/bash -e {0}
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0305107Z env:
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0305352Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0305739Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0306099Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0306414Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0306758Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0307075Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.0307345Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7491314Z Collecting annotated-doc==0.0.7 (from -r ml-service/requirements.txt (line 1))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7506109Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7587821Z Collecting annotated-types==0.8.0 (from -r ml-service/requirements.txt (line 2))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7599178Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7885687Z Collecting anyio==4.16.0 (from -r ml-service/requirements.txt (line 3))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7896429Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7989058Z Collecting boolean.py==5.0 (from -r ml-service/requirements.txt (line 4))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.7998266Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.8096615Z Collecting CacheControl==0.15.0 (from -r ml-service/requirements.txt (line 5))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.8106678Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.8221442Z Collecting certifi==2026.11.20 (from -r ml-service/requirements.txt (line 6))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.8234320Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9400844Z Collecting charset-normalizer==3.5.3 (from -r ml-service/requirements.txt (line 7))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9412047Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9548853Z Collecting click==8.5.1 (from -r ml-service/requirements.txt (line 8))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9559281Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9653340Z Collecting cloudpickle==3.1.3 (from -r ml-service/requirements.txt (line 9))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9663189Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9758289Z Collecting colorama==0.4.6 (from -r ml-service/requirements.txt (line 10))
+e2e	UNKNOWN STEP	2026-12-14T14:56:17.9767533Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.2762070Z Collecting coverage==7.18.0 (from -r ml-service/requirements.txt (line 11))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.2773795Z   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.2944820Z Collecting cyclonedx-python-lib==11.14.0 (from -r ml-service/requirements.txt (line 12))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.2954158Z   Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3037467Z Collecting defusedxml==0.7.1 (from -r ml-service/requirements.txt (line 13))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3046530Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3131442Z Collecting et_xmlfile==2.0.0 (from -r ml-service/requirements.txt (line 14))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3140282Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3416513Z Collecting fastapi==0.167.0 (from -r ml-service/requirements.txt (line 15))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3427309Z   Using cached fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3613729Z Collecting filelock==4.5.0 (from -r ml-service/requirements.txt (line 16))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3623741Z   Using cached filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3700480Z Collecting h11==0.16.0 (from -r ml-service/requirements.txt (line 17))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3709291Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3815844Z Collecting httpcore==1.0.9 (from -r ml-service/requirements.txt (line 18))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3824851Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3947300Z Collecting httpx==0.29.0 (from -r ml-service/requirements.txt (line 19))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.3957238Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7721407Z Collecting hypothesis==6.173.2 (from -r ml-service/requirements.txt (line 20))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7732802Z   Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7846884Z Collecting idna==3.22 (from -r ml-service/requirements.txt (line 21))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7856017Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7931470Z Collecting iniconfig==2.3.1 (from -r ml-service/requirements.txt (line 22))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.7940463Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8057517Z Collecting joblib==1.6.0 (from -r ml-service/requirements.txt (line 23))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8067392Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8167482Z Collecting license-expression==30.4.4 (from -r ml-service/requirements.txt (line 24))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8176500Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8359812Z Collecting markdown-it-py==4.3.0 (from -r ml-service/requirements.txt (line 25))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8369207Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8456558Z Collecting mdurl==0.1.2 (from -r ml-service/requirements.txt (line 26))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.8465223Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.9296748Z Collecting msgpack==1.2.4 (from -r ml-service/requirements.txt (line 27))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.9308705Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.9518011Z Collecting narwhals==2.31.0 (from -r ml-service/requirements.txt (line 28))
+e2e	UNKNOWN STEP	2026-12-14T14:56:18.9527408Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.0973008Z Collecting numpy==2.5.5 (from -r ml-service/requirements.txt (line 29))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.0984616Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1094978Z Collecting openpyxl==3.1.5 (from -r ml-service/requirements.txt (line 30))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1104542Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1414173Z Collecting opentelemetry-api==1.46.1 (from -r ml-service/requirements.txt (line 31))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1423640Z   Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1525460Z Collecting packageurl-python==0.17.6 (from -r ml-service/requirements.txt (line 32))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1534100Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1638159Z Collecting packaging==26.4 (from -r ml-service/requirements.txt (line 33))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.1647175Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2515200Z Collecting pandas==3.1.2 (from -r ml-service/requirements.txt (line 34))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2526334Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2643030Z Collecting pip-requirements-parser==32.0.1 (from -r ml-service/requirements.txt (line 35))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2652024Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2754411Z Collecting pip_api==0.0.35 (from -r ml-service/requirements.txt (line 36))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.2763098Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3193375Z Collecting pip_audit==2.10.1 (from -r ml-service/requirements.txt (line 37))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3203287Z   Using cached pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3366691Z Collecting platformdirs==4.14.10 (from -r ml-service/requirements.txt (line 38))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3376898Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3603782Z Collecting pluggy==1.7.0 (from -r ml-service/requirements.txt (line 39))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3613194Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3758563Z Collecting py-serializable==2.2.0 (from -r ml-service/requirements.txt (line 40))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.3768544Z   Using cached py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.4488875Z Collecting pydantic==2.14.4 (from -r ml-service/requirements.txt (line 41))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.4499779Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.4641662Z Collecting pydantic-settings==2.16.4 (from -r ml-service/requirements.txt (line 42))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.4650620Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.9927117Z Collecting pydantic_core==2.50.5 (from -r ml-service/requirements.txt (line 43))
+e2e	UNKNOWN STEP	2026-12-14T14:56:19.9940281Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0058743Z Collecting Pygments==2.21.0 (from -r ml-service/requirements.txt (line 44))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0068280Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0401767Z Collecting pyparsing==3.3.3 (from -r ml-service/requirements.txt (line 45))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0411335Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0579297Z Collecting pytest==9.2.0 (from -r ml-service/requirements.txt (line 46))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0588588Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0689626Z Collecting pytest-cov==7.1.0 (from -r ml-service/requirements.txt (line 47))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0698429Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0799145Z Collecting python-dateutil==4.0.0 (from -r ml-service/requirements.txt (line 48))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0808347Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0908455Z Collecting python-dotenv==1.2.4 (from -r ml-service/requirements.txt (line 49))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.0918491Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.1547239Z Collecting requests==2.34.2 (from -r ml-service/requirements.txt (line 50))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.1557944Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.1747757Z Collecting rich==15.0.0 (from -r ml-service/requirements.txt (line 51))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.1757958Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.2363803Z Collecting scikit-learn==1.10.0 (from -r ml-service/requirements.txt (line 52))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.2375095Z   Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3342720Z Collecting scipy==1.18.1 (from -r ml-service/requirements.txt (line 53))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3356858Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3538932Z Collecting sortedcontainers==2.4.0 (from -r ml-service/requirements.txt (line 54))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3547682Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3721105Z Collecting starlette==1.10.0 (from -r ml-service/requirements.txt (line 55))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3731717Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3816836Z Collecting threadpoolctl==3.8.0 (from -r ml-service/requirements.txt (line 56))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.3825478Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4027587Z Collecting tomli==2.5.0 (from -r ml-service/requirements.txt (line 57))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4037569Z   Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4112483Z Collecting tomli_w==1.2.0 (from -r ml-service/requirements.txt (line 58))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4121144Z   Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4194814Z Collecting typing-inspection==0.4.5 (from -r ml-service/requirements.txt (line 59))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4203226Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4307441Z Collecting typing_extensions==4.16.0 (from -r ml-service/requirements.txt (line 60))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4316342Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4408039Z Collecting tzdata==2026.6 (from -r ml-service/requirements.txt (line 61))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4416964Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4637166Z Collecting urllib3==2.8.0 (from -r ml-service/requirements.txt (line 62))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4648427Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4864381Z Collecting uvicorn==0.56.0 (from -r ml-service/requirements.txt (line 63))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.4875356Z   Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5084845Z Collecting xgboost==3.4.1 (from -r ml-service/requirements.txt (line 64))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5094982Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5405063Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip_api==0.0.35->-r ml-service/requirements.txt (line 36)) (26.3)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5782410Z Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r ml-service/requirements.txt (line 64))
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5791054Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5853258Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5861776Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5870168Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5878746Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5887088Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5895795Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5922871Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5924035Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5924877Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5933984Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5942395Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5951039Z Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5959815Z Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5969743Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5978149Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5986252Z Using cached py_serializable-2.2.0-py3-none-any.whl (23 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.5994221Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6002395Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6010571Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6018640Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6026680Z Using cached fastapi-0.167.0-py3-none-any.whl (161 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6034968Z Using cached filelock-4.5.0-py3-none-any.whl (249 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6043499Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6051609Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6059829Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6068250Z Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6080751Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6089061Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6097125Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6106139Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6114353Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6122163Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6132126Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6189829Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6198656Z Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6206841Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6215573Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6260453Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6268664Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6277058Z Using cached pip_audit-2.10.1-py3-none-any.whl (62 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6285238Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6293208Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6301383Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6311080Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6319501Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6334064Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6345992Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6354041Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6363044Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6371002Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6379375Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6387328Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6395402Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6403445Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6413031Z Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6452529Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6572661Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6580676Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6589421Z Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6598265Z Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6606555Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6614199Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6623231Z Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6631558Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:20.6802653Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+e2e	UNKNOWN STEP	2026-12-14T14:56:21.2468751Z Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, msgpack, mdurl, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, opentelemetry-api, openpyxl, markdown-it-py, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, httpx, cyclonedx-python-lib, CacheControl, pydantic-settings, fastapi, pip_audit
+e2e	UNKNOWN STEP	2026-12-14T14:56:38.8183041Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:38.8225677Z Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 license-expression-30.4.4 markdown-it-py-4.3.0 mdurl-0.1.2 msgpack-1.2.4 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 requests-2.34.2 rich-15.0.0 scikit-learn-1.10.0 scipy-1.18.1 sortedcontainers-2.4.0 starlette-1.10.0 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+e2e	UNKNOWN STEP	2026-12-14T14:56:38.8232439Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:38.8232787Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+e2e	UNKNOWN STEP	2026-12-14T14:56:38.8233359Z [notice] To update, run: pip install --upgrade pip
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2514919Z ##[group]Run npm --prefix backend ci
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2515243Z ^[[36;1mnpm --prefix backend ci^[[0m
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2545695Z shell: /usr/bin/bash -e {0}
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2545927Z env:
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2546160Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2546552Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2546899Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2547210Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2547540Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2547851Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	UNKNOWN STEP	2026-12-14T14:56:39.2548131Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:41.4380961Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+e2e	UNKNOWN STEP	2026-12-14T14:56:42.3501633Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7525161Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7525942Z added 538 packages, and audited 539 packages in 7s
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7530019Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7530545Z 86 packages are looking for funding
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7531183Z   run `npm fund` for details
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7561447Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7561957Z 5 moderate severity vulnerabilities
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7562378Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7562892Z To address issues that do not require attention, run:
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7563355Z   npm audit fix
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7563524Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7563784Z Some issues need review, and may require choosing
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7564369Z a different dependency.
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7564569Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.7564724Z Run `npm audit` for details.
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8144836Z ##[group]Run npm --prefix frontend ci
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8145257Z ^[[36;1mnpm --prefix frontend ci^[[0m
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8180345Z shell: /usr/bin/bash -e {0}
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8180596Z env:
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8180845Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8181250Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8181621Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8181946Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8182268Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8182584Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	UNKNOWN STEP	2026-12-14T14:56:46.8182967Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2245832Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2246518Z added 465 packages, and audited 472 packages in 4s
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2246783Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2246929Z 81 packages are looking for funding
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2247299Z   run `npm fund` for details
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2319240Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2932362Z 5 moderate severity vulnerabilities
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2932613Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2932802Z To address issues that do not require attention, run:
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2933141Z   npm audit fix
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2933329Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2933488Z Some issues need review, and may require choosing
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2933785Z a different dependency.
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2934154Z 
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2934287Z Run `npm audit` for details.
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2994083Z ##[group]Run npx --prefix frontend playwright install --with-deps chromium
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.2994816Z ^[[36;1mnpx --prefix frontend playwright install --with-deps chromium^[[0m
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3026889Z shell: /usr/bin/bash -e {0}
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3027118Z env:
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3027359Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3027725Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3028083Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3028555Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3029025Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3029485Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.3029936Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.9190930Z Installing dependencies...
+e2e	UNKNOWN STEP	2026-12-14T14:56:51.9262804Z Switching to root user to install dependencies...
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0376826Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0727055Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0758802Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0795853Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0829393Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.0904180Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1195719Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [992 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1503307Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [213 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1519197Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [220 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1558196Z Get:25 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [198 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1583627Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [478 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1620851Z Get:26 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1660143Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [161 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1718429Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1802335Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.1882174Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.2020938Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.2207153Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.2288108Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [859 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.2735750Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [186 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3046109Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [614 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3154310Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [123 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3332798Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3362546Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3377097Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:52.3446537Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:56.0204189Z Fetched 6198 kB in 0s (13.1 MB/s)
+e2e	UNKNOWN STEP	2026-12-14T14:56:56.7039425Z Reading package lists...
+e2e	UNKNOWN STEP	2026-12-14T14:56:56.7301765Z Reading package lists...
+e2e	UNKNOWN STEP	2026-12-14T14:56:56.9595191Z Building dependency tree...
+e2e	UNKNOWN STEP	2026-12-14T14:56:56.9602292Z Reading state information...
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0072424Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0073038Z libatk-bridge2.0-0t64 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0073536Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0074189Z libatk1.0-0t64 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0074670Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0075179Z libatspi2.0-0t64 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0075629Z libcairo2 is already the newest version (1.18.4-3).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0075950Z libcairo2 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0076308Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0076647Z libglib2.0-0t64 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0077014Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0077354Z libnspr4 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0077695Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0078011Z libnss3 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0078343Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0078651Z libx11-6 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0078962Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0079258Z libxcb1 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0080076Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0080416Z libxcomposite1 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0080738Z libxdamage1 is already the newest version (1:1.1.7-1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0081047Z libxdamage1 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0081357Z libxext6 is already the newest version (2:1.3.4-1build3).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0081662Z libxext6 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0081967Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0082284Z libxfixes3 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0082609Z libxkbcommon0 is already the newest version (1.13.1-1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0082924Z libxkbcommon0 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0083252Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0083559Z libxrandr2 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0084047Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0084508Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0084920Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0085287Z libfontconfig1 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0085658Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0086001Z libfreetype6 set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0086359Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0086695Z fonts-liberation set to manually installed.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.0851651Z Solving dependencies...
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2288534Z The following additional packages will be installed:
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2289314Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2290200Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2291514Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 libpangocairo-1.0-0
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2301341Z   libpangoft2-1.0-0 mesa-libgallium xfonts-encodings xfonts-utils
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2310099Z Recommended packages:
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2310481Z   fonts-ipafont-mincho fonts-tlwg-loma
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2689466Z The following NEW packages will be installed:
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2690106Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2702530Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2703034Z   xfonts-scalable xfonts-utils
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2708548Z The following packages will be upgraded:
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2710565Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2711276Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2712655Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2720764Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 mesa-libgallium
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2944576Z 20 upgraded, 10 newly installed, 0 to remove and 190 not upgraded.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2945134Z Need to get 36.3 MB of archives.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2945569Z After this operation, 84.9 MB of additional disk space will be used.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.2945969Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3162949Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3384180Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3399559Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3423289Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3439685Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3457526Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3472576Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3500497Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3514575Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3531861Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3558687Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3879991Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.3904911Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.4089612Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.4507814Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.4544399Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.4558474Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.6 [272 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.4587822Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.5053294Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.5071453Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.5089622Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.5119073Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.5138476Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6161144Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6175584Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6191909Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6217915Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6259295Z Get:29 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6280963Z Get:30 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.6314831Z Get:31 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9388652Z Fetched 36.3 MB in 0s (103 MB/s)
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9633134Z Selecting previously unselected package fonts-ipafont-gothic.
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9833286Z (Reading database ... 
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9833796Z (Reading database ... 5%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9834602Z (Reading database ... 10%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9834952Z (Reading database ... 15%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9835253Z (Reading database ... 20%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9835567Z (Reading database ... 25%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9835783Z (Reading database ... 30%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9835999Z (Reading database ... 35%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9836199Z (Reading database ... 40%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9836409Z (Reading database ... 45%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9836617Z (Reading database ... 50%
+e2e	UNKNOWN STEP	2026-12-14T14:56:57.9997543Z (Reading database ... 55%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.0241592Z (Reading database ... 60%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.0502791Z (Reading database ... 65%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.0685416Z (Reading database ... 70%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.1000082Z (Reading database ... 75%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.2550668Z (Reading database ... 80%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.4454962Z (Reading database ... 85%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.5447536Z (Reading database ... 90%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.7571217Z (Reading database ... 95%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.7571697Z (Reading database ... 100%
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.7572221Z (Reading database ... 214387 files and directories currently installed.)
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.7618140Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.7720733Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.9586151Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.9614869Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.9979814Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:58.9995913Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.0415123Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.0430898Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.0831103Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.1857384Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.3435913Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.3508265Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.3917139Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.4109492Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.4478612Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.4493207Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.4854048Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.4871702Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5411738Z Selecting previously unselected package dbus-broker.
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5548773Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5555970Z Unpacking dbus-broker (37-5) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5797610Z Selecting previously unselected package fonts-freefont-ttf.
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5926794Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.5932882Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7038814Z Selecting previously unselected package fonts-tlwg-loma-otf.
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7166746Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7172473Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7388029Z Selecting previously unselected package fonts-unifont.
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7519438Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.7526146Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.9750373Z Selecting previously unselected package fonts-wqy-zenhei.
+e2e	UNKNOWN STEP	2026-12-14T14:56:59.9879122Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.0019959Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.1637462Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.1831298Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.2264907Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.2279807Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.2888261Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.2904868Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.6) over (2.4.16-1ubuntu1.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.3316401Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.3334283Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.3688488Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.3710421Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.4199511Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.4396241Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.4913699Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.4931517Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.5305189Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.5322599Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.5700142Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:00.5720538Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.0189195Z Preparing to unpack .../23-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.0212106Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.0577892Z Preparing to unpack .../24-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.0672523Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.1074185Z Preparing to unpack .../25-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.1151351Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.1420195Z Selecting previously unselected package xfonts-encodings.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.1549897Z Preparing to unpack .../26-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.1556739Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2073756Z Selecting previously unselected package xfonts-utils.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2203526Z Preparing to unpack .../27-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2210685Z Unpacking xfonts-utils (1:7.7+7build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2494569Z Selecting previously unselected package xfonts-cyrillic.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2624255Z Preparing to unpack .../28-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.2753721Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.3058413Z Selecting previously unselected package xfonts-scalable.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.3189353Z Preparing to unpack .../29-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.3196056Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5487392Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5521509Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5661400Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5675499Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5688782Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5702902Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5716593Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5730262Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5742875Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5801687Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5822665Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5836589Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5851101Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5914688Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5928912Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.6) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5943345Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5957348Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5971268Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.5985662Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.6079580Z Setting up xfonts-utils (1:7.7+7build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.6132846Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.6243690Z A reboot is required to replace the running dbus-daemon.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.6244448Z Please reboot the system when convenient.
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.9283967Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.9299214Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.9721228Z Setting up dbus-broker (37-5) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.9966610Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+e2e	UNKNOWN STEP	2026-12-14T14:57:01.9967219Z please reboot the system when convenient.
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.1071218Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.1071619Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.1969061Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.1969647Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2156475Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2527032Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2540529Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2554369Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2568672Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2581376Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2664634Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2685311Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2856302Z Processing triggers for man-db (2.13.1-1build1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2875812Z Not building database; man-db/auto-update is not 'true'.
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.2888839Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.3520932Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.9936641Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.9937316Z Running kernel seems to be up-to-date.
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.9937565Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:02.9937695Z Restarting services...
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0185545Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0186209Z Service restarts being deferred:
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0188057Z  /etc/needrestart/restart.d/dbus.service
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0188531Z  systemctl restart hosted-compute-agent.service
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0189026Z  systemctl restart networkd-dispatcher.service
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0189310Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0189969Z No containers need to be restarted.
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0190207Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0190434Z No user sessions are running outdated binaries.
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0190709Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:03.0191086Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.2687006Z Downloading Chrome for Testing 160.0.8195.19 (playwright chromium v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-linux64.zip
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.5870422Z |                                                                                |   0% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.7163803Z |■■■■■■■■                                                                        |  10% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.7927008Z |■■■■■■■■■■■■■■■■                                                                |  20% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.8671640Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:04.9596145Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.0312609Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.1124586Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.1773573Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.2573337Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.3201187Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:05.3916739Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 206.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.4958338Z Chrome for Testing 160.0.8195.19 (playwright chromium v1259) downloaded to /home/runner/.cache/ms-playwright/chromium-1259
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.4961821Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8300774Z |                                                                                |   0% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8441858Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8513587Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8566462Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8640290Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8683745Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8703484Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8727676Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8746925Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8763559Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.8782258Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.9226830Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+e2e	UNKNOWN STEP	2026-12-14T14:57:07.9229813Z Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip
+e2e	UNKNOWN STEP	2026-12-14T14:57:08.7407719Z |                                                                                |   0% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:11.8053664Z |■■■■■■■■                                                                        |  10% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:15.4239130Z |■■■■■■■■■■■■■■■■                                                                |  20% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:16.9356094Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:16.9880922Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.0354452Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.0807394Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.1320495Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.1803658Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.2258154Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:17.2786261Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 131.1 MiB
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9684943Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9921969Z ##[group]Run npm --prefix frontend run test:e2e
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9922325Z ^[[36;1mnpm --prefix frontend run test:e2e^[[0m
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9952197Z shell: /usr/bin/bash -e {0}
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9952425Z env:
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9952658Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9953032Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9953394Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9954034Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9954391Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9954700Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9954978Z   ML_PYTHON: python3
+e2e	UNKNOWN STEP	2026-12-14T14:57:18.9955170Z ##[endgroup]
+e2e	UNKNOWN STEP	2026-12-14T14:57:19.0828267Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:19.0828907Z > supplychainx-frontend@1.0.0 test:e2e
+e2e	UNKNOWN STEP	2026-12-14T14:57:19.0829350Z > playwright test
+e2e	UNKNOWN STEP	2026-12-14T14:57:19.0829483Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:20.2634834Z [WebServer] INFO:     Started server process [3170]
+e2e	UNKNOWN STEP	2026-12-14T14:57:20.2638218Z [WebServer] INFO:     Waiting for application startup.
+e2e	UNKNOWN STEP	2026-12-14T14:57:21.2080926Z [WebServer] INFO:     Application startup complete.
+e2e	UNKNOWN STEP	2026-12-14T14:57:21.2081789Z [WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+e2e	UNKNOWN STEP	2026-12-14T14:57:23.4731135Z 
+e2e	UNKNOWN STEP	2026-12-14T14:57:23.4731965Z Running 8 tests using 4 workers
+e2e	UNKNOWN STEP	2026-12-14T14:57:35.9407676Z ········
+e2e	UNKNOWN STEP	2026-12-14T14:57:35.9410266Z   8 passed (16.4s)
+e2e	UNKNOWN STEP	2026-12-14T14:57:35.9673414Z Post job cleanup.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.0693597Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3, not saving cache.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.0695477Z (node:4136) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.0696279Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.0805372Z Post job cleanup.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.1948245Z (node:4144) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.1949230Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.1952298Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2108431Z Post job cleanup.
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2834562Z [command]/usr/bin/git version
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2875384Z git version 2.56.1
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2906695Z Temporarily overriding HOME='/home/runner/work/_temp/78969477-91a6-47d9-bdfc-8d1a1b19d8d9' before making global git config changes
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2907820Z Adding repository directory to the temporary git global config as a safe directory
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2911081Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2951172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.2986539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3286871Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3312654Z http.https://github.com/.extraheader
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3340735Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3384142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3650319Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.3682849Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.4069098Z Cleaning up orphan processes
+e2e	UNKNOWN STEP	2026-12-14T14:57:36.4401132Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

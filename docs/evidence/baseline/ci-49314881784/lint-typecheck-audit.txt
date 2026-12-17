@@ -1,0 +1,562 @@
+lint-typecheck-audit	UNKNOWN STEP	﻿2026-12-14T14:55:16.0555392Z Current runner version: '2.338.2'
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0574143Z ##[group]Runner Image Provisioner
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0575059Z Hosted Compute Agent
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0575571Z Version: 20261111.635
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0576090Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0576724Z Build Date: 2026-11-11T01:49:01Z
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0577283Z Worker ID: {bb38f445-8e2d-4ea4-a479-7a5c7bba7422}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0577881Z Region: southcentralus
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0578384Z Cloud: Azure
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0578825Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0580177Z ##[group]Operating System
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0580906Z Ubuntu
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0581351Z 26.04.1
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0581812Z LTS
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0582258Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0583002Z ##[group]Runner Image
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0583577Z Image: ubuntu-26.04
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0584095Z Version: 20261129.15.1
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0585211Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0586484Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0587294Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0588320Z ##[group]GITHUB_TOKEN Permissions
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0590585Z Contents: read
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0591087Z Metadata: read
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0591589Z Packages: read
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0592077Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0593877Z Secret source: Actions
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0594635Z Cache mode: write
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0595292Z Prepare workflow directory
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0908134Z Prepare all required actions
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.0954849Z Getting action download info
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.4398333Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.5246477Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.7455070Z Complete job name: lint-typecheck-audit
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8291847Z ##[group]Run actions/checkout@v4
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8292639Z with:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8293183Z   repository: Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8297147Z   token: ***
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8297646Z   ssh-strict: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8298119Z   ssh-user: git
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8298608Z   persist-credentials: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8299144Z   clean: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8299643Z   sparse-checkout-cone-mode: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8300388Z   fetch-depth: 1
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8300866Z   fetch-tags: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8301386Z   show-progress: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8301881Z   lfs: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8302357Z   submodules: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8303020Z   set-safe-directory: true
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8303575Z   allow-unsafe-pr-checkout: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:16.8304310Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0565812Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0568686Z ##[group]Getting Git version info
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0570281Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0572027Z [command]/usr/bin/git version
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0573895Z git version 2.56.1
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0592622Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0604720Z Temporarily overriding HOME='/home/runner/work/_temp/3fc43510-8bb1-4379-8b48-2c9d755bb540' before making global git config changes
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0606680Z Adding repository directory to the temporary git global config as a safe directory
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0610185Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0663214Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0665874Z ##[group]Initializing the repository
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0670765Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0750839Z hint: Using 'master' as the name for the initial branch. This default branch name
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0752066Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0753339Z hint: to use in all of your new repositories, which will suppress this warning,
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0754428Z hint: call:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0755071Z hint:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0755901Z hint: 	git config --global init.defaultBranch <name>
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0756722Z hint:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0757542Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0758885Z hint: 'development'. The just-created branch can be renamed via this command:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0761740Z hint:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0762289Z hint: 	git branch -m <name>
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0762808Z hint:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0763440Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0764573Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0777536Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0813183Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0814262Z ##[group]Disabling automatic garbage collection
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0816483Z [command]/usr/bin/git config --local gc.auto 0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0844935Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0845896Z ##[group]Setting up auth
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0852128Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.0880261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.1331213Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.1371490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.1664127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.1694659Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.1900034Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.2131657Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.2132722Z ##[group]Fetching the repository
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.2140100Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9015340Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9017397Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9021329Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9022955Z ##[group]Determining the checkout info
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9024669Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9030478Z [command]/usr/bin/git sparse-checkout disable
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9123287Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9151335Z ##[group]Checking out the ref
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9153679Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9546931Z Switched to a new branch 'main'
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9550937Z branch 'main' set up to track 'origin/main'.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9558285Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9594002Z [command]/usr/bin/git log -1 --format=%H
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9612841Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9963575Z ##[group]Run actions/setup-node@v4
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9964866Z with:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9965830Z   node-version: 22
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9966932Z   cache: npm
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9967964Z   always-auth: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9969078Z   check-latest: false
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9980248Z   token: ***
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:17.9981266Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.1326717Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.1330657Z (node:2180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.1334381Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.1337824Z ##[group]Environment details
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.4769812Z node: v22.23.5
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.4771204Z npm: 10.9.9
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.4772113Z yarn: 1.22.22
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.4773675Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.4791831Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.5778039Z /home/runner/.npm
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.8194895Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:18.8285607Z (node:2180) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.7363695Z Received 59123506 of 59123506 (100.0%), 73.5 MBs/sec
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.7364738Z Cache Size: ~56 MB (59123506 B)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.7482721Z [command]/usr/bin/tar -xf /home/runner/work/_temp/aec2b9f7-23bc-49fc-99ef-3bf15a8bbf7a/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8257377Z Cache restored successfully
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8285412Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8431516Z ##[group]Run npm ci
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8431965Z ^[[36;1mnpm ci^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8462304Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:19.8462734Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:23.8368575Z npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6613039Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6614126Z added 438 packages, and audited 439 packages in 5s
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6614878Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6615457Z 159 packages are looking for funding
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6616034Z   run `npm fund` for details
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6622780Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6947359Z found 0 vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6992163Z ##[group]Run npm --prefix backend ci
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.6992645Z ^[[36;1mnpm --prefix backend ci^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.7016651Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:24.7017076Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:26.5768433Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:27.6731204Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9362606Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9363927Z added 538 packages, and audited 539 packages in 8s
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9364380Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9364644Z 86 packages are looking for funding
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9365088Z   run `npm fund` for details
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9403929Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9404603Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9406695Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9407025Z To address issues that do not require attention, run:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9407464Z   npm audit fix
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9407658Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9407925Z Some issues need review, and may require choosing
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9408415Z a different dependency.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9408606Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9408813Z Run `npm audit` for details.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9652623Z ##[group]Run npm --prefix frontend ci
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9653064Z ^[[36;1mnpm --prefix frontend ci^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9674030Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:32.9674390Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.2948894Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.2950116Z added 465 packages, and audited 472 packages in 4s
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.2950587Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.2950806Z 81 packages are looking for funding
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.2951325Z   run `npm fund` for details
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3020580Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3021719Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3022524Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3023305Z To address issues that do not require attention, run:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3023844Z   npm audit fix
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3024053Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3024299Z Some issues need review, and may require choosing
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3024817Z a different dependency.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3025098Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3025284Z Run `npm audit` for details.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3281559Z ##[group]Run npm run lint
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3282347Z ^[[36;1mnpm run lint^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3304394Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.3304819Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.4137315Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.4138075Z > supplychainx-monorepo@1.0.0 lint
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.4138967Z > eslint . --max-warnings=0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:37.4139272Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.5656124Z ##[group]Run npm run format:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.5656733Z ^[[36;1mnpm run format:check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.5685468Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.5686031Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.6546470Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.6547453Z > supplychainx-monorepo@1.0.0 format:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.6547927Z > prettier --check .
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.6548231Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:44.7366715Z Checking formatting...
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.8497808Z All matched files use Prettier code style!
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.8794195Z ##[group]Run npm run typecheck
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.8794618Z ^[[36;1mnpm run typecheck^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.8815359Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.8815744Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.9675190Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.9676197Z > supplychainx-monorepo@1.0.0 typecheck
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.9677117Z > tsc -p tsconfig.check.json --noEmit
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:47.9677528Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.2703033Z ##[group]Run npm run layer-check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.2703401Z ^[[36;1mnpm run layer-check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.2723329Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.2723801Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.3588170Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.3589158Z > supplychainx-monorepo@1.0.0 layer-check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.3590016Z > depcruise --config .dependency-cruiser.cjs backend/src
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:57.3590441Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3206265Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3207862Z ✔ no dependency violations found (186 modules, 585 dependencies cruised)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3208305Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3395934Z ##[group]Run npm run circular-check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3396333Z ^[[36;1mnpm run circular-check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3416221Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.3416560Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.4224683Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.4225318Z > supplychainx-monorepo@1.0.0 circular-check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.4226207Z > madge --circular backend/src frontend/src
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.4226565Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:58.7977639Z - Finding files
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0806263Z Processed 182 files (606ms) (1 warning)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0806658Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0811147Z ✔ No circular dependency found!
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0811508Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0977305Z ##[group]Run npm run docs:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0977691Z ^[[36;1mnpm run docs:check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0997200Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.0997607Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.1851840Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.1852792Z > supplychainx-monorepo@1.0.0 docs:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.1853554Z > node scripts/docs-check.js
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.1853888Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.2218229Z docs:check passed (37 markdown files)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.2309103Z ##[group]Run npm run shared:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.2309438Z ^[[36;1mnpm run shared:check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.2328426Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.2328843Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3128467Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3129332Z > supplychainx-monorepo@1.0.0 shared:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3129829Z > node scripts/sync-shared.js --check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3130357Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3411024Z shared:sync copies are current
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3520230Z ##[group]Run npm run purpose:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3520834Z ^[[36;1mnpm run purpose:check^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3543978Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.3544402Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4362159Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4362850Z > supplychainx-monorepo@1.0.0 purpose:check
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4363575Z > node scripts/purpose-check.js
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4364126Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4722905Z purpose:check passed
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4816539Z ##[group]Run npm run knip
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4816924Z ^[[36;1mnpm run knip^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4837320Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.4837745Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.5649434Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.5650633Z > supplychainx-monorepo@1.0.0 knip
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.5651139Z > knip
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:55:59.5651410Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.6839017Z Configuration hints (1)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.6846535Z .css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7091669Z ##[group]Run npm run dup
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7092043Z ^[[36;1mnpm run dup^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7112976Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7113417Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7943468Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7944009Z > supplychainx-monorepo@1.0.0 dup
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7944372Z > jscpd
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.7944625Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8268785Z Using config from .jscpd.json
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8599173Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8600299Z  - ^[[1m^[[32mmodules/anomalies/model.js^[[39m^[[22m [96:15 - 109:7] (14 lines, 59 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8601009Z    modules/inventory/model.js [11:12 - 24:7]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8601755Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8602560Z  - ^[[1m^[[32mmodules/auth/service.js^[[39m^[[22m [102:4 - 111:2] (10 lines, 63 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8603295Z    modules/auth/service.js [176:69 - 185:4]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8603881Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8604859Z  - ^[[1m^[[32mmodules/forecast/mlForecastClient.js^[[39m^[[22m [42:14 - 50:16] (9 lines, 60 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8605704Z    workflows/reorderForecast.js [42:16 - 50:16]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8606307Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8607429Z  - ^[[1m^[[32mmodules/inventory/model.js^[[39m^[[22m [9:43 - 24:7] (16 lines, 65 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8608189Z    modules/inventory/model.js [59:27 - 74:7]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8608751Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8609622Z  - ^[[1m^[[32mmodules/inventory/movementHelpers.js^[[39m^[[22m [45:34 - 52:26] (8 lines, 60 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8610532Z    modules/inventory/movementHelpers.js [61:30 - 68:26]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8611130Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8611894Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [31:39 - 36:4] (6 lines, 108 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8612569Z    modules/inventory/schema.js [71:61 - 76:4]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8613182Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8613920Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [32:50 - 38:6] (7 lines, 89 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8614594Z    modules/inventory/schema.js [42:38 - 48:6]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8615131Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8615997Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [41:14 - 46:3] (6 lines, 103 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8616746Z    modules/inventory/schema.js [53:27 - 58:5]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8617284Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8618141Z  - ^[[1m^[[32mmodules/procurement/goodsReceipt.model.js^[[39m^[[22m [8:21 - 15:6] (8 lines, 57 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8618875Z    modules/procurement/model.js [14:13 - 21:6]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8619475Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8620769Z  - ^[[1m^[[32mmodules/procurement/model.js^[[39m^[[22m [5:22 - 13:44] (9 lines, 54 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8621783Z    modules/procurement/model.js [105:20 - 113:44]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8622373Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8623241Z  - ^[[1m^[[32mmodules/procurement/model.js^[[39m^[[22m [137:15 - 148:22] (12 lines, 53 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8623952Z    modules/shipments/model.js [32:12 - 43:22]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8624629Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8625389Z  - ^[[1m^[[32mmodules/procurement/poHelpers.js^[[39m^[[22m [23:88 - 29:48] (7 lines, 62 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8626359Z    modules/procurement/requisitionReview.js [30:45 - 37:50]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8626997Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8627817Z  - ^[[1m^[[32mmodules/procurement/requisitionReview.js^[[39m^[[22m [27:10 - 37:50] (11 lines, 76 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8628657Z    modules/procurement/requisitionReview.js [99:9 - 109:50]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8629262Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8630253Z  - ^[[1m^[[32mmodules/procurement/requisitionReview.js^[[39m^[[22m [29:1 - 37:50] (9 lines, 73 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8631098Z    modules/procurement/requisitionService.js [96:83 - 103:52]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8631995Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8632743Z  - ^[[1m^[[32mmodules/products/controller.js^[[39m^[[22m [31:38 - 43:43] (13 lines, 58 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8633526Z    modules/suppliers/controller.js [112:41 - 124:45]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8634133Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8634894Z  - ^[[1m^[[32mmodules/products/controller.js^[[39m^[[22m [58:41 - 65:4] (8 lines, 53 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8635744Z    modules/suppliers/controller.js [56:40 - 63:2]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8636329Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8637171Z  - ^[[1m^[[32mmodules/products/model.js^[[39m^[[22m [12:8 - 28:7] (17 lines, 58 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8637919Z    modules/suppliers/model.js [24:9 - 40:7]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8638529Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8639266Z  - ^[[1m^[[32mmodules/products/repository.js^[[39m^[[22m [27:90 - 39:16] (13 lines, 52 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8640130Z    modules/suppliers/repository.js [37:17 - 49:16]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8640903Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8641652Z  - ^[[1m^[[32mmodules/products/repository.js^[[39m^[[22m [61:19 - 74:11] (14 lines, 58 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8642406Z    modules/warehouses/repository.js [62:21 - 75:11]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8642948Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8643589Z  - ^[[1m^[[32mmodules/products/service.js^[[39m^[[22m [47:47 - 60:12] (14 lines, 60 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8644334Z    modules/products/service.js [85:51 - 98:12]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8644851Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8645514Z  - ^[[1m^[[32mmodules/rbac/schema.js^[[39m^[[22m [26:52 - 37:5] (12 lines, 88 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8646117Z    modules/rbac/schema.js [44:42 - 55:5]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8646648Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8647479Z  - ^[[1m^[[32mmodules/suppliers/model.js^[[39m^[[22m [17:22 - 34:7] (18 lines, 68 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8648219Z    modules/warehouses/model.js [5:23 - 22:7]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8648878Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8649704Z  - ^[[1m^[[32mmodules/suppliers/service.js^[[39m^[[22m [59:32 - 81:28] (23 lines, 67 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8650645Z    modules/warehouses/service.js [53:33 - 75:28]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8651255Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8652085Z  - ^[[1m^[[32mmodules/suppliers/service.js^[[39m^[[22m [89:32 - 110:28] (22 lines, 53 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8652842Z    modules/warehouses/service.js [83:33 - 104:28]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8653421Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8654091Z  - ^[[1m^[[32mworkflows/eventPayloads.js^[[39m^[[22m [39:39 - 47:33] (9 lines, 71 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8654856Z    workflows/eventPayloads.js [59:43 - 67:33]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8655268Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8657111Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [41:11 - 53:11] (13 lines, 108 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8657683Z    components/ProcurementModals.jsx [79:11 - 91:11]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8658134Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8658705Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [44:54 - 50:18] (7 lines, 53 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8659243Z    pages/ForecastPage.jsx [63:85 - 69:18]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8659660Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8660705Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [59:11 - 72:13] (14 lines, 107 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8661530Z    components/ProcurementModals.jsx [28:11 - 41:13]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8661995Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8662543Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [62:47 - 68:18] (7 lines, 57 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8663046Z    pages/ForecastPage.jsx [81:42 - 87:18]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8663395Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8663939Z  - ^[[1m^[[32mcomponents/ProcurementPoModals.jsx^[[39m^[[22m [48:48 - 56:10] (9 lines, 64 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8664531Z    components/ProductFormModal.jsx [160:34 - 168:10]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8664953Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8665469Z  - ^[[1m^[[32mcomponents/ProductFormModal.jsx^[[39m^[[22m [36:13 - 43:24] (8 lines, 55 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8665974Z    components/SupplierModal.jsx [35:13 - 42:24]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8666446Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8666950Z  - ^[[1m^[[32mcomponents/SupplierModal.jsx^[[39m^[[22m [24:13 - 30:26] (7 lines, 50 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8667465Z    components/WarehouseFormModal.jsx [87:13 - 93:26]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8667848Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8668340Z  - ^[[1m^[[32mpages/AcceptInvitePage.jsx^[[39m^[[22m [53:11 - 64:24] (12 lines, 63 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8668790Z    pages/RegisterPage.jsx [79:11 - 90:24]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8669196Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8669668Z  - ^[[1m^[[32mpages/AcceptInvitePage.jsx^[[39m^[[22m [54:11 - 64:24] (11 lines, 60 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8670449Z    pages/LoginPage.jsx [44:11 - 54:24]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8670808Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8671252Z  - ^[[1m^[[32mpages/LoginPage.jsx^[[39m^[[22m [30:23 - 37:24] (8 lines, 52 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8671785Z    pages/RegisterPage.jsx [67:15 - 74:24]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8672153Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8672614Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [31:75 - 37:25] (7 lines, 63 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8673095Z    pages/SuppliersPage.jsx [110:76 - 117:15]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8673556Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8674063Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [31:75 - 37:25] (7 lines, 63 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8674557Z    pages/WarehousesPage.jsx [26:77 - 33:15]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8674958Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8675432Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [63:50 - 84:9] (22 lines, 68 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8676100Z    pages/WarehousesPage.jsx [58:56 - 79:9]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8676624Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8677194Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [67:16 - 84:9] (18 lines, 52 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8677664Z    pages/SuppliersPage.jsx [85:12 - 109:9]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8678019Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8678506Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [84:31 - 90:8] (7 lines, 61 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8678995Z    pages/SuppliersPage.jsx [127:32 - 133:8]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8679356Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8679979Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [84:31 - 90:8] (7 lines, 61 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8680495Z    pages/WarehousesPage.jsx [79:33 - 85:8]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8680888Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8681349Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [160:9 - 166:41] (7 lines, 58 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8681924Z    pages/WarehousesPage.jsx [173:9 - 179:41]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8682310Z ^[[1mClone found (python)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8682780Z  - ^[[1m^[[32mclassifiers.py^[[39m^[[22m [54:36 - 62:6] (9 lines, 75 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8683230Z    classifiers.py [103:39 - 111:6]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8683573Z ^[[1mClone found (python)^[[22m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8684038Z  - ^[[1m^[[32mretrain_and_compare.py^[[39m^[[22m [5:1 - 14:10] (10 lines, 53 tokens)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8684498Z    train_anomaly.py [6:1 - 15:10]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8685449Z ^[[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8686729Z ^[[90m│^[[39m^[[31m Format     ^[[39m^[[90m│^[[39m^[[31m Files analyzed ^[[39m^[[90m│^[[39m^[[31m Total lines ^[[39m^[[90m│^[[39m^[[31m Total tokens ^[[39m^[[90m│^[[39m^[[31m Clones found ^[[39m^[[90m│^[[39m^[[31m Duplicated lines ^[[39m^[[90m│^[[39m^[[31m Duplicated tokens ^[[39m^[[90m│^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8687898Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8688974Z ^[[90m│^[[39m javascript ^[[90m│^[[39m 167            ^[[90m│^[[39m 16666       ^[[90m│^[[39m 74824        ^[[90m│^[[39m 25           ^[[90m│^[[39m 295 (1.77%)      ^[[90m│^[[39m 1668 (2.23%)      ^[[90m│^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8690080Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8691100Z ^[[90m│^[[39m jsx        ^[[90m│^[[39m 42             ^[[90m│^[[39m 5382        ^[[90m│^[[39m 25362        ^[[90m│^[[39m 17           ^[[90m│^[[39m 171 (3.18%)      ^[[90m│^[[39m 1095 (4.32%)      ^[[90m│^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8692586Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8693986Z ^[[90m│^[[39m python     ^[[90m│^[[39m 30             ^[[90m│^[[39m 3791        ^[[90m│^[[39m 22129        ^[[90m│^[[39m 2            ^[[90m│^[[39m 19 (0.50%)       ^[[90m│^[[39m 128 (0.58%)       ^[[90m│^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8694936Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8695940Z ^[[90m│^[[39m ^[[1mTotal:^[[22m     ^[[90m│^[[39m 239            ^[[90m│^[[39m 25839       ^[[90m│^[[39m 122315       ^[[90m│^[[39m 44           ^[[90m│^[[39m 485 (1.88%)      ^[[90m│^[[39m 2891 (2.36%)      ^[[90m│^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8696823Z ^[[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8697284Z ^[[90mFound 44 clones.^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8697636Z ^[[90mtime: 32.923ms^[[39m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8747114Z ##[group]Run npm run audit:prod
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8747487Z ^[[36;1mnpm run audit:prod^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8765122Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.8765461Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.9587521Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.9588170Z > supplychainx-monorepo@1.0.0 audit:prod
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.9589395Z > npm audit --omit=dev --audit-level=high && npm --prefix backend audit --omit=dev --audit-level=high && npm --prefix frontend audit --omit=dev --audit-level=high
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:00.9590017Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.1964425Z found 0 vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.5796137Z found 0 vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9579404Z found 0 vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9770963Z ##[group]Run node -e "
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9771551Z ^[[36;1mnode -e "^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9772223Z ^[[36;1m  const fs = require('fs'), path = require('path');^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9772801Z ^[[36;1m  function walk(d) {^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9773319Z ^[[36;1m    let out = [];^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9773861Z ^[[36;1m    for (const e of fs.readdirSync(d, { withFileTypes: true })) {^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9774639Z ^[[36;1m      const p = path.join(d, e.name);^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9775591Z ^[[36;1m      if (e.isDirectory() && !['node_modules', '.venv', 'dist', 'registry', 'coverage', '.git'].includes(e.name)) out.push(...walk(p));^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9776580Z ^[[36;1m      else if (/\.(js|jsx|py)$/.test(e.name)) out.push(p);^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9777281Z ^[[36;1m    }^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9777699Z ^[[36;1m    return out;^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9778699Z ^[[36;1m  }^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9779111Z ^[[36;1m  const over = [];^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9780304Z ^[[36;1m  for (const dir of ['backend/src', 'frontend/src', 'ml-service/app', 'ml-service/scripts']) {^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9781173Z ^[[36;1m    for (const f of walk(dir)) {^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9781859Z ^[[36;1m      const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/).length;^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9782636Z ^[[36;1m      if (lines > 250) over.push({ f, lines });^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9783181Z ^[[36;1m    }^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9783621Z ^[[36;1m  }^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9784287Z ^[[36;1m  if (over.length) { console.error('Files exceeding 250 lines:', over); process.exit(1); }^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9785177Z ^[[36;1m  console.log('All source files <= 250 lines');^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9785805Z ^[[36;1m"^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9814298Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:01.9814818Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.0188023Z All source files <= 250 lines
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.0357064Z ##[group]Run npm audit --audit-level=high
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.0357522Z ^[[36;1mnpm audit --audit-level=high^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.0376117Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.0376494Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.4225108Z found 0 vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.4320591Z ##[group]Run npm --prefix backend audit --audit-level=high
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.4321170Z ^[[36;1mnpm --prefix backend audit --audit-level=high^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.4342102Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.4342477Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8826623Z # npm audit report
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8827483Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8828060Z minimatch  7.0.0 - 11.0.7
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8828754Z Severity: moderate
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8830867Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8833468Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8834580Z No fix available
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8835069Z node_modules/minimatch
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8835632Z   @stryker-mutator/core  >=6.4.2
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8836283Z   Depends on vulnerable versions of minimatch
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8837001Z   node_modules/@stryker-mutator/core
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8837586Z     @stryker-mutator/vitest-runner  *
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8838303Z     Depends on vulnerable versions of @stryker-mutator/core
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8839012Z     node_modules/@stryker-mutator/vitest-runner
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8839381Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8839570Z qs  2.2.5 - 6.16.0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8840278Z Severity: moderate
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8841828Z qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set - https://github.com/advisories/GHSA-q8mj-m7cp-5q26
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8843929Z qs array-limit bypass via bracket-key comma parsing - https://github.com/advisories/GHSA-x5fp-wj9c-mxmx
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8845277Z qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8847121Z qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8848491Z fix available via `npm audit fix`
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8849114Z node_modules/typed-rest-client/node_modules/qs
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8849665Z   typed-rest-client  2.3.1 - 3.1.0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8850418Z   Depends on vulnerable versions of qs
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8850923Z   node_modules/typed-rest-client
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8851277Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8851541Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8851904Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8852244Z To address issues that do not require attention, run:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8852739Z   npm audit fix
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8852977Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8853257Z Some issues need review, and may require choosing
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8853813Z a different dependency.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8949104Z ##[group]Run npm --prefix frontend audit --audit-level=high
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8949688Z ^[[36;1mnpm --prefix frontend audit --audit-level=high^[[0m
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8970715Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:02.8971061Z ##[endgroup]
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3356987Z # npm audit report
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3357403Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3357623Z minimatch  7.0.0 - 11.0.7
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3358201Z Severity: moderate
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3359328Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3361075Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3362153Z No fix available
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3362612Z node_modules/minimatch
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3363138Z   @stryker-mutator/core  >=6.4.2
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3363805Z   Depends on vulnerable versions of minimatch
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3364539Z   node_modules/@stryker-mutator/core
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3365109Z     @stryker-mutator/vitest-runner  *
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3365805Z     Depends on vulnerable versions of @stryker-mutator/core
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3366541Z     node_modules/@stryker-mutator/vitest-runner
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3366913Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3367092Z qs  2.2.5 - 6.16.0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3367514Z Severity: moderate
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3369051Z qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set - https://github.com/advisories/GHSA-q8mj-m7cp-5q26
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3370867Z qs array-limit bypass via bracket-key comma parsing - https://github.com/advisories/GHSA-x5fp-wj9c-mxmx
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3372582Z qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3374358Z qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3375625Z fix available via `npm audit fix`
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3376211Z node_modules/qs
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3376716Z   typed-rest-client  2.3.1 - 3.1.0
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3377281Z   Depends on vulnerable versions of qs
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3377868Z   node_modules/typed-rest-client
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3378164Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3378464Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3378931Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3379260Z To address issues that do not require attention, run:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3381712Z   npm audit fix
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3381974Z 
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3382619Z Some issues need review, and may require choosing
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3383202Z a different dependency.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.3668095Z Post job cleanup.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.4784351Z (node:2685) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.4785435Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.4787896Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.4903338Z Post job cleanup.
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5654105Z [command]/usr/bin/git version
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5690946Z git version 2.56.1
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5729379Z Temporarily overriding HOME='/home/runner/work/_temp/e823c393-c62a-48ba-a05c-676f497e195f' before making global git config changes
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5735715Z Adding repository directory to the temporary git global config as a safe directory
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5748257Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5772927Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.5801504Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6022010Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6040763Z http.https://github.com/.extraheader
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6049152Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6075824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6321023Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6348152Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.6783898Z Cleaning up orphan processes
+lint-typecheck-audit	UNKNOWN STEP	2026-12-14T14:56:03.7137738Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

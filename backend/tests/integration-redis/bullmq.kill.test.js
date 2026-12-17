@@ -60,36 +60,40 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
       connection: parseRedisUrl(REDIS_URL),
     });
 
-    const orgId = new mongoose.Types.ObjectId().toString();
-    const job = await runtime.workflowsQueue.add(
-      'test.fail_always',
-      {
-        orgId,
-        idempotencyKey: `dlq-real-${Date.now()}`,
-      },
-      {
-        attempts: 2,
-        backoff: { type: 'exponential', delay: 100 },
+    try {
+      const orgId = new mongoose.Types.ObjectId().toString();
+      const job = await runtime.workflowsQueue.add(
+        'test.fail_always',
+        {
+          orgId,
+          idempotencyKey: `dlq-real-${Date.now()}`,
+        },
+        {
+          attempts: 2,
+          backoff: { type: 'exponential', delay: 100 },
+        }
+      );
+
+      // recordDeadLetter writes the DeadLetterRecord first and then adds the BullMQ DLQ job,
+      // so wait until both are visible instead of checking the queue the instant the record lands.
+      const deadline = Date.now() + 15000;
+      let dlqRecord = null;
+      let inDlqQueue = false;
+      while (Date.now() < deadline && !(dlqRecord && inDlqQueue)) {
+        dlqRecord = await DeadLetterRecord.findOne({ jobId: String(job.id) }).lean();
+        const dlqJobs = await dlqQueue.getJobs(['waiting', 'delayed', 'completed']);
+        inDlqQueue = dlqJobs.some((j) => j.data.originalJobId === String(job.id));
+        if (!(dlqRecord && inDlqQueue)) await new Promise((r) => setTimeout(r, 150));
       }
-    );
 
-    const deadline = Date.now() + 15000;
-    let dlqRecord = null;
-    while (Date.now() < deadline) {
-      dlqRecord = await DeadLetterRecord.findOne({ jobId: String(job.id) }).lean();
-      if (dlqRecord) break;
-      await new Promise((r) => setTimeout(r, 150));
+      expect(dlqRecord).not.toBeNull();
+      expect(dlqRecord.attemptsMade).toBe(2);
+      expect(dlqRecord.errorMessage).toContain('Intentional terminal worker test failure');
+      expect(inDlqQueue).toBe(true);
+    } finally {
+      await dlqQueue.close();
+      await runtime.close();
     }
-
-    expect(dlqRecord).not.toBeNull();
-    expect(dlqRecord.attemptsMade).toBe(2);
-    expect(dlqRecord.errorMessage).toContain('Intentional terminal worker test failure');
-
-    const dlqJobs = await dlqQueue.getJobs(['waiting', 'delayed', 'completed']);
-    expect(dlqJobs.some((j) => j.data.originalJobId === String(job.id))).toBe(true);
-
-    await dlqQueue.close();
-    await runtime.close();
   });
 
   it('kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart', async () => {
@@ -138,19 +142,24 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 
-    await new Promise((resolve, reject) => {
-      const timer = setTimeout(
-        () => reject(new Error('Worker 1 did not reach SIGKILL hook')),
-        15000
-      );
-      child1.stdout.on('data', (chunk) => {
-        if (chunk.toString().includes('READY_FOR_SIGKILL')) {
-          clearTimeout(timer);
-          resolve();
-        }
+    try {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error('Worker 1 did not reach SIGKILL hook')),
+          15000
+        );
+        child1.stdout.on('data', (chunk) => {
+          if (chunk.toString().includes('READY_FOR_SIGKILL')) {
+            clearTimeout(timer);
+            resolve();
+          }
+        });
+        child1.stderr.on('data', () => {});
       });
-      child1.stderr.on('data', () => {});
-    });
+    } catch (err) {
+      child1.kill('SIGKILL');
+      throw err;
+    }
 
     child1.kill('SIGKILL');
     await new Promise((r) => child1.once('exit', r));
@@ -178,28 +187,30 @@ describe('Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-li
       },
     });
 
-    const deadline = Date.now() + 15000;
-    while (Date.now() < deadline) {
-      const counts = await runtime2.workflowsQueue.getJobCounts(
-        'completed',
-        'waiting',
-        'active',
-        'delayed'
-      );
-      if (
-        counts.waiting === 0 &&
-        counts.active === 0 &&
-        counts.delayed === 0 &&
-        counts.completed >= 1
-      ) {
-        break;
+    try {
+      const deadline = Date.now() + 15000;
+      while (Date.now() < deadline) {
+        const counts = await runtime2.workflowsQueue.getJobCounts(
+          'completed',
+          'waiting',
+          'active',
+          'delayed'
+        );
+        if (
+          counts.waiting === 0 &&
+          counts.active === 0 &&
+          counts.delayed === 0 &&
+          counts.completed >= 1
+        ) {
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 200));
       }
-      await new Promise((r) => setTimeout(r, 200));
+
+      expect(await Warehouse.countDocuments({ orgId, code: 'WH-KILL-1' })).toBe(1);
+      expect(await ProcessedJob.countDocuments({ idempotencyKey })).toBe(1);
+    } finally {
+      await runtime2.close();
     }
-
-    expect(await Warehouse.countDocuments({ orgId, code: 'WH-KILL-1' })).toBe(1);
-    expect(await ProcessedJob.countDocuments({ idempotencyKey })).toBe(1);
-
-    await runtime2.close();
   });
 });

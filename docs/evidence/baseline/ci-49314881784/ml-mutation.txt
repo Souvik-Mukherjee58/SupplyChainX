@@ -1,0 +1,672 @@
+ml-mutation	UNKNOWN STEP	﻿2026-12-14T14:56:09.5880036Z Current runner version: '2.338.2'
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5901318Z ##[group]Runner Image Provisioner
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5902012Z Hosted Compute Agent
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5902454Z Version: 20261111.635
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5902851Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5903366Z Build Date: 2026-11-11T01:49:01Z
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5903807Z Worker ID: {79b489a0-61cf-4909-afd0-fb29b21c1d3e}
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5904272Z Region: northcentralus
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5904707Z Cloud: Azure
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5905048Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5905942Z ##[group]Operating System
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5906335Z Ubuntu
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5906665Z 26.04.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5907033Z LTS
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5907358Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5907730Z ##[group]Runner Image
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5908169Z Image: ubuntu-26.04
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5908561Z Version: 20261129.15.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5909425Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5910343Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5910971Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5911813Z ##[group]GITHUB_TOKEN Permissions
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5913315Z Contents: read
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5913709Z Metadata: read
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5914361Z Packages: read
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5914717Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5916157Z Secret source: Actions
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5916829Z Cache mode: write
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.5917252Z Prepare workflow directory
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6169287Z Prepare all required actions
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6207652Z Getting action download info
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.9105244Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:09.9805846Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1284851Z Complete job name: ml-mutation
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1913238Z ##[group]Run actions/checkout@v4
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1913704Z with:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1913995Z   repository: Souvik-Mukherjee58/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1916279Z   token: ***
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1916541Z   ssh-strict: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1916812Z   ssh-user: git
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1917087Z   persist-credentials: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1917375Z   clean: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1917644Z   sparse-checkout-cone-mode: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1917949Z   fetch-depth: 1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1918205Z   fetch-tags: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1918472Z   show-progress: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1918737Z   lfs: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1918983Z   submodules: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1919256Z   set-safe-directory: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1919557Z   allow-unsafe-pr-checkout: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1919932Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3847678Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3848920Z ##[group]Getting Git version info
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3849445Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3850043Z [command]/usr/bin/git version
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3865779Z git version 2.56.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3880323Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3892294Z Temporarily overriding HOME='/home/runner/work/_temp/a56d1104-e3be-4c7c-befb-d67edc9685a9' before making global git config changes
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3893779Z Adding repository directory to the temporary git global config as a safe directory
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3896628Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3962686Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3966780Z ##[group]Initializing the repository
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.3970746Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4073211Z hint: Using 'master' as the name for the initial branch. This default branch name
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4074746Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4075661Z hint: to use in all of your new repositories, which will suppress this warning,
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4076582Z hint: call:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4077032Z hint:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4077568Z hint: 	git config --global init.defaultBranch <name>
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4078147Z hint:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4078694Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4079657Z hint: 'development'. The just-created branch can be renamed via this command:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4080441Z hint:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4080833Z hint: 	git branch -m <name>
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4081283Z hint:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4081999Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4083082Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4100454Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4163144Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4163807Z ##[group]Disabling automatic garbage collection
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4164246Z [command]/usr/bin/git config --local gc.auto 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4199240Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4199999Z ##[group]Setting up auth
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4205092Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4241246Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4638432Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4670016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4903887Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4935261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5166536Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5203634Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5204208Z ##[group]Fetching the repository
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5210124Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9350065Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9350708Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9353857Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9354526Z ##[group]Determining the checkout info
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9355993Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9360531Z [command]/usr/bin/git sparse-checkout disable
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9406668Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9433981Z ##[group]Checking out the ref
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9436844Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9790517Z Switched to a new branch 'main'
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9792697Z branch 'main' set up to track 'origin/main'.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9800756Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9844332Z [command]/usr/bin/git log -1 --format=%H
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9867980Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0088348Z ##[group]Run actions/setup-python@v5
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0088676Z with:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0088919Z   python-version: 3.12
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0089179Z   cache: pip
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0089586Z   cache-dependency-path: ml-service/requirements.txt
+ml-mutation	UNKNOWN STEP	ml-service/requirements-dev.txt
+ml-mutation	UNKNOWN STEP	
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0090223Z   check-latest: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0092509Z   token: ***
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0092758Z   update-environment: true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0093042Z   allow-prereleases: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0093315Z   freethreaded: false
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0093575Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1016892Z ##[group]Installed versions
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1092346Z (node:2176) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1093500Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1094180Z Successfully set up CPython (3.12.16)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1095128Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.1496275Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.7386656Z /home/runner/.cache/pip
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.8960346Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:11.9032507Z (node:2176) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0117131Z Received 130023424 of 392166976 (33.2%), 123.9 MBs/sec
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.0145997Z Received 293601280 of 392166976 (74.9%), 139.9 MBs/sec
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.3749649Z Received 392166976 of 392166976 (100.0%), 158.2 MBs/sec
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.3750437Z Cache Size: ~374 MB (392166976 B)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.3808176Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c7b3c337-0d57-4812-9073-1e60fdf195b7/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8123750Z Cache restored successfully
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8293008Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8588078Z ##[group]Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8588605Z ^[[36;1mpip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8623045Z shell: /usr/bin/bash -e {0}
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8623260Z env:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8623477Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8623791Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8624077Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8624340Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8624607Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8624872Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:14.8625102Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6341557Z Collecting annotated-doc==0.0.7 (from -r ml-service/requirements.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6354615Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6436878Z Collecting annotated-types==0.8.0 (from -r ml-service/requirements.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6445896Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6537184Z Collecting anyio==4.16.0 (from -r ml-service/requirements.txt (line 3))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6545216Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6614696Z Collecting boolean.py==5.0 (from -r ml-service/requirements.txt (line 4))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6624205Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6701015Z Collecting CacheControl==0.15.0 (from -r ml-service/requirements.txt (line 5))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6710026Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6838133Z Collecting certifi==2026.11.20 (from -r ml-service/requirements.txt (line 6))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.6846164Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7727205Z Collecting charset-normalizer==3.5.3 (from -r ml-service/requirements.txt (line 7))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7737680Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7867872Z Collecting click==8.5.1 (from -r ml-service/requirements.txt (line 8))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7877466Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7954392Z Collecting cloudpickle==3.1.3 (from -r ml-service/requirements.txt (line 9))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.7961871Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.8066426Z Collecting colorama==0.4.6 (from -r ml-service/requirements.txt (line 10))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:15.8084634Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0642572Z Collecting coverage==7.18.0 (from -r ml-service/requirements.txt (line 11))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0654672Z   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0790810Z Collecting cyclonedx-python-lib==11.14.0 (from -r ml-service/requirements.txt (line 12))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0800378Z   Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0872898Z Collecting defusedxml==0.7.1 (from -r ml-service/requirements.txt (line 13))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0882595Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0950563Z Collecting et_xmlfile==2.0.0 (from -r ml-service/requirements.txt (line 14))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.0961362Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1181314Z Collecting fastapi==0.167.0 (from -r ml-service/requirements.txt (line 15))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1192294Z   Using cached fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1362727Z Collecting filelock==4.5.0 (from -r ml-service/requirements.txt (line 16))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1374831Z   Using cached filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1615515Z Collecting h11==0.16.0 (from -r ml-service/requirements.txt (line 17))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1626273Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1709486Z Collecting httpcore==1.0.9 (from -r ml-service/requirements.txt (line 18))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1718714Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1812552Z Collecting httpx==0.29.0 (from -r ml-service/requirements.txt (line 19))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.1820893Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.4827988Z Collecting hypothesis==6.173.2 (from -r ml-service/requirements.txt (line 20))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.4839178Z   Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.5528983Z Collecting idna==3.22 (from -r ml-service/requirements.txt (line 21))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.5539185Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6115242Z Collecting iniconfig==2.3.1 (from -r ml-service/requirements.txt (line 22))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6124472Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6250012Z Collecting joblib==1.6.0 (from -r ml-service/requirements.txt (line 23))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6258904Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6528008Z Collecting license-expression==30.4.4 (from -r ml-service/requirements.txt (line 24))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6537733Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6930277Z Collecting markdown-it-py==4.3.0 (from -r ml-service/requirements.txt (line 25))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.6939513Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.7213367Z Collecting mdurl==0.1.2 (from -r ml-service/requirements.txt (line 26))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.7222080Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.8180147Z Collecting msgpack==1.2.4 (from -r ml-service/requirements.txt (line 27))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.8192746Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.8520705Z Collecting narwhals==2.31.0 (from -r ml-service/requirements.txt (line 28))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.8531091Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.9752457Z Collecting numpy==2.5.5 (from -r ml-service/requirements.txt (line 29))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:16.9763847Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.0529552Z Collecting openpyxl==3.1.5 (from -r ml-service/requirements.txt (line 30))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.0538827Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.0844955Z Collecting opentelemetry-api==1.46.1 (from -r ml-service/requirements.txt (line 31))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.0853825Z   Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.1333010Z Collecting packageurl-python==0.17.6 (from -r ml-service/requirements.txt (line 32))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.1341841Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.1689201Z Collecting packaging==26.4 (from -r ml-service/requirements.txt (line 33))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.1697937Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2354062Z Collecting pandas==3.1.2 (from -r ml-service/requirements.txt (line 34))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2365174Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2460517Z Collecting pip-requirements-parser==32.0.1 (from -r ml-service/requirements.txt (line 35))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2468518Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2543659Z Collecting pip_api==0.0.35 (from -r ml-service/requirements.txt (line 36))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2551194Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2643665Z Collecting pip_audit==2.10.1 (from -r ml-service/requirements.txt (line 37))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2652373Z   Using cached pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2765972Z Collecting platformdirs==4.14.10 (from -r ml-service/requirements.txt (line 38))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2775391Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2917022Z Collecting pluggy==1.7.0 (from -r ml-service/requirements.txt (line 39))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.2925396Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.3014087Z Collecting py-serializable==2.2.0 (from -r ml-service/requirements.txt (line 40))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.3022057Z   Using cached py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.3595470Z Collecting pydantic==2.14.4 (from -r ml-service/requirements.txt (line 41))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.3606535Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.4842857Z Collecting pydantic-settings==2.16.4 (from -r ml-service/requirements.txt (line 42))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.4851405Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9156445Z Collecting pydantic_core==2.50.5 (from -r ml-service/requirements.txt (line 43))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9169642Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9266051Z Collecting Pygments==2.21.0 (from -r ml-service/requirements.txt (line 44))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9274758Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9401249Z Collecting pyparsing==3.3.3 (from -r ml-service/requirements.txt (line 45))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9410026Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9542854Z Collecting pytest==9.2.0 (from -r ml-service/requirements.txt (line 46))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9550977Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9697367Z Collecting pytest-cov==7.1.0 (from -r ml-service/requirements.txt (line 47))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9707638Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9793216Z Collecting python-dateutil==4.0.0 (from -r ml-service/requirements.txt (line 48))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9801667Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9880316Z Collecting python-dotenv==1.2.4 (from -r ml-service/requirements.txt (line 49))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:17.9889145Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.0516986Z Collecting requests==2.34.2 (from -r ml-service/requirements.txt (line 50))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.0528615Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.0679047Z Collecting rich==15.0.0 (from -r ml-service/requirements.txt (line 51))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.0688328Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.1151917Z Collecting scikit-learn==1.10.0 (from -r ml-service/requirements.txt (line 52))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.1163240Z   Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.1880060Z Collecting scipy==1.18.1 (from -r ml-service/requirements.txt (line 53))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.1891397Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2113352Z Collecting sortedcontainers==2.4.0 (from -r ml-service/requirements.txt (line 54))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2122368Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2243447Z Collecting starlette==1.10.0 (from -r ml-service/requirements.txt (line 55))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2252317Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2318426Z Collecting threadpoolctl==3.8.0 (from -r ml-service/requirements.txt (line 56))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2326731Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2483826Z Collecting tomli==2.5.0 (from -r ml-service/requirements.txt (line 57))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2493131Z   Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2562500Z Collecting tomli_w==1.2.0 (from -r ml-service/requirements.txt (line 58))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2570704Z   Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2632605Z Collecting typing-inspection==0.4.5 (from -r ml-service/requirements.txt (line 59))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2640322Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2722971Z Collecting typing_extensions==4.16.0 (from -r ml-service/requirements.txt (line 60))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2731081Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2916461Z Collecting tzdata==2026.6 (from -r ml-service/requirements.txt (line 61))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.2925012Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3026607Z Collecting urllib3==2.8.0 (from -r ml-service/requirements.txt (line 62))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3034637Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3165656Z Collecting uvicorn==0.56.0 (from -r ml-service/requirements.txt (line 63))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3174177Z   Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3331204Z Collecting xgboost==3.4.1 (from -r ml-service/requirements.txt (line 64))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3340135Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3420090Z Collecting mutmut==3.10.0 (from -r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.3428056Z   Using cached mutmut-3.10.0-py3-none-any.whl.metadata (27 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.4022856Z Collecting mypy==2.4.1 (from -r ml-service/requirements-dev.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.4033999Z   Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.4182106Z Collecting pandas-stubs==3.1.2.261202 (from -r ml-service/requirements-dev.txt (line 3))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.4190425Z   Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl.metadata (10 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.6810858Z Collecting ruff==0.17.7 (from -r ml-service/requirements-dev.txt (line 4))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.6822342Z   Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.7062949Z Collecting types-requests==2.33.0.20261030 (from -r ml-service/requirements-dev.txt (line 5))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.7072532Z   Using cached types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.7323420Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip_api==0.0.35->-r ml-service/requirements.txt (line 36)) (26.3)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.7686926Z Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r ml-service/requirements.txt (line 64))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.7696459Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8366522Z Collecting libcst>=1.9.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8377673Z   Using cached libcst-1.9.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (15 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8667872Z Collecting setproctitle>=1.3.7 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8679606Z   Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8870175Z Collecting textual>=1.0.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8880017Z   Using cached textual-8.2.8-py3-none-any.whl.metadata (9.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8967241Z Collecting mypy_extensions>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.8982335Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.9061460Z Collecting pathspec>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.9071083Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.9974752Z Collecting librt>=0.16.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:18.9992131Z   Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0506137Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0516938Z   Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0777886Z Collecting pyyaml>=5.2 (from libcst>=1.9.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0787676Z   Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0898783Z Collecting mdit-py-plugins (from textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.0907247Z   Using cached mdit_py_plugins-0.7.0-py3-none-any.whl.metadata (2.9 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1017385Z Collecting linkify-it-py<3,>=1 (from markdown-it-py[linkify]>=2.1.0->textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1029802Z   Using cached linkify_it_py-2.2.1-py3-none-any.whl.metadata (8.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1145418Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1153577Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1161029Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1168558Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1175853Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1183268Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1191466Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1199104Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1206603Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1213876Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1220492Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1227639Z Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1235275Z Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1243656Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1250427Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1257291Z Using cached py_serializable-2.2.0-py3-none-any.whl (23 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1263974Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1270458Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1277140Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1283873Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1290639Z Using cached fastapi-0.167.0-py3-none-any.whl (161 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1297538Z Using cached filelock-4.5.0-py3-none-any.whl (249 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1304780Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1311391Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1318176Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1325292Z Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1336120Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1342880Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1349325Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1356983Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1363983Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1370369Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1378606Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1430041Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1437937Z Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1445161Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1452493Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1493543Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1500331Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1507546Z Using cached pip_audit-2.10.1-py3-none-any.whl (62 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1514598Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1521344Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1528211Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1536444Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1543801Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1555447Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1564881Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1571174Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1578661Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1585418Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1592664Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1599500Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1606495Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1613803Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1622087Z Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1656126Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1764194Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1773048Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1783645Z Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1791072Z Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1798784Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1805360Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1812697Z Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1819716Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1970109Z Using cached mutmut-3.10.0-py3-none-any.whl (99 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1978999Z Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2024607Z Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl (182 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2033026Z Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2066202Z Using cached types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2073513Z Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2084134Z Using cached libcst-1.9.0-cp312-cp312-manylinux_2_28_x86_64.whl (2.3 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2097337Z Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2105760Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2112201Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2118787Z Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2128346Z Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (32 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2134732Z Using cached textual-8.2.8-py3-none-any.whl (731 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2142788Z Using cached linkify_it_py-2.2.1-py3-none-any.whl (22 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2150307Z Using cached mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.2157141Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:19.9109920Z Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, setproctitle, ruff, pyyaml, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, pathspec, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, mypy_extensions, msgpack, mdurl, linkify-it-py, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, ast-serialize, annotated-types, annotated-doc, uvicorn, typing-inspection, types-requests, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, pandas-stubs, opentelemetry-api, openpyxl, markdown-it-py, librt, libcst, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, mypy, mdit-py-plugins, httpx, cyclonedx-python-lib, CacheControl, textual, pydantic-settings, fastapi, pip_audit, mutmut
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.0637783Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.0687314Z Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 ast-serialize-0.13.1 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 libcst-1.9.0 librt-0.17.0 license-expression-30.4.4 linkify-it-py-2.2.1 markdown-it-py-4.3.0 mdit-py-plugins-0.7.0 mdurl-0.1.2 msgpack-1.2.4 mutmut-3.10.0 mypy-2.4.1 mypy_extensions-1.2.0 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pandas-stubs-3.1.2.261202 pathspec-1.1.1 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.4 requests-2.34.2 rich-15.0.0 ruff-0.17.7 scikit-learn-1.10.0 scipy-1.18.1 setproctitle-1.3.8 sortedcontainers-2.4.0 starlette-1.10.0 textual-8.2.8 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 types-requests-2.33.0.20261030 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.0691886Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.0692046Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.0692288Z [notice] To update, run: pip install --upgrade pip
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4639210Z ##[group]Run mutmut run || true
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4639427Z ^[[36;1mmutmut run || true^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4639582Z ^[[36;1mpython - << 'EOF'^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4639740Z ^[[36;1mimport collections, subprocess, sys^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4640034Z ^[[36;1mres = subprocess.run(["mutmut", "results", "--all", "true"], capture_output=True, text=True, check=False)^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4640318Z ^[[36;1mcounts = collections.Counter()^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4640499Z ^[[36;1mfor line in res.stdout.splitlines():^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4640671Z ^[[36;1m    if ": " in line:^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4640848Z ^[[36;1m        counts[line.split(": ", 1)[1].strip()] += 1^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4641041Z ^[[36;1mkilled = counts.get("killed", 0)^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4641237Z ^[[36;1mtotal = sum(counts.values())^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4641427Z ^[[36;1mscore = (killed / total * 100.0) if total else 0.0^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4641962Z ^[[36;1mprint(f"ML mutmut summary: {dict(counts)} | killed={killed}/{total} ({score:.2f}%)")^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4642206Z ^[[36;1mif score < 80.0:^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4642341Z ^[[36;1m    sys.exit(1)^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4642475Z ^[[36;1mEOF^[[0m
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4672697Z shell: /usr/bin/bash -e {0}
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4672852Z env:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4673021Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4673280Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4673530Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4673753Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4673982Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4674377Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.4674577Z ##[endgroup]
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:36.9756075Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:38.8078198Z ⠋ Generating mutants
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:38.8078723Z     done in 1820ms (2 files mutated, 30 ignored, 0 unmodified)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:38.8079036Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:41.5698968Z ⠙ Running stats     
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:41.8211644Z ⠹ Running stats
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:42.8898678Z ⠸ Running stats
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:43.1574836Z ⠼ Running stats
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:43.3644066Z ⠴ Running stats
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:43.3644383Z     done
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:43.3644501Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:43.4655002Z ⠦ Running clean tests
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:44.4239769Z ⠧ Running clean tests
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:44.6608915Z ⠇ Running clean tests
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:44.8629380Z ⠏ Running clean tests
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:44.8629726Z     done
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:44.8629843Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.0960631Z ⠋ Running forced fail test
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.0960873Z     done
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.0961143Z Running mutation testing
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.0961248Z 
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.2030260Z ⠙ 0/724  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.3130221Z ⠹ 2/724  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.4587224Z ⠸ 8/724  🎉 7 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.5606328Z ⠼ 13/724  🎉 12 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.6671627Z ⠴ 17/724  🎉 16 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.7685431Z ⠦ 22/724  🎉 21 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.8753478Z ⠧ 26/724  🎉 25 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:45.9907411Z ⠇ 31/724  🎉 30 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.1397176Z ⠏ 36/724  🎉 33 🫥 0  ⏰ 0  🤔 0  🙁 3  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.2535975Z ⠋ 41/724  🎉 38 🫥 0  ⏰ 0  🤔 0  🙁 3  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.3673686Z ⠙ 47/724  🎉 42 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.4993969Z ⠹ 52/724  🎉 47 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.6083340Z ⠸ 57/724  🎉 52 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.7269380Z ⠼ 62/724  🎉 56 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.8333476Z ⠴ 67/724  🎉 61 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:46.9589225Z ⠦ 72/724  🎉 66 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.0613911Z ⠧ 77/724  🎉 71 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.1814106Z ⠇ 81/724  🎉 75 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.2834671Z ⠏ 86/724  🎉 78 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.3903534Z ⠋ 90/724  🎉 82 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.5000045Z ⠙ 95/724  🎉 87 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.6349054Z ⠹ 100/724  🎉 92 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.7453292Z ⠸ 105/724  🎉 92 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.8603606Z ⠼ 110/724  🎉 95 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:47.9684791Z ⠴ 115/724  🎉 99 🫥 0  ⏰ 0  🤔 0  🙁 16  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.0763481Z ⠦ 120/724  🎉 103 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.1975942Z ⠧ 124/724  🎉 106 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.3034016Z ⠇ 129/724  🎉 111 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.4043344Z ⠏ 133/724  🎉 112 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.5073463Z ⠋ 137/724  🎉 115 🫥 0  ⏰ 0  🤔 0  🙁 22  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.6073568Z ⠙ 142/724  🎉 119 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.7083920Z ⠹ 146/724  🎉 121 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.8155759Z ⠸ 150/724  🎉 125 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:48.9547287Z ⠼ 155/724  🎉 130 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.0713525Z ⠴ 160/724  🎉 134 🫥 0  ⏰ 0  🤔 0  🙁 26  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.1724079Z ⠦ 165/724  🎉 139 🫥 0  ⏰ 0  🤔 0  🙁 26  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.2911297Z ⠧ 167/724  🎉 141 🫥 0  ⏰ 0  🤔 0  🙁 26  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.3930827Z ⠇ 171/724  🎉 143 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.5003623Z ⠏ 175/724  🎉 147 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.6028773Z ⠋ 178/724  🎉 150 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.7401959Z ⠙ 181/724  🎉 153 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.8493767Z ⠹ 184/724  🎉 156 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:49.9500436Z ⠸ 188/724  🎉 159 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.0855281Z ⠼ 192/724  🎉 163 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.2207960Z ⠴ 194/724  🎉 165 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.3272138Z ⠦ 198/724  🎉 169 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.4393559Z ⠧ 201/724  🎉 171 🫥 0  ⏰ 0  🤔 0  🙁 30  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.6323429Z ⠇ 203/724  🎉 172 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.7466481Z ⠏ 208/724  🎉 177 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:50.8773631Z ⠋ 212/724  🎉 179 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.0983885Z ⠙ 214/724  🎉 180 🫥 0  ⏰ 0  🤔 0  🙁 34  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.2893754Z ⠹ 218/724  🎉 182 🫥 0  ⏰ 0  🤔 0  🙁 36  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.4934254Z ⠸ 222/724  🎉 184 🫥 0  ⏰ 0  🤔 0  🙁 38  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.6536038Z ⠼ 226/724  🎉 187 🫥 0  ⏰ 0  🤔 0  🙁 39  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.7513609Z ⠴ 230/724  🎉 188 🫥 0  ⏰ 0  🤔 0  🙁 42  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.8643414Z ⠦ 232/724  🎉 189 🫥 0  ⏰ 0  🤔 0  🙁 43  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:51.9714550Z ⠧ 235/724  🎉 191 🫥 0  ⏰ 0  🤔 0  🙁 44  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.1013595Z ⠇ 238/724  🎉 193 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.2093745Z ⠏ 242/724  🎉 197 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.3434491Z ⠋ 246/724  🎉 201 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.4833412Z ⠙ 250/724  🎉 205 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.6363588Z ⠹ 254/724  🎉 209 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.7605634Z ⠸ 257/724  🎉 212 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:52.8833598Z ⠼ 260/724  🎉 214 🫥 0  ⏰ 0  🤔 0  🙁 46  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.0092328Z ⠴ 264/724  🎉 217 🫥 0  ⏰ 0  🤔 0  🙁 47  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.1403638Z ⠦ 267/724  🎉 220 🫥 0  ⏰ 0  🤔 0  🙁 47  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.2504645Z ⠧ 271/724  🎉 223 🫥 0  ⏰ 0  🤔 0  🙁 48  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.3946195Z ⠇ 274/724  🎉 226 🫥 0  ⏰ 0  🤔 0  🙁 48  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.5333284Z ⠏ 278/724  🎉 230 🫥 0  ⏰ 0  🤔 0  🙁 48  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.6703350Z ⠋ 281/724  🎉 232 🫥 0  ⏰ 0  🤔 0  🙁 49  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.7967769Z ⠙ 283/724  🎉 232 🫥 0  ⏰ 0  🤔 0  🙁 51  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:53.9165554Z ⠹ 286/724  🎉 233 🫥 0  ⏰ 0  🤔 0  🙁 53  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.0643430Z ⠸ 290/724  🎉 237 🫥 0  ⏰ 0  🤔 0  🙁 53  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.2573271Z ⠼ 293/724  🎉 239 🫥 0  ⏰ 0  🤔 0  🙁 54  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.3963572Z ⠴ 297/724  🎉 243 🫥 0  ⏰ 0  🤔 0  🙁 54  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.5083206Z ⠦ 301/724  🎉 247 🫥 0  ⏰ 0  🤔 0  🙁 54  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.6217678Z ⠧ 304/724  🎉 250 🫥 0  ⏰ 0  🤔 0  🙁 54  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.7347257Z ⠇ 307/724  🎉 253 🫥 0  ⏰ 0  🤔 0  🙁 54  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.8713781Z ⠏ 311/724  🎉 256 🫥 0  ⏰ 0  🤔 0  🙁 55  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:54.9803526Z ⠋ 315/724  🎉 260 🫥 0  ⏰ 0  🤔 0  🙁 55  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.1013237Z ⠙ 318/724  🎉 262 🫥 0  ⏰ 0  🤔 0  🙁 56  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.2123179Z ⠹ 321/724  🎉 265 🫥 0  ⏰ 0  🤔 0  🙁 56  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.3217057Z ⠸ 324/724  🎉 267 🫥 0  ⏰ 0  🤔 0  🙁 57  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.4403226Z ⠼ 328/724  🎉 271 🫥 0  ⏰ 0  🤔 0  🙁 57  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.5516400Z ⠴ 331/724  🎉 274 🫥 0  ⏰ 0  🤔 0  🙁 57  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.6523835Z ⠦ 335/724  🎉 277 🫥 0  ⏰ 0  🤔 0  🙁 58  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.7715905Z ⠧ 339/724  🎉 281 🫥 0  ⏰ 0  🤔 0  🙁 58  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.8733461Z ⠇ 343/724  🎉 285 🫥 0  ⏰ 0  🤔 0  🙁 58  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:55.9754034Z ⠏ 346/724  🎉 288 🫥 0  ⏰ 0  🤔 0  🙁 58  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.0800343Z ⠋ 347/724  🎉 289 🫥 0  ⏰ 0  🤔 0  🙁 58  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.2353269Z ⠙ 351/724  🎉 291 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.3423740Z ⠹ 355/724  🎉 295 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.4713946Z ⠸ 359/724  🎉 299 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.5774052Z ⠼ 363/724  🎉 303 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.6866192Z ⠴ 367/724  🎉 307 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.8483977Z ⠦ 371/724  🎉 311 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:56.9503902Z ⠧ 375/724  🎉 315 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.0566096Z ⠇ 378/724  🎉 316 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.1715102Z ⠏ 382/724  🎉 320 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.2945378Z ⠋ 386/724  🎉 324 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.4383615Z ⠙ 390/724  🎉 328 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.5595314Z ⠹ 393/724  🎉 331 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.7033587Z ⠸ 397/724  🎉 334 🫥 0  ⏰ 0  🤔 0  🙁 63  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.8094091Z ⠼ 401/724  🎉 338 🫥 0  ⏰ 0  🤔 0  🙁 63  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:57.9477331Z ⠴ 404/724  🎉 340 🫥 0  ⏰ 0  🤔 0  🙁 64  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.0632575Z ⠦ 407/724  🎉 342 🫥 0  ⏰ 0  🤔 0  🙁 65  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.2036991Z ⠧ 410/724  🎉 345 🫥 0  ⏰ 0  🤔 0  🙁 65  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.3224754Z ⠇ 413/724  🎉 347 🫥 0  ⏰ 0  🤔 0  🙁 66  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.4293430Z ⠏ 416/724  🎉 350 🫥 0  ⏰ 0  🤔 0  🙁 66  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.5433861Z ⠋ 419/724  🎉 353 🫥 0  ⏰ 0  🤔 0  🙁 66  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.6520383Z ⠙ 423/724  🎉 356 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.7594134Z ⠹ 426/724  🎉 359 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:58.9061307Z ⠸ 429/724  🎉 362 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.0413861Z ⠼ 432/724  🎉 365 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.1445083Z ⠴ 436/724  🎉 369 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.2489947Z ⠦ 439/724  🎉 372 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.3893548Z ⠧ 441/724  🎉 374 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.4963374Z ⠇ 445/724  🎉 378 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.6343307Z ⠏ 448/724  🎉 380 🫥 0  ⏰ 0  🤔 0  🙁 68  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.7925171Z ⠋ 451/724  🎉 383 🫥 0  ⏰ 0  🤔 0  🙁 68  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:56:59.9343454Z ⠙ 455/724  🎉 386 🫥 0  ⏰ 0  🤔 0  🙁 69  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.1345741Z ⠹ 459/724  🎉 390 🫥 0  ⏰ 0  🤔 0  🙁 69  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.2659166Z ⠸ 462/724  🎉 391 🫥 0  ⏰ 0  🤔 0  🙁 71  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.4830877Z ⠼ 465/724  🎉 393 🫥 0  ⏰ 0  🤔 0  🙁 72  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.6183589Z ⠴ 469/724  🎉 395 🫥 0  ⏰ 0  🤔 0  🙁 74  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.7594792Z ⠦ 473/724  🎉 397 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:00.8943669Z ⠧ 477/724  🎉 401 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.0273436Z ⠇ 481/724  🎉 405 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.1653568Z ⠏ 485/724  🎉 409 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.3160178Z ⠋ 489/724  🎉 413 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.4477285Z ⠙ 493/724  🎉 417 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.5961596Z ⠹ 497/724  🎉 421 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.7118754Z ⠸ 501/724  🎉 425 🫥 0  ⏰ 0  🤔 0  🙁 76  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.8493764Z ⠼ 504/724  🎉 427 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:01.9543386Z ⠴ 508/724  🎉 431 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.0525575Z ⠦ 513/724  🎉 436 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.1641254Z ⠧ 517/724  🎉 440 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.2772975Z ⠇ 521/724  🎉 444 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.3734899Z ⠏ 526/724  🎉 449 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.4788337Z ⠋ 530/724  🎉 453 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.6223489Z ⠙ 534/724  🎉 457 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.7284372Z ⠹ 537/724  🎉 460 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:02.9233530Z ⠸ 539/724  🎉 462 🫥 0  ⏰ 0  🤔 0  🙁 77  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.0693500Z ⠼ 541/724  🎉 463 🫥 0  ⏰ 0  🤔 0  🙁 78  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.1713579Z ⠴ 543/724  🎉 464 🫥 0  ⏰ 0  🤔 0  🙁 79  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.3026936Z ⠦ 545/724  🎉 465 🫥 0  ⏰ 0  🤔 0  🙁 80  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.4943560Z ⠧ 547/724  🎉 466 🫥 0  ⏰ 0  🤔 0  🙁 81  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.6683467Z ⠇ 550/724  🎉 468 🫥 0  ⏰ 0  🤔 0  🙁 82  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.7729388Z ⠏ 552/724  🎉 469 🫥 0  ⏰ 0  🤔 0  🙁 83  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.8763842Z ⠋ 555/724  🎉 471 🫥 0  ⏰ 0  🤔 0  🙁 84  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:03.9913140Z ⠙ 559/724  🎉 474 🫥 0  ⏰ 0  🤔 0  🙁 85  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.1344178Z ⠹ 563/724  🎉 478 🫥 0  ⏰ 0  🤔 0  🙁 85  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.2415080Z ⠸ 567/724  🎉 482 🫥 0  ⏰ 0  🤔 0  🙁 85  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.3702683Z ⠼ 571/724  🎉 485 🫥 0  ⏰ 0  🤔 0  🙁 86  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.4726214Z ⠴ 575/724  🎉 489 🫥 0  ⏰ 0  🤔 0  🙁 86  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.7623900Z ⠦ 576/724  🎉 490 🫥 0  ⏰ 0  🤔 0  🙁 86  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.8673656Z ⠧ 577/724  🎉 490 🫥 0  ⏰ 0  🤔 0  🙁 87  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:04.9963464Z ⠇ 579/724  🎉 490 🫥 0  ⏰ 0  🤔 0  🙁 89  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.1213283Z ⠏ 580/724  🎉 490 🫥 0  ⏰ 0  🤔 0  🙁 90  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.2443509Z ⠋ 581/724  🎉 491 🫥 0  ⏰ 0  🤔 0  🙁 90  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.3883571Z ⠙ 582/724  🎉 492 🫥 0  ⏰ 0  🤔 0  🙁 90  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.5193285Z ⠹ 585/724  🎉 493 🫥 0  ⏰ 0  🤔 0  🙁 92  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.6373231Z ⠸ 589/724  🎉 496 🫥 0  ⏰ 0  🤔 0  🙁 93  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.8039146Z ⠼ 592/724  🎉 499 🫥 0  ⏰ 0  🤔 0  🙁 93  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:05.9663417Z ⠴ 593/724  🎉 500 🫥 0  ⏰ 0  🤔 0  🙁 93  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.0673351Z ⠦ 594/724  🎉 501 🫥 0  ⏰ 0  🤔 0  🙁 93  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.1903529Z ⠧ 595/724  🎉 501 🫥 0  ⏰ 0  🤔 0  🙁 94  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.3002602Z ⠇ 599/724  🎉 503 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.4353991Z ⠏ 602/724  🎉 506 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.5713404Z ⠋ 605/724  🎉 509 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.6696839Z ⠙ 609/724  🎉 513 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.8124363Z ⠹ 612/724  🎉 516 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:06.9421380Z ⠸ 614/724  🎉 518 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.0757718Z ⠼ 617/724  🎉 521 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.1773527Z ⠴ 619/724  🎉 523 🫥 0  ⏰ 0  🤔 0  🙁 96  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.3143395Z ⠦ 621/724  🎉 524 🫥 0  ⏰ 0  🤔 0  🙁 97  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.4163671Z ⠧ 624/724  🎉 527 🫥 0  ⏰ 0  🤔 0  🙁 97  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.5263361Z ⠇ 627/724  🎉 529 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.6653315Z ⠏ 630/724  🎉 532 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.8054110Z ⠋ 634/724  🎉 536 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:07.9575123Z ⠙ 638/724  🎉 540 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.1024002Z ⠹ 642/724  🎉 544 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.2454785Z ⠸ 645/724  🎉 547 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.3774360Z ⠼ 647/724  🎉 549 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.5123914Z ⠴ 649/724  🎉 551 🫥 0  ⏰ 0  🤔 0  🙁 98  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.6944604Z ⠦ 652/724  🎉 553 🫥 0  ⏰ 0  🤔 0  🙁 99  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.8442840Z ⠧ 656/724  🎉 556 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:08.9713412Z ⠇ 660/724  🎉 560 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.0969085Z ⠏ 664/724  🎉 564 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.2043479Z ⠋ 668/724  🎉 568 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.3048664Z ⠙ 671/724  🎉 571 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.4415286Z ⠹ 673/724  🎉 573 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.5451497Z ⠸ 677/724  🎉 577 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.6573281Z ⠼ 680/724  🎉 580 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.8292382Z ⠴ 683/724  🎉 583 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:09.9683563Z ⠦ 685/724  🎉 585 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.1073452Z ⠧ 687/724  🎉 587 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.2379786Z ⠇ 689/724  🎉 589 🫥 0  ⏰ 0  🤔 0  🙁 100  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.3743642Z ⠏ 693/724  🎉 591 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.5223584Z ⠋ 697/724  🎉 595 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.6490019Z ⠙ 700/724  🎉 598 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.7973977Z ⠹ 702/724  🎉 600 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:10.9233413Z ⠸ 704/724  🎉 602 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:11.0713530Z ⠼ 706/724  🎉 604 🫥 0  ⏰ 0  🤔 0  🙁 102  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:11.1983628Z ⠴ 710/724  🎉 606 🫥 0  ⏰ 0  🤔 0  🙁 104  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:11.3007022Z ⠦ 714/724  🎉 610 🫥 0  ⏰ 0  🤔 0  🙁 104  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:11.4393611Z ⠧ 716/724  🎉 612 🫥 0  ⏰ 0  🤔 0  🙁 104  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7283546Z ⠇ 717/724  🎉 613 🫥 0  ⏰ 0  🤔 0  🙁 104  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2887766Z ⠏ 718/724  🎉 613 🫥 0  ⏰ 0  🤔 0  🙁 105  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2888245Z ⠋ 724/724  🎉 614 🫥 0  ⏰ 0  🤔 0  🙁 110  🔇 0  🧙 0
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2888450Z 26.62 mutations/second
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.2311569Z ML mutmut summary: {'survived': 110, 'killed': 614} | killed=614/724 (84.81%)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.2430669Z Post job cleanup.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.3353881Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf, not saving cache.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.3354742Z (node:3002) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.3355169Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.3477783Z Post job cleanup.
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4085293Z [command]/usr/bin/git version
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4124308Z git version 2.56.1
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4155575Z Temporarily overriding HOME='/home/runner/work/_temp/69ccc9ba-ed23-462e-b2bc-9431030d3003' before making global git config changes
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4156327Z Adding repository directory to the temporary git global config as a safe directory
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4160315Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4205537Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4245041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4544465Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4576756Z http.https://github.com/.extraheader
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4587089Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4623697Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4919394Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.4951938Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.5343618Z Cleaning up orphan processes
+ml-mutation	UNKNOWN STEP	2026-12-14T14:57:13.5651009Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

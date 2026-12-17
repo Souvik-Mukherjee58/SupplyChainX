@@ -1,0 +1,447 @@
+backend-mutation	UNKNOWN STEP	﻿2026-12-14T14:56:09.6498789Z Current runner version: '2.338.2'
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6537807Z ##[group]Runner Image Provisioner
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6539187Z Hosted Compute Agent
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6540186Z Version: 20261111.635
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6541464Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6542750Z Build Date: 2026-11-11T01:49:01Z
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6544130Z Worker ID: {2bb4f908-57f0-4988-8e4f-b1763ea81aed}
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6545382Z Region: eastus
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6546461Z Cloud: Azure
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6547630Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6550108Z ##[group]Operating System
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6551344Z Ubuntu
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6552272Z 26.04.1
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6553257Z LTS
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6554233Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6555357Z ##[group]Runner Image
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6556502Z Image: ubuntu-26.04
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6557767Z Version: 20261129.15.1
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6560639Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6563576Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6565485Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6567877Z ##[group]GITHUB_TOKEN Permissions
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6570921Z Contents: read
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6572193Z Metadata: read
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6573252Z Packages: read
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6574370Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6577816Z Secret source: Actions
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6579550Z Cache mode: write
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.6581069Z Prepare workflow directory
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7085984Z Prepare all required actions
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7159718Z Getting action download info
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.9628588Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1600896Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.2592256Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4585716Z Complete job name: backend-mutation
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5471079Z ##[group]Run actions/checkout@v4
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5471985Z with:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5472486Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5476588Z   token: ***
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5477198Z   ssh-strict: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5477639Z   ssh-user: git
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5478090Z   persist-credentials: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5478575Z   clean: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5479022Z   sparse-checkout-cone-mode: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5479545Z   fetch-depth: 1
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5479986Z   fetch-tags: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5480434Z   show-progress: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5480881Z   lfs: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5481286Z   submodules: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5481728Z   set-safe-directory: true
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5482231Z   allow-unsafe-pr-checkout: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5483013Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8129376Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8132793Z ##[group]Getting Git version info
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8133694Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8135228Z [command]/usr/bin/git version
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8136015Z git version 2.56.1
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8141532Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8157486Z Temporarily overriding HOME='/home/runner/work/_temp/3fda74ca-50a4-4b04-9d9a-6242c0984680' before making global git config changes
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8162681Z Adding repository directory to the temporary git global config as a safe directory
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8164629Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8237614Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8241311Z ##[group]Initializing the repository
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8245601Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8357517Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8359356Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8361121Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8362414Z hint: call:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8363598Z hint:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8364696Z hint: 	git config --global init.defaultBranch <name>
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8365787Z hint:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8367080Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8368788Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8370115Z hint:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8370937Z hint: 	git branch -m <name>
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8372007Z hint:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8373299Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8375459Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8386115Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8440377Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8441586Z ##[group]Disabling automatic garbage collection
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8444012Z [command]/usr/bin/git config --local gc.auto 0
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8492975Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8494611Z ##[group]Setting up auth
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8496048Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8552850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9054096Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9097347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9377654Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9413529Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9690685Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9738012Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9740082Z ##[group]Fetching the repository
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9749421Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4908751Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4911144Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4916997Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4919499Z ##[group]Determining the checkout info
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4922053Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4924313Z [command]/usr/bin/git sparse-checkout disable
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.4980476Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5012382Z ##[group]Checking out the ref
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5017518Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5477266Z Switched to a new branch 'main'
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5482692Z branch 'main' set up to track 'origin/main'.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5493678Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5542233Z [command]/usr/bin/git log -1 --format=%H
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5567518Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5968905Z ##[group]Run actions/setup-node@v4
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5970096Z with:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5970910Z   node-version: 22
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5971793Z   cache: npm
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5972913Z   always-auth: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5973854Z   check-latest: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5984971Z   token: ***
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5985814Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.7496019Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.7502142Z (node:2378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.7507403Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.7511364Z ##[group]Environment details
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.1710712Z node: v22.23.5
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.1711936Z npm: 10.9.9
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.1712295Z yarn: 1.22.22
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.1713286Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.1732498Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2838668Z /home/runner/.npm
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.3804117Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.3915561Z (node:2378) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8827973Z Received 59123506 of 59123506 (100.0%), 127.9 MBs/sec
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8828895Z Cache Size: ~56 MB (59123506 B)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8857960Z [command]/usr/bin/tar -xf /home/runner/work/_temp/986f9025-17c5-48d4-beee-3fb07fdd5386/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0189353Z Cache restored successfully
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0218164Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0498793Z ##[group]Run npm --prefix backend ci
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0499204Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0544371Z shell: /usr/bin/bash -e {0}
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:13.0544691Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:15.8232035Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:16.9100846Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7217808Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7219078Z added 538 packages, and audited 539 packages in 10s
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7219847Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7220269Z 86 packages are looking for funding
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7220921Z   run `npm fund` for details
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7264620Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7265294Z 5 moderate severity vulnerabilities
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7266300Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7267424Z To address issues that do not require attention, run:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7268570Z   npm audit fix
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7269179Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7269874Z Some issues need review, and may require choosing
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7270917Z a different dependency.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7271515Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.7272069Z Run `npm audit` for details.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0157096Z ##[group]Run actions/cache@v4
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0157595Z with:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0158053Z   path: backend/reports/mutation/stryker-incremental.json
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0158971Z   key: stryker-backend-2d2ef6636645036c24011625e214b0393b1c0922bfe7517ed4725ec767be7644
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0159805Z   restore-keys: stryker-backend-
+backend-mutation	UNKNOWN STEP	
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0160265Z   enableCrossOsArchive: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0160697Z   fail-on-cache-miss: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0161098Z   lookup-only: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0161451Z   save-always: false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.0161798Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.1345309Z (node:2509) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.1347060Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.2339827Z Cache hit for: stryker-backend-2d2ef6636645036c24011625e214b0393b1c0922bfe7517ed4725ec767be7644
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.2417425Z (node:2509) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3080131Z Received 22467 of 22467 (100.0%), 0.9 MBs/sec
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3080912Z Cache Size: ~0 MB (22467 B)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3110572Z [command]/usr/bin/tar -xf /home/runner/work/_temp/9b05696b-7294-425b-8b66-0552f276721c/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3173689Z Cache restored successfully
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3335192Z Cache restored from key: stryker-backend-2d2ef6636645036c24011625e214b0393b1c0922bfe7517ed4725ec767be7644
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3429318Z ##[group]Run npm --prefix backend run test:mutation
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3429777Z ^[[36;1mnpm --prefix backend run test:mutation^[[0m
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3464476Z shell: /usr/bin/bash -e {0}
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.3464765Z ##[endgroup]
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.4473832Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.4474379Z > supplychainx-backend@1.0.0 test:mutation
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.4475153Z > stryker run stryker.config.mjs
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:23.4475529Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:24.6045075Z ^[[32m14:56:24 (2540) INFO ProjectReader^[[39m Found 4 of 208 file(s) to be mutated using incremental report with 236 mutant(s), and 17 test(s).
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:24.8469385Z ^[[32m14:56:24 (2540) INFO Instrumenter^[[39m Instrumented 4 source file(s) with 236 mutant(s)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:25.0968013Z ^[[32m14:56:25 (2540) INFO ConcurrencyTokenProvider^[[39m Creating 2 test runner process(es).
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:25.5545468Z ^[[32m14:56:25 (2540) INFO BroadcastReporter^[[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:26.0794970Z ^[[32m14:56:26 (2540) INFO DryRunExecutor^[[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8619298Z ^[[32m14:56:27 (2540) INFO DryRunExecutor^[[39m Initial test run succeeded. Ran 17 tests in 1 second (net 128.95528799999965 ms, overhead 1642.0447120000003 ms).
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8740570Z ^[[32m14:56:27 (2540) INFO IncrementalDiffer^[[39m Incremental report:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8741805Z 	Mutants:	0 files changed (+0 -0)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8742449Z 	Tests:		0 files changed (+0 -0)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8743055Z 	Result:		236 of 236 mutant result(s) are reused.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8846431Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8848888Z All tests
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8851019Z   domain-services.test.js
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8853824Z     ✓ Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels) [line 51] (killed 24)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8856329Z     ✓ Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors [line 72] (killed 51)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8858904Z     ✓ Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly [line 160] (killed 61)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8861168Z     ✓ Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath [line 267] (killed 35)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8863568Z     ✘ Domain unit tests for mutation strength > ranks active suppliers deterministically and computes reorder suggestion math [line 442] (covered 0)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8864798Z   inventory-valuation.test.js
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8866021Z     ~ Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift [line 8] (covered 25)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8867938Z     ~ Inventory Weighted Average Cost (integer paise math) > returns 0 avg cost when quantity is 0 [line 24] (covered 5)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8869483Z   procurement-statemachine.test.js
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8870705Z     ~ Procurement State Machines (1.7) > validates every allowed and forbidden Requisition transition [line 12] (covered 4)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8872511Z     ~ Procurement State Machines (1.7) > validates every allowed and forbidden PurchaseOrder transition [line 29] (covered 4)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8873657Z   property-invariants.test.js
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8875600Z     ✓ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > maintains safe integer exactness and commutativity for line totals [line 23] (killed 1)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8878392Z     ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > rejects negative or fractional money amounts cleanly [line 43] (covered 12)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8881731Z     ✓ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches [line 59] (killed 1)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8884804Z     ✓ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue [line 84] (killed 2)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8890925Z     ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly [line 111] (killed 13)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8893634Z     ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages [line 125] (killed 6)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8896224Z     ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > satisfies page pagination upper-bound capacity [line 160] (killed 3)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8899327Z     ✓ Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams [line 177] (killed 18)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8900799Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8901146Z [Survived] ConditionalExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8901819Z src/modules/inventory/movementMath.js:60:5
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8902556Z -       sourceBalance.avgCostPaise > 0
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8903139Z +       false
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8903521Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8904532Z     Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8906693Z     Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8908143Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8908153Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8908371Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8908953Z src/modules/inventory/movementMath.js:89:29
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8909899Z -       throw new AppError(404, 'NOT_FOUND', 'Destination warehouse not found');
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8910990Z +       throw new AppError(404, "", 'Destination warehouse not found');
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8911689Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8912687Z     Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8913548Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8913559Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8913802Z [Survived] EqualityOperator
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8914478Z src/modules/inventory/movementMath.js:113:7
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8915162Z -     if (data.quantityDelta > 0) {
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8915795Z +     if (data.quantityDelta >= 0) {
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8916319Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8917540Z     Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8919646Z     Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8920903Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8921164Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8921399Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8922017Z src/modules/inventory/movementMath.js:119:74
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8923074Z -     const res = applyOutbound(sourceBalance, Math.abs(data.quantityDelta), 'adjustment');
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8924375Z +     const res = applyOutbound(sourceBalance, Math.abs(data.quantityDelta), "");
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8925150Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8926133Z     Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8928471Z     Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8929768Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8929777Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8930012Z [Survived] ArrayDeclaration
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8930842Z src/modules/procurement/schema.js:41:50
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8931788Z -     return (REQUISITION_TRANSITIONS[fromStatus] || []).includes(toStatus);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8933105Z +     return (REQUISITION_TRANSITIONS[fromStatus] || ["Stryker was here"]).includes(toStatus);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8933962Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8934903Z     Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8935743Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8935755Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8936004Z [Survived] ArrayDeclaration
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8936629Z src/modules/procurement/schema.js:50:41
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8937716Z -     return (PO_TRANSITIONS[fromStatus] || []).includes(toStatus);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8938850Z +     return (PO_TRANSITIONS[fromStatus] || ["Stryker was here"]).includes(toStatus);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8939607Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8940568Z     Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8941480Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8941492Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8941725Z [Survived] MethodExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8942376Z src/modules/procurement/schema.js:72:10
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8943216Z -     notes: z.string().trim().max(400).optional().default(''),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8944082Z +     notes: z.string().max(400).optional().default(''),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8944745Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8945127Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8945339Z [Survived] MethodExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8945914Z src/modules/procurement/schema.js:90:12
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8946552Z -     version: z.number().int().min(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8947415Z +     version: z.number().int().max(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8948049Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8948349Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8948573Z [Survived] MethodExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8949150Z src/modules/procurement/schema.js:95:12
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8949749Z -     version: z.number().int().min(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8950367Z +     version: z.number().int().max(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8950954Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8951278Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8951482Z [Survived] MethodExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8952041Z src/modules/procurement/schema.js:101:12
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8952662Z -     version: z.number().int().min(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8953253Z +     version: z.number().int().max(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8953835Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8954130Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8954335Z [Survived] MethodExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8954914Z src/modules/procurement/schema.js:104:10
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8955458Z -     items: z
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8955830Z -       .array(
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8956213Z -         z.object({
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8956931Z -           productId: objectIdSchema,
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8957721Z -           quantityReceived: z.number().int().positive(),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8958357Z -         })
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8958696Z -       )
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8959040Z -       .min(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8959478Z +     items: z.array(z.object({
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8960246Z +     productId: objectIdSchema,
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8960864Z +     quantityReceived: z.number().int().positive()
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8961389Z +   })).max(1),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8961868Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8962270Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8962472Z [Survived] ObjectLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8963025Z src/modules/procurement/schema.js:106:16
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8963541Z -         z.object({
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8964029Z -           productId: objectIdSchema,
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8964708Z -           quantityReceived: z.number().int().positive(),
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8965256Z -         })
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8965616Z +         z.object({})
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8966082Z Ran all tests for this mutant.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8966415Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8966642Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8967352Z src/utils/money.js:15:27
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8968641Z -       throw new DomainError('INVALID_MONEY_AMOUNT', `${label} must be a non-negative integer`, 400);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8969960Z +       throw new DomainError("", `${label} must be a non-negative integer`, 400);
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8970665Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8971638Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8973455Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > rejects negative or fractional money amounts cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8974458Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8974469Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8974665Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8975123Z src/utils/money.js:39:64
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8975993Z -     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8977339Z +     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, ""))
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8978012Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8978992Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8980994Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8982864Z     Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8983624Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8983633Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8983833Z [Survived] EqualityOperator
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8984312Z src/utils/money.js:52:7
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8984903Z -     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8985629Z +     if (qtyToIssue < 0 || currentQty <= 0) return 0;
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8986147Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8987281Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8989219Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8991023Z     Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8991782Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8991790Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8991982Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8992440Z src/utils/money.js:53:64
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8993303Z -     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, 'totalValuePaise'))
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8994421Z +     return Money.fromMinor(assertNonNegativeInt(totalValuePaise, ""))
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8995080Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8996048Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.8998170Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9000209Z     Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9000975Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9000984Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9001176Z [Survived] StringLiteral
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9001654Z src/utils/pagination.js:49:55
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9002533Z -     return Buffer.from(JSON.stringify({ id, sortKey }), 'utf8').toString('base64url');
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9003753Z +     return Buffer.from(JSON.stringify({ id, sortKey }), "").toString('base64url');
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9004579Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9005689Z     Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9007665Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9009909Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9011061Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9011070Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9011336Z [Survived] ConditionalExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9011878Z src/utils/pagination.js:61:7
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9012359Z -         !parsed ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9012874Z -         typeof parsed !== 'object' ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9013379Z +         false ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9013746Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9014771Z     Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9016542Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9018765Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9019965Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9019978Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9020238Z [Survived] LogicalOperator
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9020862Z src/utils/pagination.js:61:7
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9021384Z -         !parsed ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9021942Z -         typeof parsed !== 'object' ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9022670Z +         !parsed && typeof parsed !== 'object' ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9023250Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9024358Z     Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9026192Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9028562Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9029706Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9029727Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9030041Z [Survived] ConditionalExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9030610Z src/utils/pagination.js:62:7
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9031191Z -         typeof parsed !== 'object' ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9031713Z +         false ||
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9032092Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9033144Z     Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9034875Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9037036Z     Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9038063Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9038071Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9038326Z [Survived] ConditionalExpression
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9038814Z src/utils/pagination.js:71:9
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9039362Z -       if (err instanceof AppError) throw err;
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9039905Z +       if (false) throw err;
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9040309Z Tests ran:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9041501Z     Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9042338Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9042347Z 
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9042603Z Ran 1.90 tests per mutant on average.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9043483Z -------------------|------------------|----------|-----------|------------|----------|----------|
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9068128Z                    | % Mutation score |          |           |            |          |          |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9069246Z File               |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9070119Z -------------------|--------|---------|----------|-----------|------------|----------|----------|
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9070747Z All files          |  91.10 |   91.10 |      215 |         0 |         21 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9071497Z  modules           |  90.48 |   90.48 |      114 |         0 |         12 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9072063Z   inventory        |  92.98 |   92.98 |       53 |         0 |          4 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9072614Z    movementMath.js |  92.98 |   92.98 |       53 |         0 |          4 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9073147Z   procurement      |  88.41 |   88.41 |       61 |         0 |          8 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9073663Z    schema.js       |  88.41 |   88.41 |       61 |         0 |          8 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9074170Z  utils             |  91.82 |   91.82 |      101 |         0 |          9 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9074692Z   money.js         |  87.50 |   87.50 |       28 |         0 |          4 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9075211Z   pagination.js    |  93.59 |   93.59 |       73 |         0 |          5 |        0 |        0 |
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9075807Z -------------------|--------|---------|----------|-----------|------------|----------|----------|
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9112519Z ^[[32m14:56:27 (2540) INFO JsonReporter^[[39m Your report can be found at: file:///home/runner/work/SupplyChainX/SupplyChainX/backend/reports/mutation/mutation.json
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9115016Z ^[[32m14:56:27 (2540) INFO MutationTestReportHelper^[[39m Final mutation score of 91.10 is greater than or equal to break threshold 85
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:27.9116943Z ^[[32m14:56:27 (2540) INFO MutationTestExecutor^[[39m Done in 3 seconds.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.1588390Z Post job cleanup.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.2750765Z Cache hit occurred on the primary key stryker-backend-2d2ef6636645036c24011625e214b0393b1c0922bfe7517ed4725ec767be7644, not saving cache.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.2752903Z (node:2639) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.2754480Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.2870267Z Post job cleanup.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.4110958Z (node:2647) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.4111829Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.4116302Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.4255969Z Post job cleanup.
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5151766Z [command]/usr/bin/git version
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5196014Z git version 2.56.1
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5234920Z Temporarily overriding HOME='/home/runner/work/_temp/efc6c184-3297-4618-af60-004b20e5da93' before making global git config changes
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5236502Z Adding repository directory to the temporary git global config as a safe directory
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5240563Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5284009Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5323101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5647155Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5680801Z http.https://github.com/.extraheader
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5698883Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.5732192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.6189265Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.6235449Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.6685290Z Cleaning up orphan processes
+backend-mutation	UNKNOWN STEP	2026-12-14T14:56:28.7125693Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

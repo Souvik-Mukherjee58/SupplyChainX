@@ -1,0 +1,25 @@
+﻿# 500 ms delay injected before dlqQueue.add in recordDeadLetter. OLD test (HEAD):
+
+ ❯ tests/integration-redis/bullmq.kill.test.js (3 tests | 2 failed) 15965ms
+     × retries with backoff and sends exhausted jobs to BullMQ DLQ and DeadLetterRecord 373ms
+     × kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart 15067ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration-redis/bullmq.kill.test.js > Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & 
+rate-limiter-flexible) > retries with backoff and sends exhausted jobs to BullMQ DLQ and DeadLetterRecord
+ FAIL  tests/integration-redis/bullmq.kill.test.js > Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & 
+rate-limiter-flexible) > kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on 
+restart
+
+
+# Same delay. NEW test:
+
+      Tests  3 passed (3)
+
+
+# Delay removed. NEW test:
+
+      Tests  3 passed (3)
+
+

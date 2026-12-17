@@ -1,0 +1,269 @@
+backend-tests	UNKNOWN STEP	﻿2026-12-14T14:55:16.4420765Z Current runner version: '2.338.2'
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4449833Z ##[group]Runner Image Provisioner
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4450750Z Hosted Compute Agent
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4451405Z Version: 20261111.635
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4452115Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4452858Z Build Date: 2026-11-11T01:49:01Z
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4453550Z Worker ID: {b8fcb012-7e5f-4f77-a7fb-75025fbcafbd}
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4454398Z Region: westus3
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4454943Z Cloud: Azure
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4455519Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4457358Z ##[group]Operating System
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4458048Z Ubuntu
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4458688Z 26.04.1
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4459256Z LTS
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4459809Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4460397Z ##[group]Runner Image
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4461194Z Image: ubuntu-26.04
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4461984Z Version: 20261129.15.1
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4463215Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4464833Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4466108Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4467491Z ##[group]GITHUB_TOKEN Permissions
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4469674Z Contents: read
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4470403Z Metadata: read
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4470986Z Packages: read
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4471911Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4474133Z Secret source: Actions
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4475176Z Cache mode: write
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4476058Z Prepare workflow directory
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4876492Z Prepare all required actions
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.4924535Z Getting action download info
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.8590889Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:16.9514633Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.1222996Z Complete job name: backend-tests
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2124041Z ##[group]Run actions/checkout@v4
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2125095Z with:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2125654Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2129897Z   token: ***
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2130408Z   ssh-strict: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2130918Z   ssh-user: git
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2131433Z   persist-credentials: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2131993Z   clean: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2132508Z   sparse-checkout-cone-mode: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2133096Z   fetch-depth: 1
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2133583Z   fetch-tags: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2134105Z   show-progress: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2134632Z   lfs: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2135106Z   submodules: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2135621Z   set-safe-directory: true
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2136346Z   allow-unsafe-pr-checkout: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.2137255Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4961219Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4964654Z ##[group]Getting Git version info
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4966501Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4968717Z [command]/usr/bin/git version
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4983048Z git version 2.56.1
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5012401Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5031801Z Temporarily overriding HOME='/home/runner/work/_temp/85405f8d-bb79-46f2-8e92-351348ce9178' before making global git config changes
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5035730Z Adding repository directory to the temporary git global config as a safe directory
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5049312Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5133161Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5137841Z ##[group]Initializing the repository
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5146608Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5301009Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5303997Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5306564Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5308514Z hint: call:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5309711Z hint:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5311325Z hint: 	git config --global init.defaultBranch <name>
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5313028Z hint:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5314553Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5316996Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5318844Z hint:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5320111Z hint: 	git branch -m <name>
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5321533Z hint:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5323208Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5326017Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5332293Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5413896Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5416581Z ##[group]Disabling automatic garbage collection
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5418614Z [command]/usr/bin/git config --local gc.auto 0
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5498511Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5499938Z ##[group]Setting up auth
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5501221Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.5518662Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6044669Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6080041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6358002Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6397003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6674316Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6716143Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6717083Z ##[group]Fetching the repository
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:17.6727769Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5436499Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5438955Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5442811Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5444294Z ##[group]Determining the checkout info
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5446061Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5452726Z [command]/usr/bin/git sparse-checkout disable
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5506213Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5536923Z ##[group]Checking out the ref
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5540842Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.5995450Z Switched to a new branch 'main'
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6000353Z branch 'main' set up to track 'origin/main'.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6010284Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6057415Z [command]/usr/bin/git log -1 --format=%H
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6082601Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6484953Z ##[group]Run actions/setup-node@v4
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6486339Z with:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6487231Z   node-version: 22
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6488187Z   cache: npm
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6489091Z   always-auth: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6490085Z   check-latest: false
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6500060Z   token: ***
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6500965Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.7975711Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.7981156Z (node:2461) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.7984618Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:18.7987392Z ##[group]Environment details
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2359697Z node: v22.23.5
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2361474Z npm: 10.9.9
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2362941Z yarn: 1.22.22
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2365629Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2382130Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.3509863Z /home/runner/.npm
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.5919706Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:19.6059621Z (node:2461) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.8077371Z Received 50734898 of 59123506 (85.8%), 48.3 MBs/sec
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.8310598Z Received 59123506 of 59123506 (100.0%), 55.1 MBs/sec
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.8312489Z Cache Size: ~56 MB (59123506 B)
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.8379605Z [command]/usr/bin/tar -xf /home/runner/work/_temp/52ef258d-06e7-45fe-856f-a5487c8b60fa/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.9632349Z Cache restored successfully
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.9666482Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.9962699Z ##[group]Run npm --prefix backend ci
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:20.9963134Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:21.0009499Z shell: /usr/bin/bash -e {0}
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:21.0009812Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:23.7347443Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:24.8549025Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.4971310Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.4972210Z added 538 packages, and audited 539 packages in 9s
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.4972782Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.4973102Z 86 packages are looking for funding
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.4973704Z   run `npm fund` for details
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5015028Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5015728Z 5 moderate severity vulnerabilities
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5016965Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5017688Z To address issues that do not require attention, run:
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5018832Z   npm audit fix
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5019367Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5020029Z Some issues need review, and may require choosing
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5021285Z a different dependency.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5021819Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5022268Z Run `npm audit` for details.
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5683532Z ##[group]Run npm --prefix backend run test:coverage
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5684012Z ^[[36;1mnpm --prefix backend run test:coverage^[[0m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5716807Z shell: /usr/bin/bash -e {0}
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.5717089Z ##[endgroup]
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.6723371Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.6724099Z > supplychainx-backend@1.0.0 test:coverage
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.6724753Z > vitest run --coverage
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:30.6724993Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:31.0858923Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:31.0864239Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:31.0865603Z       ^[[2mCoverage enabled with ^[[22m^[[33mv8^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:31.0866259Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.6715029Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 11711^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.6716918Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.6719010Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 9680^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.6721309Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 551^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.6723434Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 875^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8312854Z  ^[[32m✓^[[39m tests/unit/domain-services.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 128^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:46.0537534Z  ^[[32m✓^[[39m tests/integration/procurement.test.js ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 1181^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5203360Z  ^[[32m✓^[[39m tests/integration/analytics-and-hardening.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 423^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:46.9175757Z  ^[[32m✓^[[39m tests/integration/dlq-and-workflows.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 350^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:47.2804379Z  ^[[32m✓^[[39m tests/integration/service-coverage.f6.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 324^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:48.0438174Z  ^[[32m✓^[[39m tests/integration/workflowA-notifications-socket.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 671^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:48.0439695Z    ^[[32m✓^[[39m Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2.2 & 2.3) ^[[2m(3)^[[22m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:48.0441634Z      ^[[33m^[[2m✓^[[22m^[[39m authenticates Socket.IO via JWT, scopes broadcasts strictly to org rooms, supports reconnect sync and REST notifications^[[33m 389^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6955403Z  ^[[32m✓^[[39m tests/integration/master-data.test.js ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[33m 603^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:49.0563040Z  ^[[32m✓^[[39m tests/integration/ml-v2-workflowC.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 317^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:49.5968326Z  ^[[32m✓^[[39m tests/integration/inventory.test.js ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 489^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:49.9376581Z  ^[[32m✓^[[39m tests/integration/perf-optimization.b3.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 297^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:50.4109619Z  ^[[32m✓^[[39m tests/integration/reliability-and-observability.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 424^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9832413Z  ^[[32m✓^[[39m tests/integration/auth.test.js ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[33m 530^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:53.8489825Z  ^[[32m✓^[[39m tests/integration/tenant-isolation.test.js ^[[2m(^[[22m^[[2m28 tests^[[22m^[[2m)^[[22m^[[33m 2824^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:53.9803846Z  ^[[32m✓^[[39m tests/contracts/form-schema-parity.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 75^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:54.3555467Z  ^[[32m✓^[[39m tests/integration/service-guards.test.js ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 332^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6246988Z  ^[[32m✓^[[39m tests/unit/property-invariants.test.js ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 220^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:06.2751735Z  ^[[32m✓^[[39m tests/integration/rbac-matrix.test.js ^[[2m(^[[22m^[[2m327 tests^[[22m^[[2m)^[[22m^[[33m 11593^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:06.4408445Z  ^[[32m✓^[[39m tests/worker.idempotency.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 131^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:06.7234685Z  ^[[32m✓^[[39m tests/unit/value-objects.test.js ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[32m 249^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:06.9389621Z  ^[[32m✓^[[39m tests/integration/ml-contract-schema.test.js ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 177^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1878809Z  ^[[32m✓^[[39m tests/integration/shipments.test.js ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 213^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:07.4081589Z  ^[[32m✓^[[39m tests/integration/failure-injection.b5.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 183^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:07.5322939Z  ^[[32m✓^[[39m tests/contracts/ml-contract-parity.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 86^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:07.8274207Z  ^[[32m✓^[[39m tests/integration/transaction-rollback.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 258^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:08.0990913Z  ^[[32m✓^[[39m tests/integration/dashboard.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 233^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:08.2594198Z  ^[[32m✓^[[39m tests/contracts/error-catalog.test.js ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 119^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:08.4789661Z  ^[[32m✓^[[39m tests/integration/platform.test.js ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[32m 184^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:08.8163420Z  ^[[32m✓^[[39m tests/integration/forecast.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 299^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.0104504Z  ^[[32m✓^[[39m tests/contracts/openapi.test.js ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 133^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.1058680Z  ^[[32m✓^[[39m tests/unit/procurement-statemachine.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 68^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.1961552Z  ^[[32m✓^[[39m tests/unit/inventory-valuation.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 64^[[2mms^[[22m^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3915551Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3922545Z ^[[2m Test Files ^[[22m ^[[1m^[[32m32 passed^[[39m^[[22m^[[90m (32)^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3926517Z ^[[2m      Tests ^[[22m ^[[1m^[[32m527 passed^[[39m^[[22m^[[90m (527)^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3927572Z ^[[2m   Start at ^[[22m 14:55:31
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3932869Z ^[[2m   Duration ^[[22m 38.29s^[[2m (tests 95%, transform 2%, import 2%, setup 1%)^[[22m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3946472Z 
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.3973764Z ^[[34m % ^[[39m^[[2mCoverage report from ^[[22m^[[33mv8^[[39m
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4004180Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4005458Z File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4006606Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4012939Z All files          |    97.3 |    83.33 |     100 |   98.16 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4014286Z  analytics         |      90 |    72.72 |     100 |   88.88 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4015598Z   service.js       |      90 |    72.72 |     100 |   88.88 | 15                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4017027Z  anomalies         |   94.44 |       75 |     100 |   94.44 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4018282Z   service.js       |   94.44 |       75 |     100 |   94.44 | 39                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4019456Z  audit             |     100 |    85.71 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4020670Z   service.js       |     100 |    85.71 |     100 |     100 | 45                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4021837Z  auth              |   98.07 |    82.75 |     100 |      98 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4023357Z   service.js       |   98.07 |    82.75 |     100 |      98 | 147               
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4024583Z  dashboard         |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4025981Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4027140Z  dlq               |   96.77 |    83.33 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4028281Z   service.js       |   96.77 |    83.33 |     100 |     100 | 35-36,47,101      
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4029431Z  forecast          |     100 |    82.05 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4030638Z   service.js       |     100 |    82.05 |     100 |     100 | 62-96,108,113     
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4031799Z  inventory         |     100 |     92.3 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4033055Z   service.js       |     100 |     92.3 |     100 |     100 | 51                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4034693Z  notifications     |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4036139Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4037394Z  procurement       |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4038684Z   ...derService.js |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4039859Z   ...ionService.js |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4041079Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4042207Z  products          |   96.77 |    85.71 |     100 |   96.77 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4043513Z   service.js       |   96.77 |    85.71 |     100 |   96.77 | 35                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4044690Z  rbac              |     100 |       90 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4046044Z   service.js       |     100 |       90 |     100 |     100 | 78                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4047285Z  shipments         |   91.07 |       66 |     100 |   95.91 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4048574Z   ...yPredictor.js |    90.9 |     62.5 |     100 |   95.23 | 234               
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4049713Z   service.js       |   91.17 |    72.22 |     100 |   96.42 | 41                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4050853Z  suppliers         |     100 |    94.11 |     100 |     100 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4051933Z   service.js       |     100 |    94.11 |     100 |     100 | 186               
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4053049Z  warehouses        |   95.65 |    83.33 |     100 |   95.65 |                   
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4054189Z   service.js       |   95.65 |    83.33 |     100 |   95.65 | 34                
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.4055498Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.6117187Z Post job cleanup.
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.7366930Z (node:3267) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.7368477Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.7371336Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.7530508Z Post job cleanup.
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8386936Z [command]/usr/bin/git version
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8431093Z git version 2.56.1
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8474122Z Temporarily overriding HOME='/home/runner/work/_temp/bc048338-5914-4ac3-8ebc-4e4a348b3529' before making global git config changes
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8478201Z Adding repository directory to the temporary git global config as a safe directory
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8481501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8523062Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8563205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8887267Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8910658Z http.https://github.com/.extraheader
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8926140Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.8967238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.9315697Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.9377649Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:09.9820731Z Cleaning up orphan processes
+backend-tests	UNKNOWN STEP	2026-12-14T14:56:10.0254775Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

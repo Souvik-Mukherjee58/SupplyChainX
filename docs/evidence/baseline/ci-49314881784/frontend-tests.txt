@@ -1,0 +1,1667 @@
+frontend-tests	UNKNOWN STEP	﻿2026-12-14T14:55:16.5755709Z Current runner version: '2.338.2'
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5781857Z ##[group]Runner Image Provisioner
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5783058Z Hosted Compute Agent
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5783725Z Version: 20261111.635
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5784517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5785291Z Build Date: 2026-11-11T01:49:01Z
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5786052Z Worker ID: {691a8d97-d79d-4e43-afc2-02ccf317c40a}
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5786869Z Region: westus2
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5787492Z Cloud: Azure
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5788120Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5789633Z ##[group]Operating System
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5790431Z Ubuntu
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5791413Z 26.04.1
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5792014Z LTS
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5792625Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5793236Z ##[group]Runner Image
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5793873Z Image: ubuntu-26.04
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5794595Z Version: 20261129.15.1
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5795894Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5797620Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5798619Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5799971Z ##[group]GITHUB_TOKEN Permissions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5802469Z Contents: read
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5803247Z Metadata: read
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5803871Z Packages: read
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5804888Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5807153Z Secret source: Actions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5808216Z Cache mode: write
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.5808982Z Prepare workflow directory
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.6216606Z Prepare all required actions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:16.6269523Z Getting action download info
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.0390768Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.1402286Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.3178748Z Complete job name: frontend-tests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4085923Z ##[group]Run actions/checkout@v4
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4086879Z with:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4087403Z   repository: Souvik-Mukherjee58/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4091273Z   token: ***
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4091751Z   ssh-strict: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4092235Z   ssh-user: git
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4092938Z   persist-credentials: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4093499Z   clean: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4093976Z   sparse-checkout-cone-mode: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4094518Z   fetch-depth: 1
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4094986Z   fetch-tags: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4095563Z   show-progress: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4096165Z   lfs: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4096609Z   submodules: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4097091Z   set-safe-directory: true
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4097625Z   allow-unsafe-pr-checkout: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.4098507Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7379487Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7382324Z ##[group]Getting Git version info
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7383358Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7384590Z [command]/usr/bin/git version
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7393597Z git version 2.56.1
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7426337Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7433164Z Temporarily overriding HOME='/home/runner/work/_temp/d02b52b8-f3b0-495a-9e36-c793a537fc67' before making global git config changes
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7435966Z Adding repository directory to the temporary git global config as a safe directory
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7438765Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7515974Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7519645Z ##[group]Initializing the repository
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7524729Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7643698Z hint: Using 'master' as the name for the initial branch. This default branch name
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7646518Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7648766Z hint: to use in all of your new repositories, which will suppress this warning,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7650746Z hint: call:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7651800Z hint:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7653037Z hint: 	git config --global init.defaultBranch <name>
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7654472Z hint:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7655850Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7658025Z hint: 'development'. The just-created branch can be renamed via this command:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7659935Z hint:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7661326Z hint: 	git branch -m <name>
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7662806Z hint:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7664471Z hint: Disable this message with "git config set advice.defaultBranchName false"
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7668609Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7673946Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7733276Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7734837Z ##[group]Disabling automatic garbage collection
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7737187Z [command]/usr/bin/git config --local gc.auto 0
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7795390Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7797011Z ##[group]Setting up auth
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7825413Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.7832668Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.8377922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.8422412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.8732733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.8772183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.9067684Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.9110326Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.9112450Z ##[group]Fetching the repository
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:17.9123192Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3818095Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3820065Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3823949Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3825166Z ##[group]Determining the checkout info
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3826740Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3834532Z [command]/usr/bin/git sparse-checkout disable
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3913052Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3946724Z ##[group]Checking out the ref
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.3950258Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4414882Z Switched to a new branch 'main'
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4418618Z branch 'main' set up to track 'origin/main'.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4429232Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4481371Z [command]/usr/bin/git log -1 --format=%H
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4507263Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4920997Z ##[group]Run actions/setup-node@v4
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4922283Z with:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4923189Z   node-version: 22
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4924176Z   cache: npm
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4925117Z   always-auth: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4926159Z   check-latest: false
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4936635Z   token: ***
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.4937580Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6493034Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6497559Z (node:2890) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6501201Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:18.6503711Z ##[group]Environment details
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.1164379Z node: v22.23.5
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.1165495Z npm: 10.9.9
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.1166369Z yarn: 1.22.22
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.1168343Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.1189182Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.2384455Z /home/runner/.npm
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.5185622Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:19.5312569Z (node:2890) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:20.8167159Z Received 20971520 of 59123506 (35.5%), 20.0 MBs/sec
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.2723776Z Received 59123506 of 59123506 (100.0%), 38.7 MBs/sec
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.2724691Z Cache Size: ~56 MB (59123506 B)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.2751528Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e5cc302b-dd54-4aed-9123-259f87783b25/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4075957Z Cache restored successfully
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4104621Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4377297Z ##[group]Run npm --prefix frontend ci
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4377714Z ^[[36;1mnpm --prefix frontend ci^[[0m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4424716Z shell: /usr/bin/bash -e {0}
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:21.4425020Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8142084Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8158955Z added 465 packages, and audited 472 packages in 7s
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8159648Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8160256Z 81 packages are looking for funding
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8161280Z   run `npm fund` for details
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8195773Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8196407Z 5 moderate severity vulnerabilities
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8196782Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8197180Z To address issues that do not require attention, run:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8197760Z   npm audit fix
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8197980Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8198332Z Some issues need review, and may require choosing
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8198923Z a different dependency.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8199207Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8199420Z Run `npm audit` for details.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8973869Z ##[group]Run npm --prefix frontend run test:coverage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.8974330Z ^[[36;1mnpm --prefix frontend run test:coverage^[[0m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.9012223Z shell: /usr/bin/bash -e {0}
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:28.9012528Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.0074346Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.0075210Z > supplychainx-frontend@1.0.0 test:coverage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.0076039Z > vitest run --coverage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.0076363Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.4998652Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.5022660Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/frontend^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.5024151Z       ^[[2mCoverage enabled with ^[[22m^[[33mv8^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:29.5051024Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:32.0569744Z  ^[[32m✓^[[39m tests/unit/hooks.test.jsx ^[[2m(^[[22m^[[2m26 tests^[[22m^[[2m)^[[22m^[[33m 1289^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8633924Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mProductsPage^[[2m > ^[[22m^[[2mcreates a product with integer paise and a preferred supplier
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8635850Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8636445Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8637060Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8638040Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8638669Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8639344Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:33.8639618Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3397743Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mProductsPage^[[2m > ^[[22m^[[2mdeletes a product and hides write actions for read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3400062Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3400921Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3401375Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3401714Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3402190Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3403198Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.3403610Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4173371Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mProductsPage^[[2m > ^[[22m^[[2mdeletes a product and hides write actions for read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4174477Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4174824Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4175433Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4175926Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4176644Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4177792Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4178296Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4717111Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mProductsPage^[[2m > ^[[22m^[[2mshows the API error inside the dialog
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4719386Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4720314Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4721393Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4722157Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4723058Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4724371Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.4725084Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6906352Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mWarehousesPage^[[2m > ^[[22m^[[2mcreates a warehouse with a nested location and deletes one
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6908819Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6909790Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6911202Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6911660Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6912810Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6914064Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.6914596Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9126423Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mWarehousesPage^[[2m > ^[[22m^[[2mhides write actions for read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9127908Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9128368Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9128828Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9129177Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9129640Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9130402Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9131087Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9551392Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mAnomaliesPage^[[2m > ^[[22m^[[2macknowledges an open alert and filters by status
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9553279Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9553918Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9554527Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9555565Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9556291Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9557621Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:34.9558119Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0507346Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mAnomaliesPage^[[2m > ^[[22m^[[2mhides acknowledge for read-only users and shows the empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0509505Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0510855Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0511765Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0512536Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0513456Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0514353Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0514685Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0964184Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mAnomaliesPage^[[2m > ^[[22m^[[2mhides acknowledge for read-only users and shows the empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0966194Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0966557Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0966883Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0967171Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0967583Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0968213Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.0968479Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1335082Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mDlqPage^[[2m > ^[[22m^[[2mreplays a pending job, labels replayed ones, and filters by status
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1336953Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1337695Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1338420Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1338973Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1339458Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1340224Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.1340850Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2249921Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mDlqPage^[[2m > ^[[22m^[[2mshows the load error and the empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2251334Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2251694Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2252015Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2252716Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2253119Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2253759Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:35.2254026Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2639689Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mDlqPage^[[2m > ^[[22m^[[2mshows the load error and the empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2641948Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2642709Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2643311Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2643846Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2644588Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2646049Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2646557Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2982530Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mDlqPage^[[2m > ^[[22m^[[2mhides replay for users without dlq:replay
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2984562Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2985495Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2986238Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2987416Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2988236Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2989462Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.2989892Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3393230Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mForecastPage^[[2m > ^[[22m^[[2mruns a forecast for the selected product, scope and horizon
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3394296Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3394635Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3394936Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3395224Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3395628Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3396236Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.3396498Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4210737Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mForecastPage^[[2m > ^[[22m^[[2mruns a forecast for the selected product, scope and horizon
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4212545Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4213669Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4214845Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4215648Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4215931Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4626755Z ^[[90mstderr^[[2m | tests/MasterAndOpsPages.test.jsx^[[2m > ^[[22m^[[2mForecastPage^[[2m > ^[[22m^[[2mreports an ML outage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4628640Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4629527Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4630282Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4631212Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4632111Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4661355Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.4690686Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.5931167Z  ^[[32m✓^[[39m tests/MasterAndOpsPages.test.jsx ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[33m 2815^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.5932308Z    ^[[32m✓^[[39m ProductsPage ^[[2m(3)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.5933107Z      ^[[33m^[[2m✓^[[22m^[[39m creates a product with integer paise and a preferred supplier^[[33m 598^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.5933697Z    ^[[32m✓^[[39m DlqPage ^[[2m(3)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:36.5934234Z      ^[[33m^[[2m✓^[[22m^[[39m shows the load error and the empty state^[[33m 1079^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:37.8186225Z  ^[[32m✓^[[39m tests/unit/api.test.js ^[[2m(^[[22m^[[2m23 tests^[[22m^[[2m)^[[22m^[[32m 238^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3991307Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2mrenders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3993361Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3993749Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3994086Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3994405Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3994845Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3995539Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.3995838Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.5012432Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2mrenders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.5013843Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.5014593Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.5015766Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.5016264Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6612888Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6615123Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2msupports Dashboard analytics filters and CSV export download
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6617101Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6617695Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6618220Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6618712Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6619208Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6619835Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6620101Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6956201Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2msupports Dashboard analytics filters and CSV export download
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6957544Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6958246Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6959021Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6959548Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.6959725Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7153772Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2msupports Dashboard analytics filters and CSV export download
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7156092Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7156922Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7157731Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7158292Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7158496Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7242031Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2msupports Dashboard analytics filters and CSV export download
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7243640Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7244520Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7245495Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7246614Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7246858Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7482660Z Not implemented: navigation to another Document
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7803939Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2mrenders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7806033Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7810402Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7811632Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7812167Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7812848Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7813994Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.7814490Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8871321Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2mrenders AnomaliesPage and acknowledges an alert with synthetic badge visible
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8873127Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8873650Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8874372Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8875433Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8876163Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8877345Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.8877849Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9576397Z ^[[90mstderr^[[2m | tests/Phase2Features.test.jsx^[[2m > ^[[22m^[[2mPhase 2 Frontend Features & API Client Coverage^[[2m > ^[[22m^[[2mrenders DlqPage and triggers idempotent replay
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9577789Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9578208Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9578616Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9578961Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9579429Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9580188Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:39.9580819Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:40.0817159Z  ^[[32m✓^[[39m tests/Phase2Features.test.jsx ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 812^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:40.0818401Z    ^[[32m✓^[[39m Phase 2 Frontend Features & API Client Coverage ^[[2m(6)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:40.0822655Z      ^[[33m^[[2m✓^[[22m^[[39m renders NotificationsBell unread badge, expands dropdown, and marks read^[[33m 327^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6568773Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2moffers only the actions each status and requester allow
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6571011Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6571615Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6572241Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6572786Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6573501Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6574640Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.6575157Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8474314Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2msubmits, approves and rejects with the row version
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8476857Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8480836Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8481811Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8482345Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8483037Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8484637Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:41.8485131Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0560780Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2mconverts an approved requisition to a PO and switches to the PO tab
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0563585Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0564594Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0565389Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0565750Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0566197Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0566926Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.0567234Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2104810Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2mcreates a requisition from the form
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2107286Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2108397Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2109219Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2109824Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2110778Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2112377Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.2112851Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3948366Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2mshows the API message when an action is rejected
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3949627Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3950020Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3950356Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3951199Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3951654Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3952406Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.3952709Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4771622Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — requisitions^[[2m > ^[[22m^[[2mhides every write action from read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4773955Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4801087Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4801944Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4802457Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4802864Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4803507Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.4803944Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5474531Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — purchase orders^[[2m > ^[[22m^[[2mreceives the remaining quantity by default and an edited quantity when changed
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5475776Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5476127Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5476442Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5476731Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5477155Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5477795Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.5478300Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6798148Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — purchase orders^[[2m > ^[[22m^[[2mcloses a received PO and hides Receive Goods on it
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6800016Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6800426Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6801076Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6801393Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6802180Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6802836Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.6803121Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7786748Z ^[[90mstderr^[[2m | tests/ProcurementPage.test.jsx^[[2m > ^[[22m^[[2mProcurementPage — purchase orders^[[2m > ^[[22m^[[2mshows the empty state when there are no purchase orders
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7788861Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7789504Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7790087Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7790981Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7791651Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7792795Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.7793284Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.9028479Z  ^[[32m✓^[[39m tests/ProcurementPage.test.jsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 1337^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.9029801Z    ^[[32m✓^[[39m ProcurementPage — requisitions ^[[2m(6)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:42.9031287Z      ^[[33m^[[2m✓^[[22m^[[39m offers only the actions each status and requester allow^[[33m 308^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4735208Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mrenders balances with valuation and low-stock badges
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4736602Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4736944Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4737264Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4737554Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4737934Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4738553Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.4738818Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5848878Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mrequests only low-stock balances when the filter is ticked
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5850082Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5850435Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5851105Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5851416Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5851811Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5852455Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.5852733Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7469339Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mshows the movement history tab
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7471209Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7471817Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7472396Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7472914Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7473657Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7474823Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.7475321Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8457623Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mrecords a receipt with the typed payload and closes the dialog
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8459243Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8459662Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8460058Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8460425Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8461282Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8462064Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:44.8462398Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0613676Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mrecords a transfer with a destination warehouse
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0626257Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0627120Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0627571Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0627903Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0628288Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0628917Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.0629193Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2307397Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mrecords an adjustment as a signed quantity delta
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2308893Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2309287Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2309634Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2309956Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2310435Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2311810Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.2312155Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3818796Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mkeeps the dialog open and shows the server error when posting fails
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3821492Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3822252Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3822882Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3823498Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3824297Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3825530Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.3826106Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5220072Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mshows the error state with retry when balances fail to load
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5222465Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5223424Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5224032Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5224371Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5224767Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5225415Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:45.5225687Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1048891Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mshows the error state with retry when balances fail to load
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1051326Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1052272Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1053154Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1053718Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1054394Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1055468Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.1055929Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5732735Z ^[[90mstderr^[[2m | tests/InventoryPage.test.jsx^[[2m > ^[[22m^[[2mInventoryPage^[[2m > ^[[22m^[[2mhides Record Movement from users without inventory:move
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5734862Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5735852Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5736759Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5737278Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5737680Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5738330Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.5738604Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.6720816Z  ^[[32m✓^[[39m tests/InventoryPage.test.jsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 2287^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.6722144Z    ^[[32m✓^[[39m InventoryPage ^[[2m(9)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:46.6723572Z      ^[[33m^[[2m✓^[[22m^[[39m shows the error state with retry when balances fail to load^[[33m 1055^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6824682Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mvalidates register form fields and registers new organization
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6826554Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6827073Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6827674Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6828085Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6828883Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6830083Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6830826Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6906239Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mvalidates register form fields and registers new organization
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6907395Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6908386Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6908728Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6909045Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6909456Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6910116Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6911139Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6911691Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6912134Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6912548Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6912972Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6913637Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6914238Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6914628Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6915123Z   • GET http://localhost:4000/api/v1/warehouses?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6915644Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6916374Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6917565Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6918608Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6919120Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6919456Z   • GET http://localhost:4000/api/v1/suppliers?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6919721Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6920117Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6921119Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6921678Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6921974Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6922249Z   • GET http://localhost:4000/api/v1/products?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6922510Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6922873Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6923488Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.6923748Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7595726Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mlogs out and redirects to /login when refresh fails after 401
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7597351Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7597843Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7598301Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7598690Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7599517Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7600291Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7600987Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7631946Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mlogs out and redirects to /login when refresh fails after 401
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7633862Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7634443Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7634976Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7635496Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7636178Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7637283Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7638237Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7638798Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7639218Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7639628Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7640293Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7641395Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7642293Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7642644Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7642963Z   • GET http://localhost:4000/api/v1/warehouses?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7643287Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7643716Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7644435Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7645111Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7645684Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7646189Z   • GET http://localhost:4000/api/v1/suppliers?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7646556Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7646989Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7647687Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7648298Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7648661Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7649169Z   • GET http://localhost:4000/api/v1/products?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7649661Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7650111Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7651065Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.7651333Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8129225Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mhides nav items and action buttons when role lacks permissions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8131310Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8131799Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8132268Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8132744Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8133383Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8134399Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8134810Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8169992Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mhides nav items and action buttons when role lacks permissions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8171580Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8171936Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8172259Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8172554Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8173285Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8173931Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8174194Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8568246Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mlogs out cleanly when clicking Logout button
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8569536Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8569939Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8570297Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8571079Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8571570Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8572463Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8572795Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8599824Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mlogs out cleanly when clicking Logout button
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8601355Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8601953Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8602422Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8602724Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8603499Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8604137Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8604703Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8605015Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8605309Z   • GET http://localhost:4000/api/v1/warehouses?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8605578Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8605955Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8606578Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8607146Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8607457Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8607886Z   • GET http://localhost:4000/api/v1/suppliers?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8608370Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8608968Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8609605Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8610954Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8611458Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8612154Z   • GET http://localhost:4000/api/v1/products?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8612843Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8613643Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8614842Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8615357Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8651208Z ^[[90mstderr^[[2m | tests/AuthAndNav.test.jsx^[[2m > ^[[22m^[[2mAuth Flows, Token Refresh & Permission Nav (R2)^[[2m > ^[[22m^[[2mlogs out cleanly when clicking Logout button
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8652579Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8652928Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8653236Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8653535Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8653895Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8654512Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.8654777Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:48.9739495Z  ^[[32m✓^[[39m tests/AuthAndNav.test.jsx ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 807^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5872188Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mvalidates and submits a new requisition in ProcurementPage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5875257Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5879399Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5880666Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5881319Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5882033Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5883163Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.5883626Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6182301Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mvalidates and submits a new requisition in ProcurementPage
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6184593Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6186804Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6187347Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6187667Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6188096Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6188881Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.6189492Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9944105Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mvalidates Products integer paise preview and creates product
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9945954Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9946349Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9946694Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9947028Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9947463Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9948179Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9948482Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9967497Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mvalidates Products integer paise preview and creates product
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9969410Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9970023Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9970811Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9971335Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9972028Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9972703Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:50.9972990Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2069061Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mdisplays Baseline label when Forecast API serves seasonal_naive baseline
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2071629Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2072236Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2072822Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2073307Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2073983Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2075131Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2075652Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2087509Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mdisplays Baseline label when Forecast API serves seasonal_naive baseline
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2089453Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2089978Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2090924Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2091488Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2092219Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2094098Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2094643Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2588618Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mdisplays Baseline label when Forecast API serves seasonal_naive baseline
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2589915Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2590808Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2591464Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2591896Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2592052Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2980910Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mshows Forecast error state when ML service fails
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2982980Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2983393Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2983747Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2984081Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2984513Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2986003Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2986450Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2997896Z ^[[90mstderr^[[2m | tests/ProcurementAndForecast.test.jsx^[[2m > ^[[22m^[[2mProcurement Form, Products & Forecast Baseline Rendering (R2)^[[2m > ^[[22m^[[2mshows Forecast error state when ML service fails
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.2999863Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3000216Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3000837Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3001151Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3001558Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3002182Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.3002449Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.4140413Z  ^[[32m✓^[[39m tests/ProcurementAndForecast.test.jsx ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 935^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.4142810Z    ^[[32m✓^[[39m Procurement Form, Products & Forecast Baseline Rendering (R2) ^[[2m(4)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:51.4170248Z      ^[[33m^[[2m✓^[[22m^[[39m validates and submits a new requisition in ProcurementPage^[[33m 550^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:53.0662031Z  ^[[32m✓^[[39m tests/unit/hookContracts.test.jsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 572^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6077700Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mlists shipments and offers tracking actions only for undelivered ones
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6080227Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6081410Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6082333Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6082863Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6083550Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6084662Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.6085129Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7733130Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2msends advance, delay and deliver tracking events
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7735482Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7736656Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7737408Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7737747Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7738158Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7739185Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.7739480Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9588088Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mshows the ML delay prediction breakdown and dismisses it
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9589567Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9589960Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9590287Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9590878Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9591383Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9592035Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:54.9592305Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0564992Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mopens the tracking history timeline
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0566776Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0567448Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0578775Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0579444Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0580148Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0581892Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.0582283Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1317774Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mcreates a shipment for an open PO with an idempotency key
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1320098Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1321266Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1322360Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1322880Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1323562Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1324676Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.1325134Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3103625Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2msurfaces tracking API errors as an alert
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3105714Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3106613Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3107356Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3108220Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3109088Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3110405Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3111286Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3788460Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mhides create and tracking actions from read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3790985Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3792490Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3793318Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3793865Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3794590Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3795762Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.3796255Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4337266Z ^[[90mstderr^[[2m | tests/ShipmentsPage.test.jsx^[[2m > ^[[22m^[[2mShipmentsPage^[[2m > ^[[22m^[[2mshows the empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4338993Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4339633Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4340182Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4340944Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4341618Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4343221Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.4343757Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:55.5225795Z  ^[[32m✓^[[39m tests/ShipmentsPage.test.jsx ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 1000^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0835261Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mlists suppliers with on-time rate and document counts
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0837168Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0837950Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0838662Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0839454Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0840274Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0841794Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.0842325Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1602036Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2msends the search term to the API
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1603883Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1604702Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1605371Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1606025Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1606820Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1608608Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.1609218Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3569518Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mcreates a supplier with nested contact and document metadata
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3571909Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3572371Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3572780Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3573146Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3573657Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3574431Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.3574761Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6888374Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mshows validation errors and keeps the dialog open on an API error
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6890445Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6891258Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6891669Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6892040Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6892534Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6893323Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.6893662Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9860205Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2muploads a compliance document and reports success or the API error
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9862537Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9863140Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9863661Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9864164Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9864785Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9865821Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:57.9866294Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0952520Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mdeletes a supplier
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0954486Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0955135Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0955727Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0956267Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0957474Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0958686Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.0959190Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1713585Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mhides create, upload and delete from read-only users
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1722136Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1722800Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1723384Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1723913Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1724628Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1725785Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.1726280Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2271405Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mshows the error state when the list fails
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2273593Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2274327Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2274781Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2275221Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2275791Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2277341Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:58.2277742Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0195575Z ^[[90mstderr^[[2m | tests/SuppliersPage.test.jsx^[[2m > ^[[22m^[[2mSuppliersPage^[[2m > ^[[22m^[[2mshows the error state when the list fails
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0196525Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0196872Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0197173Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0197472Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0197903Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0198528Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.0198798Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.3221228Z  ^[[32m✓^[[39m tests/SuppliersPage.test.jsx ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 2324^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.3227158Z    ^[[32m✓^[[39m SuppliersPage ^[[2m(8)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.3227859Z      ^[[33m^[[2m✓^[[22m^[[39m creates a supplier with nested contact and document metadata^[[33m 356^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:55:59.3228611Z      ^[[33m^[[2m✓^[[22m^[[39m shows the error state when the list fails^[[33m 1049^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:00.8524347Z  ^[[32m✓^[[39m tests/unit/procurementController.test.jsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 443^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3675931Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3677953Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3678777Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3679509Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3680348Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3681371Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3682732Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3683353Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3768932Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3771006Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3771962Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3772587Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3773306Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3774154Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3775970Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.3776663Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4398521Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4403447Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4404210Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4405060Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4405592Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4406452Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4407742Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4408366Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4442727Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4444653Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4445740Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4446420Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4447165Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4448136Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4449721Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4450222Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4795460Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4797161Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4797725Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4798070Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4798389Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4798820Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4799561Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4799863Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4816010Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4817659Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4818226Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4818769Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4819262Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4819937Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4821222Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.4821690Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5136124Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5138206Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5138966Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5139481Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5139864Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5140333Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5141638Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5141998Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5154911Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5156197Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5156676Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5157375Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5157876Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5158448Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5159431Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5159722Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5517698Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5521383Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5522300Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5523154Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5523952Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5524924Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5526399Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5527195Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5549784Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5551860Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5552464Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5553001Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5553526Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5554230Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5555745Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5556196Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5891450Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5893285Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5893916Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5894495Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5895027Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5895747Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5896966Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5897485Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5926788Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5928574Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5929211Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5929820Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5930364Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5931334Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5932470Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.5932956Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6235266Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6237380Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6238119Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6238547Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6238897Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6239363Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6240140Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6240676Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6257154Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders loading state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6258933Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6259573Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6260149Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6260930Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6262084Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6263279Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6263779Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6580966Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6582818Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6583448Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6583853Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6584207Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6584674Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6585432Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6585759Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6616319Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6618063Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6618691Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6619251Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6619780Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6620453Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6622251Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6623271Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6623831Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6624332Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6624796Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6625509Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6626676Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.6627155Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7261581Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7263420Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7264050Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7264634Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7265187Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7265897Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7267066Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7267564Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7274082Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7276033Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7276756Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7277537Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7278110Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7278826Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7279991Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7280728Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7657839Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7660105Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7661191Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7661962Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7683493Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7684328Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7685132Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7685750Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7733050Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7734374Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7734901Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7735471Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7735971Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7736480Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7737467Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.7737892Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8168308Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8169523Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8169951Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8170308Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8170985Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8171468Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8172650Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8173142Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8292877Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8301183Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8301796Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8302341Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8302651Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8303045Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8303673Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8303945Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8684077Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8685638Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8686155Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8686914Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8687439Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8688065Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8688738Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8689015Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8699036Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8700128Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8700719Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8701053Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8701365Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8701745Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8702373Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.8702638Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9093091Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9094751Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9095363Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9095976Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9096505Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9097426Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9098628Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9099145Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9106273Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9107689Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9108078Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9108421Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9108746Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9109558Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9110740Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9111195Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9508411Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9510174Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9510938Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9511754Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9512253Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9512756Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9513412Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9514290Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9548964Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders empty state
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9549915Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9550255Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9550834Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9551160Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9551535Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9552147Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9552411Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9876099Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9877439Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9877893Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9878294Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9878670Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9879178Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9880047Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9880406Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9885856Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9887393Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9887734Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9888047Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9888334Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9888708Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9889318Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9889592Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9922247Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9923277Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9923636Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9923894Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9924166Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9924574Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9925257Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:02.9925554Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5722440Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mDashboard renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5724173Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5724926Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5725520Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5726103Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5726772Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5727607Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:03.5728011Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0245186Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0246191Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0246535Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0246871Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0247158Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0247530Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0248136Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0248812Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0255262Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0257012Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0257451Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0257755Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0258201Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0258913Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0260139Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.0260909Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9088402Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9090879Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9091686Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9092437Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9093080Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9093891Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9095245Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:04.9095880Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0342235Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mWarehouses renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0344182Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0345000Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0345747Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0346284Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0346777Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0347569Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0347899Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0621580Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0623824Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0624751Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0625495Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0625867Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0626345Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0627474Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0627817Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0634432Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0636176Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0636650Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0637017Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0637392Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0637891Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0638704Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.0639052Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9293001Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9294546Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9295038Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9295455Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9295852Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9296399Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9297682Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:05.9298063Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0710441Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mSuppliers renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0712417Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0712929Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0713291Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0713639Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0714104Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0714892Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0715217Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0995154Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0996340Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0996728Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0997067Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0997392Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0997818Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0998526Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.0998834Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1030040Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1031806Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1032157Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1032464Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1032755Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1033132Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1033800Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.1034080Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6829364Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6831714Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6832466Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6833361Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6833801Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6834749Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6835460Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:06.6835762Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1132262Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProducts renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1133595Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1133949Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1134258Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1134549Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1134919Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1135526Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1135943Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1395358Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1397028Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1397561Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1398236Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1398792Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1400001Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1401423Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1401949Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1433302Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1434956Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1435588Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1436071Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1436364Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1436755Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1437376Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:07.1437639Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1515952Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1517707Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1518277Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1518790Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1519278Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1519972Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1521336Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1521806Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1563366Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mInventory renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1564542Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1564954Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1565305Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1565665Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1566116Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1566870Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1567195Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1838896Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1841414Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1842472Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1843425Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1843942Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1844777Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1845553Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1845880Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1877330Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1879429Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1880264Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1881174Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1881846Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1882742Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1884031Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.1884684Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9752778Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mProcurement renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9754522Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9755047Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9755479Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9756310Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9756892Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9757813Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:08.9758138Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2242437Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2244740Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2245646Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2246406Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2247177Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2248049Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2249391Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2250080Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2256308Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2258280Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2259154Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2260048Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2260832Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2261567Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2262742Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:09.2263335Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1059803Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1062037Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1062528Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1062968Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1063373Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1063908Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1064774Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.1065146Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2382579Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mTeam & Audit renders error state on API 500
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2384336Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2384981Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2386472Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2387566Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2388546Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2389670Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2390171Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2631649Z ^[[90mstderr^[[2m | tests/PagesStates.test.jsx^[[2m > ^[[22m^[[2mPage Loading, Empty & Error States (R2)^[[2m > ^[[22m^[[2mForecast page renders empty state initially
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2633494Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2634093Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2634637Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2635143Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2635834Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2636955Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.2637427Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3396296Z  ^[[32m✓^[[39m tests/PagesStates.test.jsx ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[33m 8045^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3397914Z    ^[[32m✓^[[39m Page Loading, Empty & Error States (R2) ^[[2m(22)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3399397Z      ^[[33m^[[2m✓^[[22m^[[39m Dashboard renders error state on API 500^[[33m 1034^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3401605Z      ^[[33m^[[2m✓^[[22m^[[39m Warehouses renders error state on API 500^[[33m 1041^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3403248Z      ^[[33m^[[2m✓^[[22m^[[39m Suppliers renders error state on API 500^[[33m 1036^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3404715Z      ^[[33m^[[2m✓^[[22m^[[39m Products renders error state on API 500^[[33m 1039^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3406182Z      ^[[33m^[[2m✓^[[22m^[[39m Inventory renders error state on API 500^[[33m 1043^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3407645Z      ^[[33m^[[2m✓^[[22m^[[39m Procurement renders error state on API 500^[[33m 1042^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:10.3409315Z      ^[[33m^[[2m✓^[[22m^[[39m Team & Audit renders error state on API 500^[[33m 1040^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8943238Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mlists members with role labels and the audit log
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8945210Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8946095Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8946715Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8947379Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8948139Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8949387Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.8950063Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.9393689Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mlists members with role labels and the audit log
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.9397510Z ^[[22m^[[39mEncountered two children with the same key, ``. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:11.9399606Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0531663Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2minvites a user and shows the dev link notice
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0533561Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0534008Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0534416Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0534781Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0535358Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0536130Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.0536635Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2758182Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mconfirms the invited email when no dev link is returned
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2759377Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2759799Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2760160Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2760823Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2761403Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2762182Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.2762505Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4127047Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mkeeps the dialog open with the API error
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4128950Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4129770Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4130256Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4131034Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4131582Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4132394Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.4132750Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5389642Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mhides the invite button without users:invite
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5392035Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5392637Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5393207Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5393753Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5394487Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5395652Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5396165Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5517032Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mTeamPage^[[2m > ^[[22m^[[2mhides the invite button without users:invite
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5520847Z ^[[22m^[[39mEncountered two children with the same key, ``. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.5522734Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6740031Z ^[[90mstderr^[[2m | tests/TeamAndInvite.test.jsx^[[2m > ^[[22m^[[2mAcceptInvitePage^[[2m > ^[[22m^[[2mvalidates locally before calling the API
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6742154Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6742634Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6743042Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6743424Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6743932Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6744752Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.6745098Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:12.8658772Z  ^[[32m✓^[[39m tests/TeamAndInvite.test.jsx ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 1054^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6551580Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mshows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6554159Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6555129Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6556026Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6556544Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6557230Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6558324Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6558792Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6638943Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mshows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6640835Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6641563Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6642295Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6642840Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6643524Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6644602Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6645562Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6645874Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6646116Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6646363Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6646740Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6647357Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6647911Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6648212Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6648481Z   • GET http://localhost:4000/api/v1/warehouses?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6648747Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6649110Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6649924Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6650642Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6651137Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6651434Z   • GET http://localhost:4000/api/v1/suppliers?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6651697Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6652052Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6652646Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6653161Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6653463Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6653717Z   • GET http://localhost:4000/api/v1/products?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6653968Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6654319Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6654894Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.6655158Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7344876Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mshows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7346794Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7347875Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7349143Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7349987Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.7350289Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8114055Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mautomatically refreshes access token on 401 and displays error state with retry on failure
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8122053Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8122831Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8123625Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8124453Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8125388Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8126671Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8127332Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8163475Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mautomatically refreshes access token on 401 and displays error state with retry on failure
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8166196Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8167048Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8167686Z   • GET http://localhost:4000/api/v1/analytics/overview
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8168308Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8169192Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8170733Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8171912Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8172615Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8173291Z   • GET http://localhost:4000/api/v1/warehouses?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8174958Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8175835Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8177073Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8178222Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8178912Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8179598Z   • GET http://localhost:4000/api/v1/suppliers?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8180243Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8181299Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8182597Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8184005Z [MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8184747Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8185400Z   • GET http://localhost:4000/api/v1/products?page=1&limit=50
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8186034Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8186875Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8188139Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8188816Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8197335Z ^[[90mstderr^[[2m | tests/App.test.jsx^[[2m > ^[[22m^[[2mSupplyChainX Frontend Core (1.10)^[[2m > ^[[22m^[[2mautomatically refreshes access token on 401 and displays error state with retry on failure
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8203866Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8204735Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8205457Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8206164Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8207022Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8208297Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.8209003Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.9242477Z  ^[[32m✓^[[39m tests/App.test.jsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 585^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.9243187Z    ^[[32m✓^[[39m SupplyChainX Frontend Core (1.10) ^[[2m(2)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:14.9244318Z      ^[[33m^[[2m✓^[[22m^[[39m shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs^[[33m 508^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4754796Z ^[[90mstderr^[[2m | tests/WarehousesAndForecast.test.jsx^[[2m > ^[[22m^[[2mWarehouses & Forecast Pages^[[2m > ^[[22m^[[2mrenders empty state then creates a warehouse via RHF+Zod modal
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4756970Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4757775Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4758635Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4759204Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4759932Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4761501Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4761988Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4886203Z ^[[90mstderr^[[2m | tests/WarehousesAndForecast.test.jsx^[[2m > ^[[22m^[[2mWarehouses & Forecast Pages^[[2m > ^[[22m^[[2mrenders empty state then creates a warehouse via RHF+Zod modal
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4888072Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4888430Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4889115Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4889412Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4889794Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4890417Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.4891044Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8395419Z ^[[90mstderr^[[2m | tests/WarehousesAndForecast.test.jsx^[[2m > ^[[22m^[[2mWarehouses & Forecast Pages^[[2m > ^[[22m^[[2mrenders ML demand forecast with model version, metrics, and feature contributions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8397668Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8398303Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8398867Z   • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8399381Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8400081Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8401569Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8402052Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8579272Z ^[[90mstderr^[[2m | tests/WarehousesAndForecast.test.jsx^[[2m > ^[[22m^[[2mWarehouses & Forecast Pages^[[2m > ^[[22m^[[2mrenders ML demand forecast with model version, metrics, and feature contributions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8580427Z ^[[22m^[[39m[MSW] Warning: intercepted a request without a matching request handler:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8581587Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8581954Z   • GET http://localhost:4000/api/v1/notifications?page=1&limit=15
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8582264Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8582648Z If you still wish to intercept this unhandled request, please create a request handler for it.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8583263Z Read more: https://mswjs.io/docs/http/intercepting-requests
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.8583534Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9159682Z ^[[90mstderr^[[2m | tests/WarehousesAndForecast.test.jsx^[[2m > ^[[22m^[[2mWarehouses & Forecast Pages^[[2m > ^[[22m^[[2mrenders ML demand forecast with model version, metrics, and feature contributions
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9162282Z ^[[22m^[[39mThe width(0) and height(0) of chart should be greater than 0,
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9163390Z        please check the style of container, or the props width(100%) and height(100%),
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9164580Z        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9165406Z        height and width.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:16.9165689Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:17.0124624Z  ^[[32m✓^[[39m tests/WarehousesAndForecast.test.jsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 622^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:17.0132095Z    ^[[32m✓^[[39m Warehouses & Forecast Pages ^[[2m(2)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:17.0133239Z      ^[[33m^[[2m✓^[[22m^[[39m renders empty state then creates a warehouse via RHF+Zod modal^[[33m 454^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.1287521Z  ^[[32m✓^[[39m tests/RouteErrorBoundary.test.jsx ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 132^[[2mms^[[22m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4029153Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4035011Z ^[[2m Test Files ^[[22m ^[[1m^[[32m17 passed^[[39m^[[22m^[[90m (17)^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4036093Z ^[[2m      Tests ^[[22m ^[[1m^[[32m162 passed^[[39m^[[22m^[[90m (162)^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4036998Z ^[[2m   Start at ^[[22m 14:55:29
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4041567Z ^[[2m   Duration ^[[22m 48.89s^[[2m (tests 56%, environment 20%, import 13%, setup 8%, transform 2%, worker 1%)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4052867Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4053965Z ^[[2m    Isolate ^[[22m ^[[33m17 workers spawned^[[39m^[[2m · ~648ms startup each (spawn + environment, per file)^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4056062Z ^[[2m            ^[[22m ^[[2mat least ~10.36s faster with ^[[22m^[[33misolate: false^[[39m^[[2m — reuses workers across files instead of one per file^[[22m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4057050Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4078205Z ^[[34m % ^[[39m^[[2mCoverage report from ^[[22m^[[33mv8^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4118483Z -------------------|---------|----------|---------|---------|-------------------
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4119714Z File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4121293Z -------------------|---------|----------|---------|---------|-------------------
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4126056Z All files          |   94.66 |    83.07 |   92.16 |   95.92 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4127360Z  src               |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4128276Z   App.jsx          |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4129097Z  src/api           |     100 |    94.87 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4129871Z   auth.js          |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4130837Z   client.js        |     100 |    92.85 |     100 |     100 | 131,184-194,207   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4131708Z   http.js          |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4132553Z  src/components    |   91.37 |    83.05 |   88.81 |   93.65 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4133689Z   ...rdWidgets.jsx |   60.86 |       75 |   52.63 |   70.58 | 45-52,71,84,140   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4134555Z   DataTable.jsx    |      80 |       75 |   71.42 |      80 | 25-33             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4135390Z   ...ltSection.jsx |     100 |    64.28 |     100 |     100 | 36-37,55-129      
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4136240Z   ...toryParts.jsx |   84.21 |    92.85 |      75 |   88.23 | 54-55             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4137323Z   Layout.jsx       |     100 |    77.77 |     100 |     100 | 112-126           
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4138124Z   Modal.jsx        |   91.66 |    83.33 |     100 |     100 | 17                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4138940Z   ...ormFields.jsx |     100 |       80 |     100 |     100 | 51,69             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4139862Z   ...mentModal.jsx |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4141047Z   ...tionsBell.jsx |    92.3 |     87.5 |    87.5 |   91.66 | 105               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4142224Z   ...onButtons.jsx |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4143351Z   ...ntHelpers.jsx |   88.88 |       90 |      50 |     100 | 23                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4144314Z   ...entModals.jsx |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4145403Z   ...tPoModals.jsx |   88.88 |     87.5 |    87.5 |    87.5 | 45                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4154982Z   ...entTables.jsx |     100 |    77.77 |     100 |     100 | 72-73             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4155968Z   ...FormModal.jsx |     100 |    71.42 |     100 |     100 | 28-51,78          
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4156836Z   ...rBoundary.jsx |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4157687Z   ...ListParts.jsx |   86.66 |    73.33 |    87.5 |   85.71 | 75-78             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4158530Z   ...entModals.jsx |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4159378Z   ...lineModal.jsx |     100 |    85.71 |     100 |     100 | 31-44             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4160246Z   StateViews.jsx   |     100 |    88.88 |     100 |     100 | 32                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4161298Z   StatusBadge.jsx  |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4162185Z   ...lierModal.jsx |     100 |    93.75 |     100 |     100 | 115               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4163025Z   TeamParts.jsx    |     100 |    89.47 |     100 |     100 | 35,85             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4163871Z   ...FormModal.jsx |     100 |    58.33 |     100 |     100 | 26-101            
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4164559Z  src/context       |   96.47 |       65 |     100 |   98.66 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4165037Z   AuthContext.jsx  |     100 |       50 |     100 |     100 | 38-42             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4165523Z   ThemeContext.jsx |   92.85 |       75 |     100 |   91.66 | 9                 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4165990Z   hooks.js         |   83.33 |    66.66 |     100 |     100 | 45-52             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4166626Z  src/hooks         |   99.28 |    94.28 |     100 |   99.26 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4167095Z   ...ardQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4167571Z   ...oryQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4168042Z   ...ataQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4168517Z   ...cationFeed.js |   93.33 |     87.5 |     100 |    93.1 | 15,20             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4168986Z   ...onsQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4169447Z   ...Controller.js |     100 |       80 |     100 |     100 | 50                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4169909Z   ...entQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4170366Z   ...entQueries.js |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4171073Z  src/pages         |   91.84 |     80.3 |    86.2 |   93.28 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4171545Z   ...nvitePage.jsx |     100 |    92.85 |     100 |     100 | 90                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4172016Z   ...aliesPage.jsx |   93.75 |    59.09 |   92.85 |    93.1 | 84-87             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4172480Z   ...boardPage.jsx |      90 |       70 |   85.71 |   92.59 | 34,133            
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4173133Z   DlqPage.jsx      |   94.11 |       75 |   84.61 |   93.54 | 78,105            
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4173622Z   ForecastPage.jsx |   89.28 |    86.95 |      90 |    92.3 | 20,60             
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4174104Z   ...ntoryPage.jsx |   97.56 |    82.14 |   94.73 |    97.5 | 151               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4174580Z   LoginPage.jsx    |     100 |       90 |     100 |     100 | 76                
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4175049Z   ...ementPage.jsx |   74.07 |       85 |   72.22 |      80 | 60-61,87,123,152  
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4175544Z   ProductsPage.jsx |   90.24 |    93.75 |      80 |    92.1 | 153-161           
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4176056Z   RegisterPage.jsx |    92.3 |    78.57 |     100 |    92.3 | 112               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4176541Z   ...mentsPage.jsx |   94.87 |    81.25 |   90.47 |   94.44 | 181-190           
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4177012Z   ...liersPage.jsx |   94.23 |    78.12 |      90 |   97.91 | 231               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4177476Z   TeamPage.jsx     |   96.29 |     87.5 |      90 |   96.29 | 114               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4177931Z   ...ousesPage.jsx |      85 |    81.25 |   70.58 |   86.48 | 95,146,163-174    
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4178407Z  src/permissions   |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4178866Z   rbac.js          |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4179301Z  src/schemas       |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4179746Z   index.js         |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4180189Z  src/shared        |   85.71 |       50 |     100 |   85.71 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4180902Z   errorCodes.js    |   85.71 |       50 |     100 |   85.71 | 236               
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4181693Z  src/types         |       0 |        0 |       0 |       0 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4182497Z   api.js           |       0 |        0 |       0 |       0 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4183350Z   operations.js    |       0 |        0 |       0 |       0 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4184067Z  src/utils         |   93.75 |    58.33 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4184542Z   formatters.js    |    92.3 |    58.33 |     100 |     100 | 10-16,37          
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4185012Z   mutations.js     |     100 |      100 |     100 |     100 |                   
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4185506Z -------------------|---------|----------|---------|---------|-------------------
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4779674Z ##[group]Run npm --prefix frontend run build
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4780074Z ^[[36;1mnpm --prefix frontend run build^[[0m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4814574Z shell: /usr/bin/bash -e {0}
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.4814843Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.5845560Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.5846256Z > supplychainx-frontend@1.0.0 build
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.5846700Z > vite build
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.5846864Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.9326414Z ^[[36mvite v8.4.2 ^[[32mbuilding client environment for production...^[[36m^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:18.9456278Z transforming...
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.1572455Z ✓ 852 modules transformed.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.2112281Z rendering chunks...
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.3855129Z computing gzip size...
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4005852Z dist/index.html                     0.48 kB │ gzip:   0.31 kB
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4006929Z dist/assets/index-CigDiaOg.css     28.58 kB │ gzip:   5.97 kB
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4007961Z dist/assets/index-CO0aom4U.js   1,041.90 kB │ gzip: 296.95 kB
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4008455Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4013849Z ^[[33m[plugin builtin:vite-reporter] 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4014679Z (!) Some chunks are larger than 500 kB after minification. Consider:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4015221Z - Using dynamic import() to code-split the application
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4016064Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4017385Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4036551Z ^[[32m✓ built in 470ms^[[39m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4482786Z ##[group]Run npm run bundle:check
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4483136Z ^[[36;1mnpm run bundle:check^[[0m
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4516844Z shell: /usr/bin/bash -e {0}
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.4517116Z ##[endgroup]
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.5542382Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.5542939Z > supplychainx-monorepo@1.0.0 bundle:check
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.5543403Z > node scripts/bundle-budget.js
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.5543609Z 
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.6193367Z bundle:check passed — first-load JS: 1041904 B raw, 293545 B gzip (assets/index-CO0aom4U.js)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.6402740Z Post job cleanup.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.7763150Z (node:3274) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.7765151Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.7767998Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.7963239Z Post job cleanup.
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.8865053Z [command]/usr/bin/git version
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.8916267Z git version 2.56.1
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.8962130Z Temporarily overriding HOME='/home/runner/work/_temp/18a7dff4-ab34-43f6-b47a-6ac3250f4a2b' before making global git config changes
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.8963734Z Adding repository directory to the temporary git global config as a safe directory
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.8967131Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9011742Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9054131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9382871Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9416797Z http.https://github.com/.extraheader
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9428201Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9469493Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9795764Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:19.9844354Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:20.0336599Z Cleaning up orphan processes
+frontend-tests	UNKNOWN STEP	2026-12-14T14:56:20.0769846Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

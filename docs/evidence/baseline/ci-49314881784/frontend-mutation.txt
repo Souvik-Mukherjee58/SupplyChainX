@@ -1,0 +1,1541 @@
+frontend-mutation	UNKNOWN STEP	﻿2026-12-14T14:56:09.7546626Z Current runner version: '2.338.2'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7571867Z ##[group]Runner Image Provisioner
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7572739Z Hosted Compute Agent
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7573342Z Version: 20261111.635
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7573997Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7575200Z Build Date: 2026-11-11T01:49:01Z
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7575862Z Worker ID: {3615ae33-96e9-491f-b774-2fb6335f829d}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7576633Z Region: eastus2
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7577203Z Cloud: Azure
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7577748Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7579128Z ##[group]Operating System
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7579711Z Ubuntu
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7580253Z 26.04.1
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7580774Z LTS
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7581277Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7581823Z ##[group]Runner Image
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7582396Z Image: ubuntu-26.04
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7583007Z Version: 20261129.15.1
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7584215Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7585895Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7586824Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7588587Z ##[group]GITHUB_TOKEN Permissions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7591161Z Contents: read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7591793Z Metadata: read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7592422Z Packages: read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7592974Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7595582Z Secret source: Actions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7596539Z Cache mode: write
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7597595Z Prepare workflow directory
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7929047Z Prepare all required actions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:09.7980033Z Getting action download info
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1079971Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.1874138Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.2542435Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.4394406Z Complete job name: frontend-mutation
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5221680Z ##[group]Run actions/checkout@v4
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5222859Z with:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5223651Z   repository: Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5227739Z   token: ***
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5228214Z   ssh-strict: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5228761Z   ssh-user: git
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5229257Z   persist-credentials: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5229804Z   clean: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5230383Z   sparse-checkout-cone-mode: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5230934Z   fetch-depth: 1
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5231442Z   fetch-tags: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5231969Z   show-progress: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5232460Z   lfs: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5232956Z   submodules: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5233450Z   set-safe-directory: true
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5234007Z   allow-unsafe-pr-checkout: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.5234968Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.7907558Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.7911711Z ##[group]Getting Git version info
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.7913428Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.7915797Z [command]/usr/bin/git version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8030062Z git version 2.56.1
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8054311Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8072603Z Temporarily overriding HOME='/home/runner/work/_temp/0dfd5cfb-e24f-4414-9a0a-0303cafb917e' before making global git config changes
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8076068Z Adding repository directory to the temporary git global config as a safe directory
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8080484Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8169526Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8177261Z ##[group]Initializing the repository
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8184224Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8324963Z hint: Using 'master' as the name for the initial branch. This default branch name
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8327827Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8330159Z hint: to use in all of your new repositories, which will suppress this warning,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8332094Z hint: call:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8333108Z hint:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8334345Z hint: 	git config --global init.defaultBranch <name>
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8336166Z hint:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8355952Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8358148Z hint: 'development'. The just-created branch can be renamed via this command:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8359556Z hint:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8360489Z hint: 	git branch -m <name>
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8361430Z hint:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8362590Z hint: Disable this message with "git config set advice.defaultBranchName false"
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8364804Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.8397350Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9105839Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9106930Z ##[group]Disabling automatic garbage collection
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9110211Z [command]/usr/bin/git config --local gc.auto 0
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9707956Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9709093Z ##[group]Setting up auth
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9713837Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:10.9746693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0176463Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0207179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0432302Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0462823Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0689774Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0730583Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0732474Z ##[group]Fetching the repository
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.0741425Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +783b52a8fb2bcdddb728d35385eb03df6c98a514:refs/remotes/origin/main
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5606846Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5609307Z  * [new ref]         783b52a8fb2bcdddb728d35385eb03df6c98a514 -> origin/main
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5613307Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5615191Z ##[group]Determining the checkout info
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5617074Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5626251Z [command]/usr/bin/git sparse-checkout disable
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5678050Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5710248Z ##[group]Checking out the ref
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.5714003Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6167905Z Switched to a new branch 'main'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6171518Z branch 'main' set up to track 'origin/main'.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6180480Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6223693Z [command]/usr/bin/git log -1 --format=%H
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6245577Z 783b52a8fb2bcdddb728d35385eb03df6c98a514
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6631014Z ##[group]Run actions/setup-node@v4
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6632308Z with:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6633248Z   node-version: 22
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6634272Z   cache: npm
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6635607Z   always-auth: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6636640Z   check-latest: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6645970Z   token: ***
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.6646916Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.8130088Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.8133107Z (node:2385) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.8136449Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:11.8138955Z ##[group]Environment details
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2298159Z node: v22.23.5
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2300330Z npm: 10.9.9
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2302302Z yarn: 1.22.22
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2306177Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.2339662Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.3426415Z /home/runner/.npm
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.4563494Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.4674070Z (node:2385) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8080180Z Received 59123506 of 59123506 (100.0%), 181.9 MBs/sec
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8088987Z Cache Size: ~56 MB (59123506 B)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8114301Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ced3f2f7-d25e-40f3-aad6-5547c58ed558/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8948145Z Cache restored successfully
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.8972449Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.9177260Z ##[group]Run npm --prefix frontend ci
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.9177954Z ^[[36;1mnpm --prefix frontend ci^[[0m
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.9214089Z shell: /usr/bin/bash -e {0}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:12.9214832Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1894773Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1904413Z added 465 packages, and audited 472 packages in 6s
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1905923Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1906735Z 81 packages are looking for funding
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1907564Z   run `npm fund` for details
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1945713Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1946985Z 5 moderate severity vulnerabilities
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1947992Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1948703Z To address issues that do not require attention, run:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1949522Z   npm audit fix
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1950124Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1950714Z Some issues need review, and may require choosing
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1951664Z a different dependency.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1952309Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.1952716Z Run `npm audit` for details.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3199543Z ##[group]Run actions/cache@v4
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3199926Z with:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3200321Z   path: frontend/reports/mutation/stryker-incremental.json
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3200990Z   key: stryker-frontend-ce15fef8b2557a542e82874477b6fcac2694cfb53d5a0f30806f230f10835f78
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3201598Z   restore-keys: stryker-frontend-
+frontend-mutation	UNKNOWN STEP	
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3202026Z   enableCrossOsArchive: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3202381Z   fail-on-cache-miss: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3202778Z   lookup-only: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3203091Z   save-always: false
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.3203405Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.4271020Z (node:2461) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.4272870Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.5181433Z Cache hit for: stryker-frontend-ce15fef8b2557a542e82874477b6fcac2694cfb53d5a0f30806f230f10835f78
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.5287297Z (node:2461) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6431734Z Received 88287 of 88287 (100.0%), 2.8 MBs/sec
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6433020Z Cache Size: ~0 MB (88287 B)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6452910Z [command]/usr/bin/tar -xf /home/runner/work/_temp/32324600-ef00-4aa3-9e9c-d96f657c3295/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6520963Z Cache restored successfully
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6719341Z Cache restored from key: stryker-frontend-ce15fef8b2557a542e82874477b6fcac2694cfb53d5a0f30806f230f10835f78
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6828869Z ##[group]Run npm --prefix frontend run test:mutation
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6829479Z ^[[36;1mnpm --prefix frontend run test:mutation^[[0m
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6853167Z shell: /usr/bin/bash -e {0}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.6853607Z ##[endgroup]
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.7768173Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.7769389Z > supplychainx-frontend@1.0.0 test:mutation
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.7770166Z > stryker run stryker.config.mjs
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:19.7770536Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:20.8668778Z ^[[32m14:56:20 (2492) INFO ProjectReader^[[39m Found 11 of 101 file(s) to be mutated using incremental report with 824 mutant(s), and 159 test(s).
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:21.1017270Z ^[[32m14:56:21 (2492) INFO Instrumenter^[[39m Instrumented 11 source file(s) with 824 mutant(s)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:21.2691111Z ^[[32m14:56:21 (2492) INFO ConcurrencyTokenProvider^[[39m Creating 4 test runner process(es).
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:21.6937691Z ^[[32m14:56:21 (2492) INFO BroadcastReporter^[[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:56:22.1758295Z ^[[32m14:56:22 (2492) INFO DryRunExecutor^[[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:00.2886366Z ^[[32m14:57:00 (2492) INFO DryRunExecutor^[[39m Initial test run succeeded. Ran 159 tests in 38 seconds (net 21681.613030999968 ms, overhead 16403.386969000032 ms).
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:00.4018996Z ^[[32m14:57:00 (2492) INFO IncrementalDiffer^[[39m Incremental report:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:00.4020315Z 	Mutants:	0 files changed (+0 -0)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:00.4045588Z 	Tests:		0 files changed (+0 -0)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:00.4052237Z 	Result:		823 of 824 mutant result(s) are reused.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:10.4041267Z Mutation testing 0% (elapsed: <1m, remaining: n/a) 0/1 tested (0 survived, 0 timed out)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6051248Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6054873Z All tests
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6078616Z   unit
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6079465Z     api.test.js
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6104292Z       ✓ token store > keeps the access token in memory only and treats empty as none [line 33] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6106087Z       ✓ apiRequest > sends JSON with the bearer token and returns the success envelope [line 43] (killed 31)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6107619Z       ✓ apiRequest > omits Content-Type and Authorization when there is no body or token [line 65] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6109090Z       ✓ apiRequest > turns an error envelope into an ApiError with status, code, message and details [line 79] (killed 11)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6110744Z       ✓ apiRequest > falls back to REQUEST_FAILED with the status when the body is not an envelope [line 101] (killed 8)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6111979Z       ~ apiRequest > rejects a 200 whose envelope says success: false [line 111] (covered 82)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6113685Z       ✓ apiRequest > refreshes once on 401 and retries with the new token [line 118] (killed 25)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6115954Z       ✓ apiRequest > calls the auth-failure hook and clears the token when refresh fails [line 145] (killed 14)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6125367Z       ✓ apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty [line 166] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6126851Z       ~ apiRequest > never refreshes for /auth/login [line 175] (covered 87)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6127966Z       ~ apiRequest > never refreshes for /auth/register [line 175] (covered 90)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6129386Z       ✓ apiRequest > does not refresh when skipAuthRetry is set [line 195] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6130945Z       ✓ apiRequest > aborts after the timeout [line 210] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6132358Z       ✓ apiRequest > honours an external abort signal [line 220] (killed 6)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6133789Z       ✓ createLinkedSignal > starts aborted when the external signal already is [line 235] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6135758Z       ✓ createLinkedSignal > follows a later external abort, and stops following after cleanup [line 244] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6137681Z       ✓ createLinkedSignal > times out with an AbortError and clears the timer on cleanup [line 258] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6139053Z       ~ parseApiJson > returns the envelope for an OK success body [line 275] (covered 12)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6140423Z       ~ parseApiJson > uses the server code but the fallback message when only a code is sent [line 282] (covered 27)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6142100Z       ✓ upload and raw download > uploads multipart form data with the doc type and file name [line 294] (killed 9)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6143815Z       ✓ upload and raw download > defaults the doc type to compliance and reports upload failures [line 317] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6145659Z       ✓ upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise [line 333] (killed 8)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6147483Z       ✓ auth API wrappers > posts credentials without auth retry and unwraps session payloads [line 349] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6148576Z     hookContracts.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6149835Z       ✓ query keys > dashboard caches summary, analytics (per filters) and each filter lookup [line 65] (killed 16)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6151163Z       ✓ query keys > analytics and filter lookups fail fast without retrying [line 87] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6152437Z       ✓ query keys > inventory caches balances, movements and lookups under their own keys [line 99] (killed 15)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6153907Z       ✓ query keys > operations hooks key anomalies, DLQ, forecast lookups and team data [line 121] (killed 13)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6155571Z       ✓ query keys > procurement and shipments key their lists and lookups [line 151] (killed 14)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6156975Z       ✓ mutations without optional callbacks > inventory, master data and operations [line 185] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6158405Z       ✓ mutations without optional callbacks > procurement and shipments [line 203] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6159337Z     hooks.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6160375Z       ✓ dashboard hooks > builds the analytics query string from set filters only [line 105] (killed 27)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6161753Z       ✓ dashboard hooks > omits the query string when no filter is set and exports a blob [line 130] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6163447Z       ✓ inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab [line 144] (killed 8)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6165419Z       ✓ inventory hooks > loads movements plus lookups on the movements tab when the user can move stock [line 154] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6166913Z       ✓ inventory hooks > records a movement, invalidates inventory and dashboard, and reports errors [line 171] (killed 11)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6169163Z       ✓ master data hooks > lists warehouses with page and an encoded search term [line 198] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6170575Z       ✓ master data hooks > lists products with page and an encoded search term [line 198] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6172257Z       ✓ master data hooks > lists suppliers with page and an encoded search term [line 198] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6173697Z       ✓ master data hooks > lists without a search parameter when search is blank [line 205] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6175323Z       ✓ master data hooks > loads the supplier dropdown only when enabled [line 212] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6176824Z       ✓ master data hooks > warehouses create/delete call the API, invalidate the list and report errors [line 227] (killed 20)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6178863Z       ✓ master data hooks > products create/delete call the API, invalidate the list and report errors [line 227] (killed 21)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6180549Z       ✓ master data hooks > suppliers create/delete call the API, invalidate the list and report errors [line 227] (killed 18)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6182155Z       ✓ master data hooks > uploads supplier documents as compliance and refreshes suppliers [line 247] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6183967Z       ✓ operations hooks > lists anomalies and DLQ records with an optional status filter [line 259] (killed 7)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6185759Z       ✓ operations hooks > acknowledges an anomaly and refreshes anomalies and notifications [line 271] (killed 11)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6187481Z       ✓ operations hooks > replays a DLQ job, passes the id to onSuccess and refreshes dependants [line 279] (killed 14)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6189042Z       ✓ operations hooks > loads forecast lookups and posts a forecast request [line 294] (killed 14)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6190516Z       ✓ operations hooks > loads team data according to permissions and creates invites [line 310] (killed 16)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6191653Z       ✓ operations hooks > loads users when permitted [line 331] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6192816Z       ✓ procurement hooks > loads the active tab list plus lookups [line 343] (killed 19)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6194388Z       ✓ procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations [line 363] (killed 32)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6196198Z       ✓ shipment hooks > loads shipments and only loads PO options when asked [line 403] (killed 8)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6197891Z       ✓ shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts [line 413] (killed 29)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6199494Z       ✓ notification feed > does nothing until authenticated with a token [line 447] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6201167Z       ✓ notification feed > loads notifications, subscribes over the socket with the token and refreshes on events [line 455] (killed 46)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6202469Z     procurementController.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6203962Z       ✓ useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults [line 66] (killed 11)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6206073Z       ✓ useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier [line 82] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6207842Z       ✓ useProcurementController > pre-fills receive quantities with the remaining amount per item [line 102] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6209643Z       ✓ useProcurementController > closes a PO and clears errors and the receive dialog on success [line 119] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6211625Z       ✓ useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error [line 141] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6213600Z       ✓ useProcurementController > creating a requisition resets the form and closes the dialog [line 167] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6215258Z       ~ useProcurementController > hides every action without permissions [line 178] (covered 145)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6216355Z   App.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6217450Z     ~ SupplyChainX Frontend Core (1.10) > shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs [line 12] (covered 207)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6219319Z     ~ SupplyChainX Frontend Core (1.10) > automatically refreshes access token on 401 and displays error state with retry on failure [line 94] (covered 205)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6220583Z   AuthAndNav.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6221801Z     ~ Auth Flows, Token Refresh & Permission Nav (R2) > shows Zod validation errors on empty login form [line 25] (covered 35)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6223457Z     ✓ Auth Flows, Token Refresh & Permission Nav (R2) > shows server error banner on invalid credentials [line 37] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6225565Z     ✓ Auth Flows, Token Refresh & Permission Nav (R2) > validates register form fields and registers new organization [line 61] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6227784Z     ~ Auth Flows, Token Refresh & Permission Nav (R2) > logs out and redirects to /login when refresh fails after 401 [line 119] (covered 219)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6229569Z     ~ Auth Flows, Token Refresh & Permission Nav (R2) > hides nav items and action buttons when role lacks permissions [line 167] (covered 162)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6231491Z     ~ Auth Flows, Token Refresh & Permission Nav (R2) > logs out cleanly when clicking Logout button [line 219] (covered 197)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6232576Z   InventoryPage.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6233851Z     ✓ InventoryPage > renders balances with valuation and low-stock badges [line 41] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6235283Z     ~ InventoryPage > requests only low-stock balances when the filter is ticked [line 51] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6236438Z     ✓ InventoryPage > shows the movement history tab [line 68] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6237786Z     ✓ InventoryPage > records a receipt with the typed payload and closes the dialog [line 94] (killed 10)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6239054Z     ~ InventoryPage > records a transfer with a destination warehouse [line 127] (covered 196)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6240283Z     ~ InventoryPage > records an adjustment as a signed quantity delta [line 159] (covered 196)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6241579Z     ~ InventoryPage > keeps the dialog open and shows the server error when posting fails [line 191] (covered 203)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6243077Z     ~ InventoryPage > shows the error state with retry when balances fail to load [line 210] (covered 196)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6244378Z     ~ InventoryPage > hides Record Movement from users without inventory:move [line 220] (covered 176)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6245532Z   MasterAndOpsPages.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6246689Z     ✓ ProductsPage > creates a product with integer paise and a preferred supplier [line 30] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6248019Z     ~ ProductsPage > deletes a product and hides write actions for read-only users [line 72] (covered 173)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6249232Z     ~ ProductsPage > shows the API error inside the dialog [line 99] (covered 188)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6250486Z     ~ WarehousesPage > creates a warehouse with a nested location and deletes one [line 130] (covered 176)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6251754Z     ~ WarehousesPage > hides write actions for read-only users [line 165] (covered 159)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6253234Z     ✓ AnomaliesPage > acknowledges an open alert and filters by status [line 192] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6254806Z     ~ AnomaliesPage > hides acknowledge for read-only users and shows the empty state [line 217] (covered 154)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6256402Z     ✓ DlqPage > replays a pending job, labels replayed ones, and filters by status [line 254] (killed 7)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6257575Z     ~ DlqPage > shows the load error and the empty state [line 279] (covered 169)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6258648Z     ~ DlqPage > hides replay for users without dlq:replay [line 289] (covered 155)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6259969Z     ~ ForecastPage > runs a forecast for the selected product, scope and horizon [line 317] (covered 168)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6261170Z     ~ ForecastPage > reports an ML outage [line 339] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6261975Z   PagesStates.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6262957Z     ~ Page Loading, Empty & Error States (R2) > Dashboard renders loading state [line 188] (covered 193)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6264226Z     ~ Page Loading, Empty & Error States (R2) > Warehouses renders loading state [line 188] (covered 160)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6265820Z     ~ Page Loading, Empty & Error States (R2) > Suppliers renders loading state [line 188] (covered 163)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6267360Z     ✓ Page Loading, Empty & Error States (R2) > Products renders loading state [line 188] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6268693Z     ✓ Page Loading, Empty & Error States (R2) > Inventory renders loading state [line 188] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6270289Z     ✓ Page Loading, Empty & Error States (R2) > Procurement renders loading state [line 188] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6271588Z     ~ Page Loading, Empty & Error States (R2) > Team & Audit renders loading state [line 188] (covered 162)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6272889Z     ~ Page Loading, Empty & Error States (R2) > Dashboard renders empty state [line 209] (covered 192)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6274253Z     ~ Page Loading, Empty & Error States (R2) > Warehouses renders empty state [line 209] (covered 159)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6275688Z     ~ Page Loading, Empty & Error States (R2) > Suppliers renders empty state [line 209] (covered 162)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6277265Z     ✓ Page Loading, Empty & Error States (R2) > Products renders empty state [line 209] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6278503Z     ~ Page Loading, Empty & Error States (R2) > Inventory renders empty state [line 209] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6279860Z     ✓ Page Loading, Empty & Error States (R2) > Procurement renders empty state [line 209] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6281173Z     ~ Page Loading, Empty & Error States (R2) > Team & Audit renders empty state [line 209] (covered 161)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6282580Z     ~ Page Loading, Empty & Error States (R2) > Dashboard renders error state on API 500 [line 229] (covered 206)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6284028Z     ~ Page Loading, Empty & Error States (R2) > Warehouses renders error state on API 500 [line 229] (covered 174)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6285596Z     ~ Page Loading, Empty & Error States (R2) > Suppliers renders error state on API 500 [line 229] (covered 176)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6287074Z     ~ Page Loading, Empty & Error States (R2) > Products renders error state on API 500 [line 229] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6288409Z     ~ Page Loading, Empty & Error States (R2) > Inventory renders error state on API 500 [line 229] (covered 197)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6289838Z     ~ Page Loading, Empty & Error States (R2) > Procurement renders error state on API 500 [line 229] (covered 252)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6291182Z     ~ Page Loading, Empty & Error States (R2) > Team & Audit renders error state on API 500 [line 229] (covered 175)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6292607Z     ~ Page Loading, Empty & Error States (R2) > Forecast page renders empty state initially [line 248] (covered 162)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6293594Z   Phase2Features.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6295190Z     ✓ Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly [line 119] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6297108Z     ~ Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read [line 171] (covered 198)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6298828Z     ~ Phase 2 Frontend Features & API Client Coverage > supports Dashboard analytics filters and CSV export download [line 210] (covered 206)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6300776Z     ~ Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions [line 250] (covered 180)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6302695Z     ~ Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible [line 305] (covered 169)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6304673Z     ~ Phase 2 Frontend Features & API Client Coverage > renders DlqPage and triggers idempotent replay [line 352] (covered 169)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6305699Z   ProcurementAndForecast.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6307151Z     ✓ Procurement Form, Products & Forecast Baseline Rendering (R2) > validates and submits a new requisition in ProcurementPage [line 43] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6309077Z     ✓ Procurement Form, Products & Forecast Baseline Rendering (R2) > validates Products integer paise preview and creates product [line 117] (killed 2)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6310963Z     ~ Procurement Form, Products & Forecast Baseline Rendering (R2) > displays Baseline label when Forecast API serves seasonal_naive baseline [line 163] (covered 168)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6312962Z     ~ Procurement Form, Products & Forecast Baseline Rendering (R2) > shows Forecast error state when ML service fails [line 223] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6314159Z   ProcurementPage.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6315520Z     ✓ ProcurementPage — requisitions > offers only the actions each status and requester allow [line 91] (killed 9)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6317063Z     ✓ ProcurementPage — requisitions > submits, approves and rejects with the row version [line 109] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6318811Z     ✓ ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab [line 136] (killed 5)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6320384Z     ~ ProcurementPage — requisitions > creates a requisition from the form [line 160] (covered 260)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6321840Z     ~ ProcurementPage — requisitions > shows the API message when an action is rejected [line 186] (covered 258)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6323382Z     ~ ProcurementPage — requisitions > hides every write action from read-only users [line 203] (covered 237)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6325287Z     ✓ ProcurementPage — purchase orders > receives the remaining quantity by default and an edited quantity when changed [line 218] (killed 7)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6326915Z     ✓ ProcurementPage — purchase orders > closes a received PO and hides Receive Goods on it [line 241] (killed 6)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6328536Z     ~ ProcurementPage — purchase orders > shows the empty state when there are no purchase orders [line 257] (covered 240)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6329609Z   ShipmentsPage.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6330677Z     ~ ShipmentsPage > lists shipments and offers tracking actions only for undelivered ones [line 87] (covered 164)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6331968Z     ~ ShipmentsPage > sends advance, delay and deliver tracking events [line 97] (covered 182)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6333204Z     ~ ShipmentsPage > shows the ML delay prediction breakdown and dismisses it [line 114] (covered 180)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6334605Z     ~ ShipmentsPage > opens the tracking history timeline [line 134] (covered 164)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6335780Z     ~ ShipmentsPage > creates a shipment for an open PO with an idempotency key [line 143] (covered 180)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6337042Z     ~ ShipmentsPage > surfaces tracking API errors as an alert [line 173] (covered 186)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6338196Z     ~ ShipmentsPage > hides create and tracking actions from read-only users [line 189] (covered 164)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6339338Z     ~ ShipmentsPage > shows the empty state [line 201] (covered 164)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6340169Z   SuppliersPage.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6341402Z     ✓ SuppliersPage > lists suppliers with on-time rate and document counts [line 33] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6342685Z     ✓ SuppliersPage > sends the search term to the API [line 43] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6343968Z     ✓ SuppliersPage > creates a supplier with nested contact and document metadata [line 59] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6345720Z     ✓ SuppliersPage > shows validation errors and keeps the dialog open on an API error [line 95] (killed 1)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6347080Z     ✓ SuppliersPage > uploads a compliance document and reports success or the API error [line 117] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6348209Z     ~ SuppliersPage > deletes a supplier [line 141] (covered 168)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6349213Z     ~ SuppliersPage > hides create, upload and delete from read-only users [line 158] (covered 162)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6350397Z     ~ SuppliersPage > shows the error state when the list fails [line 170] (covered 176)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6351245Z   TeamAndInvite.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6352126Z     ~ TeamPage > lists members with role labels and the audit log [line 35] (covered 161)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6353167Z     ~ TeamPage > invites a user and shows the dev link notice [line 47] (covered 173)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6354272Z     ~ TeamPage > confirms the invited email when no dev link is returned [line 70] (covered 173)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6355686Z     ~ TeamPage > keeps the dialog open with the API error [line 83] (covered 183)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6356828Z     ~ TeamPage > hides the invite button without users:invite [line 100] (covered 161)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6358329Z     ✓ AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard [line 114] (killed 4)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6359537Z     ~ AcceptInvitePage > validates locally before calling the API [line 144] (covered 35)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6360981Z     ~ AcceptInvitePage > shows the API error for an expired invite [line 151] (covered 115)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6361911Z   WarehousesAndForecast.test.jsx
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6363191Z     ✓ Warehouses & Forecast Pages > renders empty state then creates a warehouse via RHF+Zod modal [line 37] (killed 3)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6364919Z     ~ Warehouses & Forecast Pages > renders ML demand forecast with model version, metrics, and feature contributions [line 74] (covered 168)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6366159Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6366529Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6367300Z src/api/auth.js:12:44
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6368025Z -     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6369010Z +     const res = await apiRequest('/auth/me', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6369638Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6370349Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6371298Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6372217Z     ProductsPage > shows the API error inside the dialog
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6372780Z   and 86 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6373101Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6373112Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6373352Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6373831Z src/api/auth.js:12:61
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6374739Z -     const res = await apiRequest('/auth/me', { skipAuthRetry: true });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6375646Z +     const res = await apiRequest('/auth/me', { skipAuthRetry: false });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6376391Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6377036Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6377903Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6379024Z     ProductsPage > shows the API error inside the dialog
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6379644Z   and 86 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6379996Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6380007Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6380274Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6380871Z src/api/auth.js:25:20
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6381434Z -       skipAuthRetry: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6382015Z +       skipAuthRetry: false,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6382512Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6383324Z     auth API wrappers > posts credentials without auth retry and unwraps session payloads
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6384690Z     Auth Flows, Token Refresh & Permission Nav (R2) > shows server error banner on invalid credentials
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6386181Z     SupplyChainX Frontend Core (1.10) > shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6387009Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6387019Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6387260Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6387822Z src/api/auth.js:39:20
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6388317Z -       skipAuthRetry: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6388961Z +       skipAuthRetry: false,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6389444Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6390324Z     auth API wrappers > posts credentials without auth retry and unwraps session payloads
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6391597Z     Auth Flows, Token Refresh & Permission Nav (R2) > validates register form fields and registers new organization
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6392323Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6392332Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6392572Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6393180Z src/api/auth.js:53:20
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6393754Z -       skipAuthRetry: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6394314Z +       skipAuthRetry: false,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6395017Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6396016Z     auth API wrappers > posts credentials without auth retry and unwraps session payloads
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6397262Z     AcceptInvitePage > prefills the token from the link, joins the workspace and lands on the dashboard
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6398270Z     AcceptInvitePage > shows the API error for an expired invite
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6398819Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6398827Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6399090Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6399643Z src/api/auth.js:60:69
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6400755Z -     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: true });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6401831Z +     await apiRequest('/auth/logout', { method: 'POST', skipAuthRetry: false });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6402613Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6403343Z     auth API wrappers > posts credentials without auth retry and unwraps session payloads
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6404624Z     Auth Flows, Token Refresh & Permission Nav (R2) > logs out cleanly when clicking Logout button
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6405276Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6405286Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6405501Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6406054Z src/api/client.js:56:13
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6406780Z -               body?.error?.code || errorCode('UNAUTHORIZED'),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6407633Z +               body?.error.code || errorCode('UNAUTHORIZED'),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6408237Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6408961Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6409963Z     apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6411308Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6412227Z   and 8 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6412543Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6412551Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6412793Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6413304Z src/api/client.js:57:13
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6413982Z -               body?.error?.message || 'Session expired'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6414834Z +               body?.error.message || 'Session expired'
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6415452Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6416131Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6417183Z     apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6418553Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6419573Z   and 8 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6419859Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6419868Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6420150Z [NoCoverage] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6420745Z src/api/client.js:75:60
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6421547Z -   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = false) {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6422573Z +   function buildAuthHeaders(extraHeaders = {}, hasJsonBody = true) {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6423036Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6423322Z [Survived] MethodExpression
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6423918Z src/api/client.js:93:6
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6424600Z -       !path.startsWith('/auth/login') &&
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6425371Z +       !path.endsWith('/auth/login') &&
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6425973Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6426636Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6427738Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6428628Z     apiRequest > never refreshes for /auth/login
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6429330Z   and 4 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6429633Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6429643Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6429848Z [Survived] MethodExpression
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6430489Z src/api/client.js:94:6
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6431079Z -       !path.startsWith('/auth/register')
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6431814Z +       !path.endsWith('/auth/register')
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6432345Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6433033Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6434302Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6435437Z     apiRequest > never refreshes for /auth/register
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6436023Z   and 3 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6436278Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6436287Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6436514Z [NoCoverage] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6436991Z src/api/client.js:107:21
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6438194Z -     { skipAuthRetry = false, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6439201Z +     { skipAuthRetry = true, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6439671Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6439911Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6440444Z src/api/client.js:125:57
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6441161Z -         return fetchWithAuthRetry(path, buildRequestInit, {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6441847Z -           skipAuthRetry: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6442570Z -           ...(signal ? { signal } : {}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6443179Z -           timeoutMs,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6443641Z -         });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6444335Z +         return fetchWithAuthRetry(path, buildRequestInit, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6445139Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6445797Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6446911Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6448398Z     SupplyChainX Frontend Core (1.10) > automatically refreshes access token on 401 and displays error state with retry on failure
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6449177Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6449188Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6449387Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6449975Z src/api/client.js:126:24
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6450511Z -           skipAuthRetry: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6451172Z +           skipAuthRetry: false,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6451657Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6452334Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6453482Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6455056Z     SupplyChainX Frontend Core (1.10) > automatically refreshes access token on 401 and displays error state with retry on failure
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6455840Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6455848Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6456068Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6456613Z src/api/client.js:127:22
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6457172Z -           ...(signal ? { signal } : {}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6457825Z +           ...(signal ? {} : {}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6458322Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6459327Z     SupplyChainX Frontend Core (1.10) > automatically refreshes access token on 401 and displays error state with retry on failure
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6460087Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6460096Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6460325Z [Survived] ConditionalExpression
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6460952Z src/api/client.js:131:11
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6461604Z -         if (onAuthFailureCallback) onAuthFailureCallback();
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6462414Z +         if (true) onAuthFailureCallback();
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6462943Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6463679Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6465067Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6466507Z     Auth Flows, Token Refresh & Permission Nav (R2) > logs out and redirects to /login when refresh fails after 401
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6467236Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6467244Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6467454Z [NoCoverage] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6467996Z src/api/client.js:184:46
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6468701Z -     formData.append('file', file, file.name || 'document');
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6469507Z +     formData.append('file', file, file.name || "");
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6470129Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6470342Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6470879Z src/api/client.js:194:5
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6471488Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6472085Z +       {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6472440Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6473245Z     master data hooks > uploads supplier documents as compliance and refreshes suppliers
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6474368Z     upload and raw download > uploads multipart form data with the doc type and file name
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6475598Z     upload and raw download > defaults the doc type to compliance and reports upload failures
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6476340Z   and 2 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6476631Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6476640Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6476929Z [NoCoverage] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6477429Z src/api/client.js:194:35
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6478188Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6478861Z +       { skipAuthRetry, ...(signal ? {} : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6479275Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6479487Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6480006Z src/api/client.js:206:5
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6480660Z -       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6481340Z +       () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6481767Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6482505Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6483607Z     upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6485041Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6486028Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6486328Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6486337Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6486566Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6487064Z src/api/client.js:206:12
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6487776Z -       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6488388Z +       () => ({}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6488879Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6489412Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6490450Z     upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6491483Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6492150Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6492376Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6492382Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6492524Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6492979Z src/api/client.js:206:59
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6493549Z -       () => ({ method: 'GET', headers: buildAuthHeaders({}, false) }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6494189Z +       () => ({ method: 'GET', headers: buildAuthHeaders({}, true) }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6494946Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6495521Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6496472Z     upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6497355Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6498095Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6498322Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6498338Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6498509Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6498858Z src/api/client.js:207:5
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6499356Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6499812Z +       {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6500197Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6500757Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6501529Z     upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6502811Z     Phase 2 Frontend Features & API Client Coverage > apiUploadFile and apiFetchRaw handle 401 refresh retry and auth failure cleanly
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6503771Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6504021Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6504029Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6504214Z [NoCoverage] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6504940Z src/api/client.js:207:35
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6505480Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6506288Z +       { skipAuthRetry, ...(signal ? {} : {}) }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6506625Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6506876Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6507363Z src/api/http.js:27:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6508074Z -     const onExternalAbort = () => controller.abort(externalSignal?.reason);
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6509042Z +     const onExternalAbort = () => controller.abort(externalSignal.reason);
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6509764Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6510315Z     apiRequest > honours an external abort signal
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6511196Z     createLinkedSignal > follows a later external abort, and stops following after cleanup
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6512489Z     Auth Flows, Token Refresh & Permission Nav (R2) > validates register form fields and registers new organization
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6513365Z   and 18 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6513675Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6513686Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6513944Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6514777Z src/hooks/useDashboardQueries.js:26:30
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6515708Z -     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6516606Z +     const keys = ['startDate', "", 'warehouseId', 'supplierId', 'productId'];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6517385Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6517962Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6518760Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6519968Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6520975Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6521194Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6521204Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6521535Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6522187Z src/hooks/useDashboardQueries.js:26:56
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6523088Z -     const keys = ['startDate', 'endDate', 'warehouseId', 'supplierId', 'productId'];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6524184Z +     const keys = ['startDate', 'endDate', 'warehouseId', "", 'productId'];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6525147Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6525917Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6527005Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6528408Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6529415Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6529699Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6529711Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6530033Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6530630Z src/hooks/useDashboardQueries.js:41:52
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6531384Z -         const req = apiRequest('/dashboard/summary', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6532312Z +         const req = apiRequest('/dashboard/summary', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6532889Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6533657Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6535345Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6536853Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6537708Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6537986Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6537994Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6538251Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6539028Z src/hooks/useDashboardQueries.js:49:76
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6540027Z -         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6541071Z +         const req = apiRequest(`/analytics/overview${analyticsQueryString}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6541772Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6542565Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6543729Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6545253Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6546209Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6546513Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6546522Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6546783Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6547308Z src/hooks/useDashboardQueries.js:58:61
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6548136Z -         const req = apiRequest('/warehouses?page=1&limit=50', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6549083Z +         const req = apiRequest('/warehouses?page=1&limit=50', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6549616Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6550362Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6551255Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6552597Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6553480Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6553719Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6553729Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6554024Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6554808Z src/hooks/useDashboardQueries.js:67:60
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6555672Z -         const req = apiRequest('/suppliers?page=1&limit=50', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6556504Z +         const req = apiRequest('/suppliers?page=1&limit=50', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6557090Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6557803Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6558708Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6559848Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6560766Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6561018Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6561027Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6561250Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6561848Z src/hooks/useDashboardQueries.js:76:59
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6562588Z -         const req = apiRequest('/products?page=1&limit=50', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6563484Z +         const req = apiRequest('/products?page=1&limit=50', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6564062Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6564890Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6565744Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6566958Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6567767Z   and 12 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6568039Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6568050Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6568318Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6568881Z src/hooks/useInventoryQueries.js:27:9
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6569441Z -           {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6569907Z -             signal,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6570374Z -           }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6570800Z +           {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6571279Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6572054Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6573039Z     InventoryPage > renders balances with valuation and low-stock badges
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6573861Z     InventoryPage > requests only low-stock balances when the filter is ticked
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6574844Z   and 11 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6575305Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6575314Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6575549Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6576172Z src/hooks/useInventoryQueries.js:39:76
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6577003Z -         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6577798Z +         const req = apiRequest(`/inventory/movements?page=${page}&limit=10`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6578285Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6578896Z     inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6579690Z     InventoryPage > shows the movement history tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6580294Z     query keys > inventory caches balances, movements and lookups under their own keys
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6580664Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6580670Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6580845Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6581257Z src/hooks/useInventoryQueries.js:48:60
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6581807Z -         const req = apiRequest('/products?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6582376Z +         const req = apiRequest('/products?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6582869Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6583361Z     inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6584043Z     InventoryPage > renders balances with valuation and low-stock badges
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6584947Z     InventoryPage > requests only low-stock balances when the filter is ticked
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6585465Z   and 10 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6585731Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6585737Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6585917Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6586319Z src/hooks/useInventoryQueries.js:57:62
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6586853Z -         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6587459Z +         const req = apiRequest('/warehouses?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6588002Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6588550Z     inventory hooks > loads movements plus lookups on the movements tab when the user can move stock
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6589182Z     InventoryPage > renders balances with valuation and low-stock badges
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6589839Z     InventoryPage > requests only low-stock balances when the filter is ticked
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6590310Z   and 10 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6590516Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6590522Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6590710Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6591109Z src/hooks/useMasterDataQueries.js:21:81
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6591751Z -         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6592433Z +         const req = apiRequest(`/warehouses?page=${page}&limit=10${searchParam}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6592963Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6593405Z     master data hooks > lists warehouses with page and an encoded search term
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6594009Z     master data hooks > lists without a search parameter when search is blank
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6594799Z     WarehousesPage > creates a warehouse with a nested location and deletes one
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6595408Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6595728Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6595734Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6595964Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6596543Z src/hooks/useMasterDataQueries.js:53:74
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6597129Z -     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6597911Z +     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6598387Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6598902Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6599507Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6600093Z     ProductsPage > shows the API error inside the dialog
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6600514Z   and 4 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6600693Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6600824Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6601032Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6601416Z src/hooks/useMasterDataQueries.js:58:79
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6602044Z -         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6602770Z +         const req = apiRequest(`/products?page=${page}&limit=10${searchParam}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6603247Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6603776Z     master data hooks > lists products with page and an encoded search term
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6604401Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6605298Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6605795Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6605959Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6605964Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6606151Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6606604Z src/hooks/useMasterDataQueries.js:67:15
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6607022Z -       queryKey: ['suppliers', 'dropdown'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6607499Z +       queryKey: [],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6607807Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6608265Z     master data hooks > loads the supplier dropdown only when enabled
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6608839Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6609514Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6609966Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6610158Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6610167Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6610342Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6610738Z src/hooks/useMasterDataQueries.js:67:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6611161Z -       queryKey: ['suppliers', 'dropdown'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6611651Z +       queryKey: ["", 'dropdown'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6611998Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6612457Z     master data hooks > loads the supplier dropdown only when enabled
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6613027Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6613690Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6614153Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6614345Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6614351Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6614654Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6615095Z src/hooks/useMasterDataQueries.js:67:29
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6615717Z -       queryKey: ['suppliers', 'dropdown'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6616282Z +       queryKey: ['suppliers', ""],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6616787Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6617342Z     master data hooks > loads the supplier dropdown only when enabled
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6618255Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6619177Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6619922Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6620148Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6620158Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6620396Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6621038Z src/hooks/useMasterDataQueries.js:70:61
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6621867Z -         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6622753Z +         const req = apiRequest('/suppliers?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6623340Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6623974Z     master data hooks > loads the supplier dropdown only when enabled
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6625080Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6626062Z     ProductsPage > deletes a product and hides write actions for read-only users
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6626748Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6626955Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6626961Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6627149Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6627582Z src/hooks/useMasterDataQueries.js:87:7
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6628055Z -         handlers.onSuccess?.();
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6628457Z +         handlers.onSuccess();
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6629004Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6629547Z     master data hooks > products create/delete call the API, invalidate the list and report errors
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6630242Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6631080Z     Procurement Form, Products & Forecast Baseline Rendering (R2) > validates Products integer paise preview and creates product
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6631582Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6631589Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6631860Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6632258Z src/hooks/useMasterDataQueries.js:89:44
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6632839Z -       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6633393Z +       onError: (/** @type {Error} */ err) => handlers.onError(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6633781Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6634343Z     master data hooks > products create/delete call the API, invalidate the list and report errors
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6635155Z     ProductsPage > shows the API error inside the dialog
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6635447Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6635453Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6635665Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6636057Z src/hooks/useMasterDataQueries.js:103:74
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6636789Z -     const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6637792Z +     const searchParam = search ? `&search=${encodeURIComponent(search)}` : "Stryker was here!";
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6638521Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6639312Z     Auth Flows, Token Refresh & Permission Nav (R2) > hides nav items and action buttons when role lacks permissions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6640274Z     SuppliersPage > lists suppliers with on-time rate and document counts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6641029Z     SuppliersPage > sends the search term to the API
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6641566Z   and 9 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6641853Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6641861Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6642116Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6642712Z src/hooks/useMasterDataQueries.js:105:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6643322Z -       queryKey: ['suppliers', page, search],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6643958Z +       queryKey: ["", page, search],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6644386Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6645229Z     master data hooks > lists suppliers with page and an encoded search term
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6646142Z     Auth Flows, Token Refresh & Permission Nav (R2) > hides nav items and action buttons when role lacks permissions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6647113Z     SuppliersPage > lists suppliers with on-time rate and document counts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6647687Z   and 10 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6647951Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6647960Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6648223Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6648763Z src/hooks/useMasterDataQueries.js:108:80
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6649731Z -         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6650695Z +         const req = apiRequest(`/suppliers?page=${page}&limit=10${searchParam}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6651468Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6652056Z     master data hooks > lists suppliers with page and an encoded search term
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6653111Z     Auth Flows, Token Refresh & Permission Nav (R2) > hides nav items and action buttons when role lacks permissions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6654093Z     SuppliersPage > lists suppliers with on-time rate and document counts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6654899Z   and 10 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6655161Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6655207Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6655434Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6656048Z src/hooks/useMasterDataQueries.js:134:76
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6656942Z -         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: 'compliance' }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6658084Z +         apiUploadFile(`/suppliers/${supplierId}/documents`, { file, docType: "" }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6658820Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6659564Z     master data hooks > uploads supplier documents as compliance and refreshes suppliers
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6660727Z     SuppliersPage > uploads a compliance document and reports success or the API error
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6661262Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6661271Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6661570Z [NoCoverage] BlockStatement
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6662148Z src/hooks/useNotificationFeed.js:14:32
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6662770Z -     if (apiBase.startsWith('/')) {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6663367Z -       return window.location.origin;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6663892Z -     }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6664803Z +     if (apiBase.startsWith('/')) {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6665135Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6665374Z [NoCoverage] BlockStatement
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6665947Z src/hooks/useNotificationFeed.js:19:11
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6666419Z -     } catch {
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6667040Z -       return 'http://localhost:4000';
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6667558Z -     }
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6667973Z +     } catch {}
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6668277Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6668473Z [NoCoverage] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6669220Z src/hooks/useNotificationFeed.js:20:12
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6669926Z -       return 'http://localhost:4000';
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6670797Z +       return "";
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6671113Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6671441Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6671985Z src/hooks/useNotificationFeed.js:29:15
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6672461Z -       queryKey: ['notifications'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6673127Z +       queryKey: [],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6673552Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6674208Z     notification feed > does nothing until authenticated with a token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6675495Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6676703Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6677402Z   and 90 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6677681Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6677692Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6677950Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6678540Z src/hooks/useNotificationFeed.js:29:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6679143Z -       queryKey: ['notifications'],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6679771Z +       queryKey: [""],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6680218Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6680988Z     notification feed > does nothing until authenticated with a token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6682048Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6683507Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6684227Z   and 90 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6684627Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6684637Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6684854Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6685468Z src/hooks/useNotificationFeed.js:42:52
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6686380Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6687339Z +       onSuccess: () => queryClient.invalidateQueries({}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6687964Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6688802Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6690185Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6690997Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6691005Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6691189Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6691846Z src/hooks/useNotificationFeed.js:42:64
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6692715Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6693756Z +       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6694378Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6695406Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6696702Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6697633Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6697642Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6697904Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6698478Z src/hooks/useNotificationFeed.js:42:65
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6699395Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6700401Z +       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6701082Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6701992Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6703412Z     Phase 2 Frontend Features & API Client Coverage > renders NotificationsBell unread badge, expands dropdown, and marks read
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6704141Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6704149Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6704581Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6705434Z src/hooks/useNotificationFeed.js:47:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6706510Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6707452Z +       onSuccess: () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6707945Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6708622Z     notification feed > does nothing until authenticated with a token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6709674Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6710848Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6711588Z   and 90 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6711885Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6711894Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6712146Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6712672Z src/hooks/useNotificationFeed.js:47:52
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6713512Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6717864Z +       onSuccess: () => queryClient.invalidateQueries({}),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6718524Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6719299Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6719945Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6719955Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6720197Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6720755Z src/hooks/useNotificationFeed.js:47:64
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6721657Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6722514Z +       onSuccess: () => queryClient.invalidateQueries({ queryKey: [] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6723201Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6724033Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6725009Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6725018Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6725281Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6725835Z src/hooks/useNotificationFeed.js:47:65
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6726697Z -       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6727634Z +       onSuccess: () => queryClient.invalidateQueries({ queryKey: [""] }),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6728331Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6729150Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6729781Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6729790Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6730009Z [Survived] LogicalOperator
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6730622Z src/hooks/useNotificationFeed.js:52:9
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6731351Z -       if (!isAuthenticated || !token) return undefined;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6732114Z +       if (!isAuthenticated && !token) return undefined;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6732731Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6733333Z     notification feed > does nothing until authenticated with a token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6734325Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6735548Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6736371Z   and 90 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6736855Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6736866Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6737139Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6737823Z src/hooks/useNotificationFeed.js:71:6
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6738445Z -     }, [isAuthenticated, queryClient]);
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6739084Z +     }, []);
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6739495Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6740183Z     notification feed > does nothing until authenticated with a token
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6741435Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6744934Z     ProductsPage > creates a product with integer paise and a preferred supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6746572Z   and 90 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6746860Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6746870Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6747126Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6747779Z src/hooks/useOperationsQueries.js:21:77
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6748651Z -     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : '';
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6749813Z +     const qs = statusFilter ? `&status=${encodeURIComponent(statusFilter)}` : "Stryker was here!";
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6750567Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6751198Z     AnomaliesPage > acknowledges an open alert and filters by status
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6752125Z     AnomaliesPage > hides acknowledge for read-only users and shows the empty state
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6753391Z     Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6754328Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6754724Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6754734Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6754965Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6755621Z src/hooks/useOperationsQueries.js:26:71
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6756507Z -         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6757630Z +         const req = apiRequest(`/anomalies?page=${page}&limit=10${qs}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6758341Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6759083Z     operations hooks > lists anomalies and DLQ records with an optional status filter
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6760147Z     AnomaliesPage > acknowledges an open alert and filters by status
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6761244Z     AnomaliesPage > hides acknowledge for read-only users and shows the empty state
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6762116Z   and 2 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6762420Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6762431Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6762647Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6763349Z src/hooks/useOperationsQueries.js:38:15
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6764060Z -           body: { notes: 'Reviewed by manager' },
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6764875Z +           body: {},
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6765321Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6766029Z     operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6766986Z     AnomaliesPage > acknowledges an open alert and filters by status
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6768129Z     Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6768907Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6768917Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6769142Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6769716Z src/hooks/useOperationsQueries.js:38:24
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6770281Z -           body: { notes: 'Reviewed by manager' },
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6770955Z +           body: { notes: "" },
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6771403Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6772190Z     operations hooks > acknowledges an anomaly and refreshes anomalies and notifications
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6773091Z     AnomaliesPage > acknowledges an open alert and filters by status
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6774202Z     Phase 2 Frontend Features & API Client Coverage > renders AnomaliesPage and acknowledges an alert with synthetic badge visible
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6775069Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6775078Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6775263Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6776947Z src/hooks/useOperationsQueries.js:57:74
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6777899Z -         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6778790Z +         const req = apiRequest(`/dlq?page=${page}&limit=10${statusQuery}`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6779441Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6780059Z     operations hooks > lists anomalies and DLQ records with an optional status filter
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6780897Z     DlqPage > replays a pending job, labels replayed ones, and filters by status
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6781799Z     DlqPage > shows the load error and the empty state
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6782313Z   and 3 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6782562Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6782569Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6782787Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6783250Z src/hooks/useOperationsQueries.js:85:60
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6783986Z -         const req = apiRequest('/products?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6784869Z +         const req = apiRequest('/products?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6785485Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6786109Z     operations hooks > loads forecast lookups and posts a forecast request
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6787035Z     ForecastPage > runs a forecast for the selected product, scope and horizon
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6787703Z     ForecastPage > reports an ML outage
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6788386Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6788622Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6788629Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6788858Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6789483Z src/hooks/useOperationsQueries.js:93:62
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6790290Z -         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6791191Z +         const req = apiRequest('/warehouses?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6791817Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6792402Z     operations hooks > loads forecast lookups and posts a forecast request
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6793297Z     ForecastPage > runs a forecast for the selected product, scope and horizon
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6794027Z     ForecastPage > reports an ML outage
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6794789Z   and 5 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6795129Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6795138Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6795371Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6795931Z src/hooks/useOperationsQueries.js:120:61
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6796692Z -         const req = apiRequest('/rbac/users?page=1&limit=50', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6797523Z +         const req = apiRequest('/rbac/users?page=1&limit=50', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6798067Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6798590Z     operations hooks > loads users when permitted
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6799358Z     query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6800325Z     Page Loading, Empty & Error States (R2) > Team & Audit renders loading state
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6800936Z   and 7 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6801192Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6801200Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6801438Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6801937Z src/hooks/useOperationsQueries.js:129:67
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6802692Z -         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6803539Z +         const req = apiRequest(`/audit?page=${auditPage}&limit=10`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6804161Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6804855Z     operations hooks > loads team data according to permissions and creates invites
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6805804Z     query keys > operations hooks key anomalies, DLQ, forecast lookups and team data
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6806976Z     Page Loading, Empty & Error States (R2) > Team & Audit renders loading state
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6807753Z   and 7 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6808043Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6808053Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6808270Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6808912Z src/hooks/useProcurementController.js:20:17
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6809543Z -   const nullReq = () => null;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6810211Z +   const nullReq = () => undefined;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6810946Z Ran all tests for this mutant.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6811328Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6811578Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6812173Z src/hooks/useProcurementController.js:22:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6812915Z -   const nullPo = () => null;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6813484Z +   const nullPo = () => undefined;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6814068Z Ran all tests for this mutant.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6814407Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6814755Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6815435Z src/hooks/useProcurementController.js:24:21
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6816186Z -   const emptyQtyMap = () => ({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6816779Z +   const emptyQtyMap = () => undefined;
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6817433Z Ran all tests for this mutant.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6817753Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6817956Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6818658Z src/hooks/useProcurementController.js:50:68
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6819616Z -       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6820858Z +       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]._id ?? ''),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6821642Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6822842Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6824112Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6824917Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6824926Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6825200Z [NoCoverage] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6825818Z src/hooks/useProcurementController.js:50:89
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6826799Z -       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6828053Z +       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? "Stryker was here!"),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6828723Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6828957Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6829520Z src/hooks/useProcurementController.js:72:52
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6830365Z -     const [poSupplierId, setPoSupplierId] = useState('');
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6831272Z +     const [poSupplierId, setPoSupplierId] = useState("Stryker was here!");
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6831925Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6832717Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6833776Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6835797Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6836626Z   and 17 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6836849Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6836900Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6837074Z [Survived] BooleanLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6837713Z src/hooks/useProcurementController.js:107:63
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6838602Z -         form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6839502Z +         form.reset({ quantity: 10, unitCostPaise: 1000, submit: false });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6840134Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6840870Z     ProcurementPage — requisitions > creates a requisition from the form
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6842042Z     Procurement Form, Products & Forecast Baseline Rendering (R2) > validates and submits a new requisition in ProcurementPage
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6843312Z     useProcurementController > creating a requisition resets the form and closes the dialog
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6843843Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6843898Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6844071Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6844879Z src/hooks/useProcurementController.js:111:28
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6845482Z -         state.setActionError('');
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6846201Z +         state.setActionError("Stryker was here!");
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6847104Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6848031Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6850087Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6851416Z     useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6852054Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6852147Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6852339Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6852928Z src/hooks/useProcurementController.js:120:58
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6853698Z -     const suppliers = queries.suppliersQuery.data?.data ?? [];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6854896Z +     const suppliers = queries.suppliersQuery.data?.data ?? ["Stryker was here"];
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6855620Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6856443Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6857472Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6858608Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6859400Z   and 17 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6859751Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6859760Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6860004Z [Survived] OptionalChaining
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6860599Z src/hooks/useProcurementController.js:122:13
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6861217Z -       userId: user?.id,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6861672Z +       userId: user.id,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6862202Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6862973Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6864062Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6865465Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6866333Z   and 17 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6866646Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6866654Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6866915Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6867540Z src/hooks/useProcurementQueries.js:21:81
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6868501Z -         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6869516Z +         const req = apiRequest(`/procurement/requisitions?page=${page}&limit=10`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6870171Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6870914Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6871943Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6873164Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6873886Z   and 18 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6874134Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6874140Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6874420Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6875165Z src/hooks/useProcurementQueries.js:27:15
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6875801Z -       queryKey: ['procurement', 'purchase-orders', page],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6876398Z +       queryKey: [],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6876802Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6877393Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6878385Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6879567Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6880271Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6880524Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6880532Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6880805Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6881350Z src/hooks/useProcurementQueries.js:27:16
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6882039Z -       queryKey: ['procurement', 'purchase-orders', page],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6882673Z +       queryKey: ["", 'purchase-orders', page],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6883191Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6883722Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6885049Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6886395Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6887195Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6887440Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6887448Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6887664Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6888236Z src/hooks/useProcurementQueries.js:27:31
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6888884Z -       queryKey: ['procurement', 'purchase-orders', page],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6889780Z +       queryKey: ['procurement', "", page],
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6890361Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6890978Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6891918Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6892999Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6893632Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6893889Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6893898Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6894133Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6894782Z src/hooks/useProcurementQueries.js:30:84
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6895888Z -         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6897066Z +         const req = apiRequest(`/procurement/purchase-orders?page=${page}&limit=10`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6897952Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6898553Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6899766Z     ProcurementPage — requisitions > converts an approved requisition to a PO and switches to the PO tab
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6901051Z     ProcurementPage — purchase orders > receives the remaining quantity by default and an edited quantity when changed
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6901909Z   and 2 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6902152Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6902163Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6902460Z [Survived] ConditionalExpression
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6903104Z src/hooks/useProcurementQueries.js:33:14
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6903649Z -       enabled: tab === 'purchase-orders',
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6904246Z +       enabled: true,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6904861Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6905432Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6906352Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6907556Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6908305Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6908577Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6908586Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6908891Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6909559Z src/hooks/useProcurementQueries.js:39:62
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6910512Z -         const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6911446Z +         const req = apiRequest('/warehouses?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6912061Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6912910Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6913880Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6915789Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6916556Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6916816Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6916823Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6917060Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6917610Z src/hooks/useProcurementQueries.js:47:61
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6918360Z -         const req = apiRequest('/suppliers?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6919160Z +         const req = apiRequest('/suppliers?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6919756Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6920287Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6921188Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6921993Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6922875Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6923086Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6923091Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6923234Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6923681Z src/hooks/useProcurementQueries.js:55:60
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6924417Z -         const req = apiRequest('/products?page=1&limit=100', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6925310Z +         const req = apiRequest('/products?page=1&limit=100', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6925736Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6926237Z     procurement hooks > loads the active tab list plus lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6927151Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6928270Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6928833Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6929036Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6929042Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6929215Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6929624Z src/hooks/useProcurementQueries.js:87:14
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6930291Z -       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6930883Z +       onError: () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6931460Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6932170Z     procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6933223Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6933966Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6934669Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6934884Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6934890Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6935119Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6935696Z src/hooks/useProcurementQueries.js:117:14
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6936362Z -       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6936845Z +       onError: () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6937316Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6938035Z     procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6939127Z     ProcurementPage — requisitions > offers only the actions each status and requester allow
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6940018Z     ProcurementPage — requisitions > submits, approves and rejects with the row version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6940743Z   and 19 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6941047Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6941056Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6941364Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6941900Z src/hooks/useShipmentQueries.js:20:66
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6942859Z -         const req = apiRequest(`/shipments?page=${page}&limit=10`, { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6943708Z +         const req = apiRequest(`/shipments?page=${page}&limit=10`, {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6944407Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6945217Z     shipment hooks > loads shipments and only loads PO options when asked
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6946395Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6947263Z     query keys > procurement and shipments key their lists and lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6947744Z   and 8 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6947926Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6947957Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6948188Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6948700Z src/hooks/useShipmentQueries.js:28:78
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6949331Z -         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', { signal });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6950287Z +         const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', {});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6951065Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6951708Z     shipment hooks > loads shipments and only loads PO options when asked
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6952452Z     query keys > procurement and shipments key their lists and lookups
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6953136Z     ShipmentsPage > creates a shipment for an open PO with an idempotency key
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6953750Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6953758Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6953923Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6954585Z src/hooks/useShipmentQueries.js:54:37
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6955474Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6956100Z +         queryClient.invalidateQueries({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6956510Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6957238Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6958030Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6958690Z     ShipmentsPage > creates a shipment for an open PO with an idempotency key
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6959138Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6959148Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6959342Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6959814Z src/hooks/useShipmentQueries.js:54:49
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6960502Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6961355Z +         queryClient.invalidateQueries({ queryKey: [] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6961980Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6962667Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6963633Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6964871Z     ShipmentsPage > creates a shipment for an open PO with an idempotency key
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6965682Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6965692Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6965923Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6966457Z src/hooks/useShipmentQueries.js:54:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6967189Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6968113Z +         queryClient.invalidateQueries({ queryKey: [""] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6968771Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6969489Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6970276Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6971028Z     ShipmentsPage > creates a shipment for an open PO with an idempotency key
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6971400Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6971406Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6971633Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6972067Z src/hooks/useShipmentQueries.js:57:14
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6972692Z -       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6973225Z +       onError: () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6973666Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6974246Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6975820Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6977069Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6977711Z   and 8 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6977916Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6977921Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6978059Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6978479Z src/hooks/useShipmentQueries.js:67:37
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6979069Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6979716Z +         queryClient.invalidateQueries({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6980200Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6980809Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6981557Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6982232Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6982558Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6982583Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6982775Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6983293Z src/hooks/useShipmentQueries.js:67:49
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6983852Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6984943Z +         queryClient.invalidateQueries({ queryKey: [] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6985444Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6986169Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6986907Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6987630Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6987950Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6988036Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6988276Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6988748Z src/hooks/useShipmentQueries.js:67:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6989342Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6990025Z +         queryClient.invalidateQueries({ queryKey: [""] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6990544Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6991191Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6992131Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6992821Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6993105Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6993110Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6993290Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6993877Z src/hooks/useShipmentQueries.js:68:37
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6994578Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6995305Z +         queryClient.invalidateQueries({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6995708Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6996313Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6997095Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6997820Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6998192Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6998198Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6998386Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6998826Z src/hooks/useShipmentQueries.js:68:49
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.6999515Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7000146Z +         queryClient.invalidateQueries({ queryKey: [] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7000670Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7001268Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7002036Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7002703Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7003024Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7003030Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7003247Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7003707Z src/hooks/useShipmentQueries.js:68:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7004354Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7005255Z +         queryClient.invalidateQueries({ queryKey: [""] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7005797Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7006414Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7007182Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7007495Z     ShipmentsPage > sends advance, delay and deliver tracking events
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7007511Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7007519Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7007857Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7008170Z src/hooks/useShipmentQueries.js:85:37
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7008625Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7008921Z +         queryClient.invalidateQueries({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7009131Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7009622Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7010373Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7010862Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011055Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011065Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011071Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011343Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011645Z src/hooks/useShipmentQueries.js:85:49
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7011996Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7012457Z +         queryClient.invalidateQueries({ queryKey: [] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7012672Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7013246Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7013993Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7014366Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7014728Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7014754Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7014763Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7015056Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7015337Z src/hooks/useShipmentQueries.js:85:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7015779Z -         queryClient.invalidateQueries({ queryKey: ['shipments'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7016158Z +         queryClient.invalidateQueries({ queryKey: [""] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7016360Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7016926Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7017719Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018163Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018402Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018415Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018425Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018637Z [Survived] ObjectLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7018926Z src/hooks/useShipmentQueries.js:86:37
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7019386Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7019671Z +         queryClient.invalidateQueries({});
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7019923Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7020417Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7021209Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7021623Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7021839Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7021851Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7021859Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7022107Z [Survived] ArrayDeclaration
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7022693Z src/hooks/useShipmentQueries.js:86:49
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7023075Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7023411Z +         queryClient.invalidateQueries({ queryKey: [] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7023643Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7024160Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7025371Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7025719Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7025948Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7025960Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7025968Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7026213Z [Survived] StringLiteral
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7026506Z src/hooks/useShipmentQueries.js:86:50
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7026954Z -         queryClient.invalidateQueries({ queryKey: ['notifications'] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7027409Z +         queryClient.invalidateQueries({ queryKey: [""] });
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7027647Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7028222Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7029231Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7029598Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7029852Z   and 1 more test!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7029864Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7029874Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7030055Z [Survived] ArrowFunction
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7030452Z src/hooks/useShipmentQueries.js:88:14
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7030895Z -       onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7031183Z +       onError: () => undefined,
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7031376Z Tests ran:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7032824Z     shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7033605Z     Phase 2 Frontend Features & API Client Coverage > renders ShipmentsPage and displays delay risk + synthetic dataset label + feature contributions
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7033967Z     mutations without optional callbacks > procurement and shipments
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7034212Z   and 8 more tests!
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7034224Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7034231Z 
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7034650Z Ran 4.30 tests per mutant on average.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7035180Z ------------------------------|------------------|----------|-----------|------------|----------|----------|
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7035561Z                               | % Mutation score |          |           |            |          |          |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7036168Z File                          |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7036669Z ------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7037224Z All files                     |  86.22 |   87.19 |      677 |        24 |        103 |        9 |       11 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7037617Z  api                          |  88.32 |   90.43 |      171 |        18 |         20 |        5 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7037953Z   auth.js                     |  75.00 |   75.00 |       18 |         0 |          6 |        0 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7038510Z   client.js                   |  86.96 |   90.23 |      109 |        11 |         13 |        5 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7038957Z   http.js                     |  98.08 |   98.08 |       44 |         7 |          1 |        0 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7039364Z  hooks                        |  85.48 |   86.05 |      506 |         6 |         83 |        4 |       11 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7039891Z   useDashboardQueries.js      |  86.79 |   86.79 |       46 |         0 |          7 |        0 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7040527Z   useInventoryQueries.js      |  92.45 |   92.45 |       49 |         0 |          4 |        0 |        1 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7041077Z   useMasterDataQueries.js     |  88.29 |   88.29 |       98 |         0 |         13 |        0 |        2 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7041626Z   useNotificationFeed.js      |  78.79 |   82.54 |       46 |         6 |         11 |        3 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7042177Z   useOperationsQueries.js     |  91.00 |   91.00 |       91 |         0 |          9 |        0 |        2 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7042751Z   useProcurementController.js |  85.92 |   87.14 |       61 |         0 |          9 |        1 |        0 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7043309Z   useProcurementQueries.js    |  86.75 |   86.75 |       72 |         0 |         11 |        0 |        3 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7043838Z   useShipmentQueries.js       |  69.35 |   69.35 |       43 |         0 |         19 |        0 |        3 |
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7044371Z ------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7045843Z ^[[32m14:57:11 (2492) INFO JsonReporter^[[39m Your report can be found at: file:///home/runner/work/SupplyChainX/SupplyChainX/frontend/reports/mutation/mutation.json
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7047018Z ^[[32m14:57:11 (2492) INFO MutationTestReportHelper^[[39m Final mutation score of 86.22 is greater than or equal to break threshold 75
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.7047531Z ^[[32m14:57:11 (2492) INFO MutationTestExecutor^[[39m Done in 51 seconds.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.8013536Z Post job cleanup.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.9196834Z Cache hit occurred on the primary key stryker-frontend-ce15fef8b2557a542e82874477b6fcac2694cfb53d5a0f30806f230f10835f78, not saving cache.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.9199850Z (node:2677) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.9201049Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:11.9312528Z Post job cleanup.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.0612665Z (node:2685) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.0614156Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.0616175Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.0892963Z Post job cleanup.
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1726377Z [command]/usr/bin/git version
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1765201Z git version 2.56.1
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1801531Z Temporarily overriding HOME='/home/runner/work/_temp/43a5a3c4-0114-45ae-b27a-f64f0f40ab58' before making global git config changes
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1803723Z Adding repository directory to the temporary git global config as a safe directory
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1805585Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1842601Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.1874879Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2128548Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2151929Z http.https://github.com/.extraheader
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2162685Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2236409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2498881Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2534066Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.2929873Z Cleaning up orphan processes
+frontend-mutation	UNKNOWN STEP	2026-12-14T14:57:12.3265948Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
