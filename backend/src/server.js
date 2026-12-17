@@ -2,7 +2,7 @@
 // @ts-check
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { loadRuntimeConfig } from './config/env.js';
+import { assertProductionSecrets, loadRuntimeConfig } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { checkRedisReady, createRedisClient } from './config/redis.js';
@@ -88,6 +88,7 @@ export async function startServer({
   onExit = (code) => process.exit(code),
   registerSignals = true,
 }) {
+  assertProductionSecrets(config);
   await connect(config.MONGO_URI);
   const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(
     config.REDIS_URL,

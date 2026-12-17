@@ -7,7 +7,7 @@ SupplyChainX exposes Prometheus metrics on both the Node.js Express API and Pyth
 Both services expose `GET /metrics` in Prometheus text format **strictly for internal scrapers**:
 
 - Requests bearing `X-Forwarded-For` are rejected (`403 Forbidden`).
-- Otherwise access is granted only if the caller presents a matching `X-Metrics-Token` / `X-Internal-Token` (`METRICS_TOKEN` or fallback `ML_INTERNAL_TOKEN`) **or** connects directly from loopback / private RFC-1918 container bridge networks (`127.0.0.1`, `::1`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
+- Access needs `METRICS_TOKEN`, sent as `X-Metrics-Token` or `Authorization: Bearer <token>` and compared in constant time. The ML service token is never accepted. In production the token is always required, and the API refuses to start without a 16+ character one (`backend/src/config/env.js::assertProductionSecrets`). Outside production, a direct loopback or private-network caller without a token is also allowed, for local scraping.
 
 ## 2. Backend API Metrics (`GET /metrics`)
 

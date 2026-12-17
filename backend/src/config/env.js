@@ -50,6 +50,17 @@ export function loadConfig(rawEnv = process.env) {
   return parsed.data;
 }
 
+/**
+ * Secrets the API must not start without in production. The worker shares the config but serves
+ * no metrics, so this is checked by the API's startServer rather than by the schema.
+ * @param {{ NODE_ENV: string, METRICS_TOKEN: string }} config
+ */
+export function assertProductionSecrets(config) {
+  if (config.NODE_ENV === 'production' && config.METRICS_TOKEN.length < 16) {
+    throw new Error('METRICS_TOKEN must be set (16+ characters) in production');
+  }
+}
+
 export function loadRuntimeConfig() {
   loadEnvFileIfPresent();
   return loadConfig(process.env);

@@ -6,7 +6,7 @@
  * @param {string} term
  * @returns {string}
  */
-export function escapeRegExp(term) {
+function escapeRegExp(term) {
   return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 

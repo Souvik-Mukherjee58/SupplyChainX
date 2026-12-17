@@ -1,5 +1,6 @@
 // Purpose: Prometheus metrics registry and HTTP middleware; internal-only so metrics never leak publicly.
 // @ts-check
+import crypto from 'node:crypto';
 import client from 'prom-client';
 import mongoose from 'mongoose';
 
@@ -145,11 +146,36 @@ function isPrivateOrLoopbackIp(rawIp) {
  * @returns {boolean}
  */
 export function isInternalMetricsRequest(req, config) {
-  const expectedToken = config?.METRICS_TOKEN || config?.ML_INTERNAL_TOKEN;
-  const providedToken = req.headers['x-metrics-token'] || req.headers['x-internal-token'];
-  if (providedToken) return Boolean(expectedToken && providedToken === expectedToken);
-  if (req.headers['x-forwarded-for']) return false;
+  const expectedToken = config?.METRICS_TOKEN ?? '';
+  const providedToken = metricsTokenFrom(req);
+  if (providedToken) return Boolean(expectedToken) && tokensMatch(providedToken, expectedToken);
+  // Production scrapes always need the token: a private network address proves nothing there.
+  if (config?.NODE_ENV === 'production' || req.headers['x-forwarded-for']) return false;
   return isPrivateOrLoopbackIp(req.socket?.remoteAddress || req.ip);
+}
+
+/**
+ * The scrape token from `X-Metrics-Token` or `Authorization: Bearer` (Prometheus `authorization`).
+ * Only METRICS_TOKEN opens /metrics; the ML service's token is never accepted here.
+ * @param {AuthenticatedRequest} req
+ * @returns {string}
+ */
+function metricsTokenFrom(req) {
+  const header = req.headers['x-metrics-token'];
+  if (typeof header === 'string' && header) return header;
+  const auth = req.headers.authorization ?? '';
+  return auth.startsWith('Bearer ') ? auth.slice('Bearer '.length) : '';
+}
+
+/**
+ * Constant-time comparison, so response timing does not reveal how much of a guess was right.
+ * @param {string} provided
+ * @param {string} expected
+ */
+function tokensMatch(provided, expected) {
+  const a = crypto.createHash('sha256').update(provided).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 /**

@@ -83,6 +83,8 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: ${NODE_ENV:-production}
+      # The API refuses to start in production without a 16+ char token (assertProductionSecrets).
+      METRICS_TOKEN: ${METRICS_TOKEN:-local-dev-metrics-token}
       PORT: 4000
       LOG_LEVEL: ${LOG_LEVEL:-info}
       MONGO_URI: mongodb://mongo:27017/supplychainx?replicaSet=rs0

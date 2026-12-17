@@ -81,7 +81,13 @@ function resolveRateLimits(config, overrides) {
 function registerCoreMiddleware(app, { config, logger }) {
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.use(cors({ origin: config.CORS_ORIGIN, credentials: true }));
+  // Exact-match origin: any other origin gets no Access-Control-Allow-Origin at all.
+  app.use(
+    cors({
+      origin: (origin, done) => done(null, origin === config.CORS_ORIGIN ? origin : false),
+      credentials: true,
+    })
+  );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use(requestIdMiddleware);

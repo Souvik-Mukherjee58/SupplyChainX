@@ -1,0 +1,10 @@
+﻿$ npx vitest run tests/integration/security-hardening.test.js  # metrics guard at 08cf0b7
+
+AssertionError: expected [Function] to throw error including 'METRICS_TOKEN' but got '(0 , 
+__vite_ssr_import_3__.assertProdΓÇª'
+AssertionError: expected 200 to be 403 // Object.is equality
+AssertionError: expected 'https://app.example.test' to be undefined
+AssertionError: expected 'https://app.example.test' to be undefined
+      Tests  4 failed | 3 passed (7)
+
+
