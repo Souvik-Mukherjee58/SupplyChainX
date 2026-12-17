@@ -118,7 +118,7 @@ jobs:
         working-directory: ml-service
       - run: mypy app
         working-directory: ml-service
-      - run: pytest tests --cov=app --cov-fail-under=95 -v
+      - run: pytest tests --cov=app --cov-fail-under=97 -v
         working-directory: ml-service
       - run: pip-audit -r ml-service/requirements.txt
 
@@ -160,24 +160,11 @@ jobs:
             ml-service/requirements.txt
             ml-service/requirements-dev.txt
       - run: pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
-      - name: Run ML mutmut suite and enforce >= 80% mutation score
+      - name: Run ML mutmut on the feature and model modules and enforce >= 90% killed
         working-directory: ml-service
         run: |
           mutmut run || true
-          python - << 'EOF'
-          import collections, subprocess, sys
-          res = subprocess.run(["mutmut", "results", "--all", "true"], capture_output=True, text=True, check=False)
-          counts = collections.Counter()
-          for line in res.stdout.splitlines():
-              if ": " in line:
-                  counts[line.split(": ", 1)[1].strip()] += 1
-          killed = counts.get("killed", 0)
-          total = sum(counts.values())
-          score = (killed / total * 100.0) if total else 0.0
-          print(f"ML mutmut summary: {dict(counts)} | killed={killed}/{total} ({score:.2f}%)")
-          if score < 80.0:
-              sys.exit(1)
-          EOF
+          python ../scripts/ml/mutmut_score.py --floor 90
 
   e2e:
     runs-on: ubuntu-latest

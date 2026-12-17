@@ -1,4 +1,4 @@
-// Purpose: Mutation-test the frontend data layer (API client and query hooks), where a silent logic slip corrupts every page.
+﻿// Purpose: Mutation-test the frontend data layer (API client and query hooks), where a silent logic slip corrupts every page.
 /** @type {import('@stryker-mutator/api/core').PartialStrykerOptions} */
 export default {
   packageManager: 'npm',

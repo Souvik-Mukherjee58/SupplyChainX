@@ -25,10 +25,23 @@ mypy_path = "."
 
 [tool.mutmut]
 source_paths = ["app", "scripts"]
-only_mutate = ["app/features.py", "scripts/forecast_metrics.py"]
+only_mutate = [
+    "app/features.py",
+    "app/features_v2.py",
+    "app/feature_math.py",
+    "app/models/robust_zscore.py",
+    "app/models/seasonal_naive.py",
+    "scripts/forecast_metrics.py",
+]
 pytest_add_cli_args_test_selection = [
     "tests/test_drift_and_retrain.py",
+    "tests/test_feature_parity.py",
+    "tests/test_features_exact.py",
     "tests/test_features_leakage.py",
+    "tests/test_forecast_metrics_exact.py",
     "tests/test_hypothesis_properties.py",
+    "tests/test_ml_contract_edges.py",
+    "tests/test_ml_v2.py",
+    "tests/test_model_units.py",
     "tests/test_promotion_and_intervals.py",
 ]

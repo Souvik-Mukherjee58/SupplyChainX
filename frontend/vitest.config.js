@@ -16,7 +16,8 @@ export default defineConfig({
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/main.jsx'],
       thresholds: {
-        lines: 90,
+        lines: 95,
+        branches: 90,
       },
     },
   },
