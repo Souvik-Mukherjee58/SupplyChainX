@@ -5,7 +5,7 @@ import { createApp } from '../../src/app.js';
 import { DeadLetterRecord, OutboxEvent } from '../../src/queues/models.js';
 import { Requisition } from '../../src/modules/procurement/model.js';
 import { Notification } from '../../src/modules/notifications/model.js';
-import { dispatchOutboxEvents } from '../../src/queues/processor.js';
+import { dispatchOutboxEvents } from '../../src/queues/outboxDispatcher.js';
 import { runOutboxEventsInline } from '../../src/workflows/outboxRunner.js';
 import {
   CARRIER_CODES,
@@ -177,8 +177,24 @@ describe('DLQ Replay (A1), Outbox Crash Recovery (A2), Workflow B Delay Alert (A
         return { id: data.eventKey };
       },
     };
-    const secondAttempt = await dispatchOutboxEvents({ queue: recoveredQueue });
-    expect(secondAttempt).toBe(3);
+    // All three events share one stock position, so the relay releases them one at a time
+    // (ADR-029). Drain it the way the worker does: complete each dispatched event, poll again.
+    let polls = 0;
+    while (polls < 10) {
+      polls += 1;
+      const before = dispatched.length;
+      await dispatchOutboxEvents({ queue: recoveredQueue });
+      if (dispatched.length === before) break;
+      for (const d of dispatched.slice(before)) {
+        await OutboxEvent.updateOne(
+          { _id: d.data.outboxEventId },
+          { $set: { status: 'COMPLETED' } }
+        );
+      }
+    }
+    expect(dispatched).toHaveLength(3);
+    const created = await OutboxEvent.find({ orgId }).sort({ createdAt: 1, _id: 1 }).lean();
+    expect(dispatched.map((d) => d.data.outboxEventId)).toEqual(created.map((e) => String(e._id)));
     expect(dispatched.filter((d) => d.name === 'inventory.low_stock')).toHaveLength(1);
 
     const lowStockEvents = await OutboxEvent.find({

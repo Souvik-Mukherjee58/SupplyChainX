@@ -1,0 +1,6 @@
+$ npx vitest run tests/integration/outbox-ordering.test.js  # dispatcher/model/movement helpers at f05a24b (no aggregate ordering)
+     × dispatches the events of one aggregate one at a time, oldest first 85ms
+     × different aggregates and unkeyed events are not held back by each other 64ms
+     × a dead-lettered event parks only its own aggregate until it is replayed 44ms
+     × a stock movement tags both of its events with its stock position as the aggregate 218ms
+      Tests  4 failed | 1 passed (5)

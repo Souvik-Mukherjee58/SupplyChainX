@@ -9,7 +9,8 @@ import { createRedisClient } from './config/redis.js';
 import { observeJobDuration } from './observability/metrics.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
 import { queueRepository } from './queues/repository.js';
-import { dispatchOutboxEvents, executeIdempotently, recordDeadLetter } from './queues/processor.js';
+import { dispatchOutboxEvents } from './queues/outboxDispatcher.js';
+import { executeIdempotently, recordDeadLetter } from './queues/processor.js';
 import {
   createWorkflowHandlers,
   extractJobRequestId,

@@ -19,6 +19,12 @@ const outboxEventSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    // Events with the same aggregateKey are processed one at a time, in creation order
+    // (dispatchOutboxEvents). Null means the event orders against nothing.
+    aggregateKey: {
+      type: String,
+      default: null,
+    },
     payload: {
       type: mongoose.Schema.Types.Mixed,
       required: true,
@@ -56,6 +62,7 @@ const outboxEventSchema = new mongoose.Schema(
 
 outboxEventSchema.index({ orgId: 1, eventKey: 1 }, { unique: true });
 outboxEventSchema.index({ status: 1, createdAt: 1 });
+outboxEventSchema.index({ aggregateKey: 1, status: 1 });
 
 export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);
 

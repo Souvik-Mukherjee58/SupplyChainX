@@ -37,10 +37,13 @@ async function emitMovementOutbox({
   session,
 }) {
   const normRequestId = requestId ? String(requestId) : null;
+  // Both events concern one stock position, so they share an aggregate and run in order.
+  const aggregateKey = `inventory:${orgId.toString()}:${product._id.toString()}:${warehouse._id.toString()}`;
   /** @type {Array<Record<string, unknown>>} */
   const outboxDocs = [
     {
       orgId,
+      aggregateKey,
       eventType: 'inventory.anomaly_check',
       eventKey: `anomaly_check:${movement._id.toString()}`,
       requestId: normRequestId,
@@ -57,6 +60,7 @@ async function emitMovementOutbox({
   if (quantityDelta < 0 && sourceBalance.quantity <= (product.reorderPoint ?? 0)) {
     outboxDocs.push({
       orgId,
+      aggregateKey,
       eventType: 'inventory.low_stock',
       eventKey: `low_stock:${movement._id.toString()}`,
       requestId: normRequestId,

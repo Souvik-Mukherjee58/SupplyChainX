@@ -51,6 +51,20 @@ export const queueRepository = {
   },
 
   /**
+   * Aggregates that already have an event in flight (DISPATCHED, including while BullMQ
+   * retries it) or parked in the dead-letter queue; their later events must wait.
+   * @param {string[]} aggregateKeys
+   * @returns {Promise<string[]>}
+   */
+  async findBusyAggregateKeys(aggregateKeys) {
+    if (aggregateKeys.length === 0) return [];
+    return OutboxEvent.distinct('aggregateKey', {
+      aggregateKey: { $in: aggregateKeys },
+      status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
+    });
+  },
+
+  /**
    * @param {IdLike} id
    */
   async markOutboxDispatched(id) {

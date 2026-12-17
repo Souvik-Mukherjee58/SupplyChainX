@@ -1,11 +1,8 @@
 import mongoose from 'mongoose';
 import { describe, expect, it, vi } from 'vitest';
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from '../src/queues/models.js';
-import {
-  dispatchOutboxEvents,
-  executeIdempotently,
-  recordDeadLetter,
-} from '../src/queues/processor.js';
+import { executeIdempotently, recordDeadLetter } from '../src/queues/processor.js';
+import { dispatchOutboxEvents } from '../src/queues/outboxDispatcher.js';
 import { Warehouse } from '../src/modules/warehouses/model.js';
 
 describe('Worker & Queue Idempotency, Crash Safety, Outbox & DLQ (2.1)', () => {
