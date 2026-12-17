@@ -53,6 +53,14 @@ describe('ML v2 Delivery Delay Prediction Logging & Workflow C Anomaly Alerts (2
     };
 
     const app = createApp({ config, fetchImpl: mockFetch });
+    /** @type {Array<{ room: string, event: string, payload: any }>} */
+    const emitted = [];
+    app.locals.io = {
+      to: (/** @type {string} */ room) => ({
+        emit: (/** @type {string} */ event, /** @type {any} */ payload) =>
+          emitted.push({ room, event, payload }),
+      }),
+    };
     const orgA = await registerOrg(app, 'ml-delayA@test.dev', 'ML Delay Org A');
     const orgB = await registerOrg(app, 'ml-delayB@test.dev', 'ML Delay Org B');
 
@@ -155,6 +163,11 @@ describe('ML v2 Delivery Delay Prediction Logging & Workflow C Anomaly Alerts (2
     expect(predictRes.body.data.inputsHash).toMatch(/^[a-f0-9]{64}$/);
     expect(predictRes.body.data.featureContributions).toHaveLength(2);
     expect(capturedMlPayload.distanceKm).toBe(1800);
+    // A high-risk prediction notifies the org's room in real time, and only that org's room.
+    const delayEvents = emitted.filter((e) => e.payload?.type === 'shipment_delayed');
+    expect(delayEvents.length).toBeGreaterThanOrEqual(1);
+    expect(delayEvents.every((e) => e.room === `org:${orgA.orgId}`)).toBe(true);
+    expect(delayEvents[0]?.event).toBe('notification:created');
 
     // Mark shipment delayed & delivered -> PredictionLog gets actualOutcome evaluated!
     await request(app)

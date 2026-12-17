@@ -59,6 +59,17 @@ jobs:
 
   backend-tests:
     runs-on: ubuntu-latest
+    # Redis lets the coverage run include tests/integration-redis (worker, pub/sub, in-process worker).
+    services:
+      redis:
+        image: redis:7.4.1-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,6 +78,8 @@ jobs:
           cache: 'npm'
       - run: npm --prefix backend ci
       - run: npm --prefix backend run test:coverage
+        env:
+          REDIS_URL: redis://localhost:6379
 
   backend-redis-integration:
     runs-on: ubuntu-latest

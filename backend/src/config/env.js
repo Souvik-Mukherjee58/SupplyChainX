@@ -2,6 +2,7 @@
 // @ts-check
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { BOOLEAN_STRINGS } from '@supplychainx/shared/domain';
 import { z } from 'zod';
 
 export const envSchema = z.object({
@@ -23,6 +24,11 @@ export const envSchema = z.object({
   API_RATE_LIMIT_IP: z.coerce.number().int().positive().default(600),
   API_RATE_LIMIT_USER: z.coerce.number().int().positive().default(300),
   UPLOAD_DIR: z.string().min(1).default('./uploads'),
+  // Run the BullMQ worker inside the API process (free-tier deploy with no separate worker).
+  WORKER_IN_PROCESS: z
+    .enum(BOOLEAN_STRINGS)
+    .default('false')
+    .transform((v) => v === 'true'),
 });
 
 export function loadEnvFileIfPresent() {

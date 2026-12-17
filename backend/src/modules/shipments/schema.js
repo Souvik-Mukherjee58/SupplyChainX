@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { CARRIER_CODES } from './carrierAdapter.js';
-import { QUERY_BOOLEANS, SHIPMENT_STATUSES } from '@supplychainx/shared/domain';
+import { BOOLEAN_STRINGS, SHIPMENT_STATUSES } from '@supplychainx/shared/domain';
 
 export const shipmentIdParamSchema = z
   .object({
@@ -51,7 +51,7 @@ export const listShipmentsQuerySchema = paginationQuerySchema
   .extend({
     status: z.enum(SHIPMENT_STATUSES).optional(),
     delayed: z
-      .enum(QUERY_BOOLEANS)
+      .enum(BOOLEAN_STRINGS)
       .optional()
       .transform((v) => (v === undefined ? undefined : v === 'true')),
     purchaseOrderId: objectIdSchema.optional(),

@@ -1,6 +1,7 @@
-// Purpose: API process entry point: load config, connect dependencies, start HTTP, and shut down gracefully.
+// Purpose: API process entry point: load config, connect dependencies, start HTTP (and, with WORKER_IN_PROCESS, the queue worker), and shut down gracefully.
 // @ts-check
 import http from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { loadRuntimeConfig } from './config/env.js';
 import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
@@ -9,40 +10,89 @@ import { createQueues } from './queues/queues.js';
 import { attachSocketServer, subscribeRedisNotifications } from './realtime/socket.js';
 import { checkMlReady } from './utils/httpFetch.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
+import { createWorkerRuntime } from './worker.js';
 import { createApp } from './app.js';
 
+/** @typedef {import('./types/common.js').AppConfig} AppConfig */
+/** @typedef {import('./types/common.js').LoggerLike} LoggerLike */
 /** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('./types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 
-const config = loadRuntimeConfig();
-const logger = createLogger(config.LOG_LEVEL);
-
 /**
- * Connect Redis client and initialize BullMQ queues gracefully if Redis is available.
+ * Connect the Redis client and BullMQ queues; Redis is optional, so failure leaves them null.
  * @param {string} redisUrl
+ * @param {LoggerLike} logger
  */
-async function connectInfraClients(redisUrl) {
-  /** @type {RedisClientLike | null} */
-  let redisClient = null;
-  /** @type {WorkflowQueueLike | null} */
-  let workflowsQueue = null;
-  /** @type {(() => Promise<void>) | null} */
-  let closeQueues = null;
+async function connectInfraClients(redisUrl, logger) {
   try {
-    redisClient = await createRedisClient(redisUrl, logger);
+    const redisClient = await createRedisClient(redisUrl, logger);
     const queues = createQueues(redisUrl);
-    workflowsQueue = queues.workflowsQueue;
-    closeQueues = queues.close;
+    return { redisClient, workflowsQueue: queues.workflowsQueue, closeQueues: queues.close };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     logger.warn({ err: msg }, 'Redis initial connect failed; /ready will report degraded');
+    return { redisClient: null, workflowsQueue: null, closeQueues: null };
   }
-  return { redisClient, workflowsQueue, closeQueues };
 }
 
-async function start() {
-  await connectDb(config.MONGO_URI);
-  const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(config.REDIS_URL);
+/**
+ * @param {string} redisUrl
+ * @param {import('./realtime/socket.js').SocketServerLike} io
+ * @param {LoggerLike} logger
+ * @returns {Promise<RedisClientLike | null>}
+ */
+async function subscribeOrNull(redisUrl, io, logger) {
+  try {
+    return await subscribeRedisNotifications(redisUrl, io, logger);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    logger.warn({ err: msg }, 'Redis notification pubsub subscription unavailable');
+    return null;
+  }
+}
+
+/**
+ * The queue worker runs in its own process unless WORKER_IN_PROCESS is set, which the
+ * free-tier deployment uses to avoid paying for a second service (render.free.yaml).
+ * @param {AppConfig} config
+ * @param {LoggerLike} logger
+ * @param {RedisClientLike | null} redisClient
+ */
+function startInProcessWorker(config, logger, redisClient) {
+  if (!config.WORKER_IN_PROCESS) return null;
+  if (!redisClient) {
+    logger.warn({}, 'WORKER_IN_PROCESS is set but Redis is unavailable; worker not started');
+    return null;
+  }
+  const runtime = createWorkerRuntime({ config, logger, redisPublisher: redisClient });
+  logger.info({}, 'In-process queue worker started (WORKER_IN_PROCESS=true)');
+  return runtime;
+}
+
+/**
+ * Start the API. Resolves once the HTTP server is listening.
+ * @param {{
+ *   config: AppConfig,
+ *   logger: LoggerLike,
+ *   connect?: (uri: string) => Promise<unknown>,
+ *   disconnect?: () => Promise<void>,
+ *   onExit?: (code: number) => void,
+ *   registerSignals?: boolean
+ * }} params
+ */
+export async function startServer({
+  config,
+  logger,
+  connect = connectDb,
+  disconnect = disconnectDb,
+  onExit = (code) => process.exit(code),
+  registerSignals = true,
+}) {
+  await connect(config.MONGO_URI);
+  const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(
+    config.REDIS_URL,
+    logger
+  );
 
   const checkReady = async () => ({
     ...(await checkDbReady()),
@@ -59,34 +109,39 @@ async function start() {
 
   const io = attachSocketServer(server, config, logger);
   app.locals.io = io;
+  const redisSubscriber = await subscribeOrNull(config.REDIS_URL, io, logger);
+  const workerRuntime = startInProcessWorker(config, logger, redisClient);
 
-  /** @type {RedisClientLike | null} */
-  let redisSubscriber = null;
-  try {
-    redisSubscriber = await subscribeRedisNotifications(config.REDIS_URL, io, logger);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    logger.warn({ err: msg }, 'Redis notification pubsub subscription unavailable');
-  }
-
-  server.listen(config.PORT, () => {
-    logger.info({ port: config.PORT, env: config.NODE_ENV }, 'Backend API listening');
-  });
+  await new Promise((resolve) => server.listen(config.PORT, () => resolve(undefined)));
+  logger.info({ port: config.PORT, env: config.NODE_ENV }, 'Backend API listening');
 
   const shutdown = createGracefulShutdown({
     logger,
     io,
     server,
-    workerRuntime: closeQueues ? { close: closeQueues } : null,
+    workerRuntime: {
+      async close() {
+        if (workerRuntime) await workerRuntime.close();
+        if (closeQueues) await closeQueues();
+      },
+    },
     redisClients: [redisSubscriber, redisClient],
-    disconnectDbFn: disconnectDb,
+    disconnectDbFn: disconnect,
+    onExit,
   });
 
-  process.on('SIGINT', () => shutdown('SIGINT'));
-  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  if (registerSignals) {
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+  }
+  return { app, server, io, workerRuntime, shutdown };
 }
 
-start().catch((err) => {
-  logger.error({ err }, 'Failed to start backend API');
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const config = loadRuntimeConfig();
+  const logger = createLogger(config.LOG_LEVEL);
+  startServer({ config, logger }).catch((err) => {
+    logger.error({ err }, 'Failed to start backend API');
+    process.exit(1);
+  });
+}

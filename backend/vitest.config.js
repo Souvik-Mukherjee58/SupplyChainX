@@ -7,19 +7,24 @@ export default defineConfig({
     isolate: false,
     testTimeout: 30000,
     hookTimeout: 60000,
-    exclude: ['node_modules/**', '.stryker-tmp/**', 'tests/integration-redis/**'],
+    // The Redis suite runs too whenever REDIS_URL is set (CI's backend-tests job has a Redis
+    // service), so whole-source coverage includes the worker and pub/sub paths.
+    exclude: [
+      'node_modules/**',
+      '.stryker-tmp/**',
+      ...(process.env['REDIS_URL'] ? [] : ['tests/integration-redis/**']),
+    ],
     globalSetup: ['./tests/globalSetup.js'],
     setupFiles: ['./tests/setup.js'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: [
-        'src/modules/**/service.js',
-        'src/modules/**/*Service.js',
-        'src/modules/**/delayPredictor.js',
-      ],
+      include: ['src/**/*.js'],
       thresholds: {
-        lines: 97,
+        lines: 90,
+        'src/modules/**/service.js': { lines: 97 },
+        'src/modules/**/*Service.js': { lines: 97 },
+        'src/modules/**/delayPredictor.js': { lines: 97 },
       },
     },
   },

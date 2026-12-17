@@ -88,9 +88,9 @@ export const NOTIFICATION_TYPES = Object.freeze([
 /** @type {readonly ['PENDING', 'REPLAYED']} */
 export const DLQ_STATUSES = Object.freeze(['PENDING', 'REPLAYED']);
 
-/** Query-string booleans, before coercion. */
+/** Booleans as they arrive in query strings and environment variables, before coercion. */
 /** @type {readonly ['true', 'false']} */
-export const QUERY_BOOLEANS = Object.freeze(['true', 'false']);
+export const BOOLEAN_STRINGS = Object.freeze(['true', 'false']);
 
 /** ISO 4217 code for every amount the system stores; amounts are integer minor units (paise). */
 export const DEFAULT_CURRENCY = 'INR';
