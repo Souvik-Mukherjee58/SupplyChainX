@@ -1,0 +1,50 @@
+== seed synthetic data through the API
+== fingerprint before
+anomalyalerts 0 e3b0c44298fc1c14
+auditlogs 4 84a45c3a0a2c3ade
+deadletterrecords 0 e3b0c44298fc1c14
+goodsreceipts 0 e3b0c44298fc1c14
+httpidempotencyrecords 0 e3b0c44298fc1c14
+inventorybalances 0 e3b0c44298fc1c14
+invites 0 e3b0c44298fc1c14
+notifications 0 e3b0c44298fc1c14
+organizations 1 9a4a01c32f3dccad
+outboxevents 0 e3b0c44298fc1c14
+predictionlogs 0 e3b0c44298fc1c14
+processedjobs 0 e3b0c44298fc1c14
+products 0 e3b0c44298fc1c14
+purchaseorders 0 e3b0c44298fc1c14
+refreshtokens 1 d618767904fbe8bd
+requisitions 0 e3b0c44298fc1c14
+shipments 0 e3b0c44298fc1c14
+stockmovements 0 e3b0c44298fc1c14
+suppliers 0 e3b0c44298fc1c14
+users 1 9a96b08def9491de
+warehouses 3 6edbce6849571928
+== back up, destroy, restore
+backup written: /tmp/tmp.IWBdEnBTPT/drill.archive.gz (3223 bytes)
+restored from /tmp/tmp.IWBdEnBTPT/drill.archive.gz
+== fingerprint after
+anomalyalerts 0 e3b0c44298fc1c14
+auditlogs 4 84a45c3a0a2c3ade
+deadletterrecords 0 e3b0c44298fc1c14
+goodsreceipts 0 e3b0c44298fc1c14
+httpidempotencyrecords 0 e3b0c44298fc1c14
+inventorybalances 0 e3b0c44298fc1c14
+invites 0 e3b0c44298fc1c14
+notifications 0 e3b0c44298fc1c14
+organizations 1 9a4a01c32f3dccad
+outboxevents 0 e3b0c44298fc1c14
+predictionlogs 0 e3b0c44298fc1c14
+processedjobs 0 e3b0c44298fc1c14
+products 0 e3b0c44298fc1c14
+purchaseorders 0 e3b0c44298fc1c14
+refreshtokens 1 d618767904fbe8bd
+requisitions 0 e3b0c44298fc1c14
+shipments 0 e3b0c44298fc1c14
+stockmovements 0 e3b0c44298fc1c14
+suppliers 0 e3b0c44298fc1c14
+users 1 9a96b08def9491de
+warehouses 3 6edbce6849571928
+== the restored data serves the API
+restore drill passed: 21 collections identical, login and reads work

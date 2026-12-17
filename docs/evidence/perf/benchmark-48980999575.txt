@@ -1,0 +1,1661 @@
+﻿2026-12-12T13:40:31.5657831Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {216892de-620d-423c-a781-18a6262d803c}
+Region: us-east-1
+Cloud: AWS
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Complete job name: k6-benchmark
+﻿2026-12-12T13:40:33.2730463Z ##[group]Run actions/checkout@v4
+with:
+  repository: Souvik-Mukherjee58/SupplyChainX
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: Souvik-Mukherjee58/SupplyChainX
+##[group]Getting Git version info
+Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/5c443b94-7bdb-4730-8754-4837e9d2a195' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+[command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0d1b52a5d77be7c295c8995ed8065eb6d3e5b780:refs/remotes/origin/build/phase2
+From https://github.com/Souvik-Mukherjee58/SupplyChainX
+ * [new ref]         0d1b52a5d77be7c295c8995ed8065eb6d3e5b780 -> origin/build/phase2
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B build/phase2 refs/remotes/origin/build/phase2
+Switched to a new branch 'build/phase2'
+branch 'build/phase2' set up to track 'origin/build/phase2'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+0d1b52a5d77be7c295c8995ed8065eb6d3e5b780
+﻿2026-12-12T13:40:37.1280277Z ##[group]Run echo "PHASE=benchmark"
+^[[36;1mecho "PHASE=benchmark"^[[0m
+^[[36;1mecho "COMMIT=$(git rev-parse HEAD)"^[[0m
+^[[36;1muname -a^[[0m
+^[[36;1mnproc^[[0m
+^[[36;1mlscpu | grep -E "Model name|CPU\(s\):" || true^[[0m
+^[[36;1mfree -h^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+PHASE=benchmark
+COMMIT=0d1b52a5d77be7c295c8995ed8065eb6d3e5b780
+Linux ip-10-0-138-79 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+4
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+NUMA node0 CPU(s):                       0-3
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       875Mi        13Gi        43Mi       849Mi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+﻿2026-12-12T13:40:37.1544489Z ##[group]Run docker compose up -d --build --wait
+^[[36;1mdocker compose up -d --build --wait^[[0m
+^[[36;1mdocker compose ps^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  AUTH_RATE_LIMIT_MAX: 50000
+  API_RATE_LIMIT_IP: 100000
+  API_RATE_LIMIT_USER: 100000
+##[endgroup]
+ Image mongo:7.0.14 Pulling 
+ Image redis:7.4.1-alpine Pulling 
+ Image mongo:7.0.14 Pulling 
+ 4e04312eb23d Pulling fs layer 0B
+ c3c840e83f39 Pulling fs layer 0B
+ d5f1c01a7ebb Pulling fs layer 0B
+ 7c9096921d54 Pulling fs layer 0B
+ 6414378b6477 Pulling fs layer 0B
+ a725a2af1a73 Pulling fs layer 0B
+ 8de1f8e4e0aa Pulling fs layer 0B
+ 3d555933d128 Pulling fs layer 0B
+ 4e04312eb23d Pulling fs layer 0B
+ 8de1f8e4e0aa Pulling fs layer 0B
+ c3c840e83f39 Pulling fs layer 0B
+ d5f1c01a7ebb Pulling fs layer 0B
+ a725a2af1a73 Pulling fs layer 0B
+ 6414378b6477 Pulling fs layer 0B
+ 7c9096921d54 Pulling fs layer 0B
+ 3d555933d128 Pulling fs layer 0B
+ 37d63ae71d35 Pulling fs layer 0B
+ be83d0fd33a3 Pulling fs layer 0B
+ 369ad5b9119b Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ b3d150cb1b6c Pulling fs layer 0B
+ da9db072f522 Pulling fs layer 0B
+ dd8d46bd4047 Pulling fs layer 0B
+ 5057e26f1a86 Pulling fs layer 0B
+ 37d63ae71d35 Download complete 0B
+ be83d0fd33a3 Download complete 0B
+ 4f4fb700ef54 Already exists 0B
+ da9db072f522 Downloading 2.097MB
+ 5057e26f1a86 Download complete 0B
+ 369ad5b9119b Download complete 0B
+ 4e04312eb23d Download complete 0B
+ dd8d46bd4047 Download complete 0B
+ 8de1f8e4e0aa Download complete 0B
+ d5f1c01a7ebb Download complete 0B
+ c3c840e83f39 Download complete 0B
+ d5f1c01a7ebb Download complete 0B
+ 7c9096921d54 Download complete 0B
+ 4e04312eb23d Download complete 0B
+ 6414378b6477 Downloading 7.34MB
+ a725a2af1a73 Download complete 0B
+ 6414378b6477 Downloading 7.34MB
+ 7c9096921d54 Download complete 0B
+ c3c840e83f39 Download complete 0B
+ 8de1f8e4e0aa Download complete 0B
+ a725a2af1a73 Download complete 0B
+ b3d150cb1b6c Downloading 8.389MB
+ 6414378b6477 Downloading 17.83MB
+ 3d555933d128 Downloading 14.68MB
+ 84a84ac670b3 Downloading 2.097MB
+ da9db072f522 Download complete 0B
+ d7a06bd68a25 Download complete 0B
+ d7a06bd68a25 Download complete 0B
+ 6414378b6477 Downloading 17.83MB
+ 3d555933d128 Downloading 14.68MB
+ 84a84ac670b3 Downloading 1.049MB
+ a753f545fc5f Download complete 0B
+ aa0eb7eb5784 Download complete 0B
+ dd8d46bd4047 Pull complete 0B
+ da9db072f522 Pull complete 0B
+ b3d150cb1b6c Download complete 0B
+ 3d555933d128 Downloading 26.21MB
+ 84a84ac670b3 Download complete 0B
+ 6414378b6477 Downloading 27.26MB
+ 6414378b6477 Downloading 27.26MB
+ 3d555933d128 Downloading 26.21MB
+ be83d0fd33a3 Pull complete 0B
+ 84a84ac670b3 Download complete 0B
+ 5057e26f1a86 Pull complete 0B
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Download complete 0B
+ 3d555933d128 Downloading 32.51MB
+ 6414378b6477 Download complete 0B
+ 3d555933d128 Downloading 32.51MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 39.85MB
+ 4f4fb700ef54 Extracting 1B
+ 3d555933d128 Downloading 39.85MB
+ 369ad5b9119b Pull complete 0B
+ b3d150cb1b6c Pull complete 0B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 37d63ae71d35 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ Image redis:7.4.1-alpine Pulled 
+ 3d555933d128 Downloading 56.62MB
+ 3d555933d128 Downloading 56.62MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 66.06MB
+ 3d555933d128 Downloading 66.06MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 73.4MB
+ 3d555933d128 Downloading 73.4MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 85.98MB
+ 3d555933d128 Downloading 85.98MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 96.47MB
+ 3d555933d128 Downloading 96.47MB
+ d5f1c01a7ebb Pull complete 0B
+ d5f1c01a7ebb Pull complete 0B
+ 7c9096921d54 Extracting 1B
+ 7c9096921d54 Extracting 1B
+ 6414378b6477 Pull complete 0B
+ 6414378b6477 Pull complete 0B
+ 3d555933d128 Downloading 99.61MB
+ 3d555933d128 Downloading 99.61MB
+ 7c9096921d54 Pull complete 0B
+ 8de1f8e4e0aa Pull complete 0B
+ c3c840e83f39 Pull complete 0B
+ c3c840e83f39 Pull complete 0B
+ 8de1f8e4e0aa Pull complete 0B
+ a725a2af1a73 Pull complete 0B
+ 7c9096921d54 Pull complete 0B
+ a725a2af1a73 Pull complete 0B
+ 3d555933d128 Downloading 116.4MB
+ 3d555933d128 Downloading 116.4MB
+ 3d555933d128 Downloading 126.9MB
+ 3d555933d128 Downloading 126.9MB
+ 3d555933d128 Downloading 133.2MB
+ 3d555933d128 Downloading 133.2MB
+ 3d555933d128 Downloading 146.8MB
+ 3d555933d128 Downloading 146.8MB
+ 3d555933d128 Downloading 156.2MB
+ 3d555933d128 Downloading 156.2MB
+ 3d555933d128 Downloading 166.7MB
+ 3d555933d128 Downloading 166.7MB
+ 3d555933d128 Downloading 170.9MB
+ 3d555933d128 Downloading 170.9MB
+ 3d555933d128 Downloading 186.6MB
+ 3d555933d128 Downloading 186.6MB
+ 3d555933d128 Downloading 196.1MB
+ 3d555933d128 Downloading 196.1MB
+ 3d555933d128 Downloading 200.3MB
+ 3d555933d128 Downloading 200.3MB
+ 3d555933d128 Downloading 215MB
+ 3d555933d128 Downloading 215MB
+ 3d555933d128 Downloading 226.8MB
+ 3d555933d128 Downloading 226.8MB
+ 3d555933d128 Download complete 0B
+ 3d555933d128 Download complete 0B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 4e04312eb23d Pull complete 0B
+ 3d555933d128 Pull complete 0B
+ Image mongo:7.0.14 Pulled 
+ 4e04312eb23d Pull complete 0B
+ 3d555933d128 Pull complete 0B
+ Image mongo:7.0.14 Pulled 
+ Image supplychainx-worker Building 
+ Image supplychainx-web Building 
+ Image supplychainx-ml Building 
+ Image supplychainx-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.02kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 500B done
+#2 transferring dockerfile: 500B done
+#2 DONE 0.0s
+
+#3 [ml internal] load build definition from Dockerfile
+#3 transferring dockerfile: 624B done
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 860B done
+#4 DONE 0.0s
+
+#5 [auth] library/node:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] library/nginx:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [api internal] load metadata for docker.io/library/node:22.14.0-alpine
+#8 DONE 0.3s
+
+#9 [ml internal] load metadata for docker.io/library/python:3.12-slim
+#9 DONE 0.3s
+
+#10 [worker internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [ml internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.0s
+
+#12 [ml internal] load build context
+#12 transferring context: 1.36MB 0.0s done
+#12 DONE 0.0s
+
+#13 [web internal] load metadata for docker.io/library/nginx:1.27.4-alpine
+#13 DONE 0.4s
+
+#14 [api internal] load build context
+#14 transferring context: 486.42kB 0.0s done
+#14 DONE 0.0s
+
+#15 [web internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [web internal] load build context
+#16 transferring context: 302.47kB done
+#16 DONE 0.0s
+
+#17 [web stage-1 1/4] FROM docker.io/library/nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591
+#17 resolve docker.io/library/nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591 0.0s done
+#17 sha256:6d79cc6084d434876ce0f038c675d20532f28e476283a29e7e63bc0bf13a4ed6 1.40kB / 1.40kB 0.0s done
+#17 sha256:ab3286a7346303a31b69a5189f63f1414cc1de44e397088dcd07edb322df1fe9 1.21kB / 1.21kB 0.0s done
+#17 sha256:8d27c072a58f81ecf2425172ac0e5b25010ff2d014f89de35b90104e462568eb 402B / 402B 0.0s done
+#17 sha256:0c7e4c092ab716c95e1a8840943549b4ac5e6c5d1a1cc74496528e1b03e1e67a 15.38MB / 15.38MB 0.2s done
+#17 sha256:984583bcf083fa6900b5e7834795a9a57a9b4dfe7448d5350474f5d309625ece 955B / 955B 0.0s done
+#17 sha256:43f2ec460bdf5babee56d7e13b060b308f42cbf2103f6665c349f0b98dac8962 627B / 627B 0.0s done
+#17 sha256:ccc35e35d420d6dd115290f1074afc6ad1c474b6f94897434e6befd33be781d2 1.79MB / 1.79MB 0.1s done
+#17 extracting sha256:ccc35e35d420d6dd115290f1074afc6ad1c474b6f94897434e6befd33be781d2 0.1s done
+#17 extracting sha256:43f2ec460bdf5babee56d7e13b060b308f42cbf2103f6665c349f0b98dac8962 done
+#17 extracting sha256:984583bcf083fa6900b5e7834795a9a57a9b4dfe7448d5350474f5d309625ece done
+#17 extracting sha256:8d27c072a58f81ecf2425172ac0e5b25010ff2d014f89de35b90104e462568eb done
+#17 extracting sha256:ab3286a7346303a31b69a5189f63f1414cc1de44e397088dcd07edb322df1fe9 done
+#17 extracting sha256:6d79cc6084d434876ce0f038c675d20532f28e476283a29e7e63bc0bf13a4ed6 done
+#17 extracting sha256:0c7e4c092ab716c95e1a8840943549b4ac5e6c5d1a1cc74496528e1b03e1e67a
+#17 extracting sha256:0c7e4c092ab716c95e1a8840943549b4ac5e6c5d1a1cc74496528e1b03e1e67a 0.3s done
+#17 DONE 0.8s
+
+#18 [web 1/7] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#18 resolve docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944 done
+#18 sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 446B / 446B 0.0s done
+#18 sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 1.26MB / 1.26MB 0.0s done
+#18 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.1s done
+#18 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.1s done
+#18 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 50.34MB / 50.34MB 0.5s done
+#18 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369
+#18 ...
+
+#19 [ml 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#19 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#19 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#19 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#19 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+#19 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+#19 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.6s done
+#19 DONE 1.0s
+
+#19 [ml 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#19 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+#19 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.2s done
+#19 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#19 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.4s done
+#19 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.0s done
+#19 DONE 1.6s
+
+#18 [web 1/7] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#18 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 0.9s done
+#18 extracting sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 0.1s done
+#18 extracting sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 0.1s done
+#18 extracting sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 0.1s done
+#18 DONE 1.8s
+
+#20 [worker 2/7] WORKDIR /app
+#20 ...
+
+#21 [web stage-1 2/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#21 DONE 3.5s
+
+#22 [ml 2/9] RUN groupadd -r appuser && useradd -r -g appuser appuser
+#22 DONE 3.0s
+
+#20 [web 2/7] WORKDIR /app
+#20 DONE 2.8s
+
+#23 [ml 3/9] WORKDIR /app
+#23 DONE 0.0s
+
+#24 [worker 3/7] COPY package.json package-lock.json ./
+#24 DONE 0.0s
+
+#25 [web build 3/7] COPY package.json package-lock.json ./
+#25 DONE 0.0s
+
+#26 [ml 4/9] COPY requirements.txt ./
+#26 DONE 0.0s
+
+#27 [api 4/7] RUN npm ci --omit=dev && npm cache clean --force
+#27 1.950 npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+#27 2.167 npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+#27 3.524 
+#27 3.524 added 190 packages, and audited 191 packages in 3s
+#27 3.525 
+#27 3.525 34 packages are looking for funding
+#27 3.525   run `npm fund` for details
+#27 3.529 
+#27 3.529 1 moderate severity vulnerability
+#27 3.529 
+#27 3.529 To address all issues, run:
+#27 3.529   npm audit fix
+#27 3.529 
+#27 3.529 Run `npm audit` for details.
+#27 3.530 npm notice
+#27 3.530 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#27 3.530 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#27 3.530 npm notice To update run: npm install -g npm@12.2.3
+#27 3.530 npm notice
+#27 3.682 npm warn using --force Recommended protections disabled.
+#27 DONE 4.8s
+
+#28 [api 5/7] COPY src ./src
+#28 ...
+
+#29 [web build 4/7] RUN npm ci
+#29 0.591 npm warn EBADENGINE Unsupported engine {
+#29 0.591 npm warn EBADENGINE   package: 'jsdom@31.2.0',
+#29 0.591 npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+#29 0.591 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#29 0.591 npm warn EBADENGINE }
+#29 0.592 npm warn EBADENGINE Unsupported engine {
+#29 0.592 npm warn EBADENGINE   package: 'undici@8.14.1',
+#29 0.592 npm warn EBADENGINE   required: { node: '>=22.19.0' },
+#29 0.592 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#29 0.592 npm warn EBADENGINE }
+#29 0.593 npm warn EBADENGINE Unsupported engine {
+#29 0.593 npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+#29 0.593 npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+#29 0.593 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#29 0.593 npm warn EBADENGINE }
+#29 4.585 
+#29 4.585 added 222 packages, and audited 229 packages in 4s
+#29 4.585 
+#29 4.585 45 packages are looking for funding
+#29 4.585   run `npm fund` for details
+#29 4.587 
+#29 4.587 found 0 vulnerabilities
+#29 4.587 npm notice
+#29 4.587 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#29 4.587 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#29 4.587 npm notice To update run: npm install -g npm@12.2.3
+#29 4.587 npm notice
+#29 DONE 5.1s
+
+#28 [api 5/7] COPY src ./src
+#28 DONE 0.3s
+
+#30 [api 6/7] COPY scripts ./scripts
+#30 DONE 0.1s
+
+#31 [web build 5/7] COPY index.html vite.config.js ./
+#31 DONE 0.1s
+
+#32 [worker 7/7] RUN mkdir -p /app/uploads && chown -R node:node /app
+#32 ...
+
+#33 [web build 6/7] COPY src ./src
+#33 DONE 0.0s
+
+#34 [ml 5/9] RUN pip install --no-cache-dir -r requirements.txt
+#34 1.427 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 1))
+#34 1.448   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#34 1.457 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#34 1.460   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#34 1.486 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#34 1.491   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#34 1.499 Collecting boolean.py==5.0 (from -r requirements.txt (line 4))
+#34 1.502   Downloading boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+#34 1.515 Collecting CacheControl==0.15.0 (from -r requirements.txt (line 5))
+#34 1.527   Downloading cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+#34 1.541 Collecting certifi==2026.11.20 (from -r requirements.txt (line 6))
+#34 1.546   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#34 1.659 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 7))
+#34 1.664   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#34 1.682 Collecting click==8.5.1 (from -r requirements.txt (line 8))
+#34 1.686   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#34 1.717 Collecting cloudpickle==3.1.3 (from -r requirements.txt (line 9))
+#34 1.720   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#34 1.737 Collecting colorama==0.4.6 (from -r requirements.txt (line 10))
+#34 1.740   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#34 2.097 Collecting coverage==7.18.0 (from -r requirements.txt (line 11))
+#34 2.101   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#34 2.129 Collecting cyclonedx-python-lib==11.14.0 (from -r requirements.txt (line 12))
+#34 2.133   Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+#34 2.141 Collecting defusedxml==0.7.1 (from -r requirements.txt (line 13))
+#34 2.145   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+#34 2.154 Collecting et_xmlfile==2.0.0 (from -r requirements.txt (line 14))
+#34 2.157   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#34 2.214 Collecting fastapi==0.167.0 (from -r requirements.txt (line 15))
+#34 2.219   Downloading fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+#34 2.249 Collecting filelock==4.5.0 (from -r requirements.txt (line 16))
+#34 2.255   Downloading filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+#34 2.297 Collecting h11==0.16.0 (from -r requirements.txt (line 17))
+#34 2.300   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#34 2.320 Collecting httpcore==1.0.9 (from -r requirements.txt (line 18))
+#34 2.324   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#34 2.340 Collecting httpx==0.29.0 (from -r requirements.txt (line 19))
+#34 2.344   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#34 2.855 Collecting hypothesis==6.173.2 (from -r requirements.txt (line 20))
+#34 2.862   Downloading hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+#34 2.879 Collecting idna==3.22 (from -r requirements.txt (line 21))
+#34 2.883   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#34 2.893 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 22))
+#34 2.897   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#34 2.914 Collecting joblib==1.6.0 (from -r requirements.txt (line 23))
+#34 2.918   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#34 2.933 Collecting license-expression==30.4.4 (from -r requirements.txt (line 24))
+#34 2.938   Downloading license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+#34 2.950 Collecting markdown-it-py==4.3.0 (from -r requirements.txt (line 25))
+#34 2.954   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#34 2.963 Collecting mdurl==0.1.2 (from -r requirements.txt (line 26))
+#34 2.968   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#34 3.091 Collecting msgpack==1.2.4 (from -r requirements.txt (line 27))
+#34 3.097   Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#34 3.132 Collecting narwhals==2.31.0 (from -r requirements.txt (line 28))
+#34 3.136   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#34 3.282 Collecting numpy==2.5.5 (from -r requirements.txt (line 29))
+#34 3.285   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#34 3.297 Collecting openpyxl==3.1.5 (from -r requirements.txt (line 30))
+#34 3.302   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#34 3.321 Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 31))
+#34 3.324   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#34 3.340 Collecting packageurl-python==0.17.6 (from -r requirements.txt (line 32))
+#34 3.343   Downloading packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+#34 3.357 Collecting packaging==26.4 (from -r requirements.txt (line 33))
+#34 3.360   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#34 3.463 Collecting pandas==3.1.2 (from -r requirements.txt (line 34))
+#34 3.467   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#34 3.483 Collecting pip-requirements-parser==32.0.1 (from -r requirements.txt (line 35))
+#34 3.488   Downloading pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+#34 3.499 Collecting pip_api==0.0.35 (from -r requirements.txt (line 36))
+#34 3.502   Downloading pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+#34 3.519 Collecting pip_audit==2.10.1 (from -r requirements.txt (line 37))
+#34 3.523   Downloading pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+#34 3.540 Collecting platformdirs==4.14.10 (from -r requirements.txt (line 38))
+#34 3.560   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+#34 3.569 Collecting pluggy==1.7.0 (from -r requirements.txt (line 39))
+#34 3.573   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#34 3.586 Collecting py-serializable==2.2.0 (from -r requirements.txt (line 40))
+#34 3.589   Downloading py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+#34 3.684 Collecting pydantic==2.14.4 (from -r requirements.txt (line 41))
+#34 3.687   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#34 3.708 Collecting pydantic-settings==2.16.4 (from -r requirements.txt (line 42))
+#34 3.711   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#34 4.291 Collecting pydantic_core==2.50.5 (from -r requirements.txt (line 43))
+#34 4.295   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#34 4.310 Collecting Pygments==2.21.0 (from -r requirements.txt (line 44))
+#34 4.314   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#34 4.374 Collecting pyparsing==3.3.3 (from -r requirements.txt (line 45))
+#34 4.377   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#34 4.401 Collecting pytest==9.2.0 (from -r requirements.txt (line 46))
+#34 4.404   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#34 4.417 Collecting pytest-cov==7.1.0 (from -r requirements.txt (line 47))
+#34 4.420   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+#34 4.431 Collecting python-dateutil==4.0.0 (from -r requirements.txt (line 48))
+#34 4.434   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#34 4.447 Collecting python-dotenv==1.2.4 (from -r requirements.txt (line 49))
+#34 4.451   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#34 4.472 Collecting requests==2.34.2 (from -r requirements.txt (line 50))
+#34 4.475   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#34 4.505 Collecting rich==15.0.0 (from -r requirements.txt (line 51))
+#34 4.515   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#34 4.582 Collecting scikit-learn==1.10.0 (from -r requirements.txt (line 52))
+#34 4.585   Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#34 4.667 Collecting scipy==1.18.1 (from -r requirements.txt (line 53))
+#34 4.670   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#34 4.688 Collecting sortedcontainers==2.4.0 (from -r requirements.txt (line 54))
+#34 4.691   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#34 4.708 Collecting starlette==1.10.0 (from -r requirements.txt (line 55))
+#34 4.743   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#34 4.750 Collecting threadpoolctl==3.8.0 (from -r requirements.txt (line 56))
+#34 4.753   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#34 4.769 Collecting tomli==2.5.0 (from -r requirements.txt (line 57))
+#34 4.771   Downloading tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+#34 4.776 Collecting tomli_w==1.2.0 (from -r requirements.txt (line 58))
+#34 4.779   Downloading tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+#34 4.784 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 59))
+#34 4.787   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#34 4.796 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 60))
+#34 4.799   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#34 4.806 Collecting tzdata==2026.6 (from -r requirements.txt (line 61))
+#34 4.808   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#34 4.822 Collecting urllib3==2.8.0 (from -r requirements.txt (line 62))
+#34 4.824   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#34 4.847 Collecting uvicorn==0.56.0 (from -r requirements.txt (line 63))
+#34 4.849   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#34 4.867 Collecting xgboost==3.4.1 (from -r requirements.txt (line 64))
+#34 4.870   Downloading xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+#34 4.962 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (from pip_api==0.0.35->-r requirements.txt (line 36)) (25.0.1)
+#34 5.136 Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r requirements.txt (line 64))
+#34 5.143   Downloading nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+#34 5.160 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#34 5.167 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#34 5.170 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#34 5.175 Downloading boolean_py-5.0-py3-none-any.whl (26 kB)
+#34 5.178 Downloading cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+#34 5.182 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#34 5.184 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#34 5.189 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#34 5.192 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#34 5.198 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#34 5.202 Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+#34 5.206 Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+#34 5.212    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 540.0/540.0 kB 726.1 MB/s eta 0:00:00
+#34 5.214 Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+#34 5.218 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#34 5.223 Downloading fastapi-0.167.0-py3-none-any.whl (161 kB)
+#34 5.228 Downloading filelock-4.5.0-py3-none-any.whl (249 kB)
+#34 5.229 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#34 5.233 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#34 5.236 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#34 5.247 Downloading hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+#34 5.247    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 445.8 MB/s eta 0:00:00
+#34 5.251 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#34 5.254 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#34 5.257 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#34 5.262 Downloading license_expression-30.4.4-py3-none-any.whl (120 kB)
+#34 5.267 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#34 5.269 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#34 5.273 Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+#34 5.277 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#34 5.280 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#34 5.325    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 360.3 MB/s eta 0:00:00
+#34 5.328 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#34 5.332 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#34 5.335 Downloading packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+#34 5.338 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#34 5.341 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#34 5.370    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 450.6 MB/s eta 0:00:00
+#34 5.373 Downloading pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+#34 5.377 Downloading pip_api-0.0.35-py3-none-any.whl (123 kB)
+#34 5.381 Downloading pip_audit-2.10.1-py3-none-any.whl (62 kB)
+#34 5.384 Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+#34 5.390 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#34 5.394 Downloading py_serializable-2.2.0-py3-none-any.whl (23 kB)
+#34 5.398 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#34 5.402 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#34 5.406 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#34 5.412    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 610.1 MB/s eta 0:00:00
+#34 5.416 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#34 5.420    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 452.4 MB/s eta 0:00:00
+#34 5.423 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#34 5.426 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#34 5.430 Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+#34 5.434 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#34 5.437 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#34 5.440 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#34 5.444 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#34 5.447 Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+#34 5.470    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 444.1 MB/s eta 0:00:00
+#34 5.474 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#34 5.559    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 422.2 MB/s eta 0:00:00
+#34 5.562 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#34 5.566 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#34 5.569 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#34 5.573 Downloading tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+#34 5.577 Downloading tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+#34 5.581 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#34 5.584 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#34 5.587 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#34 5.591 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#34 5.595 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#34 5.597 Downloading xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+#34 5.734    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.6/57.6 MB 432.0 MB/s eta 0:00:00
+#34 5.742 Downloading nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+#34 6.621    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.6/206.6 MB 235.2 MB/s eta 0:00:00
+#34 7.012 Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, msgpack, mdurl, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, opentelemetry-api, openpyxl, markdown-it-py, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, httpx, cyclonedx-python-lib, CacheControl, pydantic-settings, fastapi, pip_audit
+#34 ...
+
+#35 [web build 7/7] RUN npm run build
+#35 0.247 
+#35 0.247 > supplychainx-frontend@1.0.0 build
+#35 0.247 > vite build
+#35 0.247 
+#35 0.625 vite v8.4.2 building client environment for production...
+#35 0.642 transforming...
+#35 0.858 ✓ 830 modules transformed.
+#35 0.916 rendering chunks...
+#35 1.080 computing gzip size...
+#35 1.093 dist/index.html                     0.48 kB │ gzip:   0.32 kB
+#35 1.093 dist/assets/index-xRErWHZj.css     27.00 kB │ gzip:   5.72 kB
+#35 1.093 dist/assets/index-CwNoMuD_.js   1,024.90 kB │ gzip: 292.01 kB
+#35 1.093 
+#35 1.094 [plugin builtin:vite-reporter] 
+#35 1.094 (!) Some chunks are larger than 500 kB after minification. Consider:
+#35 1.094 - Using dynamic import() to code-split the application
+#35 1.094 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+#35 1.094 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#35 1.097 ✓ built in 466ms
+#35 DONE 2.4s
+
+#36 [web stage-1 3/4] COPY --from=build /app/dist /usr/share/nginx/html
+#36 DONE 0.1s
+
+#37 [web stage-1 4/4] RUN sed -i 's|/run/nginx.pid|/tmp/nginx.pid|g; s|/var/run/nginx.pid|/tmp/nginx.pid|g' /etc/nginx/nginx.conf   && chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d   && touch /tmp/nginx.pid && chown nginx:nginx /tmp/nginx.pid
+#37 DONE 0.2s
+
+#34 [ml 5/9] RUN pip install --no-cache-dir -r requirements.txt
+#34 ...
+
+#38 [web] exporting to image
+#38 exporting layers 0.1s done
+#38 exporting manifest sha256:4ee79be924271a0fdb5633c4f823b2b089006887387654718cec3cbe0620cf9d done
+#38 exporting config sha256:1e60629b32fe35a4cb5c1694e273401a6f5c18171cded929cf964d7f493507f4 done
+#38 exporting attestation manifest sha256:78d7936f8ce2701cf92dd8e955bc69a5042c87f81f9e459198d6c0c325628b60 done
+#38 exporting manifest list sha256:d889a400e7308d392e6c2b9bd73ac72f64c879796fc541708df70cb228518385 done
+#38 naming to docker.io/library/supplychainx-web:latest done
+#38 unpacking to docker.io/library/supplychainx-web:latest 0.0s done
+#38 DONE 0.1s
+
+#39 [web] resolving provenance for metadata file
+#39 DONE 0.0s
+
+#32 [worker 7/7] RUN mkdir -p /app/uploads && chown -R node:node /app
+#32 DONE 5.2s
+
+#40 [worker] exporting to image
+#40 exporting layers 2.0s done
+#40 exporting manifest sha256:5ef9ab825bce0e16f4aa5985c8f8872b368d0f6ba0d75b3cbc5215eebb78d9fd done
+#40 exporting config sha256:c4ef137c5d84aec4698a16ac4960b444854e65081a3a6295e09560889ae030d5 done
+#40 exporting attestation manifest sha256:8608c8f6922f08cc9f3280b9c316e0f374cae0e69a5b375001640cbfa4e4b337 done
+#40 exporting manifest list sha256:35e17b5ecae7f30aac6ba97ed4000a92e5d35e26035b7a8d878bfa31c82b4f4f done
+#40 naming to docker.io/library/supplychainx-worker:latest done
+#40 unpacking to docker.io/library/supplychainx-worker:latest
+#40 unpacking to docker.io/library/supplychainx-worker:latest 1.7s done
+#40 DONE 3.8s
+
+#41 [api] exporting to image
+#41 exporting layers 2.0s done
+#41 exporting manifest sha256:c971d21c53f2ea4d2fd6e28693f891fb1fa1c1ca5b6afb8607d94eda2fe849bb done
+#41 exporting config sha256:830a77be7e93e1ac6f8bf43353b00215c1aad563b9da39be6b0e9dcc7b50329f done
+#41 exporting attestation manifest sha256:d4bcdc58d3aa91b9331f8994d2a28bceea305b4e046c0cbe5b460b568d4bf940 done
+#41 exporting manifest list sha256:2e7ea21e64ee6bf8e6966bf602f974646c2148bcfd2f5c028eb74942537b4e70 done
+#41 naming to docker.io/library/supplychainx-api:latest done
+#41 unpacking to docker.io/library/supplychainx-api:latest 1.7s done
+#41 DONE 3.8s
+
+#42 [api] resolving provenance for metadata file
+#42 DONE 0.0s
+
+#43 [worker] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#34 [ml 5/9] RUN pip install --no-cache-dir -r requirements.txt
+#34 21.94 Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 license-expression-30.4.4 markdown-it-py-4.3.0 mdurl-0.1.2 msgpack-1.2.4 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 requests-2.34.2 rich-15.0.0 scikit-learn-1.10.0 scipy-1.18.1 sortedcontainers-2.4.0 starlette-1.10.0 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+#34 21.94 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#34 21.99 
+#34 21.99 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#34 21.99 [notice] To update, run: pip install --upgrade pip
+#34 DONE 23.3s
+
+#44 [ml 6/9] COPY app ./app
+#44 DONE 0.1s
+
+#45 [ml 7/9] COPY registry ./registry
+#45 DONE 0.0s
+
+#46 [ml 8/9] COPY docs ./docs
+#46 DONE 0.0s
+
+#47 [ml 9/9] RUN chown -R appuser:appuser /app
+#47 DONE 0.1s
+
+#48 [ml] exporting to image
+#48 exporting layers
+#48 exporting layers 16.3s done
+#48 exporting manifest sha256:527904f359a3d8a8e7421c4e9a9e70999771aeb9837a61c22cd2efe52f5c6f2b done
+#48 exporting config sha256:79cebcbaf89397db6e4a362ff6e76f23100bc6b761eb08585cd8bd90d6a4c609 done
+#48 exporting attestation manifest sha256:30a46730d85a531e6b3da8653d0701353435c4534d5be72a89ce668aae255728 done
+#48 exporting manifest list sha256:665f834ab81cde63e536593374a5ab8d321c3a83de73c75177c7ff0ef4a0589c done
+#48 naming to docker.io/library/supplychainx-ml:latest done
+#48 unpacking to docker.io/library/supplychainx-ml:latest
+#48 unpacking to docker.io/library/supplychainx-ml:latest 2.4s done
+#48 DONE 18.8s
+
+#49 [ml] resolving provenance for metadata file
+#49 DONE 0.0s
+ Image supplychainx-worker Built 
+ Image supplychainx-ml Built 
+ Image supplychainx-api Built 
+ Image supplychainx-web Built 
+ Network supplychainx_default Creating 
+ Network supplychainx_default Created 
+ Volume supplychainx_mongo_data Creating 
+ Volume supplychainx_mongo_data Created 
+ Container supplychainx-ml-1 Creating 
+ Container supplychainx-redis-1 Creating 
+ Container supplychainx-mongo-1 Creating 
+ Container supplychainx-mongo-1 Created 
+ Container supplychainx-mongo-init-1 Creating 
+ Container supplychainx-ml-1 Created 
+ Container supplychainx-redis-1 Created 
+ Container supplychainx-mongo-init-1 Created 
+ Container supplychainx-worker-1 Creating 
+ Container supplychainx-api-1 Creating 
+ Container supplychainx-api-1 Created 
+ Container supplychainx-web-1 Creating 
+ Container supplychainx-worker-1 Created 
+ Container supplychainx-web-1 Created 
+ Container supplychainx-mongo-1 Starting 
+ Container supplychainx-redis-1 Starting 
+ Container supplychainx-ml-1 Starting 
+ Container supplychainx-redis-1 Started 
+ Container supplychainx-ml-1 Started 
+ Container supplychainx-mongo-1 Started 
+ Container supplychainx-mongo-1 Waiting 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-mongo-init-1 Starting 
+ Container supplychainx-mongo-init-1 Started 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-ml-1 Waiting 
+ Container supplychainx-ml-1 Waiting 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-worker-1 Starting 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-api-1 Starting 
+ Container supplychainx-worker-1 Started 
+ Container supplychainx-api-1 Started 
+ Container supplychainx-api-1 Waiting 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-web-1 Starting 
+ Container supplychainx-web-1 Started 
+ Container supplychainx-api-1 Waiting 
+ Container supplychainx-worker-1 Waiting 
+ Container supplychainx-web-1 Waiting 
+ Container supplychainx-mongo-1 Waiting 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-ml-1 Waiting 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-worker-1 Healthy 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-web-1 Healthy 
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+supplychainx-api-1      supplychainx-api      "docker-entrypoint.s…"   api       18 seconds ago   Up 11 seconds (healthy)   0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp
+supplychainx-ml-1       supplychainx-ml       "uvicorn app.main:ap…"   ml        20 seconds ago   Up 17 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+supplychainx-mongo-1    mongo:7.0.14          "docker-entrypoint.s…"   mongo     20 seconds ago   Up 17 seconds (healthy)   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+supplychainx-redis-1    redis:7.4.1-alpine    "docker-entrypoint.s…"   redis     20 seconds ago   Up 17 seconds (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+supplychainx-web-1      supplychainx-web      "/docker-entrypoint.…"   web       18 seconds ago   Up 5 seconds (healthy)    80/tcp, 0.0.0.0:5173->8080/tcp, [::]:5173->8080/tcp
+supplychainx-worker-1   supplychainx-worker   "docker-entrypoint.s…"   worker    18 seconds ago   Up 11 seconds (healthy)   4000/tcp
+﻿2026-12-12T13:41:55.3932231Z ##[group]Run docker compose exec -T api node scripts/seedLoadOrg.js
+^[[36;1mdocker compose exec -T api node scripts/seedLoadOrg.js^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+{"synthetic":true,"orgId":"6b1d4f23d261e99c3797d965","orgSlug":"synthetic-load-org","email":"loadtest@synthetic.local","warehouseIds":["6b1d4f23d261e99c3797d967","6b1d4f23d261e99c3797d968","6b1d4f23d261e99c3797d969","6b1d4f23d261e99c3797d96a","6b1d4f23d261e99c3797d96b"],"supplierIds":["6b1d4f23d261e99c3797d96c","6b1d4f23d261e99c3797d96d","6b1d4f23d261e99c3797d96e","6b1d4f23d261e99c3797d96f","6b1d4f23d261e99c3797d970","6b1d4f23d261e99c3797d971","6b1d4f23d261e99c3797d972","6b1d4f23d261e99c3797d973","6b1d4f23d261e99c3797d974","6b1d4f23d261e99c3797d975","6b1d4f23d261e99c3797d976","6b1d4f23d261e99c3797d977","6b1d4f23d261e99c3797d978","6b1d4f23d261e99c3797d979","6b1d4f23d261e99c3797d97a","6b1d4f23d261e99c3797d97b","6b1d4f23d261e99c3797d97c","6b1d4f23d261e99c3797d97d","6b1d4f23d261e99c3797d97e","6b1d4f23d261e99c3797d97f"],"productIds":["6b1d4f23d261e99c3797d980","6b1d4f23d261e99c3797d981","6b1d4f23d261e99c3797d982","6b1d4f23d261e99c3797d983","6b1d4f23d261e99c3797d984","6b1d4f23d261e99c3797d985","6b1d4f23d261e99c3797d986","6b1d4f23d261e99c3797d987","6b1d4f23d261e99c3797d988","6b1d4f23d261e99c3797d989","6b1d4f23d261e99c3797d98a","6b1d4f23d261e99c3797d98b","6b1d4f23d261e99c3797d98c","6b1d4f23d261e99c3797d98d","6b1d4f23d261e99c3797d98e","6b1d4f23d261e99c3797d98f","6b1d4f23d261e99c3797d990","6b1d4f23d261e99c3797d991","6b1d4f23d261e99c3797d992","6b1d4f23d261e99c3797d993","6b1d4f23d261e99c3797d994","6b1d4f23d261e99c3797d995","6b1d4f23d261e99c3797d996","6b1d4f23d261e99c3797d997","6b1d4f23d261e99c3797d998","6b1d4f23d261e99c3797d999","6b1d4f23d261e99c3797d99a","6b1d4f23d261e99c3797d99b","6b1d4f23d261e99c3797d99c","6b1d4f23d261e99c3797d99d","6b1d4f23d261e99c3797d99e","6b1d4f23d261e99c3797d99f","6b1d4f23d261e99c3797d9a0","6b1d4f23d261e99c3797d9a1","6b1d4f23d261e99c3797d9a2","6b1d4f23d261e99c3797d9a3","6b1d4f23d261e99c3797d9a4","6b1d4f23d261e99c3797d9a5","6b1d4f23d261e99c3797d9a6","6b1d4f23d261e99c3797d9a7","6b1d4f23d261e99c3797d9a8","6b1d4f23d261e99c3797d9a9","6b1d4f23d261e99c3797d9aa","6b1d4f23d261e99c3797d9ab","6b1d4f23d261e99c3797d9ac","6b1d4f23d261e99c3797d9ad","6b1d4f23d261e99c3797d9ae","6b1d4f23d261e99c3797d9af","6b1d4f23d261e99c3797d9b0","6b1d4f23d261e99c3797d9b1"],"counts":{"warehouses":5,"suppliers":20,"products":2000,"balances":10000,"movements":200000}}
+﻿2026-12-12T13:42:00.0201033Z ##[group]Run docker compose exec -T api mkdir -p /tmp/prof
+^[[36;1mdocker compose exec -T api mkdir -p /tmp/prof^[[0m
+^[[36;1mdocker compose exec -T api node --cpu-prof --cpu-prof-dir=/tmp/prof scripts/profileSlowest.js^[[0m
+^[[36;1mdocker compose exec -T api node -e "^[[0m
+^[[36;1m  const fs = require('fs');^[[0m
+^[[36;1m  const files = fs.readdirSync('/tmp/prof').filter(f => f.endsWith('.cpuprofile'));^[[0m
+^[[36;1m  if (!files.length) process.exit(0);^[[0m
+^[[36;1m  const prof = JSON.parse(fs.readFileSync('/tmp/prof/' + files[0], 'utf8'));^[[0m
+^[[36;1m  const counts = new Map();^[[0m
+^[[36;1m  for (const n of prof.nodes) {^[[0m
+^[[36;1m    const cf = n.callFrame || {};^[[0m
+^[[36;1m    const fn = (cf.functionName || '(anon)') + ' @ ' + (cf.url || '');^[[0m
+^[[36;1m    counts.set(fn, (counts.get(fn) || 0) + (n.hitCount || 0));^[[0m
+^[[36;1m  }^[[0m
+^[[36;1m  const top = [...counts.entries()].filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]).slice(0, 12);^[[0m
+^[[36;1m  console.log('TOP CPU PROFILE SAMPLES:', JSON.stringify(top, null, 2));^[[0m
+^[[36;1m"^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+{
+  "orgId": "6b1d4f23d261e99c3797d965",
+  "listBalancesTiming": {
+    "label": "inventory.listBalances(p1,20)",
+    "runs": 10,
+    "avgMs": 6.6,
+    "p95Ms": 14.57
+  },
+  "dashboardTiming": {
+    "label": "dashboard.aggregateSummary({months:6})",
+    "runs": 10,
+    "avgMs": 40.62,
+    "p95Ms": 62.9
+  },
+  "explainListBalancesPaginated": {
+    "executionTimeMillis": 0,
+    "totalDocsExamined": 20,
+    "totalKeysExamined": 20,
+    "nReturned": 20
+  },
+  "explainDashboardProjectedBalances": {
+    "executionTimeMillis": 13,
+    "totalDocsExamined": 10000,
+    "totalKeysExamined": 10000,
+    "nReturned": 10000
+  }
+}
+TOP CPU PROFILE SAMPLES: [
+  [
+    "(garbage collector) @ ",
+    116
+  ],
+  [
+    "wrapSafe @ node:internal/modules/cjs/loader",
+    69
+  ],
+  [
+    "(idle) @ ",
+    54
+  ],
+  [
+    "computeInventoryMetrics @ file:///app/src/modules/dashboard/repository.js",
+    35
+  ],
+  [
+    "getNearestParentPackageJSON @ ",
+    27
+  ],
+  [
+    "deserializeObject @ file:///app/node_modules/bson/lib/bson.cjs",
+    25
+  ],
+  [
+    "compileSourceTextModule @ node:internal/modules/esm/utils",
+    22
+  ],
+  [
+    "assignValue @ file:///app/node_modules/bson/lib/bson.cjs",
+    17
+  ],
+  [
+    "internalDeserialize @ file:///app/node_modules/bson/lib/bson.cjs",
+    16
+  ],
+  [
+    "toJSValue @ file:///app/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+    15
+  ],
+  [
+    "parseToElements @ file:///app/node_modules/bson/lib/bson.cjs",
+    13
+  ],
+  [
+    "(program) @ ",
+    12
+  ]
+]
+﻿2026-12-12T13:42:01.2095962Z ##[group]Run NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+^[[36;1mNET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')^[[0m
+^[[36;1mecho "Docker network: $NET"^[[0m
+^[[36;1mecho "=== K6 SMOKE (loadtests/smoke.js) ==="^[[0m
+^[[36;1mdocker run --rm --network "$NET" -v "/home/runner/work/SupplyChainX/SupplyChainX/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/smoke.js || true^[[0m
+^[[36;1mif [ "true" = "true" ]; then^[[0m
+^[[36;1m  echo "=== K6 LOAD (loadtests/load.js) ==="^[[0m
+^[[36;1m  docker run --rm --network "$NET" -v "/home/runner/work/SupplyChainX/SupplyChainX/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/load.js || true^[[0m
+^[[36;1m  echo "=== K6 STRESS (loadtests/stress.js) ==="^[[0m
+^[[36;1m  docker run --rm --network "$NET" -v "/home/runner/work/SupplyChainX/SupplyChainX/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 /scripts/stress.js || true^[[0m
+^[[36;1mfi^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Docker network: supplychainx_default
+=== K6 SMOKE (loadtests/smoke.js) ===
+Unable to find image 'grafana/k6:0.55.0' locally
+0.55.0: Pulling from grafana/k6
+4f4136512d34: Pulling fs layer
+43c4264eed91: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+fbd3b2fcfaef: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4136512d34: Download complete
+43c4264eed91: Download complete
+b54215160454: Download complete
+4f4136512d34: Pull complete
+43c4264eed91: Pull complete
+fbd3b2fcfaef: Download complete
+4f4fb700ef54: Pull complete
+fbd3b2fcfaef: Pull complete
+Digest: sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2
+Status: Downloaded newer image for grafana/k6:0.55.0
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 5 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     ✓ login ok
+     ✓ inventory list 200
+     ✓ dashboard 200
+     ✓ movement 201
+     ✓ requisition 201
+     ✓ forecast 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 4387 out of 4387
+     data_received..................: 20 MB   330 kB/s
+     data_sent......................: 2.2 MB  37 kB/s
+     ep_dashboard_summary_ms........: avg=51.21ms min=1.4ms    med=32.3ms   p(90)=130.19ms p(95)=165.97ms p(99)=221.51ms max=274.71ms
+     ep_forecast_demand_ms..........: avg=29.81ms min=9.99ms   med=22.73ms  p(90)=55.22ms  p(95)=70.05ms  p(99)=109.84ms max=158.74ms
+     ep_inventory_list_ms...........: avg=26.09ms min=4.9ms    med=15.69ms  p(90)=61.04ms  p(95)=77.62ms  p(99)=119.09ms max=200.97ms
+     ep_login_ms....................: avg=87.99ms min=54.6ms   med=79.28ms  p(90)=123.94ms p(95)=130.77ms p(99)=195.2ms  max=210.18ms
+     ep_requisition_create_ms.......: avg=23.77ms min=6.59ms   med=20.25ms  p(90)=40.94ms  p(95)=51.29ms  p(99)=90.02ms  max=130.93ms
+     ep_stock_movement_ms...........: avg=31.15ms min=8.69ms   med=26.88ms  p(90)=51.59ms  p(95)=64.48ms  p(99)=106.15ms max=206.96ms
+     http_req_blocked...............: avg=5.34µs  min=947ns    med=3.73µs   p(90)=5.81µs   p(95)=6.64µs   p(99)=17.6µs   max=1.14ms  
+     http_req_connecting............: avg=191ns   min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=230.6µs 
+   ✓ http_req_duration..............: avg=36.78ms min=1.4ms    med=21.87ms  p(90)=87.91ms  p(95)=117.26ms p(99)=184.06ms max=274.71ms
+       { expected_response:true }...: avg=36.78ms min=1.4ms    med=21.87ms  p(90)=87.91ms  p(95)=117.26ms p(99)=184.06ms max=274.71ms
+   ✓ http_req_failed................: 0.00%   0 out of 4390
+     http_req_receiving.............: avg=70.02µs min=13.44µs  med=61.01µs  p(90)=95.41µs  p(95)=112.73µs p(99)=231.7µs  max=2.76ms  
+     http_req_sending...............: avg=20.2µs  min=4.01µs   med=15µs     p(90)=24.56µs  p(95)=30.7µs   p(99)=84.12µs  max=2.19ms  
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=36.69ms min=1.36ms   med=21.76ms  p(90)=87.83ms  p(95)=117.18ms p(99)=183.98ms max=274.68ms
+     http_reqs......................: 4390    72.868629/s
+     iteration_duration.............: avg=218.5ms min=107.56ms med=209.45ms p(90)=304.49ms p(95)=348.35ms p(99)=405.33ms max=636.68ms
+     iterations.....................: 1375    22.823318/s
+   ✓ supplychainx_errors............: 0.00%   0 out of 4387
+     vus............................: 5       min=5            max=5
+     vus_max........................: 5       min=5            max=5
+
+
+=== K6 LOAD (loadtests/load.js) ===
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 15 max VUs, 2m30s max duration (incl. graceful stop):
+              * default: Up to 15 looping VUs for 2m0s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     ✓ login ok
+     ✓ inventory list 200
+     ✓ dashboard 200
+     ✓ movement 201
+     ✓ requisition 201
+     ✓ forecast 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 14711 out of 14711
+     data_received..................: 67 MB   558 kB/s
+     data_sent......................: 7.6 MB  63 kB/s
+     ep_dashboard_summary_ms........: avg=71.55ms  min=1.32ms   med=26.47ms  p(90)=205.35ms p(95)=245.34ms p(99)=368.23ms max=469.07ms
+     ep_forecast_demand_ms..........: avg=73.57ms  min=8.53ms   med=56.8ms   p(90)=151.27ms p(95)=186.91ms p(99)=254.17ms max=313.94ms
+     ep_inventory_list_ms...........: avg=60.25ms  min=4.66ms   med=39.86ms  p(90)=143.08ms p(95)=182.18ms p(99)=254.88ms max=403.87ms
+     ep_login_ms....................: avg=142.33ms min=54.05ms  med=117.55ms p(90)=246.24ms p(95)=277.2ms  p(99)=370.67ms max=434.98ms
+     ep_requisition_create_ms.......: avg=66.2ms   min=6.15ms   med=48.48ms  p(90)=141.92ms p(95)=199.59ms p(99)=263.1ms  max=426.04ms
+     ep_stock_movement_ms...........: avg=81.76ms  min=7.19ms   med=62.18ms  p(90)=171.46ms p(95)=230.06ms p(99)=339.84ms max=521.8ms 
+     http_req_blocked...............: avg=4.13µs   min=787ns    med=3.08µs   p(90)=4.8µs    p(95)=5.62µs   p(99)=17µs     max=1.12ms  
+     http_req_connecting............: avg=243ns    min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=1.07ms  
+     http_req_duration..............: avg=70.71ms  min=1.32ms   med=46.58ms  p(90)=173.21ms p(95)=218.46ms p(99)=324.05ms max=521.8ms 
+       { expected_response:true }...: avg=70.71ms  min=1.32ms   med=46.58ms  p(90)=173.21ms p(95)=218.46ms p(99)=324.05ms max=521.8ms 
+   ✓ http_req_failed................: 0.00%   0 out of 14714
+     http_req_receiving.............: avg=59.49µs  min=12.66µs  med=50.61µs  p(90)=77.32µs  p(95)=92.52µs  p(99)=230.74µs max=6.89ms  
+     http_req_sending...............: avg=16.26µs  min=3.26µs   med=11.92µs  p(90)=19.89µs  p(95)=25.92µs  p(99)=64.8µs   max=5.21ms  
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=70.63ms  min=1.29ms   med=46.51ms  p(90)=173.15ms p(95)=218.4ms  p(99)=324.02ms max=521.74ms
+     http_reqs......................: 14714   122.47074/s
+     iteration_duration.............: avg=324.18ms min=106.78ms med=288.86ms p(90)=540.14ms p(95)=636.13ms p(99)=833.89ms max=1.35s   
+     iterations.....................: 4663    38.812088/s
+   ✓ supplychainx_errors............: 0.00%   0 out of 14711
+     vus............................: 1       min=1              max=15
+     vus_max........................: 15      min=15             max=15
+
+
+=== K6 STRESS (loadtests/stress.js) ===
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/stress.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 90 max VUs, 2m20s max duration (incl. graceful stop):
+              * default: Up to 90 looping VUs for 1m50s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     ✓ login ok
+     ✓ inventory list 200
+     ✓ dashboard 200
+     ✓ movement 201
+     ✓ requisition 201
+     ✓ forecast 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 10853 out of 10853
+     data_received..................: 49 MB   447 kB/s
+     data_sent......................: 5.6 MB  51 kB/s
+     ep_dashboard_summary_ms........: avg=364.54ms min=1.34ms   med=351.29ms p(90)=774.27ms p(95)=897.03ms p(99)=1.09s    max=1.18s   
+     ep_forecast_demand_ms..........: avg=380.55ms min=9.5ms    med=351.64ms p(90)=802.21ms p(95)=929.2ms  p(99)=1.06s    max=1.18s   
+     ep_inventory_list_ms...........: avg=271.06ms min=4.71ms   med=235.14ms p(90)=557.11ms p(95)=668.5ms  p(99)=833.6ms  max=956.81ms
+     ep_login_ms....................: avg=387.4ms  min=53.54ms  med=392.81ms p(90)=676.66ms p(95)=794.74ms p(99)=928.42ms max=1s      
+     ep_requisition_create_ms.......: avg=454.37ms min=6.06ms   med=444.62ms p(90)=944.26ms p(95)=1.04s    p(99)=1.18s    max=1.35s   
+     ep_stock_movement_ms...........: avg=632.89ms min=7.25ms   med=571.37ms p(90)=1.32s    p(95)=1.66s    p(99)=2.39s    max=5.93s   
+     http_req_blocked...............: avg=6.72µs   min=736ns    med=3.15µs   p(90)=5.17µs   p(95)=6.13µs   p(99)=53.77µs  max=6.11ms  
+     http_req_connecting............: avg=2.3µs    min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=6.06ms  
+   ✗ http_req_duration..............: avg=389.47ms min=1.34ms   med=331.34ms p(90)=839.32ms p(95)=1.03s    p(99)=1.56s    max=5.93s   
+       { expected_response:true }...: avg=389.47ms min=1.34ms   med=331.34ms p(90)=839.32ms p(95)=1.03s    p(99)=1.56s    max=5.93s   
+   ✓ http_req_failed................: 0.00%   0 out of 10856
+     http_req_receiving.............: avg=60.81µs  min=13.18µs  med=51.28µs  p(90)=82.03µs  p(95)=98.87µs  p(99)=264.74µs max=6.17ms  
+     http_req_sending...............: avg=16.78µs  min=2.77µs   med=12.22µs  p(90)=20.91µs  p(95)=27.61µs  p(99)=71.58µs  max=6.53ms  
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=389.4ms  min=1.3ms    med=331.28ms p(90)=839.23ms p(95)=1.03s    p(99)=1.56s    max=5.93s   
+     http_reqs......................: 10856   98.554452/s
+     iteration_duration.............: avg=1.33s    min=107.41ms med=1.08s    p(90)=2.92s    p(95)=3.49s    p(99)=4.71s    max=8.3s    
+     iterations.....................: 3414    30.993451/s
+     supplychainx_errors............: 0.00%   0 out of 10853
+     vus............................: 1       min=1              max=90
+     vus_max........................: 90      min=90             max=90
+
+
+time="2026-12-12T13:46:53Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+﻿2026-12-12T13:46:53.4876252Z ##[group]Run docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then(r=>r.text()).then(t=>console.log(t.split('\n').filter(l=>l.startsWith('supplychainx_http_request')||l.startsWith('supplychainx_ml_')).slice(0,80).join('\n')))"
+^[[36;1mdocker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then(r=>r.text()).then(t=>console.log(t.split('\n').filter(l=>l.startsWith('supplychainx_http_request')||l.startsWith('supplychainx_ml_')).slice(0,80).join('\n')))"^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+supplychainx_http_requests_total{method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_requests_total{method="GET",route="/health",status_code="200"} 30
+supplychainx_http_requests_total{method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_requests_total{method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_requests_total{method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_requests_total{method="GET",route="/api/v1/products/",status_code="200"} 3
+supplychainx_http_requests_total{method="GET",route="/api/v1/inventory/balances",status_code="200"} 9452
+supplychainx_http_requests_total{method="GET",route="/api/v1/dashboard/summary",status_code="200"} 9452
+supplychainx_http_requests_total{method="POST",route="/api/v1/inventory/movements",status_code="201"} 4762
+supplychainx_http_requests_total{method="POST",route="/api/v1/procurement/requisitions",status_code="201"} 3191
+supplychainx_http_requests_total{method="POST",route="/api/v1/forecast/demand",status_code="200"} 2410
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/ready",status_code="200"} 2
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/ready",status_code="200"} 8
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/ready",status_code="200"} 15
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/ready",status_code="200"} 24
+supplychainx_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/ready",status_code="200"} 27
+supplychainx_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/ready",status_code="200"} 29
+supplychainx_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/ready",status_code="200"} 29
+supplychainx_http_request_duration_seconds_bucket{le="1",method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="5",method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_request_duration_seconds_sum{method="GET",route="/ready",status_code="200"} 1.5258505
+supplychainx_http_request_duration_seconds_count{method="GET",route="/ready",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="1",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="5",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_sum{method="GET",route="/health",status_code="200"} 0.018849232000000004
+supplychainx_http_request_duration_seconds_count{method="GET",route="/health",status_code="200"} 30
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="POST",route="/api/v1/auth/login",status_code="200"} 0
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="POST",route="/api/v1/auth/login",status_code="200"} 0
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="POST",route="/api/v1/auth/login",status_code="200"} 0
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="POST",route="/api/v1/auth/login",status_code="200"} 0
+supplychainx_http_request_duration_seconds_bucket{le="0.1",method="POST",route="/api/v1/auth/login",status_code="200"} 312
+supplychainx_http_request_duration_seconds_bucket{le="0.25",method="POST",route="/api/v1/auth/login",status_code="200"} 555
+supplychainx_http_request_duration_seconds_bucket{le="0.5",method="POST",route="/api/v1/auth/login",status_code="200"} 654
+supplychainx_http_request_duration_seconds_bucket{le="1",method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_request_duration_seconds_bucket{le="2.5",method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_request_duration_seconds_bucket{le="5",method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_request_duration_seconds_bucket{le="+Inf",method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_request_duration_seconds_sum{method="POST",route="/api/v1/auth/login",status_code="200"} 116.63822518200003
+supplychainx_http_request_duration_seconds_count{method="POST",route="/api/v1/auth/login",status_code="200"} 684
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/api/v1/warehouses/",status_code="200"} 1
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="1",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="5",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_sum{method="GET",route="/api/v1/warehouses/",status_code="200"} 0.015555585
+supplychainx_http_request_duration_seconds_count{method="GET",route="/api/v1/warehouses/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/api/v1/suppliers/",status_code="200"} 2
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="1",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="5",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_sum{method="GET",route="/api/v1/suppliers/",status_code="200"} 0.012688923000000001
+supplychainx_http_request_duration_seconds_count{method="GET",route="/api/v1/suppliers/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/api/v1/products/",status_code="200"} 1
+supplychainx_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/api/v1/products/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/api/v1/products/",status_code="200"} 3
+supplychainx_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/v1/products/",status_code="200"} 3
+﻿2026-12-12T13:46:53.6917620Z ##[group]Run docker compose down -v --remove-orphans
+^[[36;1mdocker compose down -v --remove-orphans^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Container supplychainx-web-1 Stopping 
+ Container supplychainx-worker-1 Stopping 
+ Container supplychainx-web-1 Stopped 
+ Container supplychainx-web-1 Removing 
+ Container supplychainx-worker-1 Stopped 
+ Container supplychainx-worker-1 Removing 
+ Container supplychainx-web-1 Removed 
+ Container supplychainx-api-1 Stopping 
+ Container supplychainx-worker-1 Removed 
+ Container supplychainx-api-1 Stopped 
+ Container supplychainx-api-1 Removing 
+ Container supplychainx-api-1 Removed 
+ Container supplychainx-redis-1 Stopping 
+ Container supplychainx-mongo-init-1 Stopping 
+ Container supplychainx-ml-1 Stopping 
+ Container supplychainx-mongo-init-1 Stopped 
+ Container supplychainx-mongo-init-1 Removing 
+ Container supplychainx-mongo-init-1 Removed 
+ Container supplychainx-mongo-1 Stopping 
+ Container supplychainx-redis-1 Stopped 
+ Container supplychainx-redis-1 Removing 
+ Container supplychainx-redis-1 Removed 
+ Container supplychainx-ml-1 Stopped 
+ Container supplychainx-ml-1 Removing 
+ Container supplychainx-ml-1 Removed 
+ Container supplychainx-mongo-1 Stopped 
+ Container supplychainx-mongo-1 Removing 
+ Container supplychainx-mongo-1 Removed 
+ Volume supplychainx_mongo_data Removing 
+ Network supplychainx_default Removing 
+ Volume supplychainx_mongo_data Removed 
+ Network supplychainx_default Removed 
+﻿2026-12-12T13:46:55.3518287Z Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/2cde72e3-21d3-42a3-b2bc-cef6008d070c' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+﻿2026-12-12T13:46:55.5057704Z Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -104,6 +104,7 @@ services:
     dockerBuildFilter:
       paths:
         - frontend/**
+        - shared/**
     envVars:
       - key: PORT
         value: 8080

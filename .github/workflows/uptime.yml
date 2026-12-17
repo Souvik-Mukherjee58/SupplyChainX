@@ -1,0 +1,36 @@
+name: Uptime
+
+# Checks a deployed API on a schedule. Until the owner sets the repository variable DEPLOY_URL
+# (Settings, Secrets and variables, Actions, Variables), every run skips cleanly.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  skipped:
+    if: ${{ vars.DEPLOY_URL == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DEPLOY_URL is not set; nothing to check (see docs/deploy.md)."
+
+  check:
+    if: ${{ vars.DEPLOY_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: /health and /ready answer (free services may need a minute to wake)
+        env:
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+        run: |
+          set -u
+          for path in /health /ready; do
+            code=000
+            for attempt in $(seq 1 12); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${DEPLOY_URL%/}$path" || true)
+              [ "$code" = "200" ] && break
+              sleep 10
+            done
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done

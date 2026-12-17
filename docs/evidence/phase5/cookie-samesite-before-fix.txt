@@ -1,0 +1,5 @@
+﻿$ npx vitest run tests/integration/security-hardening.test.js -t SameSite  # auth controller at 1432ca5
+
+      Tests  2 failed | 1 passed | 8 skipped (11)
+
+

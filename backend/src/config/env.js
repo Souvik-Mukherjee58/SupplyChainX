@@ -16,7 +16,13 @@ export const envSchema = z.object({
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
   JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
-  ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
+  // Platforms such as Render hand over a bare host:port (fromService hostport); without a scheme
+  // URL parsing reads "host:" as the scheme and every fetch fails, so it is read as http.
+  ML_SERVICE_URL: z
+    .string()
+    .default('http://localhost:8000')
+    .transform((v) => (v.includes('://') ? v : `http://${v}`))
+    .pipe(z.url({ protocol: /^https?$/ })),
   ML_INTERNAL_TOKEN: z.string().min(8, 'ML_INTERNAL_TOKEN is required'),
   ML_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
   METRICS_TOKEN: z.string().optional().default(''),
@@ -24,6 +30,10 @@ export const envSchema = z.object({
   API_RATE_LIMIT_IP: z.coerce.number().int().positive().default(600),
   API_RATE_LIMIT_USER: z.coerce.number().int().positive().default(300),
   UPLOAD_DIR: z.string().min(1).default('./uploads'),
+  // SameSite of the refresh cookie. 'none' is for a web app served from another site (the free
+  // Render layout puts the static site and the API on different onrender.com subdomains, which are
+  // different sites); such a cookie is always Secure.
+  COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   // Run the BullMQ worker inside the API process (free-tier deploy with no separate worker).
   WORKER_IN_PROCESS: z
     .enum(BOOLEAN_STRINGS)

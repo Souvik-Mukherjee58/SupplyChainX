@@ -12,19 +12,26 @@ import { createAuthService } from './service.js';
 const REFRESH_COOKIE_NAME = 'refreshToken';
 
 /**
+ * Cookie attributes shared by set and clear. SameSite=None is only accepted by browsers with Secure.
+ * @param {AppConfig} config
+ */
+function refreshCookieBase(config) {
+  return {
+    httpOnly: true,
+    sameSite: config.COOKIE_SAMESITE,
+    secure: config.NODE_ENV === 'production' || config.COOKIE_SAMESITE === 'none',
+    path: '/api/v1/auth',
+  };
+}
+
+/**
  * @param {ExpressResponse} res
  * @param {string} token
  * @param {Date} expiresAt
  * @param {AppConfig} config
  */
 function setRefreshCookie(res, token, expiresAt, config) {
-  res.cookie(REFRESH_COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: config.NODE_ENV === 'production',
-    expires: expiresAt,
-    path: '/api/v1/auth',
-  });
+  res.cookie(REFRESH_COOKIE_NAME, token, { ...refreshCookieBase(config), expires: expiresAt });
 }
 
 /**
@@ -32,12 +39,7 @@ function setRefreshCookie(res, token, expiresAt, config) {
  * @param {AppConfig} config
  */
 function clearRefreshCookie(res, config) {
-  res.clearCookie(REFRESH_COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: config.NODE_ENV === 'production',
-    path: '/api/v1/auth',
-  });
+  res.clearCookie(REFRESH_COOKIE_NAME, refreshCookieBase(config));
 }
 
 /** @typedef {ReturnType<typeof createAuthService>} AuthService */

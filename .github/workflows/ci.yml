@@ -215,6 +215,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
+      - name: Build the production images and check their guarantees (non-root, healthchecks, ports, secrets)
+        env:
+          JWT_ACCESS_SECRET: ci-placeholder-access-secret-0123456789
+          JWT_REFRESH_SECRET: ci-placeholder-refresh-secret-0123456789
+          ML_INTERNAL_TOKEN: ci-placeholder-internal-token
+          METRICS_TOKEN: ci-placeholder-metrics-token
+          CORS_ORIGIN: https://app.example.test
+          REDIS_PASSWORD: ci-placeholder-redis-password
+        run: |
+          docker compose -f docker-compose.prod.yml build
+          node scripts/ops/check-prod-compose.mjs --images
 
   compose-smoke:
     runs-on: ubuntu-latest

@@ -1,0 +1,6 @@
+﻿$ npx vitest run tests/integration/security-hardening.test.js -t "host:port"  # env schema at 1432ca5
+
+AssertionError: expected 'supplychainx-ml:10000' to be 'http://supplychainx-ml:10000' // Object.is equality
+      Tests  1 failed | 7 skipped (8)
+
+

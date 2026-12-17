@@ -89,3 +89,45 @@ describe('security headers', () => {
     expect(res.headers['x-powered-by']).toBeUndefined();
   });
 });
+
+describe('ML_SERVICE_URL from a platform host:port', () => {
+  it('a bare host:port (Render fromService hostport) is read as http://host:port', () => {
+    expect(config({ ML_SERVICE_URL: 'supplychainx-ml:10000' }).ML_SERVICE_URL).toBe(
+      'http://supplychainx-ml:10000'
+    );
+    expect(config({ ML_SERVICE_URL: 'https://ml.example.test' }).ML_SERVICE_URL).toBe(
+      'https://ml.example.test'
+    );
+    expect(() => config({ ML_SERVICE_URL: 'not a url at all' })).toThrow('ML_SERVICE_URL');
+  });
+});
+
+describe('refresh cookie SameSite', () => {
+  /** @param {Record<string, string>} env */
+  const registerCookie = async (env) => {
+    const res = await request(createApp({ config: config(env) }))
+      .post('/api/v1/auth/register')
+      .send({
+        orgName: `Cookie Org ${Math.random()}`,
+        name: 'Owner',
+        email: `cookie-${Date.now()}-${Math.random()}@test.dev`,
+        password: 'StrongPassword123!',
+      });
+    return String(res.headers['set-cookie']?.[0] ?? '');
+  };
+
+  it('defaults to Lax', async () => {
+    expect(await registerCookie({})).toMatch(/SameSite=Lax/i);
+  });
+
+  it('can be None for a web app on another site, and is then always Secure', async () => {
+    const cookie = await registerCookie({ COOKIE_SAMESITE: 'none', NODE_ENV: 'test' });
+    expect(cookie).toMatch(/SameSite=None/i);
+    expect(cookie).toMatch(/;\s*Secure/i);
+    expect(cookie).toMatch(/HttpOnly/i);
+  });
+
+  it('refuses anything else', () => {
+    expect(() => config({ COOKIE_SAMESITE: 'whatever' })).toThrow('COOKIE_SAMESITE');
+  });
+});

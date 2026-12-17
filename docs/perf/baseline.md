@@ -18,6 +18,7 @@ All figures below were measured directly from live `grafana/k6:0.55.0` runs agai
 
 - **BEFORE B3 Commit**: `9f281414bbf43a716d8afe63cbf832dce692f63b` (Run [`48979805095`](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/48979805095))
 - **AFTER B3 Commit**: `0d1b52a5d77be7c295c8995ed8065eb6d3e5b780` (Run [`48980999575`](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/48980999575))
+- **Saved logs** (every figure below is copied from these): [before, run 48979805095](../evidence/perf/benchmark-48979805095.txt), [after, run 48980999575](../evidence/perf/benchmark-48980999575.txt).
 
 | Profile                    | Phase     |   Requests |          RPS |          Avg |    p50 (med) |          p95 |          p99 |      HTTP Fail Rate |
 | -------------------------- | --------- | ---------: | -----------: | -----------: | -----------: | -----------: | -----------: | ------------------: |
