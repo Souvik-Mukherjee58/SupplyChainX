@@ -8,6 +8,8 @@ Things the coding agent must not do: accounts, secrets, deploys, paid services, 
 2. Turn on GitHub secret scanning and push protection, plus Dependabot alerts. They are not code, so they are listed as open in [security.md](security.md).
 3. Set `main` as the default branch, close the superseded PRs, and delete the old `build/*` and `src/*` branches ([owner-actions.md](quality/owner-actions.md)).
 
+4. Decide whether the strict k6 latency gate should run on a larger or self-hosted runner. On shared `ubuntu-latest` runners it fails about one run in three, from runner speed alone ([blockers.md](quality/blockers.md)).
+
 ## Secrets (values never enter the repository)
 
 | Name                                      | Used by         | Notes                                                           |

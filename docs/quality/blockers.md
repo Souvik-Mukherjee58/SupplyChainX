@@ -16,7 +16,9 @@ It has since failed on commits that changed no runtime code:
 | `f05a24b` | Tests and docs only                                | 310.46ms   | Failed (run 50072334695). The next commit, `f8434bb`, passed.            |
 | `6691a39` | Deploy config, env schema, docs                    | 317.63 ms  | Failed (run 50131305637). Every other job in the run passed.             |
 
-In both failures the slowdown is spread across CPU-bound endpoints the commits did not touch (login, dashboard, forecast), which points at runner contention rather than a regression. A gate that fails on unchanged code cannot tell a regression from noise. The fix belongs in Phase 4: keep the p95 budget, but measure it where it is stable, and record the runner's CPU so a run can be judged. Until then, a strict-k6 failure on a commit is rerun once before it is treated as real, and both attempts are recorded here.
+Measured cause ([k6-runner-variance.txt](../evidence/phase4/k6-runner-variance.txt)): between a failing run (50131305637) and the next passing one (50128915656), every endpoint's p95 is about twice as slow, including login, which is pure CPU (password hashing), and the run completed 2,570 instead of 4,224 requests at the same 5 VUs. A regression would slow particular endpoints, not all of them uniformly; this is the runner's speed. The k6 job now prints the runner's CPU model, so each failure can be matched to the hardware it ran on.
+
+What would fix it, without loosening the 235 ms budget: run the strict gate on a dedicated or larger runner (an owner decision about paid runners, in [OWNER-TASKS.md](../OWNER-TASKS.md)), or compare each run against a baseline measured on the same runner in the same job. Until then a strict-k6 failure is rerun once before it is treated as real, and every failure is listed above. This gate is **open**: main is not reliably green on it.
 
 ## Local Docker on the owner's machine (environmental)
 

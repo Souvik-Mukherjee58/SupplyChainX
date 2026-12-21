@@ -1,0 +1,23 @@
+Per-endpoint k6 smoke trends, steady phase, two consecutive main runs (same workload, 5 VUs, 1 m).
+== run 50131305637
+     ep_dashboard_summary_ms........: avg=135.82ms min=1.97ms   med=91.22ms  p(90)=348.86ms p(95)=429.39ms p(99)=501.59ms max=563.21ms
+     ep_forecast_demand_ms..........: avg=122.11ms min=10.75ms  med=82.2ms   p(90)=259.85ms p(95)=361.63ms p(99)=565.59ms max=612.46ms
+     ep_inventory_list_ms...........: avg=48.74ms  min=7.42ms   med=32.58ms  p(90)=103.6ms  p(95)=145.25ms p(99)=251.15ms max=326.15ms
+     ep_login_ms....................: avg=156.93ms min=72.48ms  med=148.52ms p(90)=240.89ms p(95)=323.43ms p(99)=367.85ms max=450.09ms
+     ep_requisition_create_ms.......: avg=42.61ms  min=10.53ms  med=33.04ms  p(90)=85.84ms  p(95)=116.53ms p(99)=180.23ms max=248.66ms
+     ep_stock_movement_ms...........: avg=52.1ms   min=12.85ms  med=43.19ms  p(90)=86.31ms  p(95)=117.26ms p(99)=177.36ms max=318.57ms
+     http_req_duration..............: avg=80.19ms  min=1.97ms   med=40.16ms  p(90)=210.67ms p(95)=310.64ms p(99)=453.32ms max=612.46ms
+     ✗ { phase:steady }.............: avg=85.2ms   min=1.97ms   med=42.35ms  p(90)=226.13ms p(95)=317.63ms p(99)=456.66ms max=612.46ms
+     ✓ { phase:steady }.............: 0.00%   0 out of 2570
+     http_reqs......................: 2984    39.634687/s
+== run 50128915656
+     ep_dashboard_summary_ms........: avg=50.56ms  min=1.26ms   med=28.55ms  p(90)=131.65ms p(95)=165.76ms p(99)=245.49ms max=337.17ms
+     ep_forecast_demand_ms..........: avg=49.92ms  min=8.81ms   med=35.04ms  p(90)=108.23ms p(95)=138.47ms p(99)=201.27ms max=302.87ms
+     ep_inventory_list_ms...........: avg=27.13ms  min=4.69ms   med=15.42ms  p(90)=63.93ms  p(95)=83.89ms  p(99)=129.56ms max=180.23ms
+     ep_login_ms....................: avg=86.89ms  min=48.8ms   med=79.42ms  p(90)=126.46ms p(95)=142.02ms p(99)=191.08ms max=253.14ms
+     ep_requisition_create_ms.......: avg=26.26ms  min=7.73ms   med=21.1ms   p(90)=45.83ms  p(95)=69.76ms  p(99)=98.77ms  max=191.83ms
+     ep_stock_movement_ms...........: avg=35.27ms  min=10.3ms   med=28.69ms  p(90)=62.6ms   p(95)=77.77ms  p(99)=117.21ms max=198.05ms
+     http_req_duration..............: avg=38.56ms  min=1.26ms   med=23.53ms  p(90)=92.38ms  p(95)=120.72ms p(99)=200.69ms max=337.17ms
+     ✓ { phase:steady }.............: avg=39.39ms  min=1.26ms   med=24.07ms  p(90)=95.59ms  p(95)=125.41ms p(99)=201.08ms max=337.17ms
+     ✓ { phase:steady }.............: 0.00%   0 out of 4224
+     http_reqs......................: 4762    63.29125/s

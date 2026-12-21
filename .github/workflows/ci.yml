@@ -353,6 +353,8 @@ jobs:
       [lint-typecheck-audit, backend-tests, backend-redis-integration, frontend-tests, ml-tests]
     steps:
       - uses: actions/checkout@v4
+      - name: Record the runner's CPU (strict k6 timings depend on it; docs/quality/blockers.md)
+        run: lscpu | grep -E 'Model name|^CPU\(s\)' ; nproc
       - name: Start Compose stack with benchmark rate limits
         env:
           AUTH_RATE_LIMIT_MAX: '50000'
