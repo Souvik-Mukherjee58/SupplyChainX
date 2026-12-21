@@ -23,7 +23,7 @@ export default defineConfig({
       reporter: ['text', 'json-summary'],
       include: ['src/**/*.js'],
       thresholds: {
-        lines: 90,
+        lines: 95,
         'src/modules/**/service.js': { lines: 97 },
         'src/modules/**/*Service.js': { lines: 97 },
         'src/modules/**/delayPredictor.js': { lines: 97 },

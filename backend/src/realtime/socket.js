@@ -138,18 +138,29 @@ export function emitToOrg(io, orgId, eventName, payload) {
 export async function subscribeRedisNotifications(redisUrl, io, logger = null) {
   const subscriber = await createRedisClient(redisUrl, logger);
   await subscriber.subscribe(NOTIFICATIONS_CHANNEL);
-  subscriber.on('message', (_channel, raw) => {
-    try {
-      const msg = JSON.parse(String(raw ?? ''));
-      if (msg?.orgId && msg?.eventName) {
-        emitToOrg(io, msg.orgId, msg.eventName, msg.payload);
-      }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (logger) logger.warn({ err: msg }, 'Invalid pubsub notification payload');
-    }
-  });
+  subscriber.on('message', (_channel, raw) => relayNotificationMessage(io, raw, logger));
   return subscriber;
+}
+
+/**
+ * Relay one pub/sub message from another replica to this replica's sockets in the org's room.
+ * Messages without an org or event name are dropped; malformed JSON is logged and dropped.
+ * @param {SocketServerLike | null | undefined} io
+ * @param {unknown} raw
+ * @param {LoggerLike | null} [logger]
+ * @returns {boolean} whether it was relayed
+ */
+export function relayNotificationMessage(io, raw, logger = null) {
+  try {
+    const msg = JSON.parse(String(raw ?? ''));
+    if (!msg?.orgId || !msg?.eventName) return false;
+    emitToOrg(io, msg.orgId, msg.eventName, msg.payload);
+    return Boolean(io);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    logger?.warn({ err: msg }, 'Invalid pubsub notification payload');
+    return false;
+  }
 }
 
 /**

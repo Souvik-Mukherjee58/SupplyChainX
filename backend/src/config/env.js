@@ -41,8 +41,12 @@ export const envSchema = z.object({
     .transform((v) => v === 'true'),
 });
 
-export function loadEnvFileIfPresent() {
-  const candidates = [resolve(process.cwd(), '.env'), resolve(process.cwd(), '..', '.env')];
+/**
+ * Load the first `.env` found in `cwd` or its parent into process.env (existing values win).
+ * @param {string} [cwd]
+ */
+export function loadEnvFileIfPresent(cwd = process.cwd()) {
+  const candidates = [resolve(cwd, '.env'), resolve(cwd, '..', '.env')];
   for (const filePath of candidates) {
     if (existsSync(filePath) && typeof process.loadEnvFile === 'function') {
       process.loadEnvFile(filePath);
