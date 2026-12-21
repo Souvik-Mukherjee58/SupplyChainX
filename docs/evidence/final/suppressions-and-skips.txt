@@ -1,0 +1,21 @@
+# git grep against commit 3e14ba5 (HEAD), excluding docs/ and lockfiles
+# '.skip(' hits that are Mongoose pagination (Model.find().skip(n)) are listed separately from test skips.
+== eslint-disable : 0
+== @ts-ignore : 0
+== @ts-expect-error : 0
+== @ts-nocheck : 0
+== type: *ignore : 0
+== pyright: *ignore : 0
+== noqa : 0
+== pragma: no cover : 0
+== istanbul ignore|c8 ignore|v8 ignore : 0
+== Stryker disable : 0
+== test skip \.only\( : 0
+== test skip (^|[^a-zA-Z_])xit\( : 0   (the bare pattern 'xit\(' matched 33 exit( / onExit( calls, none of them test skips)
+== test skip xdescribe\( : 0
+== test skip pytest\.mark\.skip : 0
+== test skip pytest\.skip\( : 0
+== test skip skipif : 0
+== test skip test\.fixme : 0
+== test skip it\.skip|describe\.skip|test\.skip : 0
+== .skip( pagination calls : 15

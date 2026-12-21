@@ -39,6 +39,11 @@ describe('startWorker', () => {
     await shutdown('SIGTERM');
     expect(disconnect).toHaveBeenCalledTimes(1);
     expect(onExit).toHaveBeenCalledWith(0);
+    // quit() resolves on the server's OK; the client reaches 'end' once the socket has closed.
+    const closeBy = Date.now() + 3000;
+    while (redisPublisher?.status !== 'end' && Date.now() < closeBy) {
+      await new Promise((r) => setTimeout(r, 25));
+    }
     expect(redisPublisher?.status).toBe('end');
   }, 30000);
 });
