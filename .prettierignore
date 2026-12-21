@@ -9,3 +9,4 @@ docs/openapi.json
 shared/ml-pydantic-contracts.json
 shared/fixtures/
 ops/prometheus/tests/
+.devin/

@@ -1,4 +1,4 @@
-// Purpose: Prove the upload path enforces size and type limits, sniffs adversarial 1 MB inputs within a linear time budget, and leaves /ready responsive under worst-case uploads.
+// Purpose: Prove the upload path enforces size and type limits with catalogued codes; timing budgets live in tests/perf/upload-latency.test.js.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadConfig } from '../../src/config/env.js';
 import { createLogger } from '../../src/config/logger.js';
@@ -18,37 +18,7 @@ function zipHeaderFlood(size) {
   return Buffer.alloc(size, header);
 }
 
-/** @type {Record<string, (size: number) => Buffer>} */
-const ADVERSARIAL = {
-  zeros: (size) => Buffer.alloc(size, 0),
-  zipHeaderFlood,
-  boundaryNoise: (size) => Buffer.alloc(size, '\r\n--boundary\r\n'),
-  pdfThenJunk: (size) => Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(size - 9, '(')]),
-};
-
-/** @param {() => Promise<unknown>} fn */
-async function timeMs(fn) {
-  const start = process.hrtime.bigint();
-  await fn().catch(() => {});
-  return Number(process.hrtime.bigint() - start) / 1e6;
-}
-
-describe('upload sniffing on adversarial input', () => {
-  it.each(Object.keys(ADVERSARIAL))(
-    '%s: 1 MB is sniffed within budget and linearly',
-    async (name) => {
-      const make = ADVERSARIAL[name] ?? ADVERSARIAL['zeros'];
-      const run = (/** @type {number} */ size) =>
-        timeMs(() => validateAndPrepareUpload({ buffer: make(size), mimeType: 'application/pdf' }));
-      await run(64 * 1024); // warm up
-      const small = Math.min(await run(MB / 4), await run(MB / 4), await run(MB / 4));
-      const large = Math.min(await run(MB), await run(MB), await run(MB));
-      expect(large).toBeLessThan(250);
-      // Four times the input may cost at most ~4x (plus slack for timer noise), never quadratic.
-      expect(large).toBeLessThan(Math.max(small * 8, 20));
-    }
-  );
-
+describe('upload validation', () => {
   it('rejects empty, oversized, unrecognised and mismatched files with catalogued codes', async () => {
     await expect(validateAndPrepareUpload({ buffer: Buffer.alloc(0) })).rejects.toMatchObject({
       code: 'EMPTY_FILE',
@@ -144,33 +114,4 @@ describe('HTTP upload limits and readiness under load', () => {
     expect(res.status).toBe(413);
     expect((await res.json()).error.code).toBe('FILE_TOO_LARGE');
   });
-
-  it('/ready answers in under 200 ms while worst-case uploads are being processed', async () => {
-    await createSupplier();
-    const uploads = Array.from({ length: 6 }, (_, i) =>
-      upload(
-        i % 2 ? zipHeaderFlood(2 * MB) : (ADVERSARIAL['pdfThenJunk']?.(2 * MB) ?? Buffer.alloc(1)),
-        'application/pdf'
-      )
-    );
-    /** @type {number[]} */
-    const latencies = [];
-    let settled = false;
-    const all = Promise.allSettled(uploads).then((r) => {
-      settled = true;
-      return r;
-    });
-    while (!settled || latencies.length < 5) {
-      const start = performance.now();
-      const res = await fetch(`${base}/ready`);
-      await res.arrayBuffer();
-      latencies.push(performance.now() - start);
-      await new Promise((r) => setTimeout(r, 10));
-    }
-    const results = await all;
-    // The uploads were really processed: sniffed PDFs are stored (201), ZIP floods refused (400).
-    const statuses = results.map((r) => (r.status === 'fulfilled' ? r.value.status : 0));
-    expect(statuses).toEqual([201, 400, 201, 400, 201, 400]);
-    expect(Math.max(...latencies)).toBeLessThan(200);
-  }, 60000);
 });

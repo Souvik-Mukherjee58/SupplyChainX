@@ -12,7 +12,8 @@
     "test:mutation": "stryker run stryker.config.mjs",
     "test:coverage": "vitest run --coverage",
     "test:redis": "vitest run --config vitest.redis.config.js",
-    "test:concurrency": "vitest run --config vitest.concurrency.config.js"
+    "test:concurrency": "vitest run --config vitest.concurrency.config.js",
+    "test:perf": "vitest run --config vitest.perf.config.js"
   },
   "dependencies": {
     "@supplychainx/shared": "file:../shared",

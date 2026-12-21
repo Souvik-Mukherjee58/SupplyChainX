@@ -80,6 +80,8 @@ jobs:
       - run: npm --prefix backend run test:coverage
         env:
           REDIS_URL: redis://localhost:6379
+      # Timing budgets run uninstrumented: coverage would distort the 200 ms / 250 ms limits.
+      - run: npm --prefix backend run test:perf
 
   backend-redis-integration:
     runs-on: ubuntu-latest

@@ -12,6 +12,8 @@ export default defineConfig({
     exclude: [
       'node_modules/**',
       '.stryker-tmp/**',
+      // Timing budgets run uninstrumented through vitest.perf.config.js.
+      'tests/perf/**',
       ...(process.env['REDIS_URL'] ? [] : ['tests/integration-redis/**']),
     ],
     globalSetup: ['./tests/globalSetup.js'],
