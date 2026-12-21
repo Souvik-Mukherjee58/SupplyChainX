@@ -4,6 +4,7 @@ import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 import { Supplier } from '../../src/modules/suppliers/model.js';
 import { Notification } from '../../src/modules/notifications/model.js';
+import { PurchaseOrder } from '../../src/modules/procurement/model.js';
 
 async function setupPoForOrg(app, email, orgName) {
   const reg = await request(app).post('/api/v1/auth/register').send({
@@ -182,5 +183,30 @@ describe('Shipments & Simulated Carrier Adapter (2.4)', () => {
     const supplierFinal = await Supplier.findById(orgA.supplierId).lean();
     expect(supplierFinal.totalDeliveries).toBe(2);
     expect(supplierFinal.onTimeDeliveries).toBe(1);
+  });
+});
+
+describe('shipment creation guards', () => {
+  it('refuses a purchase order that does not exist (404) or is closed (409)', async () => {
+    const app = createApp({ config: loadConfig(process.env) });
+    const org = await setupPoForOrg(app, 'guards@shp.test', 'Shipment Guards Org');
+    const auth = { Authorization: `Bearer ${org.token}` };
+
+    const missing = await request(app)
+      .post('/api/v1/shipments')
+      .set(auth)
+      .send({ purchaseOrderId: '64b0000000000000000000ff', carrierCode: 'SIM-EXPRESS' });
+    expect(missing.status).toBe(404);
+    expect(missing.body.error.message).toBe('Purchase order not found');
+
+    // Closing needs a full receipt first; the guard only reads the status, so set it directly.
+    await PurchaseOrder.updateOne({ _id: org.poId }, { $set: { status: 'CLOSED' } });
+    const closed = await request(app)
+      .post('/api/v1/shipments')
+      .set(auth)
+      .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' });
+    expect(closed.status).toBe(409);
+    expect(closed.body.error.code).toBe('INVALID_STATE');
+    expect((await request(app).get('/api/v1/shipments').set(auth)).body.meta.total).toBe(0);
   });
 });

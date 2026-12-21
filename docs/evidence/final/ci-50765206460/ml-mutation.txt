@@ -1,0 +1,830 @@
+ml-mutation	Set up job	﻿2026-12-21T09:00:44.7406846Z Current runner version: '2.338.2'
+ml-mutation	Set up job	2026-12-21T09:00:44.7428266Z ##[group]Runner Image Provisioner
+ml-mutation	Set up job	2026-12-21T09:00:44.7429176Z Hosted Compute Agent
+ml-mutation	Set up job	2026-12-21T09:00:44.7429727Z Version: 20261207.648
+ml-mutation	Set up job	2026-12-21T09:00:44.7430284Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+ml-mutation	Set up job	2026-12-21T09:00:44.7430942Z Build Date: 2026-12-07T12:11:09Z
+ml-mutation	Set up job	2026-12-21T09:00:44.7431511Z Worker ID: {0cfe2a18-31cd-46fa-807b-ab6284d99a93}
+ml-mutation	Set up job	2026-12-21T09:00:44.7432084Z Region: westus3
+ml-mutation	Set up job	2026-12-21T09:00:44.7432568Z Cloud: Azure
+ml-mutation	Set up job	2026-12-21T09:00:44.7433013Z ##[endgroup]
+ml-mutation	Set up job	2026-12-21T09:00:44.7434088Z ##[group]Operating System
+ml-mutation	Set up job	2026-12-21T09:00:44.7434700Z Ubuntu
+ml-mutation	Set up job	2026-12-21T09:00:44.7435135Z 26.04.1
+ml-mutation	Set up job	2026-12-21T09:00:44.7435585Z LTS
+ml-mutation	Set up job	2026-12-21T09:00:44.7436049Z ##[endgroup]
+ml-mutation	Set up job	2026-12-21T09:00:44.7436515Z ##[group]Runner Image
+ml-mutation	Set up job	2026-12-21T09:00:44.7437049Z Image: ubuntu-26.04
+ml-mutation	Set up job	2026-12-21T09:00:44.7437519Z Version: 20261214.36.1
+ml-mutation	Set up job	2026-12-21T09:00:44.7438382Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+ml-mutation	Set up job	2026-12-21T09:00:44.7440115Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+ml-mutation	Set up job	2026-12-21T09:00:44.7440972Z ##[endgroup]
+ml-mutation	Set up job	2026-12-21T09:00:44.7441917Z ##[group]GITHUB_TOKEN Permissions
+ml-mutation	Set up job	2026-12-21T09:00:44.7443726Z Contents: read
+ml-mutation	Set up job	2026-12-21T09:00:44.7444226Z Metadata: read
+ml-mutation	Set up job	2026-12-21T09:00:44.7445018Z Packages: read
+ml-mutation	Set up job	2026-12-21T09:00:44.7445483Z ##[endgroup]
+ml-mutation	Set up job	2026-12-21T09:00:44.7447130Z Secret source: Actions
+ml-mutation	Set up job	2026-12-21T09:00:44.7447982Z Cache mode: write
+ml-mutation	Set up job	2026-12-21T09:00:44.7448577Z Prepare workflow directory
+ml-mutation	Set up job	2026-12-21T09:00:44.7710067Z Prepare all required actions
+ml-mutation	Set up job	2026-12-21T09:00:44.7763314Z Getting action download info
+ml-mutation	Set up job	2026-12-21T09:00:45.1407916Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+ml-mutation	Set up job	2026-12-21T09:00:45.2348524Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+ml-mutation	Set up job	2026-12-21T09:00:45.4030627Z Complete job name: ml-mutation
+ml-mutation	Run actions/checkout@v4	﻿2026-12-21T09:00:45.4711409Z ##[group]Run actions/checkout@v4
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4712154Z with:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4712584Z   repository: Souvik-Mukherjee58/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4715939Z   token: ***
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4716346Z   ssh-strict: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4716756Z   ssh-user: git
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4717151Z   persist-credentials: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4717580Z   clean: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4717977Z   sparse-checkout-cone-mode: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4718426Z   fetch-depth: 1
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4718949Z   fetch-tags: false
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4719349Z   show-progress: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4719752Z   lfs: false
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4720115Z   submodules: false
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4720509Z   set-safe-directory: true
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4720946Z   allow-unsafe-pr-checkout: false
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.4721564Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5576384Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5579212Z ##[group]Getting Git version info
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5580366Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5581990Z [command]/usr/bin/git version
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5582704Z git version 2.56.1
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5584895Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5590245Z Temporarily overriding HOME='/home/runner/work/_temp/1ffaa994-418f-485e-8b4e-0a445a31fec5' before making global git config changes
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5592221Z Adding repository directory to the temporary git global config as a safe directory
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5593876Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5606023Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5608683Z ##[group]Initializing the repository
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5612111Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5683720Z hint: Using 'master' as the name for the initial branch. This default branch name
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5685497Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5687011Z hint: to use in all of your new repositories, which will suppress this warning,
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5688186Z hint: call:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5689255Z hint:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5690145Z hint: 	git config --global init.defaultBranch <name>
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5691150Z hint:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5692113Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5693564Z hint: 'development'. The just-created branch can be renamed via this command:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5694818Z hint:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5696119Z hint: 	git branch -m <name>
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5696960Z hint:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5697986Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5700461Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5702824Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5742983Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5744377Z ##[group]Disabling automatic garbage collection
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5745600Z [command]/usr/bin/git config --local gc.auto 0
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5781013Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5781996Z ##[group]Setting up auth
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5782798Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5822665Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6247614Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6276226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6520867Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6550598Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6778411Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6811765Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6812794Z ##[group]Fetching the repository
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6818620Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5255217Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5257337Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5261404Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5262867Z ##[group]Determining the checkout info
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5266378Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5267447Z [command]/usr/bin/git sparse-checkout disable
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5311553Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5338664Z ##[group]Checking out the ref
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5342169Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5842018Z Switched to a new branch 'main'
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5850174Z branch 'main' set up to track 'origin/main'.
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5853523Z ##[endgroup]
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5895237Z [command]/usr/bin/git log -1 --format=%H
+ml-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5917923Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+ml-mutation	Run actions/setup-python@v5	﻿2026-12-21T09:00:46.6228170Z ##[group]Run actions/setup-python@v5
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6229306Z with:
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6230051Z   python-version: 3.12
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6230876Z   cache: pip
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6232184Z   cache-dependency-path: ml-service/requirements.txt
+ml-mutation	Run actions/setup-python@v5	ml-service/requirements-dev.txt
+ml-mutation	Run actions/setup-python@v5	
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6233996Z   check-latest: false
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6242008Z   token: ***
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6242813Z   update-environment: true
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6243733Z   allow-prereleases: false
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6244631Z   freethreaded: false
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.6245447Z ##[endgroup]
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7319634Z ##[group]Installed versions
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7409973Z (node:2847) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7412344Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7413763Z Successfully set up CPython (3.12.16)
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7415418Z ##[endgroup]
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.7738294Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:46.9825248Z /home/runner/.cache/pip
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:47.2049842Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:47.2132382Z (node:2847) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:48.4179314Z Received 62914560 of 392166976 (16.0%), 60.0 MBs/sec
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:49.4182180Z Received 176160768 of 392166976 (44.9%), 84.0 MBs/sec
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:50.4189814Z Received 289406976 of 392166976 (73.8%), 92.0 MBs/sec
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:51.2899622Z Received 392166976 of 392166976 (100.0%), 96.6 MBs/sec
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:51.2900307Z Cache Size: ~374 MB (392166976 B)
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:51.3010814Z [command]/usr/bin/tar -xf /home/runner/work/_temp/26bf1e69-392e-412b-a5d6-06fef2f5e8c9/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:51.7526504Z Cache restored successfully
+ml-mutation	Run actions/setup-python@v5	2026-12-21T09:00:51.7682011Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	﻿2026-12-21T09:00:51.7928031Z ##[group]Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7928645Z ^[[36;1mpip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt^[[0m
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7969022Z shell: /usr/bin/bash -e {0}
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7969276Z env:
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7969517Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7969888Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7970243Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7970606Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7970911Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7971229Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:51.7971511Z ##[endgroup]
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5186902Z Collecting annotated-doc==0.0.7 (from -r ml-service/requirements.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5197243Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5329977Z Collecting annotated-types==0.8.0 (from -r ml-service/requirements.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5338540Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5504614Z Collecting anyio==4.16.0 (from -r ml-service/requirements.txt (line 3))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5513468Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5661809Z Collecting boolean.py==5.0 (from -r ml-service/requirements.txt (line 4))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5670572Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5818546Z Collecting CacheControl==0.15.0 (from -r ml-service/requirements.txt (line 5))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5827247Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.5991427Z Collecting certifi==2026.11.20 (from -r ml-service/requirements.txt (line 6))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.6000235Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7012142Z Collecting charset-normalizer==3.5.3 (from -r ml-service/requirements.txt (line 7))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7022469Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7203480Z Collecting click==8.5.1 (from -r ml-service/requirements.txt (line 8))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7213389Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7364883Z Collecting cloudpickle==3.1.3 (from -r ml-service/requirements.txt (line 9))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7374651Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7523479Z Collecting colorama==0.4.6 (from -r ml-service/requirements.txt (line 10))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:52.7533268Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0536706Z Collecting coverage==7.18.0 (from -r ml-service/requirements.txt (line 11))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0548145Z   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0769935Z Collecting cyclonedx-python-lib==11.14.0 (from -r ml-service/requirements.txt (line 12))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0779238Z   Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0919200Z Collecting defusedxml==0.7.1 (from -r ml-service/requirements.txt (line 13))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.0928119Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1067227Z Collecting et_xmlfile==2.0.0 (from -r ml-service/requirements.txt (line 14))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1076281Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1525261Z Collecting fastapi==0.167.0 (from -r ml-service/requirements.txt (line 15))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1535048Z   Using cached fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1776047Z Collecting filelock==4.5.0 (from -r ml-service/requirements.txt (line 16))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1785671Z   Using cached filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1915684Z Collecting h11==0.16.0 (from -r ml-service/requirements.txt (line 17))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.1925058Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.2080501Z Collecting httpcore==1.0.9 (from -r ml-service/requirements.txt (line 18))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.2109458Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.2396290Z Collecting httpx==0.29.0 (from -r ml-service/requirements.txt (line 19))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.2406822Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6108091Z Collecting hypothesis==6.173.2 (from -r ml-service/requirements.txt (line 20))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6119137Z   Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6291917Z Collecting idna==3.22 (from -r ml-service/requirements.txt (line 21))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6300851Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6435620Z Collecting iniconfig==2.3.1 (from -r ml-service/requirements.txt (line 22))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6444883Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6622336Z Collecting joblib==1.6.0 (from -r ml-service/requirements.txt (line 23))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6631768Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6790938Z Collecting license-expression==30.4.4 (from -r ml-service/requirements.txt (line 24))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6799646Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6969523Z Collecting markdown-it-py==4.3.0 (from -r ml-service/requirements.txt (line 25))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.6977855Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.7118420Z Collecting mdurl==0.1.2 (from -r ml-service/requirements.txt (line 26))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.7130149Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.7934164Z Collecting msgpack==1.2.4 (from -r ml-service/requirements.txt (line 27))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.7944295Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.8201019Z Collecting narwhals==2.31.0 (from -r ml-service/requirements.txt (line 28))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.8210007Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.9641509Z Collecting numpy==2.5.5 (from -r ml-service/requirements.txt (line 29))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.9651229Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.9812721Z Collecting openpyxl==3.1.5 (from -r ml-service/requirements.txt (line 30))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:53.9821710Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0003355Z Collecting opentelemetry-api==1.46.1 (from -r ml-service/requirements.txt (line 31))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0012363Z   Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0164464Z Collecting packageurl-python==0.17.6 (from -r ml-service/requirements.txt (line 32))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0174021Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0330126Z Collecting packaging==26.4 (from -r ml-service/requirements.txt (line 33))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.0338572Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1203926Z Collecting pandas==3.1.2 (from -r ml-service/requirements.txt (line 34))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1214564Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1385050Z Collecting pip-requirements-parser==32.0.1 (from -r ml-service/requirements.txt (line 35))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1393728Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1538595Z Collecting pip_api==0.0.35 (from -r ml-service/requirements.txt (line 36))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1547260Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1721497Z Collecting pip_audit==2.10.1 (from -r ml-service/requirements.txt (line 37))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1730514Z   Using cached pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1945307Z Collecting platformdirs==4.14.10 (from -r ml-service/requirements.txt (line 38))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.1954209Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2092198Z Collecting pluggy==1.7.0 (from -r ml-service/requirements.txt (line 39))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2100790Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2258373Z Collecting py-serializable==2.2.0 (from -r ml-service/requirements.txt (line 40))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2267217Z   Using cached py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2985484Z Collecting pydantic==2.14.4 (from -r ml-service/requirements.txt (line 41))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.2995248Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.3183752Z Collecting pydantic-settings==2.16.4 (from -r ml-service/requirements.txt (line 42))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.3192684Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8327606Z Collecting pydantic_core==2.50.5 (from -r ml-service/requirements.txt (line 43))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8338237Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8513375Z Collecting Pygments==2.21.0 (from -r ml-service/requirements.txt (line 44))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8522709Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8733021Z Collecting pyparsing==3.3.3 (from -r ml-service/requirements.txt (line 45))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.8742732Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9426868Z Collecting pytest==9.2.0 (from -r ml-service/requirements.txt (line 46))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9438340Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9604028Z Collecting pytest-cov==7.1.0 (from -r ml-service/requirements.txt (line 47))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9614024Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9773670Z Collecting python-dateutil==4.0.0 (from -r ml-service/requirements.txt (line 48))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9783086Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9943758Z Collecting python-dotenv==1.2.4 (from -r ml-service/requirements.txt (line 49))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:54.9953882Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.0161017Z Collecting requests==2.34.2 (from -r ml-service/requirements.txt (line 50))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.0171237Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.0425914Z Collecting rich==15.0.0 (from -r ml-service/requirements.txt (line 51))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.0436231Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.1078161Z Collecting scikit-learn==1.10.0 (from -r ml-service/requirements.txt (line 52))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.1089324Z   Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2008014Z Collecting scipy==1.18.1 (from -r ml-service/requirements.txt (line 53))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2018455Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2250296Z Collecting sortedcontainers==2.4.0 (from -r ml-service/requirements.txt (line 54))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2258710Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2475122Z Collecting starlette==1.10.0 (from -r ml-service/requirements.txt (line 55))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2484177Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2627507Z Collecting threadpoolctl==3.8.0 (from -r ml-service/requirements.txt (line 56))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2636184Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2884024Z Collecting tomli==2.5.0 (from -r ml-service/requirements.txt (line 57))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.2893657Z   Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.3023586Z Collecting tomli_w==1.2.0 (from -r ml-service/requirements.txt (line 58))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.3032260Z   Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.3161106Z Collecting typing-inspection==0.4.5 (from -r ml-service/requirements.txt (line 59))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.3169936Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4146341Z Collecting typing_extensions==4.16.0 (from -r ml-service/requirements.txt (line 60))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4156062Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4309390Z Collecting tzdata==2026.6 (from -r ml-service/requirements.txt (line 61))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4317981Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4505123Z Collecting urllib3==2.8.0 (from -r ml-service/requirements.txt (line 62))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4514161Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4766001Z Collecting uvicorn==0.56.0 (from -r ml-service/requirements.txt (line 63))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.4774852Z   Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.5017379Z Collecting xgboost==3.4.1 (from -r ml-service/requirements.txt (line 64))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.5026477Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.5182151Z Collecting mutmut==3.10.0 (from -r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.5191104Z   Using cached mutmut-3.10.0-py3-none-any.whl.metadata (27 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.6006968Z Collecting mypy==2.4.1 (from -r ml-service/requirements-dev.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.6018349Z   Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.6245663Z Collecting pandas-stubs==3.1.2.261202 (from -r ml-service/requirements-dev.txt (line 3))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.6255812Z   Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl.metadata (10 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.9234363Z Collecting ruff==0.17.7 (from -r ml-service/requirements-dev.txt (line 4))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.9246111Z   Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.9462388Z Collecting types-requests==2.33.0.20261030 (from -r ml-service/requirements-dev.txt (line 5))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.9472330Z   Using cached types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:55.9778187Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip_api==0.0.35->-r ml-service/requirements.txt (line 36)) (26.3.1)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.0219524Z Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r ml-service/requirements.txt (line 64))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.0229203Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.0749642Z Collecting libcst>=1.9.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.1218282Z   Downloading libcst-1.10.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (15 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.1646565Z Collecting setproctitle>=1.3.7 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.1656352Z   Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.1938137Z Collecting textual>=1.0.0 (from mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.1947326Z   Using cached textual-8.2.8-py3-none-any.whl.metadata (9.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.2103620Z Collecting mypy_extensions>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.2112912Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.2251722Z Collecting pathspec>=1.0.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.2261383Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.3241175Z Collecting librt>=0.16.0 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.3252962Z   Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.3667436Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy==2.4.1->-r ml-service/requirements-dev.txt (line 2))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.3676995Z   Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.4070666Z Collecting pyyaml>=5.2 (from libcst>=1.9.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.4167613Z   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.4933567Z Collecting mdit-py-plugins (from textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5037261Z   Downloading mdit_py_plugins-0.8.0-py3-none-any.whl.metadata (2.9 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5238936Z Collecting linkify-it-py<3,>=1 (from markdown-it-py[linkify]>=2.1.0->textual>=1.0.0->mutmut==3.10.0->-r ml-service/requirements-dev.txt (line 1))
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5340537Z   Downloading linkify_it_py-2.2.3-py3-none-any.whl.metadata (10 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5429613Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5438462Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5447744Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5457142Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5466148Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5475452Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5485640Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5495610Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5504976Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5513917Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5522583Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5531511Z Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5540701Z Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5550735Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5559407Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5567639Z Using cached py_serializable-2.2.0-py3-none-any.whl (23 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5575976Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5584722Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5593517Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5602124Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5610555Z Using cached fastapi-0.167.0-py3-none-any.whl (161 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5619304Z Using cached filelock-4.5.0-py3-none-any.whl (249 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5628158Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5636746Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5645924Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5655227Z Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5668028Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5677291Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5686276Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5696233Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5705484Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5714365Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5725024Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5775522Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5784931Z Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5793653Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5802787Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5843462Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5852201Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5861172Z Using cached pip_audit-2.10.1-py3-none-any.whl (62 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5869949Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5878531Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5886994Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5896938Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5905916Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5920622Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5932467Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5941164Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5950658Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5959046Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5967542Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5975917Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5984707Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.5993548Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6003376Z Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6037403Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6143329Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6152385Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6161719Z Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6171132Z Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6179452Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6187662Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6197020Z Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6205950Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6372080Z Using cached mutmut-3.10.0-py3-none-any.whl (99 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6380900Z Using cached mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6431361Z Using cached pandas_stubs-3.1.2.261202-py3-none-any.whl (182 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6441921Z Using cached ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6479629Z Using cached types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6488169Z Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.6604028Z Downloading libcst-1.10.0-cp312-cp312-manylinux_2_28_x86_64.whl (2.2 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.7908109Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 52.1 MB/s  0:00:00
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.7918663Z Using cached librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.7928863Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.7936976Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8035553Z Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8121741Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 84.4 MB/s  0:00:00
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8147309Z Using cached setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (32 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8148097Z Using cached textual-8.2.8-py3-none-any.whl (731 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8243554Z Downloading linkify_it_py-2.2.3-py3-none-any.whl (23 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8363467Z Downloading mdit_py_plugins-0.8.0-py3-none-any.whl (78 kB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:56.8388491Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:00:57.6119298Z Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, setproctitle, ruff, pyyaml, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, pathspec, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, mypy_extensions, msgpack, mdurl, linkify-it-py, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, ast-serialize, annotated-types, annotated-doc, uvicorn, typing-inspection, types-requests, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, pandas-stubs, opentelemetry-api, openpyxl, markdown-it-py, librt, libcst, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, mypy, mdit-py-plugins, httpx, cyclonedx-python-lib, CacheControl, textual, pydantic-settings, fastapi, pip_audit, mutmut
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:01:16.5079115Z 
+ml-mutation	Run pip install -r ml-service/requirements.txt -r ml-service/requirements-dev.txt	2026-12-21T09:01:16.5128144Z Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 ast-serialize-0.13.1 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 libcst-1.10.0 librt-0.17.0 license-expression-30.4.4 linkify-it-py-2.2.3 markdown-it-py-4.3.0 mdit-py-plugins-0.8.0 mdurl-0.1.2 msgpack-1.2.4 mutmut-3.10.0 mypy-2.4.1 mypy_extensions-1.2.0 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pandas-stubs-3.1.2.261202 pathspec-1.1.1 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.5 requests-2.34.2 rich-15.0.0 ruff-0.17.7 scikit-learn-1.10.0 scipy-1.18.1 setproctitle-1.3.8 sortedcontainers-2.4.0 starlette-1.10.0 textual-8.2.8 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 types-requests-2.33.0.20261030 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	﻿2026-12-21T09:01:16.8349471Z ##[group]Run mutmut run || true
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8349787Z ^[[36;1mmutmut run || true^[[0m
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8350063Z ^[[36;1mpython ../scripts/ml/mutmut_score.py --floor 90^[[0m
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8382957Z shell: /usr/bin/bash -e {0}
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8383185Z env:
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8383419Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8383790Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8384138Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8384453Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8384784Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8385104Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:16.8385375Z ##[endgroup]
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:17.4786370Z 
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:17.6019891Z ⠋ Generating mutants
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:17.7083672Z ⠙ Generating mutants
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:18.0589795Z ⠙ Generating mutants
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:19.8931028Z ⠹ Generating mutants
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:19.8931421Z     done in 2401ms (6 files mutated, 29 ignored, 0 unmodified)
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:19.8931641Z 
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:23.0943411Z ⠙ Running stats     
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:23.2821873Z ⠹ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:23.3910772Z ⠸ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:23.5132473Z ⠼ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:23.6405432Z ⠴ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:24.9103767Z ⠦ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:25.2105025Z ⠧ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:26.7504898Z ⠇ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.5555413Z ⠏ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.7365879Z ⠋ Running stats
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.7366205Z     done
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.7366312Z 
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.8410435Z ⠙ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:29.9447137Z ⠹ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:30.0637973Z ⠸ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:30.1891007Z ⠼ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:31.2821768Z ⠴ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:31.5834351Z ⠦ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:33.2946463Z ⠧ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.1206232Z ⠇ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.3109067Z ⠏ Running clean tests
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.3109670Z     done
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.3109950Z 
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.5074271Z ⠋ Running forced fail test
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.5074984Z     done
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.5075408Z Running mutation testing
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.5075731Z 
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.6405982Z ⠙ 0/1022  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.8334759Z ⠹ 1/1022  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:36.9670248Z ⠸ 5/1022  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 2  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.1687112Z ⠼ 10/1022  🎉 6 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.3765621Z ⠴ 13/1022  🎉 9 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.4930480Z ⠦ 18/1022  🎉 14 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.6073970Z ⠧ 19/1022  🎉 15 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.7210686Z ⠇ 20/1022  🎉 16 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.8450600Z ⠏ 21/1022  🎉 17 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:37.9461334Z ⠋ 22/1022  🎉 18 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.0558033Z ⠙ 24/1022  🎉 20 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.1698622Z ⠹ 28/1022  🎉 24 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.2850967Z ⠸ 29/1022  🎉 25 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.4017708Z ⠼ 30/1022  🎉 26 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.5211645Z ⠴ 31/1022  🎉 27 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.6416642Z ⠦ 32/1022  🎉 28 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.7540632Z ⠧ 33/1022  🎉 29 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.8672150Z ⠇ 34/1022  🎉 30 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:38.9716216Z ⠏ 35/1022  🎉 31 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.0880841Z ⠋ 37/1022  🎉 33 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.2812053Z ⠙ 41/1022  🎉 37 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.4000588Z ⠹ 44/1022  🎉 40 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.5213471Z ⠸ 45/1022  🎉 41 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.6430216Z ⠼ 46/1022  🎉 42 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.7575161Z ⠴ 47/1022  🎉 43 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.8740943Z ⠦ 48/1022  🎉 43 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:39.9914001Z ⠧ 49/1022  🎉 44 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:40.1035470Z ⠇ 52/1022  🎉 46 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:40.2235421Z ⠏ 53/1022  🎉 47 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:40.4869519Z ⠋ 54/1022  🎉 48 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:40.6928645Z ⠙ 55/1022  🎉 49 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:40.8203518Z ⠹ 56/1022  🎉 50 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.0328112Z ⠸ 60/1022  🎉 54 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.1550736Z ⠼ 62/1022  🎉 56 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.2620512Z ⠴ 63/1022  🎉 57 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.3650426Z ⠦ 64/1022  🎉 58 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.4810352Z ⠧ 68/1022  🎉 62 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.5870380Z ⠇ 72/1022  🎉 65 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.7187617Z ⠏ 74/1022  🎉 67 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.8329985Z ⠋ 79/1022  🎉 72 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:41.9382940Z ⠙ 84/1022  🎉 77 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.0405575Z ⠹ 88/1022  🎉 81 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.1526537Z ⠸ 92/1022  🎉 85 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.2708600Z ⠼ 96/1022  🎉 88 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.3799775Z ⠴ 100/1022  🎉 92 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.5159425Z ⠦ 104/1022  🎉 96 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.6170534Z ⠧ 109/1022  🎉 101 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.7250230Z ⠇ 113/1022  🎉 105 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.8340475Z ⠏ 117/1022  🎉 109 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:42.9505478Z ⠋ 121/1022  🎉 113 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:43.0653348Z ⠙ 125/1022  🎉 117 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:43.6483465Z ⠹ 129/1022  🎉 121 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:43.7590154Z ⠸ 130/1022  🎉 122 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:43.8638527Z ⠼ 135/1022  🎉 127 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:43.9677133Z ⠴ 139/1022  🎉 131 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.0760060Z ⠦ 143/1022  🎉 135 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.2557935Z ⠧ 147/1022  🎉 139 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.3626100Z ⠇ 150/1022  🎉 142 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.4730352Z ⠏ 155/1022  🎉 147 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.5790445Z ⠋ 160/1022  🎉 152 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.6852555Z ⠙ 163/1022  🎉 155 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.7970139Z ⠹ 166/1022  🎉 158 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:44.9128219Z ⠸ 170/1022  🎉 161 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.0230515Z ⠼ 172/1022  🎉 163 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.1370490Z ⠴ 176/1022  🎉 167 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.2650206Z ⠦ 180/1022  🎉 171 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.3920185Z ⠧ 184/1022  🎉 175 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.5510148Z ⠇ 188/1022  🎉 179 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.6600207Z ⠏ 192/1022  🎉 183 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.8030283Z ⠋ 196/1022  🎉 185 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:45.9180301Z ⠙ 199/1022  🎉 188 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.0290371Z ⠹ 203/1022  🎉 190 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.1290583Z ⠸ 207/1022  🎉 194 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.2381367Z ⠼ 210/1022  🎉 197 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.3527753Z ⠴ 213/1022  🎉 200 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.4635822Z ⠦ 217/1022  🎉 204 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.5910429Z ⠧ 221/1022  🎉 208 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.7090486Z ⠇ 225/1022  🎉 212 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.8390133Z ⠏ 229/1022  🎉 216 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:46.9630388Z ⠋ 233/1022  🎉 220 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.1070913Z ⠙ 236/1022  🎉 223 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.2082889Z ⠹ 238/1022  🎉 224 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.3280068Z ⠸ 241/1022  🎉 227 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.4700104Z ⠼ 243/1022  🎉 229 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.6140277Z ⠴ 246/1022  🎉 232 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.7294470Z ⠦ 250/1022  🎉 236 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.8340167Z ⠧ 255/1022  🎉 241 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:47.9409190Z ⠇ 258/1022  🎉 244 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.0450306Z ⠏ 263/1022  🎉 249 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.1467501Z ⠋ 267/1022  🎉 253 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.2490474Z ⠙ 271/1022  🎉 257 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.3570440Z ⠹ 274/1022  🎉 260 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.4610199Z ⠸ 279/1022  🎉 265 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.5746309Z ⠼ 282/1022  🎉 268 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.7000318Z ⠴ 287/1022  🎉 273 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.8070195Z ⠦ 292/1022  🎉 278 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:48.9220450Z ⠧ 295/1022  🎉 281 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.0322030Z ⠇ 299/1022  🎉 285 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.1854784Z ⠏ 303/1022  🎉 289 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.2930390Z ⠋ 306/1022  🎉 292 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.4041173Z ⠙ 310/1022  🎉 296 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.5051005Z ⠹ 314/1022  🎉 300 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.6079175Z ⠸ 318/1022  🎉 304 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.7150661Z ⠼ 322/1022  🎉 308 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.8259691Z ⠴ 326/1022  🎉 312 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:49.9340258Z ⠦ 329/1022  🎉 315 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.0381971Z ⠧ 332/1022  🎉 318 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.1409550Z ⠇ 336/1022  🎉 322 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.2510198Z ⠏ 340/1022  🎉 326 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.3550239Z ⠋ 344/1022  🎉 330 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.4637431Z ⠙ 348/1022  🎉 334 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.5779456Z ⠹ 352/1022  🎉 338 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.6900087Z ⠸ 356/1022  🎉 342 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.8708858Z ⠼ 360/1022  🎉 346 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:50.9780162Z ⠴ 365/1022  🎉 351 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.2450355Z ⠦ 368/1022  🎉 354 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.3615213Z ⠧ 371/1022  🎉 356 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.4850254Z ⠇ 375/1022  🎉 360 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.6102800Z ⠏ 379/1022  🎉 364 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.7483244Z ⠋ 382/1022  🎉 367 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:51.8624973Z ⠙ 385/1022  🎉 370 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.0009377Z ⠹ 389/1022  🎉 373 🫥 0  ⏰ 0  🤔 0  🙁 16  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.2320369Z ⠸ 393/1022  🎉 377 🫥 0  ⏰ 0  🤔 0  🙁 16  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.3339477Z ⠼ 397/1022  🎉 381 🫥 0  ⏰ 0  🤔 0  🙁 16  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.4707863Z ⠴ 400/1022  🎉 383 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.7001081Z ⠦ 404/1022  🎉 387 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.8200212Z ⠧ 408/1022  🎉 391 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:52.9635600Z ⠇ 411/1022  🎉 394 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.1070529Z ⠏ 414/1022  🎉 397 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.2250392Z ⠋ 417/1022  🎉 400 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.3570169Z ⠙ 421/1022  🎉 404 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.4920066Z ⠹ 425/1022  🎉 408 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.6650266Z ⠸ 429/1022  🎉 412 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.8133257Z ⠼ 433/1022  🎉 416 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:53.9360380Z ⠴ 436/1022  🎉 419 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.0799548Z ⠦ 440/1022  🎉 422 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.1947993Z ⠧ 444/1022  🎉 426 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.3470332Z ⠇ 448/1022  🎉 430 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.4940740Z ⠏ 452/1022  🎉 434 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.6230395Z ⠋ 456/1022  🎉 438 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.7472336Z ⠙ 460/1022  🎉 442 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:54.8827404Z ⠹ 464/1022  🎉 446 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.0336528Z ⠸ 468/1022  🎉 450 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.1566800Z ⠼ 472/1022  🎉 454 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.3339563Z ⠴ 476/1022  🎉 458 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.4689958Z ⠦ 480/1022  🎉 462 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.5810206Z ⠧ 481/1022  🎉 463 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.6810054Z ⠇ 483/1022  🎉 463 🫥 0  ⏰ 0  🤔 0  🙁 20  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:55.8321044Z ⠏ 486/1022  🎉 465 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.1963064Z ⠋ 490/1022  🎉 469 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.3170148Z ⠙ 493/1022  🎉 472 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.4568994Z ⠹ 497/1022  🎉 476 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.5793878Z ⠸ 501/1022  🎉 480 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.7008312Z ⠼ 505/1022  🎉 484 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.8264735Z ⠴ 509/1022  🎉 488 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:56.9661499Z ⠦ 513/1022  🎉 492 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.1120422Z ⠧ 515/1022  🎉 494 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.2411714Z ⠇ 518/1022  🎉 497 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.4140728Z ⠏ 521/1022  🎉 500 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.5568353Z ⠋ 524/1022  🎉 503 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.7000251Z ⠙ 528/1022  🎉 506 🫥 0  ⏰ 0  🤔 0  🙁 22  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.8349061Z ⠹ 531/1022  🎉 509 🫥 0  ⏰ 0  🤔 0  🙁 22  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:57.9891226Z ⠸ 534/1022  🎉 512 🫥 0  ⏰ 0  🤔 0  🙁 22  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.1210102Z ⠼ 538/1022  🎉 515 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.2741552Z ⠴ 542/1022  🎉 519 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.4098158Z ⠦ 546/1022  🎉 523 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.5241122Z ⠧ 549/1022  🎉 526 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.6679731Z ⠇ 551/1022  🎉 528 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.7679765Z ⠏ 553/1022  🎉 530 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:58.9011016Z ⠋ 556/1022  🎉 532 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.0593749Z ⠙ 560/1022  🎉 536 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.3036368Z ⠹ 564/1022  🎉 540 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.4260476Z ⠸ 568/1022  🎉 544 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.5498293Z ⠼ 572/1022  🎉 548 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.6930291Z ⠴ 575/1022  🎉 551 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:01:59.8560645Z ⠦ 579/1022  🎉 555 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.0010246Z ⠧ 583/1022  🎉 559 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.1500450Z ⠇ 587/1022  🎉 563 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.2887565Z ⠏ 591/1022  🎉 567 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.4520110Z ⠋ 594/1022  🎉 570 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.5530565Z ⠙ 597/1022  🎉 573 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.6540228Z ⠹ 599/1022  🎉 574 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.7874742Z ⠸ 601/1022  🎉 576 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:00.9310266Z ⠼ 604/1022  🎉 579 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.0387806Z ⠴ 608/1022  🎉 583 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.1601058Z ⠦ 611/1022  🎉 586 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.2760342Z ⠧ 614/1022  🎉 589 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.4400229Z ⠇ 617/1022  🎉 592 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.5970276Z ⠏ 621/1022  🎉 596 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.7300403Z ⠋ 625/1022  🎉 600 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.8400419Z ⠙ 629/1022  🎉 604 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:01.9723797Z ⠹ 632/1022  🎉 607 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.1265235Z ⠸ 635/1022  🎉 610 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.2480584Z ⠼ 638/1022  🎉 613 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.3602717Z ⠴ 642/1022  🎉 617 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.4714128Z ⠦ 646/1022  🎉 621 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.6732403Z ⠧ 650/1022  🎉 625 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.7840313Z ⠇ 653/1022  🎉 628 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.8918203Z ⠏ 658/1022  🎉 633 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:02.9922817Z ⠋ 662/1022  🎉 637 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.1042800Z ⠙ 666/1022  🎉 641 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.2100384Z ⠹ 670/1022  🎉 645 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.3090481Z ⠸ 674/1022  🎉 649 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.4150338Z ⠼ 678/1022  🎉 653 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.5250538Z ⠴ 681/1022  🎉 656 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.6396233Z ⠦ 685/1022  🎉 660 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:03.8644767Z ⠧ 690/1022  🎉 665 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.0957653Z ⠇ 693/1022  🎉 668 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.2060763Z ⠏ 698/1022  🎉 673 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.3120217Z ⠋ 703/1022  🎉 678 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.4157197Z ⠙ 707/1022  🎉 682 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.5402135Z ⠹ 711/1022  🎉 686 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.6480118Z ⠸ 713/1022  🎉 688 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:04.9970301Z ⠼ 714/1022  🎉 689 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.1169150Z ⠴ 715/1022  🎉 689 🫥 0  ⏰ 0  🤔 0  🙁 26  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.2400364Z ⠦ 717/1022  🎉 689 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.3659904Z ⠧ 720/1022  🎉 692 🫥 0  ⏰ 0  🤔 0  🙁 28  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.4930235Z ⠇ 724/1022  🎉 695 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.7114051Z ⠏ 728/1022  🎉 699 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.8201002Z ⠋ 732/1022  🎉 703 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:05.9556839Z ⠙ 736/1022  🎉 707 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.1850245Z ⠹ 740/1022  🎉 711 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.2970601Z ⠸ 744/1022  🎉 715 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.4350258Z ⠼ 748/1022  🎉 719 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.5659267Z ⠴ 751/1022  🎉 722 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.7150357Z ⠦ 754/1022  🎉 725 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.8633734Z ⠧ 756/1022  🎉 727 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:06.9967503Z ⠇ 758/1022  🎉 729 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.1461992Z ⠏ 761/1022  🎉 731 🫥 0  ⏰ 0  🤔 0  🙁 30  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.2877600Z ⠋ 764/1022  🎉 734 🫥 0  ⏰ 0  🤔 0  🙁 30  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.4132099Z ⠙ 768/1022  🎉 737 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.5458243Z ⠹ 772/1022  🎉 741 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.6960451Z ⠸ 776/1022  🎉 745 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.8487944Z ⠼ 780/1022  🎉 749 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:07.9770583Z ⠴ 783/1022  🎉 752 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.1160431Z ⠦ 785/1022  🎉 754 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.2407357Z ⠧ 787/1022  🎉 756 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.3842091Z ⠇ 789/1022  🎉 758 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.5360951Z ⠏ 792/1022  🎉 760 🫥 0  ⏰ 0  🤔 0  🙁 32  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.6670321Z ⠋ 795/1022  🎉 763 🫥 0  ⏰ 0  🤔 0  🙁 32  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.8193575Z ⠙ 799/1022  🎉 766 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:08.9599102Z ⠹ 803/1022  🎉 770 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.0890517Z ⠸ 807/1022  🎉 774 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.2127424Z ⠼ 811/1022  🎉 778 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.3433400Z ⠴ 815/1022  🎉 782 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.4950098Z ⠦ 819/1022  🎉 786 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.6440314Z ⠧ 822/1022  🎉 789 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.7830141Z ⠇ 824/1022  🎉 791 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:09.9180350Z ⠏ 826/1022  🎉 793 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.0442089Z ⠋ 828/1022  🎉 795 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.1708612Z ⠙ 830/1022  🎉 797 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.3296868Z ⠹ 834/1022  🎉 799 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.4734095Z ⠸ 838/1022  🎉 803 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.6223079Z ⠼ 840/1022  🎉 805 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.7398222Z ⠴ 842/1022  🎉 807 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:10.8806237Z ⠦ 843/1022  🎉 808 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.0137606Z ⠧ 845/1022  🎉 810 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.1470183Z ⠇ 849/1022  🎉 812 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.3040300Z ⠏ 853/1022  🎉 816 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.4700256Z ⠋ 855/1022  🎉 818 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.6160330Z ⠙ 857/1022  🎉 820 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.7590356Z ⠹ 858/1022  🎉 821 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:11.8689200Z ⠸ 859/1022  🎉 822 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:12.0390389Z ⠼ 860/1022  🎉 822 🫥 0  ⏰ 0  🤔 0  🙁 38  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:12.1694463Z ⠴ 863/1022  🎉 824 🫥 0  ⏰ 0  🤔 0  🙁 39  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:02:12.3145483Z ⠦ 865/1022  🎉 825 🫥 0  ⏰ 0  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.0006970Z ⠧ 869/1022  🎉 829 🫥 0  ⏰ 0  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.2352174Z ⠇ 871/1022  🎉 830 🫥 0  ⏰ 1  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.4529996Z ⠏ 873/1022  🎉 832 🫥 0  ⏰ 1  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.5736569Z ⠋ 874/1022  🎉 832 🫥 0  ⏰ 2  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.7490448Z ⠙ 877/1022  🎉 834 🫥 0  ⏰ 3  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:36.8950694Z ⠹ 880/1022  🎉 836 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.0146079Z ⠸ 884/1022  🎉 840 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.1190545Z ⠼ 888/1022  🎉 844 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.2309598Z ⠴ 892/1022  🎉 848 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.3599941Z ⠦ 896/1022  🎉 852 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.5214855Z ⠧ 900/1022  🎉 856 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.6613147Z ⠇ 902/1022  🎉 858 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.7712257Z ⠏ 906/1022  🎉 862 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:03:37.8847444Z ⠋ 909/1022  🎉 865 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.2059893Z ⠙ 912/1022  🎉 868 🫥 0  ⏰ 4  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.3491378Z ⠹ 914/1022  🎉 869 🫥 0  ⏰ 5  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.4900297Z ⠸ 915/1022  🎉 869 🫥 0  ⏰ 6  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.6285542Z ⠼ 917/1022  🎉 870 🫥 0  ⏰ 7  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.7512324Z ⠴ 919/1022  🎉 872 🫥 0  ⏰ 7  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.8640454Z ⠦ 922/1022  🎉 875 🫥 0  ⏰ 7  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:00.9813529Z ⠧ 926/1022  🎉 878 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.1211652Z ⠇ 929/1022  🎉 881 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.2267816Z ⠏ 933/1022  🎉 885 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.3280555Z ⠋ 937/1022  🎉 889 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.4480226Z ⠙ 941/1022  🎉 893 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.5715514Z ⠹ 945/1022  🎉 897 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.7170478Z ⠸ 948/1022  🎉 900 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.8230181Z ⠼ 952/1022  🎉 904 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:05:01.9424214Z ⠴ 954/1022  🎉 906 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:24.6660498Z ⠦ 957/1022  🎉 909 🫥 0  ⏰ 8  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:24.7750465Z ⠧ 959/1022  🎉 910 🫥 0  ⏰ 9  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:24.9240562Z ⠇ 962/1022  🎉 910 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.0246699Z ⠏ 964/1022  🎉 912 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.1400557Z ⠋ 966/1022  🎉 914 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.2650925Z ⠙ 969/1022  🎉 917 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.3880983Z ⠹ 973/1022  🎉 921 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.4961110Z ⠸ 977/1022  🎉 925 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.5991394Z ⠼ 981/1022  🎉 929 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.7181067Z ⠴ 985/1022  🎉 933 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.8210465Z ⠦ 989/1022  🎉 937 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:25.9290858Z ⠧ 993/1022  🎉 941 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:26.0329632Z ⠇ 997/1022  🎉 945 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:26.1458098Z ⠏ 1001/1022  🎉 949 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:26.2510309Z ⠋ 1005/1022  🎉 953 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:26.3590319Z ⠙ 1009/1022  🎉 957 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:06:26.4753141Z ⠹ 1013/1022  🎉 961 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:48.5808414Z ⠸ 1017/1022  🎉 965 🫥 0  ⏰ 12  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:48.5810637Z ⠼ 1022/1022  🎉 968 🫥 0  ⏰ 14  🤔 0  🙁 40  🔇 0  🧙 0
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:48.5811238Z 2.75 mutations/second
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4340916Z   not killed: app.feature_math.x_round_half_up_array__mutmut_9: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4341619Z   not killed: app.feature_math.x_round_half_up_array__mutmut_11: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4342186Z   not killed: app.features.x_select_eligible_skus__mutmut_17: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4343266Z   not killed: app.features.x_select_eligible_skus__mutmut_26: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4343779Z   not killed: app.features.x_select_eligible_skus__mutmut_45: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4344290Z   not killed: app.features.x_select_eligible_skus__mutmut_90: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4344805Z   not killed: app.features.x_build_weekly_panel__mutmut_1: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4345299Z   not killed: app.features.x_build_weekly_panel__mutmut_18: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4345786Z   not killed: app.features.x_build_weekly_panel__mutmut_33: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4346509Z   not killed: app.features.x_build_weekly_panel__mutmut_69: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4346999Z   not killed: app.features.x_build_weekly_panel__mutmut_116: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4347487Z   not killed: app.features.x_build_weekly_panel__mutmut_118: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4347969Z   not killed: app.features.x_build_weekly_panel__mutmut_119: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4348544Z   not killed: app.features.x_build_forecast_features__mutmut_19: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4349242Z   not killed: app.features.x_build_forecast_features__mutmut_25: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4349847Z   not killed: app.features.x_build_forecast_features__mutmut_61: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4350448Z   not killed: app.features.x_build_forecast_features__mutmut_63: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4351064Z   not killed: app.features.x_build_forecast_features__mutmut_77: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4351677Z   not killed: app.features.x_build_forecast_features__mutmut_79: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4352284Z   not killed: app.features.x_build_forecast_features__mutmut_93: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4352877Z   not killed: app.features.x_build_forecast_features__mutmut_95: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4353454Z   not killed: app.features.x_build_forecast_features__mutmut_99: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4354044Z   not killed: app.features.x_generate_walk_forward_splits__mutmut_34: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4354681Z   not killed: app.features.x_generate_walk_forward_splits__mutmut_39: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4355387Z   not killed: app.features.x_build_single_step_weekly_features__mutmut_20: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4356106Z   not killed: app.features.x_build_single_step_weekly_features__mutmut_21: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4356828Z   not killed: app.features.x_build_single_step_weekly_features__mutmut_27: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4357550Z   not killed: app.features.x_build_single_step_weekly_features__mutmut_28: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4358262Z   not killed: app.features.x_build_single_step_weekly_features__mutmut_61: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4359090Z   not killed: app.features_v2.x_delay_payload_to_vector__mutmut_2: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4359698Z   not killed: app.features_v2.x_delay_payload_to_vector__mutmut_4: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4360315Z   not killed: app.features_v2.x_anomaly_payload_to_vector__mutmut_2: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4360980Z   not killed: app.features_v2.x_anomaly_payload_to_vector__mutmut_4: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4362422Z   not killed: app.models.seasonal_naive.xǁSeasonalNaiveRegressorǁpredict__mutmut_21: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4363361Z   not killed: app.models.seasonal_naive.xǁSeasonalNaiveRegressorǁpredict__mutmut_23: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4364263Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_8: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4365110Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_10: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4365975Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_40: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4366862Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_48: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4367722Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_53: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4368631Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁfit__mutmut_55: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4370022Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁmodified_z_scores__mutmut_16: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4371115Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁmodified_z_scores__mutmut_18: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4372223Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁdecision_function__mutmut_2: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4373257Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁdecision_function__mutmut_4: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4374227Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁpredict__mutmut_4: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4375324Z   not killed: app.models.robust_zscore.xǁRobustZScoreAnomalyDetectorǁpredict__mutmut_6: timeout
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4376069Z   not killed: scripts.forecast_metrics.x_compute_wape__mutmut_5: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4376788Z   not killed: scripts.forecast_metrics.x_compute_prediction_bounds__mutmut_15: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4377574Z   not killed: scripts.forecast_metrics.x_compute_prediction_bounds__mutmut_17: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4378322Z   not killed: scripts.forecast_metrics.x_compute_prediction_bounds__mutmut_19: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4379219Z   not killed: scripts.forecast_metrics.x_compute_prediction_bounds__mutmut_21: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4379970Z   not killed: scripts.forecast_metrics.x_evaluate_promotion_decision__mutmut_19: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4380766Z   not killed: scripts.forecast_metrics.x_evaluate_promotion_decision__mutmut_89: survived
+ml-mutation	Run ML mutmut on the feature and model modules and enforce >= 90% killed	2026-12-21T09:07:49.4381511Z ML mutmut summary: {'killed': 968, 'timeout': 14, 'survived': 40} | killed=968/1022 (94.72%)
+ml-mutation	Post Run actions/setup-python@v5	﻿2026-12-21T09:07:49.4477015Z Post job cleanup.
+ml-mutation	Post Run actions/setup-python@v5	2026-12-21T09:07:49.5487284Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-ed5eaba4430b5ae37d89651b2043fe3ba77765a416121b30db07d7ae4b04fcbf, not saving cache.
+ml-mutation	Post Run actions/setup-python@v5	2026-12-21T09:07:49.5489028Z (node:4253) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ml-mutation	Post Run actions/setup-python@v5	2026-12-21T09:07:49.5489856Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ml-mutation	Post Run actions/checkout@v4	﻿2026-12-21T09:07:49.5639113Z Post job cleanup.
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6469203Z [command]/usr/bin/git version
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6490160Z git version 2.56.1
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6522254Z Temporarily overriding HOME='/home/runner/work/_temp/796394d9-b2c5-4e57-838c-d322621db747' before making global git config changes
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6523299Z Adding repository directory to the temporary git global config as a safe directory
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6525985Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6559446Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6853145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6858985Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6892323Z http.https://github.com/.extraheader
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6896776Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.6928291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.7199367Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ml-mutation	Post Run actions/checkout@v4	2026-12-21T09:07:49.7236275Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ml-mutation	Complete job	﻿2026-12-21T09:07:49.7666329Z Cleaning up orphan processes
+ml-mutation	Complete job	2026-12-21T09:07:49.7981978Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

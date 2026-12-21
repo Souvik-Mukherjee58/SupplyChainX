@@ -1,0 +1,713 @@
+e2e	Set up job	﻿2026-12-21T09:00:52.3122148Z Current runner version: '2.338.2'
+e2e	Set up job	2026-12-21T09:00:52.3141274Z ##[group]Runner Image Provisioner
+e2e	Set up job	2026-12-21T09:00:52.3141971Z Hosted Compute Agent
+e2e	Set up job	2026-12-21T09:00:52.3142411Z Version: 20261207.648
+e2e	Set up job	2026-12-21T09:00:52.3142866Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+e2e	Set up job	2026-12-21T09:00:52.3143408Z Build Date: 2026-12-07T12:11:09Z
+e2e	Set up job	2026-12-21T09:00:52.3143953Z Worker ID: {faf8a58f-422a-4eea-8159-c1db5e057e93}
+e2e	Set up job	2026-12-21T09:00:52.3144721Z Region: us-east-1
+e2e	Set up job	2026-12-21T09:00:52.3145163Z Cloud: AWS
+e2e	Set up job	2026-12-21T09:00:52.3145552Z ##[endgroup]
+e2e	Set up job	2026-12-21T09:00:52.3146575Z ##[group]Operating System
+e2e	Set up job	2026-12-21T09:00:52.3147023Z Ubuntu
+e2e	Set up job	2026-12-21T09:00:52.3147405Z 26.04.1
+e2e	Set up job	2026-12-21T09:00:52.3147784Z LTS
+e2e	Set up job	2026-12-21T09:00:52.3148145Z ##[endgroup]
+e2e	Set up job	2026-12-21T09:00:52.3148665Z ##[group]Runner Image
+e2e	Set up job	2026-12-21T09:00:52.3149111Z Image: ubuntu-26.04
+e2e	Set up job	2026-12-21T09:00:52.3149996Z Version: 20261214.36.1
+e2e	Set up job	2026-12-21T09:00:52.3150853Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+e2e	Set up job	2026-12-21T09:00:52.3152200Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+e2e	Set up job	2026-12-21T09:00:52.3152888Z ##[endgroup]
+e2e	Set up job	2026-12-21T09:00:52.3153785Z ##[group]GITHUB_TOKEN Permissions
+e2e	Set up job	2026-12-21T09:00:52.3155854Z Contents: read
+e2e	Set up job	2026-12-21T09:00:52.3156314Z Metadata: read
+e2e	Set up job	2026-12-21T09:00:52.3156704Z Packages: read
+e2e	Set up job	2026-12-21T09:00:52.3157094Z ##[endgroup]
+e2e	Set up job	2026-12-21T09:00:52.3158618Z Secret source: Actions
+e2e	Set up job	2026-12-21T09:00:52.3159333Z Cache mode: write
+e2e	Set up job	2026-12-21T09:00:52.3159831Z Prepare workflow directory
+e2e	Set up job	2026-12-21T09:00:52.3390091Z Prepare all required actions
+e2e	Set up job	2026-12-21T09:00:52.3425649Z Getting action download info
+e2e	Set up job	2026-12-21T09:00:52.6681195Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+e2e	Set up job	2026-12-21T09:00:53.7479452Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+e2e	Set up job	2026-12-21T09:00:53.9376436Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+e2e	Set up job	2026-12-21T09:00:54.1498885Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+e2e	Set up job	2026-12-21T09:00:54.4612412Z Complete job name: e2e
+e2e	Run actions/checkout@v4	﻿2026-12-21T09:00:54.5211897Z ##[group]Run actions/checkout@v4
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5212467Z with:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5212771Z   repository: Souvik-Mukherjee58/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5215187Z   token: ***
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5215494Z   ssh-strict: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5215757Z   ssh-user: git
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5216060Z   persist-credentials: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5216352Z   clean: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5216619Z   sparse-checkout-cone-mode: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5216942Z   fetch-depth: 1
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5217211Z   fetch-tags: false
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5217492Z   show-progress: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5217795Z   lfs: false
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5218026Z   submodules: false
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5218332Z   set-safe-directory: true
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5218673Z   allow-unsafe-pr-checkout: false
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5219126Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5974363Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5976504Z ##[group]Getting Git version info
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5977269Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5978333Z [command]/usr/bin/git version
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5978756Z git version 2.56.1
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5980198Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5984778Z Temporarily overriding HOME='/home/runner/work/_temp/e9c643f4-6e62-4688-b796-122e179fa915' before making global git config changes
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5985901Z Adding repository directory to the temporary git global config as a safe directory
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.5986876Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6079792Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6081628Z ##[group]Initializing the repository
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6085015Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6820960Z hint: Using 'master' as the name for the initial branch. This default branch name
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6821661Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6822315Z hint: to use in all of your new repositories, which will suppress this warning,
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6822738Z hint: call:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6822989Z hint:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6823333Z hint: 	git config --global init.defaultBranch <name>
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6823676Z hint:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6824034Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6824689Z hint: 'development'. The just-created branch can be renamed via this command:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6825096Z hint:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6825382Z hint: 	git branch -m <name>
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6825654Z hint:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6826004Z hint: Disable this message with "git config set advice.defaultBranchName false"
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6857236Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6867467Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6944262Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6944995Z ##[group]Disabling automatic garbage collection
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6947016Z [command]/usr/bin/git config --local gc.auto 0
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6968411Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6969012Z ##[group]Setting up auth
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6973179Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.6995008Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.9642790Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.9663958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.9839437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+e2e	Run actions/checkout@v4	2026-12-21T09:00:54.9861528Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.0036743Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.0062056Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.0062722Z ##[group]Fetching the repository
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.0070536Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4306350Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4307166Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4308599Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4309095Z ##[group]Determining the checkout info
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4309610Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4312765Z [command]/usr/bin/git sparse-checkout disable
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4371581Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4391801Z ##[group]Checking out the ref
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4394792Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4841940Z Switched to a new branch 'main'
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4852483Z branch 'main' set up to track 'origin/main'.
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4857151Z ##[endgroup]
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4906563Z [command]/usr/bin/git log -1 --format=%H
+e2e	Run actions/checkout@v4	2026-12-21T09:00:55.4922691Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+e2e	Run actions/setup-node@v4	﻿2026-12-21T09:00:55.5108068Z ##[group]Run actions/setup-node@v4
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5108583Z with:
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5108805Z   node-version: 22
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5109011Z   cache: npm
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5109266Z   always-auth: false
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5109504Z   check-latest: false
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5111564Z   token: ***
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.5111778Z ##[endgroup]
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.6953469Z (node:2298) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.6954291Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.6955515Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:55.6956852Z ##[group]Environment details
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.0767422Z node: v22.24.0
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.0767918Z npm: 10.9.9
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.0768163Z yarn: 1.22.22
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.0769252Z ##[endgroup]
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.0779696Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.3627936Z /home/runner/.npm
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.4461106Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+e2e	Run actions/setup-node@v4	2026-12-21T09:00:59.4538790Z (node:2298) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+e2e	Run actions/setup-node@v4	2026-12-21T09:01:00.0305498Z Received 59123506 of 59123506 (100.0%), 112.3 MBs/sec
+e2e	Run actions/setup-node@v4	2026-12-21T09:01:00.0306392Z Cache Size: ~56 MB (59123506 B)
+e2e	Run actions/setup-node@v4	2026-12-21T09:01:00.0432474Z [command]/usr/bin/tar -xf /home/runner/work/_temp/7344d589-32c0-43b1-b21a-cc5a64a5fc65/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+e2e	Run actions/setup-node@v4	2026-12-21T09:01:00.0894842Z Cache restored successfully
+e2e	Run actions/setup-node@v4	2026-12-21T09:01:00.0918717Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+e2e	Run actions/setup-python@v5	﻿2026-12-21T09:01:00.1061039Z ##[group]Run actions/setup-python@v5
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1061380Z with:
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1061617Z   python-version: 3.12
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1061870Z   cache: pip
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1062128Z   cache-dependency-path: ml-service/requirements.txt
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1062441Z   check-latest: false
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1064431Z   token: ***
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1064887Z   update-environment: true
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1065203Z   allow-prereleases: false
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1065435Z   freethreaded: false
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.1065688Z ##[endgroup]
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.2041271Z ##[group]Installed versions
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.4015908Z (node:2348) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.4017129Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.4017622Z Successfully set up CPython (3.12.16)
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.4018106Z ##[endgroup]
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:00.5363312Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:03.1285279Z /home/runner/.cache/pip
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:03.2043081Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:03.2112866Z (node:2348) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.2403149Z Received 260046848 of 392086461 (66.3%), 248.0 MBs/sec
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.6702931Z Received 392086461 of 392086461 (100.0%), 261.5 MBs/sec
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.6703770Z Cache Size: ~374 MB (392086461 B)
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.6764840Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3e9fd42e-3071-4988-b71d-482e38c3e0f6/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.9097330Z Cache restored successfully
+e2e	Run actions/setup-python@v5	2026-12-21T09:01:04.9213483Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3
+e2e	Run pip install -r ml-service/requirements.txt	﻿2026-12-21T09:01:04.9381604Z ##[group]Run pip install -r ml-service/requirements.txt
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:04.9382135Z ^[[36;1mpip install -r ml-service/requirements.txt^[[0m
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4593840Z shell: /usr/bin/bash -e {0}
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4594263Z env:
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4594770Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4595238Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4595657Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4596032Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4596433Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4596814Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:05.4597136Z ##[endgroup]
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9100438Z Collecting annotated-doc==0.0.7 (from -r ml-service/requirements.txt (line 1))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9111202Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9174932Z Collecting annotated-types==0.8.0 (from -r ml-service/requirements.txt (line 2))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9182957Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9281207Z Collecting anyio==4.16.0 (from -r ml-service/requirements.txt (line 3))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9290113Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9367540Z Collecting boolean.py==5.0 (from -r ml-service/requirements.txt (line 4))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9375406Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9452245Z Collecting CacheControl==0.15.0 (from -r ml-service/requirements.txt (line 5))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9458969Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9551052Z Collecting certifi==2026.11.20 (from -r ml-service/requirements.txt (line 6))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:06.9559239Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0394740Z Collecting charset-normalizer==3.5.3 (from -r ml-service/requirements.txt (line 7))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0402786Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0499993Z Collecting click==8.5.1 (from -r ml-service/requirements.txt (line 8))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0506217Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0584895Z Collecting cloudpickle==3.1.3 (from -r ml-service/requirements.txt (line 9))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0591501Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0663957Z Collecting colorama==0.4.6 (from -r ml-service/requirements.txt (line 10))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.0671953Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3076387Z Collecting coverage==7.18.0 (from -r ml-service/requirements.txt (line 11))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3085102Z   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3220873Z Collecting cyclonedx-python-lib==11.14.0 (from -r ml-service/requirements.txt (line 12))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3228787Z   Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3301213Z Collecting defusedxml==0.7.1 (from -r ml-service/requirements.txt (line 13))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3307541Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3373322Z Collecting et_xmlfile==2.0.0 (from -r ml-service/requirements.txt (line 14))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3380493Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3640888Z Collecting fastapi==0.167.0 (from -r ml-service/requirements.txt (line 15))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3649083Z   Using cached fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3799861Z Collecting filelock==4.5.0 (from -r ml-service/requirements.txt (line 16))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3808187Z   Using cached filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3862741Z Collecting h11==0.16.0 (from -r ml-service/requirements.txt (line 17))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3870767Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3950172Z Collecting httpcore==1.0.9 (from -r ml-service/requirements.txt (line 18))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.3957634Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.4203410Z Collecting httpx==0.29.0 (from -r ml-service/requirements.txt (line 19))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.4211287Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7123934Z Collecting hypothesis==6.173.2 (from -r ml-service/requirements.txt (line 20))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7133953Z   Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7236162Z Collecting idna==3.22 (from -r ml-service/requirements.txt (line 21))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7240980Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7306215Z Collecting iniconfig==2.3.1 (from -r ml-service/requirements.txt (line 22))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7313573Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7406135Z Collecting joblib==1.6.0 (from -r ml-service/requirements.txt (line 23))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7416017Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7498614Z Collecting license-expression==30.4.4 (from -r ml-service/requirements.txt (line 24))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7504952Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7590674Z Collecting markdown-it-py==4.3.0 (from -r ml-service/requirements.txt (line 25))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7598771Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7667429Z Collecting mdurl==0.1.2 (from -r ml-service/requirements.txt (line 26))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.7675480Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.8331004Z Collecting msgpack==1.2.4 (from -r ml-service/requirements.txt (line 27))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.8340590Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.8502914Z Collecting narwhals==2.31.0 (from -r ml-service/requirements.txt (line 28))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.8510284Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9605802Z Collecting numpy==2.5.5 (from -r ml-service/requirements.txt (line 29))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9615391Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9698587Z Collecting openpyxl==3.1.5 (from -r ml-service/requirements.txt (line 30))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9705354Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9805304Z Collecting opentelemetry-api==1.46.1 (from -r ml-service/requirements.txt (line 31))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9813354Z   Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9891406Z Collecting packageurl-python==0.17.6 (from -r ml-service/requirements.txt (line 32))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9899720Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9983515Z Collecting packaging==26.4 (from -r ml-service/requirements.txt (line 33))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:07.9990919Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0686989Z Collecting pandas==3.1.2 (from -r ml-service/requirements.txt (line 34))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0695337Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0783808Z Collecting pip-requirements-parser==32.0.1 (from -r ml-service/requirements.txt (line 35))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0791341Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0862908Z Collecting pip_api==0.0.35 (from -r ml-service/requirements.txt (line 36))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0870675Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0961395Z Collecting pip_audit==2.10.1 (from -r ml-service/requirements.txt (line 37))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.0969202Z   Using cached pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1091286Z Collecting platformdirs==4.14.10 (from -r ml-service/requirements.txt (line 38))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1098517Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1165584Z Collecting pluggy==1.7.0 (from -r ml-service/requirements.txt (line 39))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1172281Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1270315Z Collecting py-serializable==2.2.0 (from -r ml-service/requirements.txt (line 40))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1277567Z   Using cached py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1816618Z Collecting pydantic==2.14.4 (from -r ml-service/requirements.txt (line 41))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1825207Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1936307Z Collecting pydantic-settings==2.16.4 (from -r ml-service/requirements.txt (line 42))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.1944258Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6007364Z Collecting pydantic_core==2.50.5 (from -r ml-service/requirements.txt (line 43))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6016439Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6116455Z Collecting Pygments==2.21.0 (from -r ml-service/requirements.txt (line 44))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6123189Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6251507Z Collecting pyparsing==3.3.3 (from -r ml-service/requirements.txt (line 45))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6259419Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6700303Z Collecting pytest==9.2.0 (from -r ml-service/requirements.txt (line 46))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6708494Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6797469Z Collecting pytest-cov==7.1.0 (from -r ml-service/requirements.txt (line 47))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6804815Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6889995Z Collecting python-dateutil==4.0.0 (from -r ml-service/requirements.txt (line 48))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6898574Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6976493Z Collecting python-dotenv==1.2.4 (from -r ml-service/requirements.txt (line 49))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.6985100Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7101979Z Collecting requests==2.34.2 (from -r ml-service/requirements.txt (line 50))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7109883Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7265710Z Collecting rich==15.0.0 (from -r ml-service/requirements.txt (line 51))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7274845Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7733738Z Collecting scikit-learn==1.10.0 (from -r ml-service/requirements.txt (line 52))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.7742342Z   Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8440258Z Collecting scipy==1.18.1 (from -r ml-service/requirements.txt (line 53))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8448117Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8589912Z Collecting sortedcontainers==2.4.0 (from -r ml-service/requirements.txt (line 54))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8598150Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8721348Z Collecting starlette==1.10.0 (from -r ml-service/requirements.txt (line 55))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8729393Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8789716Z Collecting threadpoolctl==3.8.0 (from -r ml-service/requirements.txt (line 56))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8797825Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8948802Z Collecting tomli==2.5.0 (from -r ml-service/requirements.txt (line 57))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.8957609Z   Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9015925Z Collecting tomli_w==1.2.0 (from -r ml-service/requirements.txt (line 58))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9023775Z   Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9083296Z Collecting typing-inspection==0.4.5 (from -r ml-service/requirements.txt (line 59))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9090535Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9177622Z Collecting typing_extensions==4.16.0 (from -r ml-service/requirements.txt (line 60))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9184302Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9261935Z Collecting tzdata==2026.6 (from -r ml-service/requirements.txt (line 61))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9270042Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9372346Z Collecting urllib3==2.8.0 (from -r ml-service/requirements.txt (line 62))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9380256Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9507326Z Collecting uvicorn==0.56.0 (from -r ml-service/requirements.txt (line 63))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9514305Z   Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9661130Z Collecting xgboost==3.4.1 (from -r ml-service/requirements.txt (line 64))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9669801Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:08.9933344Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip_api==0.0.35->-r ml-service/requirements.txt (line 36)) (26.3.1)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0232907Z Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r ml-service/requirements.txt (line 64))
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0241187Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0300564Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0308588Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0316425Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0323008Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0330797Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0338685Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0348544Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0357244Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0365368Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0373310Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0380941Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0389032Z Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0397750Z Using cached cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0407946Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0415430Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0423462Z Using cached py_serializable-2.2.0-py3-none-any.whl (23 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0431009Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0438591Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0446350Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0453530Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0461016Z Using cached fastapi-0.167.0-py3-none-any.whl (161 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0469337Z Using cached filelock-4.5.0-py3-none-any.whl (249 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0478022Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0485269Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0492900Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0500977Z Using cached hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0513793Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0521440Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0529208Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0538115Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0546053Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0553632Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0563355Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0617226Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0625663Z Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0634183Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0640765Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0684731Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0692055Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0699885Z Using cached pip_audit-2.10.1-py3-none-any.whl (62 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0707806Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0715972Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0723216Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0733005Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0740815Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0755952Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0767660Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0775493Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0784388Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0792137Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0800151Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0807500Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0815318Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0823397Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0832759Z Using cached scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0870680Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0982576Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0990157Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.0998382Z Using cached tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1006470Z Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1012819Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1020578Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1029636Z Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1037615Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.1214232Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:09.9033431Z Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, msgpack, mdurl, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, opentelemetry-api, openpyxl, markdown-it-py, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, httpx, cyclonedx-python-lib, CacheControl, pydantic-settings, fastapi, pip_audit
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:22.9293456Z 
+e2e	Run pip install -r ml-service/requirements.txt	2026-12-21T09:01:22.9328049Z Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 license-expression-30.4.4 markdown-it-py-4.3.0 mdurl-0.1.2 msgpack-1.2.4 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 requests-2.34.2 rich-15.0.0 scikit-learn-1.10.0 scipy-1.18.1 sortedcontainers-2.4.0 starlette-1.10.0 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+e2e	Run npm --prefix backend ci	﻿2026-12-21T09:01:23.0970126Z ##[group]Run npm --prefix backend ci
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0970502Z ^[[36;1mnpm --prefix backend ci^[[0m
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0998223Z shell: /usr/bin/bash -e {0}
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0998612Z env:
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0998913Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0999345Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.0999726Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.1000083Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.1000494Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.1000847Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:23.1001194Z ##[endgroup]
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:26.2322440Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:26.9108783Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3549038Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3550132Z added 540 packages, and audited 542 packages in 7s
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3550942Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3551536Z 86 packages are looking for funding
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3552031Z   run `npm fund` for details
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3579876Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3580286Z 5 moderate severity vulnerabilities
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3580590Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3580874Z To address issues that do not require attention, run:
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3581426Z   npm audit fix
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3581657Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3581924Z Some issues need review, and may require choosing
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3582380Z a different dependency.
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3582614Z 
+e2e	Run npm --prefix backend ci	2026-12-21T09:01:30.3582794Z Run `npm audit` for details.
+e2e	Run npm --prefix frontend ci	﻿2026-12-21T09:01:30.3925684Z ##[group]Run npm --prefix frontend ci
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3926140Z ^[[36;1mnpm --prefix frontend ci^[[0m
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3959685Z shell: /usr/bin/bash -e {0}
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3960056Z env:
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3960447Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3961068Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3961626Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3962193Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3962702Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3963272Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:30.3963723Z ##[endgroup]
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4138779Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4139691Z added 466 packages, and audited 474 packages in 3s
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4140022Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4140363Z 81 packages are looking for funding
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4140727Z   run `npm fund` for details
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4195110Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4199559Z 5 moderate severity vulnerabilities
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4200067Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4200408Z To address issues that do not require attention, run:
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4200997Z   npm audit fix
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4201280Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4201565Z Some issues need review, and may require choosing
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4202080Z a different dependency.
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4202349Z 
+e2e	Run npm --prefix frontend ci	2026-12-21T09:01:33.4202617Z Run `npm audit` for details.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	﻿2026-12-21T09:01:33.4423525Z ##[group]Run npx --prefix frontend playwright install --with-deps chromium
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4424054Z ^[[36;1mnpx --prefix frontend playwright install --with-deps chromium^[[0m
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4455121Z shell: /usr/bin/bash -e {0}
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4455438Z env:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4455797Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4456223Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4456612Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4456959Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4457352Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4457717Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.4458037Z ##[endgroup]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.9721632Z Installing dependencies...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:33.9794123Z Switching to root user to install dependencies...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.1451339Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.2086060Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.2087104Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.2465644Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.2919455Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3297702Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3448583Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3462249Z Get:14 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [220 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3729037Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3742167Z Get:22 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [234 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.3916564Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4320135Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4474787Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4572405Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4602717Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4652927Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.4973072Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.5095919Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.5332961Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.5413113Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.5575126Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:34.5622567Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:42.3279687Z Fetched 5320 kB in 1s (10.1 MB/s)
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:42.8807599Z Reading package lists...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:42.9015416Z Reading package lists...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0041354Z Building dependency tree...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0047813Z Reading state information...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0317381Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0318722Z libasound2t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0319289Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0319804Z libatk-bridge2.0-0t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0320311Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0320815Z libatk1.0-0t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0321277Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0321740Z libatspi2.0-0t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0322151Z libcairo2 is already the newest version (1.18.4-3).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0322573Z libcairo2 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0323002Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0323484Z libcups2t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0323974Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0324760Z libdbus-1-3 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0325274Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0325724Z libdrm2 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0326093Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0326477Z libgbm1 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0326853Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0327257Z libglib2.0-0t64 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0327659Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0328006Z libnspr4 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0328402Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0328755Z libnss3 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0329144Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0329865Z libx11-6 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0330235Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0330620Z libxcb1 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0331023Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0331404Z libxcomposite1 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0331788Z libxdamage1 is already the newest version (1:1.1.7-1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0332127Z libxdamage1 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0332533Z libxext6 is already the newest version (2:1.3.4-1build3).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0332857Z libxext6 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0333256Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0333611Z libxfixes3 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0334014Z libxkbcommon0 is already the newest version (1.13.1-1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0334357Z libxkbcommon0 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0334907Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0335299Z libxrandr2 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0335647Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0336145Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0336594Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0337001Z libfontconfig1 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0337386Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0337813Z libfreetype6 set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0338194Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0338613Z fonts-liberation set to manually installed.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.0688136Z Solving dependencies...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.1480480Z The following additional packages will be installed:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.1483357Z   libpangocairo-1.0-0 libpangoft2-1.0-0 xfonts-encodings xfonts-utils
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.1489866Z Recommended packages:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.1490462Z   fonts-ipafont-mincho fonts-tlwg-loma
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3314012Z The following NEW packages will be installed:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3315297Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3316813Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3317358Z   xfonts-utils
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3322415Z The following packages will be upgraded:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3327085Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3489250Z 3 upgraded, 9 newly installed, 0 to remove and 46 not upgraded.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3489747Z Need to get 22.2 MB of archives.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3490223Z After this operation, 80.2 MB of additional disk space will be used.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3490737Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.3641946Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.4413604Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.4837888Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.4875599Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.5059888Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6206158Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6234108Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6278443Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6337940Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6425932Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6477873Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:43.6531925Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:44.5391587Z Fetched 22.2 MB in 0s (70.4 MB/s)
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:44.6707513Z Selecting previously unselected package fonts-ipafont-gothic.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1736268Z (Reading database ... 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1736863Z (Reading database ... 5%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1737197Z (Reading database ... 10%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1737451Z (Reading database ... 15%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1737799Z (Reading database ... 20%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1738058Z (Reading database ... 25%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1738349Z (Reading database ... 30%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1738602Z (Reading database ... 35%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1738904Z (Reading database ... 40%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1739152Z (Reading database ... 45%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.1739394Z (Reading database ... 50%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.6766241Z (Reading database ... 55%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.7978229Z (Reading database ... 60%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:45.9025964Z (Reading database ... 65%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:46.1113187Z (Reading database ... 70%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:46.2398802Z (Reading database ... 75%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:47.3833497Z (Reading database ... 80%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:49.2012897Z (Reading database ... 85%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:50.0595253Z (Reading database ... 90%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.0848247Z (Reading database ... 95%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.0848941Z (Reading database ... 100%
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.0849627Z (Reading database ... 214573 files and directories currently installed.)
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.0888805Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.0957051Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.2307877Z Selecting previously unselected package fonts-freefont-ttf.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.2400972Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.2404194Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3073221Z Selecting previously unselected package fonts-tlwg-loma-otf.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3165776Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3168704Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3304792Z Selecting previously unselected package fonts-unifont.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3391971Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.3395256Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.4280036Z Selecting previously unselected package fonts-wqy-zenhei.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.4367959Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.4473049Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.5247334Z Preparing to unpack .../05-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.5278957Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.5922188Z Preparing to unpack .../06-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.5936836Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6152211Z Preparing to unpack .../07-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6166847Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6310654Z Selecting previously unselected package xfonts-encodings.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6393658Z Preparing to unpack .../08-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6397821Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6553954Z Selecting previously unselected package xfonts-utils.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6637319Z Preparing to unpack .../09-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.6640089Z Unpacking xfonts-utils (1:7.7+7build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8444186Z Selecting previously unselected package xfonts-cyrillic.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8527579Z Preparing to unpack .../10-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8530721Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8701725Z Selecting previously unselected package xfonts-scalable.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8785415Z Preparing to unpack .../11-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.8788631Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9033192Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9042273Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9132003Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9139434Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9147898Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9155006Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9189339Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9196427Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9202978Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9211853Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9221058Z Setting up xfonts-utils (1:7.7+7build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:51.9253872Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:52.1197016Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:52.1468321Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:58.0905419Z Processing triggers for man-db (2.13.1-1build1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:58.1278274Z Not building database; man-db/auto-update is not 'true'.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:58.1288076Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1403621Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1404687Z Running kernel seems to be up-to-date.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1405178Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1405313Z Restarting services...
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1455379Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1455875Z Service restarts being deferred:
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1465662Z  systemctl restart hosted-compute-agent.service
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1465947Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1466224Z No containers need to be restarted.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1485238Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1486001Z No user sessions are running outdated binaries.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1486341Z 
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.1486648Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:01:59.7525534Z Downloading Chrome for Testing 160.0.8195.19 (playwright chromium v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-linux64.zip
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.0276341Z |                                                                                |   0% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.1164270Z |■■■■■■■■                                                                        |  10% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.1613079Z |■■■■■■■■■■■■■■■■                                                                |  20% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.1917547Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.2366805Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.2810568Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.3238261Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.3691373Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.4141242Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.4575927Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:00.5026480Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 206.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.6973386Z Chrome for Testing 160.0.8195.19 (playwright chromium v1259) downloaded to /home/runner/.cache/ms-playwright/chromium-1259
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.6976677Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9479749Z |                                                                                |   0% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9530723Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9569859Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9582544Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9594879Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9605469Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9643103Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9658904Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9705610Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9715996Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:02.9716932Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:03.0067825Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:03.0070183Z Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.2994306Z |                                                                                |   0% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.4180432Z |■■■■■■■■                                                                        |  10% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.4875921Z |■■■■■■■■■■■■■■■■                                                                |  20% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.5708394Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.6469977Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.7022612Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.7677182Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.7907369Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.8363681Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.8936278Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:04.9379654Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 131.1 MiB
+e2e	Run npx --prefix frontend playwright install --with-deps chromium	2026-12-21T09:02:06.7251198Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+e2e	Run npm --prefix frontend run test:e2e	﻿2026-12-21T09:02:06.7451063Z ##[group]Run npm --prefix frontend run test:e2e
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7451479Z ^[[36;1mnpm --prefix frontend run test:e2e^[[0m
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7479646Z shell: /usr/bin/bash -e {0}
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7480014Z env:
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7480335Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7480749Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7481162Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7481510Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7481937Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7482296Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7482634Z   ML_PYTHON: python3
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.7482875Z ##[endgroup]
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.8219197Z 
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.8219566Z > supplychainx-frontend@1.0.0 test:e2e
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.8219915Z > playwright test
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:06.8220136Z 
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:08.7073589Z [WebServer] INFO:     Started server process [2981]
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:08.7074166Z [WebServer] INFO:     Waiting for application startup.
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:09.6597929Z [WebServer] INFO:     Application startup complete.
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:09.6598568Z [WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:11.7036104Z 
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:11.7037498Z Running 8 tests using 4 workers
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:21.4392588Z ········
+e2e	Run npm --prefix frontend run test:e2e	2026-12-21T09:02:21.4398136Z   8 passed (14.2s)
+e2e	Post Run actions/setup-python@v5	﻿2026-12-21T09:02:21.4613169Z Post job cleanup.
+e2e	Post Run actions/setup-python@v5	2026-12-21T09:02:21.5483589Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-6eee3a7d030744c0a71198941784f6ef148e9488d840a9f0b22fd9f2b8f90ab3, not saving cache.
+e2e	Post Run actions/setup-python@v5	2026-12-21T09:02:21.5485382Z (node:3930) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	Post Run actions/setup-python@v5	2026-12-21T09:02:21.5486220Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	Post Run actions/setup-node@v4	﻿2026-12-21T09:02:21.5559385Z Post job cleanup.
+e2e	Post Run actions/setup-node@v4	2026-12-21T09:02:21.6399765Z (node:3938) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+e2e	Post Run actions/setup-node@v4	2026-12-21T09:02:21.6400584Z (Use `node --trace-deprecation ...` to show where the warning was created)
+e2e	Post Run actions/setup-node@v4	2026-12-21T09:02:21.6402115Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+e2e	Post Run actions/checkout@v4	﻿2026-12-21T09:02:21.6491832Z Post job cleanup.
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7125345Z [command]/usr/bin/git version
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7153305Z git version 2.56.1
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7183402Z Temporarily overriding HOME='/home/runner/work/_temp/6a21b3c4-f560-4a21-a1cf-d7fc57ecc80f' before making global git config changes
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7184418Z Adding repository directory to the temporary git global config as a safe directory
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7188037Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7217848Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7240550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7438703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7454867Z http.https://github.com/.extraheader
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7462573Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7485730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7685063Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+e2e	Post Run actions/checkout@v4	2026-12-21T09:02:21.7707262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+e2e	Complete job	﻿2026-12-21T09:02:21.7998824Z Cleaning up orphan processes
+e2e	Complete job	2026-12-21T09:02:21.8332822Z Terminate orphan process: pid (3008) (node)
+e2e	Complete job	2026-12-21T09:02:21.8379488Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

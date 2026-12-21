@@ -1,0 +1,4 @@
+commit 6ece8aa8ca424189daf4267a387b229aa53ca397
+conclusion success
+created 2026-12-21T08:59:29Z
+url https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/50765206460

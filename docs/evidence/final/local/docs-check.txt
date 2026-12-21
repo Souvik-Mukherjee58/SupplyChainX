@@ -1,0 +1,7 @@
+$ npm run docs:check
+
+> supplychainx-monorepo@1.0.0 docs:check
+> node scripts/docs-check.js
+
+docs:check passed (62 markdown files)
+EXIT=0

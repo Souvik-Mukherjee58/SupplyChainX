@@ -14,6 +14,11 @@ export const trendRequisitionCreate = new Trend('ep_requisition_create_ms', true
 export const trendDashboard = new Trend('ep_dashboard_summary_ms', true);
 export const trendForecast = new Trend('ep_forecast_demand_ms', true);
 
+/** Print a failed request's status and body, so a rare failure in CI can be diagnosed. */
+function reportFailure(label, res) {
+  console.warn(`k6 ${label} failed: status=${res.status} body=${String(res.body).slice(0, 300)}`);
+}
+
 function jsonHeaders(token, extra = {}) {
   return {
     headers: {
@@ -89,6 +94,7 @@ export function runWorkloadIteration(
 
   const invRes = http.get(`${BASE_URL}/inventory/balances?page=1&limit=20`, jsonHeaders(token));
   const invOk = check(invRes, { 'inventory list 200': (r) => r.status === 200 });
+  if (!invOk) reportFailure('inventory list', invRes);
   if (recordMetrics) {
     trendInventoryList.add(invRes.timings.duration);
     errorRate.add(!invOk);
@@ -96,6 +102,7 @@ export function runWorkloadIteration(
 
   const dashRes = http.get(`${BASE_URL}/dashboard/summary`, jsonHeaders(token));
   const dashOk = check(dashRes, { 'dashboard 200': (r) => r.status === 200 });
+  if (!dashOk) reportFailure('dashboard', dashRes);
   if (recordMetrics) {
     trendDashboard.add(dashRes.timings.duration);
     errorRate.add(!dashOk);
@@ -115,6 +122,7 @@ export function runWorkloadIteration(
       jsonHeaders(token, { 'Idempotency-Key': `k6-mov-${__VU}-${__ITER}-${Date.now()}` })
     );
     const movOk = check(movRes, { 'movement 201': (r) => r.status === 201 });
+    if (!movOk) reportFailure('movement', movRes);
     if (recordMetrics) {
       trendStockMovement.add(movRes.timings.duration);
       errorRate.add(!movOk);
@@ -133,6 +141,7 @@ export function runWorkloadIteration(
       jsonHeaders(token, { 'Idempotency-Key': `k6-req-${__VU}-${__ITER}-${Date.now()}` })
     );
     const reqOk = check(reqRes, { 'requisition 201': (r) => r.status === 201 });
+    if (!reqOk) reportFailure('requisition', reqRes);
     if (recordMetrics) {
       trendRequisitionCreate.add(reqRes.timings.duration);
       errorRate.add(!reqOk);
@@ -146,6 +155,7 @@ export function runWorkloadIteration(
       jsonHeaders(token)
     );
     const fcOk = check(fcRes, { 'forecast 200': (r) => r.status === 200 });
+    if (!fcOk) reportFailure('forecast', fcRes);
     if (recordMetrics) {
       trendForecast.add(fcRes.timings.duration);
       errorRate.add(!fcOk);

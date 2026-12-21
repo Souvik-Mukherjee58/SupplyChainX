@@ -1,0 +1,6 @@
+$ npm run lint
+
+> supplychainx-monorepo@1.0.0 lint
+> eslint . --max-warnings=0
+
+EXIT=0

@@ -1,0 +1,3 @@
+$ mypy app
+Success: no issues found in 20 source files
+EXIT=0

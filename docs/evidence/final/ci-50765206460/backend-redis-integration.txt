@@ -1,0 +1,287 @@
+backend-redis-integration	Set up job	﻿2026-12-21T08:59:36.1208623Z Current runner version: '2.338.2'
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1227407Z ##[group]Runner Image Provisioner
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1227958Z Hosted Compute Agent
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1228381Z Version: 20261207.648
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1228761Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1229222Z Build Date: 2026-12-07T12:11:09Z
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1229673Z Worker ID: {9e1b58ce-91b5-4f53-9273-9b0ddfbf36a8}
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1230097Z Region: centralus
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1230489Z Cloud: Azure
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1230819Z ##[endgroup]
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1231654Z ##[group]Operating System
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1232069Z Ubuntu
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1232385Z 26.04.1
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1232736Z LTS
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1233051Z ##[endgroup]
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1233373Z ##[group]Runner Image
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1233810Z Image: ubuntu-26.04
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1234157Z Version: 20261214.36.1
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1234883Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1236496Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1237155Z ##[endgroup]
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1237865Z ##[group]GITHUB_TOKEN Permissions
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1239372Z Contents: read
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1239721Z Metadata: read
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1240136Z Packages: read
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1240474Z ##[endgroup]
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1241846Z Secret source: Actions
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1242458Z Cache mode: write
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1242998Z Prepare workflow directory
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1594006Z Prepare all required actions
+backend-redis-integration	Set up job	2026-12-21T08:59:36.1625015Z Getting action download info
+backend-redis-integration	Set up job	2026-12-21T08:59:36.4738980Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-redis-integration	Set up job	2026-12-21T08:59:36.5510049Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-redis-integration	Set up job	2026-12-21T08:59:36.7065391Z Complete job name: backend-redis-integration
+backend-redis-integration	Initialize containers	﻿2026-12-21T08:59:36.7453829Z ##[group]Checking docker version
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.7462239Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8158274Z '1.54'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8176433Z Docker daemon API version: '1.54'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8177112Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8315646Z '1.54'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8329543Z Docker client API version: '1.54'
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8333044Z ##[endgroup]
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8334470Z ##[group]Clean up resources from previous jobs
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8337971Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=4d66d5"
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8467383Z ##[command]/usr/bin/docker network prune --force --filter "label=4d66d5"
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8585186Z ##[endgroup]
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8585704Z ##[group]Create local container network
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.8592240Z ##[command]/usr/bin/docker network create --label 4d66d5 github_network_06a0c57019ad4f478a987f0b10cb2766
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.9475167Z 13c20e8713d32917debf735ebb1fc2fb6751ada8c4f30aab191af1a5fa419c1b
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.9497699Z ##[endgroup]
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.9515844Z ##[group]Starting redis service container
+backend-redis-integration	Initialize containers	2026-12-21T08:59:36.9530783Z ##[command]/usr/bin/docker pull redis:7.4.1-alpine
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.4622864Z 7.4.1-alpine: Pulling from library/redis
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6518005Z 37d63ae71d35: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6519203Z 369ad5b9119b: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6519986Z 4f4fb700ef54: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6520747Z dd8d46bd4047: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6521502Z b3d150cb1b6c: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6522230Z 5057e26f1a86: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6523010Z da9db072f522: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6523829Z be83d0fd33a3: Pulling fs layer
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.6847616Z 4f4fb700ef54: Already exists
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.7841981Z 369ad5b9119b: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.7843094Z 37d63ae71d35: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.7845031Z dd8d46bd4047: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.8843561Z 5057e26f1a86: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.8845903Z be83d0fd33a3: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.9838019Z b3d150cb1b6c: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.9839876Z da9db072f522: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.9840429Z aa0eb7eb5784: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:37.9840722Z a753f545fc5f: Download complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.0908290Z dd8d46bd4047: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.0925228Z da9db072f522: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.1889187Z 5057e26f1a86: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.1889854Z be83d0fd33a3: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.3854842Z 4f4fb700ef54: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.3866811Z 369ad5b9119b: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.3883422Z b3d150cb1b6c: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.4161905Z 37d63ae71d35: Pull complete
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.4162775Z Digest: sha256:c1e88455c85225310bbea54816e9c3f4b5295815e6dbf80c34d40afc6df28275
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.4163331Z Status: Downloaded newer image for redis:7.4.1-alpine
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.4438094Z docker.io/library/redis:7.4.1-alpine
+backend-redis-integration	Initialize containers	2026-12-21T08:59:38.4472737Z ##[command]/usr/bin/docker create --name aaffe0b32a3642b88030c782a86d5499_redis741alpine_adbaa7 --label 4d66d5 --network github_network_06a0c57019ad4f478a987f0b10cb2766 --network-alias redis -p 6379:6379 --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10 -e GITHUB_ACTIONS=true -e CI=true redis:7.4.1-alpine
+backend-redis-integration	Initialize containers	2026-12-21T08:59:42.9057636Z 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:42.9081267Z ##[command]/usr/bin/docker start 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2114678Z 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2136830Z ##[command]/usr/bin/docker ps --all --filter id=3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2307972Z 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1 Up Less than a second (health: starting)
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2330505Z ##[command]/usr/bin/docker port 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2491272Z 6379/tcp -> 0.0.0.0:6379
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2491548Z 6379/tcp -> [::]:6379
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2529242Z ##[endgroup]
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2535122Z ##[group]Waiting for all services to be ready
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2543930Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2650110Z starting
+backend-redis-integration	Initialize containers	2026-12-21T08:59:43.2670104Z redis service is starting, waiting 2 seconds before checking again.
+backend-redis-integration	Initialize containers	2026-12-21T08:59:45.2668434Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:45.2780620Z starting
+backend-redis-integration	Initialize containers	2026-12-21T08:59:45.2796821Z redis service is starting, waiting 3 seconds before checking again.
+backend-redis-integration	Initialize containers	2026-12-21T08:59:49.1923929Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Initialize containers	2026-12-21T08:59:49.2037899Z healthy
+backend-redis-integration	Initialize containers	2026-12-21T08:59:49.2072543Z redis service is healthy.
+backend-redis-integration	Initialize containers	2026-12-21T08:59:49.2073073Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	﻿2026-12-21T08:59:49.2253778Z ##[group]Run actions/checkout@v4
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2254076Z with:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2254230Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2255838Z   token: ***
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2255964Z   ssh-strict: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256095Z   ssh-user: git
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256223Z   persist-credentials: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256371Z   clean: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256505Z   sparse-checkout-cone-mode: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256676Z   fetch-depth: 1
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2256821Z   fetch-tags: false
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257128Z   show-progress: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257254Z   lfs: false
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257367Z   submodules: false
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257494Z   set-safe-directory: true
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257641Z   allow-unsafe-pr-checkout: false
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2257901Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2969040Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2970065Z ##[group]Getting Git version info
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2970304Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2970794Z [command]/usr/bin/git version
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2978531Z git version 2.56.1
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.2993097Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3004960Z Temporarily overriding HOME='/home/runner/work/_temp/7f1fa6ae-0e02-43a1-a3e2-8f35e4abc3c4' before making global git config changes
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3005721Z Adding repository directory to the temporary git global config as a safe directory
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3009137Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3066780Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3069407Z ##[group]Initializing the repository
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3073108Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3199927Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3200913Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3201419Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3203193Z hint: call:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3203705Z hint:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3204107Z hint: 	git config --global init.defaultBranch <name>
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3204416Z hint:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3204698Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3205149Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3205648Z hint:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3205847Z hint: 	git branch -m <name>
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3206057Z hint:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3206340Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3207719Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3219749Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3278348Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3278740Z ##[group]Disabling automatic garbage collection
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3282028Z [command]/usr/bin/git config --local gc.auto 0
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3312183Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3312535Z ##[group]Setting up auth
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3317876Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3347271Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3748750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.3779121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4004497Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4036502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4262366Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4319862Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4320333Z ##[group]Fetching the repository
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.4327152Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9518003Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9518535Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9523232Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9523583Z ##[group]Determining the checkout info
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9526062Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9531304Z [command]/usr/bin/git sparse-checkout disable
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9577339Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9604086Z ##[group]Checking out the ref
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:49.9607675Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:50.0052737Z Switched to a new branch 'main'
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:50.0054989Z branch 'main' set up to track 'origin/main'.
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:50.0064646Z ##[endgroup]
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:50.0109270Z [command]/usr/bin/git log -1 --format=%H
+backend-redis-integration	Run actions/checkout@v4	2026-12-21T08:59:50.0132010Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+backend-redis-integration	Run actions/setup-node@v4	﻿2026-12-21T08:59:50.0324271Z ##[group]Run actions/setup-node@v4
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0324446Z with:
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0324559Z   node-version: 22
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0324674Z   cache: npm
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0324786Z   always-auth: false
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0324908Z   check-latest: false
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0326391Z   token: ***
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.0326508Z ##[endgroup]
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.1332131Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.1335189Z (node:2445) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.1335963Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.1337220Z ##[group]Environment details
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4070498Z node: v22.24.0
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4070717Z npm: 10.9.9
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4070873Z yarn: 1.22.22
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4071407Z ##[endgroup]
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4083655Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.4815806Z /home/runner/.npm
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.6148513Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:50.6211326Z (node:2445) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:51.4936487Z Received 59123506 of 59123506 (100.0%), 78.1 MBs/sec
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:51.4936943Z Cache Size: ~56 MB (59123506 B)
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:51.5032195Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f4ee7f96-41de-428c-bb53-0030512f0d6b/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:51.5924185Z Cache restored successfully
+backend-redis-integration	Run actions/setup-node@v4	2026-12-21T08:59:51.5955243Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-redis-integration	Run npm --prefix backend ci	﻿2026-12-21T08:59:51.6094357Z ##[group]Run npm --prefix backend ci
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:51.6094588Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:51.6133658Z shell: /usr/bin/bash -e {0}
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:51.6133823Z ##[endgroup]
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:53.3505037Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:54.1304288Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6902782Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6903741Z added 540 packages, and audited 542 packages in 6s
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6904065Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6904221Z 86 packages are looking for funding
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6904872Z   run `npm fund` for details
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6928999Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6929684Z 5 moderate severity vulnerabilities
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6930044Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6930358Z To address issues that do not require attention, run:
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6930686Z   npm audit fix
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6930805Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6930978Z Some issues need review, and may require choosing
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6931284Z a different dependency.
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6931426Z 
+backend-redis-integration	Run npm --prefix backend ci	2026-12-21T08:59:57.6931552Z Run `npm audit` for details.
+backend-redis-integration	Run npm --prefix backend run test:redis	﻿2026-12-21T08:59:57.7467406Z ##[group]Run npm --prefix backend run test:redis
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.7467679Z ^[[36;1mnpm --prefix backend run test:redis^[[0m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.7500568Z shell: /usr/bin/bash -e {0}
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.7500722Z env:
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.7500859Z   REDIS_URL: redis://localhost:6379
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.7501020Z ##[endgroup]
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.8240583Z 
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.8241348Z > supplychainx-backend@1.0.0 test:redis
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.8241736Z > vitest run --config vitest.redis.config.js
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:57.8241869Z 
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:58.0331511Z 
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:58.0349649Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T08:59:58.0350223Z 
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:14.9154548Z  ^[[32m✓^[[39m tests/integration-redis/bullmq.kill.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 15995^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:14.9155241Z    ^[[32m✓^[[39m Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-limiter-flexible) ^[[2m(3)^[[22m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:14.9156128Z      ^[[33m^[[2m✓^[[22m^[[39m retries with backoff and sends exhausted jobs to BullMQ DLQ and DeadLetterRecord^[[33m 335^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:14.9156763Z      ^[[33m^[[2m✓^[[22m^[[39m kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart^[[33m 15468^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:40.3540442Z  ^[[32m✓^[[39m tests/integration-redis/two-workers.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 25427^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:40.3541211Z    ^[[32m✓^[[39m two workers on one queue ^[[2m(2)^[[22m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:40.3541829Z      ^[[33m^[[2m✓^[[22m^[[39m process every job exactly once, even when each job is enqueued twice^[[33m 25059^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:40.3542612Z      ^[[33m^[[2m✓^[[22m^[[39m poison jobs are dead-lettered after their retries without stopping healthy work^[[33m 331^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.0696422Z  ^[[32m✓^[[39m tests/integration-redis/worker-in-process.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 303^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3150486Z  ^[[32m✓^[[39m tests/integration-redis/worker-start.test.js ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 239^[[2mms^[[22m^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3197367Z 
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3200115Z ^[[2m Test Files ^[[22m ^[[1m^[[32m4 passed^[[39m^[[22m^[[90m (4)^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3200713Z ^[[2m      Tests ^[[22m ^[[1m^[[32m8 passed^[[39m^[[22m^[[90m (8)^[[39m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3201141Z ^[[2m   Start at ^[[22m 08:59:58
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3202710Z ^[[2m   Duration ^[[22m 43.28s^[[2m (tests 98%, transform 1%, import 1%)^[[22m
+backend-redis-integration	Run npm --prefix backend run test:redis	2026-12-21T09:00:41.3209115Z 
+backend-redis-integration	Post Run actions/setup-node@v4	﻿2026-12-21T09:00:41.4237645Z Post job cleanup.
+backend-redis-integration	Post Run actions/setup-node@v4	2026-12-21T09:00:41.5044659Z (node:3017) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-redis-integration	Post Run actions/setup-node@v4	2026-12-21T09:00:41.5045608Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-redis-integration	Post Run actions/setup-node@v4	2026-12-21T09:00:41.5046627Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-redis-integration	Post Run actions/checkout@v4	﻿2026-12-21T09:00:41.5168857Z Post job cleanup.
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5773476Z [command]/usr/bin/git version
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5810765Z git version 2.56.1
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5837510Z Temporarily overriding HOME='/home/runner/work/_temp/4de8ed99-b95e-413d-9a2c-749246d0a6ee' before making global git config changes
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5838503Z Adding repository directory to the temporary git global config as a safe directory
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5841729Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5878242Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.5911681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6264861Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6286317Z http.https://github.com/.extraheader
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6287610Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6327080Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6639769Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-redis-integration	Post Run actions/checkout@v4	2026-12-21T09:00:41.6673628Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-redis-integration	Stop containers	﻿2026-12-21T09:00:41.7024112Z Print service container logs: aaffe0b32a3642b88030c782a86d5499_redis741alpine_adbaa7
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7027536Z ##[command]/usr/bin/docker logs --details 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7149622Z  1:C 21 Dec 2026 08:59:43.217 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7151014Z  1:C 21 Dec 2026 08:59:43.217 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7152709Z  1:C 21 Dec 2026 08:59:43.217 * Redis version=7.4.1, bits=64, commit=00000000, modified=0, pid=1, just started
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7153591Z  1:C 21 Dec 2026 08:59:43.217 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7154397Z  1:M 21 Dec 2026 08:59:43.217 * monotonic clock: POSIX clock_gettime
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7154954Z  1:M 21 Dec 2026 08:59:43.218 * Running mode=standalone, port=6379.
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7155224Z  1:M 21 Dec 2026 08:59:43.218 * Server initialized
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7155451Z  1:M 21 Dec 2026 08:59:43.218 * Ready to accept connections tcp
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7174556Z Stop and remove container: aaffe0b32a3642b88030c782a86d5499_redis741alpine_adbaa7
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.7179677Z ##[command]/usr/bin/docker rm --force 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.8463637Z 3005e098142e0cbd9f284fb6a4f6385cb5577ae108906b1b6733e91b0ca5fed1
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.8492586Z Remove container network: github_network_06a0c57019ad4f478a987f0b10cb2766
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.8496356Z ##[command]/usr/bin/docker network rm github_network_06a0c57019ad4f478a987f0b10cb2766
+backend-redis-integration	Stop containers	2026-12-21T09:00:41.9108257Z github_network_06a0c57019ad4f478a987f0b10cb2766
+backend-redis-integration	Complete job	﻿2026-12-21T09:00:41.9177646Z Cleaning up orphan processes
+backend-redis-integration	Complete job	2026-12-21T09:00:41.9482433Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

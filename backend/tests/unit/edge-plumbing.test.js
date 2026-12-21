@@ -4,7 +4,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { parseRedisUrl } from '../../src/config/redis.js';
 import { authenticate } from '../../src/middleware/authenticate.js';
 import { createErrorHandler } from '../../src/middleware/errorHandler.js';
+import { requirePermission } from '../../src/middleware/requirePermission.js';
+import { getActorContext } from '../../src/utils/envelope.js';
 import { createGracefulShutdown } from '../../src/utils/gracefulShutdown.js';
+import { checkMlReady } from '../../src/utils/httpFetch.js';
+import { scopedOrgFilter } from '../../src/utils/tenantScope.js';
 
 describe('parseRedisUrl', () => {
   it('reads host, port, credentials, db and TLS', () => {
@@ -181,5 +185,33 @@ describe('Mongoose error mapping', () => {
       status: 500,
       body: { error: { code: 'INTERNAL_ERROR' } },
     });
+  });
+});
+
+describe('guards that refuse missing context', () => {
+  it('an empty org scope is a 400, never an unscoped query', () => {
+    for (const orgId of [null, undefined, '', '   ']) {
+      expect(() => scopedOrgFilter(orgId)).toThrow(
+        expect.objectContaining({
+          statusCode: 400,
+          code: 'VALIDATION_ERROR',
+          message: 'Missing tenant orgId scope',
+        })
+      );
+    }
+    expect(scopedOrgFilter('o1', { a: 1 })).toEqual({ a: 1, orgId: 'o1' });
+  });
+
+  it('the permission guard and actor context need an authenticated user', () => {
+    const next = vi.fn();
+    requirePermission('products', 'read')(/** @type {any} */ ({}), /** @type {any} */ ({}), next);
+    expect(next.mock.calls[0]?.[0]).toMatchObject({ statusCode: 401, code: 'UNAUTHORIZED' });
+    expect(() => getActorContext(/** @type {any} */ ({}))).toThrow(
+      'Authentication context missing'
+    );
+  });
+
+  it('the ML readiness check refuses to run without a URL', async () => {
+    await expect(checkMlReady('', vi.fn())).rejects.toThrow('ML service configuration missing');
   });
 });

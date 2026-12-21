@@ -1,0 +1,152 @@
+$ npm run dup
+
+> supplychainx-monorepo@1.0.0 dup
+> jscpd
+
+Using config from .jscpd.json
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\anomalies\model.js[39m[22m [97:15 - 110:7] (14 lines, 59 tokens)
+   modules\inventory\model.js [11:12 - 24:7]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\auth\service.js[39m[22m [102:4 - 111:2] (10 lines, 63 tokens)
+   modules\auth\service.js [176:69 - 185:4]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\forecast\mlForecastClient.js[39m[22m [42:14 - 50:16] (9 lines, 60 tokens)
+   workflows\reorderForecast.js [42:16 - 50:16]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\inventory\model.js[39m[22m [9:43 - 24:7] (16 lines, 65 tokens)
+   modules\inventory\model.js [59:27 - 74:7]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\inventory\movementHelpers.js[39m[22m [48:34 - 55:26] (8 lines, 60 tokens)
+   modules\inventory\movementHelpers.js [65:30 - 72:26]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\inventory\schema.js[39m[22m [32:39 - 37:4] (6 lines, 108 tokens)
+   modules\inventory\schema.js [72:61 - 77:4]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\inventory\schema.js[39m[22m [33:50 - 39:6] (7 lines, 89 tokens)
+   modules\inventory\schema.js [43:38 - 49:6]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\inventory\schema.js[39m[22m [42:14 - 47:3] (6 lines, 103 tokens)
+   modules\inventory\schema.js [54:27 - 59:5]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\goodsReceipt.model.js[39m[22m [8:21 - 15:6] (8 lines, 57 tokens)
+   modules\procurement\model.js [15:13 - 22:6]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\model.js[39m[22m [6:22 - 14:44] (9 lines, 54 tokens)
+   modules\procurement\model.js [106:20 - 114:44]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\model.js[39m[22m [138:15 - 149:22] (12 lines, 53 tokens)
+   modules\shipments\model.js [33:12 - 44:22]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\poHelpers.js[39m[22m [23:88 - 29:48] (7 lines, 62 tokens)
+   modules\procurement\requisitionReview.js [30:45 - 37:50]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\requisitionReview.js[39m[22m [27:10 - 37:50] (11 lines, 76 tokens)
+   modules\procurement\requisitionReview.js [99:9 - 109:50]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\procurement\requisitionReview.js[39m[22m [29:1 - 37:50] (9 lines, 73 tokens)
+   modules\procurement\requisitionService.js [96:83 - 103:52]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\controller.js[39m[22m [31:38 - 43:43] (13 lines, 58 tokens)
+   modules\suppliers\controller.js [112:41 - 124:45]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\controller.js[39m[22m [58:41 - 65:4] (8 lines, 53 tokens)
+   modules\suppliers\controller.js [56:40 - 63:2]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\model.js[39m[22m [12:8 - 28:7] (17 lines, 58 tokens)
+   modules\suppliers\model.js [24:9 - 40:7]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\repository.js[39m[22m [28:90 - 39:20] (12 lines, 52 tokens)
+   modules\suppliers\repository.js [38:17 - 50:16]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\repository.js[39m[22m [59:19 - 72:11] (14 lines, 58 tokens)
+   modules\warehouses\repository.js [63:21 - 76:11]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\products\service.js[39m[22m [47:47 - 60:12] (14 lines, 60 tokens)
+   modules\products\service.js [85:51 - 98:12]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\rbac\schema.js[39m[22m [19:52 - 30:5] (12 lines, 88 tokens)
+   modules\rbac\schema.js [37:42 - 48:5]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\suppliers\model.js[39m[22m [17:22 - 34:7] (18 lines, 68 tokens)
+   modules\warehouses\model.js [5:23 - 22:7]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\suppliers\service.js[39m[22m [59:32 - 81:28] (23 lines, 67 tokens)
+   modules\warehouses\service.js [53:33 - 75:28]
+[1mClone found (javascript)[22m
+ - [1m[32mmodules\suppliers\service.js[39m[22m [89:32 - 110:28] (22 lines, 53 tokens)
+   modules\warehouses\service.js [83:33 - 104:28]
+[1mClone found (javascript)[22m
+ - [1m[32mworkflows\eventPayloads.js[39m[22m [39:39 - 47:33] (9 lines, 71 tokens)
+   workflows\eventPayloads.js [59:43 - 67:33]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\MovementFormFields.jsx[39m[22m [41:11 - 53:11] (13 lines, 108 tokens)
+   components\ProcurementModals.jsx [79:11 - 91:11]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\MovementFormFields.jsx[39m[22m [44:54 - 50:18] (7 lines, 53 tokens)
+   pages\ForecastPage.jsx [63:85 - 69:18]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\MovementFormFields.jsx[39m[22m [59:11 - 72:13] (14 lines, 107 tokens)
+   components\ProcurementModals.jsx [28:11 - 41:13]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\MovementFormFields.jsx[39m[22m [62:47 - 68:18] (7 lines, 57 tokens)
+   pages\ForecastPage.jsx [81:42 - 87:18]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\ProcurementPoModals.jsx[39m[22m [48:48 - 56:10] (9 lines, 64 tokens)
+   components\ProductFormModal.jsx [160:34 - 168:10]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\ProductFormModal.jsx[39m[22m [36:13 - 43:24] (8 lines, 55 tokens)
+   components\SupplierModal.jsx [35:13 - 42:24]
+[1mClone found (jsx)[22m
+ - [1m[32mcomponents\SupplierModal.jsx[39m[22m [24:13 - 30:26] (7 lines, 50 tokens)
+   components\WarehouseFormModal.jsx [87:13 - 93:26]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\AcceptInvitePage.jsx[39m[22m [53:11 - 64:24] (12 lines, 63 tokens)
+   pages\RegisterPage.jsx [79:11 - 90:24]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\AcceptInvitePage.jsx[39m[22m [54:11 - 64:24] (11 lines, 60 tokens)
+   pages\LoginPage.jsx [44:11 - 54:24]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\LoginPage.jsx[39m[22m [30:23 - 37:24] (8 lines, 52 tokens)
+   pages\RegisterPage.jsx [67:15 - 74:24]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [31:75 - 37:25] (7 lines, 63 tokens)
+   pages\SuppliersPage.jsx [110:76 - 117:15]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [31:75 - 37:25] (7 lines, 63 tokens)
+   pages\WarehousesPage.jsx [26:77 - 33:15]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [63:50 - 84:9] (22 lines, 68 tokens)
+   pages\WarehousesPage.jsx [58:56 - 79:9]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [67:16 - 84:9] (18 lines, 52 tokens)
+   pages\SuppliersPage.jsx [85:12 - 109:9]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [84:31 - 90:8] (7 lines, 61 tokens)
+   pages\SuppliersPage.jsx [127:32 - 133:8]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [84:31 - 90:8] (7 lines, 61 tokens)
+   pages\WarehousesPage.jsx [79:33 - 85:8]
+[1mClone found (jsx)[22m
+ - [1m[32mpages\ProductsPage.jsx[39m[22m [160:9 - 166:41] (7 lines, 58 tokens)
+   pages\WarehousesPage.jsx [173:9 - 179:41]
+[1mClone found (python)[22m
+ - [1m[32mclassifiers.py[39m[22m [54:36 - 62:6] (9 lines, 75 tokens)
+   classifiers.py [103:39 - 111:6]
+[1mClone found (python)[22m
+ - [1m[32mretrain_and_compare.py[39m[22m [5:1 - 14:10] (10 lines, 53 tokens)
+   train_anomaly.py [6:1 - 15:10]
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 171            [90m│[39m 16954       [90m│[39m 75456        [90m│[39m 25           [90m│[39m 294 (1.73%)      [90m│[39m 1668 (2.21%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m jsx        [90m│[39m 42             [90m│[39m 5383        [90m│[39m 25369        [90m│[39m 17           [90m│[39m 171 (3.18%)      [90m│[39m 1095 (4.32%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m python     [90m│[39m 33             [90m│[39m 4104        [90m│[39m 24226        [90m│[39m 2            [90m│[39m 19 (0.46%)       [90m│[39m 128 (0.53%)       [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 246            [90m│[39m 26441       [90m│[39m 125051       [90m│[39m 44           [90m│[39m 484 (1.83%)      [90m│[39m 2891 (2.31%)      [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 44 clones.[39m
+[90mtime: 51.496ms[39m
+EXIT=0

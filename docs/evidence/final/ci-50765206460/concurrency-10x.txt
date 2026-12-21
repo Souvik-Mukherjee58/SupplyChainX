@@ -1,0 +1,432 @@
+concurrency-10x	Set up job	﻿2026-12-21T09:00:52.5435438Z Current runner version: '2.338.2'
+concurrency-10x	Set up job	2026-12-21T09:00:52.5452219Z ##[group]Runner Image Provisioner
+concurrency-10x	Set up job	2026-12-21T09:00:52.5452945Z Hosted Compute Agent
+concurrency-10x	Set up job	2026-12-21T09:00:52.5453350Z Version: 20261207.648
+concurrency-10x	Set up job	2026-12-21T09:00:52.5453777Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+concurrency-10x	Set up job	2026-12-21T09:00:52.5454314Z Build Date: 2026-12-07T12:11:09Z
+concurrency-10x	Set up job	2026-12-21T09:00:52.5454808Z Worker ID: {9391dc4f-f6d3-4512-bc32-0458976bcc1e}
+concurrency-10x	Set up job	2026-12-21T09:00:52.5455307Z Region: us-west-2
+concurrency-10x	Set up job	2026-12-21T09:00:52.5455699Z Cloud: AWS
+concurrency-10x	Set up job	2026-12-21T09:00:52.5456069Z ##[endgroup]
+concurrency-10x	Set up job	2026-12-21T09:00:52.5457407Z ##[group]Operating System
+concurrency-10x	Set up job	2026-12-21T09:00:52.5457869Z Ubuntu
+concurrency-10x	Set up job	2026-12-21T09:00:52.5458272Z 26.04.1
+concurrency-10x	Set up job	2026-12-21T09:00:52.5458634Z LTS
+concurrency-10x	Set up job	2026-12-21T09:00:52.5458995Z ##[endgroup]
+concurrency-10x	Set up job	2026-12-21T09:00:52.5459385Z ##[group]Runner Image
+concurrency-10x	Set up job	2026-12-21T09:00:52.5459872Z Image: ubuntu-26.04
+concurrency-10x	Set up job	2026-12-21T09:00:52.5460251Z Version: 20261214.36.1
+concurrency-10x	Set up job	2026-12-21T09:00:52.5461003Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+concurrency-10x	Set up job	2026-12-21T09:00:52.5462207Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+concurrency-10x	Set up job	2026-12-21T09:00:52.5462925Z ##[endgroup]
+concurrency-10x	Set up job	2026-12-21T09:00:52.5463801Z ##[group]GITHUB_TOKEN Permissions
+concurrency-10x	Set up job	2026-12-21T09:00:52.5465477Z Contents: read
+concurrency-10x	Set up job	2026-12-21T09:00:52.5465869Z Metadata: read
+concurrency-10x	Set up job	2026-12-21T09:00:52.5466301Z Packages: read
+concurrency-10x	Set up job	2026-12-21T09:00:52.5466689Z ##[endgroup]
+concurrency-10x	Set up job	2026-12-21T09:00:52.5468543Z Secret source: Actions
+concurrency-10x	Set up job	2026-12-21T09:00:52.5469175Z Cache mode: write
+concurrency-10x	Set up job	2026-12-21T09:00:52.5469648Z Prepare workflow directory
+concurrency-10x	Set up job	2026-12-21T09:00:52.5690276Z Prepare all required actions
+concurrency-10x	Set up job	2026-12-21T09:00:52.5725157Z Getting action download info
+concurrency-10x	Set up job	2026-12-21T09:00:53.0535120Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+concurrency-10x	Set up job	2026-12-21T09:00:54.2165257Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+concurrency-10x	Set up job	2026-12-21T09:00:54.4824304Z Complete job name: concurrency-10x
+concurrency-10x	Run actions/checkout@v4	﻿2026-12-21T09:00:54.5541579Z ##[group]Run actions/checkout@v4
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5542696Z with:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5543556Z   repository: Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5550042Z   token: ***
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5550795Z   ssh-strict: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5551603Z   ssh-user: git
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5552399Z   persist-credentials: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5553244Z   clean: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5554029Z   sparse-checkout-cone-mode: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5554912Z   fetch-depth: 1
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5555691Z   fetch-tags: false
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5556447Z   show-progress: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5557383Z   lfs: false
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5558180Z   submodules: false
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5558958Z   set-safe-directory: true
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5559870Z   allow-unsafe-pr-checkout: false
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.5560958Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6332986Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6335492Z ##[group]Getting Git version info
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6337047Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6339128Z [command]/usr/bin/git version
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6362223Z git version 2.56.1
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6384312Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6393069Z Temporarily overriding HOME='/home/runner/work/_temp/ce583d7e-e58b-4247-8ea8-7c47bcb64f89' before making global git config changes
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6396347Z Adding repository directory to the temporary git global config as a safe directory
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6399177Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6477614Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6480318Z ##[group]Initializing the repository
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.6487637Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7344607Z hint: Using 'master' as the name for the initial branch. This default branch name
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7346633Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7348399Z hint: to use in all of your new repositories, which will suppress this warning,
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7349631Z hint: call:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7350515Z hint:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7351397Z hint: 	git config --global init.defaultBranch <name>
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7352397Z hint:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7353389Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7354872Z hint: 'development'. The just-created branch can be renamed via this command:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7356079Z hint:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7356813Z hint: 	git branch -m <name>
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7357799Z hint:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7358894Z hint: Disable this message with "git config set advice.defaultBranchName false"
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7366560Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7373227Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7426817Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7428409Z ##[group]Disabling automatic garbage collection
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7429570Z [command]/usr/bin/git config --local gc.auto 0
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7449023Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7450336Z ##[group]Setting up auth
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7452656Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:54.7472961Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.0602420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.0623100Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.0790028Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.0810942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.0978873Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.1000391Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.1001754Z ##[group]Fetching the repository
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.1006392Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7404271Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7405563Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7413046Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7413727Z ##[group]Determining the checkout info
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7414272Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7414596Z [command]/usr/bin/git sparse-checkout disable
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7460284Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7477893Z ##[group]Checking out the ref
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7480740Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7894230Z Switched to a new branch 'main'
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7902995Z branch 'main' set up to track 'origin/main'.
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7907414Z ##[endgroup]
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7942758Z [command]/usr/bin/git log -1 --format=%H
+concurrency-10x	Run actions/checkout@v4	2026-12-21T09:00:55.7958233Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+concurrency-10x	Run actions/setup-node@v4	﻿2026-12-21T09:00:55.8149819Z ##[group]Run actions/setup-node@v4
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8150132Z with:
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8150363Z   node-version: 22
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8150626Z   cache: npm
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8150866Z   always-auth: false
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8151144Z   check-latest: false
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8153181Z   token: ***
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:55.8153407Z ##[endgroup]
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:56.1383309Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:56.1385584Z (node:2300) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:56.1386469Z (Use `node --trace-deprecation ...` to show where the warning was created)
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:56.1388338Z ##[group]Environment details
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.0119711Z node: v22.24.0
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.0120054Z npm: 10.9.9
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.0120295Z yarn: 1.22.22
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.0120906Z ##[endgroup]
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.0132674Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.2770609Z /home/runner/.npm
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.5300341Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:00:59.5371081Z (node:2300) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:00.8565818Z Received 0 of 59123506 (0.0%), 0.0 MBs/sec
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:01.8607918Z Received 50734898 of 59123506 (85.8%), 24.2 MBs/sec
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:01.9488234Z Received 59123506 of 59123506 (100.0%), 27.0 MBs/sec
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:01.9488869Z Cache Size: ~56 MB (59123506 B)
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:01.9518479Z [command]/usr/bin/tar -xf /home/runner/work/_temp/dfca7fcc-4679-4fb0-83f7-300a00bd13b0/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:02.0084861Z Cache restored successfully
+concurrency-10x	Run actions/setup-node@v4	2026-12-21T09:01:02.0106176Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+concurrency-10x	Run npm --prefix backend ci	﻿2026-12-21T09:01:02.0233153Z ##[group]Run npm --prefix backend ci
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:02.0233535Z ^[[36;1mnpm --prefix backend ci^[[0m
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:02.3114990Z shell: /usr/bin/bash -e {0}
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:02.3115422Z ##[endgroup]
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:04.9136439Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:05.6456166Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4049581Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4050547Z added 540 packages, and audited 542 packages in 7s
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4050952Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4051299Z 86 packages are looking for funding
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4051776Z   run `npm fund` for details
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4097508Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4098385Z 5 moderate severity vulnerabilities
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4099108Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4099517Z To address issues that do not require attention, run:
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4100184Z   npm audit fix
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4100349Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4100502Z Some issues need review, and may require choosing
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4100845Z a different dependency.
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4101003Z 
+concurrency-10x	Run npm --prefix backend ci	2026-12-21T09:01:09.4101153Z Run `npm audit` for details.
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	﻿2026-12-21T09:01:09.4374217Z ##[group]Run for i in $(seq 1 10); do
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4374562Z ^[[36;1mfor i in $(seq 1 10); do^[[0m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4374893Z ^[[36;1m  echo "=== Concurrency iteration $i/10 ==="^[[0m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4375229Z ^[[36;1m  npm --prefix backend run test:concurrency^[[0m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4375516Z ^[[36;1mdone^[[0m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4403452Z shell: /usr/bin/bash -e {0}
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4403844Z ##[endgroup]
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.4474521Z === Concurrency iteration 1/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.5132559Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.5133318Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.5133780Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.5134040Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.7232068Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.7234113Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:09.7234952Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:15.7932954Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4922^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:15.7934535Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:15.7935646Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3816^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:15.7937327Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 474^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0308012Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1740^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0308880Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0309698Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 342^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0310652Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 509^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0311431Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0312276Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 405^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0313177Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 344^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0338674Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0341965Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0342633Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0343176Z ^[[2m   Start at ^[[22m 09:01:09
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0344016Z ^[[2m   Duration ^[[22m 8.31s^[[2m (tests 85%, import 7%, transform 6%, setup 3%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.0351283Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.1209957Z === Concurrency iteration 2/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.1860840Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.1861584Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.1862108Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.1862340Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.3960704Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.3963120Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:18.3963805Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:24.0166450Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4784^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:24.0168223Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:24.0169339Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3738^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:24.0170932Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 412^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1776990Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1665^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1777869Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1778525Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 355^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1779301Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 436^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1780074Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1780838Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 389^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1782014Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 337^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1823517Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1826535Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1827816Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1828440Z ^[[2m   Start at ^[[22m 09:01:18
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1830638Z ^[[2m   Duration ^[[22m 7.78s^[[2m (tests 87%, import 8%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.1838833Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.2782407Z === Concurrency iteration 3/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.3445862Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.3446708Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.3447415Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.3447664Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.5490518Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.5492089Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:26.5492647Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:32.2673423Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4870^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:32.2674481Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:32.2675243Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3856^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:32.2676125Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 407^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4678022Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1715^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4678735Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4679479Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 358^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4680295Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 459^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4680907Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4681586Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 407^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4682625Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 343^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4717097Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4720461Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4721167Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4721712Z ^[[2m   Start at ^[[22m 09:01:26
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4722735Z ^[[2m   Duration ^[[22m 7.92s^[[2m (tests 88%, import 7%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.4730459Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.5627278Z === Concurrency iteration 4/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.6288529Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.6289343Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.6289796Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.6290079Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.8301670Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.8304259Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:34.8304827Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:40.2823457Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4628^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:40.2824260Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:40.2825127Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3567^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:40.2826223Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 439^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4383825Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1661^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4384604Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4385338Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 333^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4386073Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 455^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4386689Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4387481Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 390^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4388322Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 346^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4419596Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4422900Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4423585Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4424042Z ^[[2m   Start at ^[[22m 09:01:34
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4426283Z ^[[2m   Duration ^[[22m 7.61s^[[2m (tests 87%, import 8%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.4435690Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.5387050Z === Concurrency iteration 5/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.6064524Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.6065738Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.6066386Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.6066701Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.8105128Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.8106788Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:42.8107601Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:48.2503560Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4591^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:48.2504514Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:48.2505281Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3540^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:48.2506147Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 436^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4900436Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1757^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4901243Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4901895Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 359^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4902652Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 511^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4903530Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4904156Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 408^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4904929Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 338^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4939031Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4942527Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4943286Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4943737Z ^[[2m   Start at ^[[22m 09:01:42
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4945824Z ^[[2m   Duration ^[[22m 7.68s^[[2m (tests 87%, import 8%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.4955188Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.5840038Z === Concurrency iteration 6/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.6471012Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.6471894Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.6472407Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.6472724Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.8483728Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.8513042Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:50.8513660Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:56.4882292Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4801^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:56.4883126Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:56.4884027Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3667^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:56.4884904Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 532^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6159034Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1648^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6160202Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6161230Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 365^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6162360Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 401^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6163341Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6164039Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 402^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6164932Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 338^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6210505Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6214181Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6214934Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6215363Z ^[[2m   Start at ^[[22m 09:01:50
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6222454Z ^[[2m   Duration ^[[22m 7.77s^[[2m (tests 87%, import 7%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.6226371Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.7147482Z === Concurrency iteration 7/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.7808432Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.7808888Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.7809411Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.7809647Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.9962152Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.9964396Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:01:58.9965051Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:04.3753915Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4547^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:04.3755076Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:04.3755833Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3529^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:04.3756677Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 406^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.4997612Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1645^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.4998509Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.4999385Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 334^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5000188Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 432^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5000789Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5001405Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 391^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5002204Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 347^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5058987Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5062374Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5063346Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5063909Z ^[[2m   Start at ^[[22m 09:01:58
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5065619Z ^[[2m   Duration ^[[22m 7.51s^[[2m (tests 87%, import 8%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5073761Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.5971483Z === Concurrency iteration 8/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.6638120Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.6638979Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.6639521Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.6639818Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.8661764Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.8664470Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:06.8665209Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:12.4025553Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4699^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:12.4026295Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:12.4027229Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3715^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:12.4028127Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 376^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6051122Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1718^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6051972Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6052794Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 332^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6053597Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 499^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6054169Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6054833Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 400^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6055613Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 351^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6088461Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6091557Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6092339Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6093051Z ^[[2m   Start at ^[[22m 09:02:06
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6095061Z ^[[2m   Duration ^[[22m 7.74s^[[2m (tests 87%, import 7%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.6103309Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.7109407Z === Concurrency iteration 9/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.7756458Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.7757380Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.7757825Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.7758041Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.9911480Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.9912586Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:14.9913458Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:20.6179524Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4805^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:20.6180938Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:20.6182107Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3776^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:20.6183427Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 416^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7744261Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1667^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7745041Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7745719Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 344^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7746505Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 454^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7747308Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7747914Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 391^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7748676Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 339^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7779800Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7782861Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7783490Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7783918Z ^[[2m   Start at ^[[22m 09:02:14
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7786192Z ^[[2m   Duration ^[[22m 7.78s^[[2m (tests 87%, import 7%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.7795265Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.8742435Z === Concurrency iteration 10/10 ===
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.9395777Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.9396567Z > supplychainx-backend@1.0.0 test:concurrency
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.9397551Z > vitest run --config vitest.concurrency.config.js
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:22.9397838Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:23.1452685Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:23.1455411Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:23.1456143Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:28.6810984Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4686^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:28.6811730Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:28.6812515Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 3633^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:28.6813393Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 453^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8890494Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1723^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8891209Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8891892Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 327^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8892654Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 526^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8893215Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8893901Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 384^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8894905Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 341^[[2mms^[[22m^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8929589Z 
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8933011Z ^[[2m Test Files ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8933619Z ^[[2m      Tests ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8934064Z ^[[2m   Start at ^[[22m 09:02:23
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8936095Z ^[[2m   Duration ^[[22m 7.74s^[[2m (tests 87%, import 8%, setup 3%, transform 2%)^[[22m
+concurrency-10x	Run B4 concurrency tests 10 consecutive iterations	2026-12-21T09:02:30.8945666Z 
+concurrency-10x	Post Run actions/setup-node@v4	﻿2026-12-21T09:02:30.9952734Z Post job cleanup.
+concurrency-10x	Post Run actions/setup-node@v4	2026-12-21T09:02:31.0863929Z (node:5500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+concurrency-10x	Post Run actions/setup-node@v4	2026-12-21T09:02:31.0864973Z (Use `node --trace-deprecation ...` to show where the warning was created)
+concurrency-10x	Post Run actions/setup-node@v4	2026-12-21T09:02:31.0867490Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+concurrency-10x	Post Run actions/checkout@v4	﻿2026-12-21T09:02:31.0974089Z Post job cleanup.
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1567371Z [command]/usr/bin/git version
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1600434Z git version 2.56.1
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1630135Z Temporarily overriding HOME='/home/runner/work/_temp/aa2e7598-960f-4d04-8af5-79540d3fc8f6' before making global git config changes
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1630947Z Adding repository directory to the temporary git global config as a safe directory
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1635636Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1664453Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1689428Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1886246Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1906372Z http.https://github.com/.extraheader
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1912893Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.1942653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.2133432Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+concurrency-10x	Post Run actions/checkout@v4	2026-12-21T09:02:31.2151437Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+concurrency-10x	Complete job	﻿2026-12-21T09:02:31.2432898Z Cleaning up orphan processes
+concurrency-10x	Complete job	2026-12-21T09:02:31.2684122Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,378 @@
+backend-mutation	Set up job	﻿2026-12-21T09:00:44.6710089Z Current runner version: '2.338.2'
+backend-mutation	Set up job	2026-12-21T09:00:44.6732587Z ##[group]Runner Image Provisioner
+backend-mutation	Set up job	2026-12-21T09:00:44.6733307Z Hosted Compute Agent
+backend-mutation	Set up job	2026-12-21T09:00:44.6733866Z Version: 20261207.648
+backend-mutation	Set up job	2026-12-21T09:00:44.6734390Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+backend-mutation	Set up job	2026-12-21T09:00:44.6734975Z Build Date: 2026-12-07T12:11:09Z
+backend-mutation	Set up job	2026-12-21T09:00:44.6735574Z Worker ID: {71188457-4898-4bc3-8065-eb8c672bf639}
+backend-mutation	Set up job	2026-12-21T09:00:44.6736141Z Region: westus2
+backend-mutation	Set up job	2026-12-21T09:00:44.6736604Z Cloud: Azure
+backend-mutation	Set up job	2026-12-21T09:00:44.6737127Z ##[endgroup]
+backend-mutation	Set up job	2026-12-21T09:00:44.6738317Z ##[group]Operating System
+backend-mutation	Set up job	2026-12-21T09:00:44.6738894Z Ubuntu
+backend-mutation	Set up job	2026-12-21T09:00:44.6739326Z 26.04.1
+backend-mutation	Set up job	2026-12-21T09:00:44.6739762Z LTS
+backend-mutation	Set up job	2026-12-21T09:00:44.6740237Z ##[endgroup]
+backend-mutation	Set up job	2026-12-21T09:00:44.6740687Z ##[group]Runner Image
+backend-mutation	Set up job	2026-12-21T09:00:44.6741205Z Image: ubuntu-26.04
+backend-mutation	Set up job	2026-12-21T09:00:44.6741915Z Version: 20261214.36.1
+backend-mutation	Set up job	2026-12-21T09:00:44.6742820Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+backend-mutation	Set up job	2026-12-21T09:00:44.6744246Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+backend-mutation	Set up job	2026-12-21T09:00:44.6745041Z ##[endgroup]
+backend-mutation	Set up job	2026-12-21T09:00:44.6746056Z ##[group]GITHUB_TOKEN Permissions
+backend-mutation	Set up job	2026-12-21T09:00:44.6747814Z Contents: read
+backend-mutation	Set up job	2026-12-21T09:00:44.6748371Z Metadata: read
+backend-mutation	Set up job	2026-12-21T09:00:44.6748818Z Packages: read
+backend-mutation	Set up job	2026-12-21T09:00:44.6749317Z ##[endgroup]
+backend-mutation	Set up job	2026-12-21T09:00:44.6751085Z Secret source: Actions
+backend-mutation	Set up job	2026-12-21T09:00:44.6752390Z Cache mode: write
+backend-mutation	Set up job	2026-12-21T09:00:44.6753007Z Prepare workflow directory
+backend-mutation	Set up job	2026-12-21T09:00:44.7013543Z Prepare all required actions
+backend-mutation	Set up job	2026-12-21T09:00:44.7051419Z Getting action download info
+backend-mutation	Set up job	2026-12-21T09:00:45.1079795Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-mutation	Set up job	2026-12-21T09:00:45.2969902Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-mutation	Set up job	2026-12-21T09:00:45.5267136Z Complete job name: backend-mutation
+backend-mutation	Run actions/checkout@v4	﻿2026-12-21T09:00:45.5988104Z ##[group]Run actions/checkout@v4
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5988903Z with:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5989344Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5992876Z   token: ***
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5993275Z   ssh-strict: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5993665Z   ssh-user: git
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5994058Z   persist-credentials: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5994490Z   clean: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5994880Z   sparse-checkout-cone-mode: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5995330Z   fetch-depth: 1
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5995718Z   fetch-tags: false
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5996104Z   show-progress: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5996515Z   lfs: false
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5996876Z   submodules: false
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5997268Z   set-safe-directory: true
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5997704Z   allow-unsafe-pr-checkout: false
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.5998358Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6868718Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6871723Z ##[group]Getting Git version info
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6872970Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6874649Z [command]/usr/bin/git version
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6875442Z git version 2.56.1
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6888883Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6903297Z Temporarily overriding HOME='/home/runner/work/_temp/d188398d-34b4-4d63-b9fd-11f747a5990b' before making global git config changes
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6904999Z Adding repository directory to the temporary git global config as a safe directory
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6907810Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6963102Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6966123Z ##[group]Initializing the repository
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.6970163Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7723512Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7731901Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7733936Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7734830Z hint: call:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7735310Z hint:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7736097Z hint: 	git config --global init.defaultBranch <name>
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7736770Z hint:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7737377Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7738398Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7739081Z hint:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7739498Z hint: 	git branch -m <name>
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7739965Z hint:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7740549Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7774344Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7787527Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7836909Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7837626Z ##[group]Disabling automatic garbage collection
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7842266Z [command]/usr/bin/git config --local gc.auto 0
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7875959Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7877014Z ##[group]Setting up auth
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7882089Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.7910374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8242733Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8273061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8513522Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8545778Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8784716Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8872177Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8872997Z ##[group]Fetching the repository
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:45.8879777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4688014Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4690238Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4695146Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4696266Z ##[group]Determining the checkout info
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4697440Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4699679Z [command]/usr/bin/git sparse-checkout disable
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4746163Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4774921Z ##[group]Checking out the ref
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4778350Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5318551Z Switched to a new branch 'main'
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5327548Z branch 'main' set up to track 'origin/main'.
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5336391Z ##[endgroup]
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5377496Z [command]/usr/bin/git log -1 --format=%H
+backend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5400512Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+backend-mutation	Run actions/setup-node@v4	﻿2026-12-21T09:00:46.5719690Z ##[group]Run actions/setup-node@v4
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5720699Z with:
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5721415Z   node-version: 22
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5722291Z   cache: npm
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5723040Z   always-auth: false
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5723847Z   check-latest: false
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5731264Z   token: ***
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.5732098Z ##[endgroup]
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.6913113Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.6916229Z (node:2116) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.6918946Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:46.6921373Z ##[group]Environment details
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.3203651Z node: v22.24.0
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.3204698Z npm: 10.9.9
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.3205414Z yarn: 1.22.22
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.3206843Z ##[endgroup]
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.3220051Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.5638466Z /home/runner/.npm
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8111055Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8216752Z (node:2116) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.1100979Z Received 8388608 of 59123506 (14.2%), 8.0 MBs/sec
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.5217556Z Received 59123506 of 59123506 (100.0%), 39.9 MBs/sec
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.5218258Z Cache Size: ~56 MB (59123506 B)
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.5270255Z [command]/usr/bin/tar -xf /home/runner/work/_temp/34e076b3-81ed-4f49-8de0-058567a829ed/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.6292437Z Cache restored successfully
+backend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.6325524Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-mutation	Run npm --prefix backend ci	﻿2026-12-21T09:00:49.6597486Z ##[group]Run npm --prefix backend ci
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:49.6597852Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:49.6680741Z shell: /usr/bin/bash -e {0}
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:49.6681008Z ##[endgroup]
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:52.1468644Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:53.0050642Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5743265Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5744291Z added 540 packages, and audited 542 packages in 8s
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5744907Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5745457Z 86 packages are looking for funding
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5746120Z   run `npm fund` for details
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5798353Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.5799069Z 5 moderate severity vulnerabilities
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6335780Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6336288Z To address issues that do not require attention, run:
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6336637Z   npm audit fix
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6336754Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6337076Z Some issues need review, and may require choosing
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6337518Z a different dependency.
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6337696Z 
+backend-mutation	Run npm --prefix backend ci	2026-12-21T09:00:57.6337848Z Run `npm audit` for details.
+backend-mutation	Run npm --prefix backend run test:mutation	﻿2026-12-21T09:00:57.6369564Z ##[group]Run npm --prefix backend run test:mutation
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.6370074Z ^[[36;1mnpm --prefix backend run test:mutation^[[0m
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.6404518Z shell: /usr/bin/bash -e {0}
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.6404773Z ##[endgroup]
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.7226892Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.7227722Z > supplychainx-backend@1.0.0 test:mutation
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.7228365Z > stryker run stryker.config.mjs
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:57.7228664Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:58.6450065Z ^[[32m09:00:58 (2243) INFO ProjectReader^[[39m Found 9 of 235 file(s) to be mutated.
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:58.8734468Z ^[[32m09:00:58 (2243) INFO Instrumenter^[[39m Instrumented 9 source file(s) with 489 mutant(s)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:59.0532442Z ^[[32m09:00:59 (2243) INFO ConcurrencyTokenProvider^[[39m Creating 2 test runner process(es).
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:59.4018759Z ^[[32m09:00:59 (2243) INFO BroadcastReporter^[[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:00:59.8094764Z ^[[32m09:00:59 (2243) INFO DryRunExecutor^[[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:02.5596297Z ^[[32m09:01:02 (2243) INFO DryRunExecutor^[[39m Initial test run succeeded. Ran 90 tests in 2 seconds (net 324.9645370000021 ms, overhead 2414.035462999998 ms).
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:02.5631313Z ^[[33m09:01:02 (2243) WARN MutantTestPlanner^[[39m Detected 75 static mutants (15% of total) that are estimated to take 74% of the time running the tests!
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:02.5632868Z   You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:02.5634009Z   For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:02.5634877Z   (disable "warnings.slow" to ignore this warning)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:12.5631128Z Mutation testing 7% (elapsed: <1m, remaining: ~2m) 115/489 tested (0 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:22.5635652Z Mutation testing 11% (elapsed: <1m, remaining: ~2m) 210/489 tested (0 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:32.5643607Z Mutation testing 13% (elapsed: <1m, remaining: ~3m) 257/489 tested (0 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:42.5649688Z Mutation testing 19% (elapsed: <1m, remaining: ~2m) 324/489 tested (0 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:01:52.5648109Z Mutation testing 22% (elapsed: <1m, remaining: ~2m) 371/489 tested (4 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:02.5654445Z Mutation testing 39% (elapsed: ~1m, remaining: ~1m) 428/489 tested (4 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:12.5661359Z Mutation testing 88% (elapsed: ~1m, remaining: <1m) 477/489 tested (4 survived, 0 timed out)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6191498Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6192738Z All tests
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6193008Z   carrier-transitions.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6201176Z     ✓ buildAdvanceTransition > LABEL_CREATED advances to IN_TRANSIT [line 22] (killed 11)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6202510Z     ✓ buildAdvanceTransition > IN_TRANSIT advances to OUT_FOR_DELIVERY [line 22] (killed 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6203534Z     ✓ buildAdvanceTransition > OUT_FOR_DELIVERY advances to DELIVERED [line 22] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6204435Z     ✓ buildAdvanceTransition > DELIVERED advances to DELIVERED [line 22] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6205300Z     ✓ buildAdvanceTransition > DELAYED advances to IN_TRANSIT [line 22] (killed 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6206149Z     ✓ buildAdvanceTransition > CANCELLED advances to CANCELLED [line 22] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6207213Z     ✓ buildAdvanceTransition > keeps the delay reason and ETA, fills default location and message [line 26] (killed 12)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6208331Z     ~ buildAdvanceTransition > prefers the caller location, message and existing delay reason [line 38] (covered 17)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6209614Z     ✓ buildDelayTransition > pushes the later of the promised date and current ETA forward by the delay [line 51] (killed 10)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6210783Z     ~ buildDelayTransition > uses the current ETA when it is already past the promised date [line 68] (covered 13)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6212639Z     ✓ buildDeliverTransition > delivers at the destination with a default message [line 86] (killed 16)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6213817Z     ✓ buildDeliverTransition > falls back to the receiving dock and keeps caller overrides [line 97] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6214519Z   domain-services.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6215562Z     ✓ Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels) [line 51] (killed 26)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6217108Z     ✓ Domain unit tests for mutation strength > validates objectIdSchema, pagination schemas, meta rounding, and malformed cursors [line 72] (killed 66)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6218594Z     ✓ Domain unit tests for mutation strength > validates all procurement transition tables and Zod schemas cleanly [line 160] (killed 47)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6220306Z     ✓ Domain unit tests for mutation strength > exercises receipt, issue, adjustment, and transfer paths in movementMath [line 267] (killed 48)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6221985Z     ✘ Domain unit tests for mutation strength > ranks active suppliers deterministically and computes reorder suggestion math [line 442] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6222877Z   edge-plumbing.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6223536Z     ✘ parseRedisUrl > reads host, port, credentials, db and TLS [line 10] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6224492Z     ✘ parseRedisUrl > defaults the port, db and TLS, and ignores a non-numeric db [line 22] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6225530Z     ✘ graceful shutdown > forces exit 1 when draining takes longer than the timeout [line 35] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6226624Z     ✘ graceful shutdown > exits 1 and logs when a resource fails to close, and runs only once [line 58] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6227826Z     ✘ graceful shutdown > quits ready Redis clients, disconnects connecting ones, and skips ended ones [line 77] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6228938Z     ✘ authenticate > rejects no header with 401 [line 122] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6229732Z     ✘ authenticate > rejects an empty bearer token with 401 [line 122] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6230527Z     ✘ authenticate > rejects a string payload with 401 [line 122] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6231294Z     ✘ authenticate > rejects an unknown role with 401 [line 122] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6232216Z     ✘ authenticate > rejects a forged signature with 401 [line 122] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6233152Z     ✘ authenticate > accepts a valid token and hands off to the per-user rate limiter when present [line 127] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6234359Z     ✘ Mongoose error mapping > maps validation, cast and duplicate-key errors to 400, 400 and 409 [line 165] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6234799Z   inventory-valuation.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6235338Z     ~ Inventory Weighted Average Cost (integer paise math) > computes weighted average cost with zero float drift [line 8] (covered 72)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6236063Z     ~ Inventory Weighted Average Cost (integer paise math) > returns 0 avg cost when quantity is 0 [line 24] (covered 5)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6236500Z   ml-feature-parity.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6237593Z     ✘ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > covers at least 200 generated cases per feature family [line 27] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6239352Z     ✓ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > anomaly features agree within 1e-12 on every case, exact rounding ties included [line 33] (killed 47)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6241024Z     ✓ Node/Python ML feature parity (shared/fixtures/ml-feature-parity.json) > delay features agree within 1e-12 on every case [line 46] (killed 14)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6242594Z     ~ round4 > rounds exact binary ties half toward +infinity, like feature_math.py::round4 [line 67] (covered 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6243562Z     ~ round4 > stays within half a unit of the input and is idempotent (property) [line 74] (covered 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6244479Z   procurement-statemachine.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6245290Z     ~ Procurement State Machines (1.7) > validates every allowed and forbidden Requisition transition [line 12] (covered 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6246442Z     ~ Procurement State Machines (1.7) > validates every allowed and forbidden PurchaseOrder transition [line 29] (covered 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6247200Z   property-invariants.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6248335Z     ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > maintains safe integer exactness and commutativity for line totals [line 23] (covered 43)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6250015Z     ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > rejects negative or fractional money amounts cleanly [line 43] (covered 12)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6252698Z     ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches [line 59] (covered 53)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6254509Z     ~ Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue [line 84] (covered 57)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6256076Z     ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > round-trips arbitrary valid cursors cleanly [line 111] (covered 29)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6257879Z     ✓ Property-based invariants (fast-check) > Cursor and page pagination invariants > partitions sorted items completely without overlap or gaps across cursor pages [line 125] (killed 5)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6259445Z     ~ Property-based invariants (fast-check) > Cursor and page pagination invariants > satisfies page pagination upper-bound capacity [line 160] (covered 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6261341Z     ✓ Property-based invariants (fast-check) > Inventory reservation & balance conservation invariants > never produces negative stock or unbacked value across random movement streams [line 177] (killed 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6262653Z   state-machine-properties.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6263518Z     ✘ requisition state machine > the transition table covers exactly the shared status set [line 70] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6264643Z     ~ requisition state machine > every random walk stays inside the status set and never moves backwards [line 77] (covered 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6265791Z     ~ requisition state machine > terminal states accept no transition and unknown states allow none [line 93] (covered 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6266981Z     ✘ purchase order state machine > the transition table covers exactly the shared status set [line 70] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6268106Z     ~ purchase order state machine > every random walk stays inside the status set and never moves backwards [line 77] (covered 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6269231Z     ~ purchase order state machine > terminal states accept no transition and unknown states allow none [line 93] (covered 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6270464Z     ~ shipment carrier transitions > advancing never leaves the status set and never goes backwards along the flow [line 110] (covered 28)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6271991Z     ✓ shipment carrier transitions > a delay never moves the ETA earlier and delivering always stamps the time [line 129] (killed 5)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6272798Z   valuation-and-schema-edges.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6273432Z     ~ Money edges > accepts only three ASCII letters as a currency [line 23] (covered 21)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6274466Z     ✓ Money edges > names the failure when a subtraction would go negative [line 31] (killed 2)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6275450Z     ~ Money edges > proportional share of an empty total is zero, never the whole [line 38] (covered 38)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6276318Z     ✓ money utils > reports which argument is invalid [line 48] (killed 2)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6277167Z     ~ cursor codec > round-trips and rejects every malformed payload with INVALID_CURSOR [line 55] (covered 32)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6278645Z     ✓ anomaly features > a zero-quantity adjustment is not a negative adjustment [line 79] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6279894Z     ✓ applyMovementDelta outbound valuation > an issue reports the running average cost, not the floored proportional share [line 97] (killed 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6281211Z     ~ applyMovementDelta outbound valuation > an issue from a zero-average balance prices from the moved value [line 111] (covered 90)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6282844Z     ✓ applyMovementDelta outbound valuation > a zero adjustment is an outbound no-op priced at the running average [line 124] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6284247Z     ✓ applyMovementDelta outbound valuation > a negative adjustment beyond stock names the adjustment [line 138] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6285505Z     ~ procurement schemas > unknown source states allow no transition [line 153] (covered 8)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6286358Z     ✓ procurement schemas > accept any version from 1 upward [line 158] (killed 3)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6287272Z     ✓ procurement schemas > trims notes and keeps line items intact [line 170] (killed 5)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6288247Z     ✓ procurement schemas > a receipt needs at least one well-formed line [line 186] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6288860Z   value-objects.test.js
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6289524Z     ✓ Money > rejects negative, fractional, unsafe, and non-ISO inputs [line 10] (killed 18)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6290413Z     ✓ Money > defaults to INR and upper-cases the currency [line 17] (killed 4)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6291059Z     ✓ Money > is immutable [line 22] (killed 6)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6291856Z     ✓ Money > multiplies by a quantity exactly [line 29] (killed 10)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6292606Z     ✓ Money > adds and subtracts within one currency only [line 34] (killed 14)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6293514Z     ✓ Money > averagePer rounds half up and returns zero for an empty quantity [line 45] (killed 9)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6294481Z     ✓ Money > proportional floors the share and caps at the whole [line 52] (killed 8)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6295349Z     ~ Money > proportional shares of a split never exceed the whole (property) [line 66] (covered 52)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6296224Z     ✓ Quantity > rejects negative and fractional counts [line 86] (killed 6)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6296935Z     ✓ Quantity > adds, subtracts, and compares [line 91] (killed 17)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6297567Z     ~ Quantity > uses the catalogued error codes [line 101] (covered 21)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6298389Z     ✓ DateRange > accepts an inclusive range and counts UTC days [line 110] (killed 23)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6299213Z     ✓ DateRange > accepts a single-instant range [line 120] (killed 1)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6300098Z     ✓ DateRange > trailingDays ends at now and starts exactly N UTC days earlier [line 124] (killed 13)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6301027Z     ✓ DateRange > rejects invalid or inverted bounds [line 136] (killed 14)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6302264Z     ✘ branded ids > OrgId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6303494Z     ✘ branded ids > UserId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6304753Z     ✘ branded ids > WarehouseId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6306008Z     ✘ branded ids > ShipmentId accepts an ObjectId hex string and rejects empty or malformed values [line 154] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6307171Z     ✘ branded ids > SkuId accepts SKU codes and rejects colons and over-long values [line 162] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6308135Z     ✘ branded ids > names the thrown error with the catalogued code [line 168] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6309054Z     ✘ branded ids > stringifies non-string inputs before validation [line 172] (covered 0)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6309533Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6309733Z [Survived] EqualityOperator
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6310313Z src/utils/money.js:38:7
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6310698Z -     if (quantity <= 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6311136Z +     if (quantity < 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6311467Z Tests ran:
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6312390Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6313868Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > bounds weighted-average cost between floor and ceil and recovers uniform batches
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6314935Z     money utils > reports which argument is invalid
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6315354Z   and 2 more tests!
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6315518Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6315526Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6315685Z [Survived] EqualityOperator
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6316038Z src/utils/money.js:52:7
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6316661Z -     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6317210Z +     if (qtyToIssue < 0 || currentQty <= 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6317614Z Tests ran:
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6318353Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6319791Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6320818Z     money utils > reports which argument is invalid
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6321223Z   and 1 more test!
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6321392Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6321400Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6321741Z [Survived] ConditionalExpression
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6322124Z src/utils/money.js:52:26
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6322565Z -     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6323074Z +     if (qtyToIssue <= 0 || false) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6323456Z Tests ran:
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6324172Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6325591Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6326607Z     money utils > reports which argument is invalid
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6327009Z   and 1 more test!
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6327177Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6327184Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6327331Z [Survived] EqualityOperator
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6327689Z src/utils/money.js:52:26
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6328124Z -     if (qtyToIssue <= 0 || currentQty <= 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6328659Z +     if (qtyToIssue <= 0 || currentQty < 0) return 0;
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6329059Z Tests ran:
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6329764Z     Domain unit tests for mutation strength > validates money edge cases (0 boundary, negative, unsafe floats, custom labels)
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6331176Z     Property-based invariants (fast-check) > Money arithmetic & integer paise conservation > strictly conserves total paise across any partial then full stock issue
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6332303Z     money utils > reports which argument is invalid
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6332704Z   and 1 more test!
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6332875Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6332881Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6333020Z [Survived] StringLiteral
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6333376Z src/utils/pagination.js:24:40
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6334053Z -         .refine((v) => !v.includes('^@'), 'Search must not contain NUL bytes')
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6334687Z +         .refine((v) => !v.includes('^@'), "")
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6335134Z Ran all tests for this mutant.
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6335345Z 
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6335549Z Ran 2.05 tests per mutant on average.
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6342489Z -------------------------|------------------|----------|-----------|------------|----------|----------|
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6343292Z                          | % Mutation score |          |           |            |          |          |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6344092Z File                     |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6345137Z -------------------------|--------|---------|----------|-----------|------------|----------|----------|
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6345907Z All files                |  98.98 |   98.98 |      484 |         0 |          5 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6346551Z  domain                  | 100.00 |  100.00 |      145 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6347239Z   dateRange.js           | 100.00 |  100.00 |       51 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6347884Z   money.js               | 100.00 |  100.00 |       64 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6348543Z   quantity.js            | 100.00 |  100.00 |       30 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6349386Z  integrations            | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6350126Z   mlFeatureMath.js       | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6350799Z  modules                 | 100.00 |  100.00 |      178 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6351480Z   inventory              | 100.00 |  100.00 |       57 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6352351Z    movementMath.js       | 100.00 |  100.00 |       57 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6353044Z   procurement            | 100.00 |  100.00 |       56 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6353697Z    schema.js             | 100.00 |  100.00 |       56 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6354355Z   shipments              | 100.00 |  100.00 |       65 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6355078Z    carrierTransitions.js | 100.00 |  100.00 |       65 |         0 |          0 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6355761Z  utils                   |  95.19 |   95.19 |       99 |         0 |          5 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6356395Z   money.js               |  87.50 |   87.50 |       28 |         0 |          4 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6357075Z   pagination.js          |  98.61 |   98.61 |       71 |         0 |          1 |        0 |        0 |
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6357928Z -------------------------|--------|---------|----------|-----------|------------|----------|----------|
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6367374Z ^[[32m09:02:15 (2243) INFO MutationTestReportHelper^[[39m Final mutation score of 98.98 is greater than or equal to break threshold 95
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6378082Z ^[[32m09:02:15 (2243) INFO JsonReporter^[[39m Your report can be found at: file:///home/runner/work/SupplyChainX/SupplyChainX/backend/reports/mutation/mutation.json
+backend-mutation	Run npm --prefix backend run test:mutation	2026-12-21T09:02:15.6380277Z ^[[32m09:02:15 (2243) INFO MutationTestExecutor^[[39m Done in 1 minute and 17 seconds.
+backend-mutation	Post Run actions/setup-node@v4	﻿2026-12-21T09:02:15.7342591Z Post job cleanup.
+backend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:02:15.8328924Z (node:2900) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:02:15.8329635Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:02:15.8332012Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-mutation	Post Run actions/checkout@v4	﻿2026-12-21T09:02:15.8459686Z Post job cleanup.
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9120711Z [command]/usr/bin/git version
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9167981Z git version 2.56.1
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9190935Z Temporarily overriding HOME='/home/runner/work/_temp/293cf82d-43b3-4f95-ae1c-4f3eb261cee3' before making global git config changes
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9192150Z Adding repository directory to the temporary git global config as a safe directory
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9195978Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9234199Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9265375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9529448Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9552595Z http.https://github.com/.extraheader
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9562204Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9594980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9871200Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-mutation	Post Run actions/checkout@v4	2026-12-21T09:02:15.9913582Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-mutation	Complete job	﻿2026-12-21T09:02:16.0307450Z Cleaning up orphan processes
+backend-mutation	Complete job	2026-12-21T09:02:16.0603288Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,709 @@
+frontend-mutation	Set up job	﻿2026-12-21T09:00:45.5206465Z Current runner version: '2.338.2'
+frontend-mutation	Set up job	2026-12-21T09:00:45.5231256Z ##[group]Runner Image Provisioner
+frontend-mutation	Set up job	2026-12-21T09:00:45.5232382Z Hosted Compute Agent
+frontend-mutation	Set up job	2026-12-21T09:00:45.5232989Z Version: 20261207.648
+frontend-mutation	Set up job	2026-12-21T09:00:45.5233599Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+frontend-mutation	Set up job	2026-12-21T09:00:45.5234397Z Build Date: 2026-12-07T12:11:09Z
+frontend-mutation	Set up job	2026-12-21T09:00:45.5235167Z Worker ID: {0657d251-0b72-45fe-a7d9-dc8cb1692348}
+frontend-mutation	Set up job	2026-12-21T09:00:45.5235854Z Region: westus2
+frontend-mutation	Set up job	2026-12-21T09:00:45.5236429Z Cloud: Azure
+frontend-mutation	Set up job	2026-12-21T09:00:45.5236967Z ##[endgroup]
+frontend-mutation	Set up job	2026-12-21T09:00:45.5238333Z ##[group]Operating System
+frontend-mutation	Set up job	2026-12-21T09:00:45.5238932Z Ubuntu
+frontend-mutation	Set up job	2026-12-21T09:00:45.5239432Z 26.04.1
+frontend-mutation	Set up job	2026-12-21T09:00:45.5239905Z LTS
+frontend-mutation	Set up job	2026-12-21T09:00:45.5240426Z ##[endgroup]
+frontend-mutation	Set up job	2026-12-21T09:00:45.5240962Z ##[group]Runner Image
+frontend-mutation	Set up job	2026-12-21T09:00:45.5241545Z Image: ubuntu-26.04
+frontend-mutation	Set up job	2026-12-21T09:00:45.5242222Z Version: 20261214.36.1
+frontend-mutation	Set up job	2026-12-21T09:00:45.5243257Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+frontend-mutation	Set up job	2026-12-21T09:00:45.5244886Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+frontend-mutation	Set up job	2026-12-21T09:00:45.5245808Z ##[endgroup]
+frontend-mutation	Set up job	2026-12-21T09:00:45.5246967Z ##[group]GITHUB_TOKEN Permissions
+frontend-mutation	Set up job	2026-12-21T09:00:45.5249319Z Contents: read
+frontend-mutation	Set up job	2026-12-21T09:00:45.5249914Z Metadata: read
+frontend-mutation	Set up job	2026-12-21T09:00:45.5250421Z Packages: read
+frontend-mutation	Set up job	2026-12-21T09:00:45.5250985Z ##[endgroup]
+frontend-mutation	Set up job	2026-12-21T09:00:45.5253274Z Secret source: Actions
+frontend-mutation	Set up job	2026-12-21T09:00:45.5254583Z Cache mode: write
+frontend-mutation	Set up job	2026-12-21T09:00:45.5255261Z Prepare workflow directory
+frontend-mutation	Set up job	2026-12-21T09:00:45.5561090Z Prepare all required actions
+frontend-mutation	Set up job	2026-12-21T09:00:45.5608693Z Getting action download info
+frontend-mutation	Set up job	2026-12-21T09:00:45.9867510Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+frontend-mutation	Set up job	2026-12-21T09:00:46.0925090Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+frontend-mutation	Set up job	2026-12-21T09:00:46.2824567Z Complete job name: frontend-mutation
+frontend-mutation	Run actions/checkout@v4	﻿2026-12-21T09:00:46.3619434Z ##[group]Run actions/checkout@v4
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3620506Z with:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3621228Z   repository: Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3626057Z   token: ***
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3626654Z   ssh-strict: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3627234Z   ssh-user: git
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3627806Z   persist-credentials: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3628449Z   clean: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3629082Z   sparse-checkout-cone-mode: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3629729Z   fetch-depth: 1
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3630301Z   fetch-tags: false
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3630868Z   show-progress: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3631468Z   lfs: false
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3632204Z   submodules: false
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3632814Z   set-safe-directory: true
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3633482Z   allow-unsafe-pr-checkout: false
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.3634350Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4660680Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4664569Z ##[group]Getting Git version info
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4666173Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4668442Z [command]/usr/bin/git version
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4671183Z git version 2.56.1
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4696669Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4705684Z Temporarily overriding HOME='/home/runner/work/_temp/700349af-a6cb-4324-bfdb-2f020d5ba63a' before making global git config changes
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4714360Z Adding repository directory to the temporary git global config as a safe directory
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4765985Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4772730Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4778808Z ##[group]Initializing the repository
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4783441Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4883693Z hint: Using 'master' as the name for the initial branch. This default branch name
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4886131Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4888087Z hint: to use in all of your new repositories, which will suppress this warning,
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4889489Z hint: call:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4890602Z hint:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4891688Z hint: 	git config --global init.defaultBranch <name>
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4893157Z hint:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4894570Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4896437Z hint: 'development'. The just-created branch can be renamed via this command:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4900230Z hint:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4901322Z hint: 	git branch -m <name>
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4902832Z hint:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4904211Z hint: Disable this message with "git config set advice.defaultBranchName false"
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4906308Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4910331Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4977117Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4978894Z ##[group]Disabling automatic garbage collection
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.4980674Z [command]/usr/bin/git config --local gc.auto 0
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5035461Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5036924Z ##[group]Setting up auth
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5043121Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5087617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5534937Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5548336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5781700Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.5814396Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.6042127Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.6082695Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.6083904Z ##[group]Fetching the repository
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:46.6095004Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1418511Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1422789Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1427434Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1429370Z ##[group]Determining the checkout info
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1431613Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1434062Z [command]/usr/bin/git sparse-checkout disable
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1487704Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1519492Z ##[group]Checking out the ref
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.1522961Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.2056204Z Switched to a new branch 'main'
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.2059011Z branch 'main' set up to track 'origin/main'.
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.2068927Z ##[endgroup]
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.2111364Z [command]/usr/bin/git log -1 --format=%H
+frontend-mutation	Run actions/checkout@v4	2026-12-21T09:00:47.2134281Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+frontend-mutation	Run actions/setup-node@v4	﻿2026-12-21T09:00:47.2520872Z ##[group]Run actions/setup-node@v4
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2522358Z with:
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2523579Z   node-version: 22
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2524649Z   cache: npm
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2525758Z   always-auth: false
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2526881Z   check-latest: false
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2537812Z   token: ***
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.2538877Z ##[endgroup]
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.4030342Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.4033913Z (node:2809) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.4037183Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.4039741Z ##[group]Environment details
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8126076Z node: v22.24.0
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8128617Z npm: 10.9.9
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8130031Z yarn: 1.22.22
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8133084Z ##[endgroup]
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.8147539Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:47.9159851Z /home/runner/.npm
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:48.1739325Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:48.1842842Z (node:2809) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.4876355Z Received 29360128 of 59123506 (49.7%), 28.0 MBs/sec
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.8435545Z Received 59123506 of 59123506 (100.0%), 41.6 MBs/sec
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.8437066Z Cache Size: ~56 MB (59123506 B)
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.8522449Z [command]/usr/bin/tar -xf /home/runner/work/_temp/427b2e7b-fdd7-47af-9930-0a6281aa76f3/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.9362769Z Cache restored successfully
+frontend-mutation	Run actions/setup-node@v4	2026-12-21T09:00:49.9393919Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+frontend-mutation	Run npm --prefix frontend ci	﻿2026-12-21T09:00:49.9579043Z ##[group]Run npm --prefix frontend ci
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:49.9579586Z ^[[36;1mnpm --prefix frontend ci^[[0m
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:49.9620206Z shell: /usr/bin/bash -e {0}
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:49.9620782Z ##[endgroup]
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9388195Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9396142Z added 466 packages, and audited 474 packages in 6s
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9396940Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9397240Z 81 packages are looking for funding
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9397708Z   run `npm fund` for details
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9428995Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9429429Z 5 moderate severity vulnerabilities
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9429821Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9430282Z To address issues that do not require attention, run:
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9430886Z   npm audit fix
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9431210Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9431569Z Some issues need review, and may require choosing
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9432347Z a different dependency.
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9432702Z 
+frontend-mutation	Run npm --prefix frontend ci	2026-12-21T09:00:55.9432904Z Run `npm audit` for details.
+frontend-mutation	Run npm --prefix frontend run test:mutation	﻿2026-12-21T09:00:55.9837531Z ##[group]Run npm --prefix frontend run test:mutation
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:55.9838089Z ^[[36;1mnpm --prefix frontend run test:mutation^[[0m
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:55.9864092Z shell: /usr/bin/bash -e {0}
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:55.9864533Z ##[endgroup]
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:56.0772398Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:56.0773542Z > supplychainx-frontend@1.0.0 test:mutation
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:56.0774678Z > stryker run stryker.config.mjs
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:56.0775075Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:56.9676633Z ^[[32m09:00:56 (2883) INFO ProjectReader^[[39m Found 11 of 104 file(s) to be mutated.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:57.1654475Z ^[[32m09:00:57 (2883) INFO Instrumenter^[[39m Instrumented 11 source file(s) with 807 mutant(s)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:57.3270061Z ^[[32m09:00:57 (2883) INFO ConcurrencyTokenProvider^[[39m Creating 4 test runner process(es).
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:57.7027354Z ^[[32m09:00:57 (2883) INFO BroadcastReporter^[[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:00:58.1487242Z ^[[32m09:00:58 (2883) INFO DryRunExecutor^[[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:08.0075110Z ^[[32m09:01:08 (2883) INFO DryRunExecutor^[[39m Initial test run succeeded. Ran 145 tests in 9 seconds (net 4541.083508999999 ms, overhead 5284.916491000001 ms).
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:18.0247988Z Mutation testing 0% (elapsed: <1m, remaining: ~3h 30m) 26/807 tested (1 survived, 0 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:28.0254142Z Mutation testing 2% (elapsed: <1m, remaining: ~16m) 48/807 tested (1 survived, 0 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:38.0324122Z Mutation testing 5% (elapsed: <1m, remaining: ~9m) 71/807 tested (2 survived, 0 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:48.0294316Z Mutation testing 17% (elapsed: <1m, remaining: ~3m) 92/807 tested (4 survived, 0 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:01:58.0306414Z Mutation testing 23% (elapsed: <1m, remaining: ~2m) 109/807 tested (4 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:08.0310286Z Mutation testing 32% (elapsed: ~1m, remaining: ~2m) 124/807 tested (4 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:18.0334336Z Mutation testing 35% (elapsed: ~1m, remaining: ~2m) 143/807 tested (7 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:28.0344534Z Mutation testing 41% (elapsed: ~1m, remaining: ~1m) 164/807 tested (9 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:38.0364061Z Mutation testing 48% (elapsed: ~1m, remaining: ~1m) 174/807 tested (9 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:48.0354244Z Mutation testing 57% (elapsed: ~1m, remaining: ~1m) 195/807 tested (11 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:02:58.0375178Z Mutation testing 64% (elapsed: ~1m, remaining: ~1m) 214/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:08.0354237Z Mutation testing 65% (elapsed: ~2m, remaining: ~1m) 228/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:18.0355213Z Mutation testing 66% (elapsed: ~2m, remaining: ~1m) 241/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:28.0355871Z Mutation testing 67% (elapsed: ~2m, remaining: ~1m) 254/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:38.0366805Z Mutation testing 67% (elapsed: ~2m, remaining: ~1m) 264/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:48.0384095Z Mutation testing 68% (elapsed: ~2m, remaining: ~1m) 277/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:03:58.0375500Z Mutation testing 69% (elapsed: ~2m, remaining: ~1m) 292/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:08.0387029Z Mutation testing 69% (elapsed: ~3m, remaining: ~1m) 302/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:18.0404279Z Mutation testing 69% (elapsed: ~3m, remaining: ~1m) 311/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:28.0412668Z Mutation testing 70% (elapsed: ~3m, remaining: ~1m) 323/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:38.0436806Z Mutation testing 70% (elapsed: ~3m, remaining: ~1m) 332/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:48.0435666Z Mutation testing 70% (elapsed: ~3m, remaining: ~1m) 345/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:04:58.0449136Z Mutation testing 71% (elapsed: ~3m, remaining: ~1m) 359/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:08.0453056Z Mutation testing 71% (elapsed: ~4m, remaining: ~1m) 368/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:18.0455351Z Mutation testing 71% (elapsed: ~4m, remaining: ~1m) 376/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:28.0451005Z Mutation testing 71% (elapsed: ~4m, remaining: ~1m) 393/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:38.0448332Z Mutation testing 72% (elapsed: ~4m, remaining: ~1m) 400/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:48.0453899Z Mutation testing 72% (elapsed: ~4m, remaining: ~1m) 408/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:05:58.0456097Z Mutation testing 72% (elapsed: ~4m, remaining: ~1m) 421/807 tested (12 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:08.0462455Z Mutation testing 73% (elapsed: ~5m, remaining: ~1m) 436/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:18.0476045Z Mutation testing 73% (elapsed: ~5m, remaining: ~1m) 443/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:28.0492932Z Mutation testing 73% (elapsed: ~5m, remaining: ~1m) 451/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:38.0514018Z Mutation testing 74% (elapsed: ~5m, remaining: ~1m) 470/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:48.0499160Z Mutation testing 74% (elapsed: ~5m, remaining: ~1m) 487/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:06:58.0505952Z Mutation testing 74% (elapsed: ~5m, remaining: ~1m) 498/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:08.0518089Z Mutation testing 75% (elapsed: ~6m, remaining: ~1m) 511/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:18.0533077Z Mutation testing 75% (elapsed: ~6m, remaining: ~2m) 520/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:28.0535856Z Mutation testing 75% (elapsed: ~6m, remaining: ~2m) 527/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:38.0543280Z Mutation testing 76% (elapsed: ~6m, remaining: ~2m) 542/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:48.0546477Z Mutation testing 76% (elapsed: ~6m, remaining: ~2m) 558/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:07:58.0584407Z Mutation testing 77% (elapsed: ~6m, remaining: ~2m) 574/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:08.0555845Z Mutation testing 77% (elapsed: ~7m, remaining: ~2m) 583/807 tested (14 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:18.0564230Z Mutation testing 78% (elapsed: ~7m, remaining: ~1m) 598/807 tested (17 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:28.0571702Z Mutation testing 78% (elapsed: ~7m, remaining: ~1m) 610/807 tested (17 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:38.0583020Z Mutation testing 79% (elapsed: ~7m, remaining: ~1m) 628/807 tested (21 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:48.0588874Z Mutation testing 80% (elapsed: ~7m, remaining: ~1m) 639/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:08:58.0597210Z Mutation testing 81% (elapsed: ~7m, remaining: ~1m) 655/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:08.0604583Z Mutation testing 82% (elapsed: ~8m, remaining: ~1m) 665/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:18.0611335Z Mutation testing 83% (elapsed: ~8m, remaining: ~1m) 681/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:28.0610780Z Mutation testing 84% (elapsed: ~8m, remaining: ~1m) 692/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:38.0618261Z Mutation testing 85% (elapsed: ~8m, remaining: ~1m) 700/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:48.0625724Z Mutation testing 86% (elapsed: ~8m, remaining: ~1m) 709/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:09:58.0629639Z Mutation testing 86% (elapsed: ~8m, remaining: ~1m) 719/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:08.0675456Z Mutation testing 87% (elapsed: ~9m, remaining: ~1m) 727/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:18.0656677Z Mutation testing 88% (elapsed: ~9m, remaining: ~1m) 742/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:28.0662306Z Mutation testing 89% (elapsed: ~9m, remaining: ~1m) 755/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:38.0665967Z Mutation testing 89% (elapsed: ~9m, remaining: ~1m) 760/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:48.0700719Z Mutation testing 89% (elapsed: ~9m, remaining: ~1m) 772/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:10:58.0677908Z Mutation testing 90% (elapsed: ~9m, remaining: ~1m) 777/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:08.0694772Z Mutation testing 90% (elapsed: ~10m, remaining: ~1m) 788/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:18.0708001Z Mutation testing 90% (elapsed: ~10m, remaining: ~1m) 794/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:28.0743969Z Mutation testing 94% (elapsed: ~10m, remaining: <1m) 801/807 tested (23 survived, 2 timed out)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9926603Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9927923Z All tests
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9928689Z   api-edges.test.js
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9932338Z     ✓ refreshAccessToken failure parsing > rejects a 200 whose envelope is not a success, and clears the token [line 42] (killed 4)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9933694Z     ~ refreshAccessToken failure parsing > uses fallbacks for a non-JSON or error-less failure body [line 53] (covered 38)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9935165Z     ~ refreshAccessToken failure parsing > passes the server error code and message through [line 64] (covered 36)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9936725Z     ~ 401 handling > refreshes once and retries once; a second 401 is returned, not looped [line 76] (covered 110)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9937908Z     ✓ 401 handling > a failed refresh without a callback rethrows the refresh error [line 90] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9938997Z     ✓ 401 handling > fetchMeRequest never triggers a refresh on 401 [line 102] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9940218Z     ✓ 401 handling > loginRequest never triggers a refresh on 401 [line 102] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9941178Z     ✓ 401 handling > logoutRequest never triggers a refresh on 401 [line 102] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9942437Z     ✓ 401 handling > uploads and raw downloads do refresh and retry on 401 [line 113] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9943656Z     ✓ 401 handling > upload and raw honour skipAuthRetry and the caller signal [line 142] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9944953Z     ✓ request shape > raw GET sends the bearer token and no JSON content type [line 166] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9946168Z     ✓ request shape > an unnamed blob is appended as "document" with the default docType [line 182] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9947306Z     ✓ request shape > leaves no timer behind once a request settles [line 193] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9948226Z     ✓ createLinkedSignal > a zero timeout never aborts [line 202] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9949324Z     ~ createLinkedSignal > follows the external signal and stops following after cleanup [line 210] (covered 25)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9950521Z     ~ createLinkedSignal > an already aborted external signal aborts immediately with its reason [line 224] (covered 22)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9951571Z     ✓ parseApiJson > an HTTP error is an error even if the body claims success [line 233] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9952518Z   api.test.js
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9953760Z     ✓ token store > keeps the access token in memory only and treats empty as none [line 33] (killed 5)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9954950Z     ✓ apiRequest > sends JSON with the bearer token and returns the success envelope [line 43] (killed 37)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9955986Z     ✓ apiRequest > omits Content-Type and Authorization when there is no body or token [line 65] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9957081Z     ✓ apiRequest > turns an error envelope into an ApiError with status, code, message and details [line 79] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9958202Z     ✓ apiRequest > falls back to REQUEST_FAILED with the status when the body is not an envelope [line 101] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9959124Z     ~ apiRequest > rejects a 200 whose envelope says success: false [line 111] (covered 77)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9960019Z     ✓ apiRequest > refreshes once on 401 and retries with the new token [line 118] (killed 23)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9961326Z     ✓ apiRequest > calls the auth-failure hook and clears the token when refresh fails [line 145] (killed 13)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9962657Z     ✓ apiRequest > uses UNAUTHORIZED / Session expired when the refresh body is empty [line 166] (killed 4)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9963719Z     ✓ apiRequest > never refreshes for /auth/login [line 175] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9964507Z     ~ apiRequest > never refreshes for /auth/register [line 175] (covered 88)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9965397Z     ✓ apiRequest > does not refresh when skipAuthRetry is set [line 195] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9966252Z     ✓ apiRequest > aborts after the timeout [line 210] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9967063Z     ✓ apiRequest > honours an external abort signal [line 220] (killed 4)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9967988Z     ✓ createLinkedSignal > starts aborted when the external signal already is [line 235] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9969074Z     ✓ createLinkedSignal > follows a later external abort, and stops following after cleanup [line 244] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9970192Z     ✓ createLinkedSignal > times out with an AbortError and clears the timer on cleanup [line 258] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9971468Z     ~ parseApiJson > returns the envelope for an OK success body [line 275] (covered 13)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9972704Z     ~ parseApiJson > uses the server code but the fallback message when only a code is sent [line 282] (covered 28)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9974068Z     ✓ upload and raw download > uploads multipart form data with the doc type and file name [line 294] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9975594Z     ✓ upload and raw download > defaults the doc type to compliance and reports upload failures [line 317] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9990922Z     ✓ upload and raw download > returns the raw response for downloads and throws DOWNLOAD_FAILED otherwise [line 333] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9998679Z     ✓ auth API wrappers > posts credentials without auth retry and unwraps session payloads [line 349] (killed 16)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:33.9999581Z   hookContracts.test.jsx
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0000485Z     ✓ query keys > dashboard caches summary, analytics (per filters) and each filter lookup [line 65] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0001582Z     ✓ query keys > analytics and filter lookups fail fast without retrying [line 87] (killed 4)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0002829Z     ✓ query keys > inventory caches balances, movements and lookups under their own keys [line 99] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0003850Z     ~ query keys > operations hooks key anomalies, DLQ, forecast lookups and team data [line 121] (covered 109)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0004848Z     ~ query keys > procurement and shipments key their lists and lookups [line 151] (covered 118)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0005881Z     ~ mutations without optional callbacks > inventory, master data and operations [line 185] (covered 158)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0007177Z     ✓ mutations without optional callbacks > procurement and shipments [line 203] (killed 5)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0007827Z   hooks.test.jsx
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0008504Z     ~ dashboard hooks > builds the analytics query string from set filters only [line 105] (covered 116)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0009556Z     ✓ dashboard hooks > omits the query string when no filter is set and exports a blob [line 130] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0010731Z     ✓ inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab [line 144] (killed 5)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0012341Z     ✓ inventory hooks > loads movements plus lookups on the movements tab when the user can move stock [line 154] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0013667Z     ~ inventory hooks > records a movement, invalidates inventory and dashboard, and reports errors [line 171] (covered 93)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0014962Z     ~ master data hooks > lists warehouses with page and an encoded search term [line 198] (covered 74)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0015737Z     ~ master data hooks > lists products with page and an encoded search term [line 198] (covered 74)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0016699Z     ~ master data hooks > lists suppliers with page and an encoded search term [line 198] (covered 74)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0017791Z     ~ master data hooks > lists without a search parameter when search is blank [line 205] (covered 74)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0018866Z     ~ master data hooks > loads the supplier dropdown only when enabled [line 212] (covered 74)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0020245Z     ~ master data hooks > warehouses create/delete call the API, invalidate the list and report errors [line 227] (covered 100)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0021656Z     ~ master data hooks > products create/delete call the API, invalidate the list and report errors [line 227] (covered 100)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0028813Z     ~ master data hooks > suppliers create/delete call the API, invalidate the list and report errors [line 227] (covered 103)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0030441Z     ~ master data hooks > uploads supplier documents as compliance and refreshes suppliers [line 247] (covered 75)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0031877Z     ~ operations hooks > lists anomalies and DLQ records with an optional status filter [line 259] (covered 82)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0033547Z     ~ operations hooks > acknowledges an anomaly and refreshes anomalies and notifications [line 271] (covered 78)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0035102Z     ~ operations hooks > replays a DLQ job, passes the id to onSuccess and refreshes dependants [line 279] (covered 93)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0036715Z     ✓ operations hooks > loads forecast lookups and posts a forecast request [line 294] (killed 7)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0038051Z     ✓ operations hooks > loads team data according to permissions and creates invites [line 310] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0039244Z     ~ operations hooks > loads users when permitted [line 331] (covered 78)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0040371Z     ✓ procurement hooks > loads the active tab list plus lookups [line 343] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0041689Z     ~ procurement hooks > runs create, requisition and PO actions with the right callbacks and invalidations [line 363] (covered 116)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0043483Z     ✓ shipment hooks > loads shipments and only loads PO options when asked [line 403] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0044848Z     ~ shipment hooks > creates with an idempotency key, tracks with optional delay hours, and predicts [line 413] (covered 126)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0046271Z     ✓ notification feed > does nothing until authenticated with a token [line 447] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0047431Z     ✓ notification feed > needs both a session and an access token before opening the socket [line 455] (killed 2)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0048356Z     ✓ notification feed > reconnects when the session flag flips and closes the old socket [line 463] (killed 6)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0049866Z     ✓ notification feed > loads notifications, subscribes over the socket with the token and refreshes on events [line 477] (killed 21)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0051146Z   hookWiring.test.jsx
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0052168Z     ✓ query hooks > warehouses list with an encoded search [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0053270Z     ✓ query hooks > warehouses list without search [line 306] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0054166Z     ✓ query hooks > products list [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0055049Z     ✓ query hooks > products list without search [line 306] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0056047Z     ✓ query hooks > suppliers list [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0056937Z     ✓ query hooks > suppliers list without search [line 306] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0057794Z     ✓ query hooks > supplier dropdown [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0058592Z     ~ query hooks > supplier dropdown disabled [line 306] (covered 5)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0059534Z     ✓ query hooks > procurement on the requisitions tab [line 306] (killed 38)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0060681Z     ✓ query hooks > procurement on the purchase-orders tab [line 306] (killed 6)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0061712Z     ✓ query hooks > inventory balances without move rights [line 306] (killed 18)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0063256Z     ✓ query hooks > inventory movements with move rights [line 306] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0064301Z     ✓ query hooks > shipments without PO options [line 306] (killed 10)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0065324Z     ✓ query hooks > shipments with PO options [line 306] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0066256Z     ✓ query hooks > anomalies without a status filter [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0067282Z     ✓ query hooks > anomalies filtered by status [line 306] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0068256Z     ✓ query hooks > dead letters without a status filter [line 306] (killed 8)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0069228Z     ✓ query hooks > dead letters filtered by status [line 306] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0070214Z     ✓ query hooks > forecast lookups [line 306] (killed 15)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0071036Z     ✓ query hooks > team users only [line 306] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0071913Z     ✓ query hooks > team audit only [line 306] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0073120Z     ✓ query hooks > notification feed signed in [line 306] (killed 7)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0074061Z     ~ query hooks > notification feed signed out [line 306] (covered 18)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0074970Z     ✓ query hooks > dashboard [line 306] (killed 41)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0076233Z     ✓ query hooks > each analytics filter key is forwarded only when set [line 318] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0077564Z     ✓ mutation hooks > create warehouse calls the API, invalidates and reports success [line 517] (killed 15)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0079043Z     ✓ mutation hooks > delete warehouse calls the API, invalidates and reports success [line 517] (killed 9)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0080142Z     ✓ mutation hooks > create product calls the API, invalidates and reports success [line 517] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0081017Z     ✓ mutation hooks > delete product calls the API, invalidates and reports success [line 517] (killed 9)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0081889Z     ✓ mutation hooks > create supplier calls the API, invalidates and reports success [line 517] (killed 11)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0083133Z     ✓ mutation hooks > delete supplier calls the API, invalidates and reports success [line 517] (killed 9)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0084097Z     ✓ mutation hooks > upload supplier document calls the API, invalidates and reports success [line 517] (killed 9)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0084969Z     ✓ mutation hooks > record movement calls the API, invalidates and reports success [line 517] (killed 13)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0085840Z     ✓ mutation hooks > create shipment calls the API, invalidates and reports success [line 517] (killed 13)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0086741Z     ✓ mutation hooks > track shipment with a delay calls the API, invalidates and reports success [line 517] (killed 17)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0087600Z     ~ mutation hooks > track shipment without a delay calls the API, invalidates and reports success [line 517] (covered 83)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0088558Z     ✓ mutation hooks > predict delay calls the API, invalidates and reports success [line 517] (killed 13)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0089414Z     ✓ mutation hooks > acknowledge anomaly calls the API, invalidates and reports success [line 517] (killed 15)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0090464Z     ✓ mutation hooks > replay dead letter calls the API, invalidates and reports success [line 517] (killed 16)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0091655Z     ✓ mutation hooks > create invite calls the API, invalidates and reports success [line 517] (killed 10)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0092784Z     ✓ mutation hooks > create requisition calls the API, invalidates and reports success [line 517] (killed 20)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0093721Z     ✓ mutation hooks > requisition action calls the API, invalidates and reports success [line 517] (killed 6)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0094573Z     ✓ mutation hooks > purchase order action calls the API, invalidates and reports success [line 517] (killed 6)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0095480Z     ✓ mutation hooks > create warehouse forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0096495Z     ✓ mutation hooks > create product forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0097329Z     ✓ mutation hooks > create supplier forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0098217Z     ✓ mutation hooks > record movement forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0099023Z     ✓ mutation hooks > create shipment forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0099968Z     ✓ mutation hooks > track shipment with a delay forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0100858Z     ✓ mutation hooks > predict delay forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0101707Z     ✓ mutation hooks > replay dead letter forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0102664Z     ✓ mutation hooks > create invite forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0103516Z     ✓ mutation hooks > create requisition forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0104522Z     ✓ mutation hooks > requisition action forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0105366Z     ✓ mutation hooks > purchase order action forwards the API error and invalidates nothing [line 533] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0106169Z     ~ mutation hooks > predict hands the prediction payload to onPredicted [line 551] (covered 82)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0106996Z     ✓ mutation hooks > notification read and read-all invalidate the feed [line 559] (killed 19)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0107855Z     ✓ mutation hooks > warehouses mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0108804Z     ✓ mutation hooks > products mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0109697Z     ✓ mutation hooks > suppliers mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0110597Z     ✓ mutation hooks > movements mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0111529Z     ✓ mutation hooks > dead letters mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0112567Z     ✓ mutation hooks > invites mutations work without any handlers, on success and on error [line 579] (killed 1)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0113216Z   procurementController.test.jsx
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0114024Z     ✓ useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults [line 66] (killed 16)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0115043Z     ✓ useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier [line 82] (killed 14)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0116058Z     ✓ useProcurementController > pre-fills receive quantities with the remaining amount per item [line 102] (killed 9)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0117024Z     ✓ useProcurementController > closes a PO and clears errors and the receive dialog on success [line 119] (killed 10)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0118030Z     ✓ useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error [line 141] (killed 6)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0119010Z     ✓ useProcurementController > creating a requisition resets the form and closes the dialog [line 167] (killed 3)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0119779Z     ~ useProcurementController > hides every action without permissions [line 178] (covered 140)
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0120163Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0120548Z [Survived] BooleanLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0120933Z src/api/auth.js:45:20
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0121306Z -       skipAuthRetry: true,
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0121770Z +       skipAuthRetry: false,
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0122401Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0123065Z     auth API wrappers > posts credentials without auth retry and unwraps session payloads
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0123456Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0123465Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0123655Z [NoCoverage] ObjectLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0124254Z src/api/client.js:124:22
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0124687Z -           ...(signal ? { signal } : {}),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0125182Z +           ...(signal ? {} : {}),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0125399Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0125592Z [Survived] OptionalChaining
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0125969Z src/api/client.js:53:25
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0126432Z -           if (!res.ok || !body?.success) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0126877Z +           if (!res.ok || !body.success) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0127280Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0127771Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0128575Z     refreshAccessToken failure parsing > rejects a 200 whose envelope is not a success, and clears the token
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0129350Z     401 handling > refreshes once and retries once; a second 401 is returned, not looped
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0129921Z   and 1 more test!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0130125Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0130132Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0130303Z [Survived] MethodExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0130934Z src/api/client.js:90:10
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0131492Z -     return path.startsWith('/auth/login') || path.startsWith('/auth/register');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0132404Z +     return path.endsWith('/auth/login') || path.startsWith('/auth/register');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0132928Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0133458Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0134361Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0135172Z     apiRequest > never refreshes for /auth/login
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0135614Z   and 5 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0135813Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0135821Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0135996Z [Survived] MethodExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0136429Z src/api/client.js:90:44
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0136958Z -     return path.startsWith('/auth/login') || path.startsWith('/auth/register');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0137665Z +     return path.startsWith('/auth/login') || path.endsWith('/auth/register');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0138215Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0138685Z     apiRequest > refreshes once on 401 and retries with the new token
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0139271Z     apiRequest > calls the auth-failure hook and clears the token when refresh fails
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0139854Z     apiRequest > never refreshes for /auth/register
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0140286Z   and 3 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0140485Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0140492Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0140665Z [Survived] ConditionalExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0141089Z src/api/client.js:157:22
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0141595Z -     const serialized = body !== undefined ? JSON.stringify(body) : undefined;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0142359Z +     const serialized = true ? JSON.stringify(body) : undefined;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0142919Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0143412Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0144038Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0144715Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0145312Z   and 116 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0145484Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0145490Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0145704Z [Survived] ConditionalExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0146084Z src/api/client.js:163:11
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0146597Z -         ...(serialized !== undefined ? { body: serialized } : {}),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0147061Z +         ...(true ? { body: serialized } : {}),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0147492Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0147962Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0148585Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0149469Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0150056Z   and 116 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0150282Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0150295Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0150434Z [Survived] ObjectLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0150809Z src/api/client.js:191:35
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0151266Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0151738Z +       { skipAuthRetry, ...(signal ? {} : {}) }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0152273Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0152719Z     401 handling > upload and raw honour skipAuthRetry and the caller signal
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0153050Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0153057Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0153178Z [Survived] ObjectLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0153600Z src/api/client.js:204:35
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0154023Z -       { skipAuthRetry, ...(signal ? { signal } : {}) }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0154522Z +       { skipAuthRetry, ...(signal ? {} : {}) }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0154928Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0155356Z     401 handling > upload and raw honour skipAuthRetry and the caller signal
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0155693Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0155699Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0155838Z [Survived] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0156511Z src/api/client.js:10:41
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0157148Z -   export const API_BASE = import.meta.env['VITE_API_URL'] || 'http://localhost:4000/api/v1';
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0157847Z +   export const API_BASE = import.meta.env[""] || 'http://localhost:4000/api/v1';
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0158421Z Ran all tests for this mutant.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0158614Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0158794Z [Survived] OptionalChaining
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0159159Z src/api/http.js:27:50
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0159721Z -     const onExternalAbort = () => controller.abort(externalSignal?.reason);
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0160341Z +     const onExternalAbort = () => controller.abort(externalSignal.reason);
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0160807Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0161230Z     apiRequest > honours an external abort signal
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0161822Z     createLinkedSignal > follows a later external abort, and stops following after cleanup
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0162717Z     createLinkedSignal > follows the external signal and stops following after cleanup
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0163242Z   and 2 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0163437Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0163496Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0163636Z [Survived] ObjectLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0164011Z src/api/http.js:31:64
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0164580Z -       externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0165203Z +       externalSignal?.addEventListener('abort', onExternalAbort, {});
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0165668Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0166144Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0166757Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0167524Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0168044Z   and 53 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0168233Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0168240Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0168406Z [Survived] BooleanLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0168891Z src/api/http.js:31:72
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0169596Z -       externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0170300Z +       externalSignal?.addEventListener('abort', onExternalAbort, { once: false });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0170848Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0171452Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0172411Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0173131Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0173646Z   and 53 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0173855Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0173861Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0174109Z [Survived] ArrowFunction
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0174536Z src/api/http.js:57:27
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0174921Z -     return res.json().catch(() => null);
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0175366Z +     return res.json().catch(() => undefined);
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0175789Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0176205Z     dashboard hooks > builds the analytics query string from set filters only
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0176862Z     dashboard hooks > omits the query string when no filter is set and exports a blob
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0177561Z     inventory hooks > loads balances (with the low-stock flag) but not movements on the balances tab
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0178094Z   and 126 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0178297Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0178302Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0178482Z [NoCoverage] BlockStatement
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0178913Z src/hooks/useNotificationFeed.js:14:32
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0179349Z -     if (apiBase.startsWith('/')) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0179792Z -       return window.location.origin;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0180183Z -     }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0180537Z +     if (apiBase.startsWith('/')) {}
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0180766Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0181003Z [NoCoverage] BlockStatement
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0181401Z src/hooks/useNotificationFeed.js:19:11
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0181823Z -     } catch {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0182396Z -       return 'http://localhost:4000';
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0182834Z -     }
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0183150Z +     } catch {}
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0183348Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0183494Z [NoCoverage] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0183929Z src/hooks/useNotificationFeed.js:20:12
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0184418Z -       return 'http://localhost:4000';
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0184973Z +       return "";
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0185177Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0185439Z [Survived] ConditionalExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0186123Z src/hooks/useNotificationFeed.js:14:7
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0186547Z -     if (apiBase.startsWith('/')) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0186961Z +     if (false) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0187276Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0187793Z     notification feed > reconnects when the session flag flips and closes the old socket
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0188562Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0188946Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0189009Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0189169Z [Survived] MethodExpression
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0189991Z src/hooks/useNotificationFeed.js:14:7
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0190457Z -     if (apiBase.startsWith('/')) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0190878Z +     if (apiBase.endsWith('/')) {
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0191236Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0191758Z     notification feed > reconnects when the session flag flips and closes the old socket
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0192771Z     notification feed > loads notifications, subscribes over the socket with the token and refreshes on events
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0193190Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0193197Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0193412Z [NoCoverage] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0193828Z src/hooks/useProcurementController.js:50:89
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0194443Z -       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0195316Z +       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? "Stryker was here!"),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0195701Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0195880Z [Survived] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0196300Z src/hooks/useProcurementController.js:47:47
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0196893Z -       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0197636Z +       canApproveReq: hasPermission(permissions, "", 'approve'),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0198177Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0198925Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0200087Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0201241Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0202448Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0202754Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0202762Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0202973Z [Survived] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0203641Z src/hooks/useProcurementController.js:47:63
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0204507Z -       canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0205383Z +       canApproveReq: hasPermission(permissions, 'requisitions', ""),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0206164Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0207002Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0208288Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0209748Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0210525Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0211091Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0211102Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0211326Z [Survived] OptionalChaining
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0212192Z src/hooks/useProcurementController.js:50:68
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0213182Z -       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0214524Z +       onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]._id ?? ''),
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0215281Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0216106Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0216761Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0216772Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0216993Z [Survived] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0217598Z src/hooks/useProcurementController.js:72:52
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0218284Z -     const [poSupplierId, setPoSupplierId] = useState('');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0222935Z +     const [poSupplierId, setPoSupplierId] = useState("Stryker was here!");
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0230248Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0231492Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0233132Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0234290Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0235223Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0235519Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0235530Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0235798Z [Survived] ObjectLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0236458Z src/hooks/useProcurementController.js:104:41
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0237171Z -     const queries = useProcurementQueries({ tab, page });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0237911Z +     const queries = useProcurementQueries({});
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0238530Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0239387Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0240472Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0241346Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0242857Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0243211Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0243224Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0243519Z [Survived] BooleanLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0244176Z src/hooks/useProcurementController.js:107:63
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0245137Z -         form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0246185Z +         form.reset({ quantity: 10, unitCostPaise: 1000, submit: false });
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0246894Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0247736Z     useProcurementController > creating a requisition resets the form and closes the dialog
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0248334Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0248347Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0248587Z [Survived] StringLiteral
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0249268Z src/hooks/useProcurementController.js:111:28
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0250216Z -         state.setActionError('');
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0250868Z +         state.setActionError("Stryker was here!");
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0251367Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0252402Z     useProcurementController > runs a requisition action and closes the PO dialog on success, or shows the error
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0252986Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0253039Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0253281Z [Survived] ArrayDeclaration
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0253825Z src/hooks/useProcurementController.js:120:58
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0254546Z -     const suppliers = queries.suppliersQuery.data?.data ?? [];
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0255366Z +     const suppliers = queries.suppliersQuery.data?.data ?? ["Stryker was here"];
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0256034Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0256856Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0258035Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0259293Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0260021Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0260276Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0260287Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0260732Z [Survived] OptionalChaining
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0261344Z src/hooks/useProcurementController.js:122:13
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0261884Z -       userId: user?.id,
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0262500Z +       userId: user.id,
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0262939Z Tests ran:
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0263697Z     useProcurementController > starts on requisitions, page 1, with a PO date five days out and form defaults
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0264724Z     useProcurementController > opens convert-to-PO with the requisition supplier, else the first supplier
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0265754Z     useProcurementController > pre-fills receive quantities with the remaining amount per item
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0266461Z   and 4 more tests!
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0266731Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0266751Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0267077Z [Survived] ArrowFunction
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0267698Z src/hooks/useProcurementController.js:20:17
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0268264Z -   const nullReq = () => null;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0269071Z +   const nullReq = () => undefined;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0269883Z Ran all tests for this mutant.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0270092Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0270319Z [Survived] ArrowFunction
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0270748Z src/hooks/useProcurementController.js:22:16
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0271205Z -   const nullPo = () => null;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0271644Z +   const nullPo = () => undefined;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0272238Z Ran all tests for this mutant.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0272491Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0272742Z [Survived] ArrowFunction
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0273161Z src/hooks/useProcurementController.js:24:21
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0273582Z -   const emptyQtyMap = () => ({});
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0274078Z +   const emptyQtyMap = () => undefined;
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0274488Z Ran all tests for this mutant.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0274762Z 
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0274955Z Ran 2.61 tests per mutant on average.
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0275640Z ------------------------------|------------------|----------|-----------|------------|----------|----------|
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0276302Z                               | % Mutation score |          |           |            |          |          |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0277054Z File                          |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0277771Z ------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0278488Z All files                     |  95.97 |   96.58 |      761 |         2 |         27 |        5 |       12 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0279127Z  api                          |  93.07 |   93.53 |      186 |         2 |         13 |        1 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0279735Z   auth.js                     |  95.45 |   95.45 |       21 |         0 |          1 |        0 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0280453Z   client.js                   |  93.18 |   93.89 |      121 |         2 |          8 |        1 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0281110Z   http.js                     |  91.67 |   91.67 |       44 |         0 |          4 |        0 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0281695Z  hooks                        |  96.96 |   97.62 |      575 |         0 |         14 |        4 |       12 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0282482Z   useDashboardQueries.js      | 100.00 |  100.00 |       53 |         0 |          0 |        0 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0283310Z   useInventoryQueries.js      | 100.00 |  100.00 |       53 |         0 |          0 |        0 |        1 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0284273Z   useMasterDataQueries.js     | 100.00 |  100.00 |      110 |         0 |          0 |        0 |        3 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0285324Z   useNotificationFeed.js      |  91.80 |   96.55 |       56 |         0 |          2 |        3 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0286239Z   useOperationsQueries.js     | 100.00 |  100.00 |      100 |         0 |          0 |        0 |        2 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0287313Z   useProcurementController.js |  81.69 |   82.86 |       58 |         0 |         12 |        1 |        0 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0288518Z   useProcurementQueries.js    | 100.00 |  100.00 |       83 |         0 |          0 |        0 |        3 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0289470Z   useShipmentQueries.js       | 100.00 |  100.00 |       62 |         0 |          0 |        0 |        3 |
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0290633Z ------------------------------|--------|---------|----------|-----------|------------|----------|----------|
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0292497Z ^[[32m09:11:34 (2883) INFO MutationTestReportHelper^[[39m Final mutation score of 95.97 is greater than or equal to break threshold 90
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0294500Z ^[[32m09:11:34 (2883) INFO JsonReporter^[[39m Your report can be found at: file:///home/runner/work/SupplyChainX/SupplyChainX/frontend/reports/mutation/mutation.json
+frontend-mutation	Run npm --prefix frontend run test:mutation	2026-12-21T09:11:34.0295885Z ^[[32m09:11:34 (2883) INFO MutationTestExecutor^[[39m Done in 10 minutes and 37 seconds.
+frontend-mutation	Post Run actions/setup-node@v4	﻿2026-12-21T09:11:34.1616976Z Post job cleanup.
+frontend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:11:34.2846449Z (node:5090) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:11:34.2847268Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend-mutation	Post Run actions/setup-node@v4	2026-12-21T09:11:34.2849638Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+frontend-mutation	Post Run actions/checkout@v4	﻿2026-12-21T09:11:34.2995146Z Post job cleanup.
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3840781Z [command]/usr/bin/git version
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3887277Z git version 2.56.1
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3928321Z Temporarily overriding HOME='/home/runner/work/_temp/51f3bae4-4007-43d5-a516-a8c13bf3d16f' before making global git config changes
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3929414Z Adding repository directory to the temporary git global config as a safe directory
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3934546Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.3980435Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4015279Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4295289Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4328227Z http.https://github.com/.extraheader
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4335266Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4371514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4635245Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend-mutation	Post Run actions/checkout@v4	2026-12-21T09:11:34.4669153Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend-mutation	Complete job	﻿2026-12-21T09:11:34.5061763Z Cleaning up orphan processes
+frontend-mutation	Complete job	2026-12-21T09:11:34.5428046Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

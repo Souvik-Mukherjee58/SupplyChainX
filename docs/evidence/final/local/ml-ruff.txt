@@ -1,0 +1,3 @@
+$ ruff check app scripts
+All checks passed!
+EXIT=0

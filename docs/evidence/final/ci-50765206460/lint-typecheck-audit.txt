@@ -1,0 +1,562 @@
+lint-typecheck-audit	Set up job	﻿2026-12-21T08:59:37.9823842Z Current runner version: '2.338.2'
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9849053Z ##[group]Runner Image Provisioner
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9849901Z Hosted Compute Agent
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9850583Z Version: 20261207.648
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9851268Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9851981Z Build Date: 2026-12-07T12:11:09Z
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9852723Z Worker ID: {020e8951-b66d-4c9e-9079-b4546a1dabac}
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9853465Z Region: centralus
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9854045Z Cloud: Azure
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9854657Z ##[endgroup]
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9856343Z ##[group]Operating System
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9857147Z Ubuntu
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9857664Z 26.04.1
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9858617Z LTS
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9859219Z ##[endgroup]
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9859774Z ##[group]Runner Image
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9860418Z Image: ubuntu-26.04
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9860980Z Version: 20261214.36.1
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9862094Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9863802Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9864805Z ##[endgroup]
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9866333Z ##[group]GITHUB_TOKEN Permissions
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9868616Z Contents: read
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9869291Z Metadata: read
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9869917Z Packages: read
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9870523Z ##[endgroup]
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9872566Z Secret source: Actions
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9873640Z Cache mode: write
+lint-typecheck-audit	Set up job	2026-12-21T08:59:37.9874755Z Prepare workflow directory
+lint-typecheck-audit	Set up job	2026-12-21T08:59:38.0217487Z Prepare all required actions
+lint-typecheck-audit	Set up job	2026-12-21T08:59:38.0270439Z Getting action download info
+lint-typecheck-audit	Set up job	2026-12-21T08:59:38.3040506Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+lint-typecheck-audit	Set up job	2026-12-21T08:59:38.4231378Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+lint-typecheck-audit	Set up job	2026-12-21T08:59:38.5977853Z Complete job name: lint-typecheck-audit
+lint-typecheck-audit	Run actions/checkout@v4	﻿2026-12-21T08:59:38.6900199Z ##[group]Run actions/checkout@v4
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6901104Z with:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6901606Z   repository: Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6905271Z   token: ***
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6905709Z   ssh-strict: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6906322Z   ssh-user: git
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6906772Z   persist-credentials: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6907277Z   clean: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6907720Z   sparse-checkout-cone-mode: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6908235Z   fetch-depth: 1
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6908664Z   fetch-tags: false
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6909113Z   show-progress: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6909562Z   lfs: false
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6909973Z   submodules: false
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6910422Z   set-safe-directory: true
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6910939Z   allow-unsafe-pr-checkout: false
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.6911695Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.7997459Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8000153Z ##[group]Getting Git version info
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8001858Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8003100Z [command]/usr/bin/git version
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8031551Z git version 2.56.1
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8053104Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8069732Z Temporarily overriding HOME='/home/runner/work/_temp/e9499d6d-b00c-4ba2-a148-a521e292691c' before making global git config changes
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8072053Z Adding repository directory to the temporary git global config as a safe directory
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8074789Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8143085Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8147367Z ##[group]Initializing the repository
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8153042Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8299550Z hint: Using 'master' as the name for the initial branch. This default branch name
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8302927Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8305634Z hint: to use in all of your new repositories, which will suppress this warning,
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8307372Z hint: call:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8308366Z hint:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8309552Z hint: 	git config --global init.defaultBranch <name>
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8310621Z hint:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8311641Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8313189Z hint: 'development'. The just-created branch can be renamed via this command:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8314426Z hint:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8315108Z hint: 	git branch -m <name>
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8316152Z hint:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8317211Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8319023Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8321170Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8382298Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8383570Z ##[group]Disabling automatic garbage collection
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8386671Z [command]/usr/bin/git config --local gc.auto 0
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8439241Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8440025Z ##[group]Setting up auth
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8448568Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8500914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.8973452Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9012371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9287036Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9323266Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9611947Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9654627Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9656573Z ##[group]Fetching the repository
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:38.9665659Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6ece8aa8ca424189daf4267a387b229aa53ca397:refs/remotes/origin/main
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5345567Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5348251Z  * [new ref]         6ece8aa8ca424189daf4267a387b229aa53ca397 -> origin/main
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5353629Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5356065Z ##[group]Determining the checkout info
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5358637Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5363907Z [command]/usr/bin/git sparse-checkout disable
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5419080Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5451933Z ##[group]Checking out the ref
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.5456594Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.6073049Z Switched to a new branch 'main'
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.6077044Z branch 'main' set up to track 'origin/main'.
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.6089582Z ##[endgroup]
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.6140895Z [command]/usr/bin/git log -1 --format=%H
+lint-typecheck-audit	Run actions/checkout@v4	2026-12-21T08:59:39.6167273Z 6ece8aa8ca424189daf4267a387b229aa53ca397
+lint-typecheck-audit	Run actions/setup-node@v4	﻿2026-12-21T08:59:39.6652860Z ##[group]Run actions/setup-node@v4
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6654168Z with:
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6655061Z   node-version: 22
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6656230Z   cache: npm
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6657184Z   always-auth: false
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6658207Z   check-latest: false
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6668770Z   token: ***
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.6669885Z ##[endgroup]
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.8173946Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.8177632Z (node:2336) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.8181335Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:39.8183876Z ##[group]Environment details
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.2177915Z node: v22.24.0
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.2179654Z npm: 10.9.9
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.2181139Z yarn: 1.22.22
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.2184141Z ##[endgroup]
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.2202612Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.3268819Z /home/runner/.npm
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.4635659Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:40.4748267Z (node:2336) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:41.4196973Z Received 59123506 of 59123506 (100.0%), 71.4 MBs/sec
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:41.4198764Z Cache Size: ~56 MB (59123506 B)
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:41.4268486Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ba1d4e44-c133-4547-b2f3-748c71e33a5a/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:41.5537881Z Cache restored successfully
+lint-typecheck-audit	Run actions/setup-node@v4	2026-12-21T08:59:41.5574229Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+lint-typecheck-audit	Run npm ci	﻿2026-12-21T08:59:41.5804683Z ##[group]Run npm ci
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:41.5805018Z ^[[36;1mnpm ci^[[0m
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:41.5853420Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:41.5853739Z ##[endgroup]
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:46.4336960Z npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6389792Z 
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6391425Z added 438 packages, and audited 439 packages in 6s
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6392623Z 
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6416980Z 159 packages are looking for funding
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6429812Z   run `npm fund` for details
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6430735Z 
+lint-typecheck-audit	Run npm ci	2026-12-21T08:59:47.6456685Z found 0 vulnerabilities
+lint-typecheck-audit	Run npm --prefix backend ci	﻿2026-12-21T08:59:47.7107936Z ##[group]Run npm --prefix backend ci
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:47.7108331Z ^[[36;1mnpm --prefix backend ci^[[0m
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:47.7149774Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:47.7150055Z ##[endgroup]
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:50.3436250Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:51.2841328Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9802263Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9803583Z added 540 packages, and audited 542 packages in 9s
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9804229Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9804623Z 86 packages are looking for funding
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9805293Z   run `npm fund` for details
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9846293Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9846811Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9847125Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9847770Z To address issues that do not require attention, run:
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9848410Z   npm audit fix
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9848784Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9849449Z Some issues need review, and may require choosing
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9850094Z a different dependency.
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9850361Z 
+lint-typecheck-audit	Run npm --prefix backend ci	2026-12-21T08:59:56.9850579Z Run `npm audit` for details.
+lint-typecheck-audit	Run npm --prefix frontend ci	﻿2026-12-21T08:59:57.0276155Z ##[group]Run npm --prefix frontend ci
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T08:59:57.0276597Z ^[[36;1mnpm --prefix frontend ci^[[0m
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T08:59:57.0318733Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T08:59:57.0319029Z ##[endgroup]
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1481810Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1482701Z added 466 packages, and audited 474 packages in 6s
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1483261Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1483642Z 81 packages are looking for funding
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1487604Z   run `npm fund` for details
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1581686Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1582844Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1583618Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1584305Z To address issues that do not require attention, run:
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1585134Z   npm audit fix
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1585571Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1586328Z Some issues need review, and may require choosing
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1587191Z a different dependency.
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1587660Z 
+lint-typecheck-audit	Run npm --prefix frontend ci	2026-12-21T09:00:03.1588090Z Run `npm audit` for details.
+lint-typecheck-audit	Run npm run lint	﻿2026-12-21T09:00:03.2092248Z ##[group]Run npm run lint
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.2092571Z ^[[36;1mnpm run lint^[[0m
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.2128882Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.2129158Z ##[endgroup]
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.3137063Z 
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.3137878Z > supplychainx-monorepo@1.0.0 lint
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.3138655Z > eslint . --max-warnings=0
+lint-typecheck-audit	Run npm run lint	2026-12-21T09:00:03.3138986Z 
+lint-typecheck-audit	Run npm run format:check	﻿2026-12-21T09:00:12.3278996Z ##[group]Run npm run format:check
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.3279580Z ^[[36;1mnpm run format:check^[[0m
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.3331743Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.3332228Z ##[endgroup]
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.4361284Z 
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.4361860Z > supplychainx-monorepo@1.0.0 format:check
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.4362339Z > prettier --check .
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.4362533Z 
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:12.5268187Z Checking formatting...
+lint-typecheck-audit	Run npm run format:check	2026-12-21T09:00:16.7528769Z All matched files use Prettier code style!
+lint-typecheck-audit	Run npm run typecheck	﻿2026-12-21T09:00:16.7889355Z ##[group]Run npm run typecheck
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.7889720Z ^[[36;1mnpm run typecheck^[[0m
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.7925100Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.7925367Z ##[endgroup]
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.8897566Z 
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.8898460Z > supplychainx-monorepo@1.0.0 typecheck
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.8899071Z > tsc -p tsconfig.check.json --noEmit
+lint-typecheck-audit	Run npm run typecheck	2026-12-21T09:00:16.8899373Z 
+lint-typecheck-audit	Run npm run layer-check	﻿2026-12-21T09:00:27.4850834Z ##[group]Run npm run layer-check
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.4851178Z ^[[36;1mnpm run layer-check^[[0m
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.4887440Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.4887710Z ##[endgroup]
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.5980695Z 
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.5981479Z > supplychainx-monorepo@1.0.0 layer-check
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.5982411Z > depcruise --config .dependency-cruiser.cjs backend/src
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:27.5982914Z 
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:28.7871475Z 
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:28.7873123Z ✔ no dependency violations found (193 modules, 619 dependencies cruised)
+lint-typecheck-audit	Run npm run layer-check	2026-12-21T09:00:28.7873663Z 
+lint-typecheck-audit	Run npm run circular-check	﻿2026-12-21T09:00:28.8160026Z ##[group]Run npm run circular-check
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.8160393Z ^[[36;1mnpm run circular-check^[[0m
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.8195317Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.8195592Z ##[endgroup]
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.9149881Z 
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.9150485Z > supplychainx-monorepo@1.0.0 circular-check
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.9151025Z > madge --circular backend/src frontend/src
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:28.9151316Z 
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:29.3767268Z - Finding files
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:29.7410127Z Processed 183 files (772ms) (1 warning)
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:29.7410510Z 
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:29.7415055Z ✔ No circular dependency found!
+lint-typecheck-audit	Run npm run circular-check	2026-12-21T09:00:29.7415943Z 
+lint-typecheck-audit	Run npm run docs:check	﻿2026-12-21T09:00:29.7625748Z ##[group]Run npm run docs:check
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.7626333Z ^[[36;1mnpm run docs:check^[[0m
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.7664045Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.7664497Z ##[endgroup]
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.8676383Z 
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.8677267Z > supplychainx-monorepo@1.0.0 docs:check
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.8678016Z > node scripts/docs-check.js
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.8678344Z 
+lint-typecheck-audit	Run npm run docs:check	2026-12-21T09:00:29.9129201Z docs:check passed (62 markdown files)
+lint-typecheck-audit	Run npm run shared:check	﻿2026-12-21T09:00:29.9258840Z ##[group]Run npm run shared:check
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:29.9259192Z ^[[36;1mnpm run shared:check^[[0m
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:29.9295323Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:29.9295602Z ##[endgroup]
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:30.0264080Z 
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:30.0265252Z > supplychainx-monorepo@1.0.0 shared:check
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:30.0266381Z > node scripts/find-duplicate-enums.js --check
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:30.0266841Z 
+lint-typecheck-audit	Run npm run shared:check	2026-12-21T09:00:30.0831208Z 0 literal set(s) defined in more than one file
+lint-typecheck-audit	Run npm run purpose:check	﻿2026-12-21T09:00:30.0978130Z ##[group]Run npm run purpose:check
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.0978724Z ^[[36;1mnpm run purpose:check^[[0m
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.1019702Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.1019993Z ##[endgroup]
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.1999080Z 
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.1999618Z > supplychainx-monorepo@1.0.0 purpose:check
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.2000309Z > node scripts/purpose-check.js
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.2000550Z 
+lint-typecheck-audit	Run npm run purpose:check	2026-12-21T09:00:30.2385454Z purpose:check passed
+lint-typecheck-audit	Run npm run knip	﻿2026-12-21T09:00:30.2517427Z ##[group]Run npm run knip
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.2517740Z ^[[36;1mnpm run knip^[[0m
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.2553078Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.2553357Z ##[endgroup]
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.3578262Z 
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.3579051Z > supplychainx-monorepo@1.0.0 knip
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.3579717Z > knip
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:30.3579940Z 
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:31.7723311Z Configuration hints (1)
+lint-typecheck-audit	Run npm run knip	2026-12-21T09:00:31.7733206Z .css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+lint-typecheck-audit	Run npm run dup	﻿2026-12-21T09:00:31.8127393Z ##[group]Run npm run dup
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.8127719Z ^[[36;1mnpm run dup^[[0m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.8162997Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.8163269Z ##[endgroup]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9150502Z 
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9151262Z > supplychainx-monorepo@1.0.0 dup
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9151860Z > jscpd
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9152078Z 
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9517974Z Using config from .jscpd.json
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9905777Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9907014Z  - ^[[1m^[[32mmodules/anomalies/model.js^[[39m^[[22m [97:15 - 110:7] (14 lines, 59 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9907829Z    modules/inventory/model.js [11:12 - 24:7]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9908565Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9909454Z  - ^[[1m^[[32mmodules/auth/service.js^[[39m^[[22m [102:4 - 111:2] (10 lines, 63 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9910273Z    modules/auth/service.js [176:69 - 185:4]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9911140Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9912472Z  - ^[[1m^[[32mmodules/forecast/mlForecastClient.js^[[39m^[[22m [42:14 - 50:16] (9 lines, 60 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9914000Z    workflows/reorderForecast.js [42:16 - 50:16]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9914927Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9916609Z  - ^[[1m^[[32mmodules/inventory/model.js^[[39m^[[22m [9:43 - 24:7] (16 lines, 65 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9917721Z    modules/inventory/model.js [59:27 - 74:7]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9918832Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9933943Z  - ^[[1m^[[32mmodules/inventory/movementHelpers.js^[[39m^[[22m [48:34 - 55:26] (8 lines, 60 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9935191Z    modules/inventory/movementHelpers.js [65:30 - 72:26]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9937848Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9938901Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [32:39 - 37:4] (6 lines, 108 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9939843Z    modules/inventory/schema.js [72:61 - 77:4]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9940614Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9941637Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [33:50 - 39:6] (7 lines, 89 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9942514Z    modules/inventory/schema.js [43:38 - 49:6]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9943263Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9944253Z  - ^[[1m^[[32mmodules/inventory/schema.js^[[39m^[[22m [42:14 - 47:3] (6 lines, 103 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9945172Z    modules/inventory/schema.js [54:27 - 59:5]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9946480Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9947674Z  - ^[[1m^[[32mmodules/procurement/goodsReceipt.model.js^[[39m^[[22m [8:21 - 15:6] (8 lines, 57 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9948734Z    modules/procurement/model.js [15:13 - 22:6]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9949527Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9950536Z  - ^[[1m^[[32mmodules/procurement/model.js^[[39m^[[22m [6:22 - 14:44] (9 lines, 54 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9951786Z    modules/procurement/model.js [106:20 - 114:44]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9952523Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9953555Z  - ^[[1m^[[32mmodules/procurement/model.js^[[39m^[[22m [138:15 - 149:22] (12 lines, 53 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9954494Z    modules/shipments/model.js [33:12 - 44:22]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9955224Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9956468Z  - ^[[1m^[[32mmodules/procurement/poHelpers.js^[[39m^[[22m [23:88 - 29:48] (7 lines, 62 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9957505Z    modules/procurement/requisitionReview.js [30:45 - 37:50]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9958381Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9959491Z  - ^[[1m^[[32mmodules/procurement/requisitionReview.js^[[39m^[[22m [27:10 - 37:50] (11 lines, 76 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9960598Z    modules/procurement/requisitionReview.js [99:9 - 109:50]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9961385Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9962483Z  - ^[[1m^[[32mmodules/procurement/requisitionReview.js^[[39m^[[22m [29:1 - 37:50] (9 lines, 73 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9963569Z    modules/procurement/requisitionService.js [96:83 - 103:52]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9964392Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9965773Z  - ^[[1m^[[32mmodules/products/controller.js^[[39m^[[22m [31:38 - 43:43] (13 lines, 58 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9966962Z    modules/suppliers/controller.js [112:41 - 124:45]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9967790Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9968850Z  - ^[[1m^[[32mmodules/products/controller.js^[[39m^[[22m [58:41 - 65:4] (8 lines, 53 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9969840Z    modules/suppliers/controller.js [56:40 - 63:2]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9970620Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9971644Z  - ^[[1m^[[32mmodules/products/model.js^[[39m^[[22m [12:8 - 28:7] (17 lines, 58 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9972609Z    modules/suppliers/model.js [24:9 - 40:7]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9973132Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9973706Z  - ^[[1m^[[32mmodules/products/repository.js^[[39m^[[22m [28:90 - 39:20] (12 lines, 52 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9974269Z    modules/suppliers/repository.js [38:17 - 50:16]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9974677Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9975199Z  - ^[[1m^[[32mmodules/products/repository.js^[[39m^[[22m [59:19 - 72:11] (14 lines, 58 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9975691Z    modules/warehouses/repository.js [63:21 - 76:11]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9976771Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9977583Z  - ^[[1m^[[32mmodules/products/service.js^[[39m^[[22m [47:47 - 60:12] (14 lines, 60 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9978132Z    modules/products/service.js [85:51 - 98:12]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9978535Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9979020Z  - ^[[1m^[[32mmodules/rbac/schema.js^[[39m^[[22m [19:52 - 30:5] (12 lines, 88 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9979457Z    modules/rbac/schema.js [37:42 - 48:5]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9979836Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9980337Z  - ^[[1m^[[32mmodules/suppliers/model.js^[[39m^[[22m [17:22 - 34:7] (18 lines, 68 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9980796Z    modules/warehouses/model.js [5:23 - 22:7]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9981170Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9981673Z  - ^[[1m^[[32mmodules/suppliers/service.js^[[39m^[[22m [59:32 - 81:28] (23 lines, 67 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9982147Z    modules/warehouses/service.js [53:33 - 75:28]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9982527Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9983030Z  - ^[[1m^[[32mmodules/suppliers/service.js^[[39m^[[22m [89:32 - 110:28] (22 lines, 53 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9983507Z    modules/warehouses/service.js [83:33 - 104:28]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9983885Z ^[[1mClone found (javascript)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9984966Z  - ^[[1m^[[32mworkflows/eventPayloads.js^[[39m^[[22m [39:39 - 47:33] (9 lines, 71 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9986142Z    workflows/eventPayloads.js [59:43 - 67:33]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9986890Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9987452Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [41:11 - 53:11] (13 lines, 108 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9987995Z    components/ProcurementModals.jsx [79:11 - 91:11]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9988381Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9988912Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [44:54 - 50:18] (7 lines, 53 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9989401Z    pages/ForecastPage.jsx [63:85 - 69:18]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9989740Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9990250Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [59:11 - 72:13] (14 lines, 107 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9990756Z    components/ProcurementModals.jsx [28:11 - 41:13]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9991117Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9991615Z  - ^[[1m^[[32mcomponents/MovementFormFields.jsx^[[39m^[[22m [62:47 - 68:18] (7 lines, 57 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9992080Z    pages/ForecastPage.jsx [81:42 - 87:18]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9992412Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9992915Z  - ^[[1m^[[32mcomponents/ProcurementPoModals.jsx^[[39m^[[22m [48:48 - 56:10] (9 lines, 64 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9993427Z    components/ProductFormModal.jsx [160:34 - 168:10]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9993950Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9994443Z  - ^[[1m^[[32mcomponents/ProductFormModal.jsx^[[39m^[[22m [36:13 - 43:24] (8 lines, 55 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9994933Z    components/SupplierModal.jsx [35:13 - 42:24]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9995285Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9996030Z  - ^[[1m^[[32mcomponents/SupplierModal.jsx^[[39m^[[22m [24:13 - 30:26] (7 lines, 50 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9996587Z    components/WarehouseFormModal.jsx [87:13 - 93:26]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9996963Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9997436Z  - ^[[1m^[[32mpages/AcceptInvitePage.jsx^[[39m^[[22m [53:11 - 64:24] (12 lines, 63 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9997891Z    pages/RegisterPage.jsx [79:11 - 90:24]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9998217Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9998699Z  - ^[[1m^[[32mpages/AcceptInvitePage.jsx^[[39m^[[22m [54:11 - 64:24] (11 lines, 60 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9999147Z    pages/LoginPage.jsx [44:11 - 54:24]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9999472Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:31.9999914Z  - ^[[1m^[[32mpages/LoginPage.jsx^[[39m^[[22m [30:23 - 37:24] (8 lines, 52 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0000332Z    pages/RegisterPage.jsx [67:15 - 74:24]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0000675Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0001153Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [31:75 - 37:25] (7 lines, 63 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0001597Z    pages/SuppliersPage.jsx [110:76 - 117:15]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0001944Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0002388Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [31:75 - 37:25] (7 lines, 63 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0003156Z    pages/WarehousesPage.jsx [26:77 - 33:15]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0003761Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0004589Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [63:50 - 84:9] (22 lines, 68 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0005059Z    pages/WarehousesPage.jsx [58:56 - 79:9]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0005402Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0006207Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [67:16 - 84:9] (18 lines, 52 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0006692Z    pages/SuppliersPage.jsx [85:12 - 109:9]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0007038Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0007500Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [84:31 - 90:8] (7 lines, 61 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0007934Z    pages/SuppliersPage.jsx [127:32 - 133:8]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0008267Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0008720Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [84:31 - 90:8] (7 lines, 61 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0009151Z    pages/WarehousesPage.jsx [79:33 - 85:8]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0009469Z ^[[1mClone found (jsx)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0009932Z  - ^[[1m^[[32mpages/ProductsPage.jsx^[[39m^[[22m [160:9 - 166:41] (7 lines, 58 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0010574Z    pages/WarehousesPage.jsx [173:9 - 179:41]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0010931Z ^[[1mClone found (python)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0011373Z  - ^[[1m^[[32mclassifiers.py^[[39m^[[22m [54:36 - 62:6] (9 lines, 75 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0011774Z    classifiers.py [103:39 - 111:6]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0012085Z ^[[1mClone found (python)^[[22m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0012543Z  - ^[[1m^[[32mretrain_and_compare.py^[[39m^[[22m [5:1 - 14:10] (10 lines, 53 tokens)
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0012961Z    train_anomaly.py [6:1 - 15:10]
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0014163Z ^[[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0015723Z ^[[90m│^[[39m^[[31m Format     ^[[39m^[[90m│^[[39m^[[31m Files analyzed ^[[39m^[[90m│^[[39m^[[31m Total lines ^[[39m^[[90m│^[[39m^[[31m Total tokens ^[[39m^[[90m│^[[39m^[[31m Clones found ^[[39m^[[90m│^[[39m^[[31m Duplicated lines ^[[39m^[[90m│^[[39m^[[31m Duplicated tokens ^[[39m^[[90m│^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0017539Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0018723Z ^[[90m│^[[39m javascript ^[[90m│^[[39m 171            ^[[90m│^[[39m 16954       ^[[90m│^[[39m 75456        ^[[90m│^[[39m 25           ^[[90m│^[[39m 294 (1.73%)      ^[[90m│^[[39m 1668 (2.21%)      ^[[90m│^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0019950Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0021001Z ^[[90m│^[[39m jsx        ^[[90m│^[[39m 42             ^[[90m│^[[39m 5383        ^[[90m│^[[39m 25369        ^[[90m│^[[39m 17           ^[[90m│^[[39m 171 (3.18%)      ^[[90m│^[[39m 1095 (4.32%)      ^[[90m│^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0021987Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0023033Z ^[[90m│^[[39m python     ^[[90m│^[[39m 33             ^[[90m│^[[39m 4104        ^[[90m│^[[39m 24226        ^[[90m│^[[39m 2            ^[[90m│^[[39m 19 (0.46%)       ^[[90m│^[[39m 128 (0.53%)       ^[[90m│^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0024030Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0025138Z ^[[90m│^[[39m ^[[1mTotal:^[[22m     ^[[90m│^[[39m 246            ^[[90m│^[[39m 26441       ^[[90m│^[[39m 125051       ^[[90m│^[[39m 44           ^[[90m│^[[39m 484 (1.83%)      ^[[90m│^[[39m 2891 (2.31%)      ^[[90m│^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0026416Z ^[[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0027331Z ^[[90mFound 44 clones.^[[39m
+lint-typecheck-audit	Run npm run dup	2026-12-21T09:00:32.0027906Z ^[[90mtime: 38.612ms^[[39m
+lint-typecheck-audit	Run npm run audit:prod	﻿2026-12-21T09:00:32.0104503Z ##[group]Run npm run audit:prod
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.0104836Z ^[[36;1mnpm run audit:prod^[[0m
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.0142008Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.0142277Z ##[endgroup]
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.1103217Z 
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.1104014Z > supplychainx-monorepo@1.0.0 audit:prod
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.1105590Z > npm audit --omit=dev --audit-level=high && npm --prefix backend audit --omit=dev --audit-level=high && npm --prefix frontend audit --omit=dev --audit-level=high
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.1106660Z 
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.4406960Z found 0 vulnerabilities
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:32.8934052Z found 0 vulnerabilities
+lint-typecheck-audit	Run npm run audit:prod	2026-12-21T09:00:33.3591052Z found 0 vulnerabilities
+lint-typecheck-audit	Enforce max 250 lines on production source files	﻿2026-12-21T09:00:33.4862336Z ##[group]Run node -e "
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4862690Z ^[[36;1mnode -e "^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4863009Z ^[[36;1m  const fs = require('fs'), path = require('path');^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4863631Z ^[[36;1m  function walk(d) {^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4863944Z ^[[36;1m    let out = [];^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4864321Z ^[[36;1m    for (const e of fs.readdirSync(d, { withFileTypes: true })) {^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4864765Z ^[[36;1m      const p = path.join(d, e.name);^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4865431Z ^[[36;1m      if (e.isDirectory() && !['node_modules', '.venv', 'dist', 'registry', 'coverage', '.git'].includes(e.name)) out.push(...walk(p));^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4866383Z ^[[36;1m      else if (/\.(js|jsx|py)$/.test(e.name)) out.push(p);^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4866762Z ^[[36;1m    }^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4866990Z ^[[36;1m    return out;^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4867243Z ^[[36;1m  }^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4867462Z ^[[36;1m  const over = [];^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4867942Z ^[[36;1m  for (const dir of ['backend/src', 'frontend/src', 'ml-service/app', 'ml-service/scripts']) {^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4868535Z ^[[36;1m    for (const f of walk(dir)) {^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4868962Z ^[[36;1m      const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/).length;^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4869442Z ^[[36;1m      if (lines > 250) over.push({ f, lines });^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4869774Z ^[[36;1m    }^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4869991Z ^[[36;1m  }^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4870406Z ^[[36;1m  if (over.length) { console.error('Files exceeding 250 lines:', over); process.exit(1); }^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4870969Z ^[[36;1m  console.log('All source files <= 250 lines');^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4871309Z ^[[36;1m"^[[0m
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4906156Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.4906416Z ##[endgroup]
+lint-typecheck-audit	Enforce max 250 lines on production source files	2026-12-21T09:00:33.5697846Z All source files <= 250 lines
+lint-typecheck-audit	Run npm audit --audit-level=high	﻿2026-12-21T09:00:33.6293427Z ##[group]Run npm audit --audit-level=high
+lint-typecheck-audit	Run npm audit --audit-level=high	2026-12-21T09:00:33.6294033Z ^[[36;1mnpm audit --audit-level=high^[[0m
+lint-typecheck-audit	Run npm audit --audit-level=high	2026-12-21T09:00:33.6338157Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm audit --audit-level=high	2026-12-21T09:00:33.6338430Z ##[endgroup]
+lint-typecheck-audit	Run npm audit --audit-level=high	2026-12-21T09:00:34.2708928Z found 0 vulnerabilities
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	﻿2026-12-21T09:00:34.2829619Z ##[group]Run npm --prefix backend audit --audit-level=high
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.2830098Z ^[[36;1mnpm --prefix backend audit --audit-level=high^[[0m
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.2865781Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.2866430Z ##[endgroup]
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7911665Z # npm audit report
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7912159Z 
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7912555Z minimatch  7.0.0 - 11.0.7
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7913061Z Severity: moderate
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7914357Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7916602Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7917934Z No fix available
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7918402Z node_modules/minimatch
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7919215Z   @stryker-mutator/core  >=6.4.2
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7920397Z   Depends on vulnerable versions of minimatch
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7921278Z   node_modules/@stryker-mutator/core
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7921940Z     @stryker-mutator/vitest-runner  *
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7922644Z     Depends on vulnerable versions of @stryker-mutator/core
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7923378Z     node_modules/@stryker-mutator/vitest-runner
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7923770Z 
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7923955Z qs  2.2.5 - 6.16.0
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7924373Z Severity: moderate
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7926541Z qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set - https://github.com/advisories/GHSA-q8mj-m7cp-5q26
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7929365Z qs array-limit bypass via bracket-key comma parsing - https://github.com/advisories/GHSA-x5fp-wj9c-mxmx
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7931022Z qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7933334Z qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7934892Z fix available via `npm audit fix`
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7935547Z node_modules/typed-rest-client/node_modules/qs
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7936382Z   typed-rest-client  2.3.1 - 3.1.0
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7936935Z   Depends on vulnerable versions of qs
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7937500Z   node_modules/typed-rest-client
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7937812Z 
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7938076Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7938411Z 
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7938768Z To address issues that do not require attention, run:
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7939370Z   npm audit fix
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7939641Z 
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7939967Z Some issues need review, and may require choosing
+lint-typecheck-audit	Run npm --prefix backend audit --audit-level=high	2026-12-21T09:00:34.7940561Z a different dependency.
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	﻿2026-12-21T09:00:34.8051349Z ##[group]Run npm --prefix frontend audit --audit-level=high
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:34.8051832Z ^[[36;1mnpm --prefix frontend audit --audit-level=high^[[0m
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:34.8087031Z shell: /usr/bin/bash -e {0}
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:34.8087307Z ##[endgroup]
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3237084Z # npm audit report
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3238032Z 
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3238830Z minimatch  7.0.0 - 11.0.7
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3239605Z Severity: moderate
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3241145Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3243463Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3244958Z No fix available
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3245673Z node_modules/minimatch
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3246677Z   @stryker-mutator/core  >=6.4.2
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3247601Z   Depends on vulnerable versions of minimatch
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3248479Z   node_modules/@stryker-mutator/core
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3249240Z     @stryker-mutator/vitest-runner  *
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3250000Z     Depends on vulnerable versions of @stryker-mutator/core
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3250808Z     node_modules/@stryker-mutator/vitest-runner
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3251331Z 
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3251671Z qs  2.2.5 - 6.16.0
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3252219Z Severity: moderate
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3253789Z qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set - https://github.com/advisories/GHSA-q8mj-m7cp-5q26
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3256288Z qs array-limit bypass via bracket-key comma parsing - https://github.com/advisories/GHSA-x5fp-wj9c-mxmx
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3258175Z qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3260514Z qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3261900Z fix available via `npm audit fix`
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3262484Z node_modules/qs
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3262833Z   typed-rest-client  2.3.1 - 3.1.0
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3263289Z   Depends on vulnerable versions of qs
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3263714Z   node_modules/typed-rest-client
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3275014Z 
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3275319Z 5 moderate severity vulnerabilities
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3275670Z 
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3276212Z To address issues that do not require attention, run:
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3276565Z   npm audit fix
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3276706Z 
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3277177Z Some issues need review, and may require choosing
+lint-typecheck-audit	Run npm --prefix frontend audit --audit-level=high	2026-12-21T09:00:35.3277543Z a different dependency.
+lint-typecheck-audit	Post Run actions/setup-node@v4	﻿2026-12-21T09:00:35.3449362Z Post job cleanup.
+lint-typecheck-audit	Post Run actions/setup-node@v4	2026-12-21T09:00:35.4704666Z (node:2833) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-typecheck-audit	Post Run actions/setup-node@v4	2026-12-21T09:00:35.4706488Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-typecheck-audit	Post Run actions/setup-node@v4	2026-12-21T09:00:35.4709889Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+lint-typecheck-audit	Post Run actions/checkout@v4	﻿2026-12-21T09:00:35.4867922Z Post job cleanup.
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5784045Z [command]/usr/bin/git version
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5830434Z git version 2.56.1
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5871663Z Temporarily overriding HOME='/home/runner/work/_temp/6b902881-2c93-451f-a762-be6f7dddc63d' before making global git config changes
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5873305Z Adding repository directory to the temporary git global config as a safe directory
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5878105Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5920859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.5961838Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6297808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6324284Z http.https://github.com/.extraheader
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6338093Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6381858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6740511Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-typecheck-audit	Post Run actions/checkout@v4	2026-12-21T09:00:35.6787460Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-typecheck-audit	Complete job	﻿2026-12-21T09:00:35.7210270Z Cleaning up orphan processes
+lint-typecheck-audit	Complete job	2026-12-21T09:00:35.7586918Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
