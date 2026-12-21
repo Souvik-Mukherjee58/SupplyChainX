@@ -23,7 +23,8 @@ export default defineConfig({
       reporter: ['text', 'json-summary'],
       include: ['src/**/*.js'],
       thresholds: {
-        lines: 95,
+        // 97 over all of src with the Redis suite (CI sets REDIS_URL); 95 for the default suite alone.
+        lines: process.env['REDIS_URL'] ? 97 : 95,
         'src/modules/**/service.js': { lines: 97 },
         'src/modules/**/*Service.js': { lines: 97 },
         'src/modules/**/delayPredictor.js': { lines: 97 },

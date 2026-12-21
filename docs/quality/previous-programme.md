@@ -1,0 +1,70 @@
+# SupplyChainX Source Quality: `d1e32fa` → `e61cb1c` → final `main` (`2ce8a71`)
+
+Columns: `d1e32fa` (`build/phase2`), `e61cb1c` (`src/sde3-10`, the commit `main` was created from) and `2ce8a71` (final source commit on `main`). The first two columns are the previously recorded measurements. Every number in the third column comes from running the recorded command on `2ce8a71`: locally on 2026-12-14, or in CI run `49309355044` where marked **CI**. Gates that did not exist at an earlier commit are marked "not gated"; those commits were not re-measured.
+
+## 1. File Counts, Line Counts, `@ts-check`, JSDoc & Code Hygiene
+
+Command: Node workspace scanner across `backend/src`, `shared`, `frontend/src`, `ml-service/app`, `ml-service/scripts`. The final column excludes the generated `*/src/shared/` copies (ADR-019).
+
+| Area                           | Metric                                      |             `d1e32fa` |                    `e61cb1c` |                                    `2ce8a71` (final main) |
+| ------------------------------ | ------------------------------------------- | --------------------: | ---------------------------: | --------------------------------------------------------: |
+| `backend/src` (`.js`)          | Files / Lines                               |          126 / 10,457 |                 149 / 15,064 |                                              159 / 15,471 |
+| `backend/src` (`.js`)          | `> 300` line files                          |                     0 |                        **0** |                                                     **0** |
+| `backend/src` (`.js`)          | `// @ts-check` coverage                     |      47 / 126 (37.3%) |         **149 / 149 (100%)** |          158 / 159 (`express.d.ts` is a declaration file) |
+| `backend/src` (`.js`)          | JSDoc `{*}`/`{any}`/`{Object}`/`{Function}` |                    27 |                        **0** |                                                         0 |
+| `backend/src` (`.js`)          | `console.*` / `TODO` / suppressions         |             1 / 0 / 0 |                **0 / 0 / 0** |                                                 0 / 0 / 0 |
+| `shared` (`.js`, `.json`)      | Files / JS `// @ts-check`                   |                 1 / 0 |          **2 / 1 (100% JS)** | 3 (`errorCodes.js`, `ids.js`, `ml-contracts.js`) + 2 JSON |
+| `frontend/src` (`.js`, `.jsx`) | Files / Lines                               |            37 / 4,972 |                   55 / 7,119 |                                                60 / 7,262 |
+| `frontend/src` (`.js`, `.jsx`) | `> 300` line files (`> 200` components)     |                     0 | **0** (`0` > 200 components) |                  **0** (`> 250` cap; components `<= 200`) |
+| `frontend/src` (`.js`, `.jsx`) | `// @ts-check` coverage                     |         2 / 37 (5.4%) |           **55 / 55 (100%)** |                                        **60 / 60 (100%)** |
+| `frontend/src` (`.js`, `.jsx`) | JSDoc `{*}`/`{any}`/`{Object}`/`{Function}` |                     1 |                        **0** |                                                         0 |
+| `ml-service/app` (`.py`)       | Files / Lines / `> 300` lines               |        13 / 1,139 / 0 |           15 / 1,764 / **0** |                              18 / 1,834 / **0** (`> 250`) |
+| `ml-service/app` (`.py`)       | Broad `except` / `print()` / `noqa`         |             3 / 0 / 0 |                **0 / 0 / 0** |                                                 0 / 0 / 0 |
+| `ml-service/scripts` (`.py`)   | Files / Lines / `> 300` lines               | 9 / 1,592 / 1 (`337`) |           12 / 1,928 / **0** |                              14 / 1,993 / **0** (`> 250`) |
+| `ml-service/scripts` (`.py`)   | Broad `except` / inline `noqa`              |                1 / 20 |                    **0 / 0** |                                                     0 / 0 |
+
+## 2. Static Typing, ESLint & Architectural Layering
+
+| Gate & Command                                                                                                                  |                                                   `d1e32fa` |                                `e61cb1c` |                                                                                                       `2ce8a71` (final main) |
+| ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------: | ---------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------: |
+| `npm run typecheck` (`tsc -p tsconfig.check.json --noEmit` strict `checkJs`)                                                    |                            2,903 strict errors (49 checked) |  **0 errors (205 / 205 JS/JSX checked)** | **0 errors** (221 JS/JSX in `backend/src` + `frontend/src`; adds `noImplicitOverride`, `noPropertyAccessFromIndexSignature`) |
+| Documented inline `@type` casts ([type-escapes.md](type-escapes.md))                                                            |                                                   Unbounded |               **2 total** (`<= 5` limit) |                                                                                   **4** ([type-escapes.md](type-escapes.md)) |
+| `npm run lint` (`eslint . --max-warnings=0`, complexity 10, depth 3, params 4, lines, jsx-a1y, exhaustive-deps, import-x/order) | 62 strict warnings (`max-lines-per-function`, `max-params`) |                 **0 errors, 0 warnings** |                                                                             **0 / 0** (+ sonarjs, cognitive complexity ≤ 12) |
+| `npm run layer-check` (`depcruise --config .dependency-cruiser.cjs backend/src`)                                                |              8 direct model imports from services/workflows | **0 violations (175 modules, 545 deps)** |                                                                                     **0 violations (186 modules, 585 deps)** |
+| `npm run circular-check` (`madge --circular backend/src frontend/src`)                                                          |                                        0 cycles (164 files) |                 **0 cycles (168 files)** |                                                                                                     **0 cycles (182 files)** |
+| Ad-hoc `res.status().json()` / `process.env` outside `env.js`                                                                   |                                           2 files / 2 files |              **0 / 0 (ESLint-enforced)** |                                                                                                                        0 / 0 |
+| `ml-service`: `ruff check app scripts` (`C901 <= 10`)                                                                           |                                   279 errors (129 in `app`) |                             **0 errors** |                                                                                                                 **0 errors** |
+| `ml-service`: `mypy app` (`strict = true`)                                                                                      |                                    20 errors across 8 files |             **0 errors across 15 files** |                                                                                                 **0 errors across 18 files** |
+
+## 3. Tests, Coverage, Property Suites & Mutation Scores
+
+| Suite & Command                                                             |                                             `d1e32fa` |                                                     `e61cb1c` |                                               `2ce8a71` (final main) |
+| --------------------------------------------------------------------------- | ----------------------------------------------------: | ------------------------------------------------------------: | -------------------------------------------------------------------: |
+| Backend tests (`npm --prefix backend run test:coverage`)                    |                                 458 passed (23 files) |                                     **473 passed (25 files)** |                                            **527 passed (32 files)** |
+| Backend service coverage (`vitest.config.js`, threshold `>= 94%`)           |                           95.33% lines / 93.88% stmts |                **96.48% lines / 94.51% stmts / 99.18% funcs** |               **98.16% lines / 97.3% stmts / 100% funcs** (floor 97) |
+| Backend unit + `fast-check` property (`npm --prefix backend run test:unit`) |                  4 tests (2 files, no property tests) |                  **17 passed (4 files, 8 property + 9 unit)** |                                              **39 passed (5 files)** |
+| Backend mutation (`npm --prefix backend run test:mutation`, Stryker)        |                                        Not configured |                     **92.09%** (`233 / 253` killed, 0 no-cov) |              **91.10%** (215 killed / 21 survived, break 85, **CI**) |
+| Backend concurrency 10x (`npm --prefix backend run test:concurrency`)       |                                     2 tests x 10 runs |     **4 tests x 10 runs** (`+req/PO/shipment/transfer` locks) |                                      4 tests x 10 runs (**CI** pass) |
+| Backend Redis integration (`npm --prefix backend run test:redis`)           |                                     3 passed (1 file) |                                         **3 passed (1 file)** |                        3 passed (**CI**; see open item on flakiness) |
+| Frontend tests & coverage (`npm --prefix frontend run test:coverage`)       | 42 passed / 98.33% lines (`api/`, `context/hooks.js`) | **42 passed / 94.38% lines across typed `api/` + `context/`** | **162 passed (17 files) / 95.92% lines across all `src`** (floor 90) |
+| ML pytest & coverage (`pytest tests --cov=app --cov-fail-under=85 -v`)      |                           34 passed / 93.76% coverage |                               **40 passed / 93.69% coverage** |                                    **68 passed / 97.48%** (floor 95) |
+| ML mutation (`mutmut run`, CI Linux fork)                                   |                                        Not configured |                               **84.79%** (`613 / 723` killed) |                              **84.81%** (`614 / 724` killed, **CI**) |
+| Playwright E2E + Axe (`npm --prefix frontend run test:e2e`)                 |                     8 passed (0 serious/critical axe) |                         **8 passed (0 serious/critical axe)** |                                                        pass (**CI**) |
+
+## 4. Gates Added on `main`
+
+| Gate & Command                                                              |    `d1e32fa` |           `e61cb1c` |                                                              `2ce8a71` (final main) |
+| --------------------------------------------------------------------------- | -----------: | ------------------: | ----------------------------------------------------------------------------------: |
+| Unused files/exports/deps (`npm run knip`)                                  |    not gated |           not gated |                                                                               **0** |
+| Duplication (`npm run dup`, jscpd threshold 2%)                             |    not gated |           not gated |                                                    **1.88%** (485 lines, 44 clones) |
+| Production audit (`npm run audit:prod`, `pip-audit`)                        |    not gated |     high-level only |                         **0 vulnerabilities** (npm `--omit=dev`), pip-audit 0 known |
+| Purpose comment per source file (`npm run purpose:check`)                   |    not gated |           not gated |                                                   **pass** (159 + 60 JS, 32 Python) |
+| Docs links + `path::symbol` citations (`npm run docs:check`)                |    not gated |           not gated |                                            **pass, strict symbol match (37 files)** |
+| Error-code catalog parity (`backend/tests/contracts/error-catalog.test.js`) |            — |                   — |                                                                            **pass** |
+| OpenAPI current (`npm run openapi` + `openapi.test.js`)                     |            — |                   — |                                               **52 paths / 67 operations, current** |
+| Zod ↔ Pydantic ML contracts (`ml-contract-parity.test.js`)                  |            — |                   — |                                                 **pass** (2 listed enum narrowings) |
+| Form ↔ API schemas (`form-schema-parity.test.js`)                           |            — |                   — |                                                    **pass** (33 listed divergences) |
+| Frontend mutation (`npm --prefix frontend run test:mutation`, break 75)     |            — |                   — | **86.22%** (677 killed, 24 timeout, 103 survived, 9 no coverage, 11 errors; **CI**) |
+| First-load JS budget (`npm run bundle:check`)                               |            — |                   — |                   **1,041,908 B raw / 293,550 B gzip** (budget 1,146,099 / 322,905) |
+| Strict k6 smoke on `main` (`k6-smoke`, p95 < 235 ms)                        |            — | lenient on branches |               **p95 127 ms, 0.00% errors (0 / 4,332), forecast p95 165.43 ms (CI)** |
+| Functions > 40 lines (ESLint `max-lines-per-function` 40; Python AST)       | not measured |        not measured |                                                     **87 JS / 19 Python — not met** |

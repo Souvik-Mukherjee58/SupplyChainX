@@ -1,0 +1,563 @@
+backend-tests	Set up job	﻿2026-12-21T09:17:02.5225186Z Current runner version: '2.338.2'
+backend-tests	Set up job	2026-12-21T09:17:02.5261348Z ##[group]Runner Image Provisioner
+backend-tests	Set up job	2026-12-21T09:17:02.5262940Z Hosted Compute Agent
+backend-tests	Set up job	2026-12-21T09:17:02.5263945Z Version: 20261207.648
+backend-tests	Set up job	2026-12-21T09:17:02.5265174Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+backend-tests	Set up job	2026-12-21T09:17:02.5266550Z Build Date: 2026-12-07T12:11:09Z
+backend-tests	Set up job	2026-12-21T09:17:02.5267943Z Worker ID: {6ce7ae7d-05f5-47a0-b02b-95f5361778ae}
+backend-tests	Set up job	2026-12-21T09:17:02.5269194Z Region: eastus
+backend-tests	Set up job	2026-12-21T09:17:02.5270243Z Cloud: Azure
+backend-tests	Set up job	2026-12-21T09:17:02.5271178Z ##[endgroup]
+backend-tests	Set up job	2026-12-21T09:17:02.5273991Z ##[group]Operating System
+backend-tests	Set up job	2026-12-21T09:17:02.5275155Z Ubuntu
+backend-tests	Set up job	2026-12-21T09:17:02.5276114Z 26.04.1
+backend-tests	Set up job	2026-12-21T09:17:02.5277565Z LTS
+backend-tests	Set up job	2026-12-21T09:17:02.5278468Z ##[endgroup]
+backend-tests	Set up job	2026-12-21T09:17:02.5279611Z ##[group]Runner Image
+backend-tests	Set up job	2026-12-21T09:17:02.5280673Z Image: ubuntu-26.04
+backend-tests	Set up job	2026-12-21T09:17:02.5281702Z Version: 20261214.36.1
+backend-tests	Set up job	2026-12-21T09:17:02.5283873Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+backend-tests	Set up job	2026-12-21T09:17:02.5287133Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+backend-tests	Set up job	2026-12-21T09:17:02.5288832Z ##[endgroup]
+backend-tests	Set up job	2026-12-21T09:17:02.5291008Z ##[group]GITHUB_TOKEN Permissions
+backend-tests	Set up job	2026-12-21T09:17:02.5294287Z Contents: read
+backend-tests	Set up job	2026-12-21T09:17:02.5295419Z Metadata: read
+backend-tests	Set up job	2026-12-21T09:17:02.5296345Z Packages: read
+backend-tests	Set up job	2026-12-21T09:17:02.5297407Z ##[endgroup]
+backend-tests	Set up job	2026-12-21T09:17:02.5300561Z Secret source: Actions
+backend-tests	Set up job	2026-12-21T09:17:02.5302509Z Cache mode: write
+backend-tests	Set up job	2026-12-21T09:17:02.5303960Z Prepare workflow directory
+backend-tests	Set up job	2026-12-21T09:17:02.5951581Z Prepare all required actions
+backend-tests	Set up job	2026-12-21T09:17:02.6025411Z Getting action download info
+backend-tests	Set up job	2026-12-21T09:17:02.8329197Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend-tests	Set up job	2026-12-21T09:17:02.9565038Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend-tests	Set up job	2026-12-21T09:17:03.1294768Z Complete job name: backend-tests
+backend-tests	Initialize containers	﻿2026-12-21T09:17:03.1895659Z ##[group]Checking docker version
+backend-tests	Initialize containers	2026-12-21T09:17:03.1910081Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3055417Z '1.54'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3077288Z Docker daemon API version: '1.54'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3078102Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3268238Z '1.54'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3284754Z Docker client API version: '1.54'
+backend-tests	Initialize containers	2026-12-21T09:17:03.3290915Z ##[endgroup]
+backend-tests	Initialize containers	2026-12-21T09:17:03.3295011Z ##[group]Clean up resources from previous jobs
+backend-tests	Initialize containers	2026-12-21T09:17:03.3300758Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=695097"
+backend-tests	Initialize containers	2026-12-21T09:17:03.3504879Z ##[command]/usr/bin/docker network prune --force --filter "label=695097"
+backend-tests	Initialize containers	2026-12-21T09:17:03.3664763Z ##[endgroup]
+backend-tests	Initialize containers	2026-12-21T09:17:03.3665321Z ##[group]Create local container network
+backend-tests	Initialize containers	2026-12-21T09:17:03.3675046Z ##[command]/usr/bin/docker network create --label 695097 github_network_f8b3c6bc93e2426d83f14adafb3f8aa4
+backend-tests	Initialize containers	2026-12-21T09:17:03.4153373Z 31bb1cec511229e2485dafab7d22cc99a06478d6f2b31a28ef9349c0c8ee737a
+backend-tests	Initialize containers	2026-12-21T09:17:03.4176472Z ##[endgroup]
+backend-tests	Initialize containers	2026-12-21T09:17:03.4201344Z ##[group]Starting redis service container
+backend-tests	Initialize containers	2026-12-21T09:17:03.4223515Z ##[command]/usr/bin/docker pull redis:7.4.1-alpine
+backend-tests	Initialize containers	2026-12-21T09:17:03.6866582Z 7.4.1-alpine: Pulling from library/redis
+backend-tests	Initialize containers	2026-12-21T09:17:03.7918481Z 37d63ae71d35: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7919924Z da9db072f522: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7921207Z dd8d46bd4047: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7922604Z 5057e26f1a86: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7923783Z be83d0fd33a3: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7924914Z b3d150cb1b6c: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7926232Z 369ad5b9119b: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.7927565Z 4f4fb700ef54: Pulling fs layer
+backend-tests	Initialize containers	2026-12-21T09:17:03.8429694Z dd8d46bd4047: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.8431335Z 5057e26f1a86: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.8434130Z be83d0fd33a3: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.8442315Z 369ad5b9119b: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.8471432Z 4f4fb700ef54: Already exists
+backend-tests	Initialize containers	2026-12-21T09:17:03.8472809Z 37d63ae71d35: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.9383542Z a753f545fc5f: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.9386850Z b3d150cb1b6c: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.9389932Z aa0eb7eb5784: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:03.9395315Z da9db072f522: Download complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.0404115Z dd8d46bd4047: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.0493853Z da9db072f522: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.1398483Z 5057e26f1a86: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.1437037Z be83d0fd33a3: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.3044849Z 369ad5b9119b: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.3054965Z 4f4fb700ef54: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.3082694Z 37d63ae71d35: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.3095235Z b3d150cb1b6c: Pull complete
+backend-tests	Initialize containers	2026-12-21T09:17:04.3096179Z Digest: sha256:c1e88455c85225310bbea54816e9c3f4b5295815e6dbf80c34d40afc6df28275
+backend-tests	Initialize containers	2026-12-21T09:17:04.3097053Z Status: Downloaded newer image for redis:7.4.1-alpine
+backend-tests	Initialize containers	2026-12-21T09:17:04.3107356Z docker.io/library/redis:7.4.1-alpine
+backend-tests	Initialize containers	2026-12-21T09:17:04.3157333Z ##[command]/usr/bin/docker create --name ad90eb8cc4c041048ffb811894b183c1_redis741alpine_563ab1 --label 695097 --network github_network_f8b3c6bc93e2426d83f14adafb3f8aa4 --network-alias redis -p 6379:6379 --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10 -e GITHUB_ACTIONS=true -e CI=true redis:7.4.1-alpine
+backend-tests	Initialize containers	2026-12-21T09:17:05.8542836Z 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:05.8583662Z ##[command]/usr/bin/docker start 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:06.0890217Z 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:06.0929477Z ##[command]/usr/bin/docker ps --all --filter id=787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+backend-tests	Initialize containers	2026-12-21T09:17:06.1202202Z 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f Up Less than a second (health: starting)
+backend-tests	Initialize containers	2026-12-21T09:17:06.1225834Z ##[command]/usr/bin/docker port 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:06.1365608Z 6379/tcp -> 0.0.0.0:6379
+backend-tests	Initialize containers	2026-12-21T09:17:06.1366220Z 6379/tcp -> [::]:6379
+backend-tests	Initialize containers	2026-12-21T09:17:06.1413587Z ##[endgroup]
+backend-tests	Initialize containers	2026-12-21T09:17:06.1422269Z ##[group]Waiting for all services to be ready
+backend-tests	Initialize containers	2026-12-21T09:17:06.1436114Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:06.1577434Z starting
+backend-tests	Initialize containers	2026-12-21T09:17:06.1600900Z redis service is starting, waiting 2 seconds before checking again.
+backend-tests	Initialize containers	2026-12-21T09:17:08.1593891Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:08.1737551Z starting
+backend-tests	Initialize containers	2026-12-21T09:17:08.1754940Z redis service is starting, waiting 3 seconds before checking again.
+backend-tests	Initialize containers	2026-12-21T09:17:12.1725768Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Initialize containers	2026-12-21T09:17:12.1869002Z healthy
+backend-tests	Initialize containers	2026-12-21T09:17:12.1906813Z redis service is healthy.
+backend-tests	Initialize containers	2026-12-21T09:17:12.1907568Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	﻿2026-12-21T09:17:12.2201462Z ##[group]Run actions/checkout@v4
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2202268Z with:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2202520Z   repository: Souvik-Mukherjee58/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2204924Z   token: ***
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2205140Z   ssh-strict: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2205351Z   ssh-user: git
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2205559Z   persist-credentials: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2205799Z   clean: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2206020Z   sparse-checkout-cone-mode: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2206292Z   fetch-depth: 1
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2206511Z   fetch-tags: false
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2206982Z   show-progress: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2207183Z   lfs: false
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2207368Z   submodules: false
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2207575Z   set-safe-directory: true
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2207817Z   allow-unsafe-pr-checkout: false
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.2208317Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3234056Z Syncing repository: Souvik-Mukherjee58/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3236371Z ##[group]Getting Git version info
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3237170Z Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3238369Z [command]/usr/bin/git version
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3253862Z git version 2.56.1
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3277242Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3295465Z Temporarily overriding HOME='/home/runner/work/_temp/e2c56394-1c24-4b8d-a17e-0b674a8bbc76' before making global git config changes
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3297054Z Adding repository directory to the temporary git global config as a safe directory
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3301607Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3385234Z Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3386394Z ##[group]Initializing the repository
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3392814Z [command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3546715Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3547581Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3548132Z hint: to use in all of your new repositories, which will suppress this warning,
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3548980Z hint: call:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3549416Z hint:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3549766Z hint: 	git config --global init.defaultBranch <name>
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3550085Z hint:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3550459Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3551060Z hint: 'development'. The just-created branch can be renamed via this command:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3551541Z hint:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3551988Z hint: 	git branch -m <name>
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3552413Z hint:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3552974Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3562893Z Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3575291Z [command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3658547Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3659237Z ##[group]Disabling automatic garbage collection
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3659819Z [command]/usr/bin/git config --local gc.auto 0
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3691121Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3691710Z ##[group]Setting up auth
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3702968Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.3766054Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4302295Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4338106Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4616466Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4652991Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4950153Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4994191Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.4994691Z ##[group]Fetching the repository
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.5003949Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +09ccb28cb8946424d1fe47998e58ea7d387f0c12:refs/remotes/origin/main
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9545345Z From https://github.com/Souvik-Mukherjee58/SupplyChainX
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9546157Z  * [new ref]         09ccb28cb8946424d1fe47998e58ea7d387f0c12 -> origin/main
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9552541Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9556138Z ##[group]Determining the checkout info
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9556989Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9564296Z [command]/usr/bin/git sparse-checkout disable
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9626769Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9660916Z ##[group]Checking out the ref
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:12.9668036Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:13.0365492Z Switched to a new branch 'main'
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:13.0372960Z branch 'main' set up to track 'origin/main'.
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:13.0384281Z ##[endgroup]
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:13.0443543Z [command]/usr/bin/git log -1 --format=%H
+backend-tests	Run actions/checkout@v4	2026-12-21T09:17:13.0471401Z 09ccb28cb8946424d1fe47998e58ea7d387f0c12
+backend-tests	Run actions/setup-node@v4	﻿2026-12-21T09:17:13.0734910Z ##[group]Run actions/setup-node@v4
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0735227Z with:
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0735431Z   node-version: 22
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0735647Z   cache: npm
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0735865Z   always-auth: false
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0736093Z   check-latest: false
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0738392Z   token: ***
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.0738612Z ##[endgroup]
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.2174957Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.2179631Z (node:2631) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.2182297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.2182952Z ##[group]Environment details
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.6438315Z node: v22.24.0
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.6439009Z npm: 10.9.9
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.6439599Z yarn: 1.22.22
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.6440643Z ##[endgroup]
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.6465580Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.7608383Z /home/runner/.npm
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.8386894Z Cache hit for: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:13.8493851Z (node:2631) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:14.2490609Z Received 59123506 of 59123506 (100.0%), 157.5 MBs/sec
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:14.2491153Z Cache Size: ~56 MB (59123506 B)
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:14.2517694Z [command]/usr/bin/tar -xf /home/runner/work/_temp/cd6494cb-7de9-4c50-b18a-a66934048331/cache.tzst -P -C /home/runner/work/SupplyChainX/SupplyChainX --use-compress-program unzstd
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:14.3795467Z Cache restored successfully
+backend-tests	Run actions/setup-node@v4	2026-12-21T09:17:14.3827615Z Cache restored from key: node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954
+backend-tests	Run npm --prefix backend ci	﻿2026-12-21T09:17:14.4077144Z ##[group]Run npm --prefix backend ci
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:14.4077547Z ^[[36;1mnpm --prefix backend ci^[[0m
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:14.4128334Z shell: /usr/bin/bash -e {0}
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:14.4128623Z ##[endgroup]
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:17.2452369Z npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:18.3989274Z npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1735010Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1735841Z added 540 packages, and audited 542 packages in 10s
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1736313Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1738424Z 86 packages are looking for funding
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1739331Z   run `npm fund` for details
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1783802Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1784303Z 5 moderate severity vulnerabilities
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1784665Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1785067Z To address issues that do not require attention, run:
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1785465Z   npm audit fix
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1785605Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1785829Z Some issues need review, and may require choosing
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1786206Z a different dependency.
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1786373Z 
+backend-tests	Run npm --prefix backend ci	2026-12-21T09:17:24.1786512Z Run `npm audit` for details.
+backend-tests	Run npm --prefix backend run test:coverage	﻿2026-12-21T09:17:24.2488020Z ##[group]Run npm --prefix backend run test:coverage
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.2488483Z ^[[36;1mnpm --prefix backend run test:coverage^[[0m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.2525985Z shell: /usr/bin/bash -e {0}
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.2526248Z env:
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.2526476Z   REDIS_URL: redis://localhost:6379
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.2526746Z ##[endgroup]
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.3539674Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.3542034Z > supplychainx-backend@1.0.0 test:coverage
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.3542587Z > vitest run --coverage
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.3542775Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.7871299Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.7875838Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.7877111Z       ^[[2mCoverage enabled with ^[[22m^[[33mv8^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:24.7877511Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.5260397Z  ^[[32m✓^[[39m tests/concurrency/concurrency.b4.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 11862^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.5262256Z    ^[[32m✓^[[39m B4 Concurrency Correctness (200 stock movements & 50 PO receipts) ^[[2m(4)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.5263500Z      ^[[33m^[[2m✓^[[22m^[[39m handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock^[[33m 9938^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.5264658Z      ^[[33m^[[2m✓^[[22m^[[39m handles 50 concurrent goods receipts on one PO with exact received quantity and optimistic locking^[[33m 606^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.5265760Z      ^[[33m^[[2m✓^[[22m^[[39m prevents lost updates on shipment optimistic locks and conserves stock across concurrent transfers^[[33m 737^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:38.6844571Z  ^[[32m✓^[[39m tests/unit/domain-services.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 126^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:39.8381160Z  ^[[32m✓^[[39m tests/integration/procurement.test.js ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 1110^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:40.2461558Z  ^[[32m✓^[[39m tests/integration/dlq-and-workflows.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 352^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:40.6191080Z  ^[[32m✓^[[39m tests/integration/analytics-and-hardening.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 332^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:40.9798100Z  ^[[32m✓^[[39m tests/integration/service-coverage.f6.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 323^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:44.5024684Z  ^[[32m✓^[[39m tests/integration/tenant-isolation.test.js ^[[2m(^[[22m^[[2m31 tests^[[22m^[[2m)^[[22m^[[33m 3458^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:45.2664791Z  ^[[32m✓^[[39m tests/integration/workflowA-notifications-socket.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 665^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:45.2666529Z    ^[[32m✓^[[39m Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2.2 & 2.3) ^[[2m(3)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:45.2668418Z      ^[[33m^[[2m✓^[[22m^[[39m authenticates Socket.IO via JWT, scopes broadcasts strictly to org rooms, supports reconnect sync and REST notifications^[[33m 384^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:45.6412522Z  ^[[32m✓^[[39m tests/integration/ml-v2-workflowC.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 329^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:46.2526962Z  ^[[32m✓^[[39m tests/integration/master-data.test.js ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[33m 563^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:46.8404481Z  ^[[32m✓^[[39m tests/integration/inventory.test.js ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 546^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:47.1622609Z  ^[[32m✓^[[39m tests/integration/perf-optimization.b3.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 279^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:47.6223281Z  ^[[32m✓^[[39m tests/integration/reliability-and-observability.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 407^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:48.2037998Z  ^[[32m✓^[[39m tests/integration/auth.test.js ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[33m 540^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:48.3476297Z  ^[[32m✓^[[39m tests/contracts/form-schema-parity.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 83^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:48.7306355Z  ^[[32m✓^[[39m tests/integration/service-guards.test.js ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 337^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:48.9487398Z  ^[[32m✓^[[39m tests/contracts/tenant-scope-fitness.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 93^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:17:49.2397528Z  ^[[32m✓^[[39m tests/unit/property-invariants.test.js ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 229^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:00.6497917Z  ^[[32m✓^[[39m tests/integration/rbac-matrix.test.js ^[[2m(^[[22m^[[2m327 tests^[[22m^[[2m)^[[22m^[[33m 11381^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:00.9222791Z  ^[[32m✓^[[39m tests/unit/edge-plumbing.test.js ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[32m 209^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:01.2689814Z  ^[[32m✓^[[39m tests/integration/shipments.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 308^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:01.4453803Z  ^[[32m✓^[[39m tests/worker.idempotency.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 143^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:01.7400670Z  ^[[32m✓^[[39m tests/unit/value-objects.test.js ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[32m 264^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:02.1687995Z  ^[[32m✓^[[39m tests/integration/worker-handlers.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 270^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:18.3027192Z  ^[[32m✓^[[39m tests/integration-redis/bullmq.kill.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 16084^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:18.3028955Z    ^[[32m✓^[[39m Real Redis + BullMQ Worker Integration (SIGKILL mid-job, DLQ & rate-limiter-flexible) ^[[2m(3)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:18.3030787Z      ^[[33m^[[2m✓^[[22m^[[39m kills worker process mid-job (SIGKILL) and guarantees side effect executes strictly once on restart^[[33m 15819^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:18.5847612Z  ^[[32m✓^[[39m tests/unit/valuation-and-schema-edges.test.js ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[32m 247^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:18.9970374Z  ^[[32m✓^[[39m tests/integration/socket-realtime.test.js ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 367^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1832188Z  ^[[32m✓^[[39m tests/concurrency/contention.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 2142^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1833435Z    ^[[32m✓^[[39m stock contention: concurrent issues cannot oversell ^[[2m(2)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1835899Z      ^[[33m^[[2m✓^[[22m^[[39m two concurrent issues of 6 against 10 on hand: exactly one wins, every round^[[33m 346^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1837157Z      ^[[33m^[[2m✓^[[22m^[[39m 25 concurrent single-unit issues against 10 on hand: exactly 10 succeed and stock ends at 0^[[33m 712^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1838065Z    ^[[32m✓^[[39m Idempotency-Key under parallel requests ^[[2m(3)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1839030Z      ^[[33m^[[2m✓^[[22m^[[39m a retry sent the moment the first response arrives is replayed, never reported in progress^[[33m 563^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.1840097Z      ^[[33m^[[2m✓^[[22m^[[39m acknowledges success only after the completed record is stored, even when the store is slow^[[33m 364^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.4207361Z  ^[[32m✓^[[39m tests/integration/ml-contract-schema.test.js ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 196^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.6770074Z  ^[[32m✓^[[39m tests/integration/worker-jobs.test.js ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 223^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:21.9209052Z  ^[[32m✓^[[39m tests/integration/outbox-ordering.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 204^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:22.1603522Z  ^[[32m✓^[[39m tests/integration/failure-injection.b5.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 200^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:22.4617120Z  ^[[32m✓^[[39m tests/integration/security-hardening.test.js ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 262^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:22.5945000Z  ^[[32m✓^[[39m tests/contracts/ml-contract-parity.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 92^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:22.9593027Z  ^[[32m✓^[[39m tests/unit/state-machine-properties.test.js ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 333^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:23.2976362Z  ^[[32m✓^[[39m tests/integration/transaction-rollback.test.js ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 299^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:23.5456060Z  ^[[32m✓^[[39m tests/contracts/error-catalog.test.js ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 205^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:23.8259698Z  ^[[32m✓^[[39m tests/integration/dashboard.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 241^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:49.3929547Z  ^[[32m✓^[[39m tests/integration-redis/two-workers.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 25531^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:49.3930914Z    ^[[32m✓^[[39m two workers on one queue ^[[2m(2)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:49.3932494Z      ^[[33m^[[2m✓^[[22m^[[39m process every job exactly once, even when each job is enqueued twice^[[33m 25126^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:49.3934050Z      ^[[33m^[[2m✓^[[22m^[[39m poison jobs are dead-lettered after their retries without stopping healthy work^[[33m 351^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:49.7991056Z  ^[[32m✓^[[39m tests/integration/edge-behaviours.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 364^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:50.0430590Z  ^[[32m✓^[[39m tests/integration/upload-limits.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 193^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:50.3720596Z  ^[[32m✓^[[39m tests/integration/platform.test.js ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[32m 286^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:50.6889292Z  ^[[32m✓^[[39m tests/integration/forecast.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 277^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:50.8974496Z  ^[[32m✓^[[39m tests/unit/carrier-transitions.test.js ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 178^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:51.0979078Z  ^[[32m✓^[[39m tests/integration/config-lifecycle.test.js ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 166^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:51.6332684Z  ^[[32m✓^[[39m tests/integration/search-input.test.js ^[[2m(^[[22m^[[2m31 tests^[[22m^[[2m)^[[22m^[[33m 496^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:51.7732576Z  ^[[32m✓^[[39m tests/integration/server-startup.test.js ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 102^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:52.0303152Z  ^[[32m✓^[[39m tests/unit/ml-feature-parity.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 178^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:52.2100813Z  ^[[32m✓^[[39m tests/contracts/openapi.test.js ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 129^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:52.3825661Z  ^[[32m✓^[[39m tests/unit/error-handler-transient.test.js ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 136^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:52.6771108Z  ^[[32m✓^[[39m tests/integration-redis/worker-in-process.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 258^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:52.9701306Z  ^[[32m✓^[[39m tests/integration-redis/worker-start.test.js ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 259^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.1371184Z  ^[[32m✓^[[39m tests/contracts/ops-rules.test.js ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[32m 137^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.2328906Z  ^[[32m✓^[[39m tests/unit/procurement-statemachine.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 66^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.3332035Z  ^[[32m✓^[[39m tests/unit/inventory-valuation.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 71^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.4279072Z  ^[[32m✓^[[39m tests/unit/redis-retry.test.js ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 66^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8383941Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8391155Z ^[[2m Test Files ^[[22m ^[[1m^[[32m56 passed^[[39m^[[22m^[[90m (56)^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8396163Z ^[[2m      Tests ^[[22m ^[[1m^[[32m711 passed^[[39m^[[22m^[[90m (711)^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8397512Z ^[[2m   Start at ^[[22m 09:17:24
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8402452Z ^[[2m   Duration ^[[22m 89.04s^[[2m (tests 97%, transform 1%, import 1%)^[[22m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8416614Z 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8453665Z ^[[34m % ^[[39m^[[2mCoverage report from ^[[22m^[[33mv8^[[39m
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8521965Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8523083Z File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8524088Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8534522Z All files          |   95.61 |     79.2 |   96.71 |   97.14 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8536242Z  src               |   84.82 |    81.69 |   73.52 |   86.36 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8537417Z   app.js           |     100 |    86.36 |     100 |     100 | 70-72             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8538475Z   server.js        |   82.14 |    77.27 |   66.66 |   83.33 | ...45-146,152-156 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8539265Z   worker.js        |    64.7 |    81.48 |   54.54 |   66.66 | ...39-140,146-148 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8539898Z  src/config        |   97.87 |    93.33 |     100 |   97.82 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8540473Z   db.js            |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8541186Z   env.js           |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8543047Z   logger.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8544174Z   redis.js         |   95.23 |    88.46 |     100 |   95.23 | 88                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8545057Z  src/domain        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8545964Z   dateRange.js     |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8546828Z   money.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8547697Z   quantity.js      |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8548565Z  src/integrations  |     100 |    95.45 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8549459Z   mlContracts.js   |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8550348Z   mlFeatureMath.js |     100 |    95.45 |     100 |     100 | 101               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8551281Z  src/middleware    |   94.76 |    84.66 |      94 |    95.4 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8552435Z   authenticate.js  |      96 |       90 |     100 |   95.83 | 69                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8553345Z   errorHandler.js  |   95.74 |    88.88 |     100 |   97.61 | 128               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8554256Z   ...potencyKey.js |   94.82 |    77.77 |   86.66 |   96.15 | 119,183           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8555184Z   ...sRateLimit.js |   88.57 |    83.87 |     100 |   88.57 | 54,157-164        
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8556077Z   requestId.js     |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8556982Z   requestLogger.js |      80 |       25 |      80 |      80 | 14                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8557867Z   ...Permission.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8558722Z   validate.js      |     100 |       90 |     100 |     100 | 19                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8559675Z  ...ules/analytics |   90.32 |     70.1 |   90.47 |   94.25 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8560573Z   ...repository.js |   86.11 |     64.7 |   83.33 |    90.9 | 102-104           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8561454Z   controller.js    |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8562521Z   repository.js    |   89.65 |    73.07 |   85.71 |   96.29 | 120               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8563374Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8593057Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8594246Z   service.js       |      90 |    72.72 |     100 |   88.88 | 15                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8595126Z  ...ules/anomalies |   94.59 |    61.01 |     100 |   97.22 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8596009Z   controller.js    |   91.66 |       50 |     100 |   91.66 | 38                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8596900Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8597780Z   repository.js    |    91.3 |    62.85 |     100 |     100 | ...08,118,142-150 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8598927Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8599733Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8600549Z   service.js       |   94.44 |       75 |     100 |   94.44 | 39                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8601394Z  src/modules/audit |   96.29 |    66.66 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8602480Z   controller.js    |     100 |       50 |     100 |     100 | 19                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8603319Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8604147Z   repository.js    |      90 |    55.55 |     100 |     100 | 15-33             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8604968Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8605771Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8606580Z   service.js       |     100 |    85.71 |     100 |     100 | 45                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8607445Z  src/modules/auth  |   97.12 |    78.04 |     100 |   98.81 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8608312Z   authHelpers.js   |   97.05 |     87.5 |     100 |   97.05 | 124               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8609159Z   controller.js    |     100 |       70 |     100 |     100 | 128-142           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8609983Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8610790Z   repository.js    |   88.88 |       68 |     100 |     100 | ...,75,88,105,118 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8611605Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8612610Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8613405Z   service.js       |   98.07 |    82.75 |     100 |      98 | 147               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8614264Z  ...ules/dashboard |   98.38 |     87.8 |     100 |   98.27 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8615183Z   cache.js         |   94.73 |      100 |     100 |   93.75 | 37                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8616015Z   controller.js    |     100 |       75 |     100 |     100 | 19                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8616838Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8617661Z   repository.js    |     100 |       75 |     100 |     100 | 18-27             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8618484Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8619290Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8620115Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8620949Z  src/modules/dlq   |   98.21 |    72.54 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8622005Z   controller.js    |     100 |    56.25 |     100 |     100 | 26-51             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8622879Z   repository.js    |     100 |       70 |     100 |     100 | 15-16,54          
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8623704Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8624601Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8625411Z   service.js       |   96.77 |    83.33 |     100 |     100 | 35-36,47,101      
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8626580Z  ...dules/forecast |     100 |    79.62 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8627450Z   controller.js    |     100 |    66.66 |     100 |     100 | 28                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8628312Z   ...castClient.js |     100 |     62.5 |     100 |     100 | 49-50,71          
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8629128Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8629900Z   repository.js    |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8631016Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8632131Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8632976Z   service.js       |     100 |    82.05 |     100 |     100 | 62-96,108,113     
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8633848Z  ...ules/inventory |   96.93 |       79 |   96.87 |   98.71 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8634714Z   controller.js    |     100 |       75 |     100 |     100 | 24-37             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8635536Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8636376Z   ...entHelpers.js |    91.3 |       76 |     100 |     100 | 39-89,134         
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8637226Z   movementMath.js  |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8638057Z   repository.js    |   91.66 |     64.7 |    90.9 |   93.75 | 153-154           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8638887Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8639670Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8640455Z   service.js       |     100 |     92.3 |     100 |     100 | 51                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8641290Z  .../notifications |   97.95 |    76.59 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8642401Z   controller.js    |     100 |       50 |     100 |     100 | 19-49             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8643224Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8644045Z   repository.js    |   92.85 |    77.27 |     100 |     100 | 16,34,71,90-92    
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8644858Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8645648Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8646433Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8647267Z  ...es/procurement |    96.4 |    78.48 |     100 |   99.64 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8648124Z   controller.js    |     100 |       50 |     100 |     100 | 28-170            
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8648940Z   ...eipt.model.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8649787Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8650611Z   poHelpers.js     |      90 |       80 |     100 |     100 | 38-50             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8651446Z   ...derService.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8652527Z   receiptHelper.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8653411Z   ...iveHelpers.js |   90.32 |    81.81 |     100 |   96.29 | 208               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8654263Z   repository.js    |   93.61 |    65.62 |     100 |     100 | ...15-126,191-202 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8655106Z   ...ionHelpers.js |   86.36 |       70 |     100 |     100 | 31,35-42          
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8655953Z   ...tionReview.js |     100 |    91.66 |     100 |     100 | 131,145           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8656786Z   ...ionService.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8657606Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8658791Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8659672Z   service.js       |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8660518Z  ...dules/products |    96.1 |     73.8 |     100 |   97.36 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8661371Z   controller.js    |   94.44 |       50 |     100 |   94.44 | 35                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8662475Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8663772Z   repository.js    |    92.3 |    77.77 |     100 |     100 | 16-18,62,72       
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8664591Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8665388Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8666347Z   service.js       |   96.77 |    85.71 |     100 |   96.77 | 35                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8667217Z  src/modules/rbac  |   96.66 |    68.18 |   96.29 |    98.8 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8668086Z   controller.js    |   94.11 |       50 |    87.5 |   94.11 | 60                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8668880Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8669685Z   repository.js    |   91.66 |     62.5 |     100 |     100 | 15-17,54          
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8670467Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8671268Z   schema.js        |   94.11 |     87.5 |     100 |     100 | 126               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8672390Z   service.js       |     100 |       90 |     100 |     100 | 78                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8673262Z  ...ules/shipments |   95.08 |     78.8 |   96.82 |   96.49 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8674144Z   ...ierAdapter.js |   94.44 |    81.08 |      80 |   94.28 | 46-54             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8675001Z   ...ransitions.js |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8675859Z   controller.js    |   95.65 |      100 |     100 |   95.65 | 126               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8676698Z   ...ionHelpers.js |    91.3 |    70.37 |     100 |   90.47 | 108-113           
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8677551Z   ...yPredictor.js |   95.45 |    68.75 |     100 |     100 | 35-36,45-174      
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8678391Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8679248Z   repository.js    |   93.75 |    64.28 |     100 |     100 | ...94,112,124,136 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8680081Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8680865Z   schema.js        |     100 |       50 |     100 |     100 | 56                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8681655Z   service.js       |   94.11 |    88.88 |     100 |   96.42 | 41                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8682675Z   ...entHelpers.js |      92 |    75.86 |     100 |    91.3 | 23,76             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8683525Z   ...tTxHelpers.js |   95.83 |       90 |     100 |     100 | 184               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8684376Z  ...ules/suppliers |   99.15 |    72.41 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8685238Z   controller.js    |     100 |    59.45 |     100 |     100 | 24-43,58-114      
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8686086Z   ...entHelpers.js |     100 |       75 |     100 |     100 | 40                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8686900Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8687709Z   repository.js    |   94.73 |    75.86 |     100 |     100 | ...,76,88,100,112 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8688515Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8689295Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8690086Z   service.js       |     100 |    94.11 |     100 |     100 | 186               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8691259Z  ...les/warehouses |   95.38 |    67.64 |     100 |   96.87 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8692410Z   controller.js    |   92.85 |       50 |     100 |   92.85 | 40                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8693283Z   model.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8694112Z   repository.js    |    92.3 |       75 |     100 |     100 | 16-18,66,78       
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8694955Z   routes.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8696002Z   schema.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8696812Z   service.js       |   95.65 |    83.33 |     100 |   95.65 | 34                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8697677Z  src/observability |   96.92 |    75.38 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8698532Z   metrics.js       |   96.92 |    75.38 |     100 |     100 | ...67-197,214-217 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8699337Z  src/queues        |   95.48 |    80.71 |   95.34 |   97.16 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8700153Z   models.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8700973Z   ...Dispatcher.js |     100 |    94.11 |     100 |     100 | 52                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8701995Z   processor.js     |      90 |    78.57 |     100 |    93.1 | 81-82             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8702834Z   queues.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8703662Z   repository.js    |   96.15 |    82.75 |     100 |     100 | 15,40,102-103,112 
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8704522Z   ...erHandlers.js |   95.65 |    78.37 |     100 |     100 | 26,52-57,80-94    
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8705426Z   workerJobs.js    |   93.75 |       75 |   77.77 |   92.85 | 38-39             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8706290Z  src/realtime      |   96.96 |    81.03 |   91.66 |    98.3 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8707108Z   socket.js        |   96.96 |    81.03 |   91.66 |    98.3 | 43                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8707902Z  src/types         |       0 |        0 |       0 |       0 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8708672Z   common.js        |       0 |        0 |       0 |       0 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8709462Z   entities.js      |       0 |        0 |       0 |       0 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8710246Z   events.js        |       0 |        0 |       0 |       0 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8711040Z   requests.js      |       0 |        0 |       0 |       0 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8712074Z  src/utils         |   96.19 |     88.5 |   96.15 |   96.55 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8712927Z   asyncHandler.js  |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8713775Z   envelope.js      |     100 |    76.19 |     100 |     100 | 26-44,76-77       
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8714582Z   errors.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8715423Z   fileUpload.js    |    92.3 |    76.31 |     100 |    92.3 | 53,116,137        
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8716294Z   ...ulShutdown.js |   97.29 |    90.62 |      80 |   96.77 | 81                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8717151Z   httpFetch.js     |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8717967Z   money.js         |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8718790Z   pagination.js    |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8719620Z   search.js        |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8720446Z   tenantScope.js   |     100 |      100 |     100 |     100 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8721313Z   transactions.js  |   90.62 |    89.28 |     100 |   93.33 | 22,65             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8722344Z  src/workflows     |   93.75 |    77.77 |     100 |   93.97 |                   
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8723203Z   ...ureHelpers.js |     100 |    78.57 |     100 |     100 | 69,108,148        
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8724337Z   ...ersistence.js |     100 |    66.66 |     100 |     100 | 46-147            
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8725191Z   ...lyWorkflow.js |    91.3 |       80 |     100 |    90.9 | 46,54             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8726053Z   eventPayloads.js |      90 |    82.05 |     100 |   88.23 | 19,83             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8726964Z   outboxRunner.js  |     100 |    82.35 |     100 |     100 | 38-45,77          
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8727828Z   ...erForecast.js |   85.71 |       68 |     100 |      88 | 74-76             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8728898Z   ...derHelpers.js |   95.83 |    76.47 |     100 |   95.65 | 100               
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8729735Z   ...ersistence.js |     100 |    83.33 |     100 |     100 | 59                
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8730589Z   ...erWorkflow.js |    90.9 |    89.47 |     100 |   90.47 | 33,37             
+backend-tests	Run npm --prefix backend run test:coverage	2026-12-21T09:18:53.8731515Z -------------------|---------|----------|---------|---------|-------------------
+backend-tests	Run npm --prefix backend run test:perf	﻿2026-12-21T09:18:54.0621201Z ##[group]Run npm --prefix backend run test:perf
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.0621628Z ^[[36;1mnpm --prefix backend run test:perf^[[0m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.0658867Z shell: /usr/bin/bash -e {0}
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.0659152Z ##[endgroup]
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.1655459Z 
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.1656168Z > supplychainx-backend@1.0.0 test:perf
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.1656954Z > vitest run --config vitest.perf.config.js
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.1657360Z 
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.4952732Z 
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.4953866Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/SupplyChainX/SupplyChainX/backend^[[39m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:54.4954308Z 
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0800711Z  ^[[32m✓^[[39m tests/perf/upload-latency.test.js ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 708^[[2mms^[[22m^[[39m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0868978Z 
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0874349Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0875561Z ^[[2m      Tests ^[[22m ^[[1m^[[32m5 passed^[[39m^[[22m^[[90m (5)^[[39m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0876580Z ^[[2m   Start at ^[[22m 09:18:54
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0880028Z ^[[2m   Duration ^[[22m 2.59s^[[2m (tests 34%, transform 28%, import 28%, setup 9%)^[[22m
+backend-tests	Run npm --prefix backend run test:perf	2026-12-21T09:18:57.0895534Z 
+backend-tests	Post Run actions/setup-node@v4	﻿2026-12-21T09:18:57.2141146Z Post job cleanup.
+backend-tests	Post Run actions/setup-node@v4	2026-12-21T09:18:57.3371227Z (node:4442) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend-tests	Post Run actions/setup-node@v4	2026-12-21T09:18:57.3372923Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend-tests	Post Run actions/setup-node@v4	2026-12-21T09:18:57.3376796Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-bf10fa66147d8a595d6228e79cc519ba214e429120aaab7da5cffdae19b4f954, not saving cache.
+backend-tests	Post Run actions/checkout@v4	﻿2026-12-21T09:18:57.3507263Z Post job cleanup.
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4389412Z [command]/usr/bin/git version
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4436978Z git version 2.56.1
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4481628Z Temporarily overriding HOME='/home/runner/work/_temp/6da1c4fc-59e3-4b1e-aa34-cd117c9bd874' before making global git config changes
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4484214Z Adding repository directory to the temporary git global config as a safe directory
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4488740Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4536883Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4582673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4930530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4957929Z http.https://github.com/.extraheader
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.4988665Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.5035129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.5360895Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend-tests	Post Run actions/checkout@v4	2026-12-21T09:18:57.5425140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend-tests	Stop containers	﻿2026-12-21T09:18:57.5897012Z Print service container logs: ad90eb8cc4c041048ffb811894b183c1_redis741alpine_563ab1
+backend-tests	Stop containers	2026-12-21T09:18:57.5901627Z ##[command]/usr/bin/docker logs --details 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Stop containers	2026-12-21T09:18:57.6048717Z  1:C 21 Dec 2026 09:17:06.097 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+backend-tests	Stop containers	2026-12-21T09:18:57.6050531Z  1:C 21 Dec 2026 09:17:06.097 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+backend-tests	Stop containers	2026-12-21T09:18:57.6051109Z  1:C 21 Dec 2026 09:17:06.097 * Redis version=7.4.1, bits=64, commit=00000000, modified=0, pid=1, just started
+backend-tests	Stop containers	2026-12-21T09:18:57.6052287Z  1:C 21 Dec 2026 09:17:06.097 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+backend-tests	Stop containers	2026-12-21T09:18:57.6053051Z  1:M 21 Dec 2026 09:17:06.098 * monotonic clock: POSIX clock_gettime
+backend-tests	Stop containers	2026-12-21T09:18:57.6053461Z  1:M 21 Dec 2026 09:17:06.098 * Running mode=standalone, port=6379.
+backend-tests	Stop containers	2026-12-21T09:18:57.6053831Z  1:M 21 Dec 2026 09:17:06.099 * Server initialized
+backend-tests	Stop containers	2026-12-21T09:18:57.6054184Z  1:M 21 Dec 2026 09:17:06.099 * Ready to accept connections tcp
+backend-tests	Stop containers	2026-12-21T09:18:57.6077111Z Stop and remove container: ad90eb8cc4c041048ffb811894b183c1_redis741alpine_563ab1
+backend-tests	Stop containers	2026-12-21T09:18:57.6082172Z ##[command]/usr/bin/docker rm --force 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Stop containers	2026-12-21T09:18:57.7555137Z 787feb4b1e1ad706df30448fb866588d9f70b1b3cec9d8f3cd11298b0730d76f
+backend-tests	Stop containers	2026-12-21T09:18:57.7587521Z Remove container network: github_network_f8b3c6bc93e2426d83f14adafb3f8aa4
+backend-tests	Stop containers	2026-12-21T09:18:57.7592482Z ##[command]/usr/bin/docker network rm github_network_f8b3c6bc93e2426d83f14adafb3f8aa4
+backend-tests	Stop containers	2026-12-21T09:18:57.8274817Z github_network_f8b3c6bc93e2426d83f14adafb3f8aa4
+backend-tests	Complete job	﻿2026-12-21T09:18:57.8350206Z Cleaning up orphan processes
+backend-tests	Complete job	2026-12-21T09:18:57.8832240Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

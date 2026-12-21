@@ -8,13 +8,14 @@ Gates that could not be met honestly, or that fail for reasons unrelated to the 
 
 It has since failed on commits that changed no runtime code:
 
-| Commit    | Change                                             | Steady p95 | Outcome                                                                  |
-| --------- | -------------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
-| `8054890` | ML feature rounding (backend feature helpers only) | 275.64 ms  | Failed. Passed on rerun of the same commit (run 50045160442, attempt 2). |
-| `f74580a` | Tests, docs and CI configuration only              | 334.21 ms  | Failed. Passed on rerun of the same commit (run 50068285291, attempt 2). |
-| `cf0397e` | startServer refactor, tests, CI config             | 241.36 ms  | Failed (run 50070723791, attempt 1). Rerun requested.                    |
-| `f05a24b` | Tests and docs only                                | 310.46ms   | Failed (run 50072334695). The next commit, `f8434bb`, passed.            |
-| `6691a39` | Deploy config, env schema, docs                    | 317.63 ms  | Failed (run 50131305637). Every other job in the run passed.             |
+| Commit    | Change                                             | Steady p95 | Outcome                                                                                                                                   |
+| --------- | -------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `8054890` | ML feature rounding (backend feature helpers only) | 275.64 ms  | Failed. Passed on rerun of the same commit (run 50045160442, attempt 2).                                                                  |
+| `f74580a` | Tests, docs and CI configuration only              | 334.21 ms  | Failed. Passed on rerun of the same commit (run 50068285291, attempt 2).                                                                  |
+| `cf0397e` | startServer refactor, tests, CI config             | 241.36 ms  | Failed (run 50070723791, attempt 1). Rerun requested.                                                                                     |
+| `f05a24b` | Tests and docs only                                | 310.46ms   | Failed (run 50072334695). The next commit, `f8434bb`, passed.                                                                             |
+| `6691a39` | Deploy config, env schema, docs                    | 317.63 ms  | Failed (run 50131305637). Every other job in the run passed.                                                                              |
+| `09ccb28` | Tests and docs only                                | 322.52 ms  | Failed (run 50768121385) on an `AMD EPYC 7763`. The fully green run 50765206460 one commit earlier ran on an `AMD EPYC 9V74` (205.94 ms). |
 
 Measured cause ([k6-runner-variance.txt](../evidence/phase4/k6-runner-variance.txt)): between a failing run (50131305637) and the next passing one (50128915656), every endpoint's p95 is about twice as slow, including login, which is pure CPU (password hashing), and the run completed 2,570 instead of 4,224 requests at the same 5 VUs. A regression would slow particular endpoints, not all of them uniformly; this is the runner's speed. The k6 job now prints the runner's CPU model, so each failure can be matched to the hardware it ran on.
 

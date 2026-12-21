@@ -17,10 +17,10 @@ The backend's 97% line-coverage gate covered only service files. Over all of `ba
 
 ## Proof
 
-- Backend with the Redis suite, CI run 50070723791: 93.45% lines.
+- Backend with the Redis suite, CI run 50070723791: 93.45% lines; after the worker, realtime and start-up tests, run 50768121385: 97.14% ([backend-tests.txt](../evidence/final/ci-50768121385/backend-tests.txt)). The floor is now 97 with the Redis suite and 95 without.
 - Frontend: lines 96.36%, branches 90.94% ([frontend-test-coverage.txt](../evidence/phase2/frontend-test-coverage.txt)).
 - ML: 97.69% ([ml-pytest-coverage.txt](../evidence/phase2/ml-pytest-coverage.txt)).
 
 ## Consequences
 
-The backend's whole-source floor (90%) is below the programme's 97% goal; the gap is recorded in the final report rather than hidden by a narrower scope.
+Whole-source coverage is the honest number: the narrower service-only gate had hidden 10 points of untested start-up, worker and realtime code.

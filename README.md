@@ -4,6 +4,20 @@ Production-grade multi-tenant Supply Chain Management & Classic ML Intelligence 
 
 > **Zero Generative AI**: All intelligence is classic ML and statistical modeling with measured validation metrics, SHA-256 verified model registry artifacts, walk-forward/time-based leakage protection, and PSI drift monitoring.
 
+[![CI](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/workflows/ci.yml)
+
+## Quality at a glance
+
+Measured in CI run [50765206460](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/50765206460), and run [50768121385](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/50768121385) for backend coverage; each figure links to its saved log. The full before/after comparison, with open items, is in [after.md](docs/quality/after.md).
+
+| Measure                                            | Value                                                                                                                                                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mutation score: backend / frontend / ML            | [98.98%](docs/evidence/final/ci-50765206460/backend-mutation.txt) / [95.97%](docs/evidence/final/ci-50765206460/frontend-mutation.txt) / [94.72%](docs/evidence/final/ci-50765206460/ml-mutation.txt) |
+| Line coverage: backend (all `src`) / frontend / ML | [97.14%](docs/evidence/final/ci-50768121385/backend-tests.txt) / [96.36%](docs/evidence/final/ci-50765206460/frontend-tests.txt) / [98.04%](docs/evidence/final/ci-50765206460/ml-tests.txt)          |
+| Fuzzed requests returning 5xx                      | [0 of 13,522](docs/evidence/final/ci-50765206460/k6-smoke.txt)                                                                                                                                        |
+| Chaos drill / restore drill                        | [15/15 checks](docs/evidence/final/ci-50765206460/chaos.txt) / [21 collections identical](docs/evidence/final/ci-50765206460/backup-restore-drill.txt)                                                |
+| Suppressions / test skips                          | [0 / 0](docs/evidence/final/suppressions-and-skips.txt)                                                                                                                                               |
+
 ## Stack
 
 - **Frontend**: React 19, Vite, Tailwind CSS, React Router, TanStack Query, React Hook Form + Zod, Recharts (JavaScript only)
@@ -75,7 +89,7 @@ Run every gate below in one go with **`npm run verify`** (prints `PASS`/`FAIL` p
 | Duplication < 2%                                                                                                                               | `npm run dup`                                                                                                                                    |
 | Production dependency audit (0 high/critical)                                                                                                  | `npm run audit:prod` · `pip-audit -r ml-service/requirements.txt`                                                                                |
 | OpenAPI spec (regenerate after route/schema changes)                                                                                           | `npm run openapi`                                                                                                                                |
-| Backend tests + coverage (all `src` ≥ 95% lines, each service glob ≥ 97%; with `REDIS_URL` set the Redis suite is included)                    | `npm --prefix backend run test:coverage`                                                                                                         |
+| Backend tests + coverage (all `src` ≥ 97% lines with the Redis suite, ≥ 95% without; each service glob ≥ 97%)                                  | `npm --prefix backend run test:coverage`                                                                                                         |
 | Backend mutation (Stryker, break 95)                                                                                                           | `npm --prefix backend run test:mutation`                                                                                                         |
 | Backend Redis / concurrency suites                                                                                                             | `npm --prefix backend run test:redis` · `test:concurrency`                                                                                       |
 | Frontend tests + coverage (all `src` ≥ 95% lines, ≥ 90% branches)                                                                              | `npm --prefix frontend run test:coverage`                                                                                                        |
@@ -127,7 +141,7 @@ Error codes, branded ids, domain value sets and the ML contracts are defined onc
 - [ADR-025: Atomic Writes & ML Immutability](docs/adr/025-transactions-and-ml-immutability.md)
 - [OpenAPI spec (generated)](docs/openapi.json)
 - [Owner actions (settings only the repository owner can change)](docs/quality/owner-actions.md)
-- [Quality Before/After Audit](docs/quality/after.md)
+- [Quality before and after the 97-98 programme](docs/quality/after.md) (baseline: [before.md](docs/quality/before.md); earlier programme: [previous-programme.md](docs/quality/previous-programme.md))
 
 ## How It Works: Automated Low-Stock Reorder (Workflow A)
 
