@@ -1,5 +1,6 @@
 // Purpose: Convert-to-PO and receive-goods dialogs for the purchase-order flow.
 // @ts-check
+import { receiptLineKey } from '../utils/receiptLines.js';
 import { Modal } from './Modal.jsx';
 
 /** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
@@ -95,10 +96,16 @@ export function ReceiveGoodsModal({ receivePo, onClose, receiveQty, setReceiveQt
     >
       {receivePo && (
         <div className="space-y-3">
-          {receivePo.items.map((item) => {
+          {receivePo.items.map((item, index) => {
             const remaining = item.orderedQty - item.receivedQty;
+            const key = receiptLineKey(item);
+            const repeated =
+              receivePo.items.filter((other) => other.productId === item.productId).length > 1;
+            const label = repeated
+              ? `Receive quantity for ${item.sku} (line ${index + 1})`
+              : `Receive quantity for ${item.sku}`;
             return (
-              <div key={item.productId} className="flex items-center justify-between gap-3">
+              <div key={key} className="flex items-center justify-between gap-3">
                 <div className="text-sm">
                   <p className="font-medium">
                     {item.sku} — {item.name}
@@ -109,12 +116,12 @@ export function ReceiveGoodsModal({ receivePo, onClose, receiveQty, setReceiveQt
                   type="number"
                   min={0}
                   max={remaining}
-                  aria-label={`Receive quantity for ${item.sku}`}
-                  value={receiveQty[item.productId] ?? remaining}
+                  aria-label={label}
+                  value={receiveQty[key] ?? remaining}
                   onChange={(e) =>
                     setReceiveQty((prev) => ({
                       ...prev,
-                      [item.productId]: Number(e.target.value),
+                      [key]: Number(e.target.value),
                     }))
                   }
                   className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-950"

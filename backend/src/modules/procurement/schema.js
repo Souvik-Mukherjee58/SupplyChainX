@@ -96,10 +96,16 @@ export const receiveGoodsSchema = z.object({
   notes: z.string().trim().max(400).optional().default(''),
   items: z
     .array(
-      z.object({
-        productId: objectIdSchema,
-        quantityReceived: z.number().int().positive(),
-      })
+      z
+        .object({
+          // The PO line to receive against. Required when the PO has the product on several lines.
+          lineId: objectIdSchema.optional(),
+          productId: objectIdSchema.optional(),
+          quantityReceived: z.number().int().positive(),
+        })
+        .refine((item) => item.lineId || item.productId, {
+          message: 'Each receipt item needs a lineId or a productId',
+        })
     )
     .min(1),
 });

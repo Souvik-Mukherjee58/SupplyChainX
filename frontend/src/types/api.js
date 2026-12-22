@@ -134,6 +134,7 @@
 
 /**
  * @typedef {object} PoLineItemDto
+ * @property {string} [_id] line id; absent on purchase orders created before lines had ids
  * @property {string} productId
  * @property {string} sku
  * @property {string} name

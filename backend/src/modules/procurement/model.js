@@ -117,7 +117,10 @@ const poItemSchema = new mongoose.Schema(
     unitCostPaise: { type: Number, required: true, min: 0 },
     lineTotalPaise: { type: Number, required: true, min: 0 },
   },
-  { _id: false }
+  // Each line gets its own _id, so a PO can order one product on several lines (different price
+  // or quantity) and a receipt can name the exact line. POs created before this have no line ids
+  // and are received by product, which is refused when ambiguous (receiptHelper.js).
+  {}
 );
 
 const purchaseOrderSchema = new mongoose.Schema(

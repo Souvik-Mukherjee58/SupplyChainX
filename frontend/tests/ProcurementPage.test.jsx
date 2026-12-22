@@ -238,6 +238,48 @@ describe('ProcurementPage — purchase orders', () => {
     });
   });
 
+  it('gives each line of a repeated product its own input and receives against line ids', async () => {
+    /** @type {Array<{ path: string, body: any }>} */
+    const calls = [];
+    const dupPo = {
+      ...PURCHASE_ORDERS[0],
+      _id: 'po3',
+      poNumber: 'PO-3',
+      items: [
+        { _id: 'l1', productId: 'p1', sku: 'SKU-1', name: 'Valve', orderedQty: 5, receivedQty: 0 },
+        { _id: 'l2', productId: 'p1', sku: 'SKU-1', name: 'Valve', orderedQty: 3, receivedQty: 1 },
+      ],
+    };
+    renderAppAt('/procurement', {
+      handlers: [
+        http.get(`${API}/procurement/purchase-orders`, () => ok([dupPo])),
+        ...baseHandlers(calls),
+      ],
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Purchase Orders' }));
+    const row = (await screen.findByText('PO-3')).closest('tr');
+    await userEvent.click(within(row).getByRole('button', { name: 'Receive Goods' }));
+    const dialog = await screen.findByRole('dialog', { name: /Receive Goods for PO-3/ });
+
+    const first = within(dialog).getByLabelText('Receive quantity for SKU-1 (line 1)');
+    const second = within(dialog).getByLabelText('Receive quantity for SKU-1 (line 2)');
+    expect(first).toHaveValue(5);
+    expect(second).toHaveValue(2);
+    fireEvent.change(first, { target: { value: '4' } });
+    fireEvent.change(second, { target: { value: '1' } });
+    expect(first).toHaveValue(4); // editing one line does not change the other
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Goods Receipt' }));
+
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.body).toEqual({
+      version: 0,
+      items: [
+        { lineId: 'l1', quantityReceived: 4 },
+        { lineId: 'l2', quantityReceived: 1 },
+      ],
+    });
+  });
+
   it('closes a received PO and hides Receive Goods on it', async () => {
     /** @type {Array<{ path: string, body: any }>} */
     const calls = [];

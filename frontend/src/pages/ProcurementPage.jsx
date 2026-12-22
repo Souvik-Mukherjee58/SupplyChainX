@@ -3,6 +3,7 @@
 import { ProcurementTableSection } from '../components/ProcurementHelpers.jsx';
 import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';
 import { ConvertToPoModal, ReceiveGoodsModal } from '../components/ProcurementPoModals.jsx';
+import { receiptLineKey } from '../utils/receiptLines.js';
 import { useProcurementController } from '../hooks/useProcurementController.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { settleHandled } from '../utils/mutations.js';
@@ -161,8 +162,8 @@ function ProcurementPoActionLayer({ ctrl }) {
               version: ctrl.receivePo.version,
               items: ctrl.receivePo.items
                 .map((item) => ({
-                  productId: item.productId,
-                  quantityReceived: Number(ctrl.receiveQty[item.productId] || 0),
+                  ...(item._id ? { lineId: item._id } : { productId: item.productId }),
+                  quantityReceived: Number(ctrl.receiveQty[receiptLineKey(item)] || 0),
                 }))
                 .filter((i) => i.quantityReceived > 0),
             },

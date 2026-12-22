@@ -60,6 +60,12 @@
     "family": "4xx"
   },
   {
+    "code": "AMBIGUOUS_RECEIPT_LINE",
+    "status": 400,
+    "message": "This product is on several lines of the PO; receive against a lineId",
+    "family": "4xx"
+  },
+  {
     "code": "OVER_RECEIPT",
     "status": 400,
     "message": "Receipt exceeds remaining ordered quantity",

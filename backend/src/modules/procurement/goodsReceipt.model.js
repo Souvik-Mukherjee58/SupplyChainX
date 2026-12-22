@@ -4,6 +4,8 @@ import mongoose from 'mongoose';
 
 const goodsReceiptItemSchema = new mongoose.Schema(
   {
+    // The PO line this quantity was received against (absent for POs created before line ids).
+    poLineId: { type: mongoose.Schema.Types.ObjectId, default: null },
     productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
     quantityReceived: { type: Number, required: true, min: 1 },
     unitCostPaise: { type: Number, required: true, min: 0 },
