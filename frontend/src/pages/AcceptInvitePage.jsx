@@ -67,6 +67,16 @@ function AcceptInviteForm({ register, errors, isSubmitting, onSubmit }) {
   );
 }
 
+/**
+ * The invite token: from the link's fragment (#token=…, which browsers never send to a server),
+ * or from ?token=… for links created before the fragment form.
+ * @param {URLSearchParams} searchParams
+ */
+function readInviteToken(searchParams) {
+  const fromHash = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('token');
+  return fromHash || searchParams.get('token') || '';
+}
+
 export function AcceptInvitePage() {
   const { acceptInvite } = useAuth();
   const [searchParams] = useSearchParams();
@@ -78,7 +88,7 @@ export function AcceptInvitePage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(acceptInviteSchema),
-    defaultValues: { token: searchParams.get('token') || '', name: '', password: '' },
+    defaultValues: { token: readInviteToken(searchParams), name: '', password: '' },
   });
 
   const onSubmit = async (/** @type {AcceptInviteValues} */ values) => {

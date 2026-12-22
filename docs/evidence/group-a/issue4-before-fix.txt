@@ -1,0 +1,8 @@
+﻿$ npx vitest run tests/integration/invites.test.js  # source at c601a7d
+
+AssertionError: expected 201 to be 403 // Object.is equality
+AssertionError: expected undefined to be 'https://app.example.test/accept-invitΓÇª' // Object.is equality
+AssertionError: expected [] to deeply equal [ ObjectContaining{ΓÇª} ]
+      Tests  4 failed | 7 passed (11)
+
+

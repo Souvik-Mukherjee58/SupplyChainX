@@ -7,11 +7,14 @@ import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
 import { authRepository } from '../auth/repository.js';
 import { rbacRepository } from './repository.js';
+import { canGrantRole } from '@supplychainx/shared/domain';
 import { PERMISSIONS } from './schema.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
+/** @typedef {import('../../types/common.js').LoggerLike} LoggerLike */
+/** @typedef {import('./inviteDelivery.js').InviteDelivery} InviteDelivery */
 
 /** @param {string} rawToken */
 function hashInviteToken(rawToken) {
@@ -28,14 +31,44 @@ function hashInviteToken(rawToken) {
  * @property {string | null | undefined} [requestId]
  */
 
+/** @param {UserRole} actorRole @param {UserRole} role */
+function assertCanGrant(actorRole, role) {
+  if (!canGrantRole(actorRole, role)) {
+    throw new AppError(403, 'ROLE_NOT_GRANTABLE', 'You can only grant roles below your own');
+  }
+}
+
 /**
- * @param {AppConfig} config
+ * Hand the link to the delivery port. The inviter gets the link in the response anyway, so a
+ * failed delivery is logged and does not fail the invitation.
+ * @param {{ inviteDelivery: InviteDelivery, logger: LoggerLike | null }} deps
+ * @param {{ _id: import('mongoose').Types.ObjectId, email: string, role: string, expiresAt: Date }} invite
+ * @param {string} inviteUrl
+ */
+async function deliverInvite({ inviteDelivery, logger }, invite, inviteUrl) {
+  try {
+    await inviteDelivery.deliver({
+      inviteId: invite._id.toString(),
+      email: invite.email,
+      role: invite.role,
+      inviteUrl,
+      expiresAt: invite.expiresAt,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    logger?.warn({ err: msg, inviteId: invite._id.toString() }, 'Invitation delivery failed');
+  }
+}
+
+/**
+ * @param {{ config: AppConfig, inviteDelivery: InviteDelivery, logger: LoggerLike | null }} deps
  * @param {CreateInviteParams} params
  */
 async function executeCreateInvite(
-  config,
+  { config, inviteDelivery, logger },
   { orgId, actorUserId, actorRole, email, role, requestId }
 ) {
+  assertCanGrant(actorRole, role);
   const existingUser = await authRepository.findUserByEmail(email);
   if (existingUser) {
     throw new AppError(409, 'EMAIL_EXISTS', 'A user with this email already exists');
@@ -63,10 +96,10 @@ async function executeCreateInvite(
     return created;
   });
 
-  const invitePath = `/accept-invite?token=${rawToken}`;
-  if (config.NODE_ENV === 'development') {
-    process.stdout.write(`[DEV INVITE] ${email} (${role}) -> ${config.CORS_ORIGIN}${invitePath}\n`);
-  }
+  // The token goes in the fragment: browsers never send it to a server or in a Referer header.
+  const invitePath = `/accept-invite#token=${rawToken}`;
+  const inviteUrl = `${config.CORS_ORIGIN}${invitePath}`;
+  await deliverInvite({ inviteDelivery, logger }, invite, inviteUrl);
 
   return {
     invite: {
@@ -75,7 +108,10 @@ async function executeCreateInvite(
       role: invite.role,
       expiresAt: invite.expiresAt,
     },
-    ...(config.NODE_ENV !== 'production' ? { inviteToken: rawToken, invitePath } : {}),
+    // Returned in every environment: the inviter shares the link when no mailer is wired.
+    inviteToken: rawToken,
+    invitePath,
+    inviteUrl,
   };
 }
 
@@ -100,6 +136,7 @@ async function executeUpdateUserRole({
   if (String(actorUserId) === String(targetUserId)) {
     throw new AppError(400, 'SELF_ROLE_CHANGE', 'Users cannot change their own role');
   }
+  assertCanGrant(actorRole, role);
 
   const updated = await withTransaction(async (session) => {
     const user = await authRepository.updateUserRoleByOrg(
@@ -131,8 +168,12 @@ async function executeUpdateUserRole({
   };
 }
 
-/** @param {AppConfig} config */
-export function createRbacService(config) {
+/**
+ * @param {AppConfig} config
+ * @param {{ inviteDelivery?: InviteDelivery | undefined, logger?: LoggerLike | null }} [deps]
+ */
+export function createRbacService(config, { inviteDelivery, logger = null } = {}) {
+  const delivery = inviteDelivery ?? { deliver: async () => undefined };
   return {
     getPermissionsMatrix() {
       return PERMISSIONS;
@@ -165,7 +206,8 @@ export function createRbacService(config) {
     },
 
     /** @param {CreateInviteParams} params */
-    createInvite: (params) => executeCreateInvite(config, params),
+    createInvite: (params) =>
+      executeCreateInvite({ config, inviteDelivery: delivery, logger }, params),
     updateUserRole: executeUpdateUserRole,
   };
 }

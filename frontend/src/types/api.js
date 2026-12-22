@@ -63,6 +63,7 @@
  * @property {{ id: string, email: string, role: UserRole, expiresAt: string }} invite
  * @property {string} [inviteToken]
  * @property {string} [invitePath]
+ * @property {string} [inviteUrl] absolute link with the token in its fragment; share it with the invitee
  */
 
 /**

@@ -90,6 +90,12 @@
     "family": "4xx"
   },
   {
+    "code": "ROLE_NOT_GRANTABLE",
+    "status": 403,
+    "message": "You can only grant roles below your own",
+    "family": "4xx"
+  },
+  {
     "code": "TOKEN_REUSE_DETECTED",
     "status": 401,
     "message": "Refresh token reuse detected",

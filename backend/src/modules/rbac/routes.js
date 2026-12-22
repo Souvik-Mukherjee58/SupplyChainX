@@ -15,10 +15,13 @@ import { createRbacController } from './controller.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 
-/** @param {AppConfig} config */
-export function createRbacRouter(config) {
+/**
+ * @param {AppConfig} config
+ * @param {Parameters<typeof createRbacController>[1]} [deps]
+ */
+export function createRbacRouter(config, deps) {
   const router = Router();
-  const controller = createRbacController(config);
+  const controller = createRbacController(config, deps);
 
   router.use(authenticate(config));
 

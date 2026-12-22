@@ -14,6 +14,31 @@ export const ROLES = Object.freeze([
 
 /** @typedef {(typeof ROLES)[number]} UserRole */
 
+/**
+ * Authority of each role, for deciding who may grant which role. Higher grants lower.
+ * @type {Record<UserRole, number>}
+ */
+const ROLE_AUTHORITY = {
+  owner: 3,
+  supply_chain_manager: 2,
+  procurement_manager: 1,
+  inventory_manager: 1,
+  warehouse_manager: 1,
+  analyst: 0,
+};
+
+/**
+ * Whether `actorRole` may give someone `targetRole`, by invitation or role change. Owners may grant
+ * any role, including owner; everyone else only roles strictly below their own, so no one can
+ * create a peer or a superior of themselves.
+ * @param {UserRole} actorRole
+ * @param {UserRole} targetRole
+ */
+export function canGrantRole(actorRole, targetRole) {
+  if (actorRole === 'owner') return true;
+  return ROLE_AUTHORITY[targetRole] < ROLE_AUTHORITY[actorRole];
+}
+
 /** Roles told about stock and reorder events. */
 /** @type {readonly UserRole[]} */
 export const INVENTORY_ALERT_ROLES = Object.freeze([

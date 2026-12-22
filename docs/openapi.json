@@ -4494,6 +4494,7 @@
                   "INVALID_INVITE",
                   "SELF_ROLE_CHANGE",
                   "SELF_APPROVAL_FORBIDDEN",
+                  "ROLE_NOT_GRANTABLE",
                   "TOKEN_REUSE_DETECTED",
                   "EMPTY_FILE",
                   "INVALID_FILE_SIGNATURE",

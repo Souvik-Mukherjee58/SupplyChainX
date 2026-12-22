@@ -1,0 +1,10 @@
+﻿$ npx vitest run tests/integration/invites.test.js tests/unit/role-ceiling.test.js tests/integration/service-guards.test.js
+
+      Tests  28 passed (28)
+
+
+$ (frontend) npx vitest run tests/TeamAndInvite.test.jsx
+
+      Tests  11 passed (11)
+
+
