@@ -114,7 +114,7 @@ describe('outbox per-aggregate ordering', () => {
     expect(row?.attempts).toBe(1);
   });
 
-  it('a stock movement tags both of its events with its stock position as the aggregate', async () => {
+  it('a stock movement orders each kind of event per stock position, independently', async () => {
     const app = createApp({ config: loadConfig(process.env), apiRateLimitPerIp: 1000 });
     const reg = await request(app)
       .post('/api/v1/auth/register')
@@ -164,7 +164,10 @@ describe('outbox per-aggregate ordering', () => {
       'inventory.anomaly_check',
       'inventory.low_stock',
     ]);
-    const expected = `inventory:${orgId}:${ids.productId}:${ids.warehouseId}`;
-    expect(events.map((e) => e.aggregateKey)).toEqual([expected, expected]);
+    const position = `inventory:${orgId}:${ids.productId}:${ids.warehouseId}`;
+    expect(events.map((e) => e.aggregateKey)).toEqual([
+      `${position}:anomaly_check`,
+      `${position}:low_stock`,
+    ]);
   });
 });

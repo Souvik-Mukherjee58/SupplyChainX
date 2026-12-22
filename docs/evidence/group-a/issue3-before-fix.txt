@@ -1,0 +1,14 @@
+$ npx vitest run tests/integration/anomaly-does-not-block-reorder.test.js  # source at 346b73a
+
+AssertionError: expected 'PENDING' to be 'COMPLETED' // Object.is equality
+AssertionError: expected [] to deeply equal [ 'inventory.low_stock' ]
+      Tests  2 failed | 1 passed (3)
+
+
+
+$ REDIS_URL=redis://127.0.0.1:6379/15 npx vitest run --config vitest.redis.config.js tests/integration-redis/anomaly-does-not-block-reorder.test.js  # test as committed, movementHelpers.js at 346b73a
+
+AssertionError: expected +0 to be 1 // Object.is equality
+      Tests  1 failed (1)
+
+
