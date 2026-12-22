@@ -43,11 +43,25 @@ export function rankSuppliersByOnTimeRate(suppliers) {
 }
 
 /**
+ * Put the product's preferred supplier first when it is among the active candidates; otherwise
+ * keep the on-time ranking.
+ * @param {RankedSupplier[]} ranked
+ * @param {import('mongoose').Types.ObjectId | string | null | undefined} preferredSupplierId
+ * @returns {RankedSupplier[]}
+ */
+export function preferSupplier(ranked, preferredSupplierId) {
+  if (!preferredSupplierId) return ranked;
+  const preferred = ranked.find((s) => String(s._id) === String(preferredSupplierId));
+  return preferred ? [preferred, ...ranked.filter((s) => s !== preferred)] : ranked;
+}
+
+/**
  * @param {{
  *   currentStock: number,
  *   forecastTotalQty: number,
  *   reorderPoint?: number | undefined,
- *   safetyStock?: number | undefined
+ *   safetyStock?: number | undefined,
+ *   onOrderQty?: number | undefined
  * }} params
  */
 export function computeSuggestedReorderQty({
@@ -55,12 +69,23 @@ export function computeSuggestedReorderQty({
   forecastTotalQty,
   reorderPoint,
   safetyStock,
+  onOrderQty = 0,
 }) {
   const safetyStockUsed = safetyStock ?? Math.max(1, Math.ceil((reorderPoint || 1) * 0.5));
   const forecastedDemand = Math.max(0, Math.ceil(forecastTotalQty || 0));
-  const suggestedQty = Math.max(1, forecastedDemand + safetyStockUsed - currentStock);
-  const explanation = `Suggested qty = max(1, ceil(forecastDemand(${forecastedDemand})) + safetyStock(${safetyStockUsed}) - currentStock(${currentStock})) = ${suggestedQty}`;
-  return { suggestedQty, safetyStockUsed, forecastedDemand, explanation };
+  const need = forecastedDemand + safetyStockUsed - currentStock - onOrderQty;
+  // Stock already on order that covers the need means nothing more should be ordered.
+  const coveredByOnOrder = onOrderQty > 0 && need <= 0;
+  const suggestedQty = coveredByOnOrder ? 0 : Math.max(1, need);
+  const explanation = `Suggested qty = max(1, ceil(forecastDemand(${forecastedDemand})) + safetyStock(${safetyStockUsed}) - currentStock(${currentStock}) - onOrder(${onOrderQty})) = ${suggestedQty}`;
+  return {
+    suggestedQty,
+    safetyStockUsed,
+    forecastedDemand,
+    onOrderQty,
+    coveredByOnOrder,
+    explanation,
+  };
 }
 
 /**

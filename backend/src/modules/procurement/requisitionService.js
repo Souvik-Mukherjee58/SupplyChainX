@@ -60,6 +60,7 @@ export const requisitionService = {
           warehouseId: warehouse._id,
           supplierId: data.supplierId || null,
           requesterId: actorUserId,
+          submittedBy: data.submit ? actorUserId : null,
           items: resolvedItems,
           totalAmountPaise,
           status,
@@ -114,7 +115,7 @@ export const requisitionService = {
           orgId,
           expectedVersion: version,
           expectedStatus: current.status,
-          updates: { status: 'SUBMITTED' },
+          updates: { status: 'SUBMITTED', submittedBy: actorUserId },
         },
         session
       );

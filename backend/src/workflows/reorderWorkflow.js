@@ -1,12 +1,14 @@
 // Purpose: Low-stock workflow: decide whether to reorder and create one draft requisition per event.
 // @ts-check
 import { computeLineTotalPaise } from '../utils/money.js';
+import { onOrderRepository } from '../modules/procurement/onOrder.repository.js';
 import { productRepository } from '../modules/products/repository.js';
 import { supplierRepository } from '../modules/suppliers/repository.js';
 import {
   buildAutoReorderNotes,
   computeSuggestedReorderQty,
   findExistingAutoReorder,
+  preferSupplier,
   rankSuppliersByOnTimeRate,
 } from './reorderHelpers.js';
 import { resolveForecastDemand } from './reorderForecast.js';
@@ -47,8 +49,70 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
     return { skipResult: dup };
   }
   const suppliers = await supplierRepository.findActiveByOrg(orgId, session);
-  const rankedSuppliers = rankSuppliersByOnTimeRate(suppliers);
+  const rankedSuppliers = preferSupplier(
+    rankSuppliersByOnTimeRate(suppliers),
+    product.preferredSupplierId
+  );
   return { product, warehouseId, rankedSuppliers };
+}
+
+/**
+ * Decide supplier, horizon and quantity for an automatic reorder: the preferred or best-ranked
+ * supplier's lead time sets the horizon, and stock already on order is subtracted.
+ * @param {{
+ *   orgId: IdLike,
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number, safetyStock?: number },
+ *   warehouseId: IdLike,
+ *   balanceAfter: number,
+ *   rankedSuppliers: RankedSupplier[],
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn,
+ *   requestId: string | null,
+ *   session: MongoSession
+ * }} params
+ */
+async function planReorder({
+  orgId,
+  product,
+  warehouseId,
+  balanceAfter,
+  rankedSuppliers,
+  config,
+  fetchImpl,
+  requestId,
+  session,
+}) {
+  const bestSupplier = rankedSuppliers[0] ?? null;
+  const horizonDays = bestSupplier?.leadTimeDays ?? 14;
+  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
+    orgId,
+    product,
+    warehouseId,
+    horizonDays,
+    config,
+    fetchImpl,
+    requestId,
+  });
+  const onOrderQty = await onOrderRepository.sumQuantityOnOrder(
+    { orgId, warehouseId, productId: product._id },
+    session
+  );
+  const calc = computeSuggestedReorderQty({
+    currentStock: balanceAfter,
+    forecastTotalQty,
+    reorderPoint: product.reorderPoint,
+    safetyStock: product.safetyStock,
+    onOrderQty,
+  });
+  const skipResult = calc.coveredByOnOrder
+    ? {
+        skipped: true,
+        reason: 'covered_by_stock_on_order',
+        onOrderQty: calc.onOrderQty,
+        explanation: calc.explanation,
+      }
+    : null;
+  return { bestSupplier, horizonDays, calc, forecastSource, forecastModelInfo, skipResult };
 }
 
 /**
@@ -77,23 +141,19 @@ async function executeAutoReorder({
   requestId,
   session,
 }) {
-  const bestSupplier = rankedSuppliers[0] ?? null;
-  const horizonDays = bestSupplier?.leadTimeDays ?? 14;
-  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
+  const plan = await planReorder({
     orgId,
     product,
     warehouseId,
-    horizonDays,
+    balanceAfter,
+    rankedSuppliers,
     config,
     fetchImpl,
     requestId,
+    session,
   });
-  const calc = computeSuggestedReorderQty({
-    currentStock: balanceAfter,
-    forecastTotalQty,
-    reorderPoint: product.reorderPoint,
-    safetyStock: product.safetyStock,
-  });
+  if (plan.skipResult) return plan.skipResult;
+  const { bestSupplier, horizonDays, calc, forecastSource, forecastModelInfo } = plan;
   const createdReq = await persistReorderDraft({
     orgId,
     warehouseId,

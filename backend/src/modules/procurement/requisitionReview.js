@@ -10,6 +10,25 @@ import { procurementRepository } from './repository.js';
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 
 /**
+ * Separation of duties: neither the requester nor the user who submitted a requisition may
+ * approve it. Auto-reorders have a system requester, so the submitter check is what applies there.
+ * @param {{ requesterId: unknown, submittedBy?: unknown }} current
+ * @param {IdLike} actorUserId
+ */
+function assertNotOwnRequisition(current, actorUserId) {
+  const isOwnRequest = String(current.requesterId) === String(actorUserId);
+  const isOwnSubmission =
+    Boolean(current.submittedBy) && String(current.submittedBy) === String(actorUserId);
+  if (isOwnRequest || isOwnSubmission) {
+    throw new AppError(
+      403,
+      'SELF_APPROVAL_FORBIDDEN',
+      'Approver cannot be the requester or the submitter'
+    );
+  }
+}
+
+/**
  * @param {{
  *   orgId: IdLike,
  *   actorUserId: IdLike,
@@ -42,13 +61,7 @@ export async function executeApproveRequisition({
       );
     }
 
-    if (String(current.requesterId) === String(actorUserId)) {
-      throw new AppError(
-        403,
-        'SELF_APPROVAL_FORBIDDEN',
-        'Approver cannot be the same user as requester'
-      );
-    }
+    assertNotOwnRequisition(current, actorUserId);
 
     const updated = await procurementRepository.updateRequisitionVersioned(
       {

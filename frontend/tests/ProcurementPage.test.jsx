@@ -200,6 +200,30 @@ describe('ProcurementPage — requisitions', () => {
     expect(await screen.findByText('Requisition was modified concurrently')).toBeInTheDocument();
   });
 
+  it('does not offer review actions to the user who submitted the requisition', async () => {
+    renderAppAt('/procurement', {
+      handlers: [
+        http.get(`${API}/procurement/requisitions`, () =>
+          ok([
+            {
+              _id: 'r9',
+              reqNumber: 'REQ-9',
+              status: 'SUBMITTED',
+              version: 2,
+              requesterId: { _id: 'someone-else', name: 'Raj' },
+              submittedBy: 'u1',
+              totalAmountPaise: 100,
+            },
+          ])
+        ),
+        ...baseHandlers([]),
+      ],
+    });
+    const row = (await screen.findByText('REQ-9')).closest('tr');
+    expect(within(row).queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument();
+    expect(within(row).getByText('Awaiting another approver')).toBeInTheDocument();
+  });
+
   it('hides every write action from read-only users', async () => {
     renderAppAt('/procurement', {
       role: 'analyst',

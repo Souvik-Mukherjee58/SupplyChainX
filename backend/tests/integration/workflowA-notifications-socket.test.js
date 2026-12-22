@@ -200,16 +200,32 @@ describe('Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2
     // Still strictly 1 draft requisition
     expect(await Requisition.countDocuments({ orgId, source: 'auto_reorder' })).toBe(1);
 
-    // Human can submit and approve the auto_reorder draft (not self-approval blocked)
+    // A human submits the auto_reorder draft; a different human approves it (separation of duties:
+    // the submitter may not approve their own submission).
     const submitRes = await request(app)
       .post(`/api/v1/procurement/requisitions/${autoReq._id}/submit`)
       .set('Authorization', `Bearer ${token}`)
       .send({ version: autoReq.version });
     expect(submitRes.status).toBe(200);
 
-    const approveRes = await request(app)
+    const bySubmitter = await request(app)
       .post(`/api/v1/procurement/requisitions/${autoReq._id}/approve`)
       .set('Authorization', `Bearer ${token}`)
+      .send({ version: submitRes.body.data.version });
+    expect(bySubmitter.status).toBe(403);
+
+    const invite = await request(app)
+      .post('/api/v1/rbac/invites')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ email: 'wf-a-approver@test.dev', role: 'procurement_manager' });
+    const approver = await request(app).post('/api/v1/auth/accept-invite').send({
+      token: invite.body.data.inviteToken,
+      name: 'Approver',
+      password: 'StrongPassword123!',
+    });
+    const approveRes = await request(app)
+      .post(`/api/v1/procurement/requisitions/${autoReq._id}/approve`)
+      .set('Authorization', `Bearer ${approver.body.data.accessToken}`)
       .send({ version: submitRes.body.data.version });
     expect(approveRes.status).toBe(200);
     expect(approveRes.body.data.status).toBe('APPROVED');

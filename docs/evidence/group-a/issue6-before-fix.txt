@@ -1,0 +1,23 @@
+﻿$ npx vitest run tests/integration/procurement-approval-rules.test.js  # source at 7905f3d
+
+     × the user who submitted a requisition cannot approve it; a third user can 511ms
+     × whoever submits an automatic reorder cannot approve it 325ms
+     × an auto-reorder goes to the product's preferred supplier even when another ranks higher 276ms
+     × reduces the suggested quantity by what open purchase orders will still deliver 390ms
+     × does not reorder at all when stock on order already covers the need 352ms
+     × an approved but not yet converted requisition also counts as on order 304ms
+AssertionError: expected 200 to be 403 // Object.is equality
+AssertionError: expected 200 to be 403 // Object.is equality
+AssertionError: expected '6b2a8d20bdb51b25d1333310' to be '6b2a8d20bdb51b25d133330e' // Object.is equality
+AssertionError: expected 8 to be 5 // Object.is equality
+AssertionError: expected { …(18) } to be null
+AssertionError: expected { …(18) } to be null
+      Tests  6 failed | 2 passed (8)
+
+
+
+$ (frontend) npx vitest run tests/ProcurementPage.test.jsx -t "submitted the requisition"  # ProcurementActionButtons.jsx at 7905f3d
+
+      Tests  1 failed | 10 skipped (11)
+
+

@@ -151,6 +151,7 @@
  * @property {{ _id?: string, code?: string } | null} [warehouseId]
  * @property {{ _id?: string, code?: string, name?: string } | null} [supplierId]
  * @property {{ _id?: string, name?: string } | string | null} [requesterId]
+ * @property {{ _id?: string } | string | null} [submittedBy] who submitted it; may not approve it
  * @property {number} totalAmountPaise
  * @property {string} status
  * @property {number} version

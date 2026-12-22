@@ -73,6 +73,10 @@ export const REQUISITION_STATUSES = Object.freeze([
 /** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
 export const PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
 
+/** Purchase orders that still have goods to deliver. */
+/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED']} */
+export const OPEN_PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED']);
+
 /** @type {readonly ['LABEL_CREATED', 'IN_TRANSIT', 'DELAYED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED']} */
 export const SHIPMENT_STATUSES = Object.freeze([
   'LABEL_CREATED',

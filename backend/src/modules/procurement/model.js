@@ -46,6 +46,13 @@ const requisitionSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    // Who moved it to SUBMITTED. Like the requester, the submitter may not approve it: auto-reorder
+    // drafts have a system requester, so this is what stops a user approving their own submission.
+    submittedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     approverId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
