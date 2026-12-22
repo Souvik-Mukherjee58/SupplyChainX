@@ -1,0 +1,14 @@
+$ (after) same ports: npx playwright test e2e/forecast.spec.js e2e/procurement.spec.js
+  3 passed (2.0m)
+
+$ (after) same ports: npx playwright test   # complete suite
+[1/9] e2e\dlq-admin.spec.js:9:1 › DLQ Admin: inspect pending dead-letter job and trigger idempotent replay
+[2/9] e2e\analytics-csv.spec.js:4:1 › Analytics & CSV export: warehouse filter updates overview and exports valid org-scoped CSV
+[3/9] e2e\forecast.spec.js:29:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations
+[4/9] e2e\forecast.spec.js:55:1 › Demand Forecast: a SKU without enough history is explained, not forecast as zero
+[5/9] e2e\procurement.spec.js:4:1 › Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory
+[6/9] e2e\rbac-roles.spec.js:4:1 › RBAC role-hidden UI: read-only analyst cannot access DLQ Admin or mutation buttons
+[7/9] e2e\workflow-a.spec.js:4:1 › Workflow A: stock drop below reorderPoint -> auto DRAFT requisition -> human submit & approve -> PO
+[8/9] e2e\workflow-b-delay.spec.js:9:1 › Workflow B: create shipment with delay flag -> Predict Delay Risk -> synthetic badge + explanation
+[9/9] e2e\workflow-c-anomaly.spec.js:4:1 › Workflow C: extreme stock spike receipt triggers AnomalyAlert -> inspect and acknowledge
+  9 passed (2.7m)

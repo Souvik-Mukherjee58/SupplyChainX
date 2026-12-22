@@ -1,0 +1,19 @@
+$ (before) E2E_API_PORT=4100 E2E_WEB_PORT=5273 E2E_ML_PORT=8100 npx playwright test e2e/forecast.spec.js e2e/procurement.spec.js  # specs at 25f5740/009ccf9
+[1/2] e2e\forecast.spec.js:9:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations
+[2/2] e2e\procurement.spec.js:4:1 › Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory
+  1) e2e\forecast.spec.js:9:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByText(/Active ML Model/i)
+    Error: element(s) not found
+      - Expect "toBeVisible" getByText(/Active ML Model/i) with timeout 5000ms
+    > 37 |   await expect(page.getByText(/Active ML Model/i)).toBeVisible();
+      38 |   await expect(page.getByText(/demand_forecast/i)).toBeVisible();
+  2) e2e\procurement.spec.js:4:1 › Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory 
+    Error: locator.textContent: Test timeout of 90000ms exceeded.
+    > 82 |   const scmNotice = await page.getByText(/Invite created!/i).textContent();
+  2 failed
+    e2e\forecast.spec.js:9:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations 
+
+# Page snapshots at failure:
+  forecast: status: Not enough sales history to forecast SKU--MFJSF (1 week; at least 2 needed). Reorders use the historical average instead.
+  procurement: "Invitation created for scm-proc-...@e2e.test. Copy this link and send it to them: http://localhost:5273/accept-invite#token=<64 hex>"
