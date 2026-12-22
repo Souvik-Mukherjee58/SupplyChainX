@@ -1,0 +1,5 @@
+﻿$ npx vitest run tests/integration/outbox-starvation.test.js
+
+      Tests  4 passed (4)
+
+

@@ -1,0 +1,8 @@
+﻿$ npx vitest run tests/integration/outbox-starvation.test.js  # source at 6e0ae81
+
+AssertionError: expected [] to deeply equal [ 'other-1' ]
+AssertionError: expected [] to deeply equal [ 'free-1', 'unkeyed-1' ]
+AssertionError: expected [ 'long-1' ] to deeply equal [ Array(4) ]
+      Tests  3 failed | 1 passed (4)
+
+
