@@ -297,6 +297,11 @@
           "title": "Granularity",
           "type": "string"
         },
+        "historyWeeks": {
+          "minimum": 0,
+          "title": "Historyweeks",
+          "type": "integer"
+        },
         "horizonDays": {
           "title": "Horizondays",
           "type": "integer"
@@ -324,6 +329,15 @@
           "title": "Sku",
           "type": "string"
         },
+        "status": {
+          "enum": [
+            "ok",
+            "low_history",
+            "insufficient_history"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
         "totalPredictedQty": {
           "title": "Totalpredictedqty",
           "type": "number"
@@ -340,7 +354,9 @@
         "metrics",
         "totalPredictedQty",
         "forecast",
-        "featureContributions"
+        "featureContributions",
+        "status",
+        "historyWeeks"
       ],
       "title": "ForecastResponse",
       "type": "object"

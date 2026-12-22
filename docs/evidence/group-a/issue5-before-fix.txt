@@ -1,0 +1,37 @@
+$ pytest tests/test_cold_start.py  # source at 1eeeb9e
+E       KeyError: 'status'
+E       KeyError: 'status'
+E       KeyError: 'status'
+E       KeyError: 'status'
+E           assert 17.53 == 13.53 ± 1.4e-05
+E             comparison failed
+E           assert 24.62 == 218.61999999999998 ± 2.2e-04
+E             comparison failed
+E       assert 6.0 == 600.0000000000002 ± 6.0e-04
+E         comparison failed
+FAILED tests/test_cold_start.py::test_an_unseen_sku_gets_an_explicit_insufficient_history_result
+FAILED tests/test_cold_start.py::test_a_single_week_of_history_is_still_insufficient
+FAILED tests/test_cold_start.py::test_a_low_history_sku_is_forecast_from_its_own_level_and_flagged
+FAILED tests/test_cold_start.py::test_a_sku_with_enough_history_is_ok - KeyEr...
+FAILED tests/test_cold_start.py::test_interval_width_scales_with_the_skus_own_level[1]
+FAILED tests/test_cold_start.py::test_interval_width_scales_with_the_skus_own_level[100]
+FAILED tests/test_cold_start.py::test_a_small_sku_no_longer_gets_the_panel_wide_band
+7 failed, 1 warning in 6.30s
+
+# Probe at 1eeeb9e (seeded model: q10=-5, q90=6, default_sku_mean=20)
+unseen SKU, empty history: totalPredictedQty=16.56, inputs={'lag_1w': 20.0, 'rolling_mean_8w': 20.0}
+SKU at 1/day: pred=11.53 band=[6.53, 17.53] upper-pred=6.00
+SKU at 100/day: pred=18.62 band=[13.62, 24.62] upper-pred=6.00
+
+$ (backend) npx vitest run tests/integration/reorder-cold-start.test.js  # reorderForecast.js at 1eeeb9e, with the ML response fields added
+
+AssertionError: expected 'Auto-reorder (ml_forecast: random_forâ€¦' to contain 'historical_fallback'
+      Tests  1 failed | 1 passed (2)
+
+
+
+$ (frontend) npx vitest run tests/SparseData.test.jsx  # ForecastResultSection at 1eeeb9e
+
+      Tests  2 failed | 11 passed (13)
+
+

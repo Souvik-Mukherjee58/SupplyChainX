@@ -211,6 +211,20 @@ class EmptySkuHistoryError(ValueError):
         super().__init__("No SKU history available before selection_cutoff_week")
 
 
+class UnknownForecastStatusError(ValueError):
+    """Raised when a forecast response carries a status outside shared/forecastStatuses.json."""
+
+    def __init__(self, status: str) -> None:
+        super().__init__(f"Unknown forecast status: {status}")
+
+
+class EmptyForecastHistoryError(ValueError):
+    """Raised when a weekly series is requested for a SKU with no history at all."""
+
+    def __init__(self) -> None:
+        super().__init__("A weekly series needs at least one history point")
+
+
 class InsufficientSkuHistoryError(ValueError):
     """Raised when zero SKUs meet minimum weekly history thresholds."""
 

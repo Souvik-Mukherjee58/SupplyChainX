@@ -4,9 +4,11 @@ from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from app.exceptions import EmptyForecastHistoryError
 from app.explain import aggregate_daily_history_to_weekly
 from app.features import FEATURE_COLUMNS, build_forecast_features
 from app.features_v2 import (
@@ -73,14 +75,11 @@ def test_forecast_features_are_strictly_causal_lags(weekly: list[int], start_off
         min_size=1,
         max_size=60,
     ),
-    default_mean=st.floats(min_value=0, max_value=100, allow_nan=False),
 )
-def test_weekly_aggregation_preserves_total_demand(
-    points: list[tuple[int, int]], default_mean: float
-) -> None:
+def test_weekly_aggregation_preserves_total_demand(points: list[tuple[int, int]]) -> None:
     base = date(2025, 1, 6)
     history = [HistoryPoint(date=base + timedelta(days=d), quantity=q) for d, q in points]
-    last_week, series = aggregate_daily_history_to_weekly(history, default_mean)
+    last_week, series = aggregate_daily_history_to_weekly(history)
     assert last_week.weekday() == 0
     assert len(series) >= 8
     observed_weeks = ((max(d for d, _ in points) // 7) - (min(d for d, _ in points) // 7)) + 1
@@ -89,10 +88,11 @@ def test_weekly_aggregation_preserves_total_demand(
     assert all(v >= 0 for v in series)
 
 
-def test_weekly_aggregation_of_empty_history_uses_default_mean() -> None:
-    last_week, series = aggregate_daily_history_to_weekly([], 7.5)
-    assert last_week.weekday() == 0
-    assert series == [7.5] * 8
+def test_weekly_aggregation_of_empty_history_is_refused() -> None:
+    # Padding an empty history with the training set's average SKU is what made unseen SKUs look
+    # like average sellers; inference now reports insufficient_history instead.
+    with pytest.raises(EmptyForecastHistoryError):
+        aggregate_daily_history_to_weekly([])
 
 
 @settings(max_examples=30, deadline=None)

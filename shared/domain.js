@@ -1,5 +1,6 @@
 // Purpose: Single source for the closed domain value sets (roles, statuses, types, carriers) used by backend, frontend and tests.
 // @ts-check
+import forecastStatuses from './forecastStatuses.json' with { type: 'json' };
 import mlModelNames from './mlModelNames.json' with { type: 'json' };
 
 /** @type {readonly ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager', 'warehouse_manager', 'analyst']} */
@@ -100,6 +101,15 @@ export const ANOMALY_SEVERITIES = Object.freeze(['warning', 'critical']);
 /** @typedef {readonly ['demand_forecast', 'delivery_delay', 'inventory_anomaly']} MlModelNames */
 export const ML_MODEL_NAMES = /** @type {MlModelNames} */ (
   /** @type {unknown} */ (Object.freeze([...mlModelNames]))
+);
+
+/**
+ * Forecast response status; forecastStatuses.json is also read by ml-service/app/schemas.py.
+ * ok: 8+ weeks of the SKU's own history; low_history: 2-7 weeks; insufficient_history: no forecast.
+ */
+/** @typedef {readonly ['ok', 'low_history', 'insufficient_history']} ForecastStatuses */
+export const FORECAST_STATUSES = /** @type {ForecastStatuses} */ (
+  /** @type {unknown} */ (Object.freeze([...forecastStatuses]))
 );
 
 /** @type {readonly ['low_stock_reorder', 'shipment_delayed', 'anomaly_alert', 'system']} */

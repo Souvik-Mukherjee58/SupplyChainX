@@ -1,6 +1,7 @@
 // Purpose: Zod mirror of the ML service's Pydantic contracts; tests prove parity, and call sites take their types from here.
 // @ts-check
 import { z } from 'zod';
+import { FORECAST_STATUSES } from '@supplychainx/shared/domain';
 
 const featureContribution = z.object({
   feature: z.string(),
@@ -37,6 +38,8 @@ export const mlForecastResponseSchema = z.object({
       upperBound: z.number(),
     })
   ),
+  status: z.enum(FORECAST_STATUSES),
+  historyWeeks: z.number().int().min(0),
   ...modelInfo,
 });
 

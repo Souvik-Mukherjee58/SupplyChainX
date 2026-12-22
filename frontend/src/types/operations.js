@@ -86,6 +86,8 @@
  * @property {{ wape?: number, empirical_coverage_80?: number, mase?: number, mae?: number, rmse?: number, smape?: number }} [metrics]
  * @property {ForecastPointDto[]} [forecast]
  * @property {FeatureContributionDto[]} [featureContributions]
+ * @property {'ok' | 'low_history' | 'insufficient_history'} [status]
+ * @property {number} [historyWeeks] weeks of this SKU's own history the forecast used
  */
 
 /**

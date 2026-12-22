@@ -3,8 +3,15 @@
 from datetime import date
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic.alias_generators import to_camel
+
+from app.exceptions import UnknownForecastStatusError
+from app.shared_catalog import load_shared_json
+
+FORECAST_STATUSES: tuple[str, ...] = tuple(
+    str(s) for s in load_shared_json("forecastStatuses.json")
+)
 
 
 class CamelModel(BaseModel):
@@ -86,6 +93,18 @@ class ForecastResponse(CamelModel):
     total_predicted_qty: float
     forecast: list[ForecastPoint]
     feature_contributions: list[FeatureContribution]
+    # ok: 8+ weeks of this SKU's own history. low_history: 2-7 weeks, inputs padded with the SKU's
+    # own mean. insufficient_history: under 2 weeks; no forecast is made rather than borrowing
+    # another dataset's average.
+    status: str = Field(json_schema_extra={"enum": list(FORECAST_STATUSES)})
+    history_weeks: int = Field(ge=0)
+
+    @field_validator("status")
+    @classmethod
+    def _known_status(cls, value: str) -> str:
+        if value not in FORECAST_STATUSES:
+            raise UnknownForecastStatusError(value)
+        return value
 
 
 class DeliveryDelayRequest(CamelModel):

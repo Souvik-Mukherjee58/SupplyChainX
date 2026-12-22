@@ -59,11 +59,21 @@ async function tryMlForecast({
       return null;
     }
     const mlJson =
-      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number }} */ (
+      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number, status?: string }} */ (
         await resp.json()
       );
     const algo = mlJson.algorithm ?? 'model';
     const ver = mlJson.modelVersion ?? 'active';
+    if (mlJson.status === 'insufficient_history') {
+      // No forecast was made; its zero total is not a prediction of zero demand.
+      observeMlPrediction({
+        model: 'demand_forecast',
+        version: ver,
+        outcome: 'insufficient_history',
+        durationSec,
+      });
+      return null;
+    }
     observeMlPrediction({ model: 'demand_forecast', version: ver, outcome: 'ok', durationSec });
     return {
       forecastTotalQty: Number(mlJson.totalPredictedQty || 0),

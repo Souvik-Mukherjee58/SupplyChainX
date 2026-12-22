@@ -13,6 +13,7 @@ from app.exceptions import ModelUnavailableError
 from app.explain import (
     aggregate_daily_history_to_weekly,
     compute_feature_contributions,
+    observed_weekly_series,
     predict_single,
 )
 from app.features import build_single_step_weekly_features
@@ -68,6 +69,21 @@ class ModelRegistryBundle:
         return {name: entry.metadata for name, entry in self._models.items()}
 
 
+MIN_HISTORY_WEEKS = 2
+FULL_HISTORY_WEEKS = 8
+
+
+def interval_scale_for(sku_level: float, reference_level: float) -> float:
+    """Ratio of this SKU's weekly demand to the training panel's average SKU.
+
+    Interval residuals are in the training panel's units; multiplying by this ratio puts them in
+    the SKU's own units, so a slow mover's band is not as wide as a best seller's.
+    """
+    if reference_level <= 0:
+        return 1.0
+    return max(0.0, sku_level) / reference_level
+
+
 def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastResponse:
     """Compute multi-step weekly demand forecast, 80% bounds, and feature contributions."""
     artifact = loaded.artifact
@@ -79,12 +95,31 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
     use_log_target = bool(artifact.get("use_log_target", False))
     q10 = float(artifact.get("residual_q10", -2.0))
     q90 = float(artifact.get("residual_q90", 2.0))
-    default_mean = float(artifact.get("default_sku_mean", 10.0))
+    # The residual quantiles were measured on the training panel, whose average SKU sells
+    # `default_sku_mean` a week; they are rescaled to this SKU's own weekly level below.
+    reference_level = float(artifact.get("default_sku_mean", 0.0))
 
-    last_week_start, working_history = aggregate_daily_history_to_weekly(
-        req.history,
-        default_mean,
-    )
+    history_weeks = len(observed_weekly_series(req.history)[1]) if req.history else 0
+    if history_weeks < MIN_HISTORY_WEEKS:
+        return ForecastResponse(
+            sku=req.sku,
+            horizon_days=req.horizon_days,
+            granularity="weekly",
+            model_name="demand_forecast",
+            model_version=str(meta["version"]),
+            algorithm=str(meta["algorithm"]),
+            is_baseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
+            metrics=extract_numeric_metrics(meta),
+            total_predicted_qty=0.0,
+            forecast=[],
+            feature_contributions=[],
+            status="insufficient_history",
+            history_weeks=history_weeks,
+        )
+
+    last_week_start, observed = observed_weekly_series(req.history)
+    _, working_history = aggregate_daily_history_to_weekly(req.history)
+    interval_scale = interval_scale_for(float(np.mean(observed)), reference_level)
     horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
 
     forecast_points: list[ForecastPoint] = []
@@ -101,9 +136,9 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
                 estimator, x_step, feature_columns, feature_means, pred, use_log_target
             )
 
-        scale = math.sqrt(step)
-        lower = max(0.0, pred + q10 * scale)
-        upper = max(pred, pred + q90 * scale)
+        widen = interval_scale * math.sqrt(step)
+        lower = max(0.0, pred + q10 * widen)
+        upper = max(pred, pred + q90 * widen)
 
         forecast_points.append(
             ForecastPoint(
@@ -128,4 +163,6 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
         total_predicted_qty=total_pred,
         forecast=forecast_points,
         feature_contributions=first_step_contribs,
+        status="ok" if history_weeks >= FULL_HISTORY_WEEKS else "low_history",
+        history_weeks=history_weeks,
     )
