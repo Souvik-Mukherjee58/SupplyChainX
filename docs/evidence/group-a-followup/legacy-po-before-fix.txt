@@ -1,0 +1,16 @@
+﻿$ npx vitest run tests/integration/po-legacy-lines.test.js  # source at 25f5740 (no backfill script yet)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/po-legacy-lines.test.js [ tests/integration/po-legacy-lines.test.js ]
+Error: Cannot find module '../../scripts/migrations/backfillPoLineIds.js' imported from 
+A:/SupplyChainX/backend/tests/integration/po-legacy-lines.test.js
+ Test Files  1 failed (1)
+      Tests  no tests
+
+
+
+$ (same file without the backfill section) legacy receipt behaviour at 25f5740
+
+      Tests  2 passed (2)
+
+

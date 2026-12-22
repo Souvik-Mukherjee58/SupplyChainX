@@ -1,0 +1,8 @@
+$ npx vitest run tests/integration/po-legacy-lines.test.js
+
+      Tests  12 passed (12)
+
+
+
+# Read-only count against the running Compose database (no writes):
+{"total":3,"legacyWithoutLineIds":3,"legacyWithDuplicateProducts":[]}
