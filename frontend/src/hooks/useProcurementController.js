@@ -7,6 +7,7 @@ import { buildPoColumns, buildRequisitionColumns } from '../components/Procureme
 import { useAuth } from '../context/hooks.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { requisitionSchema } from '../schemas/index.js';
+import { initialReceiptQuantities } from '../utils/receiptLines.js';
 import { useProcurementMutations, useProcurementQueries } from './useProcurementQueries.js';
 
 /** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
@@ -52,12 +53,7 @@ function buildProcurementTabColumns({
   const poColumns = buildPoColumns({
     canReceivePo: hasPermission(permissions, 'purchase_orders', 'receive'),
     canClosePo: hasPermission(permissions, 'purchase_orders', 'close'),
-    onReceive: (row) => {
-      /** @type {Record<string, number>} */
-      const init = {};
-      for (const item of row.items) init[item.productId] = item.orderedQty - item.receivedQty;
-      onSelectReceiveModal(row, init);
-    },
+    onReceive: (row) => onSelectReceiveModal(row, initialReceiptQuantities(row)),
     onClose: (row) =>
       muts.poActionMut.mutate({ id: row._id, action: 'close', body: { version: row.version } }),
   });
@@ -69,6 +65,7 @@ function useProcurementModalsState() {
   const [poModalReq, setPoModalReq] = useState(nullReq);
   const [receivePo, setReceivePo] = useState(nullPo);
   const [receiveQty, setReceiveQty] = useState(emptyQtyMap);
+  const [receiveError, setReceiveError] = useState('');
   const [poSupplierId, setPoSupplierId] = useState('');
   const [poExpectedDate, setPoExpectedDate] = useState(() =>
     new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10)
@@ -82,6 +79,8 @@ function useProcurementModalsState() {
     receivePo,
     setReceivePo,
     receiveQty,
+    receiveError,
+    setReceiveError,
     setReceiveQty,
     poSupplierId,
     setPoSupplierId,
@@ -128,6 +127,7 @@ export function useProcurementController() {
       state.setPoModalReq(row);
     },
     onSelectReceiveModal: (row, init) => {
+      state.setReceiveError('');
       state.setReceiveQty(init);
       state.setReceivePo(row);
     },

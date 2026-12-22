@@ -304,6 +304,123 @@ describe('ProcurementPage — purchase orders', () => {
     });
   });
 
+  describe('receive dialog payload', () => {
+    /** @param {any[]} items */
+    const poWith = (items) => ({
+      ...PURCHASE_ORDERS[0],
+      _id: 'po7',
+      poNumber: 'PO-7',
+      version: 4,
+      items,
+    });
+    const line = (/** @type {Record<string, unknown>} */ over) => ({
+      productId: 'p1',
+      sku: 'SKU-1',
+      name: 'Valve',
+      orderedQty: 10,
+      receivedQty: 4,
+      ...over,
+    });
+
+    /** @param {any} po */
+    async function openReceive(po) {
+      /** @type {Array<{ path: string, body: any }>} */
+      const calls = [];
+      renderAppAt('/procurement', {
+        handlers: [
+          http.get(`${API}/procurement/purchase-orders`, () => ok([po])),
+          ...baseHandlers(calls),
+        ],
+      });
+      await userEvent.click(await screen.findByRole('button', { name: 'Purchase Orders' }));
+      const row = (await screen.findByText(po.poNumber)).closest('tr');
+      await userEvent.click(within(row).getByRole('button', { name: 'Receive Goods' }));
+      const dialog = await screen.findByRole('dialog', { name: new RegExp(po.poNumber) });
+      const confirm = () =>
+        userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Goods Receipt' }));
+      return { calls, dialog, confirm };
+    }
+
+    it('an untouched line with a line id receives its displayed remaining quantity', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      expect(within(dialog).getByLabelText('Receive quantity for SKU-1')).toHaveValue(6);
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body).toEqual({
+        version: 4,
+        items: [{ lineId: 'l1', quantityReceived: 6 }],
+      });
+    });
+
+    it('several untouched lines, including a repeated product, each send their own remaining', async () => {
+      const { calls, confirm } = await openReceive(
+        poWith([
+          line({ _id: 'l1', orderedQty: 5, receivedQty: 0 }),
+          line({ _id: 'l2', orderedQty: 3, receivedQty: 1 }),
+          line({ _id: 'l3', productId: 'p2', sku: 'SKU-2', orderedQty: 8, receivedQty: 8 }),
+        ])
+      );
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      // The fully received line (remaining 0) is left out.
+      expect(calls[0]?.body.items).toEqual([
+        { lineId: 'l1', quantityReceived: 5 },
+        { lineId: 'l2', quantityReceived: 2 },
+      ]);
+    });
+
+    it('keeps an edit, including zero, and still sends untouched lines', async () => {
+      const { calls, dialog, confirm } = await openReceive(
+        poWith([
+          line({ _id: 'l1', orderedQty: 5, receivedQty: 0 }),
+          line({ _id: 'l2', orderedQty: 3, receivedQty: 0 }),
+          line({ _id: 'l3', productId: 'p2', sku: 'SKU-2', orderedQty: 4, receivedQty: 0 }),
+        ])
+      );
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1 (line 1)'), {
+        target: { value: '2' },
+      });
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1 (line 2)'), {
+        target: { value: '0' },
+      });
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body.items).toEqual([
+        { lineId: 'l1', quantityReceived: 2 },
+        { lineId: 'l3', quantityReceived: 4 },
+      ]);
+    });
+
+    it('refuses more than the remaining quantity and sends nothing', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1'), {
+        target: { value: '7' },
+      });
+      await confirm();
+      expect(await within(dialog).findByText('SKU-1: receive between 0 and 6')).toBeInTheDocument();
+      expect(calls).toEqual([]);
+    });
+
+    it('refuses a receipt where every line is zero', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1'), {
+        target: { value: '0' },
+      });
+      await confirm();
+      expect(
+        await within(dialog).findByText('Enter a quantity for at least one line')
+      ).toBeInTheDocument();
+      expect(calls).toEqual([]);
+    });
+
+    it('a legacy line without an id is sent by product, with its remaining quantity', async () => {
+      const { calls, confirm } = await openReceive(poWith([line({})]));
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body.items).toEqual([{ productId: 'p1', quantityReceived: 6 }]);
+    });
+  });
+
   it('closes a received PO and hides Receive Goods on it', async () => {
     /** @type {Array<{ path: string, body: any }>} */
     const calls = [];
