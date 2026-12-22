@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { E2E_API_ORIGIN } from './ports.js';
 
-export const API_URL = process.env.E2E_API_URL || 'http://localhost:4000/api/v1';
+export const API_URL = process.env.E2E_API_URL || `${E2E_API_ORIGIN}/api/v1`;
 
 export function uniqueSuffix(tag) {
   return `${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
