@@ -11,7 +11,10 @@
 **Mitigation**
 
 - Restart the ML service; models are verified by SHA-256 on load.
-- Anomaly checks that failed land in the DLQ; replay them once the service is back ([dead-letter-queue.md](dead-letter-queue.md)).
+- `/ready` stays 200 with `status: "degraded"` and `ml: "down"`; the API is not taken out of rotation.
+- Anomaly checks that hit an outage (connection refused, timeout, 5xx, 429) retry by themselves: 1 s, 2 s, 4 s ... capped at 5 minutes, 15 attempts, about 33.5 minutes in all (`backend/src/queues/retryPolicy.js`). They complete once the service is back. An ML rejection of the request (other 4xx) is dead-lettered at once, since retrying cannot help.
+- Anomaly checks still failing after the window land in the DLQ; replay them once the service is back ([dead-letter-queue.md](dead-letter-queue.md)).
+- Auto-reorders do not wait for ML: they are drafted from issue history (`historical_fallback` in the requisition notes).
 
 **Recovery check.** The error ratio drops under 5% and the alert resolves.
 

@@ -4,6 +4,7 @@ import { observeJobDuration } from '../observability/metrics.js';
 import { dispatchOutboxEvents } from './outboxDispatcher.js';
 import { executeIdempotently, recordDeadLetter } from './processor.js';
 import { QUEUE_NAMES } from './queues.js';
+import { defaultRetryPolicy, isFinalFailure } from './retryPolicy.js';
 import { queueRepository } from './repository.js';
 import { extractJobRequestId, resolveWorkerJobKey } from './workerHandlers.js';
 
@@ -13,6 +14,7 @@ import { extractJobRequestId, resolveWorkerJobKey } from './workerHandlers.js';
 /** @typedef {import('../types/events.js').WorkflowJobData} WorkflowJobData */
 /** @typedef {import('bullmq').Job<WorkflowJobData>} WorkflowJob */
 /** @typedef {(job: WorkflowJob, session: MongoSession) => Promise<unknown>} WorkflowHandlerFn */
+/** @typedef {ReturnType<typeof import('./retryPolicy.js').createRetryPolicy>} RetryPolicy */
 
 /**
  * @param {{
@@ -64,11 +66,9 @@ export async function processWorkerJob({ job, registry, onBeforeCommitHook, onAf
 /**
  * @param {WorkflowJob} job
  * @param {Error} err
- * @param {number} maxAttempts
  * @param {WorkflowQueueLike} dlqQueue
  */
-async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
-  if (job.attemptsMade < maxAttempts) return;
+async function sendToDlq(job, err, dlqQueue) {
   const data = job.data || {};
   await recordDeadLetter({
     orgId: data.orgId || null,
@@ -89,10 +89,17 @@ async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
  *   job: WorkflowJob | undefined,
  *   err: Error,
  *   logger?: LoggerLike | null | undefined,
- *   dlqQueue: WorkflowQueueLike
+ *   dlqQueue: WorkflowQueueLike,
+ *   retryPolicy?: RetryPolicy | undefined
  * }} params
  */
-export async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
+export async function handleWorkerFailure({
+  job,
+  err,
+  logger,
+  dlqQueue,
+  retryPolicy = defaultRetryPolicy,
+}) {
   if (!job) return;
   const maxAttempts = job.opts?.attempts ?? 1;
   logger?.warn(
@@ -106,7 +113,7 @@ export async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
     },
     'Worker job failed'
   );
-  await sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue);
+  if (isFinalFailure(job, err, retryPolicy)) await sendToDlq(job, err, dlqQueue);
 }
 
 /**

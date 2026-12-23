@@ -20,3 +20,12 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Why:** a readiness failure on ML removed the whole API from rotation, although stock, procurement and auth do not need ML.
 - **Alternatives:** rename `/health` outright (breaks existing probes and contracts); keep ML in readiness with a longer timeout (still couples API availability to ML). `scripts/smoke-deploy.mjs` still requires `ready` (not `degraded`) after a deploy, so a deploy with ML down is flagged; this is deliberate.
 - **Existing test kept:** `failure-injection.b5.test.js` "B6 /ready reflects ..." passes a custom check that throws on ML; it still holds for that input and was not changed.
+
+## D3. F8: retry window for ML outages
+
+- **What:** a per-error BullMQ backoff strategy (`backend/src/queues/retryPolicy.js`), registered on the worker and made the workflow queue's default. `DependencyError` (new, `backend/src/utils/errors.js`) carries `retryable`. Outages (`retryable: true`) back off 1 s doubling to a 5 minute cap, 15 attempts, 2011 s (about 33.5 min) in all. Rejections (`retryable: false`, ML 4xx other than 408/429) fail at once and are dead-lettered. Other errors keep the old defaults (3 attempts, 500 ms exponential). Jobs with an explicit backoff keep BullMQ's built-in behaviour.
+- **Why:** an ML outage longer than about 1.5 s dead-lettered every anomaly check, which then needed a manual replay. Half an hour covers a restart or a redeploy of the ML service; longer outages still land in the existing DLQ.
+- **Reuse:** BullMQ's own retry and the existing DLQ path, not a new mechanism, so no ADR. The reorder workflow already falls back to history when ML fails, so it needs no retry.
+- **Trade-off:** while an anomaly check is retrying, its outbox row stays DISPATCHED, so later anomaly checks for the same product and warehouse wait (per-aggregate ordering, ADR-029). Reorders use a different aggregate key and are not held up (existing test `anomaly-does-not-block-reorder.test.js`).
+- **Unverified locally:** the chaos drill needs the Compose stack, which was not running and must not be started here. The script was syntax-checked (`bash -n`); the CI `chaos` job runs it on push.
+- **Alternatives:** a much larger attempt count on the existing exponential backoff (unbounded growth, no fail-fast for validation errors); a separate retry queue (new mechanism, would need an ADR).

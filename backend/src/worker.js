@@ -7,6 +7,7 @@ import { connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
 import { createRedisClient } from './config/redis.js';
 import { createQueues, QUEUE_NAMES } from './queues/queues.js';
+import { defaultRetryPolicy } from './queues/retryPolicy.js';
 import { dispatchOutboxEvents } from './queues/outboxDispatcher.js';
 import { createWorkflowHandlers } from './queues/workerHandlers.js';
 import { handleWorkerFailure, processWorkerJob, startOutboxPoller } from './queues/workerJobs.js';
@@ -24,6 +25,23 @@ import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 export { createWorkflowHandlers };
 
 /**
+ * Worker options; routes the queue's default backoff type to the per-error retry policy (F8).
+ * @param {import('bullmq').ConnectionOptions} connection
+ * @param {Record<string, unknown>} workerOptions
+ * @param {import('./queues/workerJobs.js').RetryPolicy} [retryPolicy]
+ * @returns {import('bullmq').WorkerOptions}
+ */
+function workerSettings(connection, workerOptions, retryPolicy = defaultRetryPolicy) {
+  const settings = /** @type {Record<string, unknown> | undefined} */ (workerOptions['settings']);
+  return {
+    connection,
+    concurrency: 5,
+    ...workerOptions,
+    settings: { backoffStrategy: retryPolicy.backoffStrategy, ...settings },
+  };
+}
+
+/**
  * @param {{
  *   config: AppConfig,
  *   logger?: LoggerLike | null | undefined,
@@ -33,7 +51,8 @@ export { createWorkflowHandlers };
  *   fetchImpl?: FetchFn,
  *   redisPublisher?: RedisClientLike | null | undefined,
  *   onBeforeCommitHook?: ((ctx: { job: WorkflowJob, result: unknown, session: MongoSession }) => Promise<void>) | null | undefined,
- *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined
+ *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined,
+ *   retryPolicy?: import('./queues/workerJobs.js').RetryPolicy | undefined
  * }} params
  */
 export function createWorkerRuntime({
@@ -46,6 +65,7 @@ export function createWorkerRuntime({
   redisPublisher = null,
   onBeforeCommitHook = null,
   onAfterCommitHook = null,
+  retryPolicy,
 }) {
   const {
     connection,
@@ -61,10 +81,12 @@ export function createWorkerRuntime({
   const worker = new Worker(
     QUEUE_NAMES.WORKFLOWS,
     (job) => processWorkerJob({ job, registry, onBeforeCommitHook, onAfterCommitHook }),
-    { connection, concurrency: 5, ...workerOptions }
+    workerSettings(connection, workerOptions, retryPolicy)
   );
 
-  worker.on('failed', (job, err) => handleWorkerFailure({ job, err, logger, dlqQueue }));
+  worker.on('failed', (job, err) =>
+    handleWorkerFailure({ job, err, logger, dlqQueue, retryPolicy })
+  );
   const outboxTimer = startOutboxPoller({ workflowsQueue, logger, pollIntervalMs });
 
   return {

@@ -1,0 +1,275 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/ml-dependency-retry.test.js (16 tests | 10 failed) 3997ms
+   ❯ ML errors are classified for the retry policy (F8) (7)
+     × connection refused is a retryable dependency outage 200ms
+     × timeout is a retryable dependency outage 159ms
+     × HTTP 500 is a retryable dependency outage 215ms
+     × HTTP 503 is a retryable dependency outage 99ms
+     × HTTP 429 is a retryable dependency outage 126ms
+     × HTTP 400 (the request was rejected) fails fast 113ms
+     × HTTP 422 (the request was rejected) fails fast 113ms
+   ❯ retry policy (5)
+     × the workflow queue uses the policy by default 226ms
+   ❯ dead-lettering follows the policy (4)
+     × a rejected request is dead-lettered after its first attempt 94ms
+     × any other error is dead-lettered after 3 attempts, as before 94ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > connection 
+refused is a retryable dependency outage
+AssertionError: expected TypeError: fetch failed to match object { retryable: true, dependency: 'ml' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": true,
++ TypeError {
++   "message": "fetch failed",
++   "cause": {
++     "code": "ECONNREFUSED",
++   },
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:50:17
+     48|     const err = await callMl(fetchImpl).catch((e) => e);
+     49|     expect(err).toBeInstanceOf(Error);
+     50|     expect(err).toMatchObject({ retryable: true, dependency: 'ml' });
+       |                 ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > timeout is 
+a retryable dependency outage
+AssertionError: expected Error: Request timed out after 50ms to match object { retryable: true, dependency: 'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": true,
++ Error {
++   "message": "Request timed out after 50ms",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:50:17
+     48|     const err = await callMl(fetchImpl).catch((e) => e);
+     49|     expect(err).toBeInstanceOf(Error);
+     50|     expect(err).toMatchObject({ retryable: true, dependency: 'ml' });
+       |                 ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > HTTP 500 
+is a retryable dependency outage
+AssertionError: expected Error: ML inventory-anomaly endpoint fail… to match object { retryable: true, dependency: 
+'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": true,
++ Error {
++   "message": "ML inventory-anomaly endpoint failed with HTTP 500",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:50:17
+     48|     const err = await callMl(fetchImpl).catch((e) => e);
+     49|     expect(err).toBeInstanceOf(Error);
+     50|     expect(err).toMatchObject({ retryable: true, dependency: 'ml' });
+       |                 ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > HTTP 503 
+is a retryable dependency outage
+AssertionError: expected Error: ML inventory-anomaly endpoint fail… to match object { retryable: true, dependency: 
+'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": true,
++ Error {
++   "message": "ML inventory-anomaly endpoint failed with HTTP 503",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:50:17
+     48|     const err = await callMl(fetchImpl).catch((e) => e);
+     49|     expect(err).toBeInstanceOf(Error);
+     50|     expect(err).toMatchObject({ retryable: true, dependency: 'ml' });
+       |                 ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > HTTP 429 
+is a retryable dependency outage
+AssertionError: expected Error: ML inventory-anomaly endpoint fail… to match object { retryable: true, dependency: 
+'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": true,
++ Error {
++   "message": "ML inventory-anomaly endpoint failed with HTTP 429",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:50:17
+     48|     const err = await callMl(fetchImpl).catch((e) => e);
+     49|     expect(err).toBeInstanceOf(Error);
+     50|     expect(err).toMatchObject({ retryable: true, dependency: 'ml' });
+       |                 ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > HTTP 400 
+(the request was rejected) fails fast
+AssertionError: expected Error: ML inventory-anomaly endpoint fail… to match object { retryable: false, dependency: 
+'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 6 passed (16)
+   Start at  15:18:58
+   Duration  25.06s (import 40%, setup 26%, tests 25%, transform 8%)
+
+-   "retryable": false,
++ Error {
++   "message": "ML inventory-anomaly endpoint failed with HTTP 400",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:58:17
+     56|   ])('%s (the request was rejected) fails fast', async (_label, status…
+     57|     const err = await callMl(answers(status)).catch((e) => e);
+     58|     expect(err).toMatchObject({ retryable: false, dependency: 'ml' });
+       |                 ^
+     59|   });
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > ML errors are classified for the retry policy (F8) > HTTP 422 
+(the request was rejected) fails fast
+AssertionError: expected Error: ML inventory-anomaly endpoint fail… to match object { retryable: false, dependency: 
+'ml' }
+
+- Expected
++ Received
+
+- {
+-   "dependency": "ml",
+-   "retryable": false,
++ Error {
++   "message": "ML inventory-anomaly endpoint failed with HTTP 422",
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:58:17
+     56|   ])('%s (the request was rejected) fails fast', async (_label, status…
+     57|     const err = await callMl(answers(status)).catch((e) => e);
+     58|     expect(err).toMatchObject({ retryable: false, dependency: 'ml' });
+       |                 ^
+     59|   });
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > retry policy > the workflow queue uses the policy by default
+AssertionError: expected { Object (attempts, backoff, ...) } to match object { attempts: 15, …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 15,
++   "attempts": 3,
+    "backoff": {
+-     "type": "supplychainx",
++     "type": "exponential",
+    },
+  }
+
+ ❯ tests/integration/ml-dependency-retry.test.js:94:48
+     92|     const { workflowsQueue, close } = createQueues('redis://127.0.0.1:…
+     93|     try {
+     94|       expect(workflowsQueue.defaultJobOptions).toMatchObject({
+       |                                                ^
+     95|         attempts: defaultRetryPolicy.maxAttempts,
+     96|         backoff: { type: BACKOFF_TYPE },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > dead-lettering follows the policy > a rejected request is 
+dead-lettered after its first attempt
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/integration/ml-dependency-retry.test.js:133:68
+    131|     const rejected = Object.assign(new Error('ML 422'), { retryable: f…
+    132|     await handleWorkerFailure({ job: j, err: rejected, logger: null, d…
+    133|     expect(await DeadLetterRecord.countDocuments({ jobId: j.id })).toB…
+       |                                                                    ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/integration/ml-dependency-retry.test.js > dead-lettering follows the policy > any other error is 
+dead-lettered after 3 attempts, as before
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/integration/ml-dependency-retry.test.js:142:72
+    140|     const spent = job(3);
+    141|     await handleWorkerFailure({ job: spent, err: new Error('x'), logge…
+    142|     expect(await DeadLetterRecord.countDocuments({ jobId: spent.id }))…
+       |                                                                        ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+

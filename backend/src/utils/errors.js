@@ -76,3 +76,26 @@ export class DomainError extends AppError {
     super(statusCode, code, message, details);
   }
 }
+
+/**
+ * A call to another service failed. `retryable` says whether trying again later can succeed: true
+ * for an outage (connection refused, timeout, 5xx, 429), false when the service rejected the
+ * request itself (other 4xx). The worker's retry policy reads it (src/queues/retryPolicy.js).
+ */
+export class DependencyError extends Error {
+  /**
+   * @param {string} dependency
+   * @param {string} message
+   * @param {{ retryable: boolean, cause?: unknown }} options
+   */
+  constructor(dependency, message, { retryable, cause }) {
+    super(message, cause === undefined ? undefined : { cause });
+    this.name = 'DependencyError';
+    this.dependency = dependency;
+    this.retryable = retryable;
+  }
+}
+
+/** HTTP statuses that mean "the service is unavailable now", not "the request is wrong". */
+export const isOutageStatus = (/** @type {number} */ status) =>
+  status >= 500 || status === 429 || status === 408;
