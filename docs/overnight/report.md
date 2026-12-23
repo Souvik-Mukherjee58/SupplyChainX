@@ -42,7 +42,21 @@ Branch `build/sde3-hardening`, from origin/main `5f2f46d`, pushed. Nothing was p
 
 ## Gates
 
-GATES_PLACEHOLDER
+Final local run on `9651940` ([log](../evidence/sde3/final-gates-local.txt)), all green:
+
+| Gate                                                                                                | Result    |
+| --------------------------------------------------------------------------------------------------- | --------- |
+| lint, typecheck, format, layer-check, docs:check, knip, circular-check, purpose:check, shared:check | pass      |
+| ML `ruff check app scripts`, `mypy app`                                                             | pass      |
+| Backend unit + integration (real MongoDB replica set in memory; Redis suite included)               | 824 / 824 |
+| Backend concurrency suite                                                                           | 9 / 9     |
+| Backend Redis suite (disposable Redis on port 6380)                                                 | 11 / 11   |
+| Frontend unit                                                                                       | 300 / 300 |
+| ML tests                                                                                            | 154 / 154 |
+
+CI: run [51345951156](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/51345951156) on `9651940`, all 16 jobs green: lint/typecheck/audit, backend tests with coverage floors, Redis integration, frontend tests, ML tests, backend/frontend/ML mutation, e2e, chaos, concurrency ×10, backup-restore drill, Docker build, Compose smoke, k6 smoke (PR-mode budget on a non-main branch), Prometheus rules. Earlier runs on this branch failed on gates this run then fixed: a docs citation path, evidence-JSON and test formatting, a ruff line length, knip findings, the tenant-scope fitness test and the tenant-isolation route walker. Each fix is its own commit.
+
+Two pre-existing, intermittent local failures were seen in earlier runs of this night and passed in the final one: the 200-movement concurrency test's 60 s timeout, and a Hypothesis deadline in the ML suite. Proof that they predate this run is in [blockers.md](blockers.md). No test, threshold, coverage floor, mutation floor or k6 budget was loosened, and no lint or type suppression was added. Existing tests that encoded behaviour the instructions asked to change were adapted in setup only, with their assertions kept (decisions D2, D8 and the F8 Redis test), and one reasoned tenant-scope allowlist entry was added (D9).
 
 ## Not verified, or verified only partly
 
