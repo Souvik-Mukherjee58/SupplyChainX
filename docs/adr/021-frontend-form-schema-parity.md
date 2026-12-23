@@ -23,6 +23,6 @@ Sharing one schema is not a good fit. Forms are flat and string-typed (they use 
 
 In both cases the API rejects the request with an inline `VALIDATION_ERROR`, so no bad data is stored.
 
-## Defect found while testing (open item)
+## Defect found while testing (resolved by ADR-036)
 
-In the movement form, an empty "Unit Cost (Paise, optional)" input is coerced from `''` to `0` and sent as `unitCostPaise: 0`. A receipt or adjustment entered without a cost is therefore valued at zero instead of the product's cost. Fixing it changes behaviour, so it is reported rather than changed.
+In the movement form, an empty "Unit Cost (Paise, optional)" input was coerced from `''` to `0` and sent as `unitCostPaise: 0`, so a receipt or adjustment entered without a cost was valued at zero instead of the product's cost. It was reported rather than changed at the time. [ADR-036](036-blank-numeric-input-means-not-provided.md) resolves it, together with the same defect in the requisition and product forms (and a hard-coded ₹10 default cost in the requisition form).

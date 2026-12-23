@@ -63,7 +63,8 @@ test('Procurement full lifecycle: register -> warehouse, supplier, SKU -> req ->
   await page.getByLabel(/Preferred Supplier/i).selectOption({ label: `${supCode} — ${supName}` });
   await page.getByLabel(/^Product$/i).selectOption({ label: `${skuCode} — ${prodName}` });
   await page.getByLabel(/^Quantity$/i).fill('20');
-  await page.getByLabel(/Unit Cost \(Paise\)/i).fill('2000');
+  // Requisition cost field, labelled "Unit Cost (Paise, optional)" since ADR-036; an explicit cost is typed.
+  await page.getByLabel(/Unit Cost \(Paise/i).fill('2000');
   await page.getByRole('button', { name: /Create Requisition/i }).click();
   await expect(page.getByText('SUBMITTED')).toBeVisible();
 

@@ -1,0 +1,8 @@
+﻿$ npx vitest run tests/BlankNumericInputs.test.jsx  # source at 9934d45
+
+     × a blank capacity is refused as required and nothing is sent 5023ms
+     × blank reorder point and safety stock are left out, so the API defaults apply 607ms
+AssertionError: expected { sku: 'SKU-9', name: 'Pump', …(6) } to not have property "reorderPoint"
+      Tests  2 failed | 2 passed (4)
+
+

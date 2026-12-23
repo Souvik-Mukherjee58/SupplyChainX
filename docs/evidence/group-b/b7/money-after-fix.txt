@@ -1,0 +1,5 @@
+﻿$ npx vitest run tests/BlankMoneyInputs.test.jsx tests/ProcurementPage.test.jsx tests/unit/procurementController.test.jsx
+
+      Tests  33 passed (33)
+
+

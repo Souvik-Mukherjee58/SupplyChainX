@@ -1,5 +1,6 @@
 // Purpose: Create-requisition dialog with dynamic line items.
 // @ts-check
+import { formatPaise } from '../utils/formatters.js';
 import { Modal } from './Modal.jsx';
 
 /** @typedef {import('../schemas/index.js').RequisitionFormInput} RequisitionFormInput */
@@ -64,10 +65,12 @@ function RequisitionPartyFields({ register, errors, warehouses, suppliers }) {
  * @param {{
  *   register: import('react-hook-form').UseFormRegister<RequisitionFormInput>,
  *   errors: import('react-hook-form').FieldErrors<RequisitionFormInput>,
- *   products: ProductDto[]
+ *   products: ProductDto[],
+ *   selectedProductId?: string | undefined
  * }} props
  */
-function RequisitionItemFields({ register, errors, products }) {
+function RequisitionItemFields({ register, errors, products, selectedProductId }) {
+  const selected = products.find((p) => p._id === selectedProductId);
   return (
     <>
       <div>
@@ -102,14 +105,23 @@ function RequisitionItemFields({ register, errors, products }) {
         </div>
         <div>
           <label htmlFor="req-cost" className="block text-sm font-medium">
-            Unit Cost (Paise)
+            Unit Cost (Paise, optional)
           </label>
           <input
             id="req-cost"
             type="number"
+            min={0}
             {...register('unitCostPaise')}
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
+          {selected && (
+            <p className="mt-1 text-xs text-slate-500">
+              {`Leave blank to use the product's cost (${formatPaise(selected.unitCostPaise ?? 0)})`}
+            </p>
+          )}
+          {errors.unitCostPaise && (
+            <p className="text-xs text-rose-600">{errors.unitCostPaise.message}</p>
+          )}
         </div>
       </div>
     </>
@@ -127,7 +139,8 @@ function RequisitionItemFields({ register, errors, products }) {
  *   isSubmitting: boolean,
  *   warehouses: WarehouseDto[],
  *   suppliers: SupplierDto[],
- *   products: ProductDto[]
+ *   products: ProductDto[],
+ *   selectedProductId?: string | undefined
  * }} props
  */
 export function CreateRequisitionModal({
@@ -141,6 +154,7 @@ export function CreateRequisitionModal({
   warehouses,
   suppliers,
   products,
+  selectedProductId,
 }) {
   return (
     <Modal open={open} title="New Requisition" onClose={onClose}>
@@ -151,7 +165,12 @@ export function CreateRequisitionModal({
           warehouses={warehouses}
           suppliers={suppliers}
         />
-        <RequisitionItemFields register={register} errors={errors} products={products} />
+        <RequisitionItemFields
+          register={register}
+          errors={errors}
+          products={products}
+          selectedProductId={selectedProductId}
+        />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" {...register('submit')} />
           Submit immediately for approval

@@ -166,6 +166,8 @@ describe('ProcurementPage — requisitions', () => {
     await within(dialog).findByRole('option', { name: /SKU-1/ });
     await userEvent.selectOptions(within(dialog).getByLabelText('Warehouse'), 'w1');
     await userEvent.selectOptions(within(dialog).getByLabelText('Product'), 'p1');
+    // The cost starts blank (no hidden default); a typed cost is sent as typed.
+    await userEvent.type(within(dialog).getByLabelText(/Unit Cost \(Paise/), '1000');
     await userEvent.click(within(dialog).getByLabelText('Submit immediately for approval'));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Create Requisition' }));
 

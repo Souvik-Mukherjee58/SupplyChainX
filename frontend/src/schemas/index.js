@@ -4,6 +4,46 @@ import { z } from 'zod';
 import { MOVEMENT_TYPES } from '@supplychainx/shared/domain';
 import { ROLES } from '../permissions/rbac.js';
 
+/**
+ * A number input's raw value: a blank field ('' or only spaces) is "not provided", never 0.
+ * `z.coerce.number()` turns '' into 0, which saved receipts at zero cost and the like (ADR-036).
+ * @param {unknown} value
+ */
+function blankAsMissing(value) {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === 'string') return value.trim() === '' ? undefined : Number(value);
+  return value;
+}
+
+/**
+ * Required numeric input: a blank field is a validation error with `requiredMessage`.
+ * @param {string} requiredMessage
+ * @param {string} integerMessage
+ */
+function requiredNonNegativeInt(requiredMessage, integerMessage) {
+  return z.preprocess(
+    blankAsMissing,
+    z
+      .number({
+        error: (issue) => (issue.input === undefined ? requiredMessage : 'Must be a number'),
+      })
+      .int(integerMessage)
+      .min(0)
+  );
+}
+
+/**
+ * Optional numeric input: a blank field is left out of the request, so the API applies its own
+ * default or fallback. An explicit 0 is kept.
+ * @param {string} integerMessage
+ */
+function optionalNonNegativeInt(integerMessage) {
+  return z.preprocess(
+    blankAsMissing,
+    z.number({ error: 'Must be a number' }).int(integerMessage).min(0).optional()
+  );
+}
+
 export const registerSchema = z.object({
   orgName: z.string().trim().min(2, 'Organization name must be at least 2 characters').max(120),
   name: z.string().trim().min(2, 'Your name must be at least 2 characters').max(100),
@@ -29,7 +69,7 @@ export const warehouseSchema = z.object({
   state: z.string().trim().max(80).optional().default(''),
   country: z.string().trim().min(2).max(60).default('IN'),
   address: z.string().trim().max(240).optional().default(''),
-  capacityUnits: z.coerce.number().int('Must be an integer').min(0),
+  capacityUnits: requiredNonNegativeInt('Capacity is required', 'Must be an integer'),
 });
 
 export const supplierSchema = z.object({
@@ -49,9 +89,10 @@ export const productSchema = z.object({
   name: z.string().trim().min(2).max(160),
   category: z.string().trim().min(2).max(60),
   unit: z.string().trim().min(1).max(24).default('unit'),
-  unitCostPaise: z.coerce.number().int('Must be integer paise').min(0),
-  reorderPoint: z.coerce.number().int('Must be an integer').min(0),
-  safetyStock: z.coerce.number().int('Must be an integer').min(0),
+  unitCostPaise: requiredNonNegativeInt('Unit cost is required', 'Must be integer paise'),
+  // Optional in the API (defaults 10 and 5): a blank field is left out so those defaults apply.
+  reorderPoint: optionalNonNegativeInt('Must be an integer'),
+  safetyStock: optionalNonNegativeInt('Must be an integer'),
   preferredSupplierId: z.string().optional().default(''),
 });
 
@@ -62,7 +103,7 @@ export const movementSchema = z.object({
   destinationWarehouseId: z.string().optional().default(''),
   quantity: z.coerce.number().int('Must be an integer').optional(),
   quantityDelta: z.coerce.number().int('Must be an integer').optional(),
-  unitCostPaise: z.coerce.number().int('Must be integer paise').min(0).optional(),
+  unitCostPaise: optionalNonNegativeInt('Must be integer paise'),
   notes: z.string().trim().max(300).optional().default(''),
 });
 
@@ -71,7 +112,7 @@ export const requisitionSchema = z.object({
   supplierId: z.string().optional().default(''),
   productId: z.string().min(1, 'Select a product'),
   quantity: z.coerce.number().int('Must be an integer').min(1),
-  unitCostPaise: z.coerce.number().int('Must be integer paise').min(0),
+  unitCostPaise: optionalNonNegativeInt('Must be integer paise'),
   notes: z.string().trim().max(400).optional().default(''),
   submit: z.boolean().default(true),
 });

@@ -98,12 +98,12 @@ export function useProcurementController() {
   const state = useProcurementModalsState();
   const form = useForm({
     resolver: zodResolver(requisitionSchema),
-    defaultValues: { quantity: 10, unitCostPaise: 1000, submit: true },
+    defaultValues: { quantity: 10, submit: true },
   });
   const queries = useProcurementQueries({ tab, page });
   const muts = useProcurementMutations({
     onCreateSuccess: () => {
-      form.reset({ quantity: 10, unitCostPaise: 1000, submit: true });
+      form.reset({ quantity: 10, submit: true });
       state.setReqModalOpen(false);
     },
     onReqActionSuccess: () => {

@@ -101,6 +101,7 @@ function ProductCostFields({ register, errors, watchedPaise }) {
             {...register('reorderPoint')}
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
+          <p className="mt-1 text-xs text-slate-500">Leave blank to use the default (10)</p>
         </div>
         <div>
           <label htmlFor="prod-ss" className="block text-sm font-medium">
@@ -112,6 +113,7 @@ function ProductCostFields({ register, errors, watchedPaise }) {
             {...register('safetyStock')}
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
+          <p className="mt-1 text-xs text-slate-500">Leave blank to use the default (5)</p>
         </div>
       </div>
     </>
