@@ -1,0 +1,25 @@
+== setup
+  ok   registered a synthetic org
+  ok   baseline write (201)
+== Redis down
+  ok   health while Redis is down (200)
+  ok   ready fails while Redis (required) is down (503)
+  ok   reads keep working (200)
+  ok   writes still commit (outbox keeps the events) (201)
+  ok   ready recovers without a restart (200)
+  ok   outbox drains after Redis returns (0)
+== ML service down
+  ok   low-stock product stocked before the outage (201)
+  ok   ready stays 200 while ML is down (200)
+  ok   ready reports degraded with ml down
+  ok   core reads unaffected (200)
+  ok   core writes unaffected (201)
+  ok   a low-stock issue during the outage commits (201)
+  ok   forecast fails cleanly, not 500 (503)
+  ok   ready reports ready after ML returns
+  ok   outbox drains after ML returns (no PENDING or DISPATCHED) (0)
+  ok   the reorder raised during the outage was drafted from history
+== MongoDB primary step-down
+  ok   during the election only 200/201/503 were returned (80 requests)
+  ok   writes recover after the new primary is elected (201)
+== summary: 20/20 checks passed
