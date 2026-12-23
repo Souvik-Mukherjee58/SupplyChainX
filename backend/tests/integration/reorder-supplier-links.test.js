@@ -97,17 +97,14 @@ async function lowStockReorder(link) {
       location: { city: 'Pune', country: 'IN' },
       capacityUnits: 500,
     });
-  const prod = await request(app)
-    .post('/api/v1/products')
-    .set(auth)
-    .send({
-      sku: 'SKU-F4',
-      name: 'Valve',
-      category: 'hardware',
-      unitCostPaise: 100,
-      reorderPoint: 10,
-      safetyStock: 5,
-    });
+  const prod = await request(app).post('/api/v1/products').set(auth).send({
+    sku: 'SKU-F4',
+    name: 'Valve',
+    category: 'hardware',
+    unitCostPaise: 100,
+    reorderPoint: 10,
+    safetyStock: 5,
+  });
   const ctx = {
     orgId,
     warehouseId: wh.body.data._id,
