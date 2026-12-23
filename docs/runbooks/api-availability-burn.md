@@ -5,7 +5,7 @@
 **First checks**
 
 1. Which routes fail: `sum by (route, status_code) (rate(supplychainx_http_requests_total{status_code=~"5.."}[5m]))`.
-2. Dependencies: `GET /ready` names the failing one (`db`, `redis`, `ml`).
+2. Dependencies: `GET /ready` names the failing one (`db`, `redis`: 503). `ml: down` gives 200 `degraded`, see `ml-degraded.md`.
 3. Recent deploys: if the burn started with a release, roll back first and investigate after ([deploy.md](deploy.md)).
 
 **Mitigation**

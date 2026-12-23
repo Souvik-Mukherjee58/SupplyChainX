@@ -120,15 +120,21 @@ function registerInfraRoutes(app, { config, checkReady }) {
       return res.end(await metricsRegistry.metrics());
     }
   );
-  app.get('/health', (_req, /** @type {ExpressResponse} */ res) =>
-    sendSuccess(res, { status: 'ok' })
-  );
+  // Liveness: the process answers. Never checks dependencies, so a database outage does not make
+  // the platform restart healthy processes. /health is the original name, kept for existing probes.
+  const live = (/** @type {unknown} */ _req, /** @type {ExpressResponse} */ res) =>
+    sendSuccess(res, { status: 'ok' });
+  app.get('/healthz', live);
+  app.get('/health', live);
   app.get(
     '/ready',
     async (_req, /** @type {ExpressResponse} */ res, /** @type {ExpressNextFunction} */ next) => {
       try {
+        // Readiness: checkReady throws when a required dependency is down (503 below). A
+        // dependency reported as 'down' without throwing (the ML service) makes it 'degraded'.
         const checks = await checkReady();
-        return sendSuccess(res, { status: 'ready', checks });
+        const status = Object.values(checks).includes('down') ? 'degraded' : 'ready';
+        return sendSuccess(res, { status, checks });
       } catch {
         return next(new ServiceUnavailableError('Service dependencies are not ready'));
       }

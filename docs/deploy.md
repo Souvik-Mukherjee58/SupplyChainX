@@ -36,8 +36,8 @@ Then redeploy the static site so it is built with `VITE_API_URL`.
 
 ### 4. Smoke check
 
-1. `GET <api>/health` returns 200. The first request after an idle period can take up to a minute while the free service wakes.
-2. `GET <api>/ready` returns 200 with `db`, `redis` and `ml` up.
+1. `GET <api>/healthz` returns 200 (`/health` is an alias). The first request after an idle period can take up to a minute while the free service wakes.
+2. `GET <api>/ready` returns 200 with `db` and `redis` up. `status: "degraded"` with `ml: "down"` means the API is serving but the ML service is not.
 3. Open the static site, register a new organisation with made-up data, add a warehouse and a product, and record a receipt. The stock should appear on the dashboard.
 4. Reload the page: you stay signed in. This checks the cross-site refresh cookie (`COOKIE_SAMESITE=none`).
 

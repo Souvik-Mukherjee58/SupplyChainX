@@ -37,7 +37,7 @@ docker compose up --build
 Services:
 
 - Web UI: `http://localhost:5173`
-- Backend API: `http://localhost:4000` (`/health`, `/ready`)
+- Backend API: `http://localhost:4000` (`/healthz` liveness, `/ready` readiness)
 - ML Service: `http://localhost:8000` (`/health`, `/forecast`)
 
 ### Option B: Local Development

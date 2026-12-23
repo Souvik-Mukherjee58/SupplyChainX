@@ -44,7 +44,9 @@ services:
     plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    healthCheckPath: /ready
+    # Liveness, not readiness: Render restarts an instance whose check fails, and a MongoDB or
+    # Redis outage must not restart healthy API processes (F10). /ready is for load balancers.
+    healthCheckPath: /healthz
     buildFilter:
       paths:
         - backend/**

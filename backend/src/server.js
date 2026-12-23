@@ -3,16 +3,12 @@
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { assertProductionSecrets, loadRuntimeConfig } from './config/env.js';
-import { checkDbReady, connectDb, disconnectDb } from './config/db.js';
+import { connectDb, disconnectDb } from './config/db.js';
 import { createLogger } from './config/logger.js';
-import {
-  checkRedisReady,
-  createReconnectingRedisClient,
-  createRedisClient,
-} from './config/redis.js';
+import { createReadinessCheck } from './config/readiness.js';
+import { createReconnectingRedisClient, createRedisClient } from './config/redis.js';
 import { createQueues } from './queues/queues.js';
 import { attachSocketServer, subscribeRedisNotifications } from './realtime/socket.js';
-import { checkMlReady } from './utils/httpFetch.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 import { createWorkerRuntime } from './worker.js';
 import { createApp } from './app.js';
@@ -105,11 +101,7 @@ export async function startServer({
     logger
   );
 
-  const checkReady = async () => ({
-    ...(await checkDbReady()),
-    redis: await checkRedisReady(redisClient),
-    ml: await checkMlReady(config.ML_SERVICE_URL, globalThis.fetch, 1500),
-  });
+  const checkReady = createReadinessCheck({ redisClient, mlServiceUrl: config.ML_SERVICE_URL });
 
   const app = createApp({ config, checkReady, logger, redisClient });
   app.locals.workflowsQueue = workflowsQueue;
