@@ -5,6 +5,7 @@ import { createApp } from '../../src/app.js';
 import { loadConfig } from '../../src/config/env.js';
 import { Requisition } from '../../src/modules/procurement/model.js';
 import { OutboxEvent } from '../../src/queues/models.js';
+import { createRetryPolicy } from '../../src/queues/retryPolicy.js';
 import { createWorkerRuntime } from '../../src/worker.js';
 
 const REDIS_URL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
@@ -57,7 +58,17 @@ describe('ML anomaly scoring down', () => {
       .set(auth)
       .send({ type: 'issue', ...ids, quantity: 5 });
 
-    const runtime = createWorkerRuntime({ config, fetchImpl: mlDown, pollIntervalMs: 50 });
+    // ML outages are retried for about half an hour in production (F8, retryPolicy.js); a
+    // scaled-down window lets the check exhaust its retries and be dead-lettered within the test.
+    const retryPolicy = createRetryPolicy({
+      dependency: { baseDelayMs: 50, maxDelayMs: 100, maxAttempts: 3 },
+    });
+    const runtime = createWorkerRuntime({
+      config,
+      fetchImpl: mlDown,
+      pollIntervalMs: 50,
+      retryPolicy,
+    });
     try {
       // Wait for both outcomes: they are independent, so either may come first.
       const deadline = Date.now() + 20000;
