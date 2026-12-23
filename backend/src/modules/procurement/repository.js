@@ -55,11 +55,9 @@ export const procurementRepository = {
    * @param {MongoSession | null} [session]
    */
   async findSupplierIdsForProduct({ orgId, productId }, session = null) {
-    return PurchaseOrder.distinct(
-      'supplierId',
-      scopedOrgFilter(orgId, { 'items.productId': productId }),
-      session ? { session } : {}
-    );
+    const query = PurchaseOrder.find(scopedOrgFilter(orgId, { 'items.productId': productId }));
+    if (session) query.session(session);
+    return query.distinct('supplierId');
   },
 
   /**
