@@ -51,3 +51,11 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Alternatives:** normalising on the last 8 weeks (more under-forecast); routing low-volume and intermittent SKUs to a moving average (worse accuracy everywhere); retraining on all strata (changes the registered artifact and needs an owner promotion decision, so not done unattended).
 - **Honest limits** (in the model card): the fixed model under-forecasts (about −26% to −49% bias in a window that runs into the pre-Christmas peak), is only modestly better than an 8-week moving average, and is measured on one dataset.
 - **Fixture:** 160 real weekly series (40 per stratum, UCI Online Retail II, CC BY 4.0) are committed as `ml-service/tests/fixtures/forecast_strata.json` (about 300 KB), because the dataset itself is not in git and CI must run the regression test.
+
+## D7. Phase 5: fair relay and where the load test ran
+
+- **What:** the outbox relay serves tenants round-robin, oldest head first, with per-tenant queries bounded by the page size and backed by a new index `{ status, orgId, createdAt, _id }` (asserted with `explain()`). The multi-tenant k6 ramp ran against the disposable e2e server on this laptop, not the Compose stack.
+- **Why:** before, a page held the globally oldest events, so one tenant's backlog could delay every other tenant for many polls, and the query scanned every PENDING event. The Compose stack was not running and must not have its volumes touched (D0).
+- **Alternatives:** one aggregation with `$topN` per tenant (still scans every PENDING event); keeping a rotation cursor in memory (lost on restart, and unfair across several relays).
+- **Index:** the existing outbox indexes are kept; the new one is additive. It is created by Mongoose on startup (`autoIndex`); in production it should be built before deploy if `autoIndex` is off.
+- **Breaking point:** recorded in `docs/perf/multitenant-ramp.md` (SLO met at 40 iterations/s, about 120 req/s; breached at 45). The strict k6 gate is unchanged.

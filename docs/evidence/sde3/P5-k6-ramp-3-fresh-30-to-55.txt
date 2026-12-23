@@ -1,0 +1,68 @@
+time="2026-12-23T12:58:51Z" level=warning msg="Insufficient VUs, reached 270 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_45
+time="2026-12-23T12:59:14Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_50
+time="2026-12-23T12:59:34Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:34Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:34Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:35Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:36Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:42Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:42Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:43Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+time="2026-12-23T12:59:43Z" level=warning msg="Insufficient VUs, reached 330 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_55
+time="2026-12-23T12:59:43Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:4300/api/v1/inventory/balances?page=1&limit=20\": dial: i/o timeout"
+
+     ✗ balances 200
+      ↳  99% — ✓ 2932 / ✗ 3
+     ✓ movement 201
+     ✓ dashboard 200
+
+     checks.........................: 99.96% 8802 out of 8805
+     data_received..................: 17 MB  99 kB/s
+     data_sent......................: 5.3 MB 31 kB/s
+     dropped_iterations.............: 3072   17.844247/s
+     ✓ { scenario:rate_30 }.........: 0      0/s
+     ✓ { scenario:rate_40 }.........: 0      0/s
+     ✗ { scenario:rate_45 }.........: 686    3.98475/s
+     ✗ { scenario:rate_50 }.........: 1114   6.470863/s
+     ✗ { scenario:rate_55 }.........: 1272   7.388634/s
+     http_req_blocked...............: avg=356.53µs med=7.49µs   p(95)=3.12ms   p(99)=4.15ms   max=36.05ms 
+     http_req_connecting............: avg=326.73µs med=0s       p(95)=2.92ms   p(99)=3.88ms   max=35.84ms 
+     http_req_duration..............: avg=1.54s    med=27.43ms  p(95)=8.11s    p(99)=41.35s   max=54.86s  
+       { expected_response:true }...: avg=1.55s    med=27.6ms   p(95)=8.16s    p(99)=41.37s   max=54.86s  
+     ✓ { scenario:rate_30 }.........: avg=19.5ms   med=10.35ms  p(95)=48.31ms  p(99)=140.43ms max=203.25ms
+     ✓ { scenario:rate_40 }.........: avg=22ms     med=10.54ms  p(95)=60.18ms  p(99)=155.87ms max=280.73ms
+     ✗ { scenario:rate_45 }.........: avg=2.99s    med=297.39ms p(95)=20.24s   p(99)=40.88s   max=52.95s  
+     ✗ { scenario:rate_50 }.........: avg=4.73s    med=534.56ms p(95)=29s      p(99)=47.85s   max=54.18s  
+     ✗ { scenario:rate_55 }.........: avg=8.29s    med=883.4ms  p(95)=46.68s   p(99)=51.93s   max=54.86s  
+     http_req_failed................: 0.25%  24 out of 9445
+     ✓ { scenario:rate_30 }.........: 0.00%  0 out of 2700
+     ✓ { scenario:rate_40 }.........: 0.00%  0 out of 3603
+     ✓ { scenario:rate_45 }.........: 0.00%  0 out of 1667
+     ✗ { scenario:rate_50 }.........: 3.52%  24 out of 680
+     ✓ { scenario:rate_55 }.........: 0.00%  0 out of 755
+     http_req_receiving.............: avg=186.91µs med=173.8µs  p(95)=304.95µs p(99)=402.64µs max=2.13ms  
+     http_req_sending...............: avg=66.38µs  med=35.19µs  p(95)=175.51µs p(99)=260.25µs max=55.33ms 
+     http_req_tls_handshaking.......: avg=0s       med=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=1.54s    med=27.22ms  p(95)=8.11s    p(99)=41.35s   max=54.86s  
+     http_reqs......................: 9445   54.862927/s
+     iteration_duration.............: avg=5.08s    med=58.88ms  p(95)=35.7s    p(99)=52.92s   max=58.68s  
+     iterations.....................: 2935   17.048459/s
+     vus............................: 194    min=0            max=612
+     vus_max........................: 630    min=210          max=630
+
+time="2026-12-23T13:00:32Z" level=error msg="thresholds on metrics 'dropped_iterations{scenario:rate_45}, dropped_iterations{scenario:rate_50}, dropped_iterations{scenario:rate_55}, http_req_duration{scenario:rate_45}, http_req_duration{scenario:rate_50}, http_req_duration{scenario:rate_55}, http_req_failed{scenario:rate_50}' have been crossed"

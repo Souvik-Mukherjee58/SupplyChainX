@@ -1,0 +1,41 @@
+time="2026-12-23T12:53:43Z" level=warning msg="Insufficient VUs, reached 480 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_80
+
+     ✓ balances 200
+     ✓ movement 201
+     ✓ dashboard 200
+
+     checks.........................: 100.00% 8928 out of 8928
+     data_received..................: 16 MB   96 kB/s
+     data_sent......................: 4.7 MB  28 kB/s
+     dropped_iterations.............: 1678    9.892149/s
+     ✓ { scenario:rate_10 }.........: 0       0/s
+     ✓ { scenario:rate_20 }.........: 0       0/s
+     ✓ { scenario:rate_40 }.........: 0       0/s
+     ✓ { scenario:rate_5 }..........: 0       0/s
+     ✗ { scenario:rate_80 }.........: 1678    9.892149/s
+     http_req_blocked...............: avg=244.14µs med=7.6µs    p(95)=2.83ms   p(99)=4.03ms   max=17.33ms 
+     http_req_connecting............: avg=220.02µs med=0s       p(95)=2.63ms   p(99)=3.76ms   max=17.05ms 
+     http_req_duration..............: avg=2.16s    med=15.6ms   p(95)=21.01s   p(99)=45.19s   max=52.57s  
+       { expected_response:true }...: avg=2.16s    med=15.6ms   p(95)=21.01s   p(99)=45.19s   max=52.57s  
+     ✓ { scenario:rate_10 }.........: avg=17.17ms  med=8.14ms   p(95)=41.74ms  p(99)=47.35ms  max=61.02ms 
+     ✓ { scenario:rate_20 }.........: avg=15.33ms  med=8.04ms   p(95)=38.86ms  p(99)=43.16ms  max=64.65ms 
+     ✓ { scenario:rate_40 }.........: avg=15.06ms  med=7.85ms   p(95)=34.39ms  p(99)=69ms     max=134.19ms
+     ✓ { scenario:rate_5 }..........: avg=19.2ms   med=9.53ms   p(95)=47.31ms  p(99)=54.73ms  max=59.78ms 
+     ✗ { scenario:rate_80 }.........: avg=8.91s    med=434.78ms p(95)=44.25s   p(99)=49.46s   max=52.57s  
+     http_req_failed................: 0.00%   0 out of 8968
+     ✓ { scenario:rate_10 }.........: 0.00%   0 out of 903
+     ✓ { scenario:rate_20 }.........: 0.00%   0 out of 1803
+     ✓ { scenario:rate_40 }.........: 0.00%   0 out of 3603
+     ✓ { scenario:rate_5 }..........: 0.00%   0 out of 453
+     ✓ { scenario:rate_80 }.........: 0.00%   0 out of 2166
+     http_req_receiving.............: avg=184.85µs med=171.91µs p(95)=304.13µs p(99)=406.98µs max=3.08ms  
+     http_req_sending...............: avg=-2192ns  med=40.7µs   p(95)=175.97µs p(99)=254.48µs max=942.81µs
+     http_req_tls_handshaking.......: avg=0s       med=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=2.16s    med=15.27ms  p(95)=21.01s   p(99)=45.19s   max=52.57s  
+     http_reqs......................: 8968    52.868173/s
+     iteration_duration.............: avg=6.82s    med=49.74ms  p(95)=45.25s   p(99)=51.66s   max=55.57s  
+     iterations.....................: 2976    17.544122/s
+     vus............................: 2       min=0            max=480
+     vus_max........................: 560     min=240          max=560
+
+time="2026-12-23T12:54:27Z" level=error msg="thresholds on metrics 'dropped_iterations{scenario:rate_80}, http_req_duration{scenario:rate_80}' have been crossed"
