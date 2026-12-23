@@ -1,0 +1,195 @@
+﻿FFFFFF.FFFFF                                                             [100%]
+================================== FAILURES ===================================
+______________________ test_wape_within_tolerance[slow] _______________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'slow'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_wape_within_tolerance(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        model = backtest[stratum]["model"]
+        assert model["cases"] >= 100
+>       assert model["wape"] <= MAX_WAPE[stratum], model
+E       AssertionError: {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}
+E       assert 3.3495 <= 0.85
+
+tests\test_forecast_volume_strata.py:42: AssertionError
+_____________________ test_wape_within_tolerance[medium] ______________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'medium'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_wape_within_tolerance(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        model = backtest[stratum]["model"]
+        assert model["cases"] >= 100
+>       assert model["wape"] <= MAX_WAPE[stratum], model
+E       AssertionError: {'wape': 1.6776, 'mase': 1.5218, 'bias': 0.9133, 'cases': 160}
+E       assert 1.6776 <= 0.85
+
+tests\test_forecast_volume_strata.py:42: AssertionError
+______________________ test_wape_within_tolerance[fast] _______________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'fast'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_wape_within_tolerance(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        model = backtest[stratum]["model"]
+        assert model["cases"] >= 100
+>       assert model["wape"] <= MAX_WAPE[stratum], model
+E       AssertionError: {'wape': 0.6403, 'mase': 1.1279, 'bias': -0.0487, 'cases': 160}
+E       assert 0.6403 <= 0.6
+
+tests\test_forecast_volume_strata.py:42: AssertionError
+__________________ test_wape_within_tolerance[intermittent] ___________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'intermittent'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_wape_within_tolerance(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        model = backtest[stratum]["model"]
+        assert model["cases"] >= 100
+>       assert model["wape"] <= MAX_WAPE[stratum], model
+E       AssertionError: {'wape': 4.1435, 'mase': 80.3094, 'bias': 3.1353, 'cases': 160}
+E       assert 4.1435 <= 0.95
+
+tests\test_forecast_volume_strata.py:42: AssertionError
+__________________________ test_no_gross_bias[slow] ___________________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'slow'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_no_gross_bias(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       assert abs(float(backtest[stratum]["model"]["bias"])) <= MAX_ABS_BIAS, backtest[stratum]
+E       AssertionError: {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, 'mase': 0..., 'bias': -0.1581, 'cases': 160}, 'moving_average_8w': {'wape': 0.8031, 'mase': 0.7037, 'bias': -0.1781, 'cases': 160}}
+E       assert 2.8709 <= 0.6
+E        +  where 2.8709 = abs(2.8709)
+E        +    where 2.8709 = float(2.8709)
+
+tests\test_forecast_volume_strata.py:49: AssertionError
+_________________________ test_no_gross_bias[medium] __________________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'medium'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_no_gross_bias(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       assert abs(float(backtest[stratum]["model"]["bias"])) <= MAX_ABS_BIAS, backtest[stratum]
+E       AssertionError: {'model': {'wape': 1.6776, 'mase': 1.5218, 'bias': 0.9133, 'cases': 160}, 'seasonal_naive': {'wape': 1.0569, 'mase': 0..., 'bias': -0.0741, 'cases': 160}, 'moving_average_8w': {'wape': 0.8514, 'mase': 0.7305, 'bias': -0.0936, 'cases': 160}}
+E       assert 0.9133 <= 0.6
+E        +  where 0.9133 = abs(0.9133)
+E        +    where 0.9133 = float(0.9133)
+
+tests\test_forecast_volume_strata.py:49: AssertionError
+______________________ test_no_gross_bias[intermittent] _______________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'intermittent'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_no_gross_bias(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       assert abs(float(backtest[stratum]["model"]["bias"])) <= MAX_ABS_BIAS, backtest[stratum]
+E       AssertionError: {'model': {'wape': 4.1435, 'mase': 80.3094, 'bias': 3.1353, 'cases': 160}, 'seasonal_naive': {'wape': 1.1876, 'mase': ...6, 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}
+E       assert 3.1353 <= 0.6
+E        +  where 3.1353 = abs(3.1353)
+E        +    where 3.1353 = float(3.1353)
+
+tests\test_forecast_volume_strata.py:49: AssertionError
+________________ test_beats_or_matches_simple_baselines[slow] _________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'slow'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_beats_or_matches_simple_baselines(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        by_method = backtest[stratum]
+        model_wape = float(by_method["model"]["wape"])
+>       assert model_wape <= float(by_method["moving_average_8w"]["wape"]) + 0.02, by_method
+E       AssertionError: {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, 'mase': 0..., 'bias': -0.1581, 'cases': 160}, 'moving_average_8w': {'wape': 0.8031, 'mase': 0.7037, 'bias': -0.1781, 'cases': 160}}
+E       assert 3.3495 <= (0.8031 + 0.02)
+E        +  where 0.8031 = float(0.8031)
+
+tests\test_forecast_volume_strata.py:58: AssertionError
+_______________ test_beats_or_matches_simple_baselines[medium] ________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'medium'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_beats_or_matches_simple_baselines(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        by_method = backtest[stratum]
+        model_wape = float(by_method["model"]["wape"])
+>       assert model_wape <= float(by_method["moving_average_8w"]["wape"]) + 0.02, by_method
+E       AssertionError: {'model': {'wape': 1.6776, 'mase': 1.5218, 'bias': 0.9133, 'cases': 160}, 'seasonal_naive': {'wape': 1.0569, 'mase': 0..., 'bias': -0.0741, 'cases': 160}, 'moving_average_8w': {'wape': 0.8514, 'mase': 0.7305, 'bias': -0.0936, 'cases': 160}}
+E       assert 1.6776 <= (0.8514 + 0.02)
+E        +  where 0.8514 = float(0.8514)
+
+tests\test_forecast_volume_strata.py:58: AssertionError
+________________ test_beats_or_matches_simple_baselines[fast] _________________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'fast'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_beats_or_matches_simple_baselines(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        by_method = backtest[stratum]
+        model_wape = float(by_method["model"]["wape"])
+>       assert model_wape <= float(by_method["moving_average_8w"]["wape"]) + 0.02, by_method
+E       AssertionError: {'model': {'wape': 0.6403, 'mase': 1.1279, 'bias': -0.0487, 'cases': 160}, 'seasonal_naive': {'wape': 0.6863, 'mase': ..., 'bias': -0.1333, 'cases': 160}, 'moving_average_8w': {'wape': 0.5478, 'mase': 0.8655, 'bias': -0.1786, 'cases': 160}}
+E       assert 0.6403 <= (0.5478 + 0.02)
+E        +  where 0.5478 = float(0.5478)
+
+tests\test_forecast_volume_strata.py:58: AssertionError
+____________ test_beats_or_matches_simple_baselines[intermittent] _____________
+
+backtest = {'slow': {'model': {'wape': 3.3495, 'mase': 3.3551, 'bias': 2.8709, 'cases': 160}, 'seasonal_naive': {'wape': 0.9694, ..., 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}}
+stratum = 'intermittent'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_beats_or_matches_simple_baselines(
+        backtest: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        by_method = backtest[stratum]
+        model_wape = float(by_method["model"]["wape"])
+>       assert model_wape <= float(by_method["moving_average_8w"]["wape"]) + 0.02, by_method
+E       AssertionError: {'model': {'wape': 4.1435, 'mase': 80.3094, 'bias': 3.1353, 'cases': 160}, 'seasonal_naive': {'wape': 1.1876, 'mase': ...6, 'bias': -0.2324, 'cases': 160}, 'moving_average_8w': {'wape': 0.8912, 'mase': 0.5952, 'bias': -0.306, 'cases': 160}}
+E       assert 4.1435 <= (0.8912 + 0.02)
+E        +  where 0.8912 = float(0.8912)
+
+tests\test_forecast_volume_strata.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_forecast_volume_strata.py::test_wape_within_tolerance[slow]
+FAILED tests/test_forecast_volume_strata.py::test_wape_within_tolerance[medium]
+FAILED tests/test_forecast_volume_strata.py::test_wape_within_tolerance[fast]
+FAILED tests/test_forecast_volume_strata.py::test_wape_within_tolerance[intermittent]
+FAILED tests/test_forecast_volume_strata.py::test_no_gross_bias[slow] - Asser...
+FAILED tests/test_forecast_volume_strata.py::test_no_gross_bias[medium] - Ass...
+FAILED tests/test_forecast_volume_strata.py::test_no_gross_bias[intermittent]
+FAILED tests/test_forecast_volume_strata.py::test_beats_or_matches_simple_baselines[slow]
+FAILED tests/test_forecast_volume_strata.py::test_beats_or_matches_simple_baselines[medium]
+FAILED tests/test_forecast_volume_strata.py::test_beats_or_matches_simple_baselines[fast]
+FAILED tests/test_forecast_volume_strata.py::test_beats_or_matches_simple_baselines[intermittent]
+11 failed, 1 passed in 50.17s

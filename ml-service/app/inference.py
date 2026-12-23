@@ -84,6 +84,40 @@ def interval_scale_for(sku_level: float, reference_level: float) -> float:
     return max(0.0, sku_level) / reference_level
 
 
+# Features measured in units of quantity; rescaled with the SKU's level (week/month are not).
+_QTY_FEATURE_PREFIXES: tuple[str, ...] = ("lag_", "rolling_")
+
+
+def level_scale_for(sku_level: float, reference_level: float) -> float:
+    """Factor that brings this SKU's history to the training panel's level (F9).
+
+    The model was trained on the 50 best sellers; trees cannot extrapolate outside the levels they
+    saw, so a slow mover's history was forecast as if it were a best seller's. Its history is
+    scaled up to the panel's average level, forecast there, and the forecast scaled back. The
+    stratified backtest (scripts/forecast_backtest.py) chose this over routing to a moving average.
+    """
+    if sku_level <= 0 or reference_level <= 0:
+        return 1.0
+    return reference_level / sku_level
+
+
+def _rescale_contributions(
+    contribs: list[FeatureContribution], scale: float
+) -> list[FeatureContribution]:
+    """Feature contributions computed on the scaled history, put back in the SKU's own units."""
+    out: list[FeatureContribution] = []
+    for item in contribs:
+        is_qty = item.feature.startswith(_QTY_FEATURE_PREFIXES)
+        out.append(
+            FeatureContribution(
+                feature=item.feature,
+                value=round(item.value / scale, 3) if is_qty else item.value,
+                contribution=round(item.contribution / scale, 3),
+            )
+        )
+    return out
+
+
 def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastResponse:
     """Compute multi-step weekly demand forecast, 80% bounds, and feature contributions."""
     artifact = loaded.artifact
@@ -118,8 +152,12 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
         )
 
     last_week_start, observed = observed_weekly_series(req.history)
-    _, working_history = aggregate_daily_history_to_weekly(req.history)
-    interval_scale = interval_scale_for(float(np.mean(observed)), reference_level)
+    _, weekly_history = aggregate_daily_history_to_weekly(req.history)
+    sku_level = float(np.mean(observed))
+    interval_scale = interval_scale_for(sku_level, reference_level)
+    # The model runs on the history scaled to the training panel's level (F9).
+    level_scale = level_scale_for(sku_level, reference_level)
+    working_history = [q * level_scale for q in weekly_history]
     horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
 
     forecast_points: list[ForecastPoint] = []
@@ -129,11 +167,15 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
         target_week = last_week_start + timedelta(weeks=step)
         feat_dict = build_single_step_weekly_features(target_week, working_history)
         x_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=np.float64)
-        pred = predict_single(estimator, x_step, use_log_target)
+        scaled_pred = predict_single(estimator, x_step, use_log_target)
+        pred = scaled_pred / level_scale
 
         if step == 1:
-            first_step_contribs = compute_feature_contributions(
-                estimator, x_step, feature_columns, feature_means, pred, use_log_target
+            first_step_contribs = _rescale_contributions(
+                compute_feature_contributions(
+                    estimator, x_step, feature_columns, feature_means, scaled_pred, use_log_target
+                ),
+                level_scale,
             )
 
         widen = interval_scale * math.sqrt(step)
@@ -148,7 +190,7 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
                 upper_bound=round(upper, 2),
             )
         )
-        working_history.append(pred)
+        working_history.append(scaled_pred)
 
     total_pred = round(sum(point.predicted_qty for point in forecast_points), 2)
     return ForecastResponse(

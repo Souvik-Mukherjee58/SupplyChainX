@@ -43,3 +43,11 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Why:** an array on the notification keeps one query per list, and the number of readers is bounded by the org's users. Keeping the response shape avoids a contract version bump and frontend change.
 - **Alternatives:** a separate `notification_reads` collection (a join on every list); migrating legacy reads only for the last reader (everyone else would see years of old alerts as unread).
 - **Not done (partial):** live socket broadcasts still go to the whole org room. Only the list, the count and the catch-up honour roles. Role rooms would need a socket protocol change; recorded for the report.
+
+## D6. F9: forecast scale across sales volumes
+
+- **What:** at inference, the SKU's weekly history is scaled to the training panel's average level, the model forecasts there, and the forecast (and feature contributions) are scaled back (`ml-service/app/inference.py::level_scale_for`). No retraining; the registered artifact is unchanged.
+- **Why:** the stratified rolling-origin backtest (`ml-service/scripts/forecast_backtest.py`) showed the served model over-forecasting slow movers by +287% and intermittent SKUs by +314%. Among the candidates, normalisation by the SKU's mean weekly level had the best WAPE and MASE in every stratum and beat both baselines.
+- **Alternatives:** normalising on the last 8 weeks (more under-forecast); routing low-volume and intermittent SKUs to a moving average (worse accuracy everywhere); retraining on all strata (changes the registered artifact and needs an owner promotion decision, so not done unattended).
+- **Honest limits** (in the model card): the fixed model under-forecasts (about −26% to −49% bias in a window that runs into the pre-Christmas peak), is only modestly better than an 8-week moving average, and is measured on one dataset.
+- **Fixture:** 160 real weekly series (40 per stratum, UCI Online Retail II, CC BY 4.0) are committed as `ml-service/tests/fixtures/forecast_strata.json` (about 300 KB), because the dataset itself is not in git and CI must run the regression test.
