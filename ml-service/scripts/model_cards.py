@@ -104,9 +104,9 @@ VOLUME_STRATA_SECTION: list[str] = [
     "",
     "## Performance Across Sales Volumes (Not Covered Above)",
     "",
-    "The metrics above are measured on the 50 best-selling SKUs the model was trained on. How the",
-    "served forecast holds up for slow, medium, fast and intermittent SKUs, the limits that remain,",
-    "and how to rerun the stratified backtest are in",
+    "The metrics above are measured on the 50 best-selling SKUs the model was trained on.",
+    "How the served forecast holds up for slow, medium, fast and intermittent SKUs, the",
+    "limits that remain, and how to rerun the stratified backtest are in",
     "[demand_forecast_volume_strata.md](demand_forecast_volume_strata.md).",
 ]
 
