@@ -12,7 +12,7 @@ export const DEPENDENCY_RETRY = Object.freeze({
 });
 
 /** Every other error: the previous queue defaults. */
-export const OTHER_RETRY = Object.freeze({ baseDelayMs: 500, maxAttempts: 3 });
+const OTHER_RETRY = Object.freeze({ baseDelayMs: 500, maxAttempts: 3 });
 
 /**
  * @typedef {{ baseDelayMs: number, maxDelayMs: number, maxAttempts: number }} DependencyRetry
