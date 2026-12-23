@@ -36,3 +36,10 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Why:** the instructions asked for publish after commit "via outbox or post-commit step keyed by stable id", reusing existing mechanisms. The ledger already decides what a redelivery does, so recording the pending step there is the smallest change. A per-notification outbox event would sit undispatched in single-process mode and trip the outbox-lag alert.
 - **Alternatives:** outbox event per notification; publish after commit without a record (loses the notification on failure or crash).
 - **Not covered by a dedicated test:** that the DLQ replay makes its ML call outside the transaction. The code path is the same `prepare` functions the worker test proves; existing DLQ replay tests still pass.
+
+## D5. F14: recipients and per-user read state
+
+- **What:** list, unread count, mark-read, mark-all-read and the socket catch-up filter on `recipientRoles` containing the caller's role. Read state is a per-user `reads` array on the notification. The response shape is unchanged: `isRead`, `readAt` and `readByUserId` now describe the caller. Marking read something not addressed to your role is 404, so its existence is not revealed. The old org-wide fields are still written as "read by at least one user (last reader)" for anything reading the raw document; no response uses them. A version-guarded backfill (`backfillNotificationReads.js`, dry run by default) gives every user who can still see a legacy-read notification their own read, so nobody's view changes.
+- **Why:** an array on the notification keeps one query per list, and the number of readers is bounded by the org's users. Keeping the response shape avoids a contract version bump and frontend change.
+- **Alternatives:** a separate `notification_reads` collection (a join on every list); migrating legacy reads only for the last reader (everyone else would see years of old alerts as unread).
+- **Not done (partial):** live socket broadcasts still go to the whole org room. Only the list, the count and the catch-up honour roles. Role rooms would need a socket protocol change; recorded for the report.

@@ -1,0 +1,134 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/notification-recipients.test.js (5 tests | 5 failed) 7595ms
+   Γ¥» notification recipients (F14) (5)
+     ├ù each role lists only notifications addressed to it, and counts only those as unread 1652ms
+     ├ù a user cannot mark read a notification not addressed to their role 889ms
+     ├ù read state is per user: one reader does not mark it read for the others 1071ms
+     ├ù mark-all-read covers only the caller, and only what they can see 755ms
+     ├ù the socket catch-up returns only notifications addressed to the role 748ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 5 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > notification recipients (F14) > each role lists only 
+notifications addressed to it, and counts only those as unread
+AssertionError: expected { ids: [ ΓÇª(2) ], read: { ΓÇª(2) }, ΓÇª(1) } to match object { ΓÇª(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ids": [
+      "6b2bb4752436c65927f627b9",
++     "6b2bb4752436c65927f627ba",
+    ],
+-   "unreadCount": 1,
++   "unreadCount": 2,
+  }
+
+ Γ¥» tests/integration/notification-recipients.test.js:89:37
+     87|       unreadCount: 2,
+     88|     });
+     89|     expect(await list('inventory')).toMatchObject({ ids: [ids.inventorΓÇª
+       |                                     ^
+     90|     expect(await list('warehouse')).toMatchObject({ ids: [ids.shipmentΓÇª
+     91|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/5]ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > notification recipients (F14) > a user cannot mark read a 
+notification not addressed to their role
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ Γ¥» tests/integration/notification-recipients.test.js:97:24
+     95|       .patch(`/api/v1/notifications/${ids.inventory}/read`)
+     96|       .set(auth['warehouse'] ?? {});
+     97|     expect(res.status).toBe(404);
+       |                        ^
+     98|   });
+     99|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/5]ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > notification recipients (F14) > read state is per user: one 
+reader does not mark it read for the others
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ Γ¥» tests/integration/notification-recipients.test.js:111:43
+    109|     expect(owner.unreadCount).toBe(1);
+    110|     const inventory = await list('inventory');
+    111|     expect(inventory.read[ids.inventory]).toBe(false);
+       |                                           ^
+    112|     expect(inventory.unreadCount).toBe(1);
+    113|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/5]ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > notification recipients (F14) > mark-all-read covers only 
+the caller, and only what they can see
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ Γ¥» tests/integration/notification-recipients.test.js:120:41
+    118|       .set(auth['warehouse'] ?? {});
+    119|     expect(res.status).toBe(200);
+    120|     expect(res.body.data.modifiedCount).toBe(1);
+       |                                         ^
+    121|     expect((await list('warehouse')).unreadCount).toBe(0);
+    122|     // The owner still has the shipment alert unread; the inventory maΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/5]ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > notification recipients (F14) > the socket catch-up returns 
+only notifications addressed to the role
+AssertionError: expected [ '6b2bb4792436c65927f627fa', ΓÇª(1) ] to deeply equal [ '6b2bb4792436c65927f627fa' ]
+
+- Expected
++ Received
+
+  [
+    "6b2bb4792436c65927f627fa",
++   "6b2bb4792436c65927f627f9",
+  ]
+
+ Γ¥» tests/integration/notification-recipients.test.js:133:46
+    131|       since: new Date(Date.now() - 60_000),
+    132|     });
+    133|     expect(missed.map((n) => String(n._id))).toEqual([ids.shipment]);
+       |                                              ^
+    134|   });
+    135| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[5/5]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  17:15:28
+   Duration  33.26s (import 35%, tests 32%, setup 20%, transform 12%)
+

@@ -58,14 +58,14 @@ function authenticateSocketHandshake(socket, secret) {
  * @param {LoggerLike | null} logger
  */
 async function handleSocketConnection(socket, logger) {
-  const { orgId, userId } = socket.data.user;
+  const { orgId, userId, role } = socket.data.user;
   await socket.join(`org:${orgId}`);
   logger?.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined org room');
 
   const since = socket.handshake.auth?.['since'];
   if (since) {
     try {
-      const missed = await notificationRepository.findSince({ orgId, since });
+      const missed = await notificationRepository.findSince({ orgId, role, userId, since });
       socket.emit('notifications:synced', { notifications: missed });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -82,6 +82,8 @@ async function handleSocketConnection(socket, logger) {
       try {
         const missed = await notificationRepository.findSince({
           orgId,
+          role,
+          userId,
           since: data?.since || null,
         });
         socket.emit('notifications:synced', { notifications: missed });

@@ -10,11 +10,14 @@ import { notificationRepository } from './repository.js';
 
 export const notificationService = {
   /**
-   * @param {ListNotificationsQuery & { orgId: IdLike }} params
+   * Notifications addressed to the reader's role, with the reader's own read state (F14).
+   * @param {ListNotificationsQuery & { orgId: IdLike, role: string, userId: IdLike }} params
    */
-  async list({ orgId, page, limit, unreadOnly, type, since }) {
+  async list({ orgId, role, userId, page, limit, unreadOnly, type, since }) {
     const { items, total, unreadCount } = await notificationRepository.findPaginated({
       orgId,
+      role,
+      userId,
       page,
       limit,
       unreadOnly,
@@ -29,21 +32,30 @@ export const notificationService = {
   },
 
   /**
-   * @param {{ orgId: IdLike, id: string, actorUserId: IdLike }} params
+   * @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: string }} params
    */
-  async markRead({ orgId, id, actorUserId }) {
-    const updated = await notificationRepository.markReadByIdAndOrg(id, orgId, actorUserId);
+  async markRead({ orgId, id, actorUserId, actorRole }) {
+    const updated = await notificationRepository.markReadForUser(id, {
+      orgId,
+      role: actorRole,
+      userId: actorUserId,
+    });
     if (!updated) {
+      // Also when it exists but is addressed to other roles: its existence is not revealed.
       throw new AppError(404, 'NOT_FOUND', 'Notification not found');
     }
     return updated;
   },
 
   /**
-   * @param {{ orgId: IdLike, actorUserId: IdLike }} params
+   * @param {{ orgId: IdLike, actorUserId: IdLike, actorRole: string }} params
    */
-  async markAllRead({ orgId, actorUserId }) {
-    const modifiedCount = await notificationRepository.markAllReadByOrg(orgId, actorUserId);
+  async markAllRead({ orgId, actorUserId, actorRole }) {
+    const modifiedCount = await notificationRepository.markAllReadForUser({
+      orgId,
+      role: actorRole,
+      userId: actorUserId,
+    });
     return { modifiedCount };
   },
 
