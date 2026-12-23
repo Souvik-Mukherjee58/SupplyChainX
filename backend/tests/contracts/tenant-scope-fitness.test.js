@@ -37,8 +37,8 @@ const ALLOWED_UNSCOPED = {
     'Login looks a user up by globally unique email before any org is known.',
   'auth/repository.js:RefreshToken.findOne':
     'Refresh tokens are found by the SHA-256 of a secret only the holder has.',
-  'auth/repository.js:RefreshToken.findByIdAndUpdate':
-    'Revokes the token row just found by its secret hash.',
+  'auth/repository.js:RefreshToken.findOneAndUpdate':
+    'Revokes the token row just found by its secret hash (by _id, only while still live: F6).',
   'auth/repository.js:RefreshToken.updateMany':
     'Reuse detection revokes a whole token family, which belongs to one user.',
   'rbac/repository.js:Invite.findOne':
