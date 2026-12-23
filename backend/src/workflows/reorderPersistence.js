@@ -175,7 +175,7 @@ export async function createReorderNotification({
       type: 'low_stock_reorder',
       severity: 'warning',
       title: `Low stock reorder draft: ${product.sku}`,
-      message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.`,
+      message: `${product.name} fell to ${balanceAfter} (reorder point ${product.reorderPoint}). Draft requisition ${createdReq.reqNumber} for ${calc.suggestedQty} units awaiting human approval.${rankedSuppliers.length === 0 ? ' No supplier is linked to this product: assign a supplier before approving.' : ''}`,
       recipientRoles: [...INVENTORY_ALERT_ROLES],
       entityType: 'requisition',
       entityId: createdReq._id.toString(),

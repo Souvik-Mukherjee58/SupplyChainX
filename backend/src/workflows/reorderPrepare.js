@@ -1,8 +1,7 @@
 // Purpose: The part of the low-stock workflow that runs before its transaction (B2): read the product and suppliers as committed and get the demand forecast, which may call the ML service, so no ML call happens inside the transaction.
 // @ts-check
 import { productRepository } from '../modules/products/repository.js';
-import { supplierRepository } from '../modules/suppliers/repository.js';
-import { preferSupplier, rankSuppliersByOnTimeRate } from './reorderHelpers.js';
+import { rankLinkedSuppliers } from './reorderHelpers.js';
 import { resolveForecastDemand } from './reorderForecast.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
@@ -42,11 +41,7 @@ export async function prepareLowStockReorder({
   if (!productId || !warehouseId) return null;
   const product = await productRepository.findByIdAndOrg(productId, orgId);
   if (!product) return null;
-  const suppliers = await supplierRepository.findActiveByOrg(orgId);
-  const rankedSuppliers = preferSupplier(
-    rankSuppliersByOnTimeRate(suppliers),
-    product.preferredSupplierId
-  );
+  const rankedSuppliers = await rankLinkedSuppliers({ orgId, product });
   const horizonDays = horizonFor(rankedSuppliers);
   const forecast = await resolveForecastDemand({
     orgId,

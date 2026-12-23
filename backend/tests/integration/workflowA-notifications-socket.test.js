@@ -1,11 +1,12 @@
 import http from 'node:http';
+import mongoose from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { io as ioClient } from 'socket.io-client';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
 import { OutboxEvent } from '../../src/queues/models.js';
-import { Requisition } from '../../src/modules/procurement/model.js';
+import { PurchaseOrder, Requisition } from '../../src/modules/procurement/model.js';
 import { Notification } from '../../src/modules/notifications/model.js';
 import { Supplier } from '../../src/modules/suppliers/model.js';
 import { attachSocketServer } from '../../src/realtime/socket.js';
@@ -164,6 +165,32 @@ describe('Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2
 
     const warehouseId = wh.body.data._id;
     const productId = prod.body.data._id;
+    // Since F4 an auto-reorder ranks only suppliers linked to the product: both have supplied it.
+    for (const sup of [lowRateSup, highRateSup]) {
+      await PurchaseOrder.create({
+        orgId,
+        poNumber: `PO-PAST-${sup.code}`,
+        requisitionId: new mongoose.Types.ObjectId(),
+        supplierId: sup._id,
+        warehouseId,
+        expectedDeliveryDate: new Date(),
+        items: [
+          {
+            productId,
+            sku: 'SKU-WFA-1',
+            name: 'Titanium Bolt',
+            orderedQty: 1,
+            receivedQty: 1,
+            unitCostPaise: 1200,
+            lineTotalPaise: 1200,
+          },
+        ],
+        totalAmountPaise: 1200,
+        status: 'CLOSED',
+        createdBy: orgId,
+        version: 1,
+      });
+    }
 
     await request(app)
       .post('/api/v1/inventory/movements')

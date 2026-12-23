@@ -1,6 +1,7 @@
 // Purpose: Reorder maths: supplier ranking, forecast-backed demand and suggested quantity, kept pure for testing.
 // @ts-check
 import { procurementRepository } from '../modules/procurement/repository.js';
+import { supplierRepository } from '../modules/suppliers/repository.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
@@ -53,6 +54,29 @@ export function preferSupplier(ranked, preferredSupplierId) {
   if (!preferredSupplierId) return ranked;
   const preferred = ranked.find((s) => String(s._id) === String(preferredSupplierId));
   return preferred ? [preferred, ...ranked.filter((s) => s !== preferred)] : ranked;
+}
+
+/**
+ * The suppliers an auto-reorder may choose from, best first (F4): the product's preferred supplier
+ * and the suppliers that have supplied it before, if active. An unrelated supplier is never
+ * picked just because it ranks well; with none linked, the list is empty and the draft gets no
+ * supplier.
+ * @param {{
+ *   orgId: IdLike,
+ *   product: { _id: import('mongoose').Types.ObjectId, preferredSupplierId?: import('mongoose').Types.ObjectId | string | null },
+ *   session?: MongoSession | null
+ * }} params
+ * @returns {Promise<RankedSupplier[]>}
+ */
+export async function rankLinkedSuppliers({ orgId, product, session = null }) {
+  const [active, pastIds] = await Promise.all([
+    supplierRepository.findActiveByOrg(orgId, session),
+    procurementRepository.findSupplierIdsForProduct({ orgId, productId: product._id }, session),
+  ]);
+  const linked = new Set(pastIds.map(String));
+  if (product.preferredSupplierId) linked.add(String(product.preferredSupplierId));
+  const candidates = active.filter((s) => linked.has(String(s._id)));
+  return preferSupplier(rankSuppliersByOnTimeRate(candidates), product.preferredSupplierId);
 }
 
 /**
@@ -152,6 +176,6 @@ export function buildAutoReorderNotes({
 }) {
   const supplierText = bestSupplier
     ? `Selected supplier: ${bestSupplier.name} (${Math.round(bestSupplier.onTimeRate * 100)}% on-time, ${bestSupplier.leadTimeDays}d lead time, ranked #1 of ${rankedCount})`
-    : 'No active supplier available; assign supplier before approval';
+    : 'No supplier is linked to this product (no preferred supplier, no past purchase order); assign a supplier before approval';
   return `Auto-reorder (${forecastSource}: ${forecastModelInfo}, horizon ${horizonDays}d). ${calc.explanation}. ${supplierText}.`;
 }

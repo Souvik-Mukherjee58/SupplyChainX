@@ -1,0 +1,64 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/reorder-supplier-links.test.js (3 tests | 2 failed) 1711ms
+   Γ¥» auto-reorder supplier must be linked to the product (F4) (3)
+     ├ù without a preferred supplier, picks only among suppliers that supplied the product before 515ms
+     ├ù with no linked supplier at all, drafts without a supplier and the notification says to assign one 268ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/reorder-supplier-links.test.js > auto-reorder supplier must be linked to the product (F4) > 
+without a preferred supplier, picks only among suppliers that supplied the product before
+AssertionError: expected '6b2bc85dffe65b33fff134fe' to be '6b2bc85dffe65b33fff134ff' // Object.is equality
+
+Expected: "6b2bc85dffe65b33fff134ff"
+Received: "6b2bc85dffe65b33fff134fe"
+
+ Γ¥» tests/integration/reorder-supplier-links.test.js:161:39
+    159|       await pastPurchaseOrder({ ...ctx, supplierId: past._id, createdBΓÇª
+    160|     });
+    161|     expect(String(draft?.supplierId)).toBe(String(past._id));
+       |                                       ^
+    162|     expect(draft?.notes).toContain('Past Supplier Ltd');
+    163|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/reorder-supplier-links.test.js > auto-reorder supplier must be linked to the product (F4) > 
+with no linked supplier at all, drafts without a supplier and the notification says to assign one
+AssertionError: expected { Object (i0, i1, ...) } to be null
+
+- Expected:
+null
+
++ Received:
+ObjectId {
+  "i0": 7023560,
+  "i1": 6160358,
+  "i2": 5977087,
+  "i3": 15807766,
+}
+
+ Γ¥» tests/integration/reorder-supplier-links.test.js:175:39
+    173|     });
+    174|     expect(draft).toBeTruthy();
+    175|     expect(draft?.supplierId ?? null).toBeNull();
+       |                                       ^
+    176|     expect(draft?.notes).toMatch(/no supplier is linked to this producΓÇª
+    177|     expect(note?.message).toMatch(/assign a supplier/i);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  18:40:47
+   Duration  7.28s (import 40%, tests 32%, setup 16%, transform 12%)
+

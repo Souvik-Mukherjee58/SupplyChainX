@@ -3,13 +3,11 @@
 import { computeLineTotalPaise } from '../utils/money.js';
 import { onOrderRepository } from '../modules/procurement/onOrder.repository.js';
 import { productRepository } from '../modules/products/repository.js';
-import { supplierRepository } from '../modules/suppliers/repository.js';
 import {
   buildAutoReorderNotes,
   computeSuggestedReorderQty,
   findExistingAutoReorder,
-  preferSupplier,
-  rankSuppliersByOnTimeRate,
+  rankLinkedSuppliers,
 } from './reorderHelpers.js';
 import { forecastFor, horizonFor } from './reorderPrepare.js';
 import { createReorderNotification, persistReorderDraft } from './reorderPersistence.js';
@@ -51,11 +49,7 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
   if (dup) {
     return { skipResult: dup };
   }
-  const suppliers = await supplierRepository.findActiveByOrg(orgId, session);
-  const rankedSuppliers = preferSupplier(
-    rankSuppliersByOnTimeRate(suppliers),
-    product.preferredSupplierId
-  );
+  const rankedSuppliers = await rankLinkedSuppliers({ orgId, product, session });
   return { product, warehouseId, rankedSuppliers };
 }
 

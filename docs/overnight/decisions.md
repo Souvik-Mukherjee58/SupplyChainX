@@ -59,3 +59,10 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Alternatives:** one aggregation with `$topN` per tenant (still scans every PENDING event); keeping a rotation cursor in memory (lost on restart, and unfair across several relays).
 - **Index:** the existing outbox indexes are kept; the new one is additive. It is created by Mongoose on startup (`autoIndex`); in production it should be built before deploy if `autoIndex` is off.
 - **Breaking point:** recorded in `docs/perf/multitenant-ramp.md` (SLO met at 40 iterations/s, about 120 req/s; breached at 45). The strict k6 gate is unchanged.
+
+## D8. F4 tail: which suppliers an auto-reorder may pick
+
+- **What:** an auto-reorder ranks only suppliers linked to the product: its preferred supplier and any supplier with a past purchase order for it, if active. With none, the draft has no supplier, the notes say so, and the notification asks for a supplier to be assigned before approval.
+- **Why:** with no preferred supplier, the reorder ranked every active supplier in the org, so a valve could be ordered from the best-rated fabric supplier.
+- **Existing tests adapted (assertions unchanged):** three tests relied on that behaviour. `procurement-approval-rules.test.js` ("falls back to the best-ranked active supplier when the preferred one is inactive", "reduces the suggested quantity by what open purchase orders will still deliver") and `workflowA-notifications-socket.test.js` (supplier ranking) now give the suppliers they expect to be chosen a closed past purchase order of the product in setup. Every expectation is unchanged.
+- **Alternatives:** matching on supplier category (too weak: a category is not a supply relationship); adding a product-supplier catalogue (a new model and UI, out of scope overnight).
