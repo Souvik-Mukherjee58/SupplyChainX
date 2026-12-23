@@ -1,0 +1,21 @@
+$ npx vitest run tests/integration/po-duplicate-lines.test.js  # test as committed, source at cdae5af
+
+AssertionError: expected 201 to be 400 // Object.is equality
+AssertionError: expected undefined to be truthy
+AssertionError: expected 'VALIDATION_ERROR' to be 'OVER_RECEIPT' // Object.is equality
+AssertionError: expected 'VALIDATION_ERROR' to be 'INVALID_RECEIPT_ITEM' // Object.is equality
+      Tests  4 failed | 1 passed (5)
+
+
+
+# Probe at cdae5af: same PO after POST /receive {productId, quantityReceived: 2} (requisition lines were 5 @ 100 and 3 @ 250)
++ {
++   "lines": [
++     {
++       "orderedQty": 3,
++       "receivedQty": 2,
++       "unitCostPaise": 250,
++     },
++   ],
++   "status": 201,
++ }

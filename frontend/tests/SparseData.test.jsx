@@ -48,6 +48,34 @@ const forecast = (over = {}) =>
   });
 
 describe('ForecastResultSection', () => {
+  it('explains an insufficient-history result instead of showing a zero forecast', () => {
+    render(
+      <ForecastResultSection
+        result={forecast({
+          status: 'insufficient_history',
+          historyWeeks: 1,
+          totalPredictedQty: 0,
+          forecast: [],
+          featureContributions: [],
+        })}
+      />
+    );
+    expect(
+      screen.getByText(
+        'Not enough sales history to forecast SKU-1 (1 week; at least 2 needed). Reorders use the historical average instead.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Total Predicted Demand')).not.toBeInTheDocument();
+  });
+
+  it('flags a forecast built from only a few weeks of history', () => {
+    render(<ForecastResultSection result={forecast({ status: 'low_history', historyWeeks: 3 })} />);
+    expect(
+      screen.getByText('Based on only 3 weeks of history; treat this forecast with caution.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Total Predicted Demand')).toBeInTheDocument();
+  });
+
   it('shows metrics, the model and signed contributions', () => {
     render(<ForecastResultSection result={forecast()} />);
     expect(screen.getByText('xgboost')).toBeInTheDocument();

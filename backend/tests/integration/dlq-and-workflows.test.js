@@ -193,8 +193,17 @@ describe('DLQ Replay (A1), Outbox Crash Recovery (A2), Workflow B Delay Alert (A
       }
     }
     expect(dispatched).toHaveLength(3);
+    // Within each aggregate (one stream per kind of work per stock position, ADR-029), events
+    // are dispatched in creation order. Different streams do not wait on each other.
     const created = await OutboxEvent.find({ orgId }).sort({ createdAt: 1, _id: 1 }).lean();
-    expect(dispatched.map((d) => d.data.outboxEventId)).toEqual(created.map((e) => String(e._id)));
+    const dispatchedIds = dispatched.map((d) => d.data.outboxEventId);
+    expect([...dispatchedIds].sort()).toEqual(created.map((e) => String(e._id)).sort());
+    for (const key of new Set(created.map((e) => e.aggregateKey))) {
+      const inCreationOrder = created
+        .filter((e) => e.aggregateKey === key)
+        .map((e) => String(e._id));
+      expect(dispatchedIds.filter((id) => inCreationOrder.includes(id))).toEqual(inCreationOrder);
+    }
     expect(dispatched.filter((d) => d.name === 'inventory.low_stock')).toHaveLength(1);
 
     const lowStockEvents = await OutboxEvent.find({

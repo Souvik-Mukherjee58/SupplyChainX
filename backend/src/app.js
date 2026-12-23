@@ -24,6 +24,7 @@ import {
   refreshInfraMetrics,
 } from './observability/metrics.js';
 import { createAuthRouter } from './modules/auth/routes.js';
+import { createLoggingInviteDelivery } from './modules/rbac/inviteDelivery.js';
 import { createRbacRouter } from './modules/rbac/routes.js';
 import { createAuditRouter } from './modules/audit/routes.js';
 import { createWarehousesRouter } from './modules/warehouses/routes.js';
@@ -59,6 +60,7 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @property {number} [apiRateLimitPerIp]
  * @property {number} [apiRateLimitPerUser]
  * @property {number} [apiRateLimitWindowSeconds]
+ * @property {import('./modules/rbac/inviteDelivery.js').InviteDelivery} [inviteDelivery] how invitation links reach invitees (default: log that one was created; the inviter copies the link)
  */
 
 /**
@@ -136,11 +138,16 @@ function registerInfraRoutes(app, { config, checkReady }) {
 
 /**
  * @param {import('express').Express} app
- * @param {{ config: AppConfig, fetchImpl: FetchFn | undefined, authRateLimitMax: number }} params
+ * @param {{
+ *   config: AppConfig,
+ *   fetchImpl: FetchFn | undefined,
+ *   authRateLimitMax: number,
+ *   rbacDeps: Parameters<typeof createRbacRouter>[1]
+ * }} params
  */
-function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax }) {
+function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax, rbacDeps }) {
   app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
-  app.use('/api/v1/rbac', createRbacRouter(config));
+  app.use('/api/v1/rbac', createRbacRouter(config, rbacDeps));
   app.use('/api/v1/audit', createAuditRouter(config));
   app.use('/api/v1/warehouses', createWarehousesRouter(config));
   app.use('/api/v1/suppliers', createSuppliersRouter(config));
@@ -187,7 +194,13 @@ export function createApp(options) {
   registerCoreMiddleware(app, { config, logger });
   registerInfraRoutes(app, { config, checkReady });
   app.use('/api/v1', rateLimiter);
-  registerApiRoutes(app, { config, fetchImpl, authRateLimitMax: limits.authRateLimitMax });
+  const inviteDelivery = options.inviteDelivery ?? createLoggingInviteDelivery(logger);
+  registerApiRoutes(app, {
+    config,
+    fetchImpl,
+    authRateLimitMax: limits.authRateLimitMax,
+    rbacDeps: { inviteDelivery, logger },
+  });
   app.use((_req, _res, next) => next(new NotFoundError('Route not found')));
   app.use(createErrorHandler(logger));
   return app;

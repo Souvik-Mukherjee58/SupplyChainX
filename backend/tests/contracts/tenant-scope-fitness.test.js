@@ -49,8 +49,8 @@ const ALLOWED_UNSCOPED = {
     'The worker settles outbox rows for every org; rows are addressed by _id.',
   'queues/repository.js:OutboxEvent.distinct':
     'The outbox poller checks busy aggregates across orgs; aggregate keys embed the orgId.',
-  'queues/repository.js:OutboxEvent.find':
-    'The outbox poller dispatches pending events for all orgs.',
+  'queues/repository.js:OutboxEvent.aggregate':
+    'The outbox poller picks dispatchable events for all orgs; aggregate keys embed the orgId.',
   'queues/repository.js:OutboxEvent.countDocuments':
     'Infra metrics count pending outbox rows across orgs (token-protected /metrics only).',
   'queues/repository.js:OutboxEvent.findOne':

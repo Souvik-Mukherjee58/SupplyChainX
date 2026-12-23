@@ -105,10 +105,28 @@ function ForecastChartCard({ result }) {
   );
 }
 
+/** @param {number | undefined} weeks */
+const weeksText = (weeks) => `${weeks ?? 0} ${weeks === 1 ? 'week' : 'weeks'}`;
+
 /** @param {{ result: ForecastResponseDto }} props */
 export function ForecastResultSection({ result }) {
+  if (result.status === 'insufficient_history') {
+    return (
+      <div
+        role="status"
+        className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
+      >
+        {`Not enough sales history to forecast ${result.product?.sku ?? 'this product'} (${weeksText(result.historyWeeks)}; at least 2 needed). Reorders use the historical average instead.`}
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
+      {result.status === 'low_history' && (
+        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+          {`Based on only ${weeksText(result.historyWeeks)} of history; treat this forecast with caution.`}
+        </p>
+      )}
       <ForecastKpiCards result={result} />
       <ForecastChartCard result={result} />
       <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">

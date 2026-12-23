@@ -1,0 +1,4 @@
+﻿$ (worktree at cdae5af, base of this branch) cd frontend && npx vitest run   # twice, Compose stack running
+ FAIL  tests/App.test.jsx > ... shows validation errors on invalid login, logs in, renders permission-based nav & dashboard KPIs
+ FAIL  tests/PagesStates.test.jsx > Page Loading, Empty & Error States (R2) > Products renders empty state
+      Tests  2 failed | 263 passed (265)   (same on both runs)

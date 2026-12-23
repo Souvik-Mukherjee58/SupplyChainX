@@ -1,0 +1,12 @@
+$ (ml-service) pytest tests/test_cold_start.py tests/test_hypothesis_features_thresholds.py tests/test_contract_export.py
+17 passed, 11 warnings in 9.89s
+$ (backend) npx vitest run tests/integration/reorder-cold-start.test.js tests/contracts/ml-contract-parity.test.js
+
+      Tests  6 passed (6)
+
+
+$ (frontend) npx vitest run tests/SparseData.test.jsx
+
+      Tests  13 passed (13)
+
+

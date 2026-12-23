@@ -37,13 +37,14 @@ async function emitMovementOutbox({
   session,
 }) {
   const normRequestId = requestId ? String(requestId) : null;
-  // Both events concern one stock position, so they share an aggregate and run in order.
-  const aggregateKey = `inventory:${orgId.toString()}:${product._id.toString()}:${warehouse._id.toString()}`;
+  // Each kind of follow-up work is ordered per stock position, but the kinds are independent: a
+  // stuck or dead-lettered anomaly check (for example, ML down) must never hold back a reorder.
+  const position = `inventory:${orgId.toString()}:${product._id.toString()}:${warehouse._id.toString()}`;
   /** @type {Array<Record<string, unknown>>} */
   const outboxDocs = [
     {
       orgId,
-      aggregateKey,
+      aggregateKey: `${position}:anomaly_check`,
       eventType: 'inventory.anomaly_check',
       eventKey: `anomaly_check:${movement._id.toString()}`,
       requestId: normRequestId,
@@ -60,7 +61,7 @@ async function emitMovementOutbox({
   if (quantityDelta < 0 && sourceBalance.quantity <= (product.reorderPoint ?? 0)) {
     outboxDocs.push({
       orgId,
-      aggregateKey,
+      aggregateKey: `${position}:low_stock`,
       eventType: 'inventory.low_stock',
       eventKey: `low_stock:${movement._id.toString()}`,
       requestId: normRequestId,

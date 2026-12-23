@@ -6,24 +6,6 @@ import { queueRepository } from './repository.js';
 /** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 
 /**
- * The events of one poll that may be dispatched: at most one per aggregate, and none for an
- * aggregate that already has an event in flight or dead-lettered. Unkeyed events always pass.
- * @template {{ aggregateKey?: string | null }} E
- * @param {E[]} pending oldest first
- * @returns {Promise<E[]>}
- */
-async function selectDispatchable(pending) {
-  const keys = [...new Set(pending.flatMap((e) => (e.aggregateKey ? [e.aggregateKey] : [])))];
-  const busy = new Set(await queueRepository.findBusyAggregateKeys(keys));
-  return pending.filter((event) => {
-    if (!event.aggregateKey) return true;
-    if (busy.has(event.aggregateKey)) return false;
-    busy.add(event.aggregateKey);
-    return true;
-  });
-}
-
-/**
  * Enqueue one outbox event; on failure record the error and leave it PENDING for the next poll.
  * @param {any} event
  * @param {WorkflowQueueLike} queue
@@ -61,9 +43,11 @@ async function dispatchOne(event, queue, logger) {
  * @returns {Promise<number>}
  */
 export async function dispatchOutboxEvents({ queue, limit = 25, logger = null }) {
-  const pending = await queueRepository.findPendingOutbox(limit);
+  // At most one event per aggregate, none for aggregates with work in flight or dead-lettered
+  // (queueRepository.findDispatchableOutbox), so a parked backlog cannot starve anyone else.
+  const dispatchable = await queueRepository.findDispatchableOutbox(limit);
   let dispatched = 0;
-  for (const event of await selectDispatchable(pending)) {
+  for (const event of dispatchable) {
     if (await dispatchOne(event, queue, logger)) dispatched += 1;
   }
   return dispatched;

@@ -200,6 +200,30 @@ describe('ProcurementPage — requisitions', () => {
     expect(await screen.findByText('Requisition was modified concurrently')).toBeInTheDocument();
   });
 
+  it('does not offer review actions to the user who submitted the requisition', async () => {
+    renderAppAt('/procurement', {
+      handlers: [
+        http.get(`${API}/procurement/requisitions`, () =>
+          ok([
+            {
+              _id: 'r9',
+              reqNumber: 'REQ-9',
+              status: 'SUBMITTED',
+              version: 2,
+              requesterId: { _id: 'someone-else', name: 'Raj' },
+              submittedBy: 'u1',
+              totalAmountPaise: 100,
+            },
+          ])
+        ),
+        ...baseHandlers([]),
+      ],
+    });
+    const row = (await screen.findByText('REQ-9')).closest('tr');
+    expect(within(row).queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument();
+    expect(within(row).getByText('Awaiting another approver')).toBeInTheDocument();
+  });
+
   it('hides every write action from read-only users', async () => {
     renderAppAt('/procurement', {
       role: 'analyst',
@@ -235,6 +259,165 @@ describe('ProcurementPage — purchase orders', () => {
     expect(calls[0]).toEqual({
       path: '/procurement/purchase-orders/po1/receive',
       body: { version: 0, items: [{ productId: 'p1', quantityReceived: 2 }] },
+    });
+  });
+
+  it('gives each line of a repeated product its own input and receives against line ids', async () => {
+    /** @type {Array<{ path: string, body: any }>} */
+    const calls = [];
+    const dupPo = {
+      ...PURCHASE_ORDERS[0],
+      _id: 'po3',
+      poNumber: 'PO-3',
+      items: [
+        { _id: 'l1', productId: 'p1', sku: 'SKU-1', name: 'Valve', orderedQty: 5, receivedQty: 0 },
+        { _id: 'l2', productId: 'p1', sku: 'SKU-1', name: 'Valve', orderedQty: 3, receivedQty: 1 },
+      ],
+    };
+    renderAppAt('/procurement', {
+      handlers: [
+        http.get(`${API}/procurement/purchase-orders`, () => ok([dupPo])),
+        ...baseHandlers(calls),
+      ],
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Purchase Orders' }));
+    const row = (await screen.findByText('PO-3')).closest('tr');
+    await userEvent.click(within(row).getByRole('button', { name: 'Receive Goods' }));
+    const dialog = await screen.findByRole('dialog', { name: /Receive Goods for PO-3/ });
+
+    const first = within(dialog).getByLabelText('Receive quantity for SKU-1 (line 1)');
+    const second = within(dialog).getByLabelText('Receive quantity for SKU-1 (line 2)');
+    expect(first).toHaveValue(5);
+    expect(second).toHaveValue(2);
+    fireEvent.change(first, { target: { value: '4' } });
+    fireEvent.change(second, { target: { value: '1' } });
+    expect(first).toHaveValue(4); // editing one line does not change the other
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Goods Receipt' }));
+
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.body).toEqual({
+      version: 0,
+      items: [
+        { lineId: 'l1', quantityReceived: 4 },
+        { lineId: 'l2', quantityReceived: 1 },
+      ],
+    });
+  });
+
+  describe('receive dialog payload', () => {
+    /** @param {any[]} items */
+    const poWith = (items) => ({
+      ...PURCHASE_ORDERS[0],
+      _id: 'po7',
+      poNumber: 'PO-7',
+      version: 4,
+      items,
+    });
+    const line = (/** @type {Record<string, unknown>} */ over) => ({
+      productId: 'p1',
+      sku: 'SKU-1',
+      name: 'Valve',
+      orderedQty: 10,
+      receivedQty: 4,
+      ...over,
+    });
+
+    /** @param {any} po */
+    async function openReceive(po) {
+      /** @type {Array<{ path: string, body: any }>} */
+      const calls = [];
+      renderAppAt('/procurement', {
+        handlers: [
+          http.get(`${API}/procurement/purchase-orders`, () => ok([po])),
+          ...baseHandlers(calls),
+        ],
+      });
+      await userEvent.click(await screen.findByRole('button', { name: 'Purchase Orders' }));
+      const row = (await screen.findByText(po.poNumber)).closest('tr');
+      await userEvent.click(within(row).getByRole('button', { name: 'Receive Goods' }));
+      const dialog = await screen.findByRole('dialog', { name: new RegExp(po.poNumber) });
+      const confirm = () =>
+        userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Goods Receipt' }));
+      return { calls, dialog, confirm };
+    }
+
+    it('an untouched line with a line id receives its displayed remaining quantity', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      expect(within(dialog).getByLabelText('Receive quantity for SKU-1')).toHaveValue(6);
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body).toEqual({
+        version: 4,
+        items: [{ lineId: 'l1', quantityReceived: 6 }],
+      });
+    });
+
+    it('several untouched lines, including a repeated product, each send their own remaining', async () => {
+      const { calls, confirm } = await openReceive(
+        poWith([
+          line({ _id: 'l1', orderedQty: 5, receivedQty: 0 }),
+          line({ _id: 'l2', orderedQty: 3, receivedQty: 1 }),
+          line({ _id: 'l3', productId: 'p2', sku: 'SKU-2', orderedQty: 8, receivedQty: 8 }),
+        ])
+      );
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      // The fully received line (remaining 0) is left out.
+      expect(calls[0]?.body.items).toEqual([
+        { lineId: 'l1', quantityReceived: 5 },
+        { lineId: 'l2', quantityReceived: 2 },
+      ]);
+    });
+
+    it('keeps an edit, including zero, and still sends untouched lines', async () => {
+      const { calls, dialog, confirm } = await openReceive(
+        poWith([
+          line({ _id: 'l1', orderedQty: 5, receivedQty: 0 }),
+          line({ _id: 'l2', orderedQty: 3, receivedQty: 0 }),
+          line({ _id: 'l3', productId: 'p2', sku: 'SKU-2', orderedQty: 4, receivedQty: 0 }),
+        ])
+      );
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1 (line 1)'), {
+        target: { value: '2' },
+      });
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1 (line 2)'), {
+        target: { value: '0' },
+      });
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body.items).toEqual([
+        { lineId: 'l1', quantityReceived: 2 },
+        { lineId: 'l3', quantityReceived: 4 },
+      ]);
+    });
+
+    it('refuses more than the remaining quantity and sends nothing', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1'), {
+        target: { value: '7' },
+      });
+      await confirm();
+      expect(await within(dialog).findByText('SKU-1: receive between 0 and 6')).toBeInTheDocument();
+      expect(calls).toEqual([]);
+    });
+
+    it('refuses a receipt where every line is zero', async () => {
+      const { calls, dialog, confirm } = await openReceive(poWith([line({ _id: 'l1' })]));
+      fireEvent.change(within(dialog).getByLabelText('Receive quantity for SKU-1'), {
+        target: { value: '0' },
+      });
+      await confirm();
+      expect(
+        await within(dialog).findByText('Enter a quantity for at least one line')
+      ).toBeInTheDocument();
+      expect(calls).toEqual([]);
+    });
+
+    it('a legacy line without an id is sent by product, with its remaining quantity', async () => {
+      const { calls, confirm } = await openReceive(poWith([line({})]));
+      await confirm();
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.body.items).toEqual([{ productId: 'p1', quantityReceived: 6 }]);
     });
   });
 

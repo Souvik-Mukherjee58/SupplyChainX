@@ -79,11 +79,14 @@ test('Procurement full lifecycle: register -> warehouse, supplier, SKU -> req ->
     page.getByRole('button', { name: /Create Invite/i }).click(),
   ]);
   expect(scmResp.status()).toBe(201);
-  const scmNotice = await page.getByText(/Invite created!/i).textContent();
-  const scmInvitePath = scmNotice.match(/\/accept-invite\?token=[a-f0-9]+/i)[0];
+  // The inviter is shown a copyable link; the token travels in the URL fragment (#token=).
+  const scmNotice = await page
+    .getByText(`Invitation created for ${scmEmail}.`, { exact: false })
+    .textContent();
+  const scmInviteUrl = scmNotice.match(/https?:\/\/[^\s]+\/accept-invite#token=[a-f0-9]{64}/)[0];
 
   await page.getByRole('button', { name: /Logout/i }).click();
-  await page.goto(scmInvitePath);
+  await page.goto(scmInviteUrl);
   await page.getByLabel(/Full Name/i).fill('SCM Approver');
   await page.getByLabel(/^Password$/i).fill('StrongPass123!');
   await page.getByRole('button', { name: /Accept Invite/i }).click();

@@ -156,7 +156,7 @@ describe('startOutboxPoller', () => {
     const added = [];
     const queue = { add: vi.fn(async (/** @type {string} */ name) => added.push(name)) };
     const log = logger();
-    vi.spyOn(queueRepository, 'findPendingOutbox').mockRejectedValueOnce(new Error('db down'));
+    vi.spyOn(queueRepository, 'findDispatchableOutbox').mockRejectedValueOnce(new Error('db down'));
     const timer = startOutboxPoller({ workflowsQueue: queue, logger: log, pollIntervalMs: 20 });
     try {
       const deadline = Date.now() + 3000;

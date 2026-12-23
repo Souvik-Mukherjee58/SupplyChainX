@@ -47,9 +47,12 @@ async function handleUpdateUserRole(rbacService, req, res) {
   return sendSuccess(res, result);
 }
 
-/** @param {AppConfig} config */
-export function createRbacController(config) {
-  const rbacService = createRbacService(config);
+/**
+ * @param {AppConfig} config
+ * @param {Parameters<typeof createRbacService>[1]} [deps]
+ */
+export function createRbacController(config, deps) {
+  const rbacService = createRbacService(config, deps);
 
   return {
     /**

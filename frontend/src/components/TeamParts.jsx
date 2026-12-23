@@ -1,9 +1,11 @@
 // Purpose: Team page sections and the invite dialog, split from the page's queries and form wiring.
 // @ts-check
-import { ROLE_LABELS, ROLES } from '../permissions/rbac.js';
+import { ROLE_LABELS } from '../permissions/rbac.js';
 import { DataTable } from './DataTable.jsx';
 import { Modal } from './Modal.jsx';
 import { EmptyState, ErrorState, LoadingState } from './StateViews.jsx';
+
+/** @typedef {import('../types/api.js').UserRole} UserRole */
 
 /** @typedef {import('../schemas/index.js').InviteFormValues} InviteFormValues */
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -57,6 +59,7 @@ export function TeamSection({
  *   register: import('react-hook-form').UseFormRegister<InviteFormValues>,
  *   errors: import('react-hook-form').FieldErrors<InviteFormValues>,
  *   isSubmitting: boolean
+ *   grantableRoles: readonly UserRole[],
  * }} props
  */
 export function InviteUserModal({
@@ -67,6 +70,7 @@ export function InviteUserModal({
   register,
   errors,
   isSubmitting,
+  grantableRoles,
 }) {
   return (
     <Modal open={open} title="Invite User" onClose={onClose}>
@@ -93,7 +97,7 @@ export function InviteUserModal({
             {...register('role')}
             className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           >
-            {ROLES.map((role) => (
+            {grantableRoles.map((role) => (
               <option key={role} value={role}>
                 {ROLE_LABELS[role]}
               </option>

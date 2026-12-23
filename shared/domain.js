@@ -1,5 +1,6 @@
 // Purpose: Single source for the closed domain value sets (roles, statuses, types, carriers) used by backend, frontend and tests.
 // @ts-check
+import forecastStatuses from './forecastStatuses.json' with { type: 'json' };
 import mlModelNames from './mlModelNames.json' with { type: 'json' };
 
 /** @type {readonly ['owner', 'supply_chain_manager', 'procurement_manager', 'inventory_manager', 'warehouse_manager', 'analyst']} */
@@ -13,6 +14,31 @@ export const ROLES = Object.freeze([
 ]);
 
 /** @typedef {(typeof ROLES)[number]} UserRole */
+
+/**
+ * Authority of each role, for deciding who may grant which role. Higher grants lower.
+ * @type {Record<UserRole, number>}
+ */
+const ROLE_AUTHORITY = {
+  owner: 3,
+  supply_chain_manager: 2,
+  procurement_manager: 1,
+  inventory_manager: 1,
+  warehouse_manager: 1,
+  analyst: 0,
+};
+
+/**
+ * Whether `actorRole` may give someone `targetRole`, by invitation or role change. Owners may grant
+ * any role, including owner; everyone else only roles strictly below their own, so no one can
+ * create a peer or a superior of themselves.
+ * @param {UserRole} actorRole
+ * @param {UserRole} targetRole
+ */
+export function canGrantRole(actorRole, targetRole) {
+  if (actorRole === 'owner') return true;
+  return ROLE_AUTHORITY[targetRole] < ROLE_AUTHORITY[actorRole];
+}
 
 /** Roles told about stock and reorder events. */
 /** @type {readonly UserRole[]} */
@@ -47,6 +73,10 @@ export const REQUISITION_STATUSES = Object.freeze([
 /** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
 export const PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
 
+/** Purchase orders that still have goods to deliver. */
+/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED']} */
+export const OPEN_PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED']);
+
 /** @type {readonly ['LABEL_CREATED', 'IN_TRANSIT', 'DELAYED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED']} */
 export const SHIPMENT_STATUSES = Object.freeze([
   'LABEL_CREATED',
@@ -75,6 +105,15 @@ export const ANOMALY_SEVERITIES = Object.freeze(['warning', 'critical']);
 /** @typedef {readonly ['demand_forecast', 'delivery_delay', 'inventory_anomaly']} MlModelNames */
 export const ML_MODEL_NAMES = /** @type {MlModelNames} */ (
   /** @type {unknown} */ (Object.freeze([...mlModelNames]))
+);
+
+/**
+ * Forecast response status; forecastStatuses.json is also read by ml-service/app/schemas.py.
+ * ok: 8+ weeks of the SKU's own history; low_history: 2-7 weeks; insufficient_history: no forecast.
+ */
+/** @typedef {readonly ['ok', 'low_history', 'insufficient_history']} ForecastStatuses */
+export const FORECAST_STATUSES = /** @type {ForecastStatuses} */ (
+  /** @type {unknown} */ (Object.freeze([...forecastStatuses]))
 );
 
 /** @type {readonly ['low_stock_reorder', 'shipment_delayed', 'anomaly_alert', 'system']} */

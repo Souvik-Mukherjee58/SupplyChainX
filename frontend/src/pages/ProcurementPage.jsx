@@ -3,6 +3,7 @@
 import { ProcurementTableSection } from '../components/ProcurementHelpers.jsx';
 import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';
 import { ConvertToPoModal, ReceiveGoodsModal } from '../components/ProcurementPoModals.jsx';
+import { buildReceiptItems } from '../utils/receiptLines.js';
 import { useProcurementController } from '../hooks/useProcurementController.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { settleHandled } from '../utils/mutations.js';
@@ -152,20 +153,16 @@ function ProcurementPoActionLayer({ ctrl }) {
         onClose={() => ctrl.setReceivePo(null)}
         receiveQty={ctrl.receiveQty}
         setReceiveQty={ctrl.setReceiveQty}
+        receiveError={ctrl.receiveError}
         onConfirm={() => {
           if (!ctrl.receivePo) return;
+          const { items, error } = buildReceiptItems(ctrl.receivePo, ctrl.receiveQty);
+          ctrl.setReceiveError(error);
+          if (error) return;
           ctrl.muts.poActionMut.mutate({
             id: ctrl.receivePo._id,
             action: 'receive',
-            body: {
-              version: ctrl.receivePo.version,
-              items: ctrl.receivePo.items
-                .map((item) => ({
-                  productId: item.productId,
-                  quantityReceived: Number(ctrl.receiveQty[item.productId] || 0),
-                }))
-                .filter((i) => i.quantityReceived > 0),
-            },
+            body: { version: ctrl.receivePo.version, items },
           });
         }}
       />

@@ -11,6 +11,7 @@ import { inventoryService } from '../inventory/service.js';
 
 /**
  * @typedef {object} PoLineItem
+ * @property {import('mongoose').Types.ObjectId} [_id]
  * @property {import('mongoose').Types.ObjectId} productId
  * @property {string} sku
  * @property {string} name
@@ -26,7 +27,7 @@ import { inventoryService } from '../inventory/service.js';
  * @property {IdLike} actorUserId
  * @property {UserRole} actorRole
  * @property {{ poNumber: string, warehouseId: import('mongoose').Types.ObjectId }} po
- * @property {Map<string, PoLineItem>} itemsMap
+ * @property {PoLineItem[]} lines working copy of the PO's lines, updated in place
  * @property {string} receiptNumber
  * @property {string | undefined} notes
  * @property {string | null | undefined} requestId
@@ -34,14 +35,44 @@ import { inventoryService } from '../inventory/service.js';
  */
 
 /**
- * @param {SingleReceiptContext} ctx
- * @param {{ productId: string, quantityReceived: number }} reqItem
+ * Find the PO line a receipt item refers to: by line id when given, otherwise by product, which
+ * must then be on exactly one line. Matching by product alone used to collapse every line of that
+ * product into one, losing the others.
+ * @param {PoLineItem[]} lines
+ * @param {ReceiptItemInput} reqItem
+ * @returns {PoLineItem}
  */
-async function processSingleReceiptLine(ctx, reqItem) {
-  const poItem = ctx.itemsMap.get(reqItem.productId);
-  if (!poItem) {
+function resolveReceiptLine(lines, reqItem) {
+  if (reqItem.lineId) {
+    const line = lines.find((l) => l._id && String(l._id) === reqItem.lineId);
+    if (!line || (reqItem.productId && String(line.productId) !== reqItem.productId)) {
+      throw new AppError(400, 'INVALID_RECEIPT_ITEM', 'Line is not part of this PO');
+    }
+    return line;
+  }
+  const matches = lines.filter((l) => String(l.productId) === reqItem.productId);
+  if (matches.length === 0) {
     throw new AppError(400, 'INVALID_RECEIPT_ITEM', 'Product is not part of this PO');
   }
+  const [only] = matches;
+  if (matches.length > 1 || !only) {
+    throw new AppError(
+      400,
+      'AMBIGUOUS_RECEIPT_LINE',
+      'This product is on several lines of the PO; receive against a lineId'
+    );
+  }
+  return only;
+}
+
+/** @typedef {{ lineId?: string | undefined, productId?: string | undefined, quantityReceived: number }} ReceiptItemInput */
+
+/**
+ * @param {SingleReceiptContext} ctx
+ * @param {ReceiptItemInput} reqItem
+ */
+async function processSingleReceiptLine(ctx, reqItem) {
+  const poItem = resolveReceiptLine(ctx.lines, reqItem);
   const nextReceived = Quantity.from(poItem.receivedQty).add(
     Quantity.from(reqItem.quantityReceived)
   );
@@ -78,6 +109,7 @@ async function processSingleReceiptLine(ctx, reqItem) {
   );
 
   return {
+    ...(poItem._id ? { poLineId: poItem._id } : {}),
     productId: poItem.productId,
     quantityReceived: reqItem.quantityReceived,
     unitCostPaise: poItem.unitCostPaise,
@@ -91,7 +123,7 @@ async function processSingleReceiptLine(ctx, reqItem) {
  *   actorUserId: IdLike,
  *   actorRole: UserRole,
  *   po: { poNumber: string, warehouseId: import('mongoose').Types.ObjectId, items: PoLineItem[] },
- *   items: Array<{ productId: string, quantityReceived: number }>,
+ *   items: ReceiptItemInput[],
  *   receiptNumber: string,
  *   notes?: string | undefined,
  *   requestId?: string | null | undefined,
@@ -109,13 +141,13 @@ export async function applyReceiptLineItems({
   requestId,
   session,
 }) {
-  const itemsMap = new Map(po.items.map((item) => [item.productId.toString(), { ...item }]));
+  const lines = po.items.map((item) => ({ ...item }));
   const receiptItems = [];
   let totalCostPaise = 0;
 
   for (const reqItem of items) {
     const entry = await processSingleReceiptLine(
-      { orgId, actorUserId, actorRole, po, itemsMap, receiptNumber, notes, requestId, session },
+      { orgId, actorUserId, actorRole, po, lines, receiptNumber, notes, requestId, session },
       reqItem
     );
     totalCostPaise += entry.lineTotalPaise;
@@ -123,7 +155,7 @@ export async function applyReceiptLineItems({
   }
 
   return {
-    updatedItems: Array.from(itemsMap.values()),
+    updatedItems: lines,
     receiptItems,
     totalCostPaise,
   };

@@ -1,0 +1,10 @@
+$ npx vitest run tests/integration/procurement-approval-rules.test.js tests/integration/workflowA-notifications-socket.test.js
+
+      Tests  11 passed (11)
+
+
+$ (frontend) npx vitest run tests/ProcurementPage.test.jsx
+
+      Tests  11 passed (11)
+
+

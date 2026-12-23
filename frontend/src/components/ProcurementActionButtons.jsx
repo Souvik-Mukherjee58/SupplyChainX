@@ -45,6 +45,14 @@ function RequisitionApproveButtons({ row, onAction }) {
 }
 
 /**
+ * A user reference as the API sends it: populated ({ _id }) or a bare id.
+ * @param {{ _id?: string } | string | null | undefined} ref
+ */
+function idOf(ref) {
+  return typeof ref === 'object' && ref !== null ? ref._id : (ref ?? undefined);
+}
+
+/**
  * @param {{
  *   row: RequisitionDto,
  *   userId: string | undefined,
@@ -54,11 +62,8 @@ function RequisitionApproveButtons({ row, onAction }) {
  */
 function RequisitionReviewCell({ row, userId, canApproveReq, onAction }) {
   if (row.status !== 'SUBMITTED' || !canApproveReq) return null;
-  const requesterKey =
-    typeof row.requesterId === 'object' && row.requesterId !== null
-      ? row.requesterId._id
-      : row.requesterId;
-  if (requesterKey === userId) {
+  // The server refuses approval by the requester or the submitter (separation of duties).
+  if (idOf(row.requesterId) === userId || idOf(row.submittedBy) === userId) {
     return <span className="text-xs text-slate-400">Awaiting another approver</span>;
   }
   return <RequisitionApproveButtons row={row} onAction={onAction} />;

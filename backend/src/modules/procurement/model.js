@@ -46,6 +46,13 @@ const requisitionSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    // Who moved it to SUBMITTED. Like the requester, the submitter may not approve it: auto-reorder
+    // drafts have a system requester, so this is what stops a user approving their own submission.
+    submittedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     approverId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
@@ -117,7 +124,10 @@ const poItemSchema = new mongoose.Schema(
     unitCostPaise: { type: Number, required: true, min: 0 },
     lineTotalPaise: { type: Number, required: true, min: 0 },
   },
-  { _id: false }
+  // Each line gets its own _id, so a PO can order one product on several lines (different price
+  // or quantity) and a receipt can name the exact line. POs created before this have no line ids
+  // and are received by product, which is refused when ambiguous (receiptHelper.js).
+  {}
 );
 
 const purchaseOrderSchema = new mongoose.Schema(

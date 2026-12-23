@@ -63,6 +63,7 @@
  * @property {{ id: string, email: string, role: UserRole, expiresAt: string }} invite
  * @property {string} [inviteToken]
  * @property {string} [invitePath]
+ * @property {string} [inviteUrl] absolute link with the token in its fragment; share it with the invitee
  */
 
 /**
@@ -134,6 +135,7 @@
 
 /**
  * @typedef {object} PoLineItemDto
+ * @property {string} [_id] line id; absent on purchase orders created before lines had ids
  * @property {string} productId
  * @property {string} sku
  * @property {string} name
@@ -149,6 +151,7 @@
  * @property {{ _id?: string, code?: string } | null} [warehouseId]
  * @property {{ _id?: string, code?: string, name?: string } | null} [supplierId]
  * @property {{ _id?: string, name?: string } | string | null} [requesterId]
+ * @property {{ _id?: string } | string | null} [submittedBy] who submitted it; may not approve it
  * @property {number} totalAmountPaise
  * @property {string} status
  * @property {number} version

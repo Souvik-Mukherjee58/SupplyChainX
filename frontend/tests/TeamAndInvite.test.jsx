@@ -44,14 +44,17 @@ describe('TeamPage', () => {
     expect(await screen.findByText('product.create')).toBeInTheDocument();
   });
 
-  it('invites a user and shows the dev link notice', async () => {
+  it('invites a user and shows the copyable invite link', async () => {
     /** @type {any[]} */
     const posted = [];
     renderAppAt('/team', {
       handlers: [
         http.post(`${API}/rbac/invites`, async ({ request }) => {
           posted.push(await request.json());
-          return ok({ invite: { email: 'new@acme.test' }, invitePath: '/accept-invite?token=abc' });
+          return ok({
+            invite: { email: 'new@acme.test' },
+            inviteUrl: 'https://app.acme.test/accept-invite#token=abc',
+          });
         }),
       ],
     });
@@ -63,11 +66,13 @@ describe('TeamPage', () => {
 
     await waitFor(() => expect(posted).toEqual([{ email: 'new@acme.test', role: 'analyst' }]));
     expect(
-      await screen.findByText('Invite created! Dev link: /accept-invite?token=abc')
+      await screen.findByText(
+        'Invitation created for new@acme.test. Copy this link and send it to them: https://app.acme.test/accept-invite#token=abc'
+      )
     ).toBeInTheDocument();
   });
 
-  it('confirms the invited email when no dev link is returned', async () => {
+  it('confirms the invited email when no link is returned', async () => {
     renderAppAt('/team', {
       handlers: [
         http.post(`${API}/rbac/invites`, () => ok({ invite: { email: 'prod@acme.test' } })),
@@ -97,6 +102,32 @@ describe('TeamPage', () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    [
+      'owner',
+      [
+        'owner',
+        'supply_chain_manager',
+        'procurement_manager',
+        'inventory_manager',
+        'warehouse_manager',
+        'analyst',
+      ],
+    ],
+    [
+      'supply_chain_manager',
+      ['procurement_manager', 'inventory_manager', 'warehouse_manager', 'analyst'],
+    ],
+  ])('a %s is offered only the roles they can grant', async (role, expected) => {
+    renderAppAt('/team', { role, handlers: [http.get(`${API}/rbac/users`, () => ok(USERS))] });
+    await userEvent.click(await screen.findByRole('button', { name: 'Invite Team Member' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Invite User' });
+    const options = within(within(dialog).getByLabelText('Role'))
+      .getAllByRole('option')
+      .map((o) => /** @type {HTMLOptionElement} */ (o).value);
+    expect(options).toEqual(expected);
+  });
+
   it('hides the invite button without users:invite', async () => {
     renderAppAt('/team', {
       role: 'analyst',
@@ -110,6 +141,11 @@ describe('TeamPage', () => {
 
 describe('AcceptInvitePage', () => {
   const anonymous = http.post(`${API}/auth/refresh`, () => fail(401, 'UNAUTHORIZED', 'No session'));
+
+  it('reads the token from the link fragment, which is never sent to a server', async () => {
+    renderAppAt('/accept-invite#token=fragmenttoken0123456789', { handlers: [anonymous] });
+    expect(await screen.findByLabelText('Invite Token')).toHaveValue('fragmenttoken0123456789');
+  });
 
   it('prefills the token from the link, joins the workspace and lands on the dashboard', async () => {
     /** @type {any[]} */

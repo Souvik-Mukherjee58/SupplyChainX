@@ -2,6 +2,7 @@
 // @ts-check
 import mongoose from 'mongoose';
 import { DashboardModels } from './model.js';
+import { OPEN_PO_STATUSES } from '@supplychainx/shared/domain';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 
@@ -42,7 +43,7 @@ async function fetchDashboardRawStats(orgObjId, cutoff) {
     Product.find({ orgId: orgObjId }).select('reorderPoint').lean(),
     PurchaseOrder.countDocuments({
       orgId: orgObjId,
-      status: { $in: ['OPEN', 'PARTIALLY_RECEIVED'] },
+      status: { $in: [...OPEN_PO_STATUSES] },
     }),
     PurchaseOrder.aggregate([
       { $match: { orgId: orgObjId, createdAt: { $gte: cutoff } } },

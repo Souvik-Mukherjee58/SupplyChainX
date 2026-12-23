@@ -44,24 +44,25 @@ export const queueRepository = {
   },
 
   /**
-   * @param {number} limit
+   * The events the relay may dispatch now: the oldest PENDING event of each aggregate that has
+   * nothing in flight (DISPATCHED) or dead-lettered, plus unkeyed events, oldest first. Filtering
+   * in the query, rather than after reading the oldest rows, means a backlog parked behind one
+   * stuck aggregate can never fill the page and starve every other aggregate or tenant.
+   * @param {number} [limit]
    */
-  async findPendingOutbox(limit = 25) {
-    return OutboxEvent.find({ status: 'PENDING' }).sort({ createdAt: 1 }).limit(limit);
-  },
-
-  /**
-   * Aggregates that already have an event in flight (DISPATCHED, including while BullMQ
-   * retries it) or parked in the dead-letter queue; their later events must wait.
-   * @param {string[]} aggregateKeys
-   * @returns {Promise<string[]>}
-   */
-  async findBusyAggregateKeys(aggregateKeys) {
-    if (aggregateKeys.length === 0) return [];
-    return OutboxEvent.distinct('aggregateKey', {
-      aggregateKey: { $in: aggregateKeys },
+  async findDispatchableOutbox(limit = 25) {
+    const busy = await OutboxEvent.distinct('aggregateKey', {
+      aggregateKey: { $ne: null },
       status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
     });
+    return OutboxEvent.aggregate([
+      { $match: { status: 'PENDING', aggregateKey: { $nin: busy } } },
+      { $sort: { createdAt: 1, _id: 1 } },
+      { $group: { _id: { $ifNull: ['$aggregateKey', '$_id'] }, event: { $first: '$$ROOT' } } },
+      { $replaceRoot: { newRoot: '$event' } },
+      { $sort: { createdAt: 1, _id: 1 } },
+      { $limit: limit },
+    ]).allowDiskUse(true);
   },
 
   /**

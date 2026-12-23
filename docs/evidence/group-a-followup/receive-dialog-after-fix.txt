@@ -1,0 +1,5 @@
+﻿$ npx vitest run tests/ProcurementPage.test.jsx tests/unit/procurementController.test.jsx tests/unit/receiptLines.test.js
+
+      Tests  30 passed (30)
+
+

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { canGrantRole, ROLES } from '@supplychainx/shared/domain';
 import { useAuth } from '../context/hooks.js';
 import { useCreateInviteMutation, useTeamQueries } from '../hooks/useOperationsQueries.js';
 import { hasPermission, ROLE_LABELS } from '../permissions/rbac.js';
@@ -34,8 +35,17 @@ const AUDIT_COLS = [
   { key: 'resourceId', header: 'Target ID' },
 ];
 
+/** @param {import('../types/api.js').UserRole | undefined} actorRole */
+function grantableRolesFor(actorRole) {
+  return actorRole ? ROLES.filter((role) => canGrantRole(actorRole, role)) : [];
+}
+
 function useTeamController() {
-  const { permissions } = useAuth();
+  const { permissions, user } = useAuth();
+  const grantableRoles = grantableRolesFor(user?.role);
+  const defaultRole = grantableRoles.includes('procurement_manager')
+    ? 'procurement_manager'
+    : (grantableRoles[0] ?? 'analyst');
   const [auditPage, setAuditPage] = useState(1);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteNotice, setInviteNotice] = useState('');
@@ -48,16 +58,16 @@ function useTeamController() {
 
   const form = useForm({
     resolver: zodResolver(inviteUserSchema),
-    defaultValues: { role: 'procurement_manager' },
+    defaultValues: { role: defaultRole },
   });
   const inviteMut = useCreateInviteMutation({
     onSuccess: (res) => {
       setInviteNotice(
-        res.data.invitePath
-          ? `Invite created! Dev link: ${res.data.invitePath}`
+        res.data.inviteUrl
+          ? `Invitation created for ${res.data.invite.email}. Copy this link and send it to them: ${res.data.inviteUrl}`
           : `Invitation created for ${res.data.invite.email}`
       );
-      form.reset({ role: 'procurement_manager' });
+      form.reset({ role: defaultRole });
       setInviteOpen(false);
     },
     onError: (err) => setFormError(err.message),
@@ -77,6 +87,7 @@ function useTeamController() {
     auditQuery,
     form,
     inviteMut,
+    grantableRoles,
   };
 }
 
@@ -116,6 +127,7 @@ export function TeamPage() {
         register={ctrl.form.register}
         errors={ctrl.form.formState.errors}
         isSubmitting={ctrl.form.formState.isSubmitting}
+        grantableRoles={ctrl.grantableRoles}
         onSubmit={ctrl.form.handleSubmit((vals) => {
           ctrl.setFormError('');
           return settleHandled(ctrl.inviteMut.mutateAsync(vals));

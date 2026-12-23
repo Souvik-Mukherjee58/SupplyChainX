@@ -1,5 +1,6 @@
 // Purpose: Convert-to-PO and receive-goods dialogs for the purchase-order flow.
 // @ts-check
+import { receiptLineKey } from '../utils/receiptLines.js';
 import { Modal } from './Modal.jsx';
 
 /** @typedef {import('../types/api.js').PurchaseOrderDto} PurchaseOrderDto */
@@ -78,15 +79,61 @@ export function ConvertToPoModal({
 }
 
 /**
+ * One PO line in the receive dialog. It starts at the line's remaining quantity, which is also
+ * what is received if the user leaves it alone (utils/receiptLines.js::buildReceiptItems).
+ * @param {{
+ *   item: PurchaseOrderDto['items'][number],
+ *   index: number,
+ *   repeated: boolean,
+ *   receiveQty: Record<string, number>,
+ *   setReceiveQty: import('react').Dispatch<import('react').SetStateAction<Record<string, number>>>
+ * }} props
+ */
+function ReceiveLineRow({ item, index, repeated, receiveQty, setReceiveQty }) {
+  const remaining = item.orderedQty - item.receivedQty;
+  const key = receiptLineKey(item);
+  const label = repeated
+    ? `Receive quantity for ${item.sku} (line ${index + 1})`
+    : `Receive quantity for ${item.sku}`;
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <div className="text-sm">
+        <p className="font-medium">
+          {item.sku} — {item.name}
+        </p>
+        <p className="text-xs text-slate-500">Remaining: {remaining}</p>
+      </div>
+      <input
+        type="number"
+        min={0}
+        max={remaining}
+        aria-label={label}
+        value={receiveQty[key] ?? remaining}
+        onChange={(e) => setReceiveQty((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
+        className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-950"
+      />
+    </div>
+  );
+}
+
+/**
  * @param {{
  *   receivePo: PurchaseOrderDto | null,
  *   onClose: () => void,
  *   receiveQty: Record<string, number>,
  *   setReceiveQty: import('react').Dispatch<import('react').SetStateAction<Record<string, number>>>,
- *   onConfirm: () => void
+ *   onConfirm: () => void,
+ *   receiveError?: string
  * }} props
  */
-export function ReceiveGoodsModal({ receivePo, onClose, receiveQty, setReceiveQty, onConfirm }) {
+export function ReceiveGoodsModal({
+  receivePo,
+  onClose,
+  receiveQty,
+  setReceiveQty,
+  onConfirm,
+  receiveError = '',
+}) {
   return (
     <Modal
       open={Boolean(receivePo)}
@@ -95,33 +142,23 @@ export function ReceiveGoodsModal({ receivePo, onClose, receiveQty, setReceiveQt
     >
       {receivePo && (
         <div className="space-y-3">
-          {receivePo.items.map((item) => {
-            const remaining = item.orderedQty - item.receivedQty;
-            return (
-              <div key={item.productId} className="flex items-center justify-between gap-3">
-                <div className="text-sm">
-                  <p className="font-medium">
-                    {item.sku} — {item.name}
-                  </p>
-                  <p className="text-xs text-slate-500">Remaining: {remaining}</p>
-                </div>
-                <input
-                  type="number"
-                  min={0}
-                  max={remaining}
-                  aria-label={`Receive quantity for ${item.sku}`}
-                  value={receiveQty[item.productId] ?? remaining}
-                  onChange={(e) =>
-                    setReceiveQty((prev) => ({
-                      ...prev,
-                      [item.productId]: Number(e.target.value),
-                    }))
-                  }
-                  className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-950"
-                />
-              </div>
-            );
-          })}
+          {receiveError && (
+            <p role="alert" className="text-sm text-rose-600">
+              {receiveError}
+            </p>
+          )}
+          {receivePo.items.map((item, index) => (
+            <ReceiveLineRow
+              key={receiptLineKey(item)}
+              item={item}
+              index={index}
+              repeated={
+                receivePo.items.filter((other) => other.productId === item.productId).length > 1
+              }
+              receiveQty={receiveQty}
+              setReceiveQty={setReceiveQty}
+            />
+          ))}
           <button
             type="button"
             onClick={onConfirm}

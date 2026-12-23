@@ -222,26 +222,25 @@ describe('service guards', () => {
     ).rejects.toMatchObject({ statusCode: 409, code: 'CONFLICT' });
   });
 
-  it('rbac exposes the permission matrix and prints the invite link only in development', async () => {
+  it('rbac exposes the permission matrix and never writes an invite token to stdout', async () => {
     const { actor } = await setupOrg('rbac');
     expect(createRbacService(config).getPermissionsMatrix()).toHaveProperty('owner');
 
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
-    await createRbacService({ ...config, NODE_ENV: 'development' }).createInvite({
-      ...actor,
-      email: 'dev-invite@guard.test',
-      role: 'analyst',
-    });
-    expect(write).toHaveBeenCalledWith(
-      expect.stringContaining('[DEV INVITE] dev-invite@guard.test (analyst)')
-    );
-
-    write.mockClear();
-    await createRbacService(config).createInvite({
-      ...actor,
-      email: 'test-invite@guard.test',
-      role: 'analyst',
-    });
-    expect(write).not.toHaveBeenCalledWith(expect.stringContaining('[DEV INVITE]'));
+    const deliver = vi.fn(async () => {});
+    for (const NODE_ENV of /** @type {const} */ (['development', 'test', 'production'])) {
+      write.mockClear();
+      const result = await createRbacService(
+        { ...config, NODE_ENV },
+        { inviteDelivery: { deliver } }
+      ).createInvite({ ...actor, email: `${NODE_ENV}-invite@guard.test`, role: 'analyst' });
+      expect(result.inviteUrl).toBe(
+        `${config.CORS_ORIGIN}/accept-invite#token=${result.inviteToken}`
+      );
+      const printed = write.mock.calls.map((call) => String(call[0])).join('');
+      expect(printed).not.toContain(result.inviteToken);
+    }
+    write.mockRestore();
+    expect(deliver).toHaveBeenCalledTimes(3);
   });
 });

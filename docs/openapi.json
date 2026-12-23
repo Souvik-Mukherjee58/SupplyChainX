@@ -1861,6 +1861,10 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "lineId": {
+                          "type": "string",
+                          "pattern": "^[a-fA-F0-9]{24}$"
+                        },
                         "productId": {
                           "type": "string",
                           "pattern": "^[a-fA-F0-9]{24}$"
@@ -1872,7 +1876,6 @@
                         }
                       },
                       "required": [
-                        "productId",
                         "quantityReceived"
                       ]
                     }
@@ -4486,10 +4489,12 @@
                   "INVALID_BRAND_ID",
                   "INSUFFICIENT_STOCK",
                   "INVALID_RECEIPT_ITEM",
+                  "AMBIGUOUS_RECEIPT_LINE",
                   "OVER_RECEIPT",
                   "INVALID_INVITE",
                   "SELF_ROLE_CHANGE",
                   "SELF_APPROVAL_FORBIDDEN",
+                  "ROLE_NOT_GRANTABLE",
                   "TOKEN_REUSE_DETECTED",
                   "EMPTY_FILE",
                   "INVALID_FILE_SIGNATURE",

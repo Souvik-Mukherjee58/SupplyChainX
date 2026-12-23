@@ -1,0 +1,10 @@
+﻿$ npx vitest run tests/integration/anomaly-does-not-block-reorder.test.js tests/integration/outbox-ordering.test.js
+
+      Tests  8 passed (8)
+
+
+$ REDIS_URL=redis://127.0.0.1:6379/15 npm run test:redis
+
+      Tests  9 passed (9)
+
+

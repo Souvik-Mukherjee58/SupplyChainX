@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from app.exceptions import EmptyForecastHistoryError
 from app.schemas import FeatureContribution, HistoryPoint
 
 
@@ -55,21 +56,14 @@ def compute_feature_contributions(
     return contributions
 
 
-def aggregate_daily_history_to_weekly(
-    history: list[HistoryPoint],
-    default_mean: float,
-) -> tuple[date, list[float]]:
-    """Aggregate irregular daily sales history into dense W-MON weekly demand series."""
+def observed_weekly_series(history: list[HistoryPoint]) -> tuple[date, list[float]]:
+    """Dense W-MON weekly totals from the first to the last observed week (no padding)."""
     if not history:
-        today = date.today()
-        monday = today - timedelta(days=today.weekday())
-        return monday, [default_mean] * 8
-
+        raise EmptyForecastHistoryError()
     weekly_totals: dict[date, float] = defaultdict(float)
     for item in history:
         week_start = item.date - timedelta(days=item.date.weekday())
         weekly_totals[week_start] += float(item.quantity)
-
     min_week = min(weekly_totals)
     max_week = max(weekly_totals)
     span_weeks = ((max_week - min_week).days // 7) + 1
@@ -77,9 +71,13 @@ def aggregate_daily_history_to_weekly(
         float(weekly_totals.get(min_week + timedelta(weeks=offset), 0.0))
         for offset in range(span_weeks)
     ]
+    return max_week, series
 
+
+def aggregate_daily_history_to_weekly(history: list[HistoryPoint]) -> tuple[date, list[float]]:
+    """Weekly demand series padded to the 8 weeks the features need, using this SKU's own mean."""
+    max_week, series = observed_weekly_series(history)
     if len(series) < 8:
-        pad_val = float(np.mean(series)) if series else default_mean
+        pad_val = float(np.mean(series))
         series = [pad_val] * (8 - len(series)) + series
-
     return max_week, series
