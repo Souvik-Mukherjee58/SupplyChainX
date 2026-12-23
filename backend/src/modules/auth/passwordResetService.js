@@ -11,7 +11,7 @@ import { authRepository } from './repository.js';
 /** @typedef {import('../../types/common.js').LoggerLike} LoggerLike */
 /** @typedef {import('./passwordResetDelivery.js').PasswordResetDelivery} PasswordResetDelivery */
 
-export const RESET_TOKEN_TTL_MS = 30 * 60 * 1000;
+const RESET_TOKEN_TTL_MS = 30 * 60 * 1000;
 
 const hashToken = (/** @type {string} */ token) =>
   crypto.createHash('sha256').update(token).digest('hex');

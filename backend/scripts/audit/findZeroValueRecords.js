@@ -65,7 +65,7 @@ export const ZERO_VALUE_CHECKS = Object.freeze([
 ]);
 
 /**
- * @param {{ db?: import('mongodb').Db, sampleLimit?: number | null }} [options]
+ * @param {{ db?: NonNullable<typeof mongoose.connection.db>, sampleLimit?: number | null }} [options]
  * @returns {Promise<Array<{ name: string, collection: string, effect: string, count: number, byOrg: Record<string, number>, sample: unknown[] }>>}
  */
 export async function findZeroValueRecords({ db, sampleLimit = 20 } = {}) {

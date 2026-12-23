@@ -50,7 +50,7 @@ export function rankSuppliersByOnTimeRate(suppliers) {
  * @param {import('mongoose').Types.ObjectId | string | null | undefined} preferredSupplierId
  * @returns {RankedSupplier[]}
  */
-export function preferSupplier(ranked, preferredSupplierId) {
+function preferSupplier(ranked, preferredSupplierId) {
   if (!preferredSupplierId) return ranked;
   const preferred = ranked.find((s) => String(s._id) === String(preferredSupplierId));
   return preferred ? [preferred, ...ranked.filter((s) => s !== preferred)] : ranked;
