@@ -99,8 +99,10 @@ export const authRepository = {
    * @param {MongoSession | null} [session]
    */
   async markRefreshTokenRotated({ id, replacedByTokenHash, revokedAt }, session = null) {
-    return RefreshToken.findByIdAndUpdate(
-      id,
+    // Conditional on the token still being live: of several concurrent rotations exactly one
+    // matches; the others get null and are handled as reuse (F6, ADR-037).
+    return RefreshToken.findOneAndUpdate(
+      { _id: id, revokedAt: null },
       { $set: { replacedByTokenHash, revokedAt } },
       { returnDocument: 'after', ...(session ? { session } : {}) }
     );

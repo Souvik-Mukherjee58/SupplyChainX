@@ -1,0 +1,7 @@
+﻿$ npx vitest run tests/unit/refreshLock.test.js  # frontend/src at 5f2f46d
+
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'supplychainx-auth-refresh', ΓÇª(1) ]
+AssertionError: expected [ 'fetch 1', 'fetch 2' ] to deeply equal [ ΓÇª(6) ]
+      Tests  2 failed | 1 passed (3)
+
+
