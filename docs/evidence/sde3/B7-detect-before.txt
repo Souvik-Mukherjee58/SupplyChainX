@@ -1,0 +1,32 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/zero-value-records.test.js (0 test)
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Suites 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/zero-value-records.test.js [ tests/integration/zero-value-records.test.js ]
+Error: Cannot find module '../../scripts/audit/findZeroValueRecords.js' imported from 
+A:/SupplyChainX/backend/tests/integration/zero-value-records.test.js
+ Γ¥» tests/integration/zero-value-records.test.js:4:1
+      2| import mongoose from 'mongoose';
+      3| import { describe, expect, it } from 'vitest';
+      4| import { findZeroValueRecords } from '../../scripts/audit/findZeroValuΓÇª
+       | ^
+      5|
+      6| const oid = () => new mongoose.Types.ObjectId();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  18:46:05
+   Duration  2.12s (setup 98%, worker 1%, transform 1%)
+
