@@ -9,6 +9,7 @@ import { authRepository } from '../auth/repository.js';
 import { rbacRepository } from './repository.js';
 import { canGrantRole } from '@supplychainx/shared/domain';
 import { PERMISSIONS } from './schema.js';
+import { executeSetUserStatus } from './userStatus.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -209,5 +210,6 @@ export function createRbacService(config, { inviteDelivery, logger = null } = {}
     createInvite: (params) =>
       executeCreateInvite({ config, inviteDelivery: delivery, logger }, params),
     updateUserRole: executeUpdateUserRole,
+    setUserStatus: executeSetUserStatus,
   };
 }

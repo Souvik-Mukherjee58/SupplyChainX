@@ -9,6 +9,7 @@ import {
   inviteUserSchema,
   listUsersQuerySchema,
   updateUserRoleSchema,
+  updateUserStatusSchema,
   userIdParamSchema,
 } from './schema.js';
 import { createRbacController } from './controller.js';
@@ -49,6 +50,13 @@ export function createRbacRouter(config, deps) {
     requirePermission('users', 'update_role'),
     validate({ params: userIdParamSchema, body: updateUserRoleSchema }),
     asyncHandler(controller.updateUserRole)
+  );
+  // F16: deactivating a user revokes all their sessions. Same permission as role changes.
+  router.patch(
+    '/users/:id/status',
+    requirePermission('users', 'update_role'),
+    validate({ params: userIdParamSchema, body: updateUserStatusSchema }),
+    asyncHandler(controller.setUserStatus)
   );
 
   return router;

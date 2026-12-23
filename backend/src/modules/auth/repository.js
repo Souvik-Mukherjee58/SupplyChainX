@@ -65,6 +65,35 @@ export const authRepository = {
   },
 
   /**
+   * Activate or deactivate a user of this org (F16).
+   * @param {{ userId: IdLike, orgId: IdLike, isActive: boolean }} params
+   * @param {MongoSession | null} [session]
+   */
+  async setUserActiveByOrg({ userId, orgId, isActive }, session = null) {
+    return User.findOneAndUpdate(
+      scopedByIdFilter(userId, orgId),
+      { $set: { isActive } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    )
+      .select('-passwordHash')
+      .lean();
+  },
+
+  /**
+   * Revoke every live refresh token of a user in this org: all their sessions end (F16).
+   * @param {{ userId: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async revokeAllUserTokens({ userId, orgId }, session = null) {
+    const res = await RefreshToken.updateMany(
+      scopedOrgFilter(orgId, { userId, revokedAt: null }),
+      { $set: { revokedAt: new Date() } },
+      session ? { session } : {}
+    );
+    return res.modifiedCount ?? 0;
+  },
+
+  /**
    * @param {{ userId: IdLike, orgId: IdLike, role: UserRole }} params
    * @param {MongoSession | null} [session]
    */

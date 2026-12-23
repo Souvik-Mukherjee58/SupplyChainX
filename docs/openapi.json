@@ -3023,6 +3023,65 @@
         }
       }
     },
+    "/api/v1/rbac/users/{id}/status": {
+      "patch": {
+        "operationId": "patchApiV1RbacUsersIdStatus",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permission": "users:update_role",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "isActive": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isActive"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/shipments": {
       "get": {
         "operationId": "getApiV1Shipments",
@@ -4518,6 +4577,7 @@
                   "OVER_RECEIPT",
                   "INVALID_INVITE",
                   "SELF_ROLE_CHANGE",
+                  "SELF_STATUS_CHANGE",
                   "SELF_APPROVAL_FORBIDDEN",
                   "ROLE_NOT_GRANTABLE",
                   "TOKEN_REUSE_DETECTED",

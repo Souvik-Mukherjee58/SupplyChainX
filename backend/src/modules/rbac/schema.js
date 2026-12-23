@@ -138,6 +138,10 @@ export const updateUserRoleSchema = z.object({
   role: z.enum(ROLES),
 });
 
+export const updateUserStatusSchema = z.object({
+  isActive: z.boolean(),
+});
+
 export const userIdParamSchema = z.object({
   id: objectIdSchema,
 });
