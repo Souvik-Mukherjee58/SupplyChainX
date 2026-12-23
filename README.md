@@ -1,6 +1,8 @@
 # SupplyChainX AI
 
-Production-grade multi-tenant Supply Chain Management & Classic ML Intelligence platform built as a modular monolith (Express + MongoDB + Redis/BullMQ + React/Vite) with a dedicated FastAPI ML service (`pandas`, `numpy`, `scikit-learn`, `xgboost`).
+Multi-tenant Supply Chain Management & Classic ML Intelligence platform built as a modular monolith (Express + MongoDB + Redis/BullMQ + React/Vite) with a dedicated FastAPI ML service (`pandas`, `numpy`, `scikit-learn`, `xgboost`).
+
+> **Status:** not yet run in a real deployment, and not independently audited. Open items are listed in [after.md](docs/quality/after.md) and [OWNER-TASKS.md](docs/OWNER-TASKS.md).
 
 > **Zero Generative AI**: All intelligence is classic ML and statistical modeling with measured validation metrics, SHA-256 verified model registry artifacts, walk-forward/time-based leakage protection, and PSI drift monitoring.
 
