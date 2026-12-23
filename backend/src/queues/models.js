@@ -62,6 +62,8 @@ const outboxEventSchema = new mongoose.Schema(
 
 outboxEventSchema.index({ orgId: 1, eventKey: 1 }, { unique: true });
 outboxEventSchema.index({ status: 1, createdAt: 1 });
+// The relay's per-tenant queries (fairness across tenants, queues/repository.js).
+outboxEventSchema.index({ status: 1, orgId: 1, createdAt: 1, _id: 1 });
 outboxEventSchema.index({ aggregateKey: 1, status: 1 });
 
 export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);

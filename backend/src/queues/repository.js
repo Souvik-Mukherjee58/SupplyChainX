@@ -6,6 +6,76 @@ import { scopedOrgFilter } from '../utils/tenantScope.js';
 /** @typedef {import('../types/common.js').IdLike} IdLike */
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 
+/**
+ * The relay's two queries, exposed so their plans can be checked with explain().
+ * Both are backed by the index { status: 1, orgId: 1, createdAt: 1, _id: 1 }.
+ */
+export const dispatchableQueries = {
+  /**
+   * Each tenant with PENDING events and its oldest one, oldest first, at most `limit` tenants.
+   * @param {number} limit
+   */
+  tenantHeads(limit) {
+    return OutboxEvent.aggregate([
+      { $match: { status: 'PENDING' } },
+      { $sort: { status: 1, orgId: 1, createdAt: 1 } },
+      { $group: { _id: '$orgId', oldest: { $first: '$createdAt' } } },
+      { $sort: { oldest: 1, _id: 1 } },
+      { $limit: limit },
+    ]);
+  },
+
+  /**
+   * One tenant's oldest PENDING events outside busy aggregates, at most `limit`.
+   * @param {IdLike} orgId
+   * @param {Array<string | null>} busy
+   * @param {number} limit
+   */
+  tenantEvents(orgId, busy, limit) {
+    return OutboxEvent.find({ status: 'PENDING', orgId, aggregateKey: { $nin: busy } })
+      .sort({ createdAt: 1, _id: 1 })
+      .limit(limit)
+      .hint({ status: 1, orgId: 1, createdAt: 1, _id: 1 })
+      .lean();
+  },
+};
+
+/**
+ * The oldest event of each aggregate (unkeyed events stand alone), in the order given.
+ * @template {{ _id: unknown, aggregateKey?: string | null }} E
+ * @param {E[]} events sorted oldest first
+ * @returns {E[]}
+ */
+function oldestPerAggregate(events) {
+  const seen = new Set();
+  return events.filter((e) => {
+    const key = e.aggregateKey ?? `id:${String(e._id)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
+ * Round-robin: the first event of each tenant, then the second, and so on, up to `limit`.
+ * @template E
+ * @param {E[][]} lists
+ * @param {number} limit
+ * @returns {E[]}
+ */
+function interleave(lists, limit) {
+  const longest = Math.max(0, ...lists.map((list) => list.length));
+  /** @type {E[]} */
+  const out = [];
+  for (let round = 0; round < longest; round += 1) {
+    for (const list of lists) {
+      const item = list[round];
+      if (item !== undefined) out.push(item);
+    }
+  }
+  return out.slice(0, limit);
+}
+
 export const queueRepository = {
   /**
    * @param {Array<Record<string, unknown>>} docs
@@ -44,10 +114,11 @@ export const queueRepository = {
   },
 
   /**
-   * The events the relay may dispatch now: the oldest PENDING event of each aggregate that has
-   * nothing in flight (DISPATCHED) or dead-lettered, plus unkeyed events, oldest first. Filtering
-   * in the query, rather than after reading the oldest rows, means a backlog parked behind one
-   * stuck aggregate can never fill the page and starve every other aggregate or tenant.
+   * The events the relay may dispatch now: per tenant, the oldest PENDING event of each aggregate
+   * that has nothing in flight (DISPATCHED) or dead-lettered, plus unkeyed events. Tenants are
+   * served round-robin, oldest head first, so one tenant's backlog cannot hold back another's
+   * (a page used to be the globally oldest events). Each query is index-backed and bounded by the
+   * page size, not by the backlog (backend/tests/integration/outbox-fairness.test.js).
    * @param {number} [limit]
    */
   async findDispatchableOutbox(limit = 25) {
@@ -55,14 +126,15 @@ export const queueRepository = {
       aggregateKey: { $ne: null },
       status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
     });
-    return OutboxEvent.aggregate([
-      { $match: { status: 'PENDING', aggregateKey: { $nin: busy } } },
-      { $sort: { createdAt: 1, _id: 1 } },
-      { $group: { _id: { $ifNull: ['$aggregateKey', '$_id'] }, event: { $first: '$$ROOT' } } },
-      { $replaceRoot: { newRoot: '$event' } },
-      { $sort: { createdAt: 1, _id: 1 } },
-      { $limit: limit },
-    ]).allowDiskUse(true);
+    const heads = await dispatchableQueries.tenantHeads(limit);
+    const perTenant = await Promise.all(
+      heads.map((head) =>
+        dispatchableQueries
+          .tenantEvents(head._id, busy, limit)
+          .then((events) => oldestPerAggregate(events))
+      )
+    );
+    return interleave(perTenant, limit);
   },
 
   /**

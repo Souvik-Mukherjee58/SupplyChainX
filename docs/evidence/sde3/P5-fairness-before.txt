@@ -1,0 +1,48 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/outbox-fairness.test.js (4 tests | 2 failed) 3659ms
+   ❯ outbox relay fairness across tenants (4)
+     × a tenant with one event is dispatched in the first poll despite another tenant’s 500-event backlog 2119ms
+     × each poll query uses an index and examines a bounded number of documents 572ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/outbox-fairness.test.js > outbox relay fairness across tenants > a tenant with one event is 
+dispatched in the first poll despite another tenant’s 500-event backlog
+AssertionError: expected [ '6b2bc103562728bd00a46397', …(24) ] to include '6b2bc103562728bd00a46398'
+ ❯ tests/integration/outbox-fairness.test.js:70:24
+     68|
+     69|     expect(dispatched).toBe(PAGE);
+     70|     expect(queue.orgs).toContain(String(b));
+       |                        ^
+     71|     // Round-robin: B is served in the first round, not after A's page…
+     72|     expect(queue.orgs.indexOf(String(b))).toBeLessThan(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/outbox-fairness.test.js > outbox relay fairness across tenants > each poll query uses an 
+index and examines a bounded number of documents
+TypeError: Cannot read properties of undefined (reading 'tenantHeads')
+ ❯ tests/integration/outbox-fairness.test.js:137:45
+    135|     await backlog(b, 1, start + 600_000);
+    136|
+    137|     const heads = await dispatchableQueries.tenantHeads(PAGE).explain(…
+       |                                             ^
+    138|     const headStages = stages(heads).map((s) => s.stage);
+    139|     expect(headStages).not.toContain('COLLSCAN');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  18:09:16
+   Duration  17.87s (setup 50%, tests 42%, transform 5%, import 3%, worker 1%)
+
