@@ -1,0 +1,14 @@
+$ E2E_API_PORT=4100 E2E_WEB_PORT=5273 E2E_ML_PORT=8100 npx playwright test e2e/blank-cost.spec.js  # frontend/src at 0401c88
+﻿
+    Error: expect(locator).toContainText(expected) failed
+    Expected substring: "₹20.00"
+    Received string:    "SKU--4VVX7Component blankcost-1798011720777-4vvx7WH--4VVX7 — Hub 
+blankcost-1798011720777-4vvx74₹0.00₹0.00Healthy"
+      - Expect "toContainText" getByRole('row').filter({ hasText: 'SKU--4VVX7' }) with timeout 5000ms
+           - unexpected value "SKU--4VVX7Component blankcost-1798011720777-4vvx7WH--4VVX7 — Hub 
+blankcost-1798011720777-4vvx74₹0.00₹0.00Healthy"
+    > 27 |   await expect(row).toContainText('₹20.00'); // weighted average cost
+      28 |   await expect(row).toContainText('₹80.00'); // valuation: 4 x ₹20.00
+  1 failed
+
+

@@ -74,9 +74,10 @@ describe('useProcurementController', () => {
     expect(result.current.actionError).toBe('');
     expect(result.current.form.getValues()).toMatchObject({
       quantity: 10,
-      unitCostPaise: 1000,
       submit: true,
     });
+    // No hidden default cost: a blank cost lets the API use the product's cost.
+    expect(result.current.form.getValues().unitCostPaise).toBeUndefined();
   });
 
   it('opens convert-to-PO with the requisition supplier, else the first supplier', async () => {

@@ -216,7 +216,6 @@ const ALLOWED_DIFFERENCES = [
   'supplier.leadTimeDays.required: form=true api=false',
   'product.reorderPoint.required: form=true api=false',
   'product.safetyStock.required: form=true api=false',
-  'requisition.unitCostPaise.required: form=true api=false',
   // Ids come from <select> options populated by the API; the form checks presence, the API the ObjectId shape.
   'product.preferredSupplierId.type: form="string" api="null|string"',
   'product.preferredSupplierId.pattern: form=undefined api="^[a-fA-F0-9]{24}$"',

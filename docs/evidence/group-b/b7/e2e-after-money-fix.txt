@@ -1,0 +1,12 @@
+$ E2E_API_PORT=4100 E2E_WEB_PORT=5273 E2E_ML_PORT=8100 npx playwright test  # complete suite, money commit
+[1/10] e2e\blank-cost.spec.js:6:1 ΓÇ║ Inventory: a receipt entered with a blank unit cost is valued at the product cost
+[2/10] e2e\analytics-csv.spec.js:4:1 ΓÇ║ Analytics & CSV export: warehouse filter updates overview and exports valid org-scoped CSV
+[3/10] e2e\dlq-admin.spec.js:9:1 ΓÇ║ DLQ Admin: inspect pending dead-letter job and trigger idempotent replay
+[4/10] e2e\forecast.spec.js:29:1 ΓÇ║ Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations
+[5/10] e2e\forecast.spec.js:55:1 ΓÇ║ Demand Forecast: a SKU without enough history is explained, not forecast as zero
+[6/10] e2e\procurement.spec.js:4:1 ΓÇ║ Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory
+[7/10] e2e\rbac-roles.spec.js:4:1 ΓÇ║ RBAC role-hidden UI: read-only analyst cannot access DLQ Admin or mutation buttons
+[8/10] e2e\workflow-a.spec.js:4:1 ΓÇ║ Workflow A: stock drop below reorderPoint -> auto DRAFT requisition -> human submit & approve -> PO
+[9/10] e2e\workflow-b-delay.spec.js:9:1 ΓÇ║ Workflow B: create shipment with delay flag -> Predict Delay Risk -> synthetic badge + explanation
+[10/10] e2e\workflow-c-anomaly.spec.js:4:1 ΓÇ║ Workflow C: extreme stock spike receipt triggers AnomalyAlert -> inspect and acknowledge
+  10 passed (31.6s)

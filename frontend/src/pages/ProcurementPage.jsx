@@ -1,5 +1,6 @@
 // Purpose: Requisitions and purchase orders in one workspace.
 // @ts-check
+import { useWatch } from 'react-hook-form';
 import { ProcurementTableSection } from '../components/ProcurementHelpers.jsx';
 import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';
 import { ConvertToPoModal, ReceiveGoodsModal } from '../components/ProcurementPoModals.jsx';
@@ -82,6 +83,7 @@ function ProcurementHeader({ tab, setTab, setPage, canCreateReq, onOpenNewReq, a
 
 /** @param {{ ctrl: ReturnType<typeof useProcurementController> }} props */
 function RequisitionCreateLayer({ ctrl }) {
+  const selectedProductId = useWatch({ control: ctrl.form.control, name: 'productId' });
   return (
     <CreateRequisitionModal
       open={ctrl.reqModalOpen}
@@ -99,7 +101,10 @@ function RequisitionCreateLayer({ ctrl }) {
               {
                 productId: values.productId,
                 quantity: Number(values.quantity),
-                unitCostPaise: Number(values.unitCostPaise),
+                // Left out when blank, so the API prices the line at the product's cost.
+                ...(values.unitCostPaise !== undefined
+                  ? { unitCostPaise: values.unitCostPaise }
+                  : {}),
               },
             ],
           })
@@ -111,6 +116,7 @@ function RequisitionCreateLayer({ ctrl }) {
       warehouses={ctrl.queries.warehousesQuery.data?.data ?? []}
       suppliers={ctrl.suppliers}
       products={ctrl.queries.productsQuery.data?.data ?? []}
+      selectedProductId={selectedProductId}
     />
   );
 }

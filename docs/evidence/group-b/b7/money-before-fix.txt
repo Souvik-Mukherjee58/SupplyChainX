@@ -1,0 +1,10 @@
+﻿$ npx vitest run tests/BlankMoneyInputs.test.jsx  # source at 0401c88
+
+AssertionError: expected { type: 'receipt', ΓÇª(5) } to not have property "unitCostPaise"
+AssertionError: expected { type: 'receipt', ΓÇª(5) } to not have property "unitCostPaise"
+AssertionError: expected { type: 'adjustment', ΓÇª(5) } to not have property "unitCostPaise"
+AssertionError: expected { productId: 'p1', quantity: 10, ΓÇª(1) } to match object { unitCostPaise: 2600 }
+AssertionError: expected { productId: 'p1', quantity: 10, ΓÇª(1) } to match object { unitCostPaise: +0 }
+      Tests  7 failed | 2 passed (9)
+
+
