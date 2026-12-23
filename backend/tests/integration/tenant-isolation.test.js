@@ -134,6 +134,13 @@ const ISOLATION_CASES = [
     body: () => ({ role: 'analyst' }),
   },
   {
+    method: 'patch',
+    methodUpper: 'PATCH',
+    path: '/api/v1/rbac/users/:id/status',
+    url: (ids) => `/api/v1/rbac/users/${ids.pmUserIdA}/status`,
+    body: () => ({ isActive: false }),
+  },
+  {
     method: 'get',
     methodUpper: 'GET',
     path: '/api/v1/shipments/:id',
