@@ -60,6 +60,7 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @property {number} [apiRateLimitPerIp]
  * @property {number} [apiRateLimitPerUser]
  * @property {number} [apiRateLimitWindowSeconds]
+ * @property {import('./modules/auth/passwordResetDelivery.js').PasswordResetDelivery} [passwordResetDelivery] how password reset links reach users (default: none is sent; an owner wires a mailer)
  * @property {import('./modules/rbac/inviteDelivery.js').InviteDelivery} [inviteDelivery] how invitation links reach invitees (default: log that one was created; the inviter copies the link)
  */
 
@@ -148,11 +149,12 @@ function registerInfraRoutes(app, { config, checkReady }) {
  *   config: AppConfig,
  *   fetchImpl: FetchFn | undefined,
  *   authRateLimitMax: number,
- *   rbacDeps: Parameters<typeof createRbacRouter>[1]
+ *   rbacDeps: Parameters<typeof createRbacRouter>[1],
+ *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax'>
  * }} params
  */
-function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax, rbacDeps }) {
-  app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax }));
+function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax, rbacDeps, authDeps }) {
+  app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax, ...authDeps }));
   app.use('/api/v1/rbac', createRbacRouter(config, rbacDeps));
   app.use('/api/v1/audit', createAuditRouter(config));
   app.use('/api/v1/warehouses', createWarehousesRouter(config));
@@ -206,6 +208,7 @@ export function createApp(options) {
     fetchImpl,
     authRateLimitMax: limits.authRateLimitMax,
     rbacDeps: { inviteDelivery, logger },
+    authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger },
   });
   app.use((_req, _res, next) => next(new NotFoundError('Route not found')));
   app.use(createErrorHandler(logger));

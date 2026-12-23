@@ -29,3 +29,11 @@ Things the coding agent must not do: accounts, secrets, deploys, paid services, 
 ## Fresh-session audit (Phase 6)
 
 The independent audit must run in a new session the owner starts, not one spawned by this session. The brief for it is in the programme description (Phase 6).
+
+## From the overnight SDE-3 run (2026-12-23)
+
+1. **Email delivery for password reset and invitations (F16).** The API has a delivery port (`backend/src/modules/auth/passwordResetDelivery.js`, `backend/src/modules/rbac/inviteDelivery.js`). Until a mailer is wired, no reset link is sent, so users cannot complete a reset. Wiring one needs an email provider account and its secret, which the agent may not create ([ADR-039](adr/039-password-reset-delivery-port.md)).
+2. **Build the new indexes before deploying** if `autoIndex` is off in production: outbox `{ status, orgId, createdAt, _id }`, notifications `{ orgId, recipientRoles, createdAt }`, password reset tokens (unique `tokenHash`, TTL on `expiresAt`).
+3. **Run the notification read backfill** after deploying F14 ([notification-reads-backfill.md](runbooks/notification-reads-backfill.md)).
+4. **Review zero-value records** in each org's data ([zero-value-records.md](runbooks/zero-value-records.md)); only the org's owner knows which zeros were intended.
+5. **Decide on retraining the demand model** on all sales strata; the overnight fix rescales at inference and still under-forecasts ([demand_forecast_volume_strata.md](../ml-service/docs/model_cards/demand_forecast_volume_strata.md)).

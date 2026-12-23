@@ -97,6 +97,22 @@ const refreshTokenSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// F16: a password reset token is stored only as the SHA-256 of the secret sent to the user. Used
+// once (usedAt), superseded by a newer request, and removed a day after it expires.
+const passwordResetTokenSchema = new mongoose.Schema(
+  {
+    orgId: { type: mongoose.Schema.Types.ObjectId, required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, required: true },
+    tokenHash: { type: String, required: true, unique: true },
+    expiresAt: { type: Date, required: true },
+    usedAt: { type: Date, default: null },
+  },
+  { timestamps: true }
+);
+passwordResetTokenSchema.index({ orgId: 1, userId: 1, usedAt: 1 });
+passwordResetTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
+
 export const Organization = mongoose.model('Organization', organizationSchema);
 export const User = mongoose.model('User', userSchema);
 export const RefreshToken = mongoose.model('RefreshToken', refreshTokenSchema);
+export const PasswordResetToken = mongoose.model('PasswordResetToken', passwordResetTokenSchema);

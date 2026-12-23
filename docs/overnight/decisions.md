@@ -66,3 +66,10 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Why:** with no preferred supplier, the reorder ranked every active supplier in the org, so a valve could be ordered from the best-rated fabric supplier.
 - **Existing tests adapted (assertions unchanged):** three tests relied on that behaviour. `procurement-approval-rules.test.js` ("falls back to the best-ranked active supplier when the preferred one is inactive", "reduces the suggested quantity by what open purchase orders will still deliver") and `workflowA-notifications-socket.test.js` (supplier ranking) now give the suppliers they expect to be chosen a closed past purchase order of the product in setup. Every expectation is unchanged.
 - **Alternatives:** matching on supplier category (too weak: a category is not a supply relationship); adding a product-supplier catalogue (a new model and UI, out of scope overnight).
+
+## D9. F16 (partial): deactivation and password reset
+
+- **Deactivation:** `PATCH /api/v1/rbac/users/:id/status` reuses the `users:update_role` permission (only the owner has it), so the shared permission matrix does not change. It acts only on lower roles, never on oneself. It revokes all refresh tokens in the same transaction. The access token already issued stays valid for at most 15 minutes, because access tokens are not checked against the database. The cached `tokenVersion` check the owner approved earlier (B3) would close that window, but it was not in this run's scope.
+- **Password reset:** built behind a delivery port like invitations (ADR-039). The default delivers nothing, so the feature is safe but incomplete until an owner wires email. Recorded as an owner task.
+- **Allowlist:** one entry added to the tenant-scope fitness test, `auth/repository.js:PasswordResetToken.findOne`, with the same reason as the existing refresh-token lookup: the row is found by the hash of a secret only its holder has. Every other new query is org-scoped.
+- **Alternatives:** a new `users:deactivate` permission (a matrix and contract change); admin-set temporary passwords (the admin learns the password).

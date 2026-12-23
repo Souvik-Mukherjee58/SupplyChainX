@@ -1,0 +1,122 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/password-reset.test.js (5 tests | 5 failed) 1122ms
+   Γ¥» password reset (F16) (5)
+     ├ù answers the same for a known and an unknown address; only the known one gets a link 275ms
+     ├ù a reset sets the new password, ends every session, and the token works once 73ms
+     ├ù two concurrent confirmations of one token: exactly one succeeds 66ms
+     ├ù an expired token, a made-up token, and a superseded token are refused 55ms
+     ├ù the token never appears in any log line, and is stored only as a hash 56ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 5 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/password-reset.test.js > password reset (F16) > answers the same for a known and an unknown 
+address; only the known one gets a link
+AssertionError: expected 404 to be 202 // Object.is equality
+
+- Expected
++ Received
+
+- 202
++ 404
+
+ Γ¥» tests/integration/password-reset.test.js:54:26
+     52|     const known = await requestReset(user.email);
+     53|     const unknown = await requestReset(`nobody-${crypto.randomUUID()}@ΓÇª
+     54|     expect(known.status).toBe(202);
+       |                          ^
+     55|     expect(unknown.status).toBe(202);
+     56|     expect(unknown.body).toEqual(known.body);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/5]ΓÄ»
+
+ FAIL  tests/integration/password-reset.test.js > password reset (F16) > a reset sets the new password, ends every 
+session, and the token works once
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/password-reset.test.js:66:24
+     64|     const token = tokenOf(delivered[0]?.resetUrl ?? '');
+     65|     const res = await confirm(token);
+     66|     expect(res.status).toBe(200);
+       |                        ^
+     67|
+     68|     const oldLogin = await request(app)
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/5]ΓÄ»
+
+ FAIL  tests/integration/password-reset.test.js > password reset (F16) > two concurrent confirmations of one token: 
+exactly one succeeds
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 400 ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   400,
++   404,
++   404,
+  ]
+
+ Γ¥» tests/integration/password-reset.test.js:88:49
+     86|     const token = tokenOf(delivered[0]?.resetUrl ?? '');
+     87|     const results = await Promise.all([confirm(token), confirm(token, ΓÇª
+     88|     expect(results.map((r) => r.status).sort()).toEqual([200, 400]);
+       |                                                 ^
+     89|   });
+     90|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/5]ΓÄ»
+
+ FAIL  tests/integration/password-reset.test.js > password reset (F16) > an expired token, a made-up token, and a 
+superseded token are refused
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ Γ¥» tests/integration/password-reset.test.js:96:43
+     94|     const first = tokenOf(delivered[0]?.resetUrl ?? '');
+     95|     const second = tokenOf(delivered[1]?.resetUrl ?? '');
+     96|     expect((await confirm(first)).status).toBe(400); // superseded by ΓÇª
+       |                                           ^
+     97|     expect((await confirm('x'.repeat(43))).status).toBe(400);
+     98|     await PasswordResetToken.updateMany({}, { $set: { expiresAt: new DΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/5]ΓÄ»
+
+ FAIL  tests/integration/password-reset.test.js > password reset (F16) > the token never appears in any log line, and 
+is stored only as a hash
+AssertionError: expected 0 to be greater than 30
+ Γ¥» tests/integration/password-reset.test.js:106:26
+    104|     const token = tokenOf(delivered[0]?.resetUrl ?? '');
+    105|     await confirm(token);
+    106|     expect(token.length).toBeGreaterThan(30);
+       |                          ^
+    107|     expect(logLines.length).toBeGreaterThan(0);
+    108|     expect(logLines.filter((line) => line.includes(token))).toEqual([]ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[5/5]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  18:53:13
+   Duration  4.85s (import 35%, tests 33%, setup 18%, transform 13%)
+

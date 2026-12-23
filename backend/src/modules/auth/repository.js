@@ -1,7 +1,7 @@
 // Purpose: Persistence for auth; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
-import { Organization, RefreshToken, User } from './model.js';
+import { Organization, PasswordResetToken, RefreshToken, User } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -62,6 +62,60 @@ export const authRepository = {
       User.countDocuments(filter),
     ]);
     return { items, total };
+  },
+
+  /**
+   * @param {{ orgId: IdLike, userId: IdLike, passwordHash: string }} params
+   * @param {MongoSession | null} [session]
+   */
+  async setUserPasswordHash({ orgId, userId, passwordHash }, session = null) {
+    return User.findOneAndUpdate(
+      scopedByIdFilter(userId, orgId),
+      { $set: { passwordHash } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    )
+      .select('-passwordHash')
+      .lean();
+  },
+
+  /**
+   * Store a new reset token and retire the user's earlier unused ones (F16).
+   * @param {{ orgId: IdLike, userId: IdLike, tokenHash: string, expiresAt: Date }} doc
+   * @param {MongoSession | null} [session]
+   */
+  async replaceResetToken({ orgId, userId, tokenHash, expiresAt }, session = null) {
+    const opts = session ? { session } : {};
+    await PasswordResetToken.updateMany(
+      scopedOrgFilter(orgId, { userId, usedAt: null }),
+      { $set: { usedAt: new Date() } },
+      opts
+    );
+    await PasswordResetToken.create([{ orgId, userId, tokenHash, expiresAt }], opts);
+  },
+
+  /**
+   * A live (unused, unexpired) reset token, found by the hash of the secret only its holder has.
+   * @param {string} tokenHash
+   */
+  async findLiveResetToken(tokenHash) {
+    return PasswordResetToken.findOne({
+      tokenHash,
+      usedAt: null,
+      expiresAt: { $gt: new Date() },
+    }).lean();
+  },
+
+  /**
+   * Use a reset token once: null if it was already used (a concurrent confirmation won).
+   * @param {{ id: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async useResetToken({ id, orgId }, session = null) {
+    return PasswordResetToken.findOneAndUpdate(
+      scopedByIdFilter(id, orgId, { usedAt: null }),
+      { $set: { usedAt: new Date() } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    ).lean();
   },
 
   /**

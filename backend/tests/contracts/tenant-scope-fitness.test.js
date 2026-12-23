@@ -39,6 +39,8 @@ const ALLOWED_UNSCOPED = {
     'Refresh tokens are found by the SHA-256 of a secret only the holder has.',
   'auth/repository.js:RefreshToken.findOneAndUpdate':
     'Revokes the token row just found by its secret hash (by _id, only while still live: F6).',
+  'auth/repository.js:PasswordResetToken.findOne':
+    'Reset tokens are found by the SHA-256 of a secret only the holder has; the org comes from the row (F16).',
   'auth/repository.js:RefreshToken.updateMany':
     'Reuse detection revokes a whole token family, which belongs to one user.',
   'rbac/repository.js:Invite.findOne':
