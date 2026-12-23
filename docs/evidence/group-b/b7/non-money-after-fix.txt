@@ -1,0 +1,5 @@
+﻿$ npx vitest run tests/BlankNumericInputs.test.jsx tests/BlankMoneyInputs.test.jsx
+
+      Tests  13 passed (13)
+
+

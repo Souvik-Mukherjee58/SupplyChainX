@@ -69,7 +69,7 @@ export const warehouseSchema = z.object({
   state: z.string().trim().max(80).optional().default(''),
   country: z.string().trim().min(2).max(60).default('IN'),
   address: z.string().trim().max(240).optional().default(''),
-  capacityUnits: z.coerce.number().int('Must be an integer').min(0),
+  capacityUnits: requiredNonNegativeInt('Capacity is required', 'Must be an integer'),
 });
 
 export const supplierSchema = z.object({
@@ -90,8 +90,9 @@ export const productSchema = z.object({
   category: z.string().trim().min(2).max(60),
   unit: z.string().trim().min(1).max(24).default('unit'),
   unitCostPaise: requiredNonNegativeInt('Unit cost is required', 'Must be integer paise'),
-  reorderPoint: z.coerce.number().int('Must be an integer').min(0),
-  safetyStock: z.coerce.number().int('Must be an integer').min(0),
+  // Optional in the API (defaults 10 and 5): a blank field is left out so those defaults apply.
+  reorderPoint: optionalNonNegativeInt('Must be an integer'),
+  safetyStock: optionalNonNegativeInt('Must be an integer'),
   preferredSupplierId: z.string().optional().default(''),
 });
 

@@ -22,12 +22,14 @@ End to end, a receipt entered with a blank cost showed a valuation of ₹0.00 ([
 4. An explicit `0` is a real value wherever the field allows it, and is sent as `0`.
 5. The requisition form has no default cost. It shows the selected product's cost as the value used when the field is left blank.
 6. The backend is unchanged: it already treats an omitted cost and an explicit `0` differently. `backend/tests/integration/unit-cost-fallback.test.js` pins that contract.
+7. The same rule covers the non-money fields that had the same defect: warehouse capacity is required (blank is "Capacity is required"); reorder point and safety stock are optional, so a blank is left out and the API defaults of 10 and 5 apply, which the form states. Before this, a blank reorder point was saved as `0`, which quietly turned off low-stock reordering for that product.
 
 ## Proof
 
 - `frontend/tests/BlankMoneyInputs.test.jsx` checks the request bodies the pages actually send. A blank receipt, cleared or adjustment cost is omitted; an untouched requisition cost is omitted, with no hidden default; typed costs and an explicit `0` are sent as typed; a blank product cost is refused. 7 of 9 fail on the old code ([before](../evidence/group-b/b7/money-before-fix.txt)).
 - `frontend/e2e/blank-cost.spec.js` runs through the real stack: a receipt entered with a blank cost is valued at the product's cost (₹20.00 each, ₹80.00 for four).
 - `backend/tests/integration/unit-cost-fallback.test.js` checks the contract: an omitted cost gets the product's cost or the running average; an explicit `0` is valued at zero.
+- `frontend/tests/BlankNumericInputs.test.jsx`: a blank capacity is refused with nothing sent, blank reorder point and safety stock are left out, and explicit zeros are sent. 2 of 4 fail on the old code ([before](../evidence/group-b/b7/non-money-before-fix.txt)). `backend/tests/integration/numeric-defaults-contract.test.js` pins the API side: defaults of 10 and 5, explicit zeros kept, capacity required.
 
 ## Consequences
 
