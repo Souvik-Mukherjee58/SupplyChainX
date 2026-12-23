@@ -20,7 +20,7 @@ import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 /** @typedef {import('./types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('./types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 /** @typedef {import('./queues/workerJobs.js').WorkflowJob} WorkflowJob */
-/** @typedef {import('./queues/workerJobs.js').WorkflowHandlerFn} WorkflowHandlerFn */
+/** @typedef {import('./queues/workerJobs.js').WorkflowHandler} WorkflowHandler */
 
 export { createWorkflowHandlers };
 
@@ -45,7 +45,7 @@ function workerSettings(connection, workerOptions, retryPolicy = defaultRetryPol
  * @param {{
  *   config: AppConfig,
  *   logger?: LoggerLike | null | undefined,
- *   handlers?: Record<string, WorkflowHandlerFn> | null | undefined,
+ *   handlers?: Record<string, WorkflowHandler> | null | undefined,
  *   pollIntervalMs?: number,
  *   workerOptions?: Record<string, unknown>,
  *   fetchImpl?: FetchFn,
@@ -80,7 +80,7 @@ export function createWorkerRuntime({
 
   const worker = new Worker(
     QUEUE_NAMES.WORKFLOWS,
-    (job) => processWorkerJob({ job, registry, onBeforeCommitHook, onAfterCommitHook }),
+    (job) => processWorkerJob({ job, registry, logger, onBeforeCommitHook, onAfterCommitHook }),
     workerSettings(connection, workerOptions, retryPolicy)
   );
 

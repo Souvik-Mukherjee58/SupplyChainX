@@ -106,6 +106,17 @@ export const queueRepository = {
   },
 
   /**
+   * Record that a processed job's after-commit side effect succeeded (B2).
+   * @param {{ idempotencyKey: string, orgId: IdLike | null }} params
+   */
+  async markPostCommitDone({ idempotencyKey, orgId }) {
+    await ProcessedJob.updateOne(
+      { idempotencyKey, orgId: orgId ?? null, postCommit: 'PENDING' },
+      { $set: { postCommit: 'DONE' } }
+    );
+  },
+
+  /**
    * @param {string} idempotencyKey
    * @param {MongoSession | null} [session]
    */

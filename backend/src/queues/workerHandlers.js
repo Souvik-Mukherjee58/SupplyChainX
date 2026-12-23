@@ -1,13 +1,13 @@
 // Purpose: Maps queue job names to workflow handlers and derives each job's idempotency key.
 // @ts-check
 import { publishOrgNotification } from '../realtime/socket.js';
-import { processAnomalyCheck } from '../workflows/anomalyWorkflow.js';
+import { prepareAnomalyCheck, processAnomalyCheck } from '../workflows/anomalyWorkflow.js';
 import {
   extractOutcomeNotification,
   toAnomalyCheckEventPayload,
   toLowStockEventPayload,
 } from '../workflows/eventPayloads.js';
-import { processLowStockReorder } from '../workflows/reorderWorkflow.js';
+import { prepareLowStockReorder, processLowStockReorder } from '../workflows/reorderWorkflow.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
@@ -16,7 +16,7 @@ import { processLowStockReorder } from '../workflows/reorderWorkflow.js';
 /** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../types/events.js').WorkflowJobData} WorkflowJobData */
 /** @typedef {import('bullmq').Job<WorkflowJobData>} WorkflowJob */
-/** @typedef {(job: WorkflowJob, session: MongoSession) => Promise<unknown>} WorkflowHandlerFn */
+/** @typedef {import('./workerJobs.js').WorkflowHandler} WorkflowHandler */
 
 /**
  * @param {RedisClientLike | null} redisPublisher
@@ -58,13 +58,77 @@ export function resolveWorkerJobKey(job) {
 }
 
 /**
+ * @typedef {{
+ *   config: AppConfig,
+ *   logger: LoggerLike | null,
+ *   fetchImpl: FetchFn,
+ *   publishAfterCommit: (job: WorkflowJob, result: unknown) => Promise<void>
+ * }} HandlerDeps
+ */
+
+/** @param {HandlerDeps} deps @returns {import('./workerJobs.js').WorkflowHandlerSpec} */
+function lowStockHandler({ config, logger, fetchImpl, publishAfterCommit }) {
+  return {
+    prepare: async (job) =>
+      prepareLowStockReorder({
+        payload: toLowStockEventPayload(job.data?.payload || job.data),
+        config,
+        fetchImpl,
+        requestId: extractJobRequestId(job),
+      }),
+    run: async (job, session, prepared) => {
+      const requestId = extractJobRequestId(job);
+      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing low-stock workflow');
+      return processLowStockReorder({
+        payload: toLowStockEventPayload(job.data?.payload || job.data),
+        eventKey: extractJobEventKey(job),
+        prepared: /** @type {import('../workflows/reorderWorkflow.js').PreparedReorder | null} */ (
+          prepared
+        ),
+        config,
+        session,
+      });
+    },
+    afterCommit: publishAfterCommit,
+  };
+}
+
+/** @param {HandlerDeps} deps @returns {import('./workerJobs.js').WorkflowHandlerSpec} */
+function anomalyHandler({ config, logger, fetchImpl, publishAfterCommit }) {
+  return {
+    prepare: async (job) =>
+      prepareAnomalyCheck({
+        payload: toAnomalyCheckEventPayload(job.data?.payload || job.data),
+        config,
+        fetchImpl,
+        requestId: extractJobRequestId(job),
+      }),
+    run: async (job, session, prepared) => {
+      const requestId = extractJobRequestId(job);
+      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing anomaly workflow');
+      return processAnomalyCheck({
+        payload: toAnomalyCheckEventPayload(job.data?.payload || job.data),
+        prepared:
+          /** @type {import('../workflows/anomalyWorkflow.js').PreparedAnomalyCheck | null} */ (
+            prepared
+          ),
+        session,
+      });
+    },
+    afterCommit: publishAfterCommit,
+  };
+}
+
+/**
+ * Each workflow runs in three steps (B2): ML calls before the transaction (`prepare`), database
+ * work inside it (`run`), and the real-time publish only after it commits (`afterCommit`).
  * @param {{
  *   config: AppConfig,
  *   logger?: LoggerLike | null | undefined,
  *   fetchImpl?: FetchFn,
  *   redisPublisher?: RedisClientLike | null | undefined
  * }} params
- * @returns {Record<string, WorkflowHandlerFn>}
+ * @returns {Record<string, WorkflowHandler>}
  */
 export function createWorkflowHandlers({
   config,
@@ -72,34 +136,17 @@ export function createWorkflowHandlers({
   fetchImpl = globalThis.fetch,
   redisPublisher = null,
 }) {
+  /** @type {HandlerDeps} */
+  const deps = {
+    config,
+    logger,
+    fetchImpl,
+    publishAfterCommit: async (_job, result) =>
+      publishNotificationIfNew(redisPublisher, /** @type {object} */ (result)),
+  };
   return {
-    'inventory.low_stock': async (job, session) => {
-      const requestId = extractJobRequestId(job);
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing low-stock workflow');
-      const outcome = await processLowStockReorder({
-        payload: toLowStockEventPayload(job.data?.payload || job.data),
-        eventKey: extractJobEventKey(job),
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
-    'inventory.anomaly_check': async (job, session) => {
-      const requestId = extractJobRequestId(job);
-      logger?.info({ requestId, jobId: job.id, jobName: job.name }, 'Executing anomaly workflow');
-      const outcome = await processAnomalyCheck({
-        payload: toAnomalyCheckEventPayload(job.data?.payload || job.data),
-        config,
-        fetchImpl,
-        requestId,
-        session,
-      });
-      await publishNotificationIfNew(redisPublisher, outcome);
-      return outcome;
-    },
+    'inventory.low_stock': lowStockHandler(deps),
+    'inventory.anomaly_check': anomalyHandler(deps),
     'test.echo': async (job) => {
       return { echoed: job.data?.payload ?? null };
     },

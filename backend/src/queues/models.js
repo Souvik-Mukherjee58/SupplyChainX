@@ -99,6 +99,14 @@ const processedJobSchema = new mongoose.Schema(
       type: Date,
       default: Date.now,
     },
+    // B2: a side effect that runs after commit (e.g. a real-time publish). PENDING is written in
+    // the job's transaction and set to DONE once it succeeds, so a redelivery retries only it.
+    // null for jobs without one (and for rows written before this field existed).
+    postCommit: {
+      type: String,
+      enum: ['PENDING', 'DONE', null],
+      default: null,
+    },
   },
   { timestamps: true }
 );

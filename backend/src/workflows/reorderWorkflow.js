@@ -11,7 +11,7 @@ import {
   preferSupplier,
   rankSuppliersByOnTimeRate,
 } from './reorderHelpers.js';
-import { resolveForecastDemand } from './reorderForecast.js';
+import { forecastFor, horizonFor } from './reorderPrepare.js';
 import { createReorderNotification, persistReorderDraft } from './reorderPersistence.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
@@ -20,6 +20,9 @@ import { createReorderNotification, persistReorderDraft } from './reorderPersist
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
+/** @typedef {import('./reorderPrepare.js').PreparedReorder} PreparedReorder */
+
+export { prepareLowStockReorder } from './reorderPrepare.js';
 
 /**
  * @param {{
@@ -65,9 +68,8 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
  *   warehouseId: IdLike,
  *   balanceAfter: number,
  *   rankedSuppliers: RankedSupplier[],
+ *   prepared: PreparedReorder | null | undefined,
  *   config: AppConfig,
- *   fetchImpl: FetchFn,
- *   requestId: string | null,
  *   session: MongoSession
  * }} params
  */
@@ -77,21 +79,18 @@ async function planReorder({
   warehouseId,
   balanceAfter,
   rankedSuppliers,
+  prepared,
   config,
-  fetchImpl,
-  requestId,
   session,
 }) {
   const bestSupplier = rankedSuppliers[0] ?? null;
-  const horizonDays = bestSupplier?.leadTimeDays ?? 14;
-  const { forecastTotalQty, forecastSource, forecastModelInfo } = await resolveForecastDemand({
+  const { horizonDays, forecastTotalQty, forecastSource, forecastModelInfo } = await forecastFor({
+    prepared,
     orgId,
     product,
     warehouseId,
-    horizonDays,
+    horizonDays: horizonFor(rankedSuppliers),
     config,
-    fetchImpl,
-    requestId,
   });
   const onOrderQty = await onOrderRepository.sumQuantityOnOrder(
     { orgId, warehouseId, productId: product._id },
@@ -123,9 +122,8 @@ async function planReorder({
  *   balanceAfter: number,
  *   rankedSuppliers: RankedSupplier[],
  *   eventKey: string,
+ *   prepared: PreparedReorder | null | undefined,
  *   config: AppConfig,
- *   fetchImpl: FetchFn,
- *   requestId: string | null,
  *   session: MongoSession
  * }} params
  */
@@ -136,9 +134,8 @@ async function executeAutoReorder({
   balanceAfter,
   rankedSuppliers,
   eventKey,
+  prepared,
   config,
-  fetchImpl,
-  requestId,
   session,
 }) {
   const plan = await planReorder({
@@ -147,9 +144,8 @@ async function executeAutoReorder({
     warehouseId,
     balanceAfter,
     rankedSuppliers,
+    prepared,
     config,
-    fetchImpl,
-    requestId,
     session,
   });
   if (plan.skipResult) return plan.skipResult;
@@ -187,23 +183,16 @@ async function executeAutoReorder({
 }
 
 /**
+ * Inside the transaction: database work only. The forecast comes from prepareLowStockReorder.
  * @param {{
  *   payload: LowStockEventPayload,
  *   eventKey: string,
+ *   prepared?: PreparedReorder | null | undefined,
  *   config: AppConfig,
- *   fetchImpl?: FetchFn,
- *   requestId?: string | null,
  *   session: MongoSession
  * }} params
  */
-export async function processLowStockReorder({
-  payload,
-  eventKey,
-  config,
-  fetchImpl = globalThis.fetch,
-  requestId = null,
-  session,
-}) {
+export async function processLowStockReorder({ payload, eventKey, prepared, config, session }) {
   const { orgId, productId, warehouseId, balanceAfter } = payload;
   const ctx = await loadReorderContext({ orgId, productId, warehouseId, eventKey, session });
   if ('skipResult' in ctx) return ctx.skipResult;
@@ -214,9 +203,8 @@ export async function processLowStockReorder({
     balanceAfter,
     rankedSuppliers: ctx.rankedSuppliers,
     eventKey,
+    prepared,
     config,
-    fetchImpl,
-    requestId: requestId ?? payload.requestId ?? null,
     session,
   });
 }

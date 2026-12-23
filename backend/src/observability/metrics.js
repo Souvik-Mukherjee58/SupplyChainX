@@ -63,6 +63,13 @@ const outboxPendingGauge = new client.Gauge({
   registers: [metricsRegistry],
 });
 
+const postCommitFailuresTotal = new client.Counter({
+  name: 'supplychainx_post_commit_failures_total',
+  help: 'Side effects (e.g. real-time publish) that failed after their job committed; retried on redelivery',
+  labelNames: ['job_name'],
+  registers: [metricsRegistry],
+});
+
 const mlPredictionDurationSeconds = new client.Histogram({
   name: 'supplychainx_ml_prediction_duration_seconds',
   help: 'ML prediction RPC latency in seconds',
@@ -122,6 +129,11 @@ export function observeMlPrediction({ model, version = 'unknown', outcome = 'ok'
  */
 export function observeJobDuration({ jobName, outcome = 'ok', durationSec }) {
   bullmqJobDurationSeconds.observe({ job_name: jobName, outcome }, durationSec);
+}
+
+/** @param {{ jobName: string }} params */
+export function observePostCommitFailure({ jobName }) {
+  postCommitFailuresTotal.inc({ job_name: jobName });
 }
 
 /**

@@ -53,7 +53,7 @@ export function hashMlInputs(inputs) {
  *   orgId: IdLike,
  *   movement: MovementLike,
  *   product: AnomalyProductLike,
- *   session: MongoSession
+ *   session: MongoSession | null
  * }} params
  * @returns {Promise<MovementAnomalyFeatures>}
  */

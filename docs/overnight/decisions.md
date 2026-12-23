@@ -29,3 +29,10 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 - **Trade-off:** while an anomaly check is retrying, its outbox row stays DISPATCHED, so later anomaly checks for the same product and warehouse wait (per-aggregate ordering, ADR-029). Reorders use a different aggregate key and are not held up (existing test `anomaly-does-not-block-reorder.test.js`).
 - **Unverified locally:** the chaos drill needs the Compose stack, which was not running and must not be started here. The script was syntax-checked (`bash -n`); the CI `chaos` job runs it on push.
 - **Alternatives:** a much larger attempt count on the existing exponential backoff (unbounded growth, no fail-fast for validation errors); a separate retry queue (new mechanism, would need an ADR).
+
+## D4. B2: how side effects leave the transaction (ADR-038)
+
+- **What:** workflow handlers are split into `prepare` (ML, before the transaction), `run` (database only) and `afterCommit` (publish). The after-commit step is tracked in the existing idempotency ledger (`ProcessedJob.postCommit`: PENDING then DONE), and a redelivery retries only that step.
+- **Why:** the instructions asked for publish after commit "via outbox or post-commit step keyed by stable id", reusing existing mechanisms. The ledger already decides what a redelivery does, so recording the pending step there is the smallest change. A per-notification outbox event would sit undispatched in single-process mode and trip the outbox-lag alert.
+- **Alternatives:** outbox event per notification; publish after commit without a record (loses the notification on failure or crash).
+- **Not covered by a dedicated test:** that the DLQ replay makes its ML call outside the transaction. The code path is the same `prepare` functions the worker test proves; existing DLQ replay tests still pass.

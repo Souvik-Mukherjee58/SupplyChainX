@@ -13,17 +13,18 @@ Both services expose `GET /metrics` in Prometheus text format **strictly for int
 
 Implemented in [metrics.js](../backend/src/observability/metrics.js) using `prom-client` (default Node.js metrics prefixed with `supplychainx_`):
 
-| Metric Name                                   | Type      | Labels                           | Description                                                  |
-| :-------------------------------------------- | :-------- | :------------------------------- | :----------------------------------------------------------- |
-| `supplychainx_http_requests_total`            | Counter   | `method`, `route`, `status_code` | Total HTTP API requests completed                            |
-| `supplychainx_http_request_errors_total`      | Counter   | `method`, `route`, `status_code` | Total HTTP responses with `status_code >= 500`               |
-| `supplychainx_http_request_duration_seconds`  | Histogram | `method`, `route`, `status_code` | Request duration (`0.005s` to `5s` buckets)                  |
-| `supplychainx_bullmq_queue_depth`             | Gauge     | `queue`, `state`                 | Live BullMQ job counts (`waiting`, `active`, `delayed`)      |
-| `supplychainx_bullmq_job_duration_seconds`    | Histogram | `job_name`, `outcome`            | Worker job execution latency (`ok`, `deduplicated`, `error`) |
-| `supplychainx_dlq_size`                       | Gauge     | `status`                         | Dead-letter queue records (`PENDING`, `REPLAYED`)            |
-| `supplychainx_outbox_pending_total`           | Gauge     | —                                | Count of `PENDING` transactional outbox events               |
-| `supplychainx_outbox_lag_seconds`             | Gauge     | —                                | Age in seconds of the oldest `PENDING` outbox event          |
-| `supplychainx_ml_prediction_duration_seconds` | Histogram | `model`, `version`, `outcome`    | Outbound RPC duration to `ml-service`                        |
+| Metric Name                                   | Type      | Labels                           | Description                                                                                             |
+| :-------------------------------------------- | :-------- | :------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| `supplychainx_http_requests_total`            | Counter   | `method`, `route`, `status_code` | Total HTTP API requests completed                                                                       |
+| `supplychainx_http_request_errors_total`      | Counter   | `method`, `route`, `status_code` | Total HTTP responses with `status_code >= 500`                                                          |
+| `supplychainx_http_request_duration_seconds`  | Histogram | `method`, `route`, `status_code` | Request duration (`0.005s` to `5s` buckets)                                                             |
+| `supplychainx_bullmq_queue_depth`             | Gauge     | `queue`, `state`                 | Live BullMQ job counts (`waiting`, `active`, `delayed`)                                                 |
+| `supplychainx_bullmq_job_duration_seconds`    | Histogram | `job_name`, `outcome`            | Worker job execution latency (`ok`, `deduplicated`, `error`)                                            |
+| `supplychainx_post_commit_failures_total`     | Counter   | `job_name`                       | Side effects (real-time publish) that failed after their job committed; retried on redelivery (ADR-038) |
+| `supplychainx_dlq_size`                       | Gauge     | `status`                         | Dead-letter queue records (`PENDING`, `REPLAYED`)                                                       |
+| `supplychainx_outbox_pending_total`           | Gauge     | —                                | Count of `PENDING` transactional outbox events                                                          |
+| `supplychainx_outbox_lag_seconds`             | Gauge     | —                                | Age in seconds of the oldest `PENDING` outbox event                                                     |
+| `supplychainx_ml_prediction_duration_seconds` | Histogram | `model`, `version`, `outcome`    | Outbound RPC duration to `ml-service`                                                                   |
 
 ## 3. ML Service Metrics (`GET http://ml:8000/metrics`)
 

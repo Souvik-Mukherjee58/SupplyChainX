@@ -1,0 +1,115 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/side-effects-after-commit.test.js (3 tests | 3 failed) 7147ms
+   Γ¥» side effects only after commit (B2) (3)
+     ├ù a transient retry calls ML once and publishes once (reorder and anomaly) 2799ms
+     ├ù a publish that fails after commit keeps the data, is logged and metered, and is retried on redelivery 907ms
+     ├ù a rolled-back transaction publishes nothing 978ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/side-effects-after-commit.test.js > side effects only after commit (B2) > a transient retry 
+calls ML once and publishes once (reorder and anomaly)
+AssertionError: expected { forecast: 2, anomaly: 2 } to deeply equal { forecast: 1, anomaly: 1 }
+
+- Expected
++ Received
+
+  {
+-   "anomaly": 1,
+-   "forecast": 1,
++   "anomaly": 2,
++   "forecast": 2,
+  }
+
+ Γ¥» tests/integration/side-effects-after-commit.test.js:167:22
+    165|     await processWorkerJob({ job: anomaly, registry, onBeforeCommitHooΓÇª
+    166|
+    167|     expect(ml.calls).toEqual({ forecast: 1, anomaly: 1 });
+       |                      ^
+    168|     expect(await Requisition.countDocuments({ orgId, source: 'auto_reoΓÇª
+    169|     expect(await AnomalyAlert.countDocuments({ orgId })).toBe(1);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/3]ΓÄ»
+
+ FAIL  tests/integration/side-effects-after-commit.test.js > side effects only after commit (B2) > a publish that 
+fails after commit keeps the data, is logged and metered, and is retried on redelivery
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ Γ¥» tests/integration/side-effects-after-commit.test.js:189:81
+    187|     );
+    188|     // Committed despite the failed publish.
+    189|     expect(await Requisition.countDocuments({ orgId, source: 'auto_reoΓÇª
+       |                                                                                 ^
+    190|     expect(publisher.published).toHaveLength(0);
+    191|     expect(logger.error).toHaveBeenCalledWith(
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/3]ΓÄ»
+
+ FAIL  tests/integration/side-effects-after-commit.test.js > side effects only after commit (B2) > a rolled-back 
+transaction publishes nothing
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 2 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      "supplychainx:org_notifications",
+      "{"orgId":"6b2bab7cd4c01a84ed6bcbd6","eventName":"notification:created","payload":{"orgId":"6b2bab7cd4c01a84ed6bc
+bd6","type":"low_stock_reorder","severity":"warning","title":"Low stock reorder draft: SKU-AC","message":"Gasket fell 
+to 7 (reorder point 10). Draft requisition REQ-20261223-F27543 for 68 units awaiting human approval.","recipientRoles":
+["owner","supply_chain_manager","procurement_manager","inventory_manager"],"entityType":"requisition","entityId":"6b2ba
+b7cd4c01a84ed6bcbe5","metadata":{"reqNumber":"REQ-20261223-F27543","requisitionId":"6b2bab7cd4c01a84ed6bcbe5","productI
+d":"6b2bab7cd4c01a84ed6bcbdc","warehouseId":"6b2bab7cd4c01a84ed6bcbda","suggestedQty":68,"formulaInputs":{"forecastDema
+nd":70,"safetyStock":5,"currentStock":7,"horizonDays":14},"explanation":"Suggested qty = max(1, 
+ceil(forecastDemand(70)) + safetyStock(5) - currentStock(7) - onOrder(0)) = 68","rankedSuppliers":[]},"isRead":false,"r
+eadAt":null,"readByUserId":null,"_id":"6b2bab7cd4c01a84ed6bcbe7","createdAt":"2026-12-23T11:07:40.786Z","updatedAt":"20
+26-12-23T11:07:40.786Z","__v":0}}",
+    ]
+
+  2nd vi.fn() call:
+
+    Array [
+      "supplychainx:org_notifications",
+      "{"orgId":"6b2bab7cd4c01a84ed6bcbd6","eventName":"notification:created","payload":{"orgId":"6b2bab7cd4c01a84ed6bc
+bd6","type":"anomaly_alert","severity":"warning","title":"Inventory anomaly detected: SKU-AC","message":"Unusual issue 
+of 5 units (score 0.9) flagged by robust_zscore (trained on synthetic baseline).","recipientRoles":["owner","supply_cha
+in_manager","inventory_manager"],"entityType":"anomaly_alert","entityId":"6b2bab7cd4c01a84ed6bcbea","metadata":{"alertI
+d":"6b2bab7cd4c01a84ed6bcbea","sku":"SKU-AC","anomalyScore":0.9,"datasetLabel":"synthetic","isSyntheticData":true,"feat
+ureContributions":[{"feature":"qty","value":5,"contribution":3}]},"isRead":false,"readAt":null,"readByUserId":null,"_id
+":"6b2bab7cd4c01a84ed6bcbec","createdAt":"2026-12-23T11:07:40.899Z","updatedAt":"2026-12-23T11:07:40.899Z","__v":0}}",
+    ]
+
+
+Number of calls: 2
+
+ Γ¥» tests/integration/side-effects-after-commit.test.js:230:35
+    228|     expect(await Requisition.countDocuments({ orgId, source: 'auto_reoΓÇª
+    229|     expect(await AnomalyAlert.countDocuments({ orgId })).toBe(0);
+    230|     expect(publisher.publish).not.toHaveBeenCalled();
+       |                                   ^
+    231|   });
+    232| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/3]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  16:37:06
+   Duration  34.42s (import 41%, tests 29%, setup 18%, transform 12%)
+
