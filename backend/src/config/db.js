@@ -3,11 +3,18 @@
 import mongoose from 'mongoose';
 
 /**
+ * How long an operation waits for a usable server (a primary, for writes) before failing (H6).
+ * The driver's default is 30 s; during an election a request would hang that long. At 5 s it
+ * fails as a retryable 503 well inside a client's timeout, and an election normally ends sooner.
+ */
+export const MONGO_SERVER_SELECTION_TIMEOUT_MS = 5000;
+
+/**
  * @param {string} uri
  * @returns {Promise<import('mongoose').Connection>}
  */
 export async function connectDb(uri) {
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: MONGO_SERVER_SELECTION_TIMEOUT_MS });
   return mongoose.connection;
 }
 

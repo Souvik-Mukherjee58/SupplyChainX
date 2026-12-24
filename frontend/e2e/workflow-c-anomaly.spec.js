@@ -25,7 +25,9 @@ test('Workflow C: extreme stock spike receipt triggers AnomalyAlert -> inspect a
     .selectOption({ label: `${seed.warehouse.code} — ${seed.warehouse.name}` });
   await page.getByLabel(/Quantity \(Integer\)/i).fill('500');
   await page.getByRole('button', { name: /Submit Movement/i }).click();
-  await expect(page.getByText('520')).toBeVisible();
+  // The balance cell, matched exactly: the seeded names embed Date.now(), and a timestamp that
+  // contains "520" made a substring match hit six elements (H6, CI run 51566479948).
+  await expect(page.getByRole('cell', { name: '520', exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: /^Anomalies$/i }).click();
   await expect(page.getByRole('heading', { name: /Inventory Anomaly Alerts/i })).toBeVisible();

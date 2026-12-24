@@ -36,7 +36,13 @@ export const reorderSettingsRepository = {
     const doc = await ReorderSettings.findOneAndUpdate(
       { orgId: new mongoose.Types.ObjectId(String(orgId)) },
       { $set: { ...patch, updatedBy } },
-      { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true, session }
+      {
+        upsert: true,
+        returnDocument: 'after',
+        runValidators: true,
+        setDefaultsOnInsert: true,
+        session,
+      }
     ).lean();
     return withDefaults(doc);
   },

@@ -96,6 +96,8 @@ const NETWORK_ERROR_NAMES = new Set([
   'MongoNetworkError',
   'MongoNetworkTimeoutError',
   'MongoServerSelectionError',
+  // H6: a transaction or command that ran out of its time budget (e.g. during an election).
+  'MongoOperationTimeoutError',
 ]);
 
 /**

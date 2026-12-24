@@ -153,7 +153,7 @@ export const idempotencyStore = {
         ],
       },
       { $set: lease },
-      { new: true }
+      { returnDocument: 'after' }
     ).lean();
     return taken ? { recordId: taken._id, leaseToken: lease.leaseToken } : null;
   },
