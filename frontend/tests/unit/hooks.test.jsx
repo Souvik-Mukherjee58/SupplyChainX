@@ -484,7 +484,14 @@ describe('notification feed', () => {
       auth: { token: 'tok-sock' },
       transports: ['websocket', 'polling'],
     });
-    expect([...socketHandlers.keys()]).toEqual(['notification:created', 'notifications:synced']);
+    // F6 (J5): the socket also tracks its connection to refresh its token and send `since`.
+    expect([...socketHandlers.keys()]).toEqual([
+      'notification:created',
+      'notifications:synced',
+      'connect',
+      'disconnect',
+      'connect_error',
+    ]);
     socketHandlers.get('notification:created')();
     expect(invalidated()).toEqual(['notifications', 'requisitions', 'anomalies']);
 

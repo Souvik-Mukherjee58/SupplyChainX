@@ -3,8 +3,8 @@
 /// <reference types="vite/client" />
 import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { io } from 'socket.io-client';
 import { API_BASE, apiRequest, getAccessToken } from '../api/client.js';
+import { openNotificationSocket } from './notificationSocket.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/operations.js').NotificationsListDto} NotificationsListDto */
@@ -51,19 +51,15 @@ export function useNotificationFeed(isAuthenticated) {
     const token = getAccessToken();
     if (!isAuthenticated || !token) return undefined;
 
-    const socket = io(getSocketBaseUrl(), {
-      auth: { token },
-      transports: ['websocket', 'polling'],
-    });
-
     const refreshAll = () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['requisitions'] });
       queryClient.invalidateQueries({ queryKey: ['anomalies'] });
     };
-
-    socket.on('notification:created', refreshAll);
-    socket.on('notifications:synced', refreshAll);
+    const socket = openNotificationSocket(getSocketBaseUrl(), token, {
+      'notification:created': refreshAll,
+      'notifications:synced': refreshAll,
+    });
 
     return () => {
       socket.disconnect();
