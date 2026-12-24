@@ -31,3 +31,9 @@ The queries are exposed for `explain()` (`backend/src/queues/outboxExplain.repos
 
 - `backend/tests/perf/outbox-dispatch-scaling.test.js` at 10, 1,000 and 10,000 tenants ([before](../evidence/sde3-code/G4-before.txt): fails, busy keys 4, 202, 2,002; [after](../evidence/sde3-code/G4-after.txt): 4, 4, 4).
 - The P5 fairness and ordering tests (`backend/tests/integration/outbox-fairness.test.js`, `outbox-ordering.test.js`) pass unchanged.
+
+## Amendment (overnight-4 J5, audit-1 F3): blocked tenants do not take heads
+
+A tenant whose PENDING events all wait behind a DISPATCHED or DEAD_LETTER event of their aggregate used to count as a head, and then contribute nothing to the round. With 25 or more such tenants older than a healthy one, the healthy tenant was never served. The heads aggregation now drops PENDING events that have a blocker (a `$lookup` on the `{ aggregateKey, status }` index, at most one row per event) before grouping. Nothing is stored: when the blocker completes (a DLQ replay marks it COMPLETED), the tenant counts again in the next round. Events keep their PENDING status, so the existing ordering and starvation tests pass unchanged. A stored PARKED status was tried and rejected because it would need an explicit release on every path that completes a dead letter.
+
+Proof: `backend/tests/integration/audit/f3-blocked-tenants.test.js` ([before](../evidence/sde3-95/J5-F3-before.txt), [after](../evidence/sde3-95/J5-F3-after.txt)); `outbox-dispatch-scaling` perf test still passes.

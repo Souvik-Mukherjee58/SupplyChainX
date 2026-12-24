@@ -1,6 +1,7 @@
 // Purpose: Persistence for outbox, processed-job and dead-letter records.
 // @ts-check
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
+import { buildDispatchRound } from './outboxRound.js';
 import { scopedOrgFilter } from '../utils/tenantScope.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
@@ -12,13 +13,40 @@ import { scopedOrgFilter } from '../utils/tenantScope.js';
  */
 export const dispatchableQueries = {
   /**
-   * Each tenant with PENDING events and its oldest one, oldest first, at most `limit` tenants.
+   * Each tenant with dispatchable PENDING events and its oldest one, oldest first, at most
+   * `limit` tenants. An event waiting behind a DISPATCHED or DEAD_LETTER event of its aggregate
+   * does not count (audit-1 F3): tenants whose pending work is all blocked cannot take a round's
+   * slots, and they count again as soon as the blocker completes. The lookup uses the
+   * { aggregateKey, status } index.
    * @param {number} limit
    */
   tenantHeads(limit) {
     return OutboxEvent.aggregate([
       { $match: { status: 'PENDING' } },
       { $sort: { status: 1, orgId: 1, createdAt: 1 } },
+      {
+        $lookup: {
+          from: OutboxEvent.collection.name,
+          let: { key: '$aggregateKey' },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $ne: ['$$key', null] },
+                    { $eq: ['$aggregateKey', '$$key'] },
+                    { $in: ['$status', ['DISPATCHED', 'DEAD_LETTER']] },
+                  ],
+                },
+              },
+            },
+            { $limit: 1 },
+            { $project: { _id: 1 } },
+          ],
+          as: 'blockers',
+        },
+      },
+      { $match: { blockers: { $size: 0 } } },
       { $group: { _id: '$orgId', oldest: { $first: '$createdAt' } } },
       { $sort: { oldest: 1, _id: 1 } },
       { $limit: limit },
@@ -58,42 +86,6 @@ export const dispatchableQueries = {
       .lean();
   },
 };
-
-/**
- * The oldest event of each aggregate (unkeyed events stand alone), in the order given.
- * @template {{ _id: unknown, aggregateKey?: string | null }} E
- * @param {E[]} events sorted oldest first
- * @returns {E[]}
- */
-function oldestPerAggregate(events) {
-  const seen = new Set();
-  return events.filter((e) => {
-    const key = e.aggregateKey ?? `id:${String(e._id)}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-/**
- * Round-robin: the first event of each tenant, then the second, and so on, up to `limit`.
- * @template E
- * @param {E[][]} lists
- * @param {number} limit
- * @returns {E[]}
- */
-function interleave(lists, limit) {
-  const longest = Math.max(0, ...lists.map((list) => list.length));
-  /** @type {E[]} */
-  const out = [];
-  for (let round = 0; round < longest; round += 1) {
-    for (const list of lists) {
-      const item = list[round];
-      if (item !== undefined) out.push(item);
-    }
-  }
-  return out.slice(0, limit);
-}
 
 export const queueRepository = {
   /**
@@ -142,17 +134,7 @@ export const queueRepository = {
    * @param {number} [limit]
    */
   async findDispatchableOutbox(limit = 25) {
-    const heads = await dispatchableQueries.tenantHeads(limit);
-    if (heads.length === 0) return [];
-    const busy = await dispatchableQueries.busyAggregates(heads.map((head) => head._id));
-    const perTenant = await Promise.all(
-      heads.map((head) =>
-        dispatchableQueries
-          .tenantEvents(head._id, busy, limit)
-          .then((events) => oldestPerAggregate(events))
-      )
-    );
-    return interleave(perTenant, limit);
+    return buildDispatchRound(dispatchableQueries, limit);
   },
 
   /**
