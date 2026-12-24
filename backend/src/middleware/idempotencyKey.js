@@ -137,6 +137,17 @@ function parseIdempotencyKeyHeader(rawKey) {
  * @returns {Promise<{ lease: Lease } | { error: AppError } | { replayed: true }>}
  */
 async function resolveExisting({ existing, requestHash, leaseMs, res }) {
+  // A record from before keys were per user (no userId): whose it was cannot be known, so it is
+  // neither replayed nor taken over by anyone (review R10). The client retries with a new key.
+  if (!existing.userId) {
+    return {
+      error: new AppError(
+        422,
+        'IDEMPOTENCY_KEY_CONFLICT',
+        'This Idempotency-Key was used before keys were per user; send the request with a new key'
+      ),
+    };
+  }
   if (existing.requestHash !== requestHash) {
     return {
       error: new AppError(

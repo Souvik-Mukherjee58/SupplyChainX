@@ -11,6 +11,7 @@ import { AppError } from '../utils/errors.js';
 /**
  * @typedef {object} IdempotencyDoc
  * @property {import('mongoose').Types.ObjectId} _id
+ * @property {import('mongoose').Types.ObjectId | null} [userId] absent on records from before keys were per user
  * @property {string} requestHash
  * @property {'IN_PROGRESS' | 'COMPLETED'} status
  * @property {number} statusCode
