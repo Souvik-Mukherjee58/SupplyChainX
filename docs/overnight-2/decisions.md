@@ -52,3 +52,10 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** the worker's `failed` listener never rejects; a failure while dead-lettering is logged. Every 30th outbox poll (about once a minute), events DISPATCHED for more than 10 minutes whose BullMQ job will not run again (missing, failed or completed) go back to PENDING; a finished job with the same id is removed first so the event can be re-added. A redelivery deduplicated by the ledger now completes its outbox row, so a reclaimed event whose work had committed is not processed twice and is not left blocked. One tenant-scope allowlist entry was added for the cross-org scan of stuck events; the reset itself is org-scoped.
 - **Why:** an unhandled rejection ends a Node 22 process, and a stuck DISPATCHED event blocks every later event of its aggregate forever.
 - **Alternatives:** a lease (`lockedUntil`) on DISPATCHED events (needs the worker to renew it during long retries; F8 retries can last half an hour); a global `unhandledRejection` handler (hides the cause instead of fixing the call site).
+
+## D8. G5/A4: supplier documents
+
+- **What:** the API no longer accepts `storageKey` in supplier documents (only the upload endpoint sets it), and supplier PATCH no longer accepts `documents`; both are dropped silently, since the schemas strip unknown keys and the web client keeps working. A download reads only from `<uploadDir>/<orgId>/`, and a key outside the caller's folder is 404. The form/API parity list loses its now-stale `supplier.documents[].storageKey` entry. OpenAPI regenerated.
+- **Why:** before, org A could point a document at org B's file and download it (proved by the test). A PATCH with `documents` also orphaned uploaded files.
+- **Contract:** narrowing what the API accepts is a change. Clients sending those fields see them ignored rather than refused, so nothing breaks.
+- **Alternatives:** refuse the fields with 400 (breaks the web client's edit payload); keep the field and validate its prefix (still lets a client choose a key).

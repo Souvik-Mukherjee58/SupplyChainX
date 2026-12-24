@@ -128,13 +128,20 @@ export async function saveUploadedFile({ uploadDir, orgId, buffer, ext }) {
 }
 
 /**
- * @param {{ uploadDir?: string | undefined, storageKey: string }} input
+ * Read a stored file of this org. Files live under <uploadDir>/<orgId>/; a key resolving outside
+ * the caller's own folder is refused as not found, so another org's file cannot be read even if
+ * a record came to hold its key (audit A4).
+ * @param {{ uploadDir?: string | undefined, storageKey: string, orgId: unknown }} input
  */
-export async function readUploadedFile({ uploadDir, storageKey }) {
+export async function readUploadedFile({ uploadDir, storageKey, orgId }) {
   const rootDir = path.resolve(uploadDir || './uploads');
   const fullPath = path.resolve(rootDir, storageKey);
   if (!fullPath.startsWith(rootDir + path.sep)) {
     throw new AppError(400, 'INVALID_PATH', 'Invalid file path');
+  }
+  const orgDir = path.resolve(rootDir, String(orgId));
+  if (!fullPath.startsWith(orgDir + path.sep)) {
+    throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
   }
   return fs.readFile(fullPath);
 }

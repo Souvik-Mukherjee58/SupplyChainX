@@ -188,7 +188,7 @@ export const supplierService = {
       throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
     }
 
-    const data = await readUploadedFile({ uploadDir, storageKey: doc.storageKey });
+    const data = await readUploadedFile({ uploadDir, storageKey: doc.storageKey, orgId });
     return { doc, data };
   },
 };
