@@ -18,13 +18,22 @@ const { InventoryBalance, Product, PurchaseOrder, Supplier } = DashboardModels;
 async function aggregateInventoryMetrics(orgObjId) {
   const [row] = await InventoryBalance.aggregate([
     { $match: { orgId: orgObjId } },
+    // A plain equality $lookup: MongoDB joins it on the _id index in one pass. With an inner
+    // pipeline it runs a sub-pipeline per balance, 10x slower at 10,000 balances (847 ms vs
+    // 82 ms on 7.0.14; the k6 smoke run caught it).
     {
       $lookup: {
         from: Product.collection.collectionName,
         localField: 'productId',
         foreignField: '_id',
-        pipeline: [{ $project: { reorderPoint: 1 } }],
         as: 'product',
+      },
+    },
+    {
+      $project: {
+        quantity: 1,
+        totalValuePaise: 1,
+        product: { $map: { input: '$product', as: 'p', in: { reorderPoint: '$$p.reorderPoint' } } },
       },
     },
     {

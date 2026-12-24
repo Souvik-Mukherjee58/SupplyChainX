@@ -1,0 +1,10 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+dashboard summary median: 190.7 ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:08:16
+   Duration  5.19s (tests 66%, setup 24%, import 7%, transform 2%)
+
