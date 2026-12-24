@@ -6,10 +6,10 @@ import { createRedisClient } from '../config/redis.js';
 import { assertTokenCurrent } from '../middleware/authenticate.js';
 import { invalidateTokenState } from '../modules/auth/tokenVersionService.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
-import { NOTIFICATIONS_CHANNEL, orgRoom, roleRoom, userRoom } from './rooms.js';
+import { NOTIFICATIONS_CHANNEL, REPLICA_ID, orgRoom, roleRoom, userRoom } from './rooms.js';
 import { applyUserSocketEvent, emitNotification } from './userSockets.js';
 
-export { emitNotification } from './userSockets.js';
+export { deliverNotification, emitNotification } from './userSockets.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
@@ -157,15 +157,19 @@ export async function subscribeRedisNotifications(redisUrl, io, logger = null) {
 
 /**
  * Relay one pub/sub message from another replica to this replica's sockets in the org's room.
- * Messages without an org or event name are dropped; malformed JSON is logged and dropped.
+ * Messages without an org or event name are dropped; malformed JSON is logged and dropped; a
+ * message this replica published itself (it already delivered it locally, F5) is skipped.
  * @param {SocketServerLike | null | undefined} io
  * @param {unknown} raw
  * @param {LoggerLike | null} [logger]
+ * @param {string} [selfId] this replica's id on the channel
  * @returns {boolean} whether it was relayed
  */
-export function relayNotificationMessage(io, raw, logger = null) {
+export function relayNotificationMessage(io, raw, logger = null, selfId = REPLICA_ID) {
   try {
-    return routeRelayedMessage(io, JSON.parse(String(raw ?? '')));
+    const msg = JSON.parse(String(raw ?? ''));
+    if (msg?.origin && msg.origin === selfId) return false;
+    return routeRelayedMessage(io, msg);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     logger?.warn({ err: msg }, 'Invalid pubsub notification payload');

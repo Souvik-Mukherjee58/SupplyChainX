@@ -1,7 +1,14 @@
 // Purpose: Socket.IO room names (org, role, user) and the pub/sub channel, shared by the socket server and the user socket events (G2).
 // @ts-check
+import { randomUUID } from 'node:crypto';
 
 export const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
+
+/**
+ * This process's id on the notifications channel (audit-1 F5): a replica that delivers a
+ * notification locally and publishes it skips its own message when it comes back.
+ */
+export const REPLICA_ID = randomUUID();
 
 /** @param {unknown} orgId */
 export const orgRoom = (orgId) => `org:${String(orgId)}`;

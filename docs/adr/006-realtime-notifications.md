@@ -18,3 +18,9 @@ Asynchronous worker alerts (Workflow A low-stock drafts, Workflow B shipment del
 ## Consequences
 
 - Strict tenant isolation on real-time broadcasts and zero lost notifications on client network drops.
+
+## Amendment (overnight-4 J5, audit-1 F5): HTTP-raised notifications reach every replica
+
+Workers published notifications on `NOTIFICATIONS_CHANNEL`, but notifications raised on HTTP paths (shipment delayed on create or track, high-risk delay prediction) were emitted to the local Socket.IO server only, so users on other replicas missed them until the next poll. These paths now call `deliverNotification` (`backend/src/realtime/userSockets.js`): it emits locally, then publishes with `origin: REPLICA_ID` (a per-process UUID, `realtime/rooms.js`). Each replica's subscriber skips messages carrying its own id, so the raising replica does not deliver twice, and other replicas relay the message to the recipients' rooms. A failed publish is logged and swallowed: the notification is already stored, and clients poll. Worker messages carry no origin and are relayed by every replica as before.
+
+Proof: `backend/tests/integration/audit/f5-http-notifications-fanout.test.js` ([before](../evidence/sde3-95/J5-F5-before.txt), [after](../evidence/sde3-95/J5-F5-after.txt)).

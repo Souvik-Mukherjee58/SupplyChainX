@@ -2,7 +2,7 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
-import { emitNotification } from '../../realtime/socket.js';
+import { deliverNotification } from '../../realtime/socket.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import {
   DuplicatePredictionError,
@@ -20,6 +20,7 @@ import {
   fetchDelayMlPrediction,
 } from './delayPredictionHelpers.js';
 
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -170,6 +171,7 @@ async function persistDelayPredictionInTx({
  *   config: AppConfig,
  *   fetchImpl?: FetchFn,
  *   io?: SocketServerLike | null | undefined,
+ *   redisPublisher?: RedisClientLike | null | undefined,
  *   weatherRiskScore?: number,
  *   isPeakSeason?: number | null | undefined
  * }} params
@@ -183,6 +185,7 @@ export async function executePredictDeliveryDelay({
   config,
   fetchImpl = globalThis.fetch,
   io = null,
+  redisPublisher = null,
   weatherRiskScore = 0.25,
   isPeakSeason = null,
 }) {
@@ -219,9 +222,7 @@ export async function executePredictDeliveryDelay({
     inputsHash,
   });
 
-  if (io && notification) {
-    emitNotification(io, notification, orgId);
-  }
+  await deliverNotification({ io, redisPublisher, notification, orgId });
 
   return result;
 }
