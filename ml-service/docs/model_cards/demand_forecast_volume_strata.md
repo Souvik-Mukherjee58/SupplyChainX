@@ -84,4 +84,4 @@ None of these removed the bias without making WAPE worse than the best baseline:
 
 So none was adopted. The numbers are in `docs/evidence/sde3-code/g1-candidates.md`.
 
-Reorders still rely on safety stock and the reorder point to absorb this. An owner should review it before relying on the forecast for low-stock decisions in a seasonal ramp.
+Reorders no longer order this point forecast. Since H1 (ADR-044) they order up to a lead-time demand quantile at a target service level, 95% by default. On held-out SKUs and weeks that policy reaches 92% to 96% of weeks without a stockout in every stratum. The old point-forecast rule reached 24% to 78% ([H1 summary](../../../docs/evidence/sde3-9b/H1-summary.md)). The point forecast is still what the forecast API and dashboards show, and the bias above applies to them.
