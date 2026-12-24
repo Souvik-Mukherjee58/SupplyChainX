@@ -1,0 +1,30 @@
+﻿ ❯ tests/integration/ml-client-deadline.test.js (11 tests | 10 failed) 68742ms
+     × a body slower than the deadline fails at the deadline, and the request is cancelled 30199ms
+     × a connection dropped mid-body is an outage (503), not a client error 180ms
+     × truncated JSON is a 502 ML error, counted by reason 141ms
+     × a body that is not JSON is a 502 ML error, counted by reason 107ms
+     × JSON that breaks the contract is a 502 ML error, counted by reason 154ms
+   ❯ the retry policy sees these as dependency failures (H4, F8) (5)
+     × slow_body is a retryable ML dependency error in a worker 30116ms
+     × dropped is a retryable ML dependency error in a worker 119ms
+     × truncated is a retryable ML dependency error in a worker 101ms
+     × invalid_json is a retryable ML dependency error in a worker 88ms
+     × schema_mismatch is a retryable ML dependency error in a worker 90ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/ml-client-deadline.test.js > ML client deadline (H4) > a body slower than the deadline fails 
+    129|   it('a body slower than the deadline fails at the deadline, and the r…
+ FAIL  tests/integration/ml-client-deadline.test.js > ML client deadline (H4) > a connection dropped mid-body is an 
+AssertionError: expected 500 to be 503 // Object.is equality
+ FAIL  tests/integration/ml-client-deadline.test.js > ML answers that are not valid (H4) > truncated JSON is a 502 ML 
+ FAIL  tests/integration/ml-client-deadline.test.js > ML answers that are not valid (H4) > a body that is not JSON is 
+AssertionError: expected 400 to be 502 // Object.is equality
+ FAIL  tests/integration/ml-client-deadline.test.js > ML answers that are not valid (H4) > JSON that breaks the 
+AssertionError: expected 200 to be 502 // Object.is equality
+ FAIL  tests/integration/ml-client-deadline.test.js > the retry policy sees these as dependency failures (H4, F8) > 
+ FAIL  tests/integration/ml-client-deadline.test.js > the retry policy sees these as dependency failures (H4, F8) > 
+AssertionError: expected TypeError: terminated to match object { retryable: true, dependency: 'ml' }
+ FAIL  tests/integration/ml-client-deadline.test.js > the retry policy sees these as dependency failures (H4, F8) > 
+AssertionError: expected SyntaxError: Unterminated string in JSON … to match object { retryable: true, dependency: 
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Duration  74.20s (tests 95%, import 3%, setup 1%, transform 1%)
