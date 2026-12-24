@@ -1,0 +1,11 @@
+﻿ ❯ tests/integration/audit/a14-rate-limits.test.js (3 tests | 2 failed) 1111ms
+     × an authenticated request uses one point of the per-IP budget, not two 222ms
+     × sign-up has its own per-IP limiter 125ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/audit/a14-rate-limits.test.js > rate limits (A14) > an authenticated request uses one point 
+AssertionError: expected 3 to be 7 // Object.is equality
+ FAIL  tests/integration/audit/a14-rate-limits.test.js > rate limits (A14) > sign-up has its own per-IP limiter
+AssertionError: expected [ 201, 201, 201, 201 ] to deeply equal [ 201, 201, 201, 429 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Duration  5.83s (import 39%, tests 27%, setup 19%, transform 15%)
