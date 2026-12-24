@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/a1-transfer-same-warehouse.test.js (1 test | 1 failed) 864ms
+   Γ¥» transfer to the same warehouse in another letter case (A1) (1)
+     ├ù is refused and the stock is unchanged 244ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/a1-transfer-same-warehouse.test.js > transfer to the same warehouse in another letter 
+case (A1) > is refused and the stock is unchanged
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ Γ¥» tests/integration/audit/a1-transfer-same-warehouse.test.js:48:29
+     46|       quantity: 40,
+     47|     });
+     48|     expect(transfer.status).toBe(400);
+       |                             ^
+     49|
+     50|     const row = await InventoryBalance.findOne({ productId }).lean();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  13:49:48
+   Duration  4.13s (import 40%, tests 28%, setup 17%, transform 14%)
+
