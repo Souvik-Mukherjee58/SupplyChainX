@@ -1,0 +1,19 @@
+﻿ ❯ tests/unit/db-failover-bounds.test.js (4 tests | 4 failed) 5890ms
+   ❯ bounded waits during a failover (H6) (4)
+     × connects with a server-selection timeout well under a client timeout 14ms
+     × a transaction that keeps failing transiently stops at its budget 5835ms
+     × each session carries the remaining budget as its operation timeout 3ms
+     × the driver's operation timeout is a retryable 503 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6) > connects with a server-selection 
+ ❯ tests/unit/db-failover-bounds.test.js:19:47
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6) > a transaction that keeps failing 
+AssertionError: expected 5830 to be less than 900
+ ❯ tests/unit/db-failover-bounds.test.js:41:21
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6) > each session carries the 
+ ❯ tests/unit/db-failover-bounds.test.js:60:24
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6) > the driver's operation timeout 
+ ❯ tests/unit/db-failover-bounds.test.js:89:29
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Duration  8.33s (tests 85%, setup 12%, import 2%, transform 1%)
