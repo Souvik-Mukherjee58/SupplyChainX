@@ -1,0 +1,8 @@
+﻿ ❯ tests/integration/idempotency-lease.test.js (6 tests | 1 failed) 2338ms
+     × a record written before keys were per user is never replayed to anyone (review R10) 225ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/idempotency-lease.test.js > Idempotency-Key scope (H2) > a record written before keys were per user is never replayed to anyone (review R10)
+AssertionError: expected 201 to be 422 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Duration  7.64s (tests 40%, import 31%, setup 16%, transform 13%)

@@ -156,12 +156,19 @@ describe('Idempotency-Key scope (H2)', () => {
     expect(await movementCount()).toBe(1);
   });
 
-  it('a record written before keys were per user still replays within the org', async () => {
+  it('a record written before keys were per user is never replayed to anyone (review R10)', async () => {
     const records = mongoose.connection.collection('httpidempotencyrecords');
     const first = await post(auth.owner, 'legacy-key');
+    expect(first.status).toBe(201);
     await records.updateOne({ key: 'legacy-key' }, { $unset: { userId: '', leaseToken: '' } });
-    const replay = await post(auth.other, 'legacy-key');
-    expect(replay.headers['x-idempotency-replayed']).toBe('true');
-    expect(replay.body).toEqual(first.body);
+    // Its owner cannot be known, so neither user is replayed another's response, and nothing
+    // runs twice: the client is asked for a new key.
+    for (const who of [auth.other, auth.owner]) {
+      const res = await post(who, 'legacy-key');
+      expect(res.status).toBe(422);
+      expect(res.body.error.code).toBe('IDEMPOTENCY_KEY_CONFLICT');
+      expect(res.headers['x-idempotency-replayed']).toBeUndefined();
+    }
+    expect(await movementCount()).toBe(1);
   });
 });
