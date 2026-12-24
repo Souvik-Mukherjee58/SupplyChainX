@@ -1,7 +1,7 @@
 {
-  "active_version": "v20261224073049",
-  "cas_seq": 2,
+  "active_version": "v20261224132417",
+  "cas_seq": 3,
   "model_name": "demand_forecast",
-  "previous_version": "v20261211193747",
-  "updated_at": "2026-12-24T07:30:49.939250+00:00"
+  "previous_version": "v20261224073049",
+  "updated_at": "2026-12-24T13:24:17.878047+00:00"
 }
