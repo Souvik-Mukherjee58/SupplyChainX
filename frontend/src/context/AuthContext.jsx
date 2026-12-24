@@ -1,5 +1,6 @@
 // Purpose: Auth session provider: bootstraps from the refresh cookie and exposes user, permissions and logout.
 // @ts-check
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import {
   acceptInviteRequest,
@@ -88,19 +89,64 @@ function useAuthActions(applyAuthData, clearAuth) {
   return { login, register, acceptInvite, logout };
 }
 
-/** @param {{ children: import('react').ReactNode }} props */
-export function AuthProvider({ children }) {
+/**
+ * The signed-in session's state, and the two ways it changes. Both drop the query cache: cached
+ * server data belongs to the signed-in user (audit A7).
+ */
+function useSessionState() {
   const [user, setUser] = useState(nullUser);
   const [organization, setOrganization] = useState(nullOrg);
   const [permissions, setPermissions] = useState(nullPermissions);
   const [bootstrapping, setBootstrapping] = useState(true);
 
+  const queryClient = useQueryClient();
   const clearAuth = useCallback(() => {
     setAccessToken(null);
     setUser(null);
     setOrganization(null);
     setPermissions(null);
-  }, []);
+    queryClient.clear();
+  }, [queryClient]);
+
+  const applyAuthData = useCallback(
+    (/** @type {AuthSessionPayload} */ data) => {
+      queryClient.clear();
+      setAccessToken(data.accessToken);
+      setUser(data.user);
+      setOrganization(data.organization);
+      setPermissions(data.permissions);
+    },
+    [queryClient]
+  );
+
+  return {
+    user,
+    organization,
+    permissions,
+    bootstrapping,
+    setUser,
+    setOrganization,
+    setPermissions,
+    setBootstrapping,
+    clearAuth,
+    applyAuthData,
+  };
+}
+
+/** @param {{ children: import('react').ReactNode }} props */
+export function AuthProvider({ children }) {
+  const {
+    user,
+    organization,
+    permissions,
+    bootstrapping,
+    setUser,
+    setOrganization,
+    setPermissions,
+    setBootstrapping,
+    clearAuth,
+    applyAuthData,
+  } = useSessionState();
 
   useEffect(() => {
     setOnAuthFailure(clearAuth);
@@ -118,14 +164,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false;
     };
-  }, [clearAuth]);
-
-  const applyAuthData = useCallback((/** @type {AuthSessionPayload} */ data) => {
-    setAccessToken(data.accessToken);
-    setUser(data.user);
-    setOrganization(data.organization);
-    setPermissions(data.permissions);
-  }, []);
+  }, [clearAuth, setUser, setOrganization, setPermissions, setBootstrapping]);
 
   const actions = useAuthActions(applyAuthData, clearAuth);
 

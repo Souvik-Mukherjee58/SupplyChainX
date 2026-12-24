@@ -1,6 +1,7 @@
 // Purpose: Route table with auth and permission guards so pages never render for a user who cannot use them.
 // @ts-check
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary.jsx';
@@ -100,7 +101,8 @@ function createAppQueryClient() {
 }
 
 export function App() {
-  const queryClient = createAppQueryClient();
+  // Created once per App: a client built during every render would drop the cache (audit A7).
+  const [queryClient] = useState(createAppQueryClient);
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
