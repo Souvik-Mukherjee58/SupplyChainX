@@ -1,0 +1,12 @@
+﻿     × products, suppliers and warehouses 288ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(15) } to match object { name: 'Renamed', unit: 'box', …(4) }
+- Expected
++ Received
+-   "isActive": false,
++   "isActive": true,
+-   "preferredSupplierId": "6b2d67e63f69266006b569f9",
+-   "reorderPoint": 40,
+-   "safetyStock": 12,
+-   "unit": "box",
++   "preferredSupplierId": null,
