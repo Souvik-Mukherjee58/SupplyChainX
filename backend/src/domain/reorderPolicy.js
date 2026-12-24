@@ -81,23 +81,42 @@ export function leadTimeFor(supplier) {
   return { leadTimeDays: DEFAULT_LEAD_TIME_DAYS, leadTimeDefaulted: true };
 }
 
+/** @param {string} isoDate @returns {number} days since the epoch (UTC) */
+const dayNumber = (isoDate) => Math.floor(Date.parse(`${isoDate}T00:00:00Z`) / DAY_MS);
+
 /**
- * Weekly demand from the first week with an issue to the current week, zero-filled.
+ * Weekly demand in complete 7-day buckets ending yesterday, oldest first, from the bucket of the
+ * first issue (review R7). Today is incomplete, so it and any later day (clock skew) are left
+ * out: a partly elapsed week never counts as a full one.
  * @param {Array<{ date: string, quantity: number }>} daily
  * @param {Date} now
  * @returns {number[]}
  */
 export function weeklyDemand(daily, now) {
-  const [head] = daily;
+  const yesterday = Math.floor(now.getTime() / DAY_MS) - 1;
+  const complete = daily.filter((row) => dayNumber(row.date) <= yesterday);
+  const [head] = complete;
   if (!head) return [];
-  const first = Date.parse(`${head.date}T00:00:00Z`);
-  const weeks = Math.floor((now.getTime() - first) / (7 * DAY_MS)) + 1;
-  const out = new Array(Math.max(1, weeks)).fill(0);
-  for (const row of daily) {
-    const idx = Math.floor((Date.parse(`${row.date}T00:00:00Z`) - first) / (7 * DAY_MS));
-    out[Math.min(Math.max(idx, 0), out.length - 1)] += row.quantity || 0;
+  const oldest = Math.floor((yesterday - dayNumber(head.date)) / 7);
+  const out = new Array(oldest + 1).fill(0);
+  for (const row of complete) {
+    out[oldest - Math.floor((yesterday - dayNumber(row.date)) / 7)] += row.quantity || 0;
   }
   return out;
+}
+
+/**
+ * Mean weekly demand over a short history: everything issued so far over the 7-day periods
+ * since the first issue, the current one included (too little history for complete weeks).
+ * @param {Array<{ date: string, quantity: number }>} daily
+ * @param {Date} now
+ */
+function shortHistoryWeeklyMean(daily, now) {
+  const [head] = daily;
+  if (!head) return null;
+  const total = daily.reduce((sum, row) => sum + (row.quantity || 0), 0);
+  const elapsedDays = Math.floor(now.getTime() / DAY_MS) - dayNumber(head.date) + 1;
+  return total / Math.max(1, Math.ceil(elapsedDays / 7));
 }
 
 /**
@@ -126,16 +145,16 @@ export function historyLeadTimeDemand({
 }) {
   const weeks = protectionDays / 7;
   const weekly = weeklyDemand(daily, now);
-  const total = weekly.reduce((s, q) => s + q, 0);
   if (weekly.length < MIN_WEEKS_FOR_SPREAD) {
-    const mean =
-      weekly.length > 0 ? (total / weekly.length) * weeks : fallbackDailyRate * protectionDays;
+    const avg = shortHistoryWeeklyMean(daily, now);
+    const mean = avg === null ? fallbackDailyRate * protectionDays : avg * weeks;
     return {
       mean: round2(mean),
       quantile: round2(mean + safetyStock),
       method: 'mean_plus_safety_stock',
     };
   }
+  const total = weekly.reduce((s, q) => s + q, 0);
   const avg = total / weekly.length;
   const mean = avg * weeks;
   const variance = weekly.reduce((s, q) => s + (q - avg) ** 2, 0) / (weekly.length - 1);

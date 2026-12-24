@@ -76,6 +76,7 @@ async function tryMlForecast({ product, history, inputs, config, fetchImpl, requ
       history,
       serviceLevel: inputs.serviceLevel,
       protectionDays: inputs.protectionDays,
+      asOf: new Date().toISOString().slice(0, 10),
     },
     model: 'demand_forecast',
     schema: mlForecastAnswerSchema,

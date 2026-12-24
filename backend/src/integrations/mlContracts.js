@@ -27,6 +27,8 @@ export const mlForecastRequestSchema = z.object({
   // H1: ask for the demand quantile at this service level over the protection period.
   serviceLevel: z.number().min(0.5).max(0.995).nullable().optional(),
   protectionDays: z.number().int().min(1).max(MAX_PROTECTION_DAYS).nullable().optional(),
+  // R6: the day the forecast is made for; weeks without demand up to it count as zeros.
+  asOf: z.iso.date().nullable().optional(),
 });
 
 export const mlForecastResponseSchema = z.object({

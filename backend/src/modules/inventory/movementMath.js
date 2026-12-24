@@ -4,7 +4,7 @@ import { AppError } from '../../utils/envelope.js';
 import { Money } from '../../domain/money.js';
 import { Quantity } from '../../domain/quantity.js';
 import { warehouseRepository } from '../warehouses/repository.js';
-import { balanceRepository } from './balance.repository.js';
+import { inventoryRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -98,7 +98,7 @@ async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
     );
   }
   const outbound = applyOutbound(sourceBalance, data.quantity, 'transfer');
-  const destinationBalance = await balanceRepository.findOrCreateBalance(
+  const destinationBalance = await inventoryRepository.findOrCreateBalance(
     { orgId, productId: product._id, warehouseId: destWarehouse._id },
     session
   );
@@ -109,7 +109,7 @@ async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
   destinationBalance.quantity = destQty.toNumber();
   destinationBalance.totalValuePaise = destValue.toMinor();
   destinationBalance.avgCostPaise = destValue.averagePer(destQty).toMinor();
-  await balanceRepository.saveBalance(destinationBalance, session);
+  await inventoryRepository.saveBalance(destinationBalance, session);
   return { ...outbound, destinationBalance };
 }
 

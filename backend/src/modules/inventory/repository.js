@@ -1,6 +1,7 @@
 // Purpose: Persistence for inventory; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import mongoose from 'mongoose';
+import { balanceRepository } from './balance.repository.js';
 import { InventoryBalance, StockMovement } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
@@ -87,6 +88,8 @@ async function aggregateLowStockBalances({ filter, orgObjId, skip, limit }) {
 }
 
 export const inventoryRepository = {
+  // The hot-row lock and guarded write (J2) live in balance.repository.js.
+  ...balanceRepository,
   /**
    * @param {IdLike} id
    * @param {IdLike} orgId

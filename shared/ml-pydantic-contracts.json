@@ -189,6 +189,19 @@
       },
       "description": "Request payload for SKU demand forecasting.",
       "properties": {
+        "asOf": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asof"
+        },
         "history": {
           "items": {
             "$ref": "#/$defs/HistoryPoint"

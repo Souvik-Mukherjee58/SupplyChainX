@@ -187,7 +187,7 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
     artifact = loaded.artifact
     meta = loaded.metadata
 
-    history_weeks = len(observed_weekly_series(req.history)[1]) if req.history else 0
+    history_weeks = len(observed_weekly_series(req.history, req.as_of)[1]) if req.history else 0
     if history_weeks < MIN_HISTORY_WEEKS:
         return _response(
             meta,
@@ -200,8 +200,8 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
             stratum=UNCLASSIFIED,
         )
 
-    last_week_start, observed = observed_weekly_series(req.history)
-    _, weekly_history = aggregate_daily_history_to_weekly(req.history)
+    last_week_start, observed = observed_weekly_series(req.history, req.as_of)
+    _, weekly_history = aggregate_daily_history_to_weekly(req.history, req.as_of)
     sku_level = float(np.mean(observed))
     horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
     method, stratum = method_for(observed, artifact.get("forecast_policy"))

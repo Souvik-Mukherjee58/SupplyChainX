@@ -8,7 +8,6 @@ import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { applyMovementDelta } from './movementMath.js';
 import { inventoryRepository } from './repository.js';
-import { balanceRepository } from './balance.repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -86,9 +85,9 @@ async function emitMovementOutbox({
  * @param {{ orgId: IdLike, productId: string, warehouseId: string, session: MongoSession }} params
  */
 async function resolveMovementEntities({ orgId, productId, warehouseId, session }) {
-  // J2: lock the hot row first (see balanceRepository.findOrCreateBalance). A balance created
+  // J2: lock the hot row first (see inventoryRepository.findOrCreateBalance). A balance created
   // here for an unknown product or warehouse is rolled back with the transaction below.
-  const sourceBalance = await balanceRepository.findOrCreateBalance(
+  const sourceBalance = await inventoryRepository.findOrCreateBalance(
     {
       orgId,
       productId: new mongoose.Types.ObjectId(String(productId)),
@@ -192,7 +191,7 @@ export async function executeMovementInSession(
     session,
   });
   const delta = await applyMovementDelta({ orgId, sourceBalance, product, data, session });
-  await balanceRepository.saveBalance(sourceBalance, session);
+  await inventoryRepository.saveBalance(sourceBalance, session);
 
   const movement = await createMovementAndAudit({
     orgId,

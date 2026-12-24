@@ -1,15 +1,13 @@
 // Purpose: J3 / review R4. The longest protection period the backend can ask for (the longest supplier lead time plus the longest review period) is accepted by both the backend's ML request contract and the ML service's own, so a long lead time never turns into a silent 422 and a history-only fallback.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { mlForecastRequestSchema } from '../../src/integrations/mlContracts.js';
 import { createSupplierSchema } from '../../src/modules/suppliers/schema.js';
 import { updateReorderSettingsSchema } from '../../src/modules/procurement/schema.js';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PYDANTIC = JSON.parse(
-  fs.readFileSync(path.resolve(HERE, '../../../shared/ml-pydantic-contracts.json'), 'utf8')
+  fs.readFileSync(path.resolve(process.cwd(), '..', 'shared', 'ml-pydantic-contracts.json'), 'utf8')
 );
 
 /** The largest integer a zod schema accepts for one field, by probing upward. */
