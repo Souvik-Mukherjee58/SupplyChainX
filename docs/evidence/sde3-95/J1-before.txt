@@ -1,0 +1,15 @@
+﻿ ❯ tests/integration/idempotency-transactional.test.js (3 tests | 3 failed) 1759ms
+     × a failure after the commit still leaves the key completed: the retry replays, one write 429ms
+     × a request that outlives its lease cannot commit after a retry took its key over 158ms
+     × every endpoint that takes a key completes it inside its transaction 410ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/idempotency-transactional.test.js > idempotency completes with the business write (J1) > a 
+failure after the commit still leaves the key completed: the retry replays, one write
+AssertionError: expected undefined to be 'true' // Object.is equality
+ FAIL  tests/integration/idempotency-transactional.test.js > idempotency completes with the business write (J1) > a 
+TypeError: Cannot read properties of undefined (reading 'bind')
+ FAIL  tests/integration/idempotency-transactional.test.js > idempotency completes with the business write (J1) > 
+AssertionError: expected "complete" to not be called at all, but actually been called 5 times
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Duration  7.24s (import 35%, tests 34%, setup 18%, transform 14%)
