@@ -10,6 +10,7 @@ import { INVENTORY_ALERT_ROLES } from '@supplychainx/shared/domain';
 /** @typedef {import('../types/common.js').IdLike} IdLike */
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
+/** @typedef {import('./reorderHelpers.js').ReorderPlan} ReorderPlan */
 
 export const SYSTEM_REORDER_ACTOR_ID = '000000000000000000000000';
 
@@ -24,33 +25,20 @@ function genAutoReqNumber() {
  *   createdReq: { _id: import('mongoose').Types.ObjectId, reqNumber: string },
  *   product: { _id: import('mongoose').Types.ObjectId },
  *   warehouseId: IdLike,
- *   balanceAfter: number,
- *   horizonDays: number,
- *   calc: { suggestedQty: number, forecastedDemand: number, safetyStockUsed: number, explanation: string },
+ *   plan: ReorderPlan,
+ *   calc: { suggestedQty: number, explanation: string },
  *   rankedSuppliers: RankedSupplier[]
  * }} params
  */
-function buildReorderMetadata({
-  createdReq,
-  product,
-  warehouseId,
-  balanceAfter,
-  horizonDays,
-  calc,
-  rankedSuppliers,
-}) {
+function buildReorderMetadata({ createdReq, product, warehouseId, plan, calc, rankedSuppliers }) {
   return {
     reqNumber: createdReq.reqNumber,
     requisitionId: createdReq._id.toString(),
     productId: product._id.toString(),
     warehouseId: String(warehouseId),
     suggestedQty: calc.suggestedQty,
-    formulaInputs: {
-      forecastDemand: calc.forecastedDemand,
-      safetyStock: calc.safetyStockUsed,
-      currentStock: balanceAfter,
-      horizonDays,
-    },
+    // H1: everything the quantity was computed from (also stored on the requisition).
+    formulaInputs: { ...plan, currentStock: plan.onHand },
     explanation: calc.explanation,
     rankedSuppliers: rankedSuppliers.slice(0, 3).map((s) => ({
       supplierId: s._id.toString(),
@@ -62,16 +50,51 @@ function buildReorderMetadata({
 }
 
 /**
+ * The audit row for an automatic draft: who (the system worker) and what it was computed from.
+ * @param {{
+ *   orgId: IdLike,
+ *   createdReq: { _id: import('mongoose').Types.ObjectId, reqNumber: string },
+ *   product: { sku: string },
+ *   supplierId: import('mongoose').Types.ObjectId | null,
+ *   plan: ReorderPlan,
+ *   session: MongoSession
+ * }} params
+ */
+async function recordDraftAudit({ orgId, createdReq, product, supplierId, plan, session }) {
+  await auditService.record(
+    {
+      orgId,
+      actorUserId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
+      actorRole: 'system_worker',
+      action: 'requisition.auto_reorder_draft',
+      resource: 'requisitions',
+      resourceId: createdReq._id,
+      details: {
+        reqNumber: createdReq.reqNumber,
+        sku: product.sku,
+        suggestedQty: plan.suggestedQty,
+        supplierId: supplierId ? supplierId.toString() : null,
+        forecastSource: plan.forecastSource,
+        serviceLevel: plan.serviceLevel,
+        reorderLevel: plan.reorderLevel,
+        quantileMethod: plan.quantileMethod,
+        leadTimeDefaulted: plan.leadTimeDefaulted,
+      },
+    },
+    session
+  );
+}
+
+/**
  * @param {{
  *   orgId: IdLike,
  *   warehouseId: IdLike,
  *   bestSupplier: RankedSupplier | null,
  *   product: { _id: import('mongoose').Types.ObjectId, sku: string, name: string, unitCostPaise: number },
  *   eventKey: string,
- *   calc: { suggestedQty: number },
+ *   plan: ReorderPlan,
  *   lineTotalPaise: number,
  *   notes: string,
- *   forecastSource: string,
  *   session: MongoSession
  * }} params
  */
@@ -81,10 +104,9 @@ export async function persistReorderDraft({
   bestSupplier,
   product,
   eventKey,
-  calc,
+  plan,
   lineTotalPaise,
   notes,
-  forecastSource,
   session,
 }) {
   const supplierId = bestSupplier?._id ?? null;
@@ -97,12 +119,13 @@ export async function persistReorderDraft({
       requesterId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
       source: 'auto_reorder',
       sourceEventKey: eventKey,
+      reorderPlan: plan,
       items: [
         {
           productId: product._id,
           sku: product.sku,
           name: product.name,
-          quantity: calc.suggestedQty,
+          quantity: plan.suggestedQty,
           unitCostPaise: product.unitCostPaise,
           lineTotalPaise,
         },
@@ -115,24 +138,7 @@ export async function persistReorderDraft({
     session
   );
 
-  await auditService.record(
-    {
-      orgId,
-      actorUserId: new mongoose.Types.ObjectId(SYSTEM_REORDER_ACTOR_ID),
-      actorRole: 'system_worker',
-      action: 'requisition.auto_reorder_draft',
-      resource: 'requisitions',
-      resourceId: createdReq._id,
-      details: {
-        reqNumber: createdReq.reqNumber,
-        sku: product.sku,
-        suggestedQty: calc.suggestedQty,
-        supplierId: supplierId ? supplierId.toString() : null,
-        forecastSource,
-      },
-    },
-    session
-  );
+  await recordDraftAudit({ orgId, createdReq, product, supplierId, plan, session });
   return createdReq;
 }
 
@@ -142,9 +148,8 @@ export async function persistReorderDraft({
  *   createdReq: { _id: import('mongoose').Types.ObjectId, reqNumber: string, status: string },
  *   product: { _id: import('mongoose').Types.ObjectId, name: string, sku: string, reorderPoint?: number },
  *   warehouseId: IdLike,
- *   balanceAfter: number,
- *   horizonDays: number,
- *   calc: { suggestedQty: number, forecastedDemand: number, safetyStockUsed: number, explanation: string },
+ *   plan: ReorderPlan,
+ *   calc: { suggestedQty: number, explanation: string },
  *   rankedSuppliers: RankedSupplier[],
  *   session: MongoSession
  * }} params
@@ -154,18 +159,17 @@ export async function createReorderNotification({
   createdReq,
   product,
   warehouseId,
-  balanceAfter,
-  horizonDays,
+  plan,
   calc,
   rankedSuppliers,
   session,
 }) {
+  const balanceAfter = plan.onHand;
   const metadata = buildReorderMetadata({
     createdReq,
     product,
     warehouseId,
-    balanceAfter,
-    horizonDays,
+    plan,
     calc,
     rankedSuppliers,
   });

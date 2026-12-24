@@ -1,4 +1,4 @@
-// Purpose: Reorder maths: supplier ranking, forecast-backed demand and suggested quantity, kept pure for testing.
+// Purpose: Reorder helpers: supplier ranking, duplicate detection and the draft's explanation (the quantity maths is in domain/reorderPolicy.js).
 // @ts-check
 import { procurementRepository } from '../modules/procurement/repository.js';
 import { supplierRepository } from '../modules/suppliers/repository.js';
@@ -81,39 +81,6 @@ export async function rankLinkedSuppliers({ orgId, product, session = null }) {
 
 /**
  * @param {{
- *   currentStock: number,
- *   forecastTotalQty: number,
- *   reorderPoint?: number | undefined,
- *   safetyStock?: number | undefined,
- *   onOrderQty?: number | undefined
- * }} params
- */
-export function computeSuggestedReorderQty({
-  currentStock,
-  forecastTotalQty,
-  reorderPoint,
-  safetyStock,
-  onOrderQty = 0,
-}) {
-  const safetyStockUsed = safetyStock ?? Math.max(1, Math.ceil((reorderPoint || 1) * 0.5));
-  const forecastedDemand = Math.max(0, Math.ceil(forecastTotalQty || 0));
-  const need = forecastedDemand + safetyStockUsed - currentStock - onOrderQty;
-  // Stock already on order that covers the need means nothing more should be ordered.
-  const coveredByOnOrder = onOrderQty > 0 && need <= 0;
-  const suggestedQty = coveredByOnOrder ? 0 : Math.max(1, need);
-  const explanation = `Suggested qty = max(1, ceil(forecastDemand(${forecastedDemand})) + safetyStock(${safetyStockUsed}) - currentStock(${currentStock}) - onOrder(${onOrderQty})) = ${suggestedQty}`;
-  return {
-    suggestedQty,
-    safetyStockUsed,
-    forecastedDemand,
-    onOrderQty,
-    coveredByOnOrder,
-    explanation,
-  };
-}
-
-/**
- * @param {{
  *   orgId: IdLike,
  *   warehouseId: IdLike,
  *   productId: IdLike,
@@ -156,26 +123,41 @@ export async function findExistingAutoReorder({
 }
 
 /**
+ * @typedef {{
+ *   serviceLevel: number,
+ *   reorderLevel: number,
+ *   quantile: number,
+ *   quantileMethod: string,
+ *   leadTimeDemandMean: number,
+ *   leadTimeDays: number,
+ *   leadTimeDefaulted: boolean,
+ *   reviewPeriodDays: number,
+ *   protectionDays: number,
+ *   onHand: number,
+ *   onOrder: number,
+ *   suggestedQty: number,
+ *   forecastSource: string,
+ *   forecastModel: string
+ * }} ReorderPlan
+ */
+
+/**
+ * The draft's notes: the quantity formula, where the reorder level came from, and the supplier.
  * @param {{
  *   bestSupplier: RankedSupplier | null,
  *   rankedCount: number,
- *   forecastSource: string,
- *   forecastModelInfo: string,
- *   horizonDays: number,
+ *   plan: ReorderPlan,
  *   calc: { explanation: string }
  * }} params
  * @returns {string}
  */
-export function buildAutoReorderNotes({
-  bestSupplier,
-  rankedCount,
-  forecastSource,
-  forecastModelInfo,
-  horizonDays,
-  calc,
-}) {
+export function buildAutoReorderNotes({ bestSupplier, rankedCount, plan, calc }) {
   const supplierText = bestSupplier
     ? `Selected supplier: ${bestSupplier.name} (${Math.round(bestSupplier.onTimeRate * 100)}% on-time, ${bestSupplier.leadTimeDays}d lead time, ranked #1 of ${rankedCount})`
     : 'No supplier is linked to this product (no preferred supplier, no past purchase order); assign a supplier before approval';
-  return `Auto-reorder (${forecastSource}: ${forecastModelInfo}, horizon ${horizonDays}d). ${calc.explanation}. ${supplierText}.`;
+  const leadText = plan.leadTimeDefaulted
+    ? `lead time ${plan.leadTimeDays}d (default: no supplier lead time; check before approval)`
+    : `lead time ${plan.leadTimeDays}d`;
+  const levelText = `Reorder level = ${plan.quantileMethod} quantile of demand at ${Math.round(plan.serviceLevel * 1000) / 10}% service over ${plan.protectionDays}d (${leadText} + review ${plan.reviewPeriodDays}d; mean demand ${plan.leadTimeDemandMean})`;
+  return `Auto-reorder (${plan.forecastSource}: ${plan.forecastModel}). ${calc.explanation}. ${levelText}. ${supplierText}.`;
 }

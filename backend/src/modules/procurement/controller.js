@@ -10,6 +10,7 @@ import {
   listRequisitionsQuerySchema,
   receiveGoodsSchema,
   rejectRequisitionSchema,
+  updateReorderSettingsSchema,
   versionedActionSchema,
 } from './schema.js';
 import { procurementService } from './service.js';
@@ -172,5 +173,29 @@ export const procurementController = {
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, updated);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async getReorderSettings(req, res) {
+    const settings = await procurementService.getReorderSettings({
+      orgId: req.user?.orgId ?? '',
+    });
+    return sendSuccess(res, settings);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async updateReorderSettings(req, res) {
+    const body = getValidated(req, 'body', updateReorderSettingsSchema);
+    const settings = await procurementService.updateReorderSettings({
+      ...getActorContext(req),
+      patch: body,
+    });
+    return sendSuccess(res, settings);
   },
 };

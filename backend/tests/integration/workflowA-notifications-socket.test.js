@@ -99,7 +99,7 @@ describe('Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2
     expect(events[0].status).toBe('PENDING');
   });
 
-  it('computes suggested qty via forecast + safety stock, ranks suppliers by on-time rate, creates DRAFT requisition, and deduplicates duplicate events', async () => {
+  it('computes suggested qty up to the lead-time demand quantile, ranks suppliers by on-time rate, creates DRAFT requisition, and deduplicates duplicate events', async () => {
     const config = loadConfig(process.env);
     let io = null;
     const mockFetch = async () => ({
@@ -108,6 +108,14 @@ describe('Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2
         totalPredictedQty: 25,
         algorithm: 'xgboost',
         modelVersion: 'v1-test',
+        // H1: the reorder orders up to this quantile (mean 25 plus a safety margin of 6).
+        leadTimeDemand: {
+          serviceLevel: 0.95,
+          protectionDays: 14,
+          mean: 25,
+          quantile: 31,
+          method: 'normal',
+        },
       }),
     });
 
@@ -203,7 +211,7 @@ describe('Workflow A (Outbox Reorder), Notifications & Socket.IO Scoped Rooms (2
       .set('Authorization', `Bearer ${token}`)
       .send({ type: 'issue', warehouseId, productId, quantity: 8 });
 
-    // Suggested qty = ceil(25) + 6 - 7 = 24; NEVER auto-approved (DRAFT)
+    // Suggested qty = reorder level 31 - 7 on hand = 24; NEVER auto-approved (DRAFT)
     const reqsAfterFirst = await Requisition.find({ orgId, source: 'auto_reorder' }).lean();
     expect(reqsAfterFirst).toHaveLength(1);
     const autoReq = reqsAfterFirst[0];

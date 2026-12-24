@@ -1,6 +1,7 @@
 // Purpose: Mongoose schema and indexes for products; indexes here back the org-scoped queries in the repository.
 // @ts-check
 import mongoose from 'mongoose';
+import { SERVICE_LEVEL_MAX, SERVICE_LEVEL_MIN } from '../../domain/reorderPolicy.js';
 
 const productSchema = new mongoose.Schema(
   {
@@ -48,6 +49,13 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0,
       default: 5,
+    },
+    // H1: this product's target service level for reorders; null uses the org's.
+    serviceLevel: {
+      type: Number,
+      min: SERVICE_LEVEL_MIN,
+      max: SERVICE_LEVEL_MAX,
+      default: null,
     },
     preferredSupplierId: {
       type: mongoose.Schema.Types.ObjectId,

@@ -14,6 +14,7 @@ import {
   procurementIdParamSchema,
   receiveGoodsSchema,
   rejectRequisitionSchema,
+  updateReorderSettingsSchema,
   versionedActionSchema,
 } from './schema.js';
 import { procurementController } from './controller.js';
@@ -97,11 +98,30 @@ function registerPurchaseOrderRoutes(router) {
   );
 }
 
+/**
+ * H1: the org's target service level and review period for automatic reorders.
+ * @param {import('express').Router} router
+ */
+function registerReorderSettingsRoutes(router) {
+  router.get(
+    '/reorder-settings',
+    requirePermission('org', 'read'),
+    asyncHandler(procurementController.getReorderSettings)
+  );
+  router.patch(
+    '/reorder-settings',
+    requirePermission('org', 'update'),
+    validate({ body: updateReorderSettingsSchema }),
+    asyncHandler(procurementController.updateReorderSettings)
+  );
+}
+
 /** @param {AppConfig} config */
 export function createProcurementRouter(config) {
   const router = Router();
   router.use(authenticate(config));
   registerRequisitionRoutes(router);
   registerPurchaseOrderRoutes(router);
+  registerReorderSettingsRoutes(router);
   return router;
 }

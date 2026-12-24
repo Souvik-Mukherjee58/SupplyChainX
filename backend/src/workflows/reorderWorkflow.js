@@ -3,13 +3,13 @@
 import { computeLineTotalPaise } from '../utils/money.js';
 import { onOrderRepository } from '../modules/procurement/onOrder.repository.js';
 import { productRepository } from '../modules/products/repository.js';
+import { computeOrderUpToQty } from '../domain/reorderPolicy.js';
 import {
   buildAutoReorderNotes,
-  computeSuggestedReorderQty,
   findExistingAutoReorder,
   rankLinkedSuppliers,
 } from './reorderHelpers.js';
-import { forecastFor, horizonFor } from './reorderPrepare.js';
+import { forecastFor } from './reorderPrepare.js';
 import { createReorderNotification, persistReorderDraft } from './reorderPersistence.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
@@ -19,6 +19,7 @@ import { createReorderNotification, persistReorderDraft } from './reorderPersist
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
 /** @typedef {import('./reorderPrepare.js').PreparedReorder} PreparedReorder */
+/** @typedef {import('./reorderHelpers.js').ReorderPlan} ReorderPlan */
 
 export { prepareLowStockReorder } from './reorderPrepare.js';
 
@@ -54,11 +55,30 @@ async function loadReorderContext({ orgId, productId, warehouseId, eventKey, ses
 }
 
 /**
- * Decide supplier, horizon and quantity for an automatic reorder: the preferred or best-ranked
- * supplier's lead time sets the horizon, and stock already on order is subtracted.
+ * @param {{ calc: ReturnType<typeof computeOrderUpToQty> }} params
+ */
+function skipFor({ calc }) {
+  if (calc.coveredByOnOrder) {
+    return {
+      skipped: true,
+      reason: 'covered_by_stock_on_order',
+      onOrderQty: calc.onOrderQty,
+      explanation: calc.explanation,
+    };
+  }
+  if (calc.coveredByStock) {
+    // H1: stock on hand already reaches the reorder level, so an order would only add stock.
+    return { skipped: true, reason: 'covered_by_stock_on_hand', explanation: calc.explanation };
+  }
+  return null;
+}
+
+/**
+ * Decide supplier and quantity for an automatic reorder (H1): order up to the lead-time demand
+ * quantile at the target service level, minus stock on hand and on order.
  * @param {{
  *   orgId: IdLike,
- *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number, safetyStock?: number },
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number, serviceLevel?: number | null },
  *   warehouseId: IdLike,
  *   balanceAfter: number,
  *   rankedSuppliers: RankedSupplier[],
@@ -77,35 +97,43 @@ async function planReorder({
   config,
   session,
 }) {
-  const bestSupplier = rankedSuppliers[0] ?? null;
-  const { horizonDays, forecastTotalQty, forecastSource, forecastModelInfo } = await forecastFor({
+  const forecast = await forecastFor({
     prepared,
     orgId,
     product,
     warehouseId,
-    horizonDays: horizonFor(rankedSuppliers),
+    rankedSuppliers,
     config,
+    session,
   });
   const onOrderQty = await onOrderRepository.sumQuantityOnOrder(
     { orgId, warehouseId, productId: product._id },
     session
   );
-  const calc = computeSuggestedReorderQty({
+  const { inputs, leadTimeDemand } = forecast;
+  const calc = computeOrderUpToQty({
     currentStock: balanceAfter,
-    forecastTotalQty,
-    reorderPoint: product.reorderPoint,
-    safetyStock: product.safetyStock,
+    reorderLevel: leadTimeDemand.quantile,
     onOrderQty,
   });
-  const skipResult = calc.coveredByOnOrder
-    ? {
-        skipped: true,
-        reason: 'covered_by_stock_on_order',
-        onOrderQty: calc.onOrderQty,
-        explanation: calc.explanation,
-      }
-    : null;
-  return { bestSupplier, horizonDays, calc, forecastSource, forecastModelInfo, skipResult };
+  /** @type {ReorderPlan} */
+  const plan = {
+    serviceLevel: inputs.serviceLevel,
+    reorderLevel: calc.reorderLevel,
+    quantile: leadTimeDemand.quantile,
+    quantileMethod: leadTimeDemand.method,
+    leadTimeDemandMean: leadTimeDemand.mean,
+    leadTimeDays: inputs.leadTimeDays,
+    leadTimeDefaulted: inputs.leadTimeDefaulted,
+    reviewPeriodDays: inputs.reviewPeriodDays,
+    protectionDays: inputs.protectionDays,
+    onHand: balanceAfter,
+    onOrder: onOrderQty,
+    suggestedQty: calc.suggestedQty,
+    forecastSource: forecast.forecastSource,
+    forecastModel: forecast.forecastModelInfo,
+  };
+  return { bestSupplier: rankedSuppliers[0] ?? null, calc, plan, skipResult: skipFor({ calc }) };
 }
 
 /**
@@ -132,7 +160,7 @@ async function executeAutoReorder({
   config,
   session,
 }) {
-  const plan = await planReorder({
+  const { bestSupplier, calc, plan, skipResult } = await planReorder({
     orgId,
     product,
     warehouseId,
@@ -142,25 +170,16 @@ async function executeAutoReorder({
     config,
     session,
   });
-  if (plan.skipResult) return plan.skipResult;
-  const { bestSupplier, horizonDays, calc, forecastSource, forecastModelInfo } = plan;
+  if (skipResult) return skipResult;
   const createdReq = await persistReorderDraft({
     orgId,
     warehouseId,
     bestSupplier,
     product,
     eventKey,
-    calc,
+    plan,
     lineTotalPaise: computeLineTotalPaise(calc.suggestedQty, product.unitCostPaise),
-    notes: buildAutoReorderNotes({
-      bestSupplier,
-      rankedCount: rankedSuppliers.length,
-      forecastSource,
-      forecastModelInfo,
-      horizonDays,
-      calc,
-    }),
-    forecastSource,
+    notes: buildAutoReorderNotes({ bestSupplier, rankedCount: rankedSuppliers.length, plan, calc }),
     session,
   });
   return createReorderNotification({
@@ -168,8 +187,7 @@ async function executeAutoReorder({
     createdReq,
     product,
     warehouseId,
-    balanceAfter,
-    horizonDays,
+    plan,
     calc,
     rankedSuppliers,
     session,

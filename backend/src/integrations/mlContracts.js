@@ -23,6 +23,9 @@ export const mlForecastRequestSchema = z.object({
   // ML applies its own defaults (14 days, empty history) when these are omitted.
   horizonDays: z.number().int().min(1).max(60).optional(),
   history: z.array(z.object({ date: z.iso.date(), quantity: z.number().int().min(0) })).optional(),
+  // H1: ask for the demand quantile at this service level over the protection period.
+  serviceLevel: z.number().min(0.5).max(0.995).nullable().optional(),
+  protectionDays: z.number().int().min(1).max(400).nullable().optional(),
 });
 
 export const mlForecastResponseSchema = z.object({
@@ -44,6 +47,16 @@ export const mlForecastResponseSchema = z.object({
   // when there was too little history), and the SKU's demand stratum under that policy.
   method: z.string(),
   stratum: z.string(),
+  // H1: the service-level quantile of demand over the protection period; null when not asked for.
+  leadTimeDemand: z
+    .object({
+      serviceLevel: z.number(),
+      protectionDays: z.number().int(),
+      mean: z.number(),
+      quantile: z.number(),
+      method: z.string(),
+    })
+    .nullable(),
   ...modelInfo,
 });
 
