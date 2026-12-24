@@ -85,9 +85,11 @@ async function handleSocketConnection(socket, logger) {
       /** @type {((res: { success: boolean, count?: number, error?: string }) => void) | undefined} */ ack
     ) => {
       try {
+        // The role as it is now: a role change updates socket.data.user (G2), and a sync must
+        // follow it rather than the role at connect (audit A2).
         const missed = await notificationRepository.findSince({
           orgId,
-          role,
+          role: socket.data.user.role,
           userId,
           since: data?.since || null,
         });

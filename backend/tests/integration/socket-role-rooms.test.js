@@ -181,3 +181,32 @@ describe('live notifications by role and user (G2)', () => {
     ).resolves.toBeDefined();
   });
 });
+
+describe('notifications:sync after a role change (audit A2)', () => {
+  it('syncs what the new role may see, not the old one', async () => {
+    const o = await org();
+    const { notificationRepository } =
+      await import('../../src/modules/notifications/repository.js');
+    const base = { orgId: o.orgId, type: 'system', severity: 'info', message: 'm', metadata: {} };
+    await notificationRepository.create({
+      ...base,
+      title: 'for inventory',
+      recipientRoles: ['inventory_manager'],
+    });
+    await notificationRepository.create({
+      ...base,
+      title: 'for warehouse',
+      recipientRoles: ['warehouse_manager'],
+    });
+    const client = /** @type {any} */ (await connect(ctx.url, o.inventory.token));
+    const res = await request(ctx.app)
+      .patch(`/api/v1/rbac/users/${o.inventory.id}/role`)
+      .set(o.owner)
+      .send({ role: 'warehouse_manager' });
+    expect(res.status).toBe(200);
+    const synced = new Promise((resolve) => client.once('notifications:synced', resolve));
+    await client.timeout(3000).emitWithAck('notifications:sync', { since: null });
+    const { notifications } = /** @type {any} */ (await synced);
+    expect(notifications.map((/** @type {any} */ n) => n.title)).toEqual(['for warehouse']);
+  });
+});
