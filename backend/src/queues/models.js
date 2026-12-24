@@ -156,10 +156,11 @@ const deadLetterRecordSchema = new mongoose.Schema(
       required: true,
     },
     // H5 / A12: which step failed. 'post_commit': the work committed and only its after-commit
-    // publish failed, so a replay publishes again and does not run the work.
+    // publish failed, so a replay publishes again and does not run the work. 'none' (review R9):
+    // the work committed and was published; the job failed after that, so nothing is replayed.
     failedStep: {
       type: String,
-      enum: ['work', 'post_commit'],
+      enum: ['work', 'post_commit', 'none'],
       default: 'work',
     },
     status: {

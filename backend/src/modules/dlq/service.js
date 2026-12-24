@@ -140,8 +140,11 @@ async function replayDlqRecordInTx({
       config,
       session,
     });
-    const updated = await dlqRepository.markReplayed({ id, orgId, actorUserId }, session);
-    if (!updated) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+    // Conditional on PENDING (review R8): a concurrent replay that got here first wins.
+    const updated = await dlqRepository.claimForReplay({ id, orgId, actorUserId }, session);
+    if (!updated) {
+      throw new AppError(409, 'ALREADY_REPLAYED', 'Dead-letter job has already been replayed');
+    }
 
     await auditService.record(
       {
@@ -195,7 +198,8 @@ export function createDlqService(
     /** @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: UserRole, requestId?: string | null | undefined }} params */
     async replay({ orgId, id, actorUserId, actorRole, requestId }) {
       const record = await dlqRepository.findByIdAndOrg(id, orgId);
-      if (record?.failedStep === 'post_commit' && record.status !== 'REPLAYED') {
+      const publishOnly = record?.failedStep === 'post_commit' || record?.failedStep === 'none';
+      if (record && publishOnly && record.status !== 'REPLAYED') {
         return replayPublishStep({
           record,
           orgId,

@@ -6,6 +6,16 @@ import { queueRepository } from './repository.js';
 /** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 
 /**
+ * Which step of a dead-lettered job failed: its work (not in the ledger), its publish (committed,
+ * publish still PENDING), or neither (committed and published, failed after; review R9).
+ * @param {{ postCommit?: string | null } | null} committed
+ */
+function failedStepFor(committed) {
+  if (!committed) return 'work';
+  return committed.postCommit === 'PENDING' ? 'post_commit' : 'none';
+}
+
+/**
  * The outbox event of a dead-lettered job: COMPLETED if its work committed (only the publish
  * failed, A12), so its aggregate moves on; otherwise DEAD_LETTER, parking the aggregate.
  * @param {{ outboxEventId: IdLike, committed: boolean, errorMessage?: string | undefined }} params
@@ -59,7 +69,7 @@ export async function recordDeadLetter({
     payload,
     attemptsMade,
     errorMessage: errorMessage || 'Unknown error',
-    failedStep: committed ? 'post_commit' : 'work',
+    failedStep: failedStepFor(committed),
     failedAt: new Date(),
   });
 

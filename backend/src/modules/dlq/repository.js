@@ -38,20 +38,27 @@ export const dlqRepository = {
   },
 
   /**
-   * @param {{ id: string, orgId: IdLike, actorUserId: IdLike }} params
+   * Claim a PENDING record for replay in one atomic write (review R8): of concurrent replays
+   * exactly one gets the record; the others get null.
+   * @param {{ id: IdLike, orgId: IdLike, actorUserId: IdLike }} params
    * @param {MongoSession | null} [session]
    */
-  async markReplayed({ id, orgId, actorUserId }, session = null) {
+  async claimForReplay({ id, orgId, actorUserId }, session = null) {
     return DeadLetterRecord.findOneAndUpdate(
-      scopedByIdFilter(id, orgId),
-      {
-        $set: {
-          status: 'REPLAYED',
-          replayedAt: new Date(),
-          replayedByUserId: actorUserId,
-        },
-      },
+      { ...scopedByIdFilter(id, orgId), status: 'PENDING' },
+      { $set: { status: 'REPLAYED', replayedAt: new Date(), replayedByUserId: actorUserId } },
       { returnDocument: 'after', ...(session ? { session } : {}) }
     ).lean();
+  },
+
+  /**
+   * Undo a claim whose replay could not finish, so the record can be replayed again.
+   * @param {{ id: IdLike, orgId: IdLike, replayedAt: Date }} params
+   */
+  async releaseClaim({ id, orgId, replayedAt }) {
+    await DeadLetterRecord.updateOne(
+      { ...scopedByIdFilter(id, orgId), status: 'REPLAYED', replayedAt },
+      { $set: { status: 'PENDING', replayedAt: null, replayedByUserId: null } }
+    );
   },
 };
