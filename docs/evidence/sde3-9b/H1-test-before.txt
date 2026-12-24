@@ -1,0 +1,15 @@
+=========================== short test summary info ===========================
+FAILED tests/test_reorder_policy_heldout.py::test_quantile_policy_is_recorded_in_the_registry
+FAILED tests/test_reorder_policy_heldout.py::test_service_level_is_within_three_points_of_the_target[slow]
+FAILED tests/test_reorder_policy_heldout.py::test_service_level_is_within_three_points_of_the_target[medium]
+FAILED tests/test_reorder_policy_heldout.py::test_service_level_is_within_three_points_of_the_target[fast]
+FAILED tests/test_reorder_policy_heldout.py::test_service_level_is_within_three_points_of_the_target[intermittent]
+FAILED tests/test_reorder_policy_heldout.py::test_stock_is_no_more_than_the_simple_rule_at_the_same_service[slow]
+FAILED tests/test_reorder_policy_heldout.py::test_stock_is_no_more_than_the_simple_rule_at_the_same_service[medium]
+FAILED tests/test_reorder_policy_heldout.py::test_stock_is_no_more_than_the_simple_rule_at_the_same_service[fast]
+FAILED tests/test_reorder_policy_heldout.py::test_stock_is_no_more_than_the_simple_rule_at_the_same_service[intermittent]
+FAILED tests/test_reorder_policy_heldout.py::test_quantile_policy_serves_better_than_the_point_forecast_policy[slow]
+FAILED tests/test_reorder_policy_heldout.py::test_quantile_policy_serves_better_than_the_point_forecast_policy[medium]
+FAILED tests/test_reorder_policy_heldout.py::test_quantile_policy_serves_better_than_the_point_forecast_policy[fast]
+FAILED tests/test_reorder_policy_heldout.py::test_quantile_policy_serves_better_than_the_point_forecast_policy[intermittent]
+13 failed, 1 passed in 32.92s

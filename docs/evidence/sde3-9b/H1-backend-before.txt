@@ -1,0 +1,30 @@
+﻿ ❯ tests/integration/reorder-service-level.test.js (9 tests | 9 failed) 2038ms
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/reorder-policy.test.js [ tests/unit/reorder-policy.test.js ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+AssertionError: expected { sku: 'SKU-SL', horizonDays: 5, …(1) } to match object { serviceLevel: 0.95, …(2) }
+- Expected
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+AssertionError: expected 404 to be 200 // Object.is equality
+- Expected
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+AssertionError: expected undefined to be 21 // Object.is equality
+- Expected:
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+AssertionError: expected undefined to match object { …(3) }
+- Expected:
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > an 
+AssertionError: expected undefined to match object { …(2) }
+- Expected:
+ FAIL  tests/integration/reorder-service-level.test.js > reorders order up to the lead-time demand quantile (H1) > 
+AssertionError: expected { …(19) } to be null
+ Test Files  2 failed (2)
+      Tests  9 failed (9)
+   Duration  6.12s (tests 43%, import 34%, setup 13%, transform 11%)
+- Expected:
+ FAIL  tests/integration/reorder-service-level.test.js > reorder settings (H1) > reads defaults, updates them with an 
+AssertionError: expected null to deeply equal { serviceLevel: 0.95, …(1) }
+- Expected:
+ FAIL  tests/integration/reorder-service-level.test.js > reorder settings (H1) > a product rejects a service level 
