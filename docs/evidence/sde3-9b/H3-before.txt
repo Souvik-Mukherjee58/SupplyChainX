@@ -1,0 +1,19 @@
+﻿ ❯ tests/integration/shipment-updates.test.js (8 tests | 4 failed) 3276ms
+     × without a version is a 400 naming the field, and nothing changes 391ms
+     × in transit the origin is fixed; the destination can still change 204ms
+     × out for delivery only the expected date can change 246ms
+     × once delivered nothing can change, the expected date included 226ms
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/shipment-state-machine.test.js [ tests/unit/shipment-state-machine.test.js ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/shipment-updates.test.js > shipment PATCH version (H3) > without a version is a 400 naming 
+AssertionError: expected 200 to be 400 // Object.is equality
+ FAIL  tests/integration/shipment-updates.test.js > shipment edits by status (H3) > in transit the origin is fixed; 
+AssertionError: expected 200 to be 409 // Object.is equality
+ FAIL  tests/integration/shipment-updates.test.js > shipment edits by status (H3) > out for delivery only the expected 
+AssertionError: expected 200 to be 409 // Object.is equality
+ FAIL  tests/integration/shipment-updates.test.js > shipment edits by status (H3) > once delivered nothing can change, 
+AssertionError: expected 200 to be 409 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed (8)
+   Duration  11.66s (import 38%, tests 35%, transform 16%, setup 11%)
