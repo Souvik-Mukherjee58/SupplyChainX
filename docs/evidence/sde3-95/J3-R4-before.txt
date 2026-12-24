@@ -1,0 +1,8 @@
+﻿ ❯ tests/unit/protection-days-contract.test.js (1 test | 1 failed) 102ms
+     × the longest lead time plus the longest review period fits both ML request contracts 41ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/protection-days-contract.test.js > protection period limits agree (R4) > the longest lead time plus the longest review period fits both ML request contracts
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Duration  3.16s (setup 67%, import 17%, transform 8%, tests 7%, worker 1%)
