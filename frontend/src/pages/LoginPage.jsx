@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/hooks.js';
 import { loginSchema } from '../schemas/index.js';
 
@@ -60,6 +60,8 @@ function LoginForm({ register, errors, isSubmitting, onSubmit }) {
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = /** @type {{ notice?: string } | null} */ (location.state)?.notice ?? '';
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -86,6 +88,14 @@ export function LoginPage() {
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Multi-tenant supply chain operations &amp; ML forecasting
         </p>
+        {notice && !serverError && (
+          <div
+            role="status"
+            className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300"
+          >
+            {notice}
+          </div>
+        )}
         {serverError && (
           <div
             role="alert"
@@ -100,6 +110,14 @@ export function LoginPage() {
           isSubmitting={isSubmitting}
           onSubmit={handleSubmit(onSubmit)}
         />
+        <p className="mt-4 text-right text-sm">
+          <Link
+            to="/forgot-password"
+            className="font-medium text-sky-700 hover:underline dark:text-sky-400"
+          >
+            Forgot password?
+          </Link>
+        </p>
         <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           New organization?{' '}
           <Link
