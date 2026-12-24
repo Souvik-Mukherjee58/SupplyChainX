@@ -21,6 +21,18 @@ CROSTON_ALPHA: Final[float] = 0.1
 WeeklyMethod = Callable[[list[float], int], list[float]]
 
 
+class UnknownPolicyMethodError(RegistryIntegrityError):
+    """A forecast policy in a verified artifact names a method this service does not have."""
+
+    @classmethod
+    def for_method(cls, method: str) -> "UnknownPolicyMethodError":
+        """Construct the error for one unknown method name."""
+        return cls(
+            f"Forecast policy names unknown method {method}",
+            details={"model": "demand_forecast", "method": method},
+        )
+
+
 def seasonal_naive_4w(history: list[float], horizon: int) -> list[float]:
     """Repeat the last 4 weeks (the training baseline uses a 4-week lag)."""
     if not history:
@@ -89,5 +101,5 @@ def method_for(weekly: list[float], policy: Mapping[str, Any] | None) -> tuple[s
     stratum = classify_stratum(weekly, policy)
     method = str(policy["strata"][stratum]["method"])
     if method not in POLICY_METHODS:
-        raise RegistryIntegrityError.unknown_policy_method(method)
+        raise UnknownPolicyMethodError.for_method(method)
     return method, stratum

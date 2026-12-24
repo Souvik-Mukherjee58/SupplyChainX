@@ -96,8 +96,8 @@ class MlMetricsStore:
             lines.append(
                 f'ml_prediction_duration_seconds_bucket{{{lbl},le="+Inf"}} {entry["count"]}'
             )
-            lines.append(f'ml_prediction_duration_seconds_sum{{{lbl}}} {entry["sum"]:.6f}')
-            lines.append(f'ml_prediction_duration_seconds_count{{{lbl}}} {entry["count"]}')
+            lines.append(f"ml_prediction_duration_seconds_sum{{{lbl}}} {entry['sum']:.6f}")
+            lines.append(f"ml_prediction_duration_seconds_count{{{lbl}}} {entry['count']}")
         return lines
 
     def render_prometheus(self, models_metadata: dict[str, dict[str, Any]]) -> str:

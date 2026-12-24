@@ -88,9 +88,7 @@ def anomaly_features(
         mean_qty = max(1.0, _mean(values))
         std_qty = max(2.0, _population_std(values, mean_qty))
     cost = product_unit_cost_paise if unit_cost_paise is None else unit_cost_paise
-    unit_cost_ratio = (
-        round4(cost / product_unit_cost_paise) if product_unit_cost_paise > 0 else 1.0
-    )
+    unit_cost_ratio = round4(cost / product_unit_cost_paise) if product_unit_cost_paise > 0 else 1.0
     hour = (EPOCH + timedelta(milliseconds=created_at_ms)).hour
     return {
         "absQty": abs_qty,

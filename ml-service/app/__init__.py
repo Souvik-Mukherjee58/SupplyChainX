@@ -1,2 +1,1 @@
 """SupplyChainX Classic ML Service."""
-

@@ -1,35 +1,21 @@
-"""Stratified rolling-origin backtest and per-stratum forecast policy (F9, G1).
+"""Stratified rolling-origin backtest of the demand forecast across sales volumes (F9, G1).
 
-The production model was trained on the 50 best-selling SKUs. This harness measures how its
-forecasts hold up for every kind of SKU a tenant may have: slow, medium and fast movers, and
-intermittent ones (many zero weeks). It compares the production path (``run_demand_forecast``)
-with baselines: seasonal naive (repeat the last 4 weeks), an 8-week moving average, and Croston
-and SBA for intermittent demand.
-
-Leak-free by construction: SKUs are stratified on data before the first forecast origin used, and
-each forecast sees only the weeks before its origin. Two windows of 4 origins x 4 weeks:
-
-- tuning: the 4 origins before the held-out ones; used to study the model's own bias;
-- held-out: the last 4 origins; the reported numbers, and (as the G1 brief specifies) the per-
-  stratum choice between the model and the best baseline (decisions D1, docs/overnight-2).
-
-Metrics, per stratum, pooled over SKUs and origins:
-- WAPE: sum |error| / sum actual.
-- MASE: mean over SKU-origins of MAE / in-sample one-step naive MAE of that SKU's history.
-- bias: sum (forecast - actual) / sum actual (positive = over-forecast).
+Compares the production path (``run_demand_forecast``) with baselines (seasonal naive, an 8-week
+moving average, Croston, SBA) for slow, medium, fast and intermittent SKUs. Leak-free: SKUs are
+stratified on data before the first origin used, and each forecast sees only earlier weeks.
+Per stratum, pooled over SKUs and origins: WAPE (sum |error| / sum actual), MASE (MAE over the
+in-sample one-step naive MAE) and bias (sum (forecast - actual) / sum actual).
 
 Usage (from ml-service/; the dataset is in data/raw/, not in git):
-    python -m scripts.forecast_backtest --write-fixture-v2 tests/fixtures/forecast_strata_v2.json
-    python -m scripts.forecast_backtest --report ../docs/evidence/sde3-code/G1-before.json
-    python -m scripts.forecast_backtest --fit-policy --register
-    python -m scripts.forecast_backtest --report ../docs/evidence/sde3-code/G1-after.json
+    python -m scripts.forecast_backtest --out backtest.json   # F9, last 4 origins
+The G1 windows, policy fitting and registration are in scripts/forecast_policy_fit.py.
 """
 
 import argparse
 import json
 import sys
 from collections.abc import Callable, Mapping
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +27,7 @@ if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
 from app.data_validation import validate_retail_dataframe
-from app.forecast_policy import BASELINES, MODEL_METHOD, classify_stratum
+from app.forecast_policy import BASELINES, classify_stratum
 from app.inference import run_demand_forecast
 from app.model_runtime import LoadedModel
 from app.registry import ModelRegistry
@@ -101,12 +87,6 @@ def production_method(loaded: LoadedModel) -> Method:
     return forecast
 
 
-def without_policy(loaded: LoadedModel) -> LoadedModel:
-    """The same model with no forecast policy: the model forecasts every SKU."""
-    artifact = {k: v for k, v in loaded.artifact.items() if k != "forecast_policy"}
-    return LoadedModel(artifact=artifact, metadata=loaded.metadata)
-
-
 def weekly_panel(cleaned: pd.DataFrame) -> pd.DataFrame:
     """Weekly demand per SKU (rows) by W-MON week (columns), zero-filled."""
     dt = pd.to_datetime(cleaned["InvoiceDate"]).dt.normalize()
@@ -115,13 +95,6 @@ def weekly_panel(cleaned: pd.DataFrame) -> pd.DataFrame:
     panel = weekly.astype(float).unstack(fill_value=0.0)
     all_weeks = pd.date_range(panel.columns.min(), panel.columns.max(), freq="W-MON")
     return panel.reindex(columns=all_weeks, fill_value=0.0)
-
-
-def complete_weeks(panel: pd.DataFrame, last_day: pd.Timestamp) -> pd.DataFrame:
-    """Drop a trailing week the data does not cover in full (it would read as a demand drop)."""
-    if last_day.normalize() < panel.columns[-1] + pd.Timedelta(days=6):
-        return panel.iloc[:, :-1]
-    return panel
 
 
 def history_from_first_sale(row: Any) -> list[float]:
@@ -233,28 +206,10 @@ def run_backtest(
     return {s: {m: score(c) for m, c in by_m.items()} for s, by_m in cases.items()}
 
 
-def run_windows(
-    dataset: dict[str, Any], methods: dict[str, Method]
-) -> dict[str, dict[str, dict[str, dict[str, float | int]]]]:
-    """The backtest on each window (tuning, held-out) of a v2 dataset, by runtime stratum."""
-    return {
-        window: run_backtest(
-            dataset["series"], methods, skip_origins=skip, strata_policy=dataset["meta"]
-        )
-        for window, skip in WINDOWS.items()
-    }
-
-
 def load_active_model(registry_dir: Path) -> LoadedModel:
     """The active demand_forecast artifact, SHA-256 verified by the registry."""
     artifact, metadata = ModelRegistry(registry_dir).load_active("demand_forecast")
     return LoadedModel(artifact=artifact, metadata=metadata)
-
-
-def _clean_panel(xlsx_path: Path) -> pd.DataFrame:
-    cleaned, _ = validate_retail_dataframe(load_excel_fast(xlsx_path), cap_bulk_orders=True)
-    last_day = pd.Timestamp(pd.to_datetime(cleaned["InvoiceDate"]).max())
-    return complete_weeks(weekly_panel(cleaned), last_day)
 
 
 def build_series_from_dataset(xlsx_path: Path) -> dict[str, dict[str, Any]]:
@@ -263,23 +218,6 @@ def build_series_from_dataset(xlsx_path: Path) -> dict[str, dict[str, Any]]:
     panel = weekly_panel(cleaned)
     cutoff = panel.shape[1] - N_ORIGINS * HORIZON_WEEKS
     return series_for(panel, sample_strata(stratify(panel, cutoff)))
-
-
-def build_dataset_v2(xlsx_path: Path) -> dict[str, Any]:
-    """G1 sample: complete weeks only, stratified before the first tuning origin, with the cuts."""
-    panel = _clean_panel(xlsx_path)
-    first_tuning_origin = panel.shape[1] - (WINDOWS["tuning"] + N_ORIGINS) * HORIZON_WEEKS
-    strata, cuts = stratify_with_cuts(panel, first_tuning_origin)
-    return {
-        "meta": {
-            "dataset": "UCI Online Retail II (CC BY 4.0)",
-            "adi_intermittent": ADI_INTERMITTENT,
-            "level_cuts": [round(cuts[0], 4), round(cuts[1], 4)],
-            "stratified_before": panel.columns[first_tuning_origin].date().isoformat(),
-            "last_complete_week": panel.columns[-1].date().isoformat(),
-        },
-        "series": series_for(panel, sample_strata(strata)),
-    }
 
 
 def default_methods(loaded: LoadedModel) -> dict[str, Method]:
@@ -293,94 +231,18 @@ def default_methods(loaded: LoadedModel) -> dict[str, Method]:
     }
 
 
-def candidate_methods(loaded: LoadedModel) -> dict[str, Method]:
-    """The candidates a policy chooses between: the model alone, and each baseline."""
-    return {MODEL_METHOD: production_method(without_policy(loaded)), **baseline_methods()}
-
-
-def fit_policy(dataset: dict[str, Any], loaded: LoadedModel) -> dict[str, Any]:
-    """Per stratum, the candidate with the lowest held-out WAPE (D1), with the evidence."""
-    results = run_windows(dataset, candidate_methods(loaded))
-    strata: dict[str, Any] = {}
-    for stratum in STRATA:
-        held = results["held_out"][stratum]
-        method = min(held, key=lambda m: (float(held[m]["wape"]), m != MODEL_METHOD))
-        strata[stratum] = {
-            "method": method,
-            "held_out": held[method],
-            "tuning": results["tuning"][stratum][method],
-        }
-    return {
-        "adi_intermittent": dataset["meta"]["adi_intermittent"],
-        "level_cuts": dataset["meta"]["level_cuts"],
-        "strata": strata,
-        "selection": "lowest held-out WAPE among the model and the baselines (decision D1)",
-        "candidates": results,
-        "fitted_at": datetime.now(UTC).isoformat(),
-    }
-
-
-def register_policy(registry_dir: Path, policy: dict[str, Any]) -> dict[str, Any]:
-    """A new demand_forecast version: the active artifact plus the policy; promoted with CAS."""
-    registry = ModelRegistry(registry_dir)
-    artifact, metadata = registry.load_active("demand_forecast")
-    runtime_policy = {k: v for k, v in policy.items() if k != "candidates"}
-    new_artifact = {**artifact, "forecast_policy": runtime_policy}
-    base = {k: v for k, v in metadata.items() if k not in {"version", "sha256", "created_at"}}
-    version = datetime.now(UTC).strftime("v%Y%m%d%H%M%S")
-    meta = registry.save_version(
-        "demand_forecast",
-        version,
-        new_artifact,
-        {**base, "parent_version": metadata["version"], "forecast_policy": policy},
-    )
-    pointer = registry.get_pointer("demand_forecast")
-    registry.promote_cas("demand_forecast", version, expected_cas_seq=pointer.get("cas_seq", 0))
-    return meta
-
-
-def report(dataset: dict[str, Any], loaded: LoadedModel) -> dict[str, Any]:
-    """Both windows: the served path (policy if any), the model alone, and each baseline."""
-    methods = {"served": production_method(loaded), **candidate_methods(loaded)}
-    policy = loaded.artifact.get("forecast_policy")
-    return {
-        "model_version": loaded.metadata["version"],
-        "policy": {s: v["method"] for s, v in policy["strata"].items()} if policy else None,
-        "meta": dataset["meta"],
-        "windows": run_windows(dataset, methods),
-    }
-
-
 def main() -> None:
-    """Write fixtures, fit and register the policy, or write a report."""
+    """Run the F9 backtest on the dataset, or write the F9 regression-test fixture."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, help="F9 backtest on the last 4 origins")
     parser.add_argument("--write-fixture", type=Path, help="F9 sample")
-    parser.add_argument("--write-fixture-v2", type=Path, help="G1 sample with strata cuts")
-    parser.add_argument("--fit-policy", action="store_true")
-    parser.add_argument("--register", action="store_true")
-    parser.add_argument("--report", type=Path, help="G1 report, both windows")
     args = parser.parse_args()
-    registry_dir = ML_ROOT / "registry"
-    if args.write_fixture or args.out:
-        series = build_series_from_dataset(RAW_XLSX)
-        if args.write_fixture:
-            args.write_fixture.write_text(json.dumps(series, separators=(",", ":")))
-        if args.out:
-            result = run_backtest(series, default_methods(load_active_model(registry_dir)))
-            args.out.write_text(json.dumps(result, indent=2))
-    if args.write_fixture_v2 or args.fit_policy or args.report:
-        dataset = build_dataset_v2(RAW_XLSX)
-        if args.write_fixture_v2:
-            args.write_fixture_v2.write_text(json.dumps(dataset, separators=(",", ":")))
-        if args.fit_policy:
-            policy = fit_policy(dataset, load_active_model(registry_dir))
-            print(json.dumps({s: v["method"] for s, v in policy["strata"].items()}))
-            if args.register:
-                print(json.dumps(register_policy(registry_dir, policy)["version"]))
-        if args.report:
-            out = report(dataset, load_active_model(registry_dir))
-            args.report.write_text(json.dumps(out, indent=2))
+    series = build_series_from_dataset(RAW_XLSX)
+    if args.write_fixture:
+        args.write_fixture.write_text(json.dumps(series, separators=(",", ":")))
+    if args.out:
+        result = run_backtest(series, default_methods(load_active_model(ML_ROOT / "registry")))
+        args.out.write_text(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
