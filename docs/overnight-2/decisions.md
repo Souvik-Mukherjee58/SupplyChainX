@@ -31,3 +31,12 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** a notification goes to its recipient user's room if it has one, otherwise to its recipient roles' rooms. Only a payload with neither, an older shape, still goes to the whole org, which keeps the existing relay test (`socket-realtime.test.js`) valid unchanged. Role changes and session revocation reach open sockets on every replica through the existing Redis channel, not the Socket.IO Redis adapter (ADR-041).
 - **Changed test:** `backend/tests/integration/ml-v2-workflowC.test.js` asserted that a high-risk delay notification went to `org:<orgA>`. It now asserts it went to exactly org A's rooms for `SHIPMENT_ALERT_ROLES`. The parts that still apply (org A only, the `notification:created` event, at least one event) are kept, and the room check is stricter than before.
 - **Alternatives:** the Socket.IO Redis adapter (a new dependency); filtering on the client (the payload would still reach other users).
+
+## D5. G3: what fails closed, and two tests' setup
+
+- **What:** if the token version cannot be read, writes fail closed (503) and reads and socket handshakes proceed on the token's signed claims, counted in a metric. The cache is in-process (5-second TTL) with pub/sub invalidation rather than Redis (ADR-042). Role changes bump the version too, so a downgrade is enforced on the next request and the client's existing refresh-on-401 picks up the new role.
+- **Changed tests (setup only):**
+  - `backend/tests/unit/edge-plumbing.test.js`, "accepts a valid token and hands off to the per-user rate limiter", now awaits the (now asynchronous) middleware.
+  - `backend/tests/integration/socket-realtime.test.js` signs tokens for users it never creates.
+  - Both now stub `authRepository.findTokenState` to report an active user at version 0. Every assertion is unchanged; refusing tokens of users who do not exist is the intended new behaviour.
+- **Alternatives:** create real users in those tests (larger change to tests about other behaviour); fail closed for reads too.

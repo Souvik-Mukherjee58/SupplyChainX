@@ -48,6 +48,31 @@ export const authRepository = {
     return User.findOne(scopedByIdFilter(userId, orgId)).select('-passwordHash').lean();
   },
 
+  /**
+   * What an access token is checked against on each request (G3).
+   * @param {{ userId: IdLike, orgId: IdLike }} params
+   * @returns {Promise<{ tokenVersion: number, isActive: boolean } | null>}
+   */
+  async findTokenState({ userId, orgId }) {
+    const user = await User.findOne(scopedByIdFilter(userId, orgId))
+      .select('tokenVersion isActive')
+      .lean();
+    return user ? { tokenVersion: user.tokenVersion ?? 0, isActive: user.isActive } : null;
+  },
+
+  /**
+   * Revoke every access token issued to the user so far (G3): atomic, so concurrent bumps add up.
+   * @param {{ userId: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async bumpTokenVersion({ userId, orgId }, session = null) {
+    await User.updateOne(
+      scopedByIdFilter(userId, orgId),
+      { $inc: { tokenVersion: 1 } },
+      session ? { session } : {}
+    );
+  },
+
   /** @param {{ orgId: IdLike, page: number, limit: number }} params */
   async listUsersByOrg({ orgId, page, limit }) {
     const skip = (page - 1) * limit;

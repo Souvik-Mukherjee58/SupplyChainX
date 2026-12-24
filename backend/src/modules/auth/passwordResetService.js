@@ -6,6 +6,7 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { auditService } from '../audit/service.js';
 import { authRepository } from './repository.js';
+import { invalidateTokenState } from './tokenVersionService.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').LoggerLike} LoggerLike */
@@ -81,6 +82,7 @@ async function confirmReset(
     );
     if (!user || !user.isActive) throw invalidToken();
     await authRepository.revokeAllUserTokens({ userId: live.userId, orgId: live.orgId }, session);
+    await authRepository.bumpTokenVersion({ userId: live.userId, orgId: live.orgId }, session);
     await auditService.recordFor(
       { orgId: live.orgId, actorUserId: live.userId, actorRole: user.role, requestId },
       {
@@ -92,7 +94,8 @@ async function confirmReset(
       session
     );
   });
-  // After commit: any socket the user still has open is disconnected (G2).
+  // After commit: access tokens stop working (G3) and open sockets are disconnected (G2).
+  invalidateTokenState(live.userId);
   await userSocketEvents?.emit({
     kind: 'sessions_revoked',
     orgId: String(live.orgId),

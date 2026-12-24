@@ -640,6 +640,36 @@
         }
       }
     },
+    "/api/v1/auth/logout-all": {
+      "post": {
+        "operationId": "postApiV1AuthLogoutAll",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/me": {
       "get": {
         "operationId": "getApiV1AuthMe",
@@ -4677,6 +4707,7 @@
                   "SELF_STATUS_CHANGE",
                   "SELF_APPROVAL_FORBIDDEN",
                   "ROLE_NOT_GRANTABLE",
+                  "TOKEN_REVOKED",
                   "TOKEN_REUSE_DETECTED",
                   "EMPTY_FILE",
                   "INVALID_FILE_SIGNATURE",

@@ -108,6 +108,12 @@
     "family": "4xx"
   },
   {
+    "code": "TOKEN_REVOKED",
+    "status": 401,
+    "message": "Access token has been revoked; refresh to continue",
+    "family": "4xx"
+  },
+  {
     "code": "TOKEN_REUSE_DETECTED",
     "status": 401,
     "message": "Refresh token reuse detected",

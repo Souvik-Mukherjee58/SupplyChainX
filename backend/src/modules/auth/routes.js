@@ -19,6 +19,36 @@ import { createPasswordResetController } from './passwordReset.controller.js';
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 
 /**
+ * F16: password reset routes, with the same per-IP limit as login so they cannot be used to probe
+ * or flood.
+ * @param {import('express').Router} router
+ * @param {ReturnType<typeof createPasswordResetController>} reset
+ * @param {number} authRateLimitMax
+ */
+function registerPasswordReset(router, reset, authRateLimitMax) {
+  const resetLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: authRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, _res, next) =>
+      next(new RateLimitError('Too many password reset attempts, please try again later')),
+  });
+  router.post(
+    '/password-reset/request',
+    resetLimiter,
+    validate({ body: requestPasswordResetSchema }),
+    asyncHandler(reset.request)
+  );
+  router.post(
+    '/password-reset/confirm',
+    resetLimiter,
+    validate({ body: confirmPasswordResetSchema }),
+    asyncHandler(reset.confirm)
+  );
+}
+
+/**
  * @param {AppConfig} config
  * @param {{
  *   authRateLimitMax?: number,
@@ -32,7 +62,7 @@ export function createAuthRouter(
   { authRateLimitMax = 10, passwordResetDelivery, logger = null, userSocketEvents = null } = {}
 ) {
   const router = Router();
-  const controller = createAuthController(config);
+  const controller = createAuthController(config, { userSocketEvents });
   const reset = createPasswordResetController(config, {
     passwordResetDelivery,
     logger,
@@ -63,27 +93,8 @@ export function createAuthRouter(
     asyncHandler(controller.acceptInvite)
   );
   router.get('/me', authenticate(config), asyncHandler(controller.me));
-  // F16: same per-IP limit as login, so reset requests cannot be used to probe or flood.
-  const resetLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    max: authRateLimitMax,
-    standardHeaders: true,
-    legacyHeaders: false,
-    handler: (_req, _res, next) =>
-      next(new RateLimitError('Too many password reset attempts, please try again later')),
-  });
-  router.post(
-    '/password-reset/request',
-    resetLimiter,
-    validate({ body: requestPasswordResetSchema }),
-    asyncHandler(reset.request)
-  );
-  router.post(
-    '/password-reset/confirm',
-    resetLimiter,
-    validate({ body: confirmPasswordResetSchema }),
-    asyncHandler(reset.confirm)
-  );
+  router.post('/logout-all', authenticate(config), asyncHandler(controller.logoutAll));
+  registerPasswordReset(router, reset, authRateLimitMax);
 
   return router;
 }

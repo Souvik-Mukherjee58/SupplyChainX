@@ -3,9 +3,11 @@ import http from 'node:http';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { io as connectClient } from 'socket.io-client';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadConfig } from '../../src/config/env.js';
 import { NOTIFICATION_TYPES } from '@supplychainx/shared/domain';
+import { authRepository } from '../../src/modules/auth/repository.js';
+import { clearTokenStateCache } from '../../src/modules/auth/tokenVersionService.js';
 import { Notification } from '../../src/modules/notifications/model.js';
 import {
   attachSocketServer,
@@ -34,6 +36,17 @@ beforeAll(async () => {
   await new Promise((resolve) => server.listen(0, () => resolve(undefined)));
   const address = server.address();
   url = `http://127.0.0.1:${typeof address === 'object' && address ? address.port : 0}`;
+});
+
+// Since G3 a socket handshake checks the token's version against the user's. The tokens here
+// are for users this file does not create, so the check reports an active user at version 0.
+beforeEach(() => {
+  vi.spyOn(authRepository, 'findTokenState').mockResolvedValue({ tokenVersion: 0, isActive: true });
+  clearTokenStateCache();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 afterAll(async () => {

@@ -1,0 +1,182 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/token-revocation.test.js (8 tests | 8 failed) 1692ms
+   ❯ access tokens are revoked at once (G3) (8)
+     × after deactivation, the existing access token is rejected on the next request 233ms
+     × a role downgrade takes effect on the next request 125ms
+     × after a password reset, the existing access token is rejected 120ms
+     × log out everywhere ends the access token and every refresh token 90ms
+     × requests racing a deactivation either succeed or are refused, never fail; afterwards all are refused 188ms
+     × concurrent changes each bump the version (atomic increments) 133ms
+     × when the version cannot be checked, reads still work and writes fail closed 88ms
+     × a socket cannot connect with a revoked access token 118ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > after deactivation, the 
+existing access token is rejected on the next request
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ expectRevoked tests/integration/token-revocation.test.js:69:22
+     67|
+     68| const expectRevoked = (/** @type {request.Response} */ res) => {
+     69|   expect(res.status).toBe(401);
+       |                      ^
+     70|   expect(res.body.error.code).toBe('TOKEN_REVOKED');
+     71| };
+ ❯ tests/integration/token-revocation.test.js:79:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > a role downgrade takes 
+effect on the next request
+AssertionError: expected 400 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 400
+
+ ❯ expectRevoked tests/integration/token-revocation.test.js:69:22
+     67|
+     68| const expectRevoked = (/** @type {request.Response} */ res) => {
+     69|   expect(res.status).toBe(401);
+       |                      ^
+     70|   expect(res.body.error.code).toBe('TOKEN_REVOKED');
+     71| };
+ ❯ tests/integration/token-revocation.test.js:91:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > after a password reset, 
+the existing access token is rejected
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ expectRevoked tests/integration/token-revocation.test.js:69:22
+     67|
+     68| const expectRevoked = (/** @type {request.Response} */ res) => {
+     69|   expect(res.status).toBe(401);
+       |                      ^
+     70|   expect(res.body.error.code).toBe('TOKEN_REVOKED');
+     71| };
+ ❯ tests/integration/token-revocation.test.js:108:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > log out everywhere ends 
+the access token and every refresh token
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/token-revocation.test.js:113:24
+    111|   it('log out everywhere ends the access token and every refresh token…
+    112|     const res = await request(app).post('/api/v1/auth/logout-all').set…
+    113|     expect(res.status).toBe(200);
+       |                        ^
+    114|     expectRevoked(await read(o.member.token));
+    115|     const refresh = await request(app).post('/api/v1/auth/refresh').se…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > requests racing a 
+deactivation either succeed or are refused, never fail; afterwards all are refused
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ expectRevoked tests/integration/token-revocation.test.js:69:22
+     67|
+     68| const expectRevoked = (/** @type {request.Response} */ res) => {
+     69|   expect(res.status).toBe(401);
+       |                      ^
+     70|   expect(res.body.error.code).toBe('TOKEN_REVOKED');
+     71| };
+ ❯ tests/integration/token-revocation.test.js:128:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > concurrent changes each 
+bump the version (atomic increments)
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/integration/token-revocation.test.js:144:19
+    142|     ]);
+    143|     const after = (await User.findById(o.member.id).lean())?.tokenVers…
+    144|     expect(after).toBe(before + 2);
+       |                   ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > when the version cannot 
+be checked, reads still work and writes fail closed
+Error: The property "findTokenState" is not defined on the object.
+ ❯ tests/integration/token-revocation.test.js:148:8
+    146|
+    147|   it('when the version cannot be checked, reads still work and writes …
+    148|     vi.spyOn(authRepository, 'findTokenState').mockRejectedValue(new E…
+       |        ^
+    149|     const { clearTokenStateCache } = await import('../../src/modules/a…
+    150|     clearTokenStateCache();
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  13:23:27
+   Duration  5.43s (tests 42%, import 31%, setup 16%, transform 11%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/integration/token-revocation.test.js > access tokens are revoked at once (G3) > a socket cannot connect 
+with a revoked access token
+AssertionError: expected 'connected' to be 'refused' // Object.is equality
+
+Expected: "refused"
+Received: "connected"
+
+ ❯ tests/integration/token-revocation.test.js:181:23
+    179|         c.on('connect_error', () => resolve('refused'));
+    180|       });
+    181|       expect(outcome).toBe('refused');
+       |                       ^
+    182|     } finally {
+    183|       await new Promise((resolve) => io.close(() => resolve(undefined)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

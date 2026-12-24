@@ -3,11 +3,13 @@
 import jwt from 'jsonwebtoken';
 import { Server as SocketIOServer } from 'socket.io';
 import { createRedisClient } from '../config/redis.js';
+import { assertTokenCurrent } from '../middleware/authenticate.js';
+import { invalidateTokenState } from '../modules/auth/tokenVersionService.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
 import { NOTIFICATIONS_CHANNEL, orgRoom, roleRoom, userRoom } from './rooms.js';
 import { applyUserSocketEvent, emitNotification } from './userSockets.js';
 
-export { createUserSocketEvents, emitNotification } from './userSockets.js';
+export { emitNotification } from './userSockets.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
@@ -49,6 +51,7 @@ function authenticateSocketHandshake(socket, secret) {
       orgId: String(payload['orgId'] ?? ''),
       role: String(payload['role'] ?? ''),
       email: String(payload['email'] ?? ''),
+      tokenVersion: Number(payload['tv'] ?? 0),
     };
   } catch {
     throw new Error('UNAUTHORIZED');
@@ -109,9 +112,13 @@ export function attachSocketServer(httpServer, config, logger = null) {
     cors: { origin: config.CORS_ORIGIN, credentials: true },
   });
 
-  io.use((socket, next) => {
+  io.use(async (socket, next) => {
     try {
-      socket.data.user = authenticateSocketHandshake(socket, config.JWT_ACCESS_SECRET);
+      const user = authenticateSocketHandshake(socket, config.JWT_ACCESS_SECRET);
+      // G3: a revoked access token cannot open a socket. A socket only receives, so if the
+      // version cannot be read it is treated as a read (allowed), as for HTTP.
+      await assertTokenCurrent('GET', /** @type {any} */ (user), user.tokenVersion);
+      socket.data.user = user;
       return next();
     } catch (err) {
       return next(err instanceof Error ? err : new Error('UNAUTHORIZED'));
@@ -173,6 +180,8 @@ export function relayNotificationMessage(io, raw, logger = null) {
  */
 function routeRelayedMessage(io, msg) {
   if (msg?.userEvent) {
+    // Another replica changed this user: drop the cached token state (G3), move sockets (G2).
+    invalidateTokenState(msg.userEvent.userId);
     if (io) void applyUserSocketEvent(/** @type {any} */ (io), msg.userEvent);
     return Boolean(io);
   }
