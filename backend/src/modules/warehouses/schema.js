@@ -1,6 +1,7 @@
 // Purpose: Zod request schemas for warehouses; the single source of input validation at the HTTP boundary.
 // @ts-check
 import { z } from 'zod';
+import { updateSchemaFrom } from '../../utils/updateSchema.js';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
 export const warehouseIdParamSchema = z.object({
@@ -22,4 +23,4 @@ export const createWarehouseSchema = z.object({
   isActive: z.boolean().optional().default(true),
 });
 
-export const updateWarehouseSchema = createWarehouseSchema.partial();
+export const updateWarehouseSchema = updateSchemaFrom(createWarehouseSchema);

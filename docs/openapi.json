@@ -2896,7 +2896,6 @@
                     "maxLength": 60
                   },
                   "unit": {
-                    "default": "unit",
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 24
@@ -2907,13 +2906,11 @@
                     "maximum": 9007199254740991
                   },
                   "reorderPoint": {
-                    "default": 10,
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 9007199254740991
                   },
                   "safetyStock": {
-                    "default": 5,
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 9007199254740991
@@ -2931,7 +2928,6 @@
                     ]
                   },
                   "preferredSupplierId": {
-                    "default": null,
                     "anyOf": [
                       {
                         "type": "string",
@@ -2943,7 +2939,6 @@
                     ]
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }
@@ -4146,13 +4141,11 @@
                     ]
                   },
                   "leadTimeDays": {
-                    "default": 7,
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 365
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }
@@ -4580,7 +4573,6 @@
                     "maximum": 9007199254740991
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }

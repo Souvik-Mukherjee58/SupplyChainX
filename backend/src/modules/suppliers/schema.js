@@ -1,6 +1,7 @@
 // Purpose: Zod request schemas for suppliers; the single source of input validation at the HTTP boundary.
 // @ts-check
 import { z } from 'zod';
+import { updateSchemaFrom } from '../../utils/updateSchema.js';
 import { MAX_LEAD_TIME_DAYS } from '../../domain/reorderPolicy.js';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
@@ -43,4 +44,6 @@ export const createSupplierSchema = z.object({
 });
 
 // Documents are added by upload only; a PATCH cannot replace or drop them (audit A4).
-export const updateSupplierSchema = createSupplierSchema.omit({ documents: true }).partial();
+export const updateSupplierSchema = updateSchemaFrom(
+  createSupplierSchema.omit({ documents: true })
+);
