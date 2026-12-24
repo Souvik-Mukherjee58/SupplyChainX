@@ -1,0 +1,17 @@
+﻿ ❯ tests/integration/audit/a12-dead-letter-after-commit.test.js (3 tests | 3 failed) 769ms
+     × keeps the committed state, releases the aggregate, and records a publish to replay 105ms
+     × replaying a publish while the real-time channel is down is a 503 and leaves the record to retry 77ms
+     × marking an outbox event dead-lettered never overwrites a completed one 36ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/audit/a12-dead-letter-after-commit.test.js > dead-lettering after the work committed (A12) > 
+AssertionError: expected 'DEAD_LETTER' to be 'COMPLETED' // Object.is equality
+     73|     expect(record).toMatchObject({ failedStep: 'post_commit', status: …
+ FAIL  tests/integration/audit/a12-dead-letter-after-commit.test.js > dead-lettering after the work committed (A12) > 
+AssertionError: expected { Object (record, outcome) } to match object { statusCode: 503 }
++     "errorMessage": "publish failed",
++     "failedAt": 2026-12-24T14:57:39.617Z,
+ FAIL  tests/integration/audit/a12-dead-letter-after-commit.test.js > dead-lettering after the work committed (A12) > 
+AssertionError: expected 'DEAD_LETTER' to be 'COMPLETED' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Duration  5.28s (import 43%, setup 23%, tests 23%, transform 10%)
