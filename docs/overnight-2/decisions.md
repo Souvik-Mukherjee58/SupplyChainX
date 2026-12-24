@@ -59,3 +59,9 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **Why:** before, org A could point a document at org B's file and download it (proved by the test). A PATCH with `documents` also orphaned uploaded files.
 - **Contract:** narrowing what the API accepts is a change. Clients sending those fields see them ignored rather than refused, so nothing breaks.
 - **Alternatives:** refuse the fields with 400 (breaks the web client's edit payload); keep the field and validate its prefix (still lets a client choose a key).
+
+## D9. Tests run the production MongoDB version
+
+- **What:** CI's Compose-based jobs (chaos, Compose smoke, k6) failed after G4: the relay's busy-aggregate `distinct` carried a `hint`, which MongoDB accepts only from 7.1. Compose and production run `mongo:7.0.14`, so every dispatch round failed there and the outbox never drained. The tests passed because mongodb-memory-server defaulted to MongoDB 8.3.16. The hint is removed (the index still serves the query; the G4 scaling test shows 4 keys at every size on 7.0.14). `backend/package.json` now pins mongodb-memory-server to 7.0.14, so unit, integration, concurrency and e2e tests run the version production runs.
+- **Proof:** on 7.0.14, before the fix the fairness and explain tests fail with `BSON field 'distinct.hint' is an unknown field` ([before](../evidence/sde3-code/mongo70-before.txt)); after it they pass ([after](../evidence/sde3-code/mongo70-after.txt)). The whole backend suite (855 tests) and the concurrency suite (9) pass on 7.0.14.
+- **Alternatives:** keep testing on 8.3 and upgrade Compose to 8.x (an infrastructure change for the owner; recorded in the report).

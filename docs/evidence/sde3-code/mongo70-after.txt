@@ -1,0 +1,9 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  14:48:29
+   Duration  2.68s (setup 47%, tests 44%, transform 6%, import 3%, worker 1%)
+

@@ -32,13 +32,16 @@ export const dispatchableQueries = {
    * @param {import('mongoose').Types.ObjectId[]} orgIds
    */
   busyAggregates(orgIds) {
-    return OutboxEvent.find({
-      status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
-      orgId: { $in: orgIds },
-      aggregateKey: { $ne: null },
-    })
-      .hint({ status: 1, orgId: 1, createdAt: 1, _id: 1 })
-      .distinct('aggregateKey');
+    return (
+      OutboxEvent.find({
+        status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
+        orgId: { $in: orgIds },
+        aggregateKey: { $ne: null },
+      })
+        // No hint: `distinct` accepts one only from MongoDB 7.1, and production runs 7.0. The
+        // { status, orgId, ... } index serves the status and org bounds without it.
+        .distinct('aggregateKey')
+    );
   },
 
   /**

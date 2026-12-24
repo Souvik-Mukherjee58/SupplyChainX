@@ -1,0 +1,215 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+Downloading MongoDB "7.0.14": 0% (0mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 1.1% (6.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 2.3% (13.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 3.6% (21.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 4.8% (28.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 6% (35.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 7.1% (42.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 8.4% (49.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 9.6% (56.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 10.8% (64.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 12.1% (71.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 13.2% (78.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 14.5% (85.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 15.7% (93.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 17% (100.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 18.2% (107.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 19.4% (114.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 20.6% (122.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 21.9% (129.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 23.1% (136.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 24.3% (144mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 25.5% (150.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 26.7% (158mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 27.9% (165.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 29.2% (172.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 30.4% (179.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 31.5% (186.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 32.8% (193.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 34% (201.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 35.1% (207.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 36.4% (215.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 37.5% (221.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 38.8% (229.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 40.1% (237mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 41.3% (244.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 42.5% (251.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 43.7% (258.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 44.9% (265.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 46.2% (273.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 47.4% (280.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 48.6% (287.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 49.7% (293.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 50.9% (300.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 52.1% (308.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 53.3% (315.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 54.6% (322.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 55.8% (330.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 57% (337.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 58.2% (344.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 59.4% (351.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 60.6% (358.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 61.9% (366mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 63% (372.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 64.3% (380.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 65.5% (387.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 66.7% (394.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 67.9% (401.9mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 69% (408.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 70.3% (416.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 71.6% (423.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 72.8% (430.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 74.1% (438.2mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 75.3% (445.5mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 76.5% (452.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 77.7% (459.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 79% (467.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 80.2% (474.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 81.4% (481.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 82.6% (488.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 83.9% (496.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 85.1% (503.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 86.3% (510.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 87.6% (518.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 88.8% (525.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 90% (532.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 91.2% (539.8mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 92.5% (547.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 93.7% (554.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 94.9% (561.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 96.1% (568.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 97.4% (576.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 98.6% (583.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 99.7% (590.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 100% (591.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 100% (0mb / 0mb)[0G
+ ❯ tests/integration/outbox-fairness.test.js (4 tests | 3 failed) 410ms
+   ❯ outbox relay fairness across tenants (4)
+     × a tenant with one event is dispatched in the first poll despite another tenant’s 500-event backlog 128ms
+     × tenants are interleaved round-robin, oldest head first 26ms
+     × still dispatches at most one event per aggregate and skips busy aggregates 13ms
+ ❯ tests/integration/outbox-explain.test.js (2 tests | 2 failed) 57ms
+   ❯ explainDispatchRound (G4) (2)
+     × explains tenant heads, the round tenants’ busy aggregates and one tenant’s events 20ms
+     × with nothing pending, explains no per-tenant query 10ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/outbox-explain.test.js > explainDispatchRound (G4) > explains tenant heads, the round 
+tenants’ busy aggregates and one tenant’s events
+MongoServerError: BSON field 'distinct.hint' is an unknown field.
+ ❯ Connection.sendCommand node_modules/mongodb/src/cmap/connection.ts:563:17
+ ❯ Connection.command node_modules/mongodb/src/cmap/connection.ts:636:22
+ ❯ Server.command node_modules/mongodb/src/sdam/server.ts:351:21
+ ❯ executeOperationWithRetries node_modules/mongodb/src/operations/execute_operation.ts:289:24
+ ❯ executeOperation node_modules/mongodb/src/operations/execute_operation.ts:127:12
+ ❯ Db.command node_modules/mongodb/src/db.ts:275:12
+ ❯ explainDispatchRound src/queues/outboxExplain.repository.js:17:23
+     15|   const db = OutboxEvent.db.db;
+     16|   if (!db) throw new Error('No database connection');
+     17|   const busyExplain = await db.command({
+       |                       ^
+     18|     explain: {
+     19|       distinct: OutboxEvent.collection.collectionName,
+ ❯ tests/integration/outbox-explain.test.js:28:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/integration/outbox-explain.test.js > explainDispatchRound (G4) > with nothing pending, explains no 
+per-tenant query
+MongoServerError: BSON field 'distinct.hint' is an unknown field.
+ ❯ Connection.sendCommand node_modules/mongodb/src/cmap/connection.ts:563:17
+ ❯ Connection.command node_modules/mongodb/src/cmap/connection.ts:636:22
+ ❯ Server.command node_modules/mongodb/src/sdam/server.ts:351:21
+ ❯ executeOperationWithRetries node_modules/mongodb/src/operations/execute_operation.ts:289:24
+ ❯ executeOperation node_modules/mongodb/src/operations/execute_operation.ts:127:12
+ ❯ Db.command node_modules/mongodb/src/db.ts:275:12
+ ❯ explainDispatchRound src/queues/outboxExplain.repository.js:17:23
+     15|   const db = OutboxEvent.db.db;
+     16|   if (!db) throw new Error('No database connection');
+     17|   const busyExplain = await db.command({
+       |                       ^
+     18|     explain: {
+     19|       distinct: OutboxEvent.collection.collectionName,
+ ❯ tests/integration/outbox-explain.test.js:40:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/integration/outbox-fairness.test.js > outbox relay fairness across tenants > a tenant with one event is 
+dispatched in the first poll despite another tenant’s 500-event backlog
+MongoServerError: BSON field 'distinct.hint' is an unknown field.
+ ❯ Connection.sendCommand node_modules/mongodb/src/cmap/connection.ts:563:17
+ ❯ Connection.command node_modules/mongodb/src/cmap/connection.ts:636:22
+ ❯ Server.command node_modules/mongodb/src/sdam/server.ts:351:21
+ ❯ executeOperationWithRetries node_modules/mongodb/src/operations/execute_operation.ts:289:24
+ ❯ executeOperation node_modules/mongodb/src/operations/execute_operation.ts:127:12
+ ❯ Collection.distinct node_modules/mongodb/src/collection.ts:970:12
+ ❯ maybeTracedQueryExec node_modules/mongoose/lib/query.js:4878:65
+ ❯ Object.findDispatchableOutbox src/queues/repository.js:143:18
+    141|     const heads = await dispatchableQueries.tenantHeads(limit);
+    142|     if (heads.length === 0) return [];
+    143|     const busy = await dispatchableQueries.busyAggregates(heads.map((h…
+       |                  ^
+    144|     const perTenant = await Promise.all(
+    145|       heads.map((head) =>
+ ❯ dispatchOutboxEvents src/queues/outboxDispatcher.js:57:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/integration/outbox-fairness.test.js > outbox relay fairness across tenants > tenants are interleaved 
+round-robin, oldest head first
+MongoServerError: BSON field 'distinct.hint' is an unknown field.
+ ❯ Connection.sendCommand node_modules/mongodb/src/cmap/connection.ts:563:17
+ ❯ Connection.command node_modules/mongodb/src/cmap/connection.ts:636:22
+ ❯ Server.command node_modules/mongodb/src/sdam/server.ts:351:21
+ ❯ executeOperationWithRetries node_modules/mongodb/src/operations/execute_operation.ts:289:24
+ ❯ executeOperation node_modules/mongodb/src/operations/execute_operation.ts:127:12
+ ❯ Collection.distinct node_modules/mongodb/src/collection.ts:970:12
+ ❯ maybeTracedQueryExec node_modules/mongoose/lib/query.js:4878:65
+ ❯ Object.findDispatchableOutbox src/queues/repository.js:143:18
+    141|     const heads = await dispatchableQueries.tenantHeads(limit);
+    142|     if (heads.length === 0) return [];
+    143|     const busy = await dispatchableQueries.busyAggregates(heads.map((h…
+       |                  ^
+    144|     const perTenant = await Promise.all(
+    145|       heads.map((head) =>
+ ❯ tests/integration/outbox-fairness.test.js:80:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/integration/outbox-fairness.test.js > outbox relay fairness across tenants > still dispatches at most one 
+event per aggregate and skips busy aggregates
+MongoServerError: BSON field 'distinct.hint' is an unknown field.
+ ❯ Connection.sendCommand node_modules/mongodb/src/cmap/connection.ts:563:17
+ ❯ Connection.command node_modules/mongodb/src/cmap/connection.ts:636:22
+ ❯ Server.command node_modules/mongodb/src/sdam/server.ts:351:21
+ ❯ executeOperationWithRetries node_modules/mongodb/src/operations/execute_operation.ts:289:24
+ ❯ executeOperation node_modules/mongodb/src/operations/execute_operation.ts:127:12
+ ❯ Collection.distinct node_modules/mongodb/src/collection.ts:970:12
+ ❯ maybeTracedQueryExec node_modules/mongoose/lib/query.js:4878:65
+ ❯ Object.findDispatchableOutbox src/queues/repository.js:143:18
+    141|     const heads = await dispatchableQueries.tenantHeads(limit);
+    142|     if (heads.length === 0) return [];
+    143|     const busy = await dispatchableQueries.busyAggregates(heads.map((h…
+       |                  ^
+    144|     const perTenant = await Promise.all(
+    145|       heads.map((head) =>
+ ❯ tests/integration/outbox-fairness.test.js:126:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 1 passed (6)
+   Start at  14:45:13
+   Duration  170.50s (setup 52%, tests 40%, transform 4%, import 4%, worker 1%)
+
