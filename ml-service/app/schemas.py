@@ -98,6 +98,11 @@ class ForecastResponse(CamelModel):
     # another dataset's average.
     status: str = Field(json_schema_extra={"enum": list(FORECAST_STATUSES)})
     history_weeks: int = Field(ge=0)
+    # G1: which method produced the forecast (the model, or a baseline the per-stratum policy
+    # selected), and the SKU's demand stratum under the policy: "unclassified" without a policy
+    # or a forecast. method is "none" when no forecast was made.
+    method: str
+    stratum: str
 
     @field_validator("status")
     @classmethod

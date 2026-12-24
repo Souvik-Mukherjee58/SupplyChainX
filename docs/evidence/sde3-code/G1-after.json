@@ -1,0 +1,326 @@
+{
+  "model_version": "v20261224073049",
+  "policy": {
+    "slow": "model",
+    "medium": "model",
+    "fast": "model",
+    "intermittent": "moving_average_8w"
+  },
+  "meta": {
+    "dataset": "UCI Online Retail II (CC BY 4.0)",
+    "adi_intermittent": 1.32,
+    "level_cuts": [24.1063, 62.2136],
+    "stratified_before": "2011-04-25",
+    "last_complete_week": "2011-11-28"
+  },
+  "windows": {
+    "tuning": {
+      "slow": {
+        "served": {
+          "wape": 0.9649,
+          "mase": 0.5196,
+          "bias": -0.1646,
+          "cases": 158
+        },
+        "model": {
+          "wape": 0.9649,
+          "mase": 0.5196,
+          "bias": -0.1646,
+          "cases": 158
+        },
+        "seasonal_naive_4w": {
+          "wape": 1.2415,
+          "mase": 0.6809,
+          "bias": -0.0234,
+          "cases": 158
+        },
+        "moving_average_8w": {
+          "wape": 0.9923,
+          "mase": 0.5403,
+          "bias": -0.0382,
+          "cases": 158
+        },
+        "croston": {
+          "wape": 1.1532,
+          "mase": 0.6307,
+          "bias": 0.2439,
+          "cases": 158
+        },
+        "sba": {
+          "wape": 1.1194,
+          "mase": 0.6112,
+          "bias": 0.1817,
+          "cases": 158
+        }
+      },
+      "medium": {
+        "served": {
+          "wape": 0.7967,
+          "mase": 0.599,
+          "bias": -0.1479,
+          "cases": 153
+        },
+        "model": {
+          "wape": 0.7967,
+          "mase": 0.599,
+          "bias": -0.1479,
+          "cases": 153
+        },
+        "seasonal_naive_4w": {
+          "wape": 1.0895,
+          "mase": 0.8274,
+          "bias": 0.0468,
+          "cases": 153
+        },
+        "moving_average_8w": {
+          "wape": 0.9502,
+          "mase": 0.7088,
+          "bias": 0.0921,
+          "cases": 153
+        },
+        "croston": {
+          "wape": 0.9794,
+          "mase": 0.7345,
+          "bias": 0.1774,
+          "cases": 153
+        },
+        "sba": {
+          "wape": 0.9494,
+          "mase": 0.7129,
+          "bias": 0.1185,
+          "cases": 153
+        }
+      },
+      "fast": {
+        "served": {
+          "wape": 0.572,
+          "mase": 0.5702,
+          "bias": -0.0881,
+          "cases": 156
+        },
+        "model": {
+          "wape": 0.572,
+          "mase": 0.5702,
+          "bias": -0.0881,
+          "cases": 156
+        },
+        "seasonal_naive_4w": {
+          "wape": 0.7737,
+          "mase": 0.7617,
+          "bias": 0.0538,
+          "cases": 156
+        },
+        "moving_average_8w": {
+          "wape": 0.6178,
+          "mase": 0.611,
+          "bias": 0.0912,
+          "cases": 156
+        },
+        "croston": {
+          "wape": 0.625,
+          "mase": 0.6253,
+          "bias": 0.1648,
+          "cases": 156
+        },
+        "sba": {
+          "wape": 0.6039,
+          "mase": 0.6044,
+          "bias": 0.1065,
+          "cases": 156
+        }
+      },
+      "intermittent": {
+        "served": {
+          "wape": 1.2059,
+          "mase": 0.4329,
+          "bias": -0.2175,
+          "cases": 173
+        },
+        "model": {
+          "wape": 1.1786,
+          "mase": 0.3757,
+          "bias": -0.4774,
+          "cases": 173
+        },
+        "seasonal_naive_4w": {
+          "wape": 1.359,
+          "mase": 0.4888,
+          "bias": -0.1972,
+          "cases": 173
+        },
+        "moving_average_8w": {
+          "wape": 1.2058,
+          "mase": 0.4327,
+          "bias": -0.2176,
+          "cases": 173
+        },
+        "croston": {
+          "wape": 3.2345,
+          "mase": 4.6739,
+          "bias": 2.0592,
+          "cases": 173
+        },
+        "sba": {
+          "wape": 3.1133,
+          "mase": 4.4539,
+          "bias": 1.9062,
+          "cases": 173
+        }
+      }
+    },
+    "held_out": {
+      "slow": {
+        "served": {
+          "wape": 0.8283,
+          "mase": 0.8297,
+          "bias": -0.494,
+          "cases": 143
+        },
+        "model": {
+          "wape": 0.8283,
+          "mase": 0.8297,
+          "bias": -0.494,
+          "cases": 143
+        },
+        "seasonal_naive_4w": {
+          "wape": 1.1123,
+          "mase": 1.0568,
+          "bias": -0.2751,
+          "cases": 143
+        },
+        "moving_average_8w": {
+          "wape": 0.9201,
+          "mase": 0.866,
+          "bias": -0.2918,
+          "cases": 143
+        },
+        "croston": {
+          "wape": 0.9043,
+          "mase": 0.8912,
+          "bias": -0.3214,
+          "cases": 143
+        },
+        "sba": {
+          "wape": 0.8962,
+          "mase": 0.885,
+          "bias": -0.3553,
+          "cases": 143
+        }
+      },
+      "medium": {
+        "served": {
+          "wape": 0.7018,
+          "mase": 0.6094,
+          "bias": -0.2381,
+          "cases": 147
+        },
+        "model": {
+          "wape": 0.7018,
+          "mase": 0.6094,
+          "bias": -0.2381,
+          "cases": 147
+        },
+        "seasonal_naive_4w": {
+          "wape": 0.9425,
+          "mase": 0.8217,
+          "bias": -0.0899,
+          "cases": 147
+        },
+        "moving_average_8w": {
+          "wape": 0.7246,
+          "mase": 0.6265,
+          "bias": -0.1398,
+          "cases": 147
+        },
+        "croston": {
+          "wape": 0.8048,
+          "mase": 0.6963,
+          "bias": -0.0581,
+          "cases": 147
+        },
+        "sba": {
+          "wape": 0.7913,
+          "mase": 0.6851,
+          "bias": -0.1052,
+          "cases": 147
+        }
+      },
+      "fast": {
+        "served": {
+          "wape": 0.5387,
+          "mase": 0.7617,
+          "bias": -0.2124,
+          "cases": 143
+        },
+        "model": {
+          "wape": 0.5387,
+          "mase": 0.7617,
+          "bias": -0.2124,
+          "cases": 143
+        },
+        "seasonal_naive_4w": {
+          "wape": 0.6762,
+          "mase": 0.9713,
+          "bias": -0.0914,
+          "cases": 143
+        },
+        "moving_average_8w": {
+          "wape": 0.5692,
+          "mase": 0.803,
+          "bias": -0.1376,
+          "cases": 143
+        },
+        "croston": {
+          "wape": 0.5714,
+          "mase": 0.8149,
+          "bias": -0.1486,
+          "cases": 143
+        },
+        "sba": {
+          "wape": 0.5681,
+          "mase": 0.8109,
+          "bias": -0.1912,
+          "cases": 143
+        }
+      },
+      "intermittent": {
+        "served": {
+          "wape": 0.7385,
+          "mase": 0.4661,
+          "bias": -0.3708,
+          "cases": 207
+        },
+        "model": {
+          "wape": 0.8046,
+          "mase": 0.5126,
+          "bias": -0.3912,
+          "cases": 207
+        },
+        "seasonal_naive_4w": {
+          "wape": 0.8564,
+          "mase": 0.5246,
+          "bias": -0.2723,
+          "cases": 207
+        },
+        "moving_average_8w": {
+          "wape": 0.7385,
+          "mase": 0.4661,
+          "bias": -0.3708,
+          "cases": 207
+        },
+        "croston": {
+          "wape": 1.2362,
+          "mase": 4.8314,
+          "bias": 0.0147,
+          "cases": 207
+        },
+        "sba": {
+          "wape": 1.2196,
+          "mase": 4.6156,
+          "bias": -0.036,
+          "cases": 207
+        }
+      }
+    }
+  }
+}

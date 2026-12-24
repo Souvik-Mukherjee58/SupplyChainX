@@ -51,6 +51,14 @@ class RegistryIntegrityError(MlServiceError):
         )
 
     @classmethod
+    def unknown_policy_method(cls, method: str) -> "RegistryIntegrityError":
+        """Construct an error for a forecast policy naming a method this service does not have."""
+        return cls(
+            f"Forecast policy names unknown method {method}",
+            details={"model": "demand_forecast", "method": method},
+        )
+
+    @classmethod
     def missing_version(cls, model_name: str, version: str) -> "RegistryIntegrityError":
         """Construct an error when a referenced model version directory does not exist."""
         return cls(
@@ -100,8 +108,7 @@ class RegistryIntegrityError(MlServiceError):
     ) -> "RegistryIntegrityError":
         """Construct an error when artifact bytes fail SHA-256 verification."""
         return cls(
-            f"SHA-256 mismatch for {model_name}:{version} "
-            f"(expected {expected}, got {actual})",
+            f"SHA-256 mismatch for {model_name}:{version} (expected {expected}, got {actual})",
             details={"model": model_name, "version": version},
         )
 

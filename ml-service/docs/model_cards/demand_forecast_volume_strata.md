@@ -51,3 +51,37 @@ Served model after the fix:
 - **Fast movers changed too.** WAPE improved (0.640 to 0.532), but bias moved from −5% to −27%, because their history is now also scaled to the panel's average.
 - **One dataset, one period.** All numbers come from one UK online retailer over 2009–2011. A tenant with different seasonality or volumes may see different results. Rerun the harness on their history before relying on it.
 - **Prediction intervals** are still the training residual quantiles scaled to the SKU's level; their coverage across strata was not measured here.
+
+## Per-stratum policy and held-out results (G1, registry version `v20261224073049`)
+
+The served forecast now follows a per-stratum policy recorded in the registry ([ADR-040](../../../docs/adr/040-per-stratum-forecast-policy.md)). A SKU is classified at forecast time: intermittent if its average interval between demand weeks is above 1.32, otherwise slow, medium or fast by mean weekly demand against 24.1 and 62.2 units. The policy then names the method. It uses the **model** for slow, medium and fast SKUs, and the **8-week moving average** for intermittent ones. Every response says which method produced it (`method`) and the stratum.
+
+How it was measured:
+
+- **Data:** complete weeks only. The week of 2011-12-05 is dropped because the data ends on 2011-12-09.
+- **Sample:** stratified on weeks before 2011-04-25, with 40 SKUs per stratum.
+- **Windows:** a tuning window (4 origins from 2011-04-25) and a held-out window (4 origins from 2011-08-15), each with 4-week horizons.
+- **Grouping:** cases are grouped by the stratum production assigns at each origin.
+- **Selection:** the policy is the lowest held-out WAPE among the model, seasonal naive, the 8-week moving average, Croston and SBA. Using the held-out window for this selection is the brief's rule; it makes the reported held-out numbers slightly optimistic.
+
+Held-out results:
+
+| Stratum | Served method | WAPE | Bias | Best baseline (WAPE / bias) |
+| --- | --- | --- | --- | --- |
+| slow | model | 0.828 | −49.4% | SBA 0.896 / −35.5% |
+| medium | model | 0.702 | −23.8% | 8-week MA 0.725 / −14.0% |
+| fast | model | 0.539 | −21.2% | SBA 0.568 / −19.1% |
+| intermittent | 8-week MA | 0.739 | −37.1% | 8-week MA 0.739 / −37.1% |
+
+**The served forecast under-forecasts the held-out window by 21% to 49%.** The held-out weeks run into the pre-Christmas peak, and every method tried under-forecasts them. The model's own bias, measured on the tuning window, is about −8% to −17% for regular SKUs and −48% for intermittent ones; its log target predicts a geometric mean.
+
+None of these removed the bias without making WAPE worse than the best baseline:
+
+- a calibration fitted on the tuning window;
+- a week-of-year seasonal adjustment;
+- Croston and SBA;
+- a global model trained on all strata.
+
+So none was adopted. The numbers are in `docs/evidence/sde3-code/g1-candidates.md`.
+
+Reorders still rely on safety stock and the reorder point to absorb this. An owner should review it before relying on the forecast for low-stock decisions in a seasonal ramp.

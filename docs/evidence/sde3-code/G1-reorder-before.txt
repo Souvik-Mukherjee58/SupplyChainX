@@ -1,0 +1,40 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/reorder-cold-start.test.js (4 tests | 1 failed) 1332ms
+   Γ¥» reorder uses the forecast the per-stratum policy selected (G1) (2)
+     ├ù a baseline chosen by the policy drives the quantity, and the draft says which method 168ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/reorder-cold-start.test.js > reorder uses the forecast the per-stratum policy selected (G1) > 
+a baseline chosen by the policy drives the quantity, and the draft says which method
+AssertionError: expected 'Auto-reorder (ml_forecast: random_forΓÇª' to contain 'ml_forecast: moving_average_8w@v1'
+
+Expected: "ml_forecast: moving_average_8w@v1"
+Received: "Auto-reorder (ml_forecast: random_forest@v1, horizon 14d). Suggested qty = max(1, ceil(forecastDemand(40)) 
++ safetyStock(5) - currentStock(7) - onOrder(0)) = 38. No supplier is linked to this product (no preferred supplier, 
+no past purchase order); assign a supplier before approval."
+
+ Γ¥» tests/integration/reorder-cold-start.test.js:132:24
+    130|     await processWorkerJob({ job, registry });
+    131|     const req = await Requisition.findOne({ orgId, source: 'auto_reordΓÇª
+    132|     expect(req?.notes).toContain('ml_forecast: moving_average_8w@v1');
+       |                        ^
+    133|     // 40 forecast + 5 safety stock - 7 in stock.
+    134|     expect(req?.items[0]?.quantity).toBe(38);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:02:18
+   Duration  5.46s (import 37%, tests 33%, setup 15%, transform 14%)
+

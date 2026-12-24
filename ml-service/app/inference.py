@@ -1,7 +1,7 @@
 """Model registry bundle loader and pure typed ML inference services."""
 
 import math
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +17,7 @@ from app.explain import (
     predict_single,
 )
 from app.features import build_single_step_weekly_features
+from app.forecast_policy import BASELINES, MODEL_METHOD, UNCLASSIFIED, method_for
 from app.model_runtime import LoadedModel, extract_numeric_metrics
 from app.registry import ModelRegistry
 from app.schemas import (
@@ -118,81 +119,70 @@ def _rescale_contributions(
     return out
 
 
-def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastResponse:
-    """Compute multi-step weekly demand forecast, 80% bounds, and feature contributions."""
-    artifact = loaded.artifact
-    meta = loaded.metadata
-
+def _model_path(
+    artifact: dict[str, Any],
+    weekly_history: list[float],
+    last_week_start: date,
+    horizon_weeks: int,
+    sku_level: float,
+) -> tuple[list[float], list[FeatureContribution]]:
+    """The model's weekly forecasts and its first-step feature contributions."""
     estimator = artifact["estimator"]
     feature_columns: list[str] = list(artifact["feature_columns"])
     feature_means: dict[str, float] = dict(artifact["feature_means"])
     use_log_target = bool(artifact.get("use_log_target", False))
-    q10 = float(artifact.get("residual_q10", -2.0))
-    q90 = float(artifact.get("residual_q90", 2.0))
-    # The residual quantiles were measured on the training panel, whose average SKU sells
-    # `default_sku_mean` a week; they are rescaled to this SKU's own weekly level below.
-    reference_level = float(artifact.get("default_sku_mean", 0.0))
-
-    history_weeks = len(observed_weekly_series(req.history)[1]) if req.history else 0
-    if history_weeks < MIN_HISTORY_WEEKS:
-        return ForecastResponse(
-            sku=req.sku,
-            horizon_days=req.horizon_days,
-            granularity="weekly",
-            model_name="demand_forecast",
-            model_version=str(meta["version"]),
-            algorithm=str(meta["algorithm"]),
-            is_baseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
-            metrics=extract_numeric_metrics(meta),
-            total_predicted_qty=0.0,
-            forecast=[],
-            feature_contributions=[],
-            status="insufficient_history",
-            history_weeks=history_weeks,
-        )
-
-    last_week_start, observed = observed_weekly_series(req.history)
-    _, weekly_history = aggregate_daily_history_to_weekly(req.history)
-    sku_level = float(np.mean(observed))
-    interval_scale = interval_scale_for(sku_level, reference_level)
     # The model runs on the history scaled to the training panel's level (F9).
-    level_scale = level_scale_for(sku_level, reference_level)
+    level_scale = level_scale_for(sku_level, float(artifact.get("default_sku_mean", 0.0)))
     working_history = [q * level_scale for q in weekly_history]
-    horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
-
-    forecast_points: list[ForecastPoint] = []
-    first_step_contribs: list[FeatureContribution] = []
-
+    preds: list[float] = []
+    contribs: list[FeatureContribution] = []
     for step in range(1, horizon_weeks + 1):
         target_week = last_week_start + timedelta(weeks=step)
         feat_dict = build_single_step_weekly_features(target_week, working_history)
         x_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=np.float64)
         scaled_pred = predict_single(estimator, x_step, use_log_target)
-        pred = scaled_pred / level_scale
-
         if step == 1:
-            first_step_contribs = _rescale_contributions(
+            contribs = _rescale_contributions(
                 compute_feature_contributions(
                     estimator, x_step, feature_columns, feature_means, scaled_pred, use_log_target
                 ),
                 level_scale,
             )
+        preds.append(scaled_pred / level_scale)
+        working_history.append(scaled_pred)
+    return preds, contribs
 
+
+def _forecast_points(
+    preds: list[float], last_week_start: date, interval_scale: float, q10: float, q90: float
+) -> list[ForecastPoint]:
+    """Weekly points with the 80% band: training residual quantiles at the SKU's level."""
+    points: list[ForecastPoint] = []
+    for step, pred in enumerate(preds, start=1):
         widen = interval_scale * math.sqrt(step)
-        lower = max(0.0, pred + q10 * widen)
-        upper = max(pred, pred + q90 * widen)
-
-        forecast_points.append(
+        points.append(
             ForecastPoint(
-                date=target_week,
+                date=last_week_start + timedelta(weeks=step),
                 predicted_qty=round(pred, 2),
-                lower_bound=round(lower, 2),
-                upper_bound=round(upper, 2),
+                lower_bound=round(max(0.0, pred + q10 * widen), 2),
+                upper_bound=round(max(pred, pred + q90 * widen), 2),
             )
         )
-        working_history.append(scaled_pred)
+    return points
 
-    total_pred = round(sum(point.predicted_qty for point in forecast_points), 2)
+
+def _response(
+    meta: dict[str, Any],
+    req: ForecastRequest,
+    points: list[ForecastPoint],
+    contribs: list[FeatureContribution],
+    *,
+    status: str,
+    history_weeks: int,
+    method: str,
+    stratum: str,
+) -> ForecastResponse:
+    """The forecast response; `method` says what produced it (G1)."""
     return ForecastResponse(
         sku=req.sku,
         horizon_days=req.horizon_days,
@@ -202,9 +192,65 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
         algorithm=str(meta["algorithm"]),
         is_baseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
         metrics=extract_numeric_metrics(meta),
-        total_predicted_qty=total_pred,
-        forecast=forecast_points,
-        feature_contributions=first_step_contribs,
+        total_predicted_qty=round(sum(point.predicted_qty for point in points), 2),
+        forecast=points,
+        feature_contributions=contribs,
+        status=status,
+        history_weeks=history_weeks,
+        method=method,
+        stratum=stratum,
+    )
+
+
+def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastResponse:
+    """Weekly demand forecast with 80% bounds, by the method the forecast policy selects (G1)."""
+    artifact = loaded.artifact
+    meta = loaded.metadata
+
+    history_weeks = len(observed_weekly_series(req.history)[1]) if req.history else 0
+    if history_weeks < MIN_HISTORY_WEEKS:
+        return _response(
+            meta,
+            req,
+            [],
+            [],
+            status="insufficient_history",
+            history_weeks=history_weeks,
+            method="none",
+            stratum=UNCLASSIFIED,
+        )
+
+    last_week_start, observed = observed_weekly_series(req.history)
+    _, weekly_history = aggregate_daily_history_to_weekly(req.history)
+    sku_level = float(np.mean(observed))
+    horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
+    method, stratum = method_for(observed, artifact.get("forecast_policy"))
+
+    contribs: list[FeatureContribution] = []
+    if method == MODEL_METHOD:
+        preds, contribs = _model_path(
+            artifact, weekly_history, last_week_start, horizon_weeks, sku_level
+        )
+    else:
+        preds = BASELINES[method](observed, horizon_weeks)
+
+    # The residual quantiles were measured on the training panel, whose average SKU sells
+    # `default_sku_mean` a week; they are rescaled to this SKU's own weekly level.
+    interval_scale = interval_scale_for(sku_level, float(artifact.get("default_sku_mean", 0.0)))
+    points = _forecast_points(
+        preds,
+        last_week_start,
+        interval_scale,
+        float(artifact.get("residual_q10", -2.0)),
+        float(artifact.get("residual_q90", 2.0)),
+    )
+    return _response(
+        meta,
+        req,
+        points,
+        contribs,
         status="ok" if history_weeks >= FULL_HISTORY_WEEKS else "low_history",
         history_weeks=history_weeks,
+        method=method,
+        stratum=stratum,
     )

@@ -7,3 +7,21 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** the Redis suite, chaos drill, Compose smoke, e2e and k6 are verified by CI on the branch, not locally.
 - **Why:** Docker Desktop was not running, and starting it on this machine has filled the C: drive before.
 - **Alternatives:** start Docker Desktop (risk to the owner's machine state while unattended).
+
+## D1. G1: how the per-stratum forecast policy is chosen
+
+- **What:** for each stratum the policy is the method with the lowest held-out WAPE among the production model and the baselines (seasonal naive, 8-week moving average, Croston, SBA), as the brief specifies ("use the model only where it beats the best baseline on held-out WAPE"). It is stored in a new registry version of `demand_forecast`, with the tuning and held-out metrics it was chosen from. Strata are decided at inference from thresholds learned on data before the tuning window.
+- **Why:** the brief defines the policy that way. It conflicts with "tune only on the tuning window"; the selection among five fixed methods is the only use of the held-out window, and the report says so. A tuning-window selection would keep the model in all four strata. It would then lose to the moving average on held-out WAPE for intermittent SKUs: 0.805 vs 0.739. Cases are grouped by the stratum production assigns at each origin, the way the policy is applied; an earlier draft grouped them by the sampled stratum, and the two disagreed.
+- **Alternatives:** select on the tuning window (no selection bias, but fails the WAPE acceptance for intermittent SKUs); a third validation window (too little history: 105 complete weeks, 26 needed before the first origin).
+
+## D2. G1: no bias calibration that costs WAPE
+
+- **What:** the cause of the model's own bias was measured: about −8% to −17% on regular SKUs and −45% on intermittent ones in the tuning window, before any seasonality. The log target (`log1p`, inverted with `expm1`) predicts a geometric mean, and level scaling shrinks predictions toward the training panel's mean. A multiplicative calibration fitted on the tuning window removes that bias, but it raises tuning WAPE in every stratum (slow 0.969 to 1.042, medium 0.804 to 0.862, fast 0.568 to 0.587, intermittent 1.187 to 1.425). So it is reported and not adopted, per the brief ("do not reach the bias target by inflating forecasts at the cost of WAPE").
+- **Why:** WAPE is minimised by a median-like forecast, zero bias by the mean. For skewed weekly demand they differ, so on this data no candidate tried reaches |bias| ≤ 10% with WAPE no worse than the best baseline. The candidates were calibration, a week-of-year seasonal adjustment, Croston/SBA, and a global, level-normalised, direct multi-horizon XGBoost model (squared error and Tweedie) trained on all strata. Results: [g1-candidates.md](../evidence/sde3-code/g1-candidates.md).
+- **Alternatives:** adopt calibration (meets bias in medium and intermittent, but WAPE worse); ship the global model (WAPE worse than the moving average for medium and fast).
+
+## D3. G1: one existing test changed
+
+- **What:** `backend/tests/contracts/ml-contract-parity.test.js`, "accepts a payload shaped like a real ML forecast response". Its sample payload gained the two new required response fields, `method` and `stratum`. The assertion (the backend schema parses the sample unchanged) is kept.
+- **Why:** the forecast response contract gained two fields on purpose (G1), and a real response always carries them.
+- **Also:** `stratum` is a plain string (`unclassified` when there is no policy), not a nullable one. The parity tool cannot compare nullable unions, and a sentinel keeps the contract simple.
