@@ -106,23 +106,41 @@ async function fetchPoFulfilmentStats({ orgObjId, supplierId, warehouseId, produ
 
 /** @param {AnalyticsScopeParams} params */
 async function fetchDeliveredShipmentStats({ orgObjId, supplierId, warehouseId, dateRange }) {
-  const rows = await Shipment.find({
-    orgId: orgObjId,
-    status: 'DELIVERED',
-    ...(supplierId ? { supplierId: toObjectId(supplierId) } : {}),
-    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
-    ...(dateRange ? { createdAt: dateRange } : {}),
-  })
-    .select('delayed deliveredAt expectedDeliveryDate')
-    .lean();
-  const onTimeShipments = rows.filter(
-    (s) =>
-      !s.delayed &&
-      s.deliveredAt &&
-      s.expectedDeliveryDate &&
-      new Date(s.deliveredAt).getTime() <= new Date(s.expectedDeliveryDate).getTime()
-  ).length;
-  return { deliveredShipments: rows.length, onTimeShipments };
+  // Counted in the database, not by loading every delivered shipment (audit A9).
+  const [row] = await Shipment.aggregate([
+    {
+      $match: {
+        orgId: orgObjId,
+        status: 'DELIVERED',
+        ...(supplierId ? { supplierId: toObjectId(supplierId) } : {}),
+        ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+        ...(dateRange ? { createdAt: dateRange } : {}),
+      },
+    },
+    {
+      $group: {
+        _id: null,
+        delivered: { $sum: 1 },
+        onTime: {
+          $sum: {
+            $cond: [
+              {
+                $and: [
+                  { $ne: ['$delayed', true] },
+                  { $eq: [{ $type: '$deliveredAt' }, 'date'] },
+                  { $eq: [{ $type: '$expectedDeliveryDate' }, 'date'] },
+                  { $lte: ['$deliveredAt', '$expectedDeliveryDate'] },
+                ],
+              },
+              1,
+              0,
+            ],
+          },
+        },
+      },
+    },
+  ]);
+  return { deliveredShipments: row?.delivered ?? 0, onTimeShipments: row?.onTime ?? 0 };
 }
 
 export const analyticsRepository = {
