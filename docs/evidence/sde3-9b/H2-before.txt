@@ -1,0 +1,19 @@
+﻿ ❯ tests/integration/idempotency-lease.test.js (6 tests | 4 failed) 2461ms
+     × a retry before the lease ends gets 409 with Retry-After, and nothing runs 422ms
+     × a retry after the lease ends takes the key over, runs once, and later retries replay 209ms
+     × of two concurrent takeovers of an expired key, exactly one runs 196ms
+     × the same key from two users of one org runs for each, and neither replays the other 247ms
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/idempotency-store.test.js [ tests/integration/idempotency-store.test.js ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/idempotency-lease.test.js > Idempotency-Key lease (H2) > a retry before the lease ends gets 
+AssertionError: expected NaN to be greater than 0
+ FAIL  tests/integration/idempotency-lease.test.js > Idempotency-Key lease (H2) > a retry after the lease ends takes 
+AssertionError: expected 409 to be 201 // Object.is equality
+ FAIL  tests/integration/idempotency-lease.test.js > Idempotency-Key lease (H2) > of two concurrent takeovers of an 
+AssertionError: expected [ 409, 409 ] to deeply equal [ 201, 409 ]
+ FAIL  tests/integration/idempotency-lease.test.js > Idempotency-Key scope (H2) > the same key from two users of one 
+AssertionError: expected 'true' to be undefined
+ Test Files  2 failed (2)
+      Tests  4 failed | 2 passed (6)
+   Duration  9.32s (tests 37%, import 32%, setup 18%, transform 12%)
