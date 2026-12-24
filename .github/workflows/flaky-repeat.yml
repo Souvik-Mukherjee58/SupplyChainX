@@ -1,0 +1,67 @@
+# TEMPORARY (overnight 3, H6): repeat the chaos drill and the e2e suite 10 times each to prove
+# they are stable. Removed before the final commit.
+name: Flaky repeat (temporary)
+
+on:
+  push:
+    branches: [build/sde3-code-9b]
+  workflow_dispatch:
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Compose stack
+        run: docker compose up -d --build --wait
+      - name: Chaos drill (Redis down, ML down, Mongo step-down)
+        run: |
+          set -o pipefail
+          bash scripts/chaos/chaos.sh 2>&1 | tee chaos.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chaos-drill-${{ matrix.repeat }}
+          path: chaos.txt
+      - name: Compose logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Tear down
+        if: always()
+        run: docker compose down -v --remove-orphans
+
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: ml-service/requirements.txt
+      - run: pip install -r ml-service/requirements.txt
+      - run: npm --prefix backend ci
+      - run: npm --prefix frontend ci
+      - run: npx --prefix frontend playwright install --with-deps chromium
+      - run: npm --prefix frontend run test:e2e
+        env:
+          ML_PYTHON: python3
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.repeat }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
