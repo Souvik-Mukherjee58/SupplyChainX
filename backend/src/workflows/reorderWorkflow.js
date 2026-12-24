@@ -1,6 +1,7 @@
 // Purpose: Low-stock workflow: decide whether to reorder and create one draft requisition per event.
 // @ts-check
 import { computeLineTotalPaise } from '../utils/money.js';
+import { balanceRepository } from '../modules/inventory/balance.repository.js';
 import { onOrderRepository } from '../modules/procurement/onOrder.repository.js';
 import { productRepository } from '../modules/products/repository.js';
 import { computeOrderUpToQty } from '../domain/reorderPolicy.js';
@@ -106,13 +107,13 @@ async function planReorder({
     config,
     session,
   });
-  const onOrderQty = await onOrderRepository.sumQuantityOnOrder(
-    { orgId, warehouseId, productId: product._id },
-    session
-  );
+  const keys = { orgId, warehouseId, productId: product._id };
+  const onOrderQty = await onOrderRepository.sumQuantityOnOrder(keys, session);
+  // F4: on hand is re-read in the transaction, like on order; the event's balance is a fallback.
+  const onHand = (await balanceRepository.findQuantity(keys, session)) ?? balanceAfter;
   const { inputs, leadTimeDemand } = forecast;
   const calc = computeOrderUpToQty({
-    currentStock: balanceAfter,
+    currentStock: onHand,
     reorderLevel: leadTimeDemand.quantile,
     onOrderQty,
   });
@@ -127,7 +128,7 @@ async function planReorder({
     leadTimeDefaulted: inputs.leadTimeDefaulted,
     reviewPeriodDays: inputs.reviewPeriodDays,
     protectionDays: inputs.protectionDays,
-    onHand: balanceAfter,
+    onHand,
     onOrder: onOrderQty,
     suggestedQty: calc.suggestedQty,
     forecastSource: forecast.forecastSource,

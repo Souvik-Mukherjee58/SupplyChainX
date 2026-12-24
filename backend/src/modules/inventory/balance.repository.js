@@ -7,6 +7,20 @@ import { InventoryBalance } from './model.js';
 
 export const balanceRepository = {
   /**
+   * The quantity on hand now, or null when the row does not exist (audit-1 F4: a low-stock
+   * event's balance can be days old by the time a retry or DLQ replay handles it).
+   * @param {{ orgId: IdLike, productId: IdLike, warehouseId: IdLike }} keys
+   * @param {MongoSession | null} [session]
+   * @returns {Promise<number | null>}
+   */
+  async findQuantity({ orgId, productId, warehouseId }, session) {
+    const query = InventoryBalance.findOne({ orgId, productId, warehouseId }, { quantity: 1 });
+    if (session) query.session(session);
+    const doc = await query.lean();
+    return doc ? doc.quantity : null;
+  },
+
+  /**
    * @param {{ orgId: IdLike, productId: IdLike, warehouseId: IdLike }} keys
    * @param {MongoSession | null} [session]
    */
