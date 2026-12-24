@@ -139,11 +139,13 @@ export async function rotateRefreshTokenInTx({ tokenDoc, user, config, refreshTt
   const nextHash = hashToken(nextRawToken);
   const expiresAt = new Date(Date.now() + refreshTtlMs);
 
-  await withTransaction(async (session) => {
-    await authRepository.markRefreshTokenRotated(
+  const rotated = await withTransaction(async (session) => {
+    const parent = await authRepository.markRefreshTokenRotated(
       { id: tokenDoc._id, replacedByTokenHash: nextHash, revokedAt: new Date() },
       session
     );
+    // Another request rotated this token first: issue no child (the transaction writes nothing).
+    if (!parent) return false;
     await authRepository.createRefreshToken(
       {
         orgId: user.orgId,
@@ -154,7 +156,17 @@ export async function rotateRefreshTokenInTx({ tokenDoc, user, config, refreshTt
       },
       session
     );
+    return true;
   });
+  if (!rotated) {
+    // Same policy as presenting an already-revoked token: revoke the whole family.
+    await authRepository.revokeTokenFamily(tokenDoc.familyId);
+    throw new AppError(
+      401,
+      'TOKEN_REUSE_DETECTED',
+      'Refresh token reuse detected; session family revoked'
+    );
+  }
 
   return {
     accessToken: signAccessToken(user, config),

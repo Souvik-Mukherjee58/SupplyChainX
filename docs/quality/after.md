@@ -58,13 +58,6 @@ CI runs cited: baseline [49314881784](https://github.com/Souvik-Mukherjee58/Supp
 4. **One failed write in the final k6 run.** One requisition create out of 383 failed (within the 1% budget). k6 did not record why; the workload now logs the status and body of any failed write, so the next occurrence can be diagnosed.
 5. **"Reserved ≤ on hand".** The domain has no separate reservation quantity, so this invariant reduces to "stock never goes negative". That is what the property and contention tests prove (`backend/tests/unit/property-invariants.test.js`, `backend/tests/concurrency/contention.test.js`).
 
-## Self-rating
+## Assessment
 
-| Level  | Rating | Basis                                                                                                                                                                        |
-| ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SDE-1  | 10     | Every static gate passes with 0 suppressions and 0 skips; tests on every layer                                                                                               |
-| SDE-2  | 9.5    | Mutation 98.98 / 95.97 / 94.72 on stated scopes, tenancy proven per route and per query, each bug fixed test-first. Short of 10 until the fresh-session audit runs           |
-| SDE-3  | 9      | Ordering, idempotency under contention, chaos and restore drills, and SLO alerts with unit tests all run in CI. Held back by the unaudited claims and the flaky latency gate |
-| Senior | 8      | Decisions recorded in ADRs with code and test citations, a threat model, runbooks and owner tasks. Not yet run in a real deployment                                          |
-
-What still stops 98: the independent audit and a stable latency gate (dedicated runner).
+No self-assigned level ratings: a rating given by the author of the work is not evidence. What the work does and does not yet show is listed above, with links to the runs. The open items that matter most are the independent audit, a stable latency gate (dedicated runner), and running in a real deployment.

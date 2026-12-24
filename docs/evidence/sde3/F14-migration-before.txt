@@ -1,0 +1,32 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/backfill-notification-reads.test.js (0 test)
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/backfill-notification-reads.test.js [ tests/integration/backfill-notification-reads.test.js ]
+Error: Cannot find module '../../scripts/migrations/backfillNotificationReads.js' imported from 
+A:/SupplyChainX/backend/tests/integration/backfill-notification-reads.test.js
+ ❯ tests/integration/backfill-notification-reads.test.js:4:1
+      2| import mongoose from 'mongoose';
+      3| import { describe, expect, it } from 'vitest';
+      4| import {
+       | ^
+      5|   backfillNotificationReads,
+      6|   migrateNotificationReads,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  17:21:29
+   Duration  14.09s (setup 98%, worker 1%, transform 1%)
+

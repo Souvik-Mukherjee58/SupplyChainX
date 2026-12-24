@@ -1,0 +1,65 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/readiness.test.js (7 tests | 3 failed) 4559ms
+   Γ¥» liveness and readiness (F10) (7)
+     ├ù /healthz answers 200 even when every dependency is down 631ms
+     ├ù ML down (connection refused): /ready is 200 "degraded" and names ML as down 176ms
+     ├ù ML down (HTTP 500): /ready is 200 "degraded" and names ML as down 179ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/readiness.test.js > liveness and readiness (F10) > /healthz answers 200 even when every 
+dependency is down
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/readiness.test.js:42:24
+     40|     });
+     41|     const res = await request(app).get('/healthz');
+     42|     expect(res.status).toBe(200);
+       |                        ^
+     43|     expect(res.body.data).toEqual({ status: 'ok' });
+     44|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/readiness.test.js > liveness and readiness (F10) > ML down (connection refused): /ready is 
+200 "degraded" and names ML as down
+ FAIL  tests/integration/readiness.test.js > liveness and readiness (F10) > ML down (HTTP 500): /ready is 200 
+"degraded" and names ML as down
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ Γ¥» tests/integration/readiness.test.js:62:24
+     60|     const app = appWith({ redisClient: redisUp, mlServiceUrl: 'http://ΓÇª
+     61|     const res = await request(app).get('/ready');
+     62|     expect(res.status).toBe(200);
+       |                        ^
+     63|     expect(res.body.data).toEqual({
+     64|       status: 'degraded',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  15:07:54
+   Duration  30.39s (import 41%, setup 22%, tests 22%, transform 14%)
+

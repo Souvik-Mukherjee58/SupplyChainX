@@ -84,6 +84,18 @@
     "family": "4xx"
   },
   {
+    "code": "INVALID_RESET_TOKEN",
+    "status": 400,
+    "message": "Password reset link is invalid, used or expired",
+    "family": "4xx"
+  },
+  {
+    "code": "SELF_STATUS_CHANGE",
+    "status": 400,
+    "message": "Users cannot deactivate or reactivate themselves",
+    "family": "4xx"
+  },
+  {
     "code": "SELF_APPROVAL_FORBIDDEN",
     "status": 403,
     "message": "Approver cannot be the requester",

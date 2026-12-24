@@ -1,9 +1,10 @@
 // Purpose: What the worker does with one job: run it idempotently, dead-letter it once its retries are spent, and poll the outbox; kept apart from BullMQ wiring so it is testable without Redis.
 // @ts-check
-import { observeJobDuration } from '../observability/metrics.js';
+import { observeJobDuration, observePostCommitFailure } from '../observability/metrics.js';
 import { dispatchOutboxEvents } from './outboxDispatcher.js';
 import { executeIdempotently, recordDeadLetter } from './processor.js';
 import { QUEUE_NAMES } from './queues.js';
+import { defaultRetryPolicy, isFinalFailure } from './retryPolicy.js';
 import { queueRepository } from './repository.js';
 import { extractJobRequestId, resolveWorkerJobKey } from './workerHandlers.js';
 
@@ -12,21 +13,79 @@ import { extractJobRequestId, resolveWorkerJobKey } from './workerHandlers.js';
 /** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
 /** @typedef {import('../types/events.js').WorkflowJobData} WorkflowJobData */
 /** @typedef {import('bullmq').Job<WorkflowJobData>} WorkflowJob */
-/** @typedef {(job: WorkflowJob, session: MongoSession) => Promise<unknown>} WorkflowHandlerFn */
+/** @typedef {(job: WorkflowJob, session: MongoSession, prepared?: unknown) => Promise<unknown>} WorkflowHandlerFn */
+/**
+ * A handler in three steps (B2): `prepare` runs once before the transaction (external calls such
+ * as ML), `run` does the database work inside it, and `afterCommit` performs side effects such as
+ * a real-time publish once the transaction has committed.
+ * @typedef {{
+ *   prepare?: (job: WorkflowJob) => Promise<unknown>,
+ *   run: WorkflowHandlerFn,
+ *   afterCommit?: (job: WorkflowJob, result: unknown) => Promise<void>
+ * }} WorkflowHandlerSpec
+ */
+/** @typedef {WorkflowHandlerFn | WorkflowHandlerSpec} WorkflowHandler */
+/** @typedef {ReturnType<typeof import('./retryPolicy.js').createRetryPolicy>} RetryPolicy */
+
+/** @param {WorkflowHandler} handler @returns {WorkflowHandlerSpec} */
+const toSpec = (handler) => (typeof handler === 'function' ? { run: handler } : handler);
+
+/**
+ * The job's after-commit step: the handler's own, then the caller's. A failure is logged and
+ * metered, then rethrown so the job fails and its redelivery retries the step (the ledger keeps
+ * it PENDING; the committed data stays).
+ * @param {{
+ *   job: WorkflowJob,
+ *   spec: WorkflowHandlerSpec,
+ *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined,
+ *   logger?: LoggerLike | null | undefined
+ * }} params
+ */
+function buildAfterCommit({ job, spec, onAfterCommitHook, logger }) {
+  const { afterCommit } = spec;
+  if (!afterCommit && !onAfterCommitHook) return null;
+  return async (/** @type {{ result: unknown }} */ { result }) => {
+    try {
+      if (afterCommit) await afterCommit(job, result);
+      if (onAfterCommitHook) await onAfterCommitHook({ job, result });
+    } catch (err) {
+      observePostCommitFailure({ jobName: job.name });
+      logger?.error(
+        {
+          requestId: extractJobRequestId(job),
+          jobId: job.id,
+          jobName: job.name,
+          err: err instanceof Error ? err.message : String(err),
+        },
+        'Side effect after commit failed; the data is committed and the step is retried on redelivery'
+      );
+      throw err;
+    }
+  };
+}
 
 /**
  * @param {{
  *   job: WorkflowJob,
- *   registry: Record<string, WorkflowHandlerFn>,
+ *   registry: Record<string, WorkflowHandler>,
+ *   logger?: LoggerLike | null | undefined,
  *   onBeforeCommitHook?: ((ctx: { job: WorkflowJob, result: unknown, session: MongoSession }) => Promise<void>) | null | undefined,
  *   onAfterCommitHook?: ((ctx: { job: WorkflowJob, result: unknown }) => Promise<void>) | null | undefined
  * }} params
  */
-export async function processWorkerJob({ job, registry, onBeforeCommitHook, onAfterCommitHook }) {
+export async function processWorkerJob({
+  job,
+  registry,
+  logger,
+  onBeforeCommitHook,
+  onAfterCommitHook,
+}) {
   const handler = registry[job.name];
   if (!handler) {
     throw new Error(`No handler registered for job type: ${job.name}`);
   }
+  const spec = toSpec(handler);
+  const { prepare } = spec;
 
   const startNs = process.hrtime.bigint();
   try {
@@ -35,10 +94,11 @@ export async function processWorkerJob({ job, registry, onBeforeCommitHook, onAf
       queueName: QUEUE_NAMES.WORKFLOWS,
       jobId: job.id,
       idempotencyKey: resolveWorkerJobKey(job),
+      prepare: prepare ? () => prepare(job) : null,
       onBeforeCommitHook: onBeforeCommitHook ? (ctx) => onBeforeCommitHook({ job, ...ctx }) : null,
-      onAfterCommitHook: onAfterCommitHook ? (ctx) => onAfterCommitHook({ job, ...ctx }) : null,
-      handler: async (session) => {
-        const result = await handler(job, session);
+      onAfterCommitHook: buildAfterCommit({ job, spec, onAfterCommitHook, logger }),
+      handler: async (session, prepared) => {
+        const result = await spec.run(job, session, prepared);
         if (job.data?.outboxEventId) {
           await queueRepository.markOutboxCompleted({ id: job.data.outboxEventId }, session);
         }
@@ -64,11 +124,9 @@ export async function processWorkerJob({ job, registry, onBeforeCommitHook, onAf
 /**
  * @param {WorkflowJob} job
  * @param {Error} err
- * @param {number} maxAttempts
  * @param {WorkflowQueueLike} dlqQueue
  */
-async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
-  if (job.attemptsMade < maxAttempts) return;
+async function sendToDlq(job, err, dlqQueue) {
   const data = job.data || {};
   await recordDeadLetter({
     orgId: data.orgId || null,
@@ -89,10 +147,17 @@ async function sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue) {
  *   job: WorkflowJob | undefined,
  *   err: Error,
  *   logger?: LoggerLike | null | undefined,
- *   dlqQueue: WorkflowQueueLike
+ *   dlqQueue: WorkflowQueueLike,
+ *   retryPolicy?: RetryPolicy | undefined
  * }} params
  */
-export async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
+export async function handleWorkerFailure({
+  job,
+  err,
+  logger,
+  dlqQueue,
+  retryPolicy = defaultRetryPolicy,
+}) {
   if (!job) return;
   const maxAttempts = job.opts?.attempts ?? 1;
   logger?.warn(
@@ -106,7 +171,7 @@ export async function handleWorkerFailure({ job, err, logger, dlqQueue }) {
     },
     'Worker job failed'
   );
-  await sendToDlqIfExhausted(job, err, maxAttempts, dlqQueue);
+  if (isFinalFailure(job, err, retryPolicy)) await sendToDlq(job, err, dlqQueue);
 }
 
 /**

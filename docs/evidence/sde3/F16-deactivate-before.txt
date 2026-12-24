@@ -1,0 +1,96 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/user-deactivation.test.js (4 tests | 4 failed) 1263ms
+   ❯ user deactivation (F16) (4)
+     × revokes every refresh token of the user at once, and refreshing fails 253ms
+     × reactivation allows a new login; the old sessions stay revoked 143ms
+     × only a user allowed to manage roles may do it, and nobody can deactivate themselves 127ms
+     × is audited 132ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/user-deactivation.test.js > user deactivation (F16) > revokes every refresh token of the user 
+at once, and refreshing fails
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/user-deactivation.test.js:59:24
+     57|     expect(member.cookies.every((c) => c.startsWith('refreshToken=')))…
+     58|     const res = await setStatus(owner, member.id);
+     59|     expect(res.status).toBe(200);
+       |                        ^
+     60|     expect(res.body.data).toMatchObject({ id: member.id, isActive: fal…
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/integration/user-deactivation.test.js > user deactivation (F16) > reactivation allows a new login; the 
+old sessions stay revoked
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/user-deactivation.test.js:76:24
+     74|     await setStatus(owner, member.id);
+     75|     const res = await setStatus(owner, member.id, true);
+     76|     expect(res.status).toBe(200);
+       |                        ^
+     77|     expect(res.body.data.isActive).toBe(true);
+     78|     const login = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/integration/user-deactivation.test.js > user deactivation (F16) > only a user allowed to manage roles may 
+do it, and nobody can deactivate themselves
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/integration/user-deactivation.test.js:90:29
+     88|   it('only a user allowed to manage roles may do it, and nobody can de…
+     89|     const byMember = await setStatus(member.auth, member.id);
+     90|     expect(byMember.status).toBe(403);
+       |                             ^
+     91|     const me = await request(app).get('/api/v1/auth/me').set(owner);
+     92|     const self = await setStatus(owner, me.body.data.id ?? me.body.dat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/integration/user-deactivation.test.js > user deactivation (F16) > is audited
+AssertionError: expected [ 'user.accept_invite', …(2) ] to include 'user.deactivate'
+ ❯ tests/integration/user-deactivation.test.js:101:21
+     99|     const audit = await request(app).get('/api/v1/audit?limit=50').set…
+    100|     const actions = (audit.body.data ?? []).map((/** @type {any} */ a)…
+    101|     expect(actions).toContain('user.deactivate');
+       |                     ^
+    102|   });
+    103| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  18:47:41
+   Duration  5.95s (import 36%, tests 30%, setup 21%, transform 13%)
+

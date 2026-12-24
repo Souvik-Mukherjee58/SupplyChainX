@@ -94,8 +94,21 @@ def write_model_card(
     )
     for name, iv in interval_stats.items():
         lines.append(f"| {name} | {iv['q10']} | {iv['q90']} |")
+    lines.extend(VOLUME_STRATA_SECTION)
 
     card_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# Kept in every regenerated card: the walk-forward metrics above cover only the 50 best sellers.
+VOLUME_STRATA_SECTION: list[str] = [
+    "",
+    "## Performance Across Sales Volumes (Not Covered Above)",
+    "",
+    "The metrics above are measured on the 50 best-selling SKUs the model was trained on.",
+    "How the served forecast holds up for slow, medium, fast and intermittent SKUs, the",
+    "limits that remain, and how to rerun the stratified backtest are in",
+    "[demand_forecast_volume_strata.md](demand_forecast_volume_strata.md).",
+]
 
 
 def write_delivery_delay_model_card(

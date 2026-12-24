@@ -17,6 +17,8 @@ export const notificationController = {
     const query = getValidated(req, 'query', listNotificationsQuerySchema);
     const result = await notificationService.list({
       orgId: req.user?.orgId ?? '',
+      role: req.user?.role ?? '',
+      userId: req.user?.userId ?? '',
       ...query,
     });
     return sendSuccess(
@@ -35,6 +37,7 @@ export const notificationController = {
       orgId: req.user?.orgId ?? '',
       id: String(req.params['id'] ?? ''),
       actorUserId: req.user?.userId ?? '',
+      actorRole: req.user?.role ?? '',
     });
     return sendSuccess(res, updated);
   },
@@ -47,6 +50,7 @@ export const notificationController = {
     const result = await notificationService.markAllRead({
       orgId: req.user?.orgId ?? '',
       actorUserId: req.user?.userId ?? '',
+      actorRole: req.user?.role ?? '',
     });
     return sendSuccess(res, result);
   },

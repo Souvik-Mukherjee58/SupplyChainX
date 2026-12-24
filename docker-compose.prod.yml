@@ -109,8 +109,9 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+      # The API serves without the ML service (/ready reports it as a dependency, F10).
       ml:
-        condition: service_healthy
+        condition: service_started
     environment:
       <<: *backend-env
       PORT: 4000

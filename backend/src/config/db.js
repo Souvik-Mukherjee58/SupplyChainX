@@ -15,10 +15,11 @@ export async function disconnectDb() {
   await mongoose.disconnect();
 }
 
-export async function checkDbReady() {
-  if (mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
+/** @param {import('mongoose').Connection} [connection] */
+export async function checkDbReady(connection = mongoose.connection) {
+  if (connection.readyState !== 1 || !connection.db) {
     throw new Error('MongoDB not connected');
   }
-  await mongoose.connection.db.admin().ping();
+  await connection.db.admin().ping();
   return { db: 'up' };
 }

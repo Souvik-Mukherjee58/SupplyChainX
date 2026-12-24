@@ -62,6 +62,8 @@ const outboxEventSchema = new mongoose.Schema(
 
 outboxEventSchema.index({ orgId: 1, eventKey: 1 }, { unique: true });
 outboxEventSchema.index({ status: 1, createdAt: 1 });
+// The relay's per-tenant queries (fairness across tenants, queues/repository.js).
+outboxEventSchema.index({ status: 1, orgId: 1, createdAt: 1, _id: 1 });
 outboxEventSchema.index({ aggregateKey: 1, status: 1 });
 
 export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);
@@ -98,6 +100,14 @@ const processedJobSchema = new mongoose.Schema(
     completedAt: {
       type: Date,
       default: Date.now,
+    },
+    // B2: a side effect that runs after commit (e.g. a real-time publish). PENDING is written in
+    // the job's transaction and set to DONE once it succeeds, so a redelivery retries only it.
+    // null for jobs without one (and for rows written before this field existed).
+    postCommit: {
+      type: String,
+      enum: ['PENDING', 'DONE', null],
+      default: null,
     },
   },
   { timestamps: true }

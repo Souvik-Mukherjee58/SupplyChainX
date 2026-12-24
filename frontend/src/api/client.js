@@ -42,12 +42,31 @@ export function setOnAuthFailure(cb) {
 /**
  * @returns {Promise<string>}
  */
+/** Name of the browser-wide lock that serialises refreshes across tabs (ADR-037). */
+const REFRESH_LOCK = 'supplychainx-auth-refresh';
+
+/**
+ * Run `task` holding the cross-tab refresh lock when the Web Locks API exists. The server rotates
+ * the refresh token on each use and treats a second use as reuse (F6), so two tabs refreshing at
+ * once would sign the user out; with the lock the second tab waits and uses the new cookie.
+ * @template T
+ * @param {() => Promise<T>} task
+ * @returns {Promise<T>}
+ */
+async function withRefreshLock(task) {
+  const locks = globalThis.navigator?.locks;
+  if (!locks?.request) return task();
+  return await locks.request(REFRESH_LOCK, task);
+}
+
 export async function refreshAccessToken() {
   if (!refreshPromise) {
-    refreshPromise = fetch(`${API_BASE}/auth/refresh`, {
-      method: 'POST',
-      credentials: 'include',
-    })
+    refreshPromise = withRefreshLock(() =>
+      fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+    )
       .then(async (res) => {
         const body = await readJsonOrNull(res);
         if (!res.ok || !body?.success) {

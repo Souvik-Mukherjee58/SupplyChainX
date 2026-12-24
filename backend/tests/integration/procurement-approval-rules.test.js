@@ -1,10 +1,11 @@
 // Purpose: Procurement rules: neither the requester nor the submitter approves a requisition, auto-reorders honour the product's preferred supplier, and stock already on order is not ordered again.
 import crypto from 'node:crypto';
+import mongoose from 'mongoose';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { loadConfig } from '../../src/config/env.js';
-import { Requisition } from '../../src/modules/procurement/model.js';
+import { PurchaseOrder, Requisition } from '../../src/modules/procurement/model.js';
 import { OutboxEvent } from '../../src/queues/models.js';
 import { createWorkflowHandlers } from '../../src/queues/workerHandlers.js';
 import { processWorkerJob } from '../../src/queues/workerJobs.js';
@@ -98,6 +99,39 @@ async function warehouseAndProduct(/** @type {Record<string, unknown>} */ produc
     });
   expect(prod.status).toBe(201);
   return { warehouseId: wh.body.data._id, productId: prod.body.data._id };
+}
+
+/**
+ * A closed past purchase order of the product from the supplier: since F4 an auto-reorder only
+ * picks a supplier linked to the product (preferred, or supplied it before). Closed, so it is not
+ * stock on order.
+ * @param {{ warehouseId: string, productId: string }} ids
+ * @param {string} supplierId
+ */
+async function suppliedBefore(ids, supplierId) {
+  await PurchaseOrder.create({
+    orgId,
+    poNumber: `PO-PAST-${crypto.randomUUID().slice(0, 8)}`,
+    requisitionId: new mongoose.Types.ObjectId(),
+    supplierId,
+    warehouseId: ids.warehouseId,
+    expectedDeliveryDate: new Date(),
+    items: [
+      {
+        productId: ids.productId,
+        sku: 'PAST',
+        name: 'Past line',
+        orderedQty: 1,
+        receivedQty: 1,
+        unitCostPaise: 100,
+        lineTotalPaise: 100,
+      },
+    ],
+    totalAmountPaise: 100,
+    status: 'CLOSED',
+    createdBy: orgId,
+    version: 1,
+  });
 }
 
 /** Bring stock to 7 (below the reorder point of 10) and run the low-stock job the worker would run. */
@@ -247,6 +281,7 @@ describe('preferred supplier', () => {
     const preferred = await supplier({ code: 'SUP-GONE', onTime: 5, total: 10 });
     const best = await supplier({ code: 'SUP-TOP', onTime: 10, total: 10 });
     const ids = await warehouseAndProduct({ preferredSupplierId: preferred });
+    await suppliedBefore(ids, best);
     const { Supplier } = await import('../../src/modules/suppliers/model.js');
     await Supplier.updateOne({ _id: preferred }, { $set: { isActive: false } });
     const { requisition } = await lowStockReorder(ids);
@@ -257,7 +292,10 @@ describe('preferred supplier', () => {
 describe('stock already on order', () => {
   it('reduces the suggested quantity by what open purchase orders will still deliver', async () => {
     const sup = await supplier({ code: 'SUP-ORD', onTime: 9, total: 10 });
-    const withoutPo = await lowStockReorder(await warehouseAndProduct());
+    // Both products are linked to the same supplier, so both reorders use its lead time.
+    const baseIds = await warehouseAndProduct();
+    await suppliedBefore(baseIds, sup);
+    const withoutPo = await lowStockReorder(baseIds);
     const baseQty = withoutPo.requisition?.items[0]?.quantity ?? 0;
     expect(baseQty).toBeGreaterThan(3);
 

@@ -3,13 +3,13 @@
 import { executeIdempotently } from '../queues/processor.js';
 import { queueRepository } from '../queues/repository.js';
 import { emitToOrg } from '../realtime/socket.js';
-import { processAnomalyCheck } from './anomalyWorkflow.js';
+import { prepareAnomalyCheck, processAnomalyCheck } from './anomalyWorkflow.js';
 import {
   extractOutcomeNotification,
   toAnomalyCheckEventPayload,
   toLowStockEventPayload,
 } from './eventPayloads.js';
-import { processLowStockReorder } from './reorderWorkflow.js';
+import { prepareLowStockReorder, processLowStockReorder } from './reorderWorkflow.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
@@ -21,29 +21,46 @@ import { processLowStockReorder } from './reorderWorkflow.js';
  * @param {{ config: AppConfig, fetchImpl: FetchFn, io: SocketServerLike | null }} ctx
  */
 async function executeOutboxWorkflowEvent(evt, { config, fetchImpl, io }) {
+  const isReorder = evt.eventType === 'inventory.low_stock';
+  const requestId = evt.requestId ?? null;
   return executeIdempotently({
     orgId: evt.orgId,
     queueName: 'inline-outbox',
     jobId: evt._id.toString(),
     idempotencyKey: evt.eventKey,
-    handler: async (session) => {
-      const res =
-        evt.eventType === 'inventory.low_stock'
-          ? await processLowStockReorder({
-              payload: toLowStockEventPayload(evt.payload),
-              eventKey: evt.eventKey,
-              config,
-              fetchImpl,
-              session,
-              requestId: evt.requestId ?? null,
-            })
-          : await processAnomalyCheck({
-              payload: toAnomalyCheckEventPayload(evt.payload),
-              config,
-              fetchImpl,
-              session,
-              requestId: evt.requestId ?? null,
-            });
+    // ML calls before the transaction, database work inside it, the emit after commit (B2).
+    prepare: () =>
+      isReorder
+        ? prepareLowStockReorder({
+            payload: toLowStockEventPayload(evt.payload),
+            config,
+            fetchImpl,
+            requestId,
+          })
+        : prepareAnomalyCheck({
+            payload: toAnomalyCheckEventPayload(evt.payload),
+            config,
+            fetchImpl,
+            requestId,
+          }),
+    handler: async (session, prepared) => {
+      const res = isReorder
+        ? await processLowStockReorder({
+            payload: toLowStockEventPayload(evt.payload),
+            eventKey: evt.eventKey,
+            prepared: /** @type {import('./reorderWorkflow.js').PreparedReorder | null} */ (
+              prepared
+            ),
+            config,
+            session,
+          })
+        : await processAnomalyCheck({
+            payload: toAnomalyCheckEventPayload(evt.payload),
+            prepared: /** @type {import('./anomalyWorkflow.js').PreparedAnomalyCheck | null} */ (
+              prepared
+            ),
+            session,
+          });
       await queueRepository.markOutboxCompleted({ id: evt._id }, session);
       return res;
     },

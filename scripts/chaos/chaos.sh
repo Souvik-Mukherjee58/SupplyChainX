@@ -52,7 +52,7 @@ echo "== Redis down"
 docker compose stop redis >/dev/null
 sleep 3
 expect "health while Redis is down" '200' "$(code "$API/health")"
-expect "ready reports degraded" '503' "$(code "$API/ready")"
+expect "ready fails while Redis (required) is down" '503' "$(code "$API/ready")"
 expect "reads keep working" '200' "$(code "$API/api/v1/products" "${AUTH[@]}")"
 expect "writes still commit (outbox keeps the events)" '201' \
   "$(code -X POST "$API/api/v1/inventory/movements" "${AUTH[@]}" -d "$MOVE")"
@@ -68,16 +68,50 @@ done
 expect "outbox drains after Redis returns" '0' "$pending"
 
 echo "== ML service down"
+# F8/F10: an ML outage degrades the API (200 "degraded"), never fails readiness. Reorders raised
+# during the outage are drafted from history; anomaly checks retry with backoff and complete once ML
+# returns, so the outbox drains with nothing left PENDING or DISPATCHED.
+PR_LOW=$(curl -s -X POST "$API/api/v1/products" "${AUTH[@]}" \
+  -d '{"sku":"SKU-CH-LOW","name":"Chaos Low","category":"parts","unitCostPaise":100,"reorderPoint":50}' |
+  sed -n 's/.*"_id":"\([a-f0-9]\{24\}\)".*/\1/p' | head -1)
+expect "low-stock product stocked before the outage" '201' "$(code -X POST "$API/api/v1/inventory/movements" "${AUTH[@]}" \
+  -d "{\"type\":\"receipt\",\"productId\":\"$PR_LOW\",\"warehouseId\":\"$WH\",\"quantity\":60,\"unitCostPaise\":100}")"
 docker compose stop ml >/dev/null
 sleep 2
-expect "ready reports ML down" '503' "$(code "$API/ready")"
+expect "ready stays 200 while ML is down" '200' "$(code "$API/ready")"
+ready_body=$(curl -s --max-time 10 "$API/ready")
+[[ "$ready_body" == *'"status":"degraded"'* && "$ready_body" == *'"ml":"down"'* ]] &&
+  pass "ready reports degraded with ml down" || fail "ready body: $ready_body"
 expect "core reads unaffected" '200' "$(code "$API/api/v1/inventory/balances" "${AUTH[@]}")"
 expect "core writes unaffected" '201' \
   "$(code -X POST "$API/api/v1/inventory/movements" "${AUTH[@]}" -d "$MOVE")"
+expect "a low-stock issue during the outage commits" '201' "$(code -X POST "$API/api/v1/inventory/movements" "${AUTH[@]}" \
+  -d "{\"type\":\"issue\",\"productId\":\"$PR_LOW\",\"warehouseId\":\"$WH\",\"quantity\":20}")"
 expect "forecast fails cleanly, not 500" '200|502|503|504' \
   "$(code -X POST "$API/api/v1/forecast/demand" "${AUTH[@]}" -d "{\"productId\":\"$PR\",\"horizonDays\":7}")"
+sleep 10 # anomaly checks are now failing and backing off (backend/src/queues/retryPolicy.js)
 docker compose start ml >/dev/null
-expect "ready recovers after ML returns" '200' "$(until_code 120 200 "$API/ready")"
+deadline=$((SECONDS + 120)); ready_body=""
+while ((SECONDS < deadline)); do
+  ready_body=$(curl -s --max-time 10 "$API/ready")
+  [[ "$ready_body" == *'"status":"ready"'* ]] && break
+  sleep 1
+done
+[[ "$ready_body" == *'"status":"ready"'* ]] && pass "ready reports ready after ML returns" ||
+  fail "ready after ML returns: $ready_body"
+# Deadline: the retry delay doubles from 1 s, so a 10-20 s outage is retried within about 40 s.
+deadline=$((SECONDS + 180)); open=x
+while ((SECONDS < deadline)); do
+  open=$(docker compose exec -T mongo mongosh supplychainx --quiet --eval \
+    'db.outboxevents.countDocuments({ status: { $in: ["PENDING", "DISPATCHED"] } })' 2>/dev/null | tr -d '[:space:]')
+  [[ "$open" == "0" ]] && break
+  sleep 3
+done
+expect "outbox drains after ML returns (no PENDING or DISPATCHED)" '0' "$open"
+reqs=$(curl -s --max-time 10 "$API/api/v1/procurement/requisitions?limit=100" "${AUTH[@]}")
+[[ "$reqs" == *'Auto-reorder (historical_fallback'* ]] &&
+  pass "the reorder raised during the outage was drafted from history" ||
+  fail "no historical_fallback auto-reorder found"
 
 echo "== MongoDB primary step-down"
 docker compose exec -T mongo mongosh --quiet --eval \

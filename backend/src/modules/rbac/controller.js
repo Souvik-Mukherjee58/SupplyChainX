@@ -2,7 +2,12 @@
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { getRequestId, sendSuccess } from '../../utils/envelope.js';
-import { inviteUserSchema, listUsersQuerySchema, updateUserRoleSchema } from './schema.js';
+import {
+  inviteUserSchema,
+  listUsersQuerySchema,
+  updateUserRoleSchema,
+  updateUserStatusSchema,
+} from './schema.js';
 import { createRbacService } from './service.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
@@ -42,6 +47,24 @@ async function handleUpdateUserRole(rbacService, req, res) {
     actorRole: req.user?.role ?? 'analyst',
     targetUserId: String(req.params['id'] ?? ''),
     role: body.role,
+    requestId: getRequestId(req),
+  });
+  return sendSuccess(res, result);
+}
+
+/**
+ * @param {RbacService} rbacService
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleSetUserStatus(rbacService, req, res) {
+  const body = getValidated(req, 'body', updateUserStatusSchema);
+  const result = await rbacService.setUserStatus({
+    orgId: req.user?.orgId ?? '',
+    actorUserId: req.user?.userId ?? '',
+    actorRole: req.user?.role ?? 'analyst',
+    targetUserId: String(req.params['id'] ?? ''),
+    isActive: body.isActive,
     requestId: getRequestId(req),
   });
   return sendSuccess(res, result);
@@ -94,5 +117,11 @@ export function createRbacController(config, deps) {
      * @param {ExpressResponse} res
      */
     updateUserRole: (req, res) => handleUpdateUserRole(rbacService, req, res),
+
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
+    setUserStatus: (req, res) => handleSetUserStatus(rbacService, req, res),
   };
 }

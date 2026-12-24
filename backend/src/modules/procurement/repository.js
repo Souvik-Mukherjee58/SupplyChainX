@@ -49,6 +49,18 @@ export const procurementRepository = {
   },
 
   /**
+   * Suppliers that have supplied this product before: any purchase order with it on a line (F4).
+   * Backed by the index { orgId, 'items.productId', createdAt }.
+   * @param {{ orgId: IdLike, productId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async findSupplierIdsForProduct({ orgId, productId }, session = null) {
+    const query = PurchaseOrder.find(scopedOrgFilter(orgId, { 'items.productId': productId }));
+    if (session) query.session(session);
+    return query.distinct('supplierId');
+  },
+
+  /**
    * @param {{ orgId: IdLike, sourceEventKey: string }} params
    * @param {MongoSession | null} [session]
    */

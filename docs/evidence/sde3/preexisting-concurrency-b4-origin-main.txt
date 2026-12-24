@@ -1,0 +1,35 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/concurrency/concurrency.b4.test.js (4 tests | 1 failed) 80227ms
+   ❯ B4 Concurrency Correctness (200 stock movements & 50 PO receipts) (4)
+     × handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock 65182ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/concurrency/concurrency.b4.test.js > B4 Concurrency Correctness (200 stock movements & 50 PO receipts) > 
+handles 200 concurrent stock movements on the same (product, warehouse) accurately with zero negative stock
+TestTimeoutError: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/concurrency/concurrency.b4.test.js:10:3
+      8|
+      9| describe('B4 Concurrency Correctness (200 stock movements & 50 PO rece…
+     10|   it('handles 200 concurrent stock movements on the same (product, war…
+       |   ^
+     11|     const config = loadConfig(process.env);
+     12|     const app = createApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:24:13
+   Duration  104.97s (tests 84%, import 9%, setup 5%, transform 3%)
+

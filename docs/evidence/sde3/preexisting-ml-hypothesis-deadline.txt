@@ -1,0 +1,48 @@
+﻿..F..                                                                    [100%]
+================================== FAILURES ===================================
+________ test_cost_optimal_threshold_selection_minimizes_expected_cost ________
+  + Exception Group Traceback (most recent call last):
+  |   File "A:\SupplyChainX\ml-service\tests\test_hypothesis_properties.py", line 64, in test_cost_optimal_threshold_selection_minimizes_expected_cost
+  |     y_pairs=st.lists(
+  |                ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_cost_optimal_threshold_selection_minimizes_expected_cost(y_pairs=[(1, 0.5021037607044262),
+  |  (1, 0.9538782320308881),
+  |  (1, 0.5744716316114941),
+  |  (1, 0.22946055303587404),
+  |  (0, 1.3508736851271703e-294),
+  |  (0, 0.6434409161261693),
+  |  (1, 0.031065375785762857),
+  |  (1, 0.10810878403499061),
+  |  (1, 7.076954636342732e-162),
+  |  (0, 0.5)], fn_cost=1.0, fp_cost=0.5035865304624683) produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_cost_optimal_threshold_selection_minimizes_expected_cost(
+  |     y_pairs=[(1, 0.5021037607044262),
+  |      (1, 0.9538782320308881),
+  |      (1, 0.5744716316114941),
+  |      (1, 0.22946055303587404),
+  |      (0, 1.3508736851271703e-294),
+  |      (0, 0.6434409161261693),
+  |      (1, 0.031065375785762857),
+  |      (1, 0.10810878403499061),
+  |      (1, 7.076954636342732e-162),
+  |      (0, 0.5)],
+  |     fn_cost=1.0,
+  |     fp_cost=0.5035865304624683,
+  | )
+  | Unreliable test timings! On an initial run, this test took 401.28ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 189.42 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "A:\SupplyChainX\ml-service\tests\test_hypothesis_properties.py", line 64, in test_cost_optimal_threshold_selection_minimizes_expected_cost
+    |     y_pairs=st.lists(
+    |                ^^^^^^
+    |   File "A:\SupplyChainX\ml-service\.venv\Lib\site-packages\hypothesis\core.py", line 1046, in test
+    |     raise DeadlineExceeded(
+    |         datetime.timedelta(seconds=runtime), self.settings.deadline
+    |     )
+    | hypothesis.errors.DeadlineExceeded: Test took 401.28ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-23--668dbf2c.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests/test_hypothesis_properties.py::test_cost_optimal_threshold_selection_minimizes_expected_cost
+1 failed, 4 passed in 36.28s

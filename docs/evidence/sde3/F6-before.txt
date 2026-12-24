@@ -1,0 +1,9 @@
+﻿$ npx vitest run tests/integration/refresh-rotation-race.test.js  # origin/main 5f2f46d
+
+     × 10 concurrent refreshes of one token issue exactly one child; the rest are reuse 2167ms
+AssertionError: expected [ …(10) ] to have a length of 1 but got 10
+- Expected
++ Received
+      Tests  1 failed | 1 passed (2)
+
+

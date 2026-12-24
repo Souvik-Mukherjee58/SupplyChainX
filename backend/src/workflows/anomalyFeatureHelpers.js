@@ -2,6 +2,7 @@
 // @ts-check
 import crypto from 'node:crypto';
 import { anomalyFeatures } from '../integrations/mlFeatureMath.js';
+import { DependencyError, isOutageStatus } from '../utils/errors.js';
 import { fetchWithTimeout } from '../utils/httpFetch.js';
 import { observeMlPrediction } from '../observability/metrics.js';
 import { inventoryRepository } from '../modules/inventory/repository.js';
@@ -52,7 +53,7 @@ export function hashMlInputs(inputs) {
  *   orgId: IdLike,
  *   movement: MovementLike,
  *   product: AnomalyProductLike,
- *   session: MongoSession
+ *   session: MongoSession | null
  * }} params
  * @returns {Promise<MovementAnomalyFeatures>}
  */
@@ -114,7 +115,12 @@ async function fetchAnomalyResponse({ config, fetchImpl, features, requestId }) 
   } catch (err) {
     const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
     observeMlPrediction({ model: 'inventory_anomaly', outcome: 'error', durationSec });
-    throw err;
+    // Connection refused, DNS failure or timeout: the service is down, retry later (F8).
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new DependencyError('ml', `ML inventory-anomaly endpoint unreachable: ${msg}`, {
+      retryable: true,
+      cause: err,
+    });
   }
 }
 
@@ -140,7 +146,12 @@ export async function callAnomalyMlService({ config, fetchImpl, features, reques
       outcome: `http_${resp.status}`,
       durationSec,
     });
-    throw new Error(`ML inventory-anomaly endpoint failed with HTTP ${resp.status}`);
+    throw new DependencyError(
+      'ml',
+      `ML inventory-anomaly endpoint failed with HTTP ${resp.status}`,
+      // 5xx/429/408: an outage, retried with backoff. Other 4xx: the request is wrong, fail fast.
+      { retryable: isOutageStatus(resp.status) }
+    );
   }
   const mlResult = await readMlAnomalyJson(resp);
   observeMlPrediction({

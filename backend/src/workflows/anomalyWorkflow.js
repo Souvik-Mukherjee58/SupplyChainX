@@ -33,7 +33,7 @@ export { hashMlInputs };
  *   movementId: string | undefined,
  *   productId: string | undefined,
  *   warehouseId: string | undefined,
- *   session: MongoSession
+ *   session: MongoSession | null
  * }} params
  */
 async function loadAnomalyCheckContext({ orgId, movementId, productId, warehouseId, session }) {
@@ -57,33 +57,70 @@ async function loadAnomalyCheckContext({ orgId, movementId, productId, warehouse
 }
 
 /**
+ * @typedef {{ features: MovementAnomalyFeatures, mlResult: MlAnomalyResponse }} PreparedAnomalyCheck
+ */
+
+/**
+ * Before the transaction (B2): read the movement as committed, compute its features and score it
+ * with the ML service. Returns null when there is nothing to score (missing, or already alerted);
+ * the transaction re-reads and decides. ML errors propagate, so the job is retried (F8).
  * @param {{
  *   payload: AnomalyCheckEventPayload,
  *   config: AppConfig,
  *   fetchImpl?: FetchFn,
- *   requestId?: string | null,
- *   session: MongoSession
+ *   requestId?: string | null
  * }} params
+ * @returns {Promise<PreparedAnomalyCheck | null>}
  */
-export async function processAnomalyCheck({
+export async function prepareAnomalyCheck({
   payload,
   config,
   fetchImpl = globalThis.fetch,
   requestId = null,
-  session,
 }) {
   const { orgId, movementId, productId, warehouseId } = payload;
-  const ctx = await loadAnomalyCheckContext({ orgId, movementId, productId, warehouseId, session });
-  if ('skipResult' in ctx) return ctx.skipResult;
-
-  const { movement, product } = ctx;
-  const features = await computeMovementFeatures({ orgId, movement, product, session });
+  const ctx = await loadAnomalyCheckContext({
+    orgId,
+    movementId,
+    productId,
+    warehouseId,
+    session: null,
+  });
+  if ('skipResult' in ctx) return null;
+  const features = await computeMovementFeatures({
+    orgId,
+    movement: ctx.movement,
+    product: ctx.product,
+    session: null,
+  });
   const mlResult = await callAnomalyMlService({
     config,
     fetchImpl,
     features,
     requestId: requestId || payload.requestId || null,
   });
+  return { features, mlResult };
+}
+
+/**
+ * Inside the transaction: database work only. Features and score come from prepareAnomalyCheck.
+ * @param {{
+ *   payload: AnomalyCheckEventPayload,
+ *   prepared?: PreparedAnomalyCheck | null | undefined,
+ *   session: MongoSession
+ * }} params
+ */
+export async function processAnomalyCheck({ payload, prepared, session }) {
+  const { orgId, movementId, productId, warehouseId } = payload;
+  const ctx = await loadAnomalyCheckContext({ orgId, movementId, productId, warehouseId, session });
+  if ('skipResult' in ctx) return ctx.skipResult;
+  if (!prepared) {
+    // Nothing was scored before the transaction (the movement was not visible yet).
+    return { skipped: true, reason: 'not_scored' };
+  }
+
+  const { movement, product } = ctx;
+  const { features, mlResult } = prepared;
 
   await anomalyRepository.createPredictionLog(
     buildAnomalyPredictionLogDoc({ orgId, movement, features, mlResult }),

@@ -6,18 +6,33 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import { RateLimitError } from '../../utils/envelope.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
-import { acceptInviteSchema, loginSchema, registerSchema } from './schema.js';
+import {
+  acceptInviteSchema,
+  confirmPasswordResetSchema,
+  loginSchema,
+  registerSchema,
+  requestPasswordResetSchema,
+} from './schema.js';
 import { createAuthController } from './controller.js';
+import { createPasswordResetController } from './passwordReset.controller.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 
 /**
  * @param {AppConfig} config
- * @param {{ authRateLimitMax?: number }} [deps]
+ * @param {{
+ *   authRateLimitMax?: number,
+ *   passwordResetDelivery?: import('./passwordResetDelivery.js').PasswordResetDelivery | undefined,
+ *   logger?: import('../../types/common.js').LoggerLike | null
+ * }} [deps]
  */
-export function createAuthRouter(config, { authRateLimitMax = 10 } = {}) {
+export function createAuthRouter(
+  config,
+  { authRateLimitMax = 10, passwordResetDelivery, logger = null } = {}
+) {
   const router = Router();
   const controller = createAuthController(config);
+  const reset = createPasswordResetController(config, { passwordResetDelivery, logger });
 
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -43,6 +58,27 @@ export function createAuthRouter(config, { authRateLimitMax = 10 } = {}) {
     asyncHandler(controller.acceptInvite)
   );
   router.get('/me', authenticate(config), asyncHandler(controller.me));
+  // F16: same per-IP limit as login, so reset requests cannot be used to probe or flood.
+  const resetLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: authRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, _res, next) =>
+      next(new RateLimitError('Too many password reset attempts, please try again later')),
+  });
+  router.post(
+    '/password-reset/request',
+    resetLimiter,
+    validate({ body: requestPasswordResetSchema }),
+    asyncHandler(reset.request)
+  );
+  router.post(
+    '/password-reset/confirm',
+    resetLimiter,
+    validate({ body: confirmPasswordResetSchema }),
+    asyncHandler(reset.confirm)
+  );
 
   return router;
 }

@@ -2,6 +2,7 @@
 // @ts-check
 import { Queue } from 'bullmq';
 import { parseRedisUrl } from '../config/redis.js';
+import { BACKOFF_TYPE, defaultRetryPolicy } from './retryPolicy.js';
 
 export const QUEUE_NAMES = {
   WORKFLOWS: 'supplychainx-workflows',
@@ -10,11 +11,10 @@ export const QUEUE_NAMES = {
 
 /** @type {import('bullmq').JobsOptions} */
 const DEFAULT_JOB_OPTIONS = {
-  attempts: 3,
-  backoff: {
-    type: 'exponential',
-    delay: 500,
-  },
+  // Per-error retry policy (F8): dependency outages get a long bounded window, rejected requests
+  // none, anything else the previous 3 attempts at 500 ms exponential.
+  attempts: defaultRetryPolicy.maxAttempts,
+  backoff: { type: BACKOFF_TYPE },
   removeOnComplete: {
     count: 500,
   },

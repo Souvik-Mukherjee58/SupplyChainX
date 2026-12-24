@@ -22,14 +22,14 @@ See `.env.example` for complete configuration keys and defaults.
 All three Docker images (`backend/Dockerfile`, `ml-service/Dockerfile`, `frontend/Dockerfile`) enforce:
 
 - Non-root runtime users (`node` on API/worker, `appuser` on ML, `nginx` on port `8080` on web).
-- Explicit `HEALTHCHECK` instructions against `/ready` (API), `/health` (ML), and static `/` (Web).
+- Explicit `HEALTHCHECK` instructions against `/ready` (API; MongoDB and Redis required, ML reported), `/health` (ML), and static `/` (Web).
 
 ## 3. Deploying via Render Blueprint (`render.yaml`)
 
 1. Provision a MongoDB Atlas replica set and Managed Redis instance (`NEEDS-USER`).
 2. Connect the repository in Render using Blueprints (`render.yaml`), which defines:
    - `supplychainx-ml` (private service, SHA-256 verified model registry at `/app/registry`)
-   - `supplychainx-api` (web service, health check `/ready`)
+   - `supplychainx-api` (web service, health check `/healthz`: liveness, so a database outage does not restart it)
    - `supplychainx-worker` (background worker running `node src/worker.js`)
    - `supplychainx-web` (nginx reverse proxy on port `8080`)
 3. Populate every `sync: false` secret marked `NEEDS-USER` in the Render dashboard.
@@ -69,7 +69,7 @@ Run the zero-dependency smoke script against the live URL:
 BASE_URL=https://supplychainx-api.onrender.com node scripts/smoke-deploy.mjs
 ```
 
-Expected output checks `/health`, `/ready` (DB + Redis + ML), auth register/login, `/api/v1/dashboard/summary`, and `/api/v1/products`.
+Expected output checks `/health`, `/ready` (DB + Redis required; ML reported, `degraded` when down), auth register/login, `/api/v1/dashboard/summary`, and `/api/v1/products`.
 
 ## 6. Rollback Procedure
 

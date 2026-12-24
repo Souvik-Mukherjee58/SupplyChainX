@@ -5,12 +5,12 @@ import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { queueRepository } from '../../queues/repository.js';
 import { auditService } from '../audit/service.js';
-import { processAnomalyCheck } from '../../workflows/anomalyWorkflow.js';
+import { prepareAnomalyCheck, processAnomalyCheck } from '../../workflows/anomalyWorkflow.js';
 import {
   toAnomalyCheckEventPayload,
   toLowStockEventPayload,
 } from '../../workflows/eventPayloads.js';
-import { processLowStockReorder } from '../../workflows/reorderWorkflow.js';
+import { prepareLowStockReorder, processLowStockReorder } from '../../workflows/reorderWorkflow.js';
 import { dlqRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
@@ -20,35 +20,68 @@ import { dlqRepository } from './repository.js';
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').ListDlqQuery} ListDlqQuery */
 
+/** @param {{ payload?: unknown }} record */
+function recordPayloads(record) {
+  const rawRecord =
+    typeof record.payload === 'object' && record.payload !== null ? record.payload : {};
+  const nestedPayload = 'payload' in rawRecord ? rawRecord.payload : rawRecord;
+  return { rawRecord, nestedPayload };
+}
+
+/**
+ * Before the replay transaction (B2): the ML calls a replay needs, so none happen inside it.
+ * @param {{ record: { jobName: string, payload?: unknown }, config: AppConfig, fetchImpl: FetchFn }} params
+ */
+async function prepareDlqReplay({ record, config, fetchImpl }) {
+  const { nestedPayload } = recordPayloads(record);
+  if (record.jobName === 'inventory.low_stock') {
+    return prepareLowStockReorder({
+      payload: toLowStockEventPayload(nestedPayload),
+      config,
+      fetchImpl,
+    });
+  }
+  if (record.jobName === 'inventory.anomaly_check') {
+    return prepareAnomalyCheck({
+      payload: toAnomalyCheckEventPayload(nestedPayload),
+      config,
+      fetchImpl,
+    });
+  }
+  return null;
+}
+
 /**
  * @param {{
  *   record: { jobName: string, idempotencyKey: string, payload?: unknown },
  *   orgId: IdLike,
+ *   prepared: unknown,
  *   config: AppConfig,
- *   fetchImpl: FetchFn,
  *   session: MongoSession
  * }} params
  * @returns {Promise<Record<string, unknown>>}
  */
-async function executeDlqReplayJob({ record, orgId, config, fetchImpl, session }) {
-  const rawRecord =
-    typeof record.payload === 'object' && record.payload !== null ? record.payload : {};
-  const nestedPayload = 'payload' in rawRecord ? rawRecord.payload : rawRecord;
+async function executeDlqReplayJob({ record, orgId, prepared, config, session }) {
+  const { rawRecord, nestedPayload } = recordPayloads(record);
   /** @type {Record<string, unknown>} */
   let replayOutcome = { replayedJobName: record.jobName };
   if (record.jobName === 'inventory.low_stock') {
     replayOutcome = await processLowStockReorder({
       payload: toLowStockEventPayload(nestedPayload),
       eventKey: record.idempotencyKey,
+      prepared: /** @type {import('../../workflows/reorderWorkflow.js').PreparedReorder | null} */ (
+        prepared
+      ),
       config,
-      fetchImpl,
       session,
     });
   } else if (record.jobName === 'inventory.anomaly_check') {
     replayOutcome = await processAnomalyCheck({
       payload: toAnomalyCheckEventPayload(nestedPayload),
-      config,
-      fetchImpl,
+      prepared:
+        /** @type {import('../../workflows/anomalyWorkflow.js').PreparedAnomalyCheck | null} */ (
+          prepared
+        ),
       session,
     });
   }
@@ -82,6 +115,14 @@ async function replayDlqRecordInTx({
   config,
   fetchImpl,
 }) {
+  // Read the record outside the transaction only to make the replay's ML calls there (B2); the
+  // transaction reads it again and checks its status before writing anything.
+  const snapshot = await dlqRepository.findByIdAndOrg(id, orgId);
+  if (!snapshot) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
+  const prepared =
+    snapshot.status === 'REPLAYED'
+      ? null
+      : await prepareDlqReplay({ record: snapshot, config, fetchImpl });
   return withTransaction(async (session) => {
     const record = await dlqRepository.findByIdAndOrg(id, orgId, session);
     if (!record) throw new AppError(404, 'NOT_FOUND', 'Dead-letter record not found');
@@ -93,8 +134,8 @@ async function replayDlqRecordInTx({
     const replayOutcome = await executeDlqReplayJob({
       record,
       orgId,
+      prepared,
       config,
-      fetchImpl,
       session,
     });
     const updated = await dlqRepository.markReplayed({ id, orgId, actorUserId }, session);

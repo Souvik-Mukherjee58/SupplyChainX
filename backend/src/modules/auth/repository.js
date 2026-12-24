@@ -1,7 +1,7 @@
 // Purpose: Persistence for auth; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
-import { Organization, RefreshToken, User } from './model.js';
+import { Organization, PasswordResetToken, RefreshToken, User } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -65,6 +65,89 @@ export const authRepository = {
   },
 
   /**
+   * @param {{ orgId: IdLike, userId: IdLike, passwordHash: string }} params
+   * @param {MongoSession | null} [session]
+   */
+  async setUserPasswordHash({ orgId, userId, passwordHash }, session = null) {
+    return User.findOneAndUpdate(
+      scopedByIdFilter(userId, orgId),
+      { $set: { passwordHash } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    )
+      .select('-passwordHash')
+      .lean();
+  },
+
+  /**
+   * Store a new reset token and retire the user's earlier unused ones (F16).
+   * @param {{ orgId: IdLike, userId: IdLike, tokenHash: string, expiresAt: Date }} doc
+   * @param {MongoSession | null} [session]
+   */
+  async replaceResetToken({ orgId, userId, tokenHash, expiresAt }, session = null) {
+    const opts = session ? { session } : {};
+    await PasswordResetToken.updateMany(
+      scopedOrgFilter(orgId, { userId, usedAt: null }),
+      { $set: { usedAt: new Date() } },
+      opts
+    );
+    await PasswordResetToken.create([{ orgId, userId, tokenHash, expiresAt }], opts);
+  },
+
+  /**
+   * A live (unused, unexpired) reset token, found by the hash of the secret only its holder has.
+   * @param {string} tokenHash
+   */
+  async findLiveResetToken(tokenHash) {
+    return PasswordResetToken.findOne({
+      tokenHash,
+      usedAt: null,
+      expiresAt: { $gt: new Date() },
+    }).lean();
+  },
+
+  /**
+   * Use a reset token once: null if it was already used (a concurrent confirmation won).
+   * @param {{ id: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async useResetToken({ id, orgId }, session = null) {
+    return PasswordResetToken.findOneAndUpdate(
+      scopedByIdFilter(id, orgId, { usedAt: null }),
+      { $set: { usedAt: new Date() } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    ).lean();
+  },
+
+  /**
+   * Activate or deactivate a user of this org (F16).
+   * @param {{ userId: IdLike, orgId: IdLike, isActive: boolean }} params
+   * @param {MongoSession | null} [session]
+   */
+  async setUserActiveByOrg({ userId, orgId, isActive }, session = null) {
+    return User.findOneAndUpdate(
+      scopedByIdFilter(userId, orgId),
+      { $set: { isActive } },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    )
+      .select('-passwordHash')
+      .lean();
+  },
+
+  /**
+   * Revoke every live refresh token of a user in this org: all their sessions end (F16).
+   * @param {{ userId: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async revokeAllUserTokens({ userId, orgId }, session = null) {
+    const res = await RefreshToken.updateMany(
+      scopedOrgFilter(orgId, { userId, revokedAt: null }),
+      { $set: { revokedAt: new Date() } },
+      session ? { session } : {}
+    );
+    return res.modifiedCount ?? 0;
+  },
+
+  /**
    * @param {{ userId: IdLike, orgId: IdLike, role: UserRole }} params
    * @param {MongoSession | null} [session]
    */
@@ -99,8 +182,10 @@ export const authRepository = {
    * @param {MongoSession | null} [session]
    */
   async markRefreshTokenRotated({ id, replacedByTokenHash, revokedAt }, session = null) {
-    return RefreshToken.findByIdAndUpdate(
-      id,
+    // Conditional on the token still being live: of several concurrent rotations exactly one
+    // matches; the others get null and are handled as reuse (F6, ADR-037).
+    return RefreshToken.findOneAndUpdate(
+      { _id: id, revokedAt: null },
       { $set: { replacedByTokenHash, revokedAt } },
       { returnDocument: 'after', ...(session ? { session } : {}) }
     );

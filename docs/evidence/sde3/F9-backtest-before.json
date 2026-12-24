@@ -1,0 +1,82 @@
+{
+  "slow": {
+    "model": {
+      "wape": 3.3495,
+      "mase": 3.3551,
+      "bias": 2.8709,
+      "cases": 160
+    },
+    "seasonal_naive": {
+      "wape": 0.9694,
+      "mase": 0.8328,
+      "bias": -0.1581,
+      "cases": 160
+    },
+    "moving_average_8w": {
+      "wape": 0.8031,
+      "mase": 0.7037,
+      "bias": -0.1781,
+      "cases": 160
+    }
+  },
+  "medium": {
+    "model": {
+      "wape": 1.6776,
+      "mase": 1.5218,
+      "bias": 0.9133,
+      "cases": 160
+    },
+    "seasonal_naive": {
+      "wape": 1.0569,
+      "mase": 0.9144,
+      "bias": -0.0741,
+      "cases": 160
+    },
+    "moving_average_8w": {
+      "wape": 0.8514,
+      "mase": 0.7305,
+      "bias": -0.0936,
+      "cases": 160
+    }
+  },
+  "fast": {
+    "model": {
+      "wape": 0.6403,
+      "mase": 1.1279,
+      "bias": -0.0487,
+      "cases": 160
+    },
+    "seasonal_naive": {
+      "wape": 0.6863,
+      "mase": 1.0997,
+      "bias": -0.1333,
+      "cases": 160
+    },
+    "moving_average_8w": {
+      "wape": 0.5478,
+      "mase": 0.8655,
+      "bias": -0.1786,
+      "cases": 160
+    }
+  },
+  "intermittent": {
+    "model": {
+      "wape": 4.1435,
+      "mase": 80.3094,
+      "bias": 3.1353,
+      "cases": 160
+    },
+    "seasonal_naive": {
+      "wape": 1.1876,
+      "mase": 0.6296,
+      "bias": -0.2324,
+      "cases": 160
+    },
+    "moving_average_8w": {
+      "wape": 0.8912,
+      "mase": 0.5952,
+      "bias": -0.306,
+      "cases": 160
+    }
+  }
+}
