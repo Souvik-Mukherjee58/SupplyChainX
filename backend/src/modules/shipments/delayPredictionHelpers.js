@@ -7,6 +7,8 @@ import {
   supplierOnTimeRate,
 } from '../../integrations/mlFeatureMath.js';
 import { postMl } from '../../integrations/mlHttp.js';
+import { notificationRepository } from '../notifications/repository.js';
+import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 import { mlDelayAnswerSchema } from '../../integrations/mlContracts.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
@@ -98,4 +100,42 @@ export async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requ
     );
   }
   return /** @type {MlDelayResponse} */ (result.data);
+}
+
+/**
+ * A high-risk prediction alerts the shipment roles (Workflow B); otherwise null.
+ * @param {{
+ *   orgId: import('../../types/common.js').IdLike,
+ *   shipment: { _id: import('mongoose').Types.ObjectId, shipmentNumber: string, purchaseOrderId: import('../../types/common.js').IdLike },
+ *   po: { _id: import('mongoose').Types.ObjectId, poNumber: string, status: string } | null,
+ *   mlResult: MlDelayResponse,
+ *   session: import('../../types/common.js').MongoSession
+ * }} params
+ */
+export async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, session }) {
+  if (!mlResult.predictedDelayed) return null;
+  const affectedPos = po
+    ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber, status: po.status }]
+    : [];
+  return notificationRepository.create(
+    {
+      orgId,
+      type: 'shipment_delayed',
+      severity: mlResult.riskLevel === 'high' ? 'critical' : 'warning',
+      title: `Predicted delivery delay risk: ${shipment.shipmentNumber}`,
+      message: `ML predicted ${Math.round(mlResult.delayedProbability * 100)}% delay risk (${mlResult.riskLevel}) impacting PO ${po?.poNumber || shipment.purchaseOrderId}.`,
+      recipientRoles: [...SHIPMENT_ALERT_ROLES],
+      entityType: 'shipment',
+      entityId: shipment._id.toString(),
+      metadata: {
+        workflow: 'B',
+        shipmentNumber: shipment.shipmentNumber,
+        delayedProbability: mlResult.delayedProbability,
+        riskLevel: mlResult.riskLevel,
+        affectedPos,
+        isSyntheticData: true,
+      },
+    },
+    session
+  );
 }

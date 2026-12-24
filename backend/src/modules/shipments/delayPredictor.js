@@ -4,14 +4,21 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { emitNotification } from '../../realtime/socket.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
+import {
+  DuplicatePredictionError,
+  freshDuplicate,
+  persistUnlessDuplicate,
+} from './delayPredictionDedup.js';
 import { auditService } from '../audit/service.js';
 import { anomalyRepository } from '../anomalies/repository.js';
-import { notificationRepository } from '../notifications/repository.js';
 import { procurementRepository } from '../procurement/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
 import { shipmentRepository } from './repository.js';
-import { buildDelayMlInputs, fetchDelayMlPrediction } from './delayPredictionHelpers.js';
-import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
+import {
+  buildDelayMlInputs,
+  createDelayNotificationIfNeeded,
+  fetchDelayMlPrediction,
+} from './delayPredictionHelpers.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
@@ -25,46 +32,10 @@ import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 /**
  * @param {{
  *   orgId: IdLike,
- *   shipment: { _id: import('mongoose').Types.ObjectId, shipmentNumber: string, purchaseOrderId: IdLike },
- *   po: { _id: import('mongoose').Types.ObjectId, poNumber: string, status: string } | null,
- *   mlResult: MlDelayResponse,
- *   session: MongoSession
- * }} params
- */
-async function createDelayNotificationIfNeeded({ orgId, shipment, po, mlResult, session }) {
-  if (!mlResult.predictedDelayed) return null;
-  const affectedPos = po
-    ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber, status: po.status }]
-    : [];
-  return notificationRepository.create(
-    {
-      orgId,
-      type: 'shipment_delayed',
-      severity: mlResult.riskLevel === 'high' ? 'critical' : 'warning',
-      title: `Predicted delivery delay risk: ${shipment.shipmentNumber}`,
-      message: `ML predicted ${Math.round(mlResult.delayedProbability * 100)}% delay risk (${mlResult.riskLevel}) impacting PO ${po?.poNumber || shipment.purchaseOrderId}.`,
-      recipientRoles: [...SHIPMENT_ALERT_ROLES],
-      entityType: 'shipment',
-      entityId: shipment._id.toString(),
-      metadata: {
-        workflow: 'B',
-        shipmentNumber: shipment.shipmentNumber,
-        delayedProbability: mlResult.delayedProbability,
-        riskLevel: mlResult.riskLevel,
-        affectedPos,
-        isSyntheticData: true,
-      },
-    },
-    session
-  );
-}
-
-/**
- * @param {{
- *   orgId: IdLike,
  *   shipmentId: import('mongoose').Types.ObjectId,
  *   mlInputs: DelayMlInputs,
  *   mlResult: MlDelayResponse,
+ *   affectedPos: Array<{ purchaseOrderId: string, poNumber: string }>,
  *   session: MongoSession
  * }} params
  */
@@ -73,6 +44,7 @@ async function recordDelayPredictionLogAndUpdate({
   shipmentId,
   mlInputs,
   mlResult,
+  affectedPos,
   session,
 }) {
   const log = await anomalyRepository.createPredictionLog(
@@ -96,18 +68,22 @@ async function recordDelayPredictionLogAndUpdate({
     },
     session
   );
-  await shipmentRepository.updateLatestDelayPrediction(
+  const stored = await shipmentRepository.updateLatestDelayPrediction(
     {
       shipmentId,
       orgId,
       prediction: {
         predictionLogId: log._id.toString(),
+        inputsHash: log.inputsHash,
+        affectedPos,
         ...mlResult,
         predictedAt: new Date(),
       },
     },
     session
   );
+  // A6: a concurrent identical prediction won; roll this one back (log included).
+  if (!stored) throw new DuplicatePredictionError();
   return log;
 }
 
@@ -133,12 +109,14 @@ async function persistDelayPredictionInTx({
   actorRole,
   requestId,
 }) {
+  const affectedPos = po ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber }] : [];
   return withTransaction(async (session) => {
     const log = await recordDelayPredictionLogAndUpdate({
       orgId,
       shipmentId: shipment._id,
       mlInputs,
       mlResult,
+      affectedPos,
       session,
     });
     const notification = await createDelayNotificationIfNeeded({
@@ -171,8 +149,9 @@ async function persistDelayPredictionInTx({
         shipmentId: shipment._id.toString(),
         predictionLogId: log._id.toString(),
         inputsHash: log.inputsHash,
-        affectedPos: po ? [{ purchaseOrderId: po._id.toString(), poNumber: po.poNumber }] : [],
+        affectedPos,
         ...mlResult,
+        deduplicated: false,
       },
       notification,
     };
@@ -218,17 +197,26 @@ export async function executePredictDeliveryDelay({
   ]);
 
   const mlInputs = buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, isPeakSeason });
+  // A6: the same inputs within a day answer with the latest prediction: no ML call, no new
+  // log, no second alert.
+  const inputsHash = hashMlInputs(mlInputs);
+  const duplicate = freshDuplicate(shipment, inputsHash);
+  if (duplicate) return duplicate;
   const mlResult = await fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId });
-
-  const { result, notification } = await persistDelayPredictionInTx({
-    orgId,
-    shipment,
-    po,
-    mlInputs,
-    mlResult,
-    actorUserId,
-    actorRole,
-    requestId,
+  const { result, notification } = await persistUnlessDuplicate({
+    persist: () =>
+      persistDelayPredictionInTx({
+        orgId,
+        shipment,
+        po,
+        mlInputs,
+        mlResult,
+        actorUserId,
+        actorRole,
+        requestId,
+      }),
+    loadLatest: () => shipmentRepository.findByIdAndOrg(id, orgId),
+    inputsHash,
   });
 
   if (io && notification) {
