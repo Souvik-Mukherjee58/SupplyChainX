@@ -1,7 +1,8 @@
 // Purpose: Business rules for inventory; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
 import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
-import { withTransaction } from '../../utils/transactions.js';
+import { TRANSACTION_BUDGET_MS, withTransaction } from '../../utils/transactions.js';
+import { withKeyedLocks } from '../../utils/keyedLock.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { inventoryRepository } from './repository.js';
 import { executeMovementInSession } from './movementHelpers.js';
@@ -15,6 +16,18 @@ import { executeMovementInSession } from './movementHelpers.js';
 /** @typedef {import('../../types/requests.js').ListMovementsQuery} ListMovementsQuery */
 
 export { computeAvgCostPaise, computeProportionalValuePaise };
+
+/**
+ * The balance rows a movement writes: its own, and the destination's for a transfer.
+ * @param {{ orgId: IdLike, data: CreateMovementInput }} params
+ */
+function balanceLockKeys({ orgId, data }) {
+  const key = (/** @type {string} */ warehouseId) =>
+    `balance:${String(orgId)}:${String(data.productId).toLowerCase()}:${String(warehouseId).toLowerCase()}`;
+  return data.type === 'transfer'
+    ? [key(data.warehouseId), key(data.destinationWarehouseId)]
+    : [key(data.warehouseId)];
+}
 
 export const inventoryService = {
   /** @param {ListBalancesQuery & { orgId: IdLike }} params */
@@ -84,10 +97,17 @@ export const inventoryService = {
    */
   async recordMovement({ completeIdempotency = null, ...params }, externalSession = null) {
     if (externalSession) return executeMovementInSession(params, externalSession);
-    return withTransaction(async (session) => {
-      const result = await executeMovementInSession(params, session);
-      await completeIdempotency?.(session, result);
-      return result;
-    });
+    // J2: movements on the same balance queue in this process instead of colliding in MongoDB;
+    // the wait and the transaction share one time budget.
+    return withKeyedLocks(balanceLockKeys(params), TRANSACTION_BUDGET_MS, (waitedMs) =>
+      withTransaction(
+        async (session) => {
+          const result = await executeMovementInSession(params, session);
+          await completeIdempotency?.(session, result);
+          return result;
+        },
+        { budgetMs: TRANSACTION_BUDGET_MS - waitedMs }
+      )
+    );
   },
 };

@@ -1,5 +1,6 @@
 // Purpose: Runs a stock movement inside one transaction: balance, ledger row, audit and outbox events commit together.
 // @ts-check
+import mongoose from 'mongoose';
 import { AppError } from '../../utils/envelope.js';
 import { queueRepository } from '../../queues/repository.js';
 import { auditService } from '../audit/service.js';
@@ -7,6 +8,7 @@ import { productRepository } from '../products/repository.js';
 import { warehouseRepository } from '../warehouses/repository.js';
 import { applyMovementDelta } from './movementMath.js';
 import { inventoryRepository } from './repository.js';
+import { balanceRepository } from './balance.repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
@@ -84,14 +86,20 @@ async function emitMovementOutbox({
  * @param {{ orgId: IdLike, productId: string, warehouseId: string, session: MongoSession }} params
  */
 async function resolveMovementEntities({ orgId, productId, warehouseId, session }) {
+  // J2: lock the hot row first (see balanceRepository.findOrCreateBalance). A balance created
+  // here for an unknown product or warehouse is rolled back with the transaction below.
+  const sourceBalance = await balanceRepository.findOrCreateBalance(
+    {
+      orgId,
+      productId: new mongoose.Types.ObjectId(String(productId)),
+      warehouseId: new mongoose.Types.ObjectId(String(warehouseId)),
+    },
+    session
+  );
   const product = await productRepository.findByIdAndOrg(productId, orgId, session);
   if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');
   const warehouse = await warehouseRepository.findByIdAndOrg(warehouseId, orgId, session);
   if (!warehouse) throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
-  const sourceBalance = await inventoryRepository.findOrCreateBalance(
-    { orgId, productId: product._id, warehouseId: warehouse._id },
-    session
-  );
   return { product, warehouse, sourceBalance };
 }
 
@@ -184,7 +192,7 @@ export async function executeMovementInSession(
     session,
   });
   const delta = await applyMovementDelta({ orgId, sourceBalance, product, data, session });
-  await inventoryRepository.saveBalance(sourceBalance, session);
+  await balanceRepository.saveBalance(sourceBalance, session);
 
   const movement = await createMovementAndAudit({
     orgId,
