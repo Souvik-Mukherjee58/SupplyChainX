@@ -20,3 +20,9 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **Measured:** p50, p95 and max went from 10.6, 14.4 and 16.0 s to 2.4, 3.9 and 4.0 s. Attempts went from 20–50 to 1, and the balances are exact.
 - **Schema:** `InventoryBalance` gains `revision` (default 0). It is additive and not exposed as an input.
 - **Existing test changed:** `backend/tests/unit/db-failover-bounds.test.js` ("a transaction that keeps failing transiently stops at its budget"). That test was written in overnight 3. When the budget runs out the error is now the 503 that wraps the driver's error, so the label is asserted on `err.cause`. Every other assertion is kept (elapsed time, retried, aborted each attempt).
+
+## D3. J3/R10: a pre-per-user key record gets 422, not a replay
+
+- **What:** an Idempotency-Key record with no `userId` (written before H2) is neither replayed nor taken over; the request gets `422 IDEMPOTENCY_KEY_CONFLICT`, asking for a new key.
+- **Why:** whose record it was cannot be known. Replaying it could return one user's response to another (R10). Ignoring it could run a pre-deploy request twice. Refusing it does neither.
+- **Existing test changed:** `backend/tests/integration/idempotency-lease.test.js`, "a record written before keys were per user still replays within the org". It now asserts the opposite: a 422 for both users, no replay header, still one movement. The old assertion described the behaviour R10 reports as the defect.
