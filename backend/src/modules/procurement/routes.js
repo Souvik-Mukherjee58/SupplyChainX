@@ -103,9 +103,11 @@ function registerPurchaseOrderRoutes(router) {
  * @param {import('express').Router} router
  */
 function registerReorderSettingsRoutes(router) {
+  // Readable by every role that sees requisitions, which these settings size (review R13);
+  // changing them is an org-level decision.
   router.get(
     '/reorder-settings',
-    requirePermission('org', 'read'),
+    requirePermission('requisitions', 'read'),
     asyncHandler(procurementController.getReorderSettings)
   );
   router.patch(

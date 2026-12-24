@@ -2044,7 +2044,7 @@
             "bearerAuth": []
           }
         ],
-        "x-permission": "org:read",
+        "x-permission": "requisitions:read",
         "parameters": [],
         "responses": {
           "default": {
