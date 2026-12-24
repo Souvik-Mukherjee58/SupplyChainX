@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/api.js').InventoryBalanceDto} InventoryBalanceDto */
@@ -68,10 +69,13 @@ export function useInventoryQueries({ tab, page, lowStockOnly, canMove }) {
  */
 export function useRecordMovementMutation(handlers = {}) {
   const queryClient = useQueryClient();
+  const keys = useIdempotencyKeys('ui-mov');
+  const path = '/inventory/movements';
   return useMutation({
     mutationFn: (/** @type {Record<string, unknown>} */ body) =>
-      apiRequest('/inventory/movements', { method: 'POST', body }),
-    onSuccess: () => {
+      apiRequest(path, { method: 'POST', body, headers: keys.headersFor(path, body) }),
+    onSuccess: (_data, body) => {
+      keys.settle(path, body);
       queryClient.invalidateQueries({ queryKey: ['inventory'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       handlers.onSuccess?.();

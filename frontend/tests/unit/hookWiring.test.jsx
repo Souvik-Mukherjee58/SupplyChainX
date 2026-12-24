@@ -480,7 +480,15 @@ const MUTATION_CASES = [
     name: 'create requisition',
     useCase: (h) => useProcurementMutations(h),
     run: (r) => r.createReqMut.mutate({ items: [] }),
-    call: ['/procurement/requisitions', { method: 'POST', body: { items: [] } }],
+    // F10 (J5): a requisition is created with an Idempotency-Key, like a shipment.
+    call: [
+      '/procurement/requisitions',
+      {
+        method: 'POST',
+        body: { items: [] },
+        headers: { 'Idempotency-Key': expect.stringMatching(/^ui-proc-[0-9a-f-]{36}$/) },
+      },
+    ],
     invalidates: ['["procurement"]', '["inventory"]', '["dashboard"]'],
     success: 'onCreateSuccess',
     forwardsErrors: true,

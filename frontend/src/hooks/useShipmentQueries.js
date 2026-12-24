@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/operations.js').DelayPredictionDto} DelayPredictionDto */
@@ -43,14 +44,16 @@ export function useShipmentQueries(page, loadPoOptions) {
 export function useShipmentMutations(handlers) {
   const queryClient = useQueryClient();
 
+  const keys = useIdempotencyKeys('ui-shp');
   const createMut = useMutation({
     mutationFn: (/** @type {Record<string, unknown>} */ body) =>
       apiRequest('/shipments', {
         method: 'POST',
         body,
-        headers: { 'Idempotency-Key': `ui-shp-${crypto.randomUUID()}` },
+        headers: keys.headersFor('/shipments', body),
       }),
-    onSuccess: () => {
+    onSuccess: (_data, body) => {
+      keys.settle('/shipments', body);
       queryClient.invalidateQueries({ queryKey: ['shipments'] });
       handlers.onCreateSuccess?.();
     },
