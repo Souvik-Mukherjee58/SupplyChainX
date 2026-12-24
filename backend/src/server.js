@@ -77,6 +77,20 @@ function startInProcessWorker(config, logger, redisClient) {
 }
 
 /**
+ * Log a promise rejection nobody handled instead of letting Node end the API process on it
+ * (audit-1 F2: one failed background call must not take every request down with it).
+ * @param {LoggerLike} logger
+ */
+function registerProcessGuards(logger) {
+  process.on('unhandledRejection', (reason) => {
+    logger.error(
+      { err: reason instanceof Error ? reason.message : String(reason) },
+      'Unhandled promise rejection'
+    );
+  });
+}
+
+/**
  * Idempotent schema migrations run on every start (H2: drop the org-wide Idempotency-Key index).
  * A failure is logged, not fatal: the API still works, and the next start retries.
  * @param {LoggerLike} logger
@@ -112,6 +126,7 @@ export async function startServer({
   registerSignals = true,
 }) {
   assertProductionSecrets(config);
+  if (registerSignals) registerProcessGuards(logger);
   await connect(config.MONGO_URI);
   await runStartupMigrations(logger);
   const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(

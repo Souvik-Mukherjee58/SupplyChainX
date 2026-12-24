@@ -105,9 +105,9 @@ function registerCoreMiddleware(app, { config, logger }) {
 
 /**
  * @param {import('express').Express} app
- * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>> }} params
+ * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>>, logger: LoggerLike }} params
  */
-function registerInfraRoutes(app, { config, checkReady }) {
+function registerInfraRoutes(app, { config, checkReady, logger }) {
   app.get(
     '/metrics',
     async (
@@ -118,12 +118,18 @@ function registerInfraRoutes(app, { config, checkReady }) {
       if (!isInternalMetricsRequest(req, config)) {
         return next(new ForbiddenError('Internal only'));
       }
-      await refreshInfraMetrics({
-        getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
-        workflowsQueue: app.locals.workflowsQueue || null,
-      });
-      res.set('Content-Type', metricsRegistry.contentType);
-      return res.end(await metricsRegistry.metrics());
+      try {
+        // A database or queue that cannot be read (for example during an election) leaves the
+        // infra gauges at their last values; the scrape still answers (audit-1 F2).
+        await refreshInfraMetrics({
+          getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
+          workflowsQueue: app.locals.workflowsQueue || null,
+        }).catch((err) => logger.warn({ err: String(err) }, 'Infra metrics refresh failed'));
+        res.set('Content-Type', metricsRegistry.contentType);
+        return res.end(await metricsRegistry.metrics());
+      } catch (err) {
+        return next(err);
+      }
     }
   );
   // Liveness: the process answers. Never checks dependencies, so a database outage does not make
@@ -213,7 +219,7 @@ export function createApp(options) {
   app.locals.userRateLimiter = rateLimiter;
 
   registerCoreMiddleware(app, { config, logger });
-  registerInfraRoutes(app, { config, checkReady });
+  registerInfraRoutes(app, { config, checkReady, logger });
   app.use('/api/v1', rateLimiter);
   const inviteDelivery = options.inviteDelivery ?? createLoggingInviteDelivery(logger);
   // app.locals.io is attached after the app is built (server.js), so it is read when used.
