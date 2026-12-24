@@ -96,3 +96,30 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **A14:** the sign-up limit reuses `AUTH_RATE_LIMIT_MAX` over a one-hour window, the same knob as login (15 minutes). No new configuration. CI's k6, e2e and Compose jobs already set this knob or register only a handful of orgs.
 - **A16:** lock wait 10 s and stale lock 60 s. A promotion takes milliseconds, and promotions run offline.
 - **No existing test changed.** `recordDeadLetter` moved to `queues/deadLetter.js` and is re-exported from `queues/processor.js`, so existing imports keep working. The registry's lock and errors are in `app/registry_lock.py`, to keep files under 250 lines.
+
+## E13. H6: root causes from the failed logs, product fix for chaos, and how the repeats run
+
+- **What:**
+  - **Chaos** failed three times in the MongoDB step-down check (runs 51359407337; 51566479948 attempts 1 and 2). Each time one request out of 80 got curl `000`: no response within the drill's 10 s client timeout.
+    - **Cause, in the product:** server selection waited the driver's default 30 s, and transactions retried transient errors inside the driver's `withTransaction` for up to 120 s, with our outer loop adding 25 more attempts. A request issued at the moment of the step-down could wait longer than the election.
+    - **Fix:** server selection gives up after 5 s, each transaction has an 8 s budget (passed to the session as `defaultTimeoutMS`, so the driver's retries are bounded too), and the driver's operation timeout maps to 503.
+  - **e2e** failed once (run 51566479948, attempt 1) on `getByText('520')`, which matched six elements.
+    - **Cause, in the test:** seeded names embed `Date.now()`, and that timestamp contained "520".
+    - **Fix:** the check now matches the balance cell exactly.
+  - **No time limit, retry count or sleep was changed.** The failing checks did not depend on a fixed sleep.
+- **Repeats:** a temporary workflow (`.github/workflows/flaky-repeat.yml`) runs the chaos and e2e jobs 10 times each in a matrix. It runs on push to this branch and also has `workflow_dispatch`. GitHub only dispatches workflows that exist on the default branch, so on this branch it runs on push. It is removed before the final commit.
+- **Why not reproduce before fixing:** both root causes were visible in the failed runs' logs. The failure rate is low (three chaos failures across many runs), so ten pre-fix repeats would probably all pass and prove nothing. The repeats are used as the acceptance test after the fix.
+- **Existing test changed:** `frontend/e2e/workflow-c-anomaly.spec.js`, one locator, from a substring match to an exact match on the balance cell. It asserts the same value, more precisely.
+- **Also:** the idempotency store and reorder settings use `returnDocument: 'after'` instead of Mongoose's deprecated `new: true`.
+
+## E14. H7: fixing R1 to R3, and one existing test changed
+
+- **R1:** a client disconnect no longer frees the key. The handler can still commit, and it settles the record when it answers; if the process dies, the lease covers it.
+- **R2:** when storing a completed record fails, completion keeps retrying in the background for half the lease. A process crash between commit and the first write remains a residual risk of any lease-based key, and is stated in ADR-045 and the report.
+- **R3:** `withTransaction` runs its own loop (start, callback, commit, abort).
+  - **Unreachable server:** retries only start while a 5 s server-selection window fits in a 9 s budget.
+  - **Errors the server answered** (write conflicts) are not timed; they keep an attempt cap of 500. The driver's loop, used before, had no count limit.
+  - **Unknown commit result:** only the commit is retried. The old outer loop re-ran the whole transaction on this label, which could apply it twice.
+  - A first version applied the reserve to every transient error. That made 11 of 200 concurrent movements fail with 503 in the concurrency suite, and was corrected.
+- **Existing test changed:** `backend/tests/integration/reliability-and-observability.test.js` ("retries Mongo transient transaction errors cleanly"). Its session double now implements `startTransaction`, `commitTransaction`, `abortTransaction` and `inTransaction` instead of `withTransaction`, because the helper no longer calls the driver's `withTransaction`. The assertions are unchanged: three attempts, then the committed value.
+- **Low findings R4 to R15:** recorded in `review.md`, not fixed.

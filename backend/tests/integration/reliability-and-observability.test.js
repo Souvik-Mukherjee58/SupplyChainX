@@ -254,16 +254,25 @@ describe('B1 Observability, B5 Failure Injection & B6 Reliability', () => {
 
   it('B5 & B6: retries Mongo transient transaction errors cleanly, verifies ML /ready check, and drains graceful shutdown', async () => {
     let attempts = 0;
+    // H6: withTransaction drives the explicit transaction API (start, commit, abort).
+    let active = false;
     const fakeSession = {
-      withTransaction: async (fn) => {
+      startTransaction: () => {
+        active = true;
+      },
+      commitTransaction: async () => {
         attempts += 1;
         if (attempts < 3) {
           const err = new Error('WriteConflict');
           err.errorLabels = ['TransientTransactionError'];
           throw err;
         }
-        return fn();
+        active = false;
       },
+      abortTransaction: async () => {
+        active = false;
+      },
+      inTransaction: () => active,
       endSession: async () => {},
     };
 

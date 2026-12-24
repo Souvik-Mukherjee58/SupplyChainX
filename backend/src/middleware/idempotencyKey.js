@@ -26,30 +26,67 @@ function inProgress(res, leaseExpiresAt) {
   );
 }
 
+/** First retry delay when storing a completed response fails; doubles each time. */
+const SETTLE_RETRY_BASE_MS = 100;
+
 /**
- * The response is sent only after the record is settled, so a client that retries the moment it
- * sees a 2xx is replayed instead of told the request is still in progress. Settling is fenced by
- * the lease: if the key was taken over meanwhile, this request's result is not stored. If storing
- * fails the record stays IN_PROGRESS until its lease ends, and a retry then takes it over.
+ * Store the completed response, retrying in the background while the lease lasts (review R2):
+ * if the work committed but the first write of its record failed, a retry after the lease must
+ * replay it, not take the key over and run the work again. Fenced by the lease token.
+ * @param {Lease & { statusCode: number, body: unknown, leaseMs: number }} params
+ */
+function completeWithRetry({ leaseMs, ...completion }) {
+  const deadline = Date.now() + leaseMs / 2;
+  /** @param {number} delay */
+  const attempt = async (delay) => {
+    try {
+      await idempotencyStore.complete(completion);
+      return true;
+    } catch {
+      if (Date.now() + delay >= deadline) return false;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return attempt(delay * 2);
+    }
+  };
+  return attempt(SETTLE_RETRY_BASE_MS);
+}
+
+/**
+ * The response is sent after the first attempt to settle the record, so a client that retries
+ * the moment it sees a 2xx is replayed instead of told the request is still in progress. If that
+ * attempt fails, completion keeps retrying in the background (R2). Settling is fenced by the
+ * lease: if the key was taken over meanwhile, this request's result is not stored.
+ * A client that disconnects does not free the key (review R1): the handler may still commit, and
+ * it settles the record when it answers; a crash is covered by the lease.
  * @param {ExpressResponse} res
  * @param {Lease} lease
+ * @param {number} leaseMs
  */
-function attachResponsePersistence(res, lease) {
+function attachResponsePersistence(res, lease, leaseMs) {
   const originalJson = res.json.bind(res);
   /** @param {unknown} body */
   res.json = (body) => {
-    const settle =
-      res.statusCode >= 200 && res.statusCode < 300
-        ? idempotencyStore.complete({ ...lease, statusCode: res.statusCode, body })
-        : idempotencyStore.release(lease);
-    Promise.resolve(settle)
-      .catch(() => {})
-      .finally(() => originalJson(body));
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      let sent = false;
+      const send = () => {
+        if (!sent) originalJson(body);
+        sent = true;
+      };
+      const first = idempotencyStore
+        .complete({ ...lease, statusCode: res.statusCode, body })
+        .then(send, () => {
+          send();
+          return completeWithRetry({ ...lease, statusCode: res.statusCode, body, leaseMs });
+        });
+      first.catch(() => {});
+    } else {
+      idempotencyStore
+        .release(lease)
+        .catch(() => {})
+        .finally(() => originalJson(body));
+    }
     return res;
   };
-  res.on('close', () => {
-    if (!res.writableEnded) idempotencyStore.release(lease).catch(() => {});
-  });
 }
 
 /**
@@ -140,7 +177,7 @@ export function idempotencyKeyMiddleware({ leaseMs = DEFAULT_LEASE_MS } = {}) {
       const outcome = await claimKey({ req, res, key, leaseMs });
       if ('replayed' in outcome) return undefined;
       if ('error' in outcome) return next(outcome.error);
-      attachResponsePersistence(res, outcome.lease);
+      attachResponsePersistence(res, outcome.lease, leaseMs);
       return next();
     } catch (err) {
       return next(err);
