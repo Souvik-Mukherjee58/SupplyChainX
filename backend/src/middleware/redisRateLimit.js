@@ -86,6 +86,9 @@ async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessa
 }
 
 /**
+ * The limiter runs twice on an authenticated request: before authentication for every /api/v1
+ * request, and again from `authenticate` once the user is known. Each request is charged once
+ * per key (A14): the IP on the first pass, the user on the first pass that knows the user.
  * @param {{
  *   syncLimiters: () => { ipLimiter: RateLimiterMemory | RateLimiterRedis, userLimiter: RateLimiterMemory | RateLimiterRedis },
  *   maxPerIp: number,
@@ -94,17 +97,25 @@ async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessa
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
  */
 function buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser }) {
+  /** @type {WeakMap<object, { ip: boolean, user: boolean }>} */
+  const charged = new WeakMap();
   return async (req, res, next) => {
     const { ipLimiter, userLimiter } = syncLimiters();
+    const done = charged.get(req) ?? { ip: false, user: false };
+    charged.set(req, done);
     try {
-      await enforceRateLimitKey({
-        limiter: ipLimiter,
-        key: req.ip || 'unknown',
-        maxPoints: maxPerIp,
-        res,
-        exceededMessage: 'IP rate limit exceeded. Try again shortly.',
-      });
-      if (req.user?.userId) {
+      if (!done.ip) {
+        done.ip = true;
+        await enforceRateLimitKey({
+          limiter: ipLimiter,
+          key: req.ip || 'unknown',
+          maxPoints: maxPerIp,
+          res,
+          exceededMessage: 'IP rate limit exceeded. Try again shortly.',
+        });
+      }
+      if (req.user?.userId && !done.user) {
+        done.user = true;
         await enforceRateLimitKey({
           limiter: userLimiter,
           key: String(req.user.userId),

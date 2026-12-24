@@ -78,7 +78,22 @@ export function createAuthRouter(
       next(new RateLimitError('Too many login attempts, please try again later')),
   });
 
-  router.post('/register', validate({ body: registerSchema }), asyncHandler(controller.register));
+  // A14: sign-up creates an org and a user, so it is limited per IP like login (over an hour).
+  const registerLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: authRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, _res, next) =>
+      next(new RateLimitError('Too many sign-ups from this address, please try again later')),
+  });
+
+  router.post(
+    '/register',
+    registerLimiter,
+    validate({ body: registerSchema }),
+    asyncHandler(controller.register)
+  );
   router.post(
     '/login',
     loginLimiter,
