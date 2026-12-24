@@ -12,8 +12,8 @@ afterEach(() => {
 
 const oid = () => new mongoose.Types.ObjectId();
 
-/** @param {any} orgId @param {any} productId @param {string | null} warehouseId @param {number} predicted @param {Date} created */
-const forecastLog = (orgId, productId, warehouseId, predicted, created) => ({
+/** @param {{ orgId: any, productId: any, warehouseId: string | null, predicted: number, created: Date }} p */
+const forecastLog = ({ orgId, productId, warehouseId, predicted, created }) => ({
   orgId,
   modelName: 'demand_forecast',
   modelVersion: 'v1',
@@ -37,9 +37,11 @@ describe('analytics queries (A9)', () => {
     const created = new Date(Date.now() - 30 * 86400000);
     const products = [oid(), oid(), oid(), oid(), oid()];
     await PredictionLog.insertMany([
-      ...products.map((p) => forecastLog(orgId, p, String(wh), 10, created)),
+      ...products.map((p) =>
+        forecastLog({ orgId, productId: p, warehouseId: String(wh), predicted: 10, created })
+      ),
       // An org-wide forecast is not scored against one warehouse's demand.
-      forecastLog(orgId, products[0], null, 1000, created),
+      forecastLog({ orgId, productId: products[0], warehouseId: null, predicted: 1000, created }),
     ]);
     await StockMovement.collection.insertMany(
       products.map((p) => ({
