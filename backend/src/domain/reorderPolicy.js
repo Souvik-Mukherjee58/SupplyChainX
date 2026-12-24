@@ -14,6 +14,12 @@ export const DEFAULT_LEAD_TIME_DAYS = 14;
 export const REORDER_HISTORY_DAYS = 364;
 /** Weeks of history needed before the spread of weekly demand is measured. */
 const MIN_WEEKS_FOR_SPREAD = 4;
+/** Longest supplier lead time the API accepts. */
+export const MAX_LEAD_TIME_DAYS = 365;
+/** Longest review period an org may set. */
+export const MAX_REVIEW_PERIOD_DAYS = 90;
+/** Longest protection period a reorder can ask the ML service for (review R4). */
+export const MAX_PROTECTION_DAYS = MAX_LEAD_TIME_DAYS + MAX_REVIEW_PERIOD_DAYS;
 export const SERVICE_LEVEL_MIN = 0.5;
 export const SERVICE_LEVEL_MAX = 0.995;
 

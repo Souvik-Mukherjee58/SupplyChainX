@@ -1,6 +1,7 @@
 // Purpose: Zod request schemas for suppliers; the single source of input validation at the HTTP boundary.
 // @ts-check
 import { z } from 'zod';
+import { MAX_LEAD_TIME_DAYS } from '../../domain/reorderPolicy.js';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 
 export const supplierIdParamSchema = z.object({
@@ -36,7 +37,7 @@ export const createSupplierSchema = z.object({
     email: z.string().trim().email().toLowerCase(),
     phone: z.string().trim().max(40).optional().default(''),
   }),
-  leadTimeDays: z.number().int().min(1).max(365).default(7),
+  leadTimeDays: z.number().int().min(1).max(MAX_LEAD_TIME_DAYS).default(7),
   documents: z.array(supplierDocumentInputSchema).optional().default([]),
   isActive: z.boolean().optional().default(true),
 });

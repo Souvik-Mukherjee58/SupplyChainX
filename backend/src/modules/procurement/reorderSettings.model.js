@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import {
   DEFAULT_REVIEW_PERIOD_DAYS,
   DEFAULT_SERVICE_LEVEL,
+  MAX_REVIEW_PERIOD_DAYS,
   SERVICE_LEVEL_MAX,
   SERVICE_LEVEL_MIN,
 } from '../../domain/reorderPolicy.js';
@@ -17,7 +18,12 @@ const reorderSettingsSchema = new mongoose.Schema(
       max: SERVICE_LEVEL_MAX,
       default: DEFAULT_SERVICE_LEVEL,
     },
-    reviewPeriodDays: { type: Number, min: 1, max: 90, default: DEFAULT_REVIEW_PERIOD_DAYS },
+    reviewPeriodDays: {
+      type: Number,
+      min: 1,
+      max: MAX_REVIEW_PERIOD_DAYS,
+      default: DEFAULT_REVIEW_PERIOD_DAYS,
+    },
     updatedBy: { type: mongoose.Schema.Types.ObjectId, default: null },
   },
   { timestamps: true }
