@@ -1,0 +1,10 @@
+﻿ ❯ tests/PasswordReset.test.jsx (6 tests | 6 failed) 25378ms
+     × is linked from the login page 5024ms
+     × requests a link and shows the same message whether or not the email exists 292ms
+     × validates the email locally 5018ms
+     × sets a new password from the link token and sends the user to sign in 5012ms
+     × shows the API error for a used or expired link 5006ms
+     × without a token in the link, says so instead of showing the form 5014ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed (6)
+   Duration  28.88s (tests 89%, environment 5%, import 4%, setup 1%, transform 1%)
