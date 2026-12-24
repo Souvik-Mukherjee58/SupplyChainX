@@ -153,3 +153,37 @@ def test_no_quantile_without_enough_history() -> None:
 def test_service_level_outside_the_supported_range_is_rejected() -> None:
     with pytest.raises(ValueError):
         _request([5.0] * 4, service_level=0.999)
+
+
+def test_weeks_without_demand_up_to_as_of_count_and_the_current_week_is_dropped() -> None:
+    """Review R6: a SKU that stopped selling weeks ago is not forecast as if it sold last week."""
+    from app.explain import observed_weekly_series
+
+    start = date(2026, 1, 5)  # a Monday
+    points = [HistoryPoint(date=start + timedelta(weeks=i), quantity=10) for i in range(10)]
+    # Demand stopped after week 9; asked five weeks later, mid-week (Wednesday).
+    as_of = start + timedelta(weeks=15, days=2)
+    partial = HistoryPoint(date=as_of - timedelta(days=1), quantity=99)
+    last_week, series = observed_weekly_series([*points, partial], as_of)
+    assert series == [10.0] * 10 + [0.0] * 5
+    assert last_week == start + timedelta(weeks=14)
+    # Without as_of the series ends at the last week with demand, as before.
+    _, unpadded = observed_weekly_series(points)
+    assert unpadded == [10.0] * 10
+
+
+def test_the_quantile_uses_the_padded_series_when_as_of_is_given() -> None:
+    # A steady seller (10 a week) that has not sold for 30 weeks: its demand quantile drops.
+    weekly = [10.0] * 20
+    req = _request(weekly, service_level=0.95, protection_days=21)
+    quiet = _request(
+        weekly,
+        service_level=0.95,
+        protection_days=21,
+        as_of=req.history[-1].date + timedelta(weeks=31, days=3),
+    )
+    recent = run_demand_forecast(_active(), req)
+    stale = run_demand_forecast(_active(), quiet)
+    assert stale.history_weeks == recent.history_weeks + 30
+    assert recent.lead_time_demand is not None and stale.lead_time_demand is not None
+    assert stale.lead_time_demand.quantile < recent.lead_time_demand.quantile

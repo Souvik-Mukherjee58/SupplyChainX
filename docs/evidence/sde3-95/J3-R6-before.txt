@@ -1,0 +1,4 @@
+=========================== short test summary info ===========================
+FAILED tests/test_lead_time_quantile.py::test_weeks_without_demand_up_to_as_of_count_and_the_current_week_is_dropped
+FAILED tests/test_lead_time_quantile.py::test_the_quantile_uses_the_padded_series_when_as_of_is_given
+2 failed, 12 passed in 4.53s

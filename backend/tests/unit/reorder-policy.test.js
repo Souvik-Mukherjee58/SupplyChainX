@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_LEAD_TIME_DAYS,
   DEFAULT_SERVICE_LEVEL,
+  MAX_PROTECTION_DAYS,
   computeOrderUpToQty,
   historyLeadTimeDemand,
   leadTimeFor,
@@ -10,6 +11,12 @@ import {
   resolveServiceLevel,
   weeklyDemand,
 } from '../../src/domain/reorderPolicy.js';
+
+describe('MAX_PROTECTION_DAYS', () => {
+  it('is the longest lead time plus the longest review period (R4)', () => {
+    expect(MAX_PROTECTION_DAYS).toBe(365 + 90);
+  });
+});
 
 describe('normalQuantile', () => {
   it.each([
@@ -55,19 +62,33 @@ describe('leadTimeFor', () => {
 });
 
 describe('weeklyDemand', () => {
-  it('sums days into weeks from the first issue and fills empty weeks with zero', () => {
+  it('sums complete days into 7-day buckets ending yesterday (R7), oldest first', () => {
     const now = new Date('2026-03-01T12:00:00Z');
     const daily = [
       { date: '2026-02-01', quantity: 3 },
       { date: '2026-02-03', quantity: 2 },
       { date: '2026-02-20', quantity: 7 },
     ];
-    expect(weeklyDemand(daily, now)).toEqual([5, 0, 7, 0, 0]);
+    // Buckets: 1-7 Feb, 8-14 Feb, 15-21 Feb, 22-28 Feb.
+    expect(weeklyDemand(daily, now)).toEqual([5, 0, 7, 0]);
     expect(weeklyDemand([], now)).toEqual([]);
-    // A row stamped after `now` (clock skew) counts in the current week.
-    expect(weeklyDemand([...daily, { date: '2026-03-20', quantity: 1 }], now)).toEqual([
-      5, 0, 7, 0, 1,
-    ]);
+    // Today (incomplete) and later days (clock skew) are not in a complete bucket.
+    expect(
+      weeklyDemand(
+        [...daily, { date: '2026-03-01', quantity: 9 }, { date: '2026-03-20', quantity: 1 }],
+        now
+      )
+    ).toEqual([5, 0, 7, 0]);
+  });
+
+  it('does not count a partly elapsed week as a full one (R7)', () => {
+    // 7 a day for four weeks, asked early on the next day: four full buckets of 49.
+    const now = new Date('2026-03-01T00:30:00Z');
+    const daily = Array.from({ length: 28 }, (_, i) => ({
+      date: new Date(Date.UTC(2026, 1, 1 + i)).toISOString().slice(0, 10),
+      quantity: 7,
+    }));
+    expect(weeklyDemand(daily, now)).toEqual([49, 49, 49, 49]);
   });
 });
 
@@ -107,6 +128,18 @@ describe('historyLeadTimeDemand', () => {
       now,
     });
     expect(r).toEqual({ mean: 12, quantile: 17, method: 'mean_plus_safety_stock' });
+  });
+  it('a short history averages over the 7-day periods since the first issue, today included', () => {
+    // First issue 7 days before today: day 1 to day 8 spans two periods, so 14 units is 7 a week.
+    const r = historyLeadTimeDemand({
+      daily: [{ date: '2026-02-21', quantity: 14 }],
+      protectionDays: 7,
+      serviceLevel: 0.95,
+      fallbackDailyRate: 1,
+      safetyStock: 0,
+      now: new Date('2026-02-28T12:00:00Z'),
+    });
+    expect(r).toEqual({ mean: 7, quantile: 7, method: 'mean_plus_safety_stock' });
   });
   it('uses the fallback rate plus safety stock when there is no history', () => {
     const r = historyLeadTimeDemand({
