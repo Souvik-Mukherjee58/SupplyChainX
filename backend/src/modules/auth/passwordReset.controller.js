@@ -15,17 +15,19 @@ import { confirmPasswordResetSchema, requestPasswordResetSchema } from './schema
  * @param {AppConfig} config
  * @param {{
  *   passwordResetDelivery?: import('./passwordResetDelivery.js').PasswordResetDelivery | undefined,
- *   logger?: LoggerLike | null | undefined
+ *   logger?: LoggerLike | null | undefined,
+ *   userSocketEvents?: import('./passwordResetService.js').UserSocketEventsPort | null | undefined
  * }} [deps]
  */
 export function createPasswordResetController(
   config,
-  { passwordResetDelivery, logger = null } = {}
+  { passwordResetDelivery, logger = null, userSocketEvents = null } = {}
 ) {
   const service = createPasswordResetService({
     config,
     delivery: passwordResetDelivery ?? createLoggingPasswordResetDelivery(logger),
     logger,
+    userSocketEvents,
     bcryptRounds: config.NODE_ENV === 'test' ? 4 : 10,
   });
   return {

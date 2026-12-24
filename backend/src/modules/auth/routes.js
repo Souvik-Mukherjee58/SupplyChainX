@@ -23,16 +23,21 @@ import { createPasswordResetController } from './passwordReset.controller.js';
  * @param {{
  *   authRateLimitMax?: number,
  *   passwordResetDelivery?: import('./passwordResetDelivery.js').PasswordResetDelivery | undefined,
- *   logger?: import('../../types/common.js').LoggerLike | null
+ *   logger?: import('../../types/common.js').LoggerLike | null,
+ *   userSocketEvents?: import('./passwordResetService.js').UserSocketEventsPort | null
  * }} [deps]
  */
 export function createAuthRouter(
   config,
-  { authRateLimitMax = 10, passwordResetDelivery, logger = null } = {}
+  { authRateLimitMax = 10, passwordResetDelivery, logger = null, userSocketEvents = null } = {}
 ) {
   const router = Router();
   const controller = createAuthController(config);
-  const reset = createPasswordResetController(config, { passwordResetDelivery, logger });
+  const reset = createPasswordResetController(config, {
+    passwordResetDelivery,
+    logger,
+    userSocketEvents,
+  });
 
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,

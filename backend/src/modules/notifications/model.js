@@ -35,6 +35,11 @@ const notificationSchema = new mongoose.Schema(
       type: [String],
       default: () => [...INVENTORY_ALERT_ROLES],
     },
+    // G2: a notification for one user. When set, only that user sees it, live or in the list.
+    recipientUserId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
     entityType: {
       type: String,
       default: null,

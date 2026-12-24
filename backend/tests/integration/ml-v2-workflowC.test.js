@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 import request from 'supertest';
 import { loadConfig } from '../../src/config/env.js';
 import { createApp } from '../../src/app.js';
@@ -56,7 +57,7 @@ describe('ML v2 Delivery Delay Prediction Logging & Workflow C Anomaly Alerts (2
     /** @type {Array<{ room: string, event: string, payload: any }>} */
     const emitted = [];
     app.locals.io = {
-      to: (/** @type {string} */ room) => ({
+      to: (/** @type {string | string[]} */ room) => ({
         emit: (/** @type {string} */ event, /** @type {any} */ payload) =>
           emitted.push({ room, event, payload }),
       }),
@@ -163,10 +164,14 @@ describe('ML v2 Delivery Delay Prediction Logging & Workflow C Anomaly Alerts (2
     expect(predictRes.body.data.inputsHash).toMatch(/^[a-f0-9]{64}$/);
     expect(predictRes.body.data.featureContributions).toHaveLength(2);
     expect(capturedMlPayload.distanceKm).toBe(1800);
-    // A high-risk prediction notifies the org's room in real time, and only that org's room.
+    // A high-risk prediction notifies in real time, only org A, and since G2 only the rooms of
+    // the roles it is addressed to (SHIPMENT_ALERT_ROLES) instead of the whole org.
     const delayEvents = emitted.filter((e) => e.payload?.type === 'shipment_delayed');
     expect(delayEvents.length).toBeGreaterThanOrEqual(1);
-    expect(delayEvents.every((e) => e.room === `org:${orgA.orgId}`)).toBe(true);
+    const shipmentRooms = SHIPMENT_ALERT_ROLES.map((r) => `org:${orgA.orgId}:role:${r}`);
+    expect(delayEvents.every((e) => JSON.stringify(e.room) === JSON.stringify(shipmentRooms))).toBe(
+      true
+    );
     expect(delayEvents[0]?.event).toBe('notification:created');
 
     // Mark shipment delayed & delivered -> PredictionLog gets actualOutcome evaluated!

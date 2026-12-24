@@ -2,7 +2,7 @@
 // @ts-check
 import { executeIdempotently } from '../queues/processor.js';
 import { queueRepository } from '../queues/repository.js';
-import { emitToOrg } from '../realtime/socket.js';
+import { emitNotification } from '../realtime/socket.js';
 import { prepareAnomalyCheck, processAnomalyCheck } from './anomalyWorkflow.js';
 import {
   extractOutcomeNotification,
@@ -67,7 +67,7 @@ async function executeOutboxWorkflowEvent(evt, { config, fetchImpl, io }) {
     onAfterCommitHook: async ({ result }) => {
       const target = extractOutcomeNotification(result);
       if (io && target) {
-        emitToOrg(io, target.orgId, 'notification:created', target.notification);
+        emitNotification(io, target.notification, target.orgId);
       }
     },
   });

@@ -24,8 +24,14 @@ const invalidToken = () =>
  *   config: AppConfig,
  *   delivery: PasswordResetDelivery,
  *   logger: LoggerLike | null,
+ *   userSocketEvents?: UserSocketEventsPort | null | undefined,
  *   bcryptRounds: number
  * }} ResetDeps
+ */
+
+/**
+ * Where a user's live sockets are told their sessions were revoked (G2).
+ * @typedef {{ emit: (event: { kind: 'sessions_revoked', orgId: string, userId: string }) => Promise<void> }} UserSocketEventsPort
  */
 
 /**
@@ -59,7 +65,10 @@ async function requestReset({ config, delivery, logger }, { email }) {
  * @param {ResetDeps} deps
  * @param {{ token: string, password: string, requestId?: string | null }} params
  */
-async function confirmReset({ bcryptRounds }, { token, password, requestId = null }) {
+async function confirmReset(
+  { bcryptRounds, userSocketEvents },
+  { token, password, requestId = null }
+) {
   const live = await authRepository.findLiveResetToken(hashToken(token));
   if (!live) throw invalidToken();
   const passwordHash = await bcrypt.hash(password, bcryptRounds);
@@ -82,6 +91,12 @@ async function confirmReset({ bcryptRounds }, { token, password, requestId = nul
       },
       session
     );
+  });
+  // After commit: any socket the user still has open is disconnected (G2).
+  await userSocketEvents?.emit({
+    kind: 'sessions_revoked',
+    orgId: String(live.orgId),
+    userId: String(live.userId),
   });
 }
 

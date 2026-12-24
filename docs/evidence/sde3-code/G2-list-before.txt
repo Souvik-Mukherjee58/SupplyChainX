@@ -1,0 +1,34 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/notification-recipients.test.js (6 tests | 1 failed | 5 skipped) 784ms
+   Γ¥» a notification for one user (G2) (1)
+     ├ù is listed for that user only, whatever their role 257ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/notification-recipients.test.js > a notification for one user (G2) > is listed for that user 
+only, whatever their role
+AssertionError: expected [ '6b2ccd80e743c988ebe07075' ] to include '6b2ccd80e743c988ebe07076'
+ Γ¥» tests/integration/notification-recipients.test.js:155:43
+    153|     });
+    154|     const id = String(forWarehouse._id);
+    155|     expect((await list('warehouse')).ids).toContain(id);
+       |                                           ^
+    156|     expect((await list('owner')).ids).not.toContain(id);
+    157|     expect((await list('inventory')).ids).not.toContain(id);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  13:15:00
+   Duration  4.31s (import 39%, tests 26%, setup 21%, transform 14%)
+

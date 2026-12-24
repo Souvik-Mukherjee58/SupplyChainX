@@ -25,3 +25,9 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** `backend/tests/contracts/ml-contract-parity.test.js`, "accepts a payload shaped like a real ML forecast response". Its sample payload gained the two new required response fields, `method` and `stratum`. The assertion (the backend schema parses the sample unchanged) is kept.
 - **Why:** the forecast response contract gained two fields on purpose (G1), and a real response always carries them.
 - **Also:** `stratum` is a plain string (`unclassified` when there is no policy), not a nullable one. The parity tool cannot compare nullable unions, and a sentinel keeps the contract simple.
+
+## D4. G2: routing and one existing test changed
+
+- **What:** a notification goes to its recipient user's room if it has one, otherwise to its recipient roles' rooms. Only a payload with neither, an older shape, still goes to the whole org, which keeps the existing relay test (`socket-realtime.test.js`) valid unchanged. Role changes and session revocation reach open sockets on every replica through the existing Redis channel, not the Socket.IO Redis adapter (ADR-041).
+- **Changed test:** `backend/tests/integration/ml-v2-workflowC.test.js` asserted that a high-risk delay notification went to `org:<orgA>`. It now asserts it went to exactly org A's rooms for `SHIPMENT_ALERT_ROLES`. The parts that still apply (org A only, the `notification:created` event, at least one event) are kept, and the room check is stricter than before.
+- **Alternatives:** the Socket.IO Redis adapter (a new dependency); filtering on the client (the payload would still reach other users).
