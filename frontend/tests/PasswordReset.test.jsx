@@ -93,17 +93,23 @@ describe('ResetPasswordPage', () => {
 
 describe('password reset calls never try to refresh a session', () => {
   it.each([
-    ['/forgot-password', 'password-reset/request', 'Email', 'pia@acme.test', 'Send reset link'],
-    [
-      '/reset-password#token=resettoken0123456789abcdef',
-      'password-reset/confirm',
-      'New password',
-      'BrandNewPass123',
-      'Set new password',
-    ],
+    {
+      route: '/forgot-password',
+      path: 'password-reset/request',
+      label: 'Email',
+      value: 'pia@acme.test',
+      button: 'Send reset link',
+    },
+    {
+      route: '/reset-password#token=resettoken0123456789abcdef',
+      path: 'password-reset/confirm',
+      label: 'New password',
+      value: 'BrandNewPass123',
+      button: 'Set new password',
+    },
   ])(
-    '%s: a 401 is shown, not retried after a refresh',
-    async (route, path, label, value, button) => {
+    '$route: a 401 is shown, not retried after a refresh',
+    async ({ route, path, label, value, button }) => {
       let refreshes = 0;
       let calls = 0;
       renderAppAt(route, {

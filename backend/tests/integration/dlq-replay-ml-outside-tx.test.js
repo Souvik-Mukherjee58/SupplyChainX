@@ -75,16 +75,13 @@ describe('DLQ replay and the ML call (overnight-1 gap)', () => {
         location: { city: 'Pune', country: 'IN' },
         capacityUnits: 100,
       });
-    const prod = await request(app)
-      .post('/api/v1/products')
-      .set(auth)
-      .send({
-        sku: 'SKU-RX',
-        name: 'Part',
-        category: 'parts',
-        unitCostPaise: 100,
-        reorderPoint: 10,
-      });
+    const prod = await request(app).post('/api/v1/products').set(auth).send({
+      sku: 'SKU-RX',
+      name: 'Part',
+      category: 'parts',
+      unitCostPaise: 100,
+      reorderPoint: 10,
+    });
     const record = await DeadLetterRecord.create({
       orgId: new mongoose.Types.ObjectId(String(orgId)),
       queueName: 'supplychainx-workflows',

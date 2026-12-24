@@ -26,3 +26,8 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** an Idempotency-Key record with no `userId` (written before H2) is neither replayed nor taken over; the request gets `422 IDEMPOTENCY_KEY_CONFLICT`, asking for a new key.
 - **Why:** whose record it was cannot be known. Replaying it could return one user's response to another (R10). Ignoring it could run a pre-deploy request twice. Refusing it does neither.
 - **Existing test changed:** `backend/tests/integration/idempotency-lease.test.js`, "a record written before keys were per user still replays within the org". It now asserts the opposite: a 422 for both users, no replay header, still one movement. The old assertion described the behaviour R10 reports as the defect.
+
+## D4. J4 skipped for time
+
+- **What:** J4 (calibrating the service-level quantile per stratum on calibration weeks to close the 0.5–3.5% stock gap) was not attempted before J5 and J6.
+- **Why:** the brief allows skipping J4 only, and the two whole-codebase blind audits (J5, J6) are the acceptance test for this run and may need substantial fixes. If time remains after J6, J4 is attempted then. Otherwise it stays open, and the stock gap recorded in overnight 3 (ADR-044) is unchanged.
