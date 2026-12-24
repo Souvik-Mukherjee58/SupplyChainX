@@ -13,6 +13,9 @@ Score 99.17%: 480 killed, 4 survived, 0 without coverage.
 | `backend/src/utils/money.js:52` | `currentQty <= 0` to `false`          | `Money.proportional` already returns 0 when the total quantity is 0.                                                          |
 | `backend/src/utils/money.js:52` | `currentQty <= 0` to `currentQty < 0` | Same as above: a total of 0 yields 0 with or without the guard.                                                               |
 
+| `backend/src/domain/reorderPolicy.js:50` | `p < P_LOW` to `p <= P_LOW` | H1. At p = 0.02425 the central and tail formulas of the inverse normal agree to about 1e-9: the two branches are the same function there. |
+| `backend/src/domain/reorderPolicy.js:51` | `p > 1 - P_LOW` to `p >= 1 - P_LOW` | Same boundary on the upper tail. |
+
 The guards stay because `backend/tests/unit/domain-services.test.js` pins the public contract that negative quantities return 0 instead of throwing. Removing the zero half of each guard would only move the equivalence to the `<` form.
 
 ## Frontend (Stryker), [frontend-stryker.txt](../evidence/phase2/frontend-stryker.txt)

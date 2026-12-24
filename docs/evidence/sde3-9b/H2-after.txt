@@ -1,0 +1,2 @@
+﻿      Tests  22 passed (22)
+   Duration  11.48s (tests 54%, import 27%, setup 11%, transform 9%)

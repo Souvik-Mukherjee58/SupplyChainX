@@ -7,15 +7,19 @@ import { createDlqService } from './service.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
 
 /**
  * @param {AppConfig} config
- * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
+ * @param {{ fetchImpl?: FetchFn | undefined, redisPublisher?: RedisClientLike | null }} [deps]
  */
-export function createDlqController(config, { fetchImpl = globalThis.fetch } = {}) {
-  const service = createDlqService(config, { fetchImpl });
+export function createDlqController(
+  config,
+  { fetchImpl = globalThis.fetch, redisPublisher = null } = {}
+) {
+  const service = createDlqService(config, { fetchImpl, redisPublisher });
   return {
     /**
      * @param {AuthenticatedRequest} req

@@ -100,12 +100,12 @@ export const shipmentRepository = {
    *   id: IdLike,
    *   orgId: IdLike,
    *   updates: Record<string, unknown>,
-   *   version?: number | undefined
+   *   version: number
    * }} params
    * @param {MongoSession | null} [session]
    */
   async updateByIdAndOrg({ id, orgId, updates, version }, session = null) {
-    const query = version ? { _id: id, orgId, version } : { _id: id, orgId };
+    const query = { _id: id, orgId, version };
     return Shipment.findOneAndUpdate(
       query,
       { $set: updates, $inc: { version: 1 } },

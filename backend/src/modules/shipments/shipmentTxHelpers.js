@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';
 import { createCarrierAdapter } from './carrierAdapter.js';
+import { canTransitionShipment } from './shipmentStateMachine.js';
 import { shipmentRepository } from './repository.js';
 import {
   notifyCreateDelayIfNeeded,
@@ -141,6 +142,27 @@ export async function createShipmentInSession(
 }
 
 /**
+ * The carrier's next tracking update, refused when the shipment is final or the update would
+ * move its status in a way the state machine does not allow (H3): 409 INVALID_TRANSITION.
+ * @param {Parameters<ReturnType<typeof createCarrierAdapter>['fetchTrackingUpdate']>[0] & { status: string, carrierCode: string }} current
+ * @param {TrackShipmentInput} data
+ */
+function nextTrackingUpdate(current, data) {
+  if (current.status === 'DELIVERED' || current.status === 'CANCELLED') {
+    throw new AppError(409, 'INVALID_TRANSITION', `Shipment is already ${current.status}`);
+  }
+  const trackUpdate = createCarrierAdapter(current.carrierCode).fetchTrackingUpdate(current, data);
+  if (!canTransitionShipment(current.status, trackUpdate.status)) {
+    throw new AppError(
+      409,
+      'INVALID_TRANSITION',
+      `Shipment cannot move from ${current.status} to ${trackUpdate.status}`
+    );
+  }
+  return trackUpdate;
+}
+
+/**
  * @param {{
  *   orgId: IdLike,
  *   id: string,
@@ -157,11 +179,7 @@ export async function syncTrackingInSession(
 ) {
   const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
   if (!current) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
-  if (current.status === 'DELIVERED' || current.status === 'CANCELLED') {
-    throw new AppError(409, 'INVALID_TRANSITION', `Shipment is already ${current.status}`);
-  }
-
-  const trackUpdate = createCarrierAdapter(current.carrierCode).fetchTrackingUpdate(current, data);
+  const trackUpdate = nextTrackingUpdate(current, data);
   const supplierMetricsRecorded = await recordDeliveredMetrics({
     orgId,
     current,

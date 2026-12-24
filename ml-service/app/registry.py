@@ -1,20 +1,34 @@
-"""Model registry with SHA-256 verification, atomic CAS pointers, and rollback."""
+"""Model registry with SHA-256 verification, atomic CAS pointers, and rollback.
+
+Promotion reads, compares and writes the active pointer under an exclusive lock file, so two
+concurrent promotions from one sequence cannot both succeed (H5 / audit A16). Versions are
+immutable: saving a version that exists is refused.
+"""
 
 import hashlib
 import json
 import os
 import pickle
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from app.exceptions import RegistryCasError, RegistryIntegrityError
+from app.registry_lock import (
+    RegistryLockTimeoutError,
+    RegistryVersionExistsError,
+    exclusive_lock,
+)
 
 __all__ = [
     "ModelRegistry",
     "RegistryCasError",
     "RegistryIntegrityError",
+    "RegistryLockTimeoutError",
+    "RegistryVersionExistsError",
     "sha256_file",
 ]
 
@@ -76,6 +90,12 @@ class ModelRegistry:
     def _pointer_path(self, model_name: str) -> Path:
         return self._model_dir(model_name) / "active.json"
 
+    @contextmanager
+    def pointer_lock(self, model_name: str) -> Iterator[None]:
+        """Hold the model's exclusive pointer lock (a file created with O_EXCL)."""
+        with exclusive_lock(self._model_dir(model_name) / "active.lock", model_name):
+            yield
+
     def get_pointer(self, model_name: str) -> dict[str, Any]:
         """Read the current active version pointer metadata for a model."""
         pointer_path = self._pointer_path(model_name)
@@ -99,8 +119,17 @@ class ModelRegistry:
         artifact: Any,
         metadata: dict[str, Any],
     ) -> dict[str, Any]:
-        """Persist a serialized model artifact and its SHA-256 metadata manifest."""
+        """Persist a new version's artifact and its SHA-256 manifest; an existing one is refused.
+
+        Creating the version directory claims the name atomically, so of two concurrent saves of
+        one version exactly one writes it.
+        """
         version_dir = self._version_dir(model_name, version)
+        version_dir.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            version_dir.mkdir()
+        except FileExistsError as exc:
+            raise RegistryVersionExistsError.for_version(model_name, version) from exc
         artifact_path = version_dir / "artifact.pkl"
         meta_path = version_dir / "metadata.json"
 
@@ -151,22 +180,23 @@ class ModelRegistry:
         version: str,
         expected_cas_seq: int,
     ) -> dict[str, Any]:
-        """Verify a version and promote it atomically when cas_seq matches."""
+        """Verify a version and promote it when cas_seq matches, under the pointer lock."""
         self.verify_version(model_name, version)
-        current = self.get_pointer(model_name)
-        found_seq = current.get("cas_seq", 0)
-        if found_seq != expected_cas_seq:
-            raise RegistryCasError.sequence_mismatch(model_name, expected_cas_seq, found_seq)
+        with self.pointer_lock(model_name):
+            current = self.get_pointer(model_name)
+            found_seq = current.get("cas_seq", 0)
+            if found_seq != expected_cas_seq:
+                raise RegistryCasError.sequence_mismatch(model_name, expected_cas_seq, found_seq)
 
-        next_pointer: dict[str, Any] = {
-            "model_name": model_name,
-            "active_version": version,
-            "previous_version": current.get("active_version"),
-            "cas_seq": expected_cas_seq + 1,
-            "updated_at": datetime.now(UTC).isoformat(),
-        }
-        _atomic_write_json(self._pointer_path(model_name), next_pointer)
-        return next_pointer
+            next_pointer: dict[str, Any] = {
+                "model_name": model_name,
+                "active_version": version,
+                "previous_version": current.get("active_version"),
+                "cas_seq": expected_cas_seq + 1,
+                "updated_at": datetime.now(UTC).isoformat(),
+            }
+            _atomic_write_json(self._pointer_path(model_name), next_pointer)
+            return next_pointer
 
     def rollback(self, model_name: str, expected_cas_seq: int) -> dict[str, Any]:
         """Atomically revert the active pointer to the recorded previous version."""

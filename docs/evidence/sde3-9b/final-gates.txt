@@ -1,0 +1,144 @@
+﻿
+===== lint (exit 0)
+
+> supplychainx-monorepo@1.0.0 lint
+> eslint . --max-warnings=0
+
+===== typecheck (exit 0)
+
+> supplychainx-monorepo@1.0.0 typecheck
+> tsc -p tsconfig.check.json --noEmit
+
+===== format (exit 0)
+
+> supplychainx-monorepo@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+===== layer (exit 0)
+
+> supplychainx-monorepo@1.0.0 layer-check
+> depcruise --config .dependency-cruiser.cjs backend/src
+
+
+✔ no dependency violations found (221 modules, 722 dependencies cruised)
+
+===== circular (exit 0)
+
+> supplychainx-monorepo@1.0.0 circular-check
+> madge --circular backend/src frontend/src
+
+- Finding files
+Processed 211 files (1.2s) (1 warning)
+
+√ No circular dependency found!
+
+===== docs (exit 0)
+
+> supplychainx-monorepo@1.0.0 docs:check
+> node scripts/docs-check.js
+
+docs:check passed (99 markdown files)
+===== knip (exit 0)
+
+> supplychainx-monorepo@1.0.0 knip
+> knip
+
+Configuration hints (1)
+.css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+===== purpose (exit 0)
+
+> supplychainx-monorepo@1.0.0 purpose:check
+> node scripts/purpose-check.js
+
+purpose:check passed
+===== shared (exit 0)
+
+> supplychainx-monorepo@1.0.0 shared:check
+> node scripts/find-duplicate-enums.js --check
+
+0 literal set(s) defined in more than one file
+===== dup (exit 0)
+[1mClone found (python)[22m
+ - [1m[32mforecast_policy_fit.py[39m[22m [16:1 - 28:10] (13 lines, 63 tokens)
+   train_anomaly.py [3:1 - 15:10]
+[1mClone found (python)[22m
+ - [1m[32mforecast_policy_fit.py[39m[22m [19:1 - 28:10] (10 lines, 53 tokens)
+   retrain_and_compare.py [5:1 - 14:10]
+[1mClone found (python)[22m
+ - [1m[32mlead_time_quantile_fit.py[39m[22m [20:1 - 29:10] (10 lines, 53 tokens)
+   train_forecast.py [6:1 - 15:10]
+[1mClone found (python)[22m
+ - [1m[32mlead_time_quantile_fit.py[39m[22m [21:1 - 29:39] (9 lines, 52 tokens)
+   reorder_evaluation.py [25:1 - 33:39]
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 197            [90m│[39m 20491       [90m│[39m 90318        [90m│[39m 27           [90m│[39m 325 (1.59%)      [90m│[39m 1814 (2.01%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m jsx        [90m│[39m 42             [90m│[39m 5534        [90m│[39m 26001        [90m│[39m 17           [90m│[39m 171 (3.09%)      [90m│[39m 1095 (4.21%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m python     [90m│[39m 42             [90m│[39m 5692        [90m│[39m 36390        [90m│[39m 6            [90m│[39m 59 (1.04%)       [90m│[39m 349 (0.96%)       [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 281            [90m│[39m 31717       [90m│[39m 152709       [90m│[39m 50           [90m│[39m 555 (1.75%)      [90m│[39m 3258 (2.13%)      [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 50 clones.[39m
+[90mtime: 69.023ms[39m
+===== ruff (exit 0)
+All checks passed!
+===== mypy (exit 0)
+Success: no issues found in 24 source files
+===== backend (exit 0)
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  99 passed (99)
+      Tests  978 passed (978)
+   Start at  21:17:52
+   Duration  88.57s (tests 96%, import 2%, transform 1%, setup 1%)
+
+===== concurrency (exit 0)
+
+> supplychainx-backend@1.0.0 test:concurrency
+> vitest run --config vitest.concurrency.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  21:19:22
+   Duration  26.01s (tests 85%, import 9%, setup 4%, transform 2%)
+
+===== frontend (exit 0)
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+Not implemented: navigation to another Document
+
+ Test Files  26 passed (26)
+      Tests  302 passed (302)
+   Start at  21:19:50
+   Duration  95.46s (tests 55%, environment 23%, import 14%, setup 7%, transform 1%)
+
+    Isolate  26 workers spawned · ~952ms startup each (spawn + environment, per file)
+             at least ~23.81s faster with isolate: false — reuses workers across files instead of one per file
+
+===== ml (exit 0)
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+.............................................................            [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_hypothesis_features_thresholds.py: 20 warnings
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+205 passed, 21 warnings in 60.21s (0:01:00)

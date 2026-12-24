@@ -202,6 +202,8 @@ const ALLOWED_DIFFERENCES = [
   'warehouse.isActive: api-only',
   'supplier.isActive: api-only',
   'product.isActive: api-only',
+  // H1: the per-product service-level override is set through the API; null uses the org's.
+  'product.serviceLevel: api-only',
   'movement.referenceType: api-only',
   'movement.referenceId: api-only',
   // Supplier documents are uploaded through POST /suppliers/:id/documents, not the create form.

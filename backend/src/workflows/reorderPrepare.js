@@ -1,28 +1,61 @@
-// Purpose: The part of the low-stock workflow that runs before its transaction (B2): read the product and suppliers as committed and get the demand forecast, which may call the ML service, so no ML call happens inside the transaction.
+// Purpose: The part of the low-stock workflow that runs before its transaction (B2): read the product, suppliers and reorder settings as committed and get the demand forecast and lead-time quantile, which may call the ML service, so no ML call happens inside the transaction.
 // @ts-check
 import { productRepository } from '../modules/products/repository.js';
+import { reorderSettingsRepository } from '../modules/procurement/reorderSettings.repository.js';
+import { leadTimeFor, resolveServiceLevel } from '../domain/reorderPolicy.js';
 import { rankLinkedSuppliers } from './reorderHelpers.js';
 import { resolveForecastDemand } from './reorderForecast.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').FetchFn} FetchFn */
 /** @typedef {import('../types/common.js').IdLike} IdLike */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../types/events.js').LowStockEventPayload} LowStockEventPayload */
 /** @typedef {import('./reorderHelpers.js').RankedSupplier} RankedSupplier */
+/** @typedef {import('./reorderForecast.js').ReorderInputs} ReorderInputs */
+/** @typedef {import('./reorderForecast.js').LeadTimeDemand} LeadTimeDemand */
 
 /**
  * @typedef {{
- *   horizonDays: number,
+ *   inputs: ReorderInputs,
  *   forecastTotalQty: number,
  *   forecastSource: string,
- *   forecastModelInfo: string
+ *   forecastModelInfo: string,
+ *   leadTimeDemand: LeadTimeDemand
  * }} PreparedReorder
  */
 
 /**
- * Before the transaction (B2): read the product and suppliers as committed, pick the horizon, and
- * get the demand forecast, which may call the ML service. Returns null when there is nothing to
- * forecast; the transaction then re-reads everything and decides.
+ * The service level and protection period for a reorder (H1): the product's service level if
+ * set, else the org's; the best-ranked supplier's lead time, or the default (flagged) when
+ * there is no supplier or it has no lead time; plus the org's review period.
+ * @param {{
+ *   orgId: IdLike,
+ *   product: { serviceLevel?: number | null },
+ *   rankedSuppliers: RankedSupplier[],
+ *   session?: MongoSession | null
+ * }} params
+ * @returns {Promise<ReorderInputs>}
+ */
+async function reorderInputs({ orgId, product, rankedSuppliers, session = null }) {
+  const settings = await reorderSettingsRepository.findForOrg(orgId, session);
+  const { leadTimeDays, leadTimeDefaulted } = leadTimeFor(rankedSuppliers[0]);
+  return {
+    serviceLevel: resolveServiceLevel({
+      productServiceLevel: product.serviceLevel,
+      orgServiceLevel: settings.serviceLevel,
+    }),
+    reviewPeriodDays: settings.reviewPeriodDays,
+    leadTimeDays,
+    leadTimeDefaulted,
+    protectionDays: leadTimeDays + settings.reviewPeriodDays,
+  };
+}
+
+/**
+ * Before the transaction (B2): read the product, suppliers and settings as committed, and get
+ * the demand forecast and quantile, which may call the ML service. Returns null when there is
+ * nothing to forecast; the transaction then re-reads everything and decides.
  * @param {{
  *   payload: LowStockEventPayload,
  *   config: AppConfig,
@@ -42,44 +75,52 @@ export async function prepareLowStockReorder({
   const product = await productRepository.findByIdAndOrg(productId, orgId);
   if (!product) return null;
   const rankedSuppliers = await rankLinkedSuppliers({ orgId, product });
-  const horizonDays = horizonFor(rankedSuppliers);
+  const inputs = await reorderInputs({ orgId, product, rankedSuppliers });
   const forecast = await resolveForecastDemand({
     orgId,
     product,
     warehouseId,
-    horizonDays,
+    inputs,
     config,
     fetchImpl,
     requestId: requestId ?? payload.requestId ?? null,
   });
-  return { horizonDays, ...forecast };
+  return { inputs, ...forecast };
 }
 
-/** @param {RankedSupplier[]} rankedSuppliers */
-export const horizonFor = (rankedSuppliers) => rankedSuppliers[0]?.leadTimeDays ?? 14;
-
 /**
- * The prepared demand forecast, or, if none was prepared (the product appeared after the
- * prepare step read it), the history-only estimate: a database read, never an ML call.
+ * The prepared forecast, or, if none was prepared (the product appeared after the prepare step
+ * read it), the history-only estimates: database reads, never an ML call.
  * @param {{
  *   prepared: PreparedReorder | null | undefined,
  *   orgId: IdLike,
- *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number },
+ *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number, serviceLevel?: number | null },
  *   warehouseId: IdLike,
- *   horizonDays: number,
- *   config: AppConfig
+ *   rankedSuppliers: RankedSupplier[],
+ *   config: AppConfig,
+ *   session: MongoSession
  * }} params
+ * @returns {Promise<PreparedReorder>}
  */
-export async function forecastFor({ prepared, orgId, product, warehouseId, horizonDays, config }) {
+export async function forecastFor({
+  prepared,
+  orgId,
+  product,
+  warehouseId,
+  rankedSuppliers,
+  config,
+  session,
+}) {
   if (prepared) return prepared;
+  const inputs = await reorderInputs({ orgId, product, rankedSuppliers, session });
   const noMl = /** @type {AppConfig} */ ({ ...config, ML_SERVICE_URL: '' });
   const forecast = await resolveForecastDemand({
     orgId,
     product,
     warehouseId,
-    horizonDays,
+    inputs,
     config: noMl,
     fetchImpl: globalThis.fetch,
   });
-  return { horizonDays, ...forecast };
+  return { inputs, ...forecast };
 }

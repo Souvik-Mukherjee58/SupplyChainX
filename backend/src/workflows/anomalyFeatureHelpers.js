@@ -3,8 +3,8 @@
 import crypto from 'node:crypto';
 import { anomalyFeatures } from '../integrations/mlFeatureMath.js';
 import { DependencyError, isOutageStatus } from '../utils/errors.js';
-import { fetchWithTimeout } from '../utils/httpFetch.js';
-import { observeMlPrediction } from '../observability/metrics.js';
+import { postMl } from '../integrations/mlHttp.js';
+import { mlAnomalyAnswerSchema } from '../integrations/mlContracts.js';
 import { inventoryRepository } from '../modules/inventory/repository.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
@@ -75,56 +75,37 @@ export async function computeMovementFeatures({ orgId, movement, product, sessio
 }
 
 /**
- * @param {Response} response
- * @returns {Promise<MlAnomalyResponse>}
+ * The DependencyError for a failed anomaly call: retryable unless ML rejected the request (4xx).
+ * @param {Exclude<import('../integrations/mlHttp.js').MlCallResult<unknown>, { outcome: 'ok' }>} result
  */
-async function readMlAnomalyJson(response) {
-  return response.json();
-}
-
-/**
- * @param {{
- *   config: AppConfig,
- *   fetchImpl: FetchFn,
- *   features: MovementAnomalyFeatures,
- *   requestId: string | null
- * }} params
- */
-async function fetchAnomalyResponse({ config, fetchImpl, features, requestId }) {
-  if (!config?.ML_SERVICE_URL || !config?.ML_INTERNAL_TOKEN || typeof fetchImpl !== 'function') {
-    throw new Error('ML_SERVICE_URL is required for Workflow C anomaly detection');
-  }
-  const startNs = process.hrtime.bigint();
-  try {
-    const resp = await fetchWithTimeout(
-      fetchImpl,
-      `${config.ML_SERVICE_URL}/predict/inventory-anomaly`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Internal-Token': config.ML_INTERNAL_TOKEN,
-        },
-        body: JSON.stringify(features),
-        timeoutMs: config.ML_TIMEOUT_MS ?? 5000,
-        requestId,
-      }
-    );
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    return { resp, durationSec };
-  } catch (err) {
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    observeMlPrediction({ model: 'inventory_anomaly', outcome: 'error', durationSec });
-    // Connection refused, DNS failure or timeout: the service is down, retry later (F8).
-    const msg = err instanceof Error ? err.message : String(err);
-    throw new DependencyError('ml', `ML inventory-anomaly endpoint unreachable: ${msg}`, {
+function anomalyCallError(result) {
+  if (result.outcome === 'unreachable') {
+    const msg = result.error instanceof Error ? result.error.message : String(result.error);
+    return new DependencyError('ml', `ML inventory-anomaly endpoint unreachable: ${msg}`, {
       retryable: true,
-      cause: err,
+      cause: result.error,
     });
   }
+  if (result.outcome === 'bad_response') {
+    return new DependencyError('ml', `ML inventory-anomaly answer was invalid (${result.reason})`, {
+      retryable: true,
+      cause: result.error,
+    });
+  }
+  return new DependencyError(
+    'ml',
+    `ML inventory-anomaly endpoint failed with HTTP ${result.status}`,
+    {
+      retryable: isOutageStatus(result.status),
+    }
+  );
 }
 
 /**
+ * The anomaly verdict for one movement, under one deadline and checked against the contract.
+ * Every failure is a DependencyError for the retry policy (F8, H4): unreachable, timed out, a
+ * dropped or invalid answer, or a 5xx/429/408 is retried with backoff; another 4xx means the
+ * request itself is wrong and fails fast.
  * @param {{
  *   config: AppConfig,
  *   fetchImpl: FetchFn,
@@ -134,31 +115,18 @@ async function fetchAnomalyResponse({ config, fetchImpl, features, requestId }) 
  * @returns {Promise<MlAnomalyResponse>}
  */
 export async function callAnomalyMlService({ config, fetchImpl, features, requestId = null }) {
-  const { resp, durationSec } = await fetchAnomalyResponse({
+  if (!config?.ML_SERVICE_URL || !config?.ML_INTERNAL_TOKEN || typeof fetchImpl !== 'function') {
+    throw new Error('ML_SERVICE_URL is required for Workflow C anomaly detection');
+  }
+  const result = await postMl({
     config,
     fetchImpl,
-    features,
+    path: '/predict/inventory-anomaly',
+    payload: features,
+    model: 'inventory_anomaly',
+    schema: mlAnomalyAnswerSchema,
     requestId,
   });
-  if (!resp.ok) {
-    observeMlPrediction({
-      model: 'inventory_anomaly',
-      outcome: `http_${resp.status}`,
-      durationSec,
-    });
-    throw new DependencyError(
-      'ml',
-      `ML inventory-anomaly endpoint failed with HTTP ${resp.status}`,
-      // 5xx/429/408: an outage, retried with backoff. Other 4xx: the request is wrong, fail fast.
-      { retryable: isOutageStatus(resp.status) }
-    );
-  }
-  const mlResult = await readMlAnomalyJson(resp);
-  observeMlPrediction({
-    model: 'inventory_anomaly',
-    version: mlResult.modelVersion || 'active',
-    outcome: 'ok',
-    durationSec,
-  });
-  return mlResult;
+  if (result.outcome === 'ok') return /** @type {MlAnomalyResponse} */ (result.data);
+  throw anomalyCallError(result);
 }

@@ -35,10 +35,8 @@ import {
 import { applyMovementDelta } from '../../src/modules/inventory/movementMath.js';
 import { inventoryRepository } from '../../src/modules/inventory/repository.js';
 import { warehouseRepository } from '../../src/modules/warehouses/repository.js';
-import {
-  computeSuggestedReorderQty,
-  rankSuppliersByOnTimeRate,
-} from '../../src/workflows/reorderHelpers.js';
+import { rankSuppliersByOnTimeRate } from '../../src/workflows/reorderHelpers.js';
+import { computeOrderUpToQty } from '../../src/domain/reorderPolicy.js';
 
 const VALID_OID = '507f1f77bcf86cd799439011';
 const VALID_OID_2 = '507f1f77bcf86cd799439012';
@@ -468,21 +466,15 @@ describe('Domain unit tests for mutation strength', () => {
     const zeroDeliv = rankSuppliersByOnTimeRate([{ _id: id1, name: 'New' }]);
     expect(zeroDeliv[0].onTimeRate).toBe(0);
 
-    const calcDefault = computeSuggestedReorderQty({
-      currentStock: 3,
-      forecastTotalQty: 10.2,
-      reorderPoint: 10,
-    });
-    expect(calcDefault.forecastedDemand).toBe(11);
-    expect(calcDefault.safetyStockUsed).toBe(5);
+    // H1: the quantity tops stock up to the (rounded-up) reorder level, the lead-time quantile.
+    const calcDefault = computeOrderUpToQty({ currentStock: 3, reorderLevel: 15.2 });
+    expect(calcDefault.reorderLevel).toBe(16);
     expect(calcDefault.suggestedQty).toBe(13);
 
-    const calcMin = computeSuggestedReorderQty({
-      currentStock: 500,
-      forecastTotalQty: 0,
-      safetyStock: 2,
-    });
-    expect(calcMin.suggestedQty).toBe(1);
-    expect(calcMin.explanation).toContain('Suggested qty = max(1,');
+    // Stock above the level orders nothing (before H1 the formula ordered at least 1).
+    const calcMin = computeOrderUpToQty({ currentStock: 500, reorderLevel: 2 });
+    expect(calcMin.suggestedQty).toBe(0);
+    expect(calcMin.coveredByStock).toBe(true);
+    expect(calcMin.explanation).toContain('Suggested qty = reorderLevel(2)');
   });
 });

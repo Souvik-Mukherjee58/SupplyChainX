@@ -203,6 +203,34 @@
           "title": "Horizondays",
           "type": "integer"
         },
+        "protectionDays": {
+          "anyOf": [
+            {
+              "maximum": 400,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protectiondays"
+        },
+        "serviceLevel": {
+          "anyOf": [
+            {
+              "maximum": 0.995,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Servicelevel"
+        },
         "sku": {
           "maxLength": 64,
           "minLength": 1,
@@ -271,6 +299,40 @@
           ],
           "title": "ForecastPoint",
           "type": "object"
+        },
+        "LeadTimeDemandOut": {
+          "description": "H1: the service-level quantile of demand over the protection period, and its method.",
+          "properties": {
+            "mean": {
+              "title": "Mean",
+              "type": "number"
+            },
+            "method": {
+              "title": "Method",
+              "type": "string"
+            },
+            "protectionDays": {
+              "title": "Protectiondays",
+              "type": "integer"
+            },
+            "quantile": {
+              "title": "Quantile",
+              "type": "number"
+            },
+            "serviceLevel": {
+              "title": "Servicelevel",
+              "type": "number"
+            }
+          },
+          "required": [
+            "serviceLevel",
+            "protectionDays",
+            "mean",
+            "quantile",
+            "method"
+          ],
+          "title": "LeadTimeDemandOut",
+          "type": "object"
         }
       },
       "description": "Demand forecast inference response with bounds, metrics, and explanations.",
@@ -309,6 +371,16 @@
         "isBaseline": {
           "title": "Isbaseline",
           "type": "boolean"
+        },
+        "leadTimeDemand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimeDemandOut"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "method": {
           "title": "Method",
@@ -366,7 +438,8 @@
         "status",
         "historyWeeks",
         "method",
-        "stratum"
+        "stratum",
+        "leadTimeDemand"
       ],
       "title": "ForecastResponse",
       "type": "object"

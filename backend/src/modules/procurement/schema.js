@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { PO_STATUSES, REQUISITION_STATUSES } from '@supplychainx/shared/domain';
+import { SERVICE_LEVEL_MAX, SERVICE_LEVEL_MIN } from '../../domain/reorderPolicy.js';
 
 export { REQUISITION_STATUSES };
 
@@ -109,3 +110,14 @@ export const receiveGoodsSchema = z.object({
     )
     .min(1),
 });
+
+// H1: the org's reorder settings; at least one field.
+export const updateReorderSettingsSchema = z
+  .object({
+    serviceLevel: z.number().min(SERVICE_LEVEL_MIN).max(SERVICE_LEVEL_MAX).optional(),
+    reviewPeriodDays: z.number().int().min(1).max(90).optional(),
+  })
+  .strict()
+  .refine((v) => v.serviceLevel !== undefined || v.reviewPeriodDays !== undefined, {
+    message: 'Provide serviceLevel, reviewPeriodDays or both',
+  });

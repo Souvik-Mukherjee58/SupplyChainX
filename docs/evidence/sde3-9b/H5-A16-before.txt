@@ -1,0 +1,15 @@
+
+    def test_saving_an_existing_version_is_refused_and_leaves_it_unchanged(tmp_path: Path) -> None:
+        registry = ModelRegistry(tmp_path)
+        _save(registry, "v-1", value=1)
+        before = registry.verify_version(MODEL, "v-1")
+>       with pytest.raises(RegistryIntegrityError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RegistryIntegrityError
+
+tests\test_registry_atomicity.py:73: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_registry_atomicity.py::test_concurrent_promotions_from_one_sequence_have_exactly_one_winner
+FAILED tests/test_registry_atomicity.py::test_a_promotion_waits_for_a_held_lock_and_then_sees_the_new_sequence
+FAILED tests/test_registry_atomicity.py::test_saving_an_existing_version_is_refused_and_leaves_it_unchanged
+3 failed in 0.69s

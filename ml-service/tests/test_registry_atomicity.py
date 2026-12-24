@@ -1,0 +1,86 @@
+"""H5 / audit A16: registry promotion is an atomic compare-and-swap, and versions are immutable.
+
+Two promotions from the same pointer sequence must not both succeed: exactly one wins, the other
+gets a CAS conflict. Saving a version that already exists is refused, so a promoted artifact (and
+the SHA-256 it was verified with) can never be replaced in place.
+"""
+
+import threading
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from app.registry import ModelRegistry, RegistryCasError, RegistryIntegrityError
+
+MODEL = "demand_forecast"
+
+
+def _save(registry: ModelRegistry, version: str, value: int = 1) -> None:
+    registry.save_version(MODEL, version, {"value": value}, {"algorithm": "test"})
+
+
+def _race(registry: ModelRegistry, seq: int) -> list[Any]:
+    """Promote v-a and v-b at the same moment from the same sequence; each outcome."""
+    barrier = threading.Barrier(2)
+    outcomes: list[Any] = []
+
+    def promote(version: str) -> None:
+        barrier.wait()
+        try:
+            outcomes.append(registry.promote_cas(MODEL, version, expected_cas_seq=seq))
+        except RegistryCasError as err:
+            outcomes.append(err)
+
+    threads = [threading.Thread(target=promote, args=(v,)) for v in ("v-a", "v-b")]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return outcomes
+
+
+def test_concurrent_promotions_from_one_sequence_have_exactly_one_winner(tmp_path: Path) -> None:
+    for attempt in range(5):
+        registry = ModelRegistry(tmp_path / f"r{attempt}")
+        _save(registry, "v-a")
+        _save(registry, "v-b")
+        seq = registry.get_pointer(MODEL)["cas_seq"]
+        outcomes = _race(registry, seq)
+        winners = [o for o in outcomes if isinstance(o, dict)]
+        losers = [o for o in outcomes if isinstance(o, RegistryCasError)]
+        assert len(winners) == 1
+        assert len(losers) == 1
+        pointer = registry.get_pointer(MODEL)
+        assert pointer["cas_seq"] == seq + 1
+        assert pointer["active_version"] == winners[0]["active_version"]
+
+
+def test_a_promotion_waits_for_a_held_lock_and_then_sees_the_new_sequence(tmp_path: Path) -> None:
+    registry = ModelRegistry(tmp_path)
+    _save(registry, "v-a")
+    with registry.pointer_lock(MODEL):
+        holder = threading.Thread(
+            target=lambda: registry.promote_cas(MODEL, "v-a", expected_cas_seq=0)
+        )
+        holder.start()
+        holder.join(timeout=0.2)
+        # Still waiting on the lock: the pointer has not moved.
+        assert holder.is_alive()
+        assert registry.get_pointer(MODEL)["cas_seq"] == 0
+    holder.join(timeout=5)
+    assert registry.get_pointer(MODEL)["cas_seq"] == 1
+
+
+def test_saving_an_existing_version_is_refused_and_leaves_it_unchanged(tmp_path: Path) -> None:
+    registry = ModelRegistry(tmp_path)
+    _save(registry, "v-1", value=1)
+    before = registry.verify_version(MODEL, "v-1")
+    with pytest.raises(RegistryIntegrityError) as err:
+        _save(registry, "v-1", value=2)
+    assert err.value.details == {"model": MODEL, "version": "v-1"}
+    after = registry.verify_version(MODEL, "v-1")
+    assert after["sha256"] == before["sha256"]
+    registry.promote_cas(MODEL, "v-1", expected_cas_seq=0)
+    artifact, _ = registry.load_active(MODEL)
+    assert artifact == {"value": 1}

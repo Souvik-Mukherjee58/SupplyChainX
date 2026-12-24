@@ -2,6 +2,7 @@
 // @ts-check
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
+import { SERVICE_LEVEL_MAX, SERVICE_LEVEL_MIN } from '../../domain/reorderPolicy.js';
 
 export const productIdParamSchema = z.object({
   id: objectIdSchema,
@@ -21,6 +22,8 @@ export const createProductSchema = z.object({
   unitCostPaise: z.number().int().min(0),
   reorderPoint: z.number().int().min(0).default(10),
   safetyStock: z.number().int().min(0).default(5),
+  // H1: target service level for this product's reorders; null (default) uses the org's.
+  serviceLevel: z.number().min(SERVICE_LEVEL_MIN).max(SERVICE_LEVEL_MAX).nullable().optional(),
   preferredSupplierId: objectIdSchema.nullable().optional().default(null),
   isActive: z.boolean().optional().default(true),
 });

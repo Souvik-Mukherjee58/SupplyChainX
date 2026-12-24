@@ -14,12 +14,14 @@ from app.explain import (
 )
 from app.features import build_single_step_weekly_features
 from app.forecast_policy import BASELINES, MODEL_METHOD, UNCLASSIFIED, method_for
+from app.lead_time_quantile import lead_time_demand
 from app.model_runtime import LoadedModel, extract_numeric_metrics
 from app.schemas import (
     FeatureContribution,
     ForecastPoint,
     ForecastRequest,
     ForecastResponse,
+    LeadTimeDemandOut,
 )
 
 MIN_HISTORY_WEEKS = 2
@@ -133,6 +135,7 @@ def _response(
     history_weeks: int,
     method: str,
     stratum: str,
+    lead_time: LeadTimeDemandOut | None = None,
 ) -> ForecastResponse:
     """The forecast response; `method` says what produced it (G1)."""
     return ForecastResponse(
@@ -151,6 +154,31 @@ def _response(
         history_weeks=history_weeks,
         method=method,
         stratum=stratum,
+        lead_time_demand=lead_time,
+    )
+
+
+def _lead_time_out(
+    req: ForecastRequest, observed: list[float], preds: list[float], stratum: str, policy: Any
+) -> LeadTimeDemandOut | None:
+    """H1: the demand quantile over the protection period, when a service level was asked for."""
+    if req.service_level is None:
+        return None
+    protection_days = req.protection_days or req.horizon_days
+    result = lead_time_demand(
+        weekly=observed,
+        point_sum=lambda weeks: float(sum(preds[:weeks])),
+        protection_weeks=protection_days / 7,
+        service_level=req.service_level,
+        stratum=stratum,
+        policy=policy,
+    )
+    return LeadTimeDemandOut(
+        service_level=req.service_level,
+        protection_days=protection_days,
+        mean=result.mean,
+        quantile=result.quantile,
+        method=result.method,
     )
 
 
@@ -178,13 +206,18 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
     horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
     method, stratum = method_for(observed, artifact.get("forecast_policy"))
 
+    # The path runs to the end of the protection period when a quantile is asked for (H1).
+    protection_weeks = math.ceil((req.protection_days or req.horizon_days) / 7)
+    path_weeks = max(horizon_weeks, protection_weeks) if req.service_level else horizon_weeks
     contribs: list[FeatureContribution] = []
     if method == MODEL_METHOD:
         preds, contribs = _model_path(
-            artifact, weekly_history, last_week_start, horizon_weeks, sku_level
+            artifact, weekly_history, last_week_start, path_weeks, sku_level
         )
     else:
-        preds = BASELINES[method](observed, horizon_weeks)
+        preds = BASELINES[method](observed, path_weeks)
+    lead_time = _lead_time_out(req, observed, preds, stratum, artifact.get("lead_time_quantile"))
+    preds = preds[:horizon_weeks]
 
     # The residual quantiles were measured on the training panel, whose average SKU sells
     # `default_sku_mean` a week; they are rescaled to this SKU's own weekly level.
@@ -205,4 +238,5 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
         history_weeks=history_weeks,
         method=method,
         stratum=stratum,
+        lead_time=lead_time,
     )

@@ -13,11 +13,11 @@ import { createDlqController } from './controller.js';
 
 /**
  * @param {AppConfig} config
- * @param {RouterDeps} [deps]
+ * @param {RouterDeps & { redisPublisher?: import('../../types/common.js').RedisClientLike | null }} [deps]
  */
-export function createDlqRouter(config, { fetchImpl } = {}) {
+export function createDlqRouter(config, { fetchImpl, redisPublisher = null } = {}) {
   const router = Router();
-  const controller = createDlqController(config, { fetchImpl });
+  const controller = createDlqController(config, { fetchImpl, redisPublisher });
   router.use(authenticate(config));
 
   router.get(

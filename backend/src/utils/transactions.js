@@ -1,35 +1,42 @@
-// Purpose: Runs a callback in a Mongo transaction (with driver retries) so multi-collection writes are atomic.
+// Purpose: Runs a callback in a Mongo transaction with bounded retries (H6) so multi-collection writes are atomic and a failover cannot hold a request past its budget.
 // @ts-check
 import mongoose from 'mongoose';
+import { MONGO_SERVER_SELECTION_TIMEOUT_MS } from '../config/db.js';
+import { MONGO_UNREACHABLE_ERROR_NAMES } from './errors.js';
 
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 
 /**
  * @param {unknown} err
- * @returns {boolean}
+ * @param {string} label
  */
-function isTransientMongoError(err) {
+function hasLabel(err, label) {
   if (!err || typeof err !== 'object') return false;
-  const mongoErr =
-    /** @type {{ hasErrorLabel?: (label: string) => boolean, errorLabels?: string[], code?: number, codeName?: string }} */ (
-      err
-    );
-  if (typeof mongoErr.hasErrorLabel === 'function') {
-    if (
-      mongoErr.hasErrorLabel('TransientTransactionError') ||
-      mongoErr.hasErrorLabel('UnknownTransactionCommitResult')
-    ) {
-      return true;
-    }
-  }
-  const labels = Array.isArray(mongoErr.errorLabels) ? mongoErr.errorLabels : [];
-  if (
-    labels.includes('TransientTransactionError') ||
-    labels.includes('UnknownTransactionCommitResult')
-  ) {
-    return true;
-  }
-  return mongoErr.code === 112 || mongoErr.codeName === 'WriteConflict';
+  const e = /** @type {{ hasErrorLabel?: (l: string) => boolean, errorLabels?: string[] }} */ (err);
+  if (typeof e.hasErrorLabel === 'function' && e.hasErrorLabel(label)) return true;
+  return Array.isArray(e.errorLabels) && e.errorLabels.includes(label);
+}
+
+/**
+ * A failure after which the whole transaction may run again: it did not commit. An unknown
+ * commit result is not one of these: the commit may have applied, so only the commit is retried.
+ * @param {unknown} err
+ */
+function isRetryableTransaction(err) {
+  return hasLabel(err, 'TransientTransactionError') || isWriteConflict(err);
+}
+
+/** @param {unknown} err */
+function isUnreachable(err) {
+  return MONGO_UNREACHABLE_ERROR_NAMES.has(
+    /** @type {{ name?: string } | null} */ (err)?.name ?? ''
+  );
+}
+
+/** @param {unknown} err */
+function isWriteConflict(err) {
+  const e = /** @type {{ code?: number, codeName?: string } | null} */ (err);
+  return e?.code === 112 || e?.codeName === 'WriteConflict';
 }
 
 /**
@@ -41,39 +48,103 @@ function waitMs(ms) {
 }
 
 /**
- * Runs a MongoDB replica-set transaction with bounded jittered retries on transient errors.
+ * The most time a transaction may spend waiting on an unreachable server, retries included (H6,
+ * review R3): under a 10 s client timeout. After a failover or network error a new attempt only
+ * starts while a full server-selection window (5 s) still fits, so the last one ends inside the
+ * budget. Errors the server answers (write conflicts) fail in milliseconds and are not timed.
+ */
+export const TRANSACTION_BUDGET_MS = 9000;
+
+/**
+ * Commit; on an unknown commit result (the commit may have applied) retry only the commit while
+ * the budget allows. The driver's commit is idempotent for a session's transaction.
+ * @param {MongoSession} session
+ * @param {() => number} remaining
+ * @param {number} reserveMs
+ */
+async function commitWithRetry(session, remaining, reserveMs) {
+  for (;;) {
+    try {
+      await session.commitTransaction();
+      return;
+    } catch (err) {
+      if (!hasLabel(err, 'UnknownTransactionCommitResult') || remaining() < reserveMs) throw err;
+    }
+  }
+}
+
+/**
+ * One attempt: start, run the callback, commit; abort on any failure before the commit applied.
+ * The driver's own withTransaction is not used: it retries for up to 120 s, unbounded by any
+ * option of the installed driver (timeoutMS is a no-op in mongodb 7.x).
+ * @template T
+ * @param {{ session: MongoSession, fn: (session: MongoSession) => Promise<T>, remaining: () => number, reserveMs: number }} params
+ * @returns {Promise<T>}
+ */
+async function runOnce({ session, fn, remaining, reserveMs }) {
+  session.startTransaction();
+  try {
+    const value = await fn(session);
+    await commitWithRetry(session, remaining, reserveMs);
+    return value;
+  } catch (err) {
+    if (session.inTransaction()) await session.abortTransaction().catch(() => {});
+    throw err;
+  }
+}
+
+/**
+ * The delay before another attempt, or -1: the error is not retryable, the retries are spent,
+ * or, after an unreachable-server error, the next attempt could not finish inside the budget.
+ * @param {{ err: unknown, attempt: number, maxRetries: number, baseDelayMs: number, remainingMs: number, reserveMs: number }} params
+ */
+function retryDelayMs({ err, attempt, maxRetries, baseDelayMs, remainingMs, reserveMs }) {
+  if (!isRetryableTransaction(err) || attempt >= maxRetries) return -1;
+  const delay = Math.min(250, baseDelayMs * 2 ** attempt) + Math.floor(Math.random() * baseDelayMs);
+  // A transient error the server answered (a write conflict under contention) fails fast, so
+  // its retry costs milliseconds and only the attempt cap applies. When the server could not be
+  // reached (failover, network) the next attempt may block for a whole server-selection window,
+  // so it must still fit in the budget.
+  if (!isUnreachable(err)) return delay;
+  return remainingMs - delay >= reserveMs ? delay : -1;
+}
+
+/**
+ * Runs a MongoDB replica-set transaction with bounded jittered retries on transient errors,
+ * within a total time budget. The budget is the bound; the attempt cap only stops a pathological
+ * loop (the driver's own withTransaction, used before H6, retried without a count limit).
  * @template T
  * @param {(session: MongoSession) => Promise<T>} fn
- * @param {{ maxRetries?: number, baseDelayMs?: number, startSessionImpl?: () => Promise<MongoSession> }} [options]
+ * @param {{ maxRetries?: number, baseDelayMs?: number, budgetMs?: number, attemptReserveMs?: number, startSessionImpl?: () => Promise<MongoSession> }} [options]
  * @returns {Promise<T>}
  */
 export async function withTransaction(
   fn,
-  { maxRetries = 25, baseDelayMs = 15, startSessionImpl = () => mongoose.startSession() } = {}
+  {
+    maxRetries = 500,
+    baseDelayMs = 15,
+    budgetMs = TRANSACTION_BUDGET_MS,
+    attemptReserveMs = MONGO_SERVER_SELECTION_TIMEOUT_MS,
+    startSessionImpl = () => mongoose.startSession(),
+  } = {}
 ) {
-  let attempt = 0;
-  while (true) {
+  const startedAt = Date.now();
+  const remaining = () => budgetMs - (Date.now() - startedAt);
+  for (let attempt = 0; ; attempt += 1) {
     const session = await startSessionImpl();
     try {
-      /** @type {Array<{ value: T }>} */
-      const outcomeBox = [];
-      await session.withTransaction(async () => {
-        outcomeBox[0] = { value: await fn(session) };
-      });
-      const outcome = outcomeBox[0];
-      if (!outcome) {
-        throw new Error('Transaction did not complete');
-      }
-      return outcome.value;
+      return await runOnce({ session, fn, remaining, reserveMs: attemptReserveMs });
     } catch (err) {
-      if (isTransientMongoError(err) && attempt < maxRetries) {
-        attempt += 1;
-        const backoff = Math.min(250, baseDelayMs * 2 ** (attempt - 1));
-        const jitter = Math.floor(Math.random() * baseDelayMs);
-        await waitMs(backoff + jitter);
-        continue;
-      }
-      throw err;
+      const delay = retryDelayMs({
+        err,
+        attempt,
+        maxRetries,
+        baseDelayMs,
+        remainingMs: remaining(),
+        reserveMs: attemptReserveMs,
+      });
+      if (delay < 0) throw err;
+      await waitMs(delay);
     } finally {
       await session.endSession();
     }

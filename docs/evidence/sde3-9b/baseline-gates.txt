@@ -1,0 +1,161 @@
+﻿
+===== lint (exit 0)
+
+> supplychainx-monorepo@1.0.0 lint
+> eslint . --max-warnings=0
+
+===== typecheck (exit 0)
+
+> supplychainx-monorepo@1.0.0 typecheck
+> tsc -p tsconfig.check.json --noEmit
+
+===== format (exit 0)
+
+> supplychainx-monorepo@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+===== layer (exit 0)
+
+> supplychainx-monorepo@1.0.0 layer-check
+> depcruise --config .dependency-cruiser.cjs backend/src
+
+
+✔ no dependency violations found (211 modules, 686 dependencies cruised)
+
+===== circular (exit 0)
+
+> supplychainx-monorepo@1.0.0 circular-check
+> madge --circular backend/src frontend/src
+
+- Finding files
+Processed 201 files (3.2s) (1 warning)
+
+√ No circular dependency found!
+
+===== docs (exit 0)
+
+> supplychainx-monorepo@1.0.0 docs:check
+> node scripts/docs-check.js
+
+docs:check passed (86 markdown files)
+===== knip (exit 0)
+
+> supplychainx-monorepo@1.0.0 knip
+> knip
+
+Configuration hints (1)
+.css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+===== purpose (exit 0)
+
+> supplychainx-monorepo@1.0.0 purpose:check
+> node scripts/purpose-check.js
+
+purpose:check passed
+===== shared (exit 0)
+
+> supplychainx-monorepo@1.0.0 shared:check
+> node scripts/find-duplicate-enums.js --check
+
+0 literal set(s) defined in more than one file
+===== dup (exit 0)
+[1mClone found (python)[22m
+ - [1m[32mclassifiers.py[39m[22m [54:36 - 62:6] (9 lines, 75 tokens)
+   classifiers.py [103:39 - 111:6]
+[1mClone found (python)[22m
+ - [1m[32mforecast_backtest.py[39m[22m [23:1 - 30:32] (8 lines, 53 tokens)
+   forecast_policy_fit.py [22:1 - 29:32]
+[1mClone found (python)[22m
+ - [1m[32mforecast_policy_fit.py[39m[22m [16:1 - 28:10] (13 lines, 63 tokens)
+   train_anomaly.py [3:1 - 15:10]
+[1mClone found (python)[22m
+ - [1m[32mforecast_policy_fit.py[39m[22m [19:1 - 28:10] (10 lines, 53 tokens)
+   retrain_and_compare.py [5:1 - 14:10]
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 187            [90m│[39m 19363       [90m│[39m 85438        [90m│[39m 27           [90m│[39m 318 (1.64%)      [90m│[39m 1802 (2.11%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m jsx        [90m│[39m 42             [90m│[39m 5534        [90m│[39m 26001        [90m│[39m 17           [90m│[39m 171 (3.09%)      [90m│[39m 1095 (4.21%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m python     [90m│[39m 37             [90m│[39m 4819        [90m│[39m 29646        [90m│[39m 4            [90m│[39m 40 (0.83%)       [90m│[39m 244 (0.82%)       [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 266            [90m│[39m 29716       [90m│[39m 141085       [90m│[39m 48           [90m│[39m 529 (1.78%)      [90m│[39m 3141 (2.23%)      [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 48 clones.[39m
+[90mtime: 347.816ms[39m
+===== ruff (exit 0)
+All checks passed!
+===== mypy (exit 0)
+Success: no issues found in 22 source files
+===== backend (exit 0)
+Downloading MongoDB "7.0.14": 80.9% (478.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 82.2% (486.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 83.3% (492.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 84.6% (500.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 85.8% (507.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 87.1% (515.1mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 88.3% (522.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 89.5% (529.4mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 90.7% (536.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 91.9% (544mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 93.2% (551.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 94.4% (558.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 95.7% (566mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 96.9% (573mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 98.1% (580.3mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 99.3% (587.7mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 99.7% (589.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 100% (591.6mb / 591.6mb)[0G
+Downloading MongoDB "7.0.14": 100% (0mb / 0mb)[0G
+
+ Test Files  86 passed (86)
+      Tests  855 passed (855)
+   Start at  18:33:53
+   Duration  255.13s (tests 91%, import 7%, setup 1%, transform 1%)
+
+===== concurrency (exit 0)
+
+> supplychainx-backend@1.0.0 test:concurrency
+> vitest run --config vitest.concurrency.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  18:38:10
+   Duration  27.03s (tests 77%, import 13%, setup 7%, transform 3%)
+
+===== frontend (exit 0)
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+Not implemented: navigation to another Document
+
+ Test Files  26 passed (26)
+      Tests  302 passed (302)
+   Start at  18:38:42
+   Duration  133.18s (tests 46%, environment 28%, import 17%, setup 8%, transform 1%)
+
+Environment  jsdom was created 26 times · 35.65s total, 28% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+===== ml (exit 0)
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+................................                                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_hypothesis_features_thresholds.py: 40 warnings
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+176 passed, 41 warnings in 38.40s

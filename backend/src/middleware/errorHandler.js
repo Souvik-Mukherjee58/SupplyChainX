@@ -2,6 +2,7 @@
 // @ts-check
 import { ZodError } from 'zod';
 import { AppError, sendError } from '../utils/envelope.js';
+import { MONGO_UNREACHABLE_ERROR_NAMES } from '../utils/errors.js';
 
 /** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -92,11 +93,7 @@ function mapMongooseError(err) {
 
 /** Server codes MongoDB returns while a replica set elects a new primary or a node shuts down. */
 const FAILOVER_CODES = new Set([6, 7, 89, 91, 189, 9001, 10107, 11600, 11602, 13435, 13436]);
-const NETWORK_ERROR_NAMES = new Set([
-  'MongoNetworkError',
-  'MongoNetworkTimeoutError',
-  'MongoServerSelectionError',
-]);
+const NETWORK_ERROR_NAMES = MONGO_UNREACHABLE_ERROR_NAMES;
 
 /**
  * True for a database error that a retry can fix: a failover, a dropped connection, or one the

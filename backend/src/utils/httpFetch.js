@@ -1,4 +1,4 @@
-// Purpose: fetch with timeout and the ML readiness probe so a slow ML service cannot hang requests.
+// Purpose: The ML readiness probe, under a hard timeout so a slow ML service cannot hang /ready (ML calls themselves use integrations/mlHttp.js).
 // @ts-check
 /**
  * Performs an outbound HTTP call with a hard timeout and optional X-Request-Id propagation.
@@ -6,7 +6,7 @@
  * @param {string} url
  * @param {Omit<RequestInit, 'headers'> & { headers?: Record<string, string>, requestId?: string | null, timeoutMs?: number }} [options]
  */
-export async function fetchWithTimeout(fetchImpl, url, options = {}) {
+async function fetchWithTimeout(fetchImpl, url, options = {}) {
   const { requestId = null, timeoutMs = 5000, headers = {}, ...rest } = options;
   const controller = new AbortController();
   const timer = setTimeout(

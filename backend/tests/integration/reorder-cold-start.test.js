@@ -8,7 +8,7 @@ import { OutboxEvent } from '../../src/queues/models.js';
 import { createWorkflowHandlers } from '../../src/queues/workerHandlers.js';
 import { processWorkerJob } from '../../src/queues/workerJobs.js';
 
-/** @param {{ status: string, historyWeeks: number, totalPredictedQty: number, method?: string, stratum?: string }} answer */
+/** @param {{ status: string, historyWeeks: number, totalPredictedQty: number, method?: string, stratum?: string, leadTimeDemand?: object }} answer */
 const mlAnswering = (answer) =>
   /** @type {any} */ (
     async () => ({
@@ -125,12 +125,19 @@ describe('reorder uses the forecast the per-stratum policy selected (G1)', () =>
         totalPredictedQty: 40,
         method: 'moving_average_8w',
         stratum: 'intermittent',
+        leadTimeDemand: {
+          serviceLevel: 0.95,
+          protectionDays: 21,
+          mean: 40,
+          quantile: 45,
+          method: 'markov_bootstrap',
+        },
       }),
     });
     await processWorkerJob({ job, registry });
     const req = await Requisition.findOne({ orgId, source: 'auto_reorder' }).lean();
     expect(req?.notes).toContain('ml_forecast: moving_average_8w@v1');
-    // 40 forecast + 5 safety stock - 7 in stock.
+    // H1: up to the quantile of 45 - 7 in stock.
     expect(req?.items[0]?.quantity).toBe(38);
   });
 

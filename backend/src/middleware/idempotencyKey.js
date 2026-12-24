@@ -1,124 +1,92 @@
-// Purpose: Replays stored responses for repeated Idempotency-Key requests so client retries cannot double-write.
+// Purpose: Replays stored responses for repeated Idempotency-Key requests so client retries cannot double-write; keys are per user and org, and a key left IN_PROGRESS by a crashed request can be taken over once its lease ends (H2).
 // @ts-check
-import crypto from 'node:crypto';
-import mongoose from 'mongoose';
 import { AppError } from '../utils/envelope.js';
+import { DEFAULT_LEASE_MS, idempotencyStore } from './idempotencyStore.js';
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
 /** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
+/** @typedef {import('./idempotencyStore.js').IdempotencyDoc} IdempotencyDoc */
+/** @typedef {import('./idempotencyStore.js').Lease} Lease */
 
-/**
- * @typedef {object} IdempotencyDoc
- * @property {string} requestHash
- * @property {string} status
- * @property {number} statusCode
- * @property {unknown} [responseBody]
- */
-
-const idempotencyRecordSchema = new mongoose.Schema(
-  {
-    orgId: { type: mongoose.Schema.Types.ObjectId, required: true },
-    key: { type: String, required: true },
-    method: { type: String, required: true },
-    path: { type: String, required: true },
-    requestHash: { type: String, required: true },
-    status: { type: String, enum: ['IN_PROGRESS', 'COMPLETED'], default: 'IN_PROGRESS' },
-    statusCode: { type: Number, default: 200 },
-    responseBody: { type: mongoose.Schema.Types.Mixed, default: null },
-    expiresAt: { type: Date, default: () => new Date(Date.now() + 24 * 3600 * 1000) },
-  },
-  { timestamps: true }
-);
-
-idempotencyRecordSchema.index({ orgId: 1, key: 1, method: 1, path: 1 }, { unique: true });
-idempotencyRecordSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-
-const HttpIdempotencyRecord = mongoose.model('HttpIdempotencyRecord', idempotencyRecordSchema);
-
-/**
- * @param {unknown} obj
- * @returns {string}
- */
-function stableStringify(obj) {
-  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
-  if (Array.isArray(obj)) return `[${obj.map(stableStringify).join(',')}]`;
-  const entries = Object.entries(obj).sort(([a], [b]) => a.localeCompare(b));
-  const pairs = entries.map(([k, v]) => JSON.stringify(k) + ':' + stableStringify(v));
-  return `{${pairs.join(',')}}`;
-}
-
-/**
- * @param {AuthenticatedRequest} req
- * @returns {string}
- */
-function hashRequest(req) {
-  const orgId = req.user?.orgId ?? '';
-  return crypto
-    .createHash('sha256')
-    .update(`${orgId}:${req.method}:${req.baseUrl}${req.path}:${stableStringify(req.body || {})}`)
-    .digest('hex');
-}
-
-/**
- * @param {IdempotencyDoc} existing
- * @param {string} requestHash
- * @param {ExpressResponse} res
- * @param {ExpressNextFunction} next
- */
-function resolveExistingRecord(existing, requestHash, res, next) {
-  if (existing.requestHash !== requestHash) {
-    return next(
-      new AppError(
-        422,
-        'IDEMPOTENCY_KEY_CONFLICT',
-        'Idempotency-Key was already used with a different request payload'
-      )
-    );
-  }
-  if (existing.status === 'IN_PROGRESS') {
-    return next(
-      new AppError(
-        409,
-        'IDEMPOTENCY_IN_PROGRESS',
-        'A request with this Idempotency-Key is currently in progress'
-      )
-    );
-  }
-  res.setHeader('X-Idempotency-Replayed', 'true');
-  return res.status(existing.statusCode).json(existing.responseBody);
-}
+/** @param {Date | null | undefined} leaseExpiresAt */
+const secondsLeft = (leaseExpiresAt) =>
+  Math.max(1, Math.ceil(((leaseExpiresAt?.getTime() ?? Date.now()) - Date.now()) / 1000));
 
 /**
  * @param {ExpressResponse} res
- * @param {import('mongoose').Types.ObjectId} recordId
+ * @param {Date | null | undefined} leaseExpiresAt
  */
-function attachResponsePersistence(res, recordId) {
+function inProgress(res, leaseExpiresAt) {
+  res.setHeader('Retry-After', String(secondsLeft(leaseExpiresAt)));
+  return new AppError(
+    409,
+    'IDEMPOTENCY_IN_PROGRESS',
+    'A request with this Idempotency-Key is currently in progress'
+  );
+}
+
+/** First retry delay when storing a completed response fails; doubles each time. */
+const SETTLE_RETRY_BASE_MS = 100;
+
+/**
+ * Store the completed response, retrying in the background while the lease lasts (review R2):
+ * if the work committed but the first write of its record failed, a retry after the lease must
+ * replay it, not take the key over and run the work again. Fenced by the lease token.
+ * @param {Lease & { statusCode: number, body: unknown, leaseMs: number }} params
+ */
+function completeWithRetry({ leaseMs, ...completion }) {
+  const deadline = Date.now() + leaseMs / 2;
+  /** @param {number} delay */
+  const attempt = async (delay) => {
+    try {
+      await idempotencyStore.complete(completion);
+      return true;
+    } catch {
+      if (Date.now() + delay >= deadline) return false;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return attempt(delay * 2);
+    }
+  };
+  return attempt(SETTLE_RETRY_BASE_MS);
+}
+
+/**
+ * The response is sent after the first attempt to settle the record, so a client that retries
+ * the moment it sees a 2xx is replayed instead of told the request is still in progress. If that
+ * attempt fails, completion keeps retrying in the background (R2). Settling is fenced by the
+ * lease: if the key was taken over meanwhile, this request's result is not stored.
+ * A client that disconnects does not free the key (review R1): the handler may still commit, and
+ * it settles the record when it answers; a crash is covered by the lease.
+ * @param {ExpressResponse} res
+ * @param {Lease} lease
+ * @param {number} leaseMs
+ */
+function attachResponsePersistence(res, lease, leaseMs) {
   const originalJson = res.json.bind(res);
-  /**
-   * The response is sent only after the record is settled, so a client that retries the moment
-   * it sees a 2xx is replayed instead of told the request is still in progress. If storing the
-   * completed record fails it stays IN_PROGRESS: a retry then gets 409 rather than running twice.
-   * @param {unknown} body
-   */
+  /** @param {unknown} body */
   res.json = (body) => {
-    const settle =
-      res.statusCode >= 200 && res.statusCode < 300
-        ? HttpIdempotencyRecord.updateOne(
-            { _id: recordId },
-            { $set: { status: 'COMPLETED', statusCode: res.statusCode, responseBody: body } }
-          )
-        : HttpIdempotencyRecord.deleteOne({ _id: recordId });
-    Promise.resolve(settle)
-      .catch(() => {})
-      .finally(() => originalJson(body));
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      let sent = false;
+      const send = () => {
+        if (!sent) originalJson(body);
+        sent = true;
+      };
+      const first = idempotencyStore
+        .complete({ ...lease, statusCode: res.statusCode, body })
+        .then(send, () => {
+          send();
+          return completeWithRetry({ ...lease, statusCode: res.statusCode, body, leaseMs });
+        });
+      first.catch(() => {});
+    } else {
+      idempotencyStore
+        .release(lease)
+        .catch(() => {})
+        .finally(() => originalJson(body));
+    }
     return res;
   };
-  res.on('close', () => {
-    if (!res.writableEnded) {
-      HttpIdempotencyRecord.deleteOne({ _id: recordId, status: 'IN_PROGRESS' }).catch(() => {});
-    }
-  });
 }
 
 /**
@@ -135,51 +103,83 @@ function parseIdempotencyKeyHeader(rawKey) {
 }
 
 /**
+ * An existing record for the key: a different request is a 422; a completed one is replayed;
+ * an IN_PROGRESS one is a 409 while its lease lasts, and taken over after (one winner).
+ * @param {{ existing: IdempotencyDoc, requestHash: string, leaseMs: number, res: ExpressResponse }} params
+ * @returns {Promise<{ lease: Lease } | { error: AppError } | { replayed: true }>}
+ */
+async function resolveExisting({ existing, requestHash, leaseMs, res }) {
+  if (existing.requestHash !== requestHash) {
+    return {
+      error: new AppError(
+        422,
+        'IDEMPOTENCY_KEY_CONFLICT',
+        'Idempotency-Key was already used with a different request payload'
+      ),
+    };
+  }
+  if (existing.status === 'COMPLETED') {
+    res.setHeader('X-Idempotency-Replayed', 'true');
+    res.status(existing.statusCode).json(existing.responseBody);
+    return { replayed: true };
+  }
+  const leaseEnd = idempotencyStore.leaseEnd(existing, leaseMs);
+  const lease =
+    leaseEnd.getTime() <= Date.now()
+      ? await idempotencyStore.takeOver({ existing, leaseMs })
+      : null;
+  return lease ? { lease } : { error: inProgress(res, leaseEnd) };
+}
+
+/**
+ * Who and what the key is for: the caller's org and user, the method and the full path.
+ * @param {AuthenticatedRequest} req
+ * @param {string} key
+ */
+function scopeOf(req, key) {
+  const orgId = req.user?.orgId ?? '';
+  const method = req.method.toUpperCase();
+  const path = `${req.baseUrl || ''}${req.path}`;
+  return { orgId, userId: req.user?.userId ?? '', key, method, path };
+}
+
+/**
+ * Take the key for this request (new, or taken over after its lease), or answer it from the
+ * record: a replay, a 409 or a 422.
+ * @param {{ req: AuthenticatedRequest, res: ExpressResponse, key: string, leaseMs: number }} params
+ * @returns {Promise<{ lease: Lease } | { error: AppError } | { replayed: true }>}
+ */
+async function claimKey({ req, res, key, leaseMs }) {
+  const scope = scopeOf(req, key);
+  const requestHash = idempotencyStore.hashRequest({ ...scope, body: req.body });
+  const existing = await idempotencyStore.find(scope);
+  if (existing) return resolveExisting({ existing, requestHash, leaseMs, res });
+  try {
+    return { lease: await idempotencyStore.begin({ scope, requestHash, leaseMs }) };
+  } catch (err) {
+    // Another request took the key between the read and the insert.
+    if (/** @type {{ code?: number }} */ (err)?.code === 11000) {
+      return { error: inProgress(res, null) };
+    }
+    throw err;
+  }
+}
+
+/**
+ * @param {{ leaseMs?: number }} [options]
  * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<unknown>}
  */
-export function idempotencyKeyMiddleware() {
+export function idempotencyKeyMiddleware({ leaseMs = DEFAULT_LEASE_MS } = {}) {
   return async (req, res, next) => {
-    /** @type {string | null} */
-    let key;
     try {
-      key = parseIdempotencyKeyHeader(req.headers['idempotency-key']);
-    } catch (err) {
-      return next(err);
-    }
-    if (key === null) return next();
-
-    const orgId = req.user?.orgId ?? '';
-    const method = req.method.toUpperCase();
-    const path = `${req.baseUrl || ''}${req.path}`;
-    const requestHash = hashRequest(req);
-
-    try {
-      const existing = await HttpIdempotencyRecord.findOne({ orgId, key, method, path }).lean();
-      if (existing) {
-        return resolveExistingRecord(existing, requestHash, res, next);
-      }
-
-      const record = await HttpIdempotencyRecord.create({
-        orgId,
-        key,
-        method,
-        path,
-        requestHash,
-        status: 'IN_PROGRESS',
-      });
-      attachResponsePersistence(res, record._id);
+      const key = parseIdempotencyKeyHeader(req.headers['idempotency-key']);
+      if (key === null) return next();
+      const outcome = await claimKey({ req, res, key, leaseMs });
+      if ('replayed' in outcome) return undefined;
+      if ('error' in outcome) return next(outcome.error);
+      attachResponsePersistence(res, outcome.lease, leaseMs);
       return next();
     } catch (err) {
-      const mongoErr = /** @type {{ code?: number }} */ (err);
-      if (mongoErr?.code === 11000) {
-        return next(
-          new AppError(
-            409,
-            'IDEMPOTENCY_IN_PROGRESS',
-            'Duplicate concurrent request with same Idempotency-Key'
-          )
-        );
-      }
       return next(err);
     }
   };

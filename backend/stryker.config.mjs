@@ -13,6 +13,7 @@ export default {
     'src/modules/procurement/schema.js',
     'src/modules/inventory/movementMath.js',
     'src/modules/shipments/carrierTransitions.js',
+    'src/modules/shipments/shipmentStateMachine.js',
   ],
   reporters: ['clear-text', 'progress', 'json'],
   jsonReporter: {

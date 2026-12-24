@@ -27,7 +27,8 @@ export const updateShipmentSchema = z
     destination: z.string().trim().min(2).max(120).optional(),
     distanceKm: z.coerce.number().int().min(1).max(20000).optional(),
     expectedDeliveryDate: z.coerce.date().optional(),
-    version: z.coerce.number().int().min(1).optional(),
+    // H3: required, as on every optimistically locked resource; a mismatch is a 409.
+    version: z.coerce.number().int().min(1),
   })
   .strict();
 

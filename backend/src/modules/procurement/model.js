@@ -19,6 +19,28 @@ const lineItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// H1: how an automatic reorder's quantity was decided, so every quantity can be explained: the
+// reorder level is the lead-time demand quantile at the target service level.
+const reorderPlanSchema = new mongoose.Schema(
+  {
+    serviceLevel: { type: Number, required: true },
+    reorderLevel: { type: Number, required: true },
+    quantile: { type: Number, required: true },
+    quantileMethod: { type: String, required: true },
+    leadTimeDemandMean: { type: Number, required: true },
+    leadTimeDays: { type: Number, required: true },
+    leadTimeDefaulted: { type: Boolean, required: true },
+    reviewPeriodDays: { type: Number, required: true },
+    protectionDays: { type: Number, required: true },
+    onHand: { type: Number, required: true },
+    onOrder: { type: Number, required: true },
+    suggestedQty: { type: Number, required: true },
+    forecastSource: { type: String, required: true },
+    forecastModel: { type: String, required: true },
+  },
+  { _id: false }
+);
+
 const requisitionSchema = new mongoose.Schema(
   {
     orgId: {
@@ -65,6 +87,10 @@ const requisitionSchema = new mongoose.Schema(
     },
     sourceEventKey: {
       type: String,
+      default: null,
+    },
+    reorderPlan: {
+      type: reorderPlanSchema,
       default: null,
     },
     items: {

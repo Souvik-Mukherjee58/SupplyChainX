@@ -70,14 +70,6 @@ const postCommitFailuresTotal = new client.Counter({
   registers: [metricsRegistry],
 });
 
-const mlPredictionDurationSeconds = new client.Histogram({
-  name: 'supplychainx_ml_prediction_duration_seconds',
-  help: 'ML prediction RPC latency in seconds',
-  labelNames: ['model', 'version', 'outcome'],
-  buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5],
-  registers: [metricsRegistry],
-});
-
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
 /** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
@@ -115,13 +107,6 @@ export function httpMetricsMiddleware(req, res, next) {
     }
   });
   return next();
-}
-
-/**
- * @param {{ model: string, version?: string, outcome?: string, durationSec: number }} params
- */
-export function observeMlPrediction({ model, version = 'unknown', outcome = 'ok', durationSec }) {
-  mlPredictionDurationSeconds.observe({ model, version: String(version), outcome }, durationSec);
 }
 
 /**

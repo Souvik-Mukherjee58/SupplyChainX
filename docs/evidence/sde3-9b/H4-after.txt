@@ -1,0 +1,3 @@
+﻿ Test Files  4 passed (4)
+      Tests  33 passed (33)
+   Duration  11.10s (tests 54%, import 26%, setup 11%, transform 9%)

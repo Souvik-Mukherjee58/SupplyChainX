@@ -1,0 +1,25 @@
+﻿ ❯ tests/unit/db-failover-bounds.test.js (6 tests | 5 failed) 71ms
+   ❯ bounded waits during a failover (H6, R3) (6)
+     × a transaction that keeps failing transiently stops at its budget 7ms
+     × no attempt starts without a full server-selection window left in the budget 8ms
+     × an unknown commit result retries the commit, not the work 3ms
+     × a transient commit failure re-runs the whole transaction, and other errors abort it 2ms
+     × the budget is well under a 10 s client timeout 3ms
+ ❯ tests/integration/idempotency-settle.test.js (2 tests | 2 failed) 33144ms
+     × a client that disconnects does not free the key: the retry replays, the work runs once 30018ms
+     × a completed record that could not be stored at first is stored later, and the retry replays 3081ms
+    + FullyQualifiedErrorId : NativeCommandError
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/idempotency-settle.test.js > Idempotency-Key settling (review R1, R2) > a client that 
+TestTimeoutError: Test timed out in 30000ms.
+ FAIL  tests/integration/idempotency-settle.test.js > Idempotency-Key settling (review R1, R2) > a completed record 
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6, R3) > a transaction that keeps 
+failing transiently stops at its budget
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use 
+ ❯ tests/unit/db-failover-bounds.test.js:78:29
+     78|     expect(err.errorLabels).toContain('TransientTransactionError');
+ FAIL  tests/unit/db-failover-bounds.test.js > bounded waits during a failover (H6, R3) > no attempt starts without a 
+AssertionError: expected +0 to be 1 // Object.is equality
+ ❯ tests/unit/db-failover-bounds.test.js:99:18
+     98|     expect(err).toBeInstanceOf(Error);

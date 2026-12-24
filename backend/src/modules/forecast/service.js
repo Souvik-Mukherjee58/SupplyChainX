@@ -116,7 +116,7 @@ async function logForecastPrediction({
 
 /**
  * @param {{
- *   callOutcome: { networkError?: unknown, httpStatus?: number },
+ *   callOutcome: { networkError?: unknown, httpStatus?: number, badResponse?: string },
  *   orgId: IdLike,
  *   product: ForecastProductDoc,
  *   history: Array<{ date: string, quantity: number }>
@@ -127,6 +127,15 @@ async function resolveForecastFailure({ callOutcome, orgId, product, history }) 
   if (cached) return cached;
   if (callOutcome.networkError) {
     throw new AppError(503, 'ML_SERVICE_UNAVAILABLE', 'ML forecasting service is unreachable');
+  }
+  if (callOutcome.badResponse) {
+    // H4: a malformed or contract-breaking answer is the ML service's failure, not the caller's.
+    throw new AppError(
+      502,
+      'ML_SERVICE_ERROR',
+      'ML forecasting service returned an invalid response',
+      { reason: callOutcome.badResponse }
+    );
   }
   throw new AppError(502, 'ML_SERVICE_ERROR', 'ML forecasting service returned an error');
 }
@@ -168,7 +177,7 @@ export function createForecastService(config, fetchImpl = globalThis.fetch) {
         requestId,
       });
 
-      if (callOutcome.networkError || callOutcome.httpStatus || !callOutcome.mlResult) {
+      if (!callOutcome.mlResult) {
         return resolveForecastFailure({ callOutcome, orgId, product, history });
       }
 

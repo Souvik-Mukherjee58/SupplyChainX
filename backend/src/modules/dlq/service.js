@@ -12,9 +12,11 @@ import {
 } from '../../workflows/eventPayloads.js';
 import { prepareLowStockReorder, processLowStockReorder } from '../../workflows/reorderWorkflow.js';
 import { dlqRepository } from './repository.js';
+import { replayPublishStep } from './publishReplay.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
@@ -164,9 +166,12 @@ async function replayDlqRecordInTx({
 
 /**
  * @param {AppConfig} config
- * @param {{ fetchImpl?: FetchFn | undefined }} [deps]
+ * @param {{ fetchImpl?: FetchFn | undefined, redisPublisher?: RedisClientLike | null }} [deps]
  */
-export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) {
+export function createDlqService(
+  config,
+  { fetchImpl = globalThis.fetch, redisPublisher = null } = {}
+) {
   return {
     /** @param {ListDlqQuery & { orgId: IdLike }} params */
     async list({ orgId, page, limit, status, queueName }) {
@@ -189,6 +194,17 @@ export function createDlqService(config, { fetchImpl = globalThis.fetch } = {}) 
 
     /** @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: UserRole, requestId?: string | null | undefined }} params */
     async replay({ orgId, id, actorUserId, actorRole, requestId }) {
+      const record = await dlqRepository.findByIdAndOrg(id, orgId);
+      if (record?.failedStep === 'post_commit' && record.status !== 'REPLAYED') {
+        return replayPublishStep({
+          record,
+          orgId,
+          actorUserId,
+          actorRole,
+          requestId,
+          redisPublisher,
+        });
+      }
       return replayDlqRecordInTx({
         orgId,
         id,
