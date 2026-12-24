@@ -18,6 +18,7 @@ import { authRepository } from './repository.js';
  * @property {string} email
  * @property {UserRole} role
  * @property {boolean} isActive
+ * @property {number} [tokenVersion]
  */
 
 /** @param {string} rawToken */
@@ -62,6 +63,8 @@ function signAccessToken(user, config) {
       orgId: user.orgId.toString(),
       role: user.role,
       email: user.email,
+      // G3: the user's token version; a later bump revokes this token on its next use.
+      tv: user.tokenVersion ?? 0,
     },
     config.JWT_ACCESS_SECRET,
     { expiresIn }

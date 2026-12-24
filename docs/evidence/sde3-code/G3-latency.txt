@@ -1,0 +1,10 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+G3 latency (ms): {"jwtVerifyOnly":{"n":5000,"p50":0.0469,"p95":0.1036,"p99":0.208},"checkCacheHit":{"n":5000,"p50":0.0006,"p95":0.0011,"p99":0.0014},"checkCacheMiss":{"n":300,"p50":0.7527,"p95":1.4182,"p99":3.3873},"cache":{"hits":5001,"misses":300,"size":1}}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:30:13
+   Duration  3.28s (tests 38%, setup 35%, import 18%, transform 8%)
+

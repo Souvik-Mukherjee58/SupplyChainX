@@ -49,8 +49,8 @@ const ALLOWED_UNSCOPED = {
     'Marks the invite just found by its token hash as accepted.',
   'queues/repository.js:OutboxEvent.updateOne':
     'The worker settles outbox rows for every org; rows are addressed by _id.',
-  'queues/repository.js:OutboxEvent.distinct':
-    'The outbox poller checks busy aggregates across orgs; aggregate keys embed the orgId.',
+  'queues/outboxRecovery.repository.js:OutboxEvent.find':
+    'The shared outbox relay recovers events stuck as DISPATCHED across orgs (audit A3); each reset is org-scoped.',
   'queues/repository.js:OutboxEvent.aggregate':
     'The outbox poller picks dispatchable events for all orgs; aggregate keys embed the orgId.',
   'queues/repository.js:OutboxEvent.countDocuments':

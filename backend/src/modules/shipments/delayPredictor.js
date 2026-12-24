@@ -2,7 +2,7 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
-import { emitToOrg } from '../../realtime/socket.js';
+import { emitNotification } from '../../realtime/socket.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import { auditService } from '../audit/service.js';
 import { anomalyRepository } from '../anomalies/repository.js';
@@ -232,7 +232,7 @@ export async function executePredictDeliveryDelay({
   });
 
   if (io && notification) {
-    emitToOrg(io, orgId, 'notification:created', notification);
+    emitNotification(io, notification, orgId);
   }
 
   return result;

@@ -10,7 +10,7 @@ import { createQueues, QUEUE_NAMES } from './queues/queues.js';
 import { defaultRetryPolicy } from './queues/retryPolicy.js';
 import { dispatchOutboxEvents } from './queues/outboxDispatcher.js';
 import { createWorkflowHandlers } from './queues/workerHandlers.js';
-import { handleWorkerFailure, processWorkerJob, startOutboxPoller } from './queues/workerJobs.js';
+import { onWorkerFailed, processWorkerJob, startOutboxPoller } from './queues/workerJobs.js';
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 
 /** @typedef {import('./types/common.js').AppConfig} AppConfig */
@@ -84,9 +84,9 @@ export function createWorkerRuntime({
     workerSettings(connection, workerOptions, retryPolicy)
   );
 
-  worker.on('failed', (job, err) =>
-    handleWorkerFailure({ job, err, logger, dlqQueue, retryPolicy })
-  );
+  worker.on('failed', (job, err) => {
+    void onWorkerFailed({ job, err, logger, dlqQueue, retryPolicy });
+  });
   const outboxTimer = startOutboxPoller({ workflowsQueue, logger, pollIntervalMs });
 
   return {

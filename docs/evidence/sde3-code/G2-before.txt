@@ -1,0 +1,115 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/socket-role-rooms.test.js (6 tests | 6 failed) 2342ms
+   ❯ live notifications by role and user (G2) (6)
+     × reach only the users whose role is a recipient 271ms
+     × the cross-replica relay routes the same way 509ms
+     × a notification for one user reaches only that user 167ms
+     × another org never receives it, even with the same role 255ms
+     × a role change moves the user’s open sockets to the new role at once 148ms
+     × deactivating a user disconnects their sockets 457ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > reach only the users 
+whose role is a recipient
+TypeError: emitNotification is not a function
+ ❯ tests/integration/socket-role-rooms.test.js:111:5
+    109|     const inv = inbox(await connect(ctx.url, o.inventory.token));
+    110|     const wh = inbox(await connect(ctx.url, o.warehouse.token));
+    111|     emitNotification(ctx.io, note(o.orgId, { recipientRoles: [...INVEN…
+       |     ^
+    112|     await settle();
+    113|     expect(inv).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > the cross-replica 
+relay routes the same way
+AssertionError: expected [ { …(6) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/socket-role-rooms.test.js:127:17
+    125|     );
+    126|     await settle();
+    127|     expect(inv).toHaveLength(0);
+       |                 ^
+    128|     expect(wh).toHaveLength(1);
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > a notification for one 
+user reaches only that user
+TypeError: emitNotification is not a function
+ ❯ tests/integration/socket-role-rooms.test.js:135:5
+    133|     const owner = inbox(await connect(ctx.url, o.ownerToken));
+    134|     const wh = inbox(await connect(ctx.url, o.warehouse.token));
+    135|     emitNotification(
+       |     ^
+    136|       ctx.io,
+    137|       note(o.orgId, { recipientRoles: [...INVENTORY_ALERT_ROLES], reci…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > another org never 
+receives it, even with the same role
+TypeError: emitNotification is not a function
+ ❯ tests/integration/socket-role-rooms.test.js:148:5
+    146|     const b = await org();
+    147|     const invB = inbox(await connect(ctx.url, b.inventory.token));
+    148|     emitNotification(ctx.io, note(a.orgId, { recipientRoles: [...INVEN…
+       |     ^
+    149|     await settle();
+    150|     expect(invB).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > a role change moves 
+the user’s open sockets to the new role at once
+TypeError: emitNotification is not a function
+ ❯ tests/integration/socket-role-rooms.test.js:161:5
+    159|       .send({ role: 'warehouse_manager' });
+    160|     expect(res.status).toBe(200);
+    161|     emitNotification(ctx.io, note(o.orgId, { recipientRoles: ['invento…
+       |     ^
+    162|     emitNotification(ctx.io, note(o.orgId, { recipientRoles: ['warehou…
+    163|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/integration/socket-role-rooms.test.js > live notifications by role and user (G2) > deactivating a user 
+disconnects their sockets
+AssertionError: promise rejected "Error: still connected" instead of resolving
+ ❯ tests/integration/socket-role-rooms.test.js:181:6
+    179|         settle().then(() => Promise.reject(new Error('still connected'…
+    180|       ])
+    181|     ).resolves.toBeDefined();
+       |      ^
+    182|   });
+    183| });
+
+Caused by: Error: still connected
+ ❯ tests/integration/socket-role-rooms.test.js:179:44
+ ❯ tests/integration/socket-role-rooms.test.js:176:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  13:07:54
+   Duration  6.06s (tests 49%, import 27%, setup 13%, transform 11%)
+

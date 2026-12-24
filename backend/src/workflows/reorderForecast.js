@@ -19,6 +19,19 @@ function isMlReady(config, fetchImpl) {
 }
 
 /**
+ * What produced an ML forecast (G1): the per-stratum policy may answer with a baseline instead
+ * of the model, and the draft records that method, not only the model's algorithm.
+ * @param {{ algorithm?: string, modelVersion?: string, method?: string }} mlJson
+ */
+function describeForecast(mlJson) {
+  const method = mlJson.method ?? 'model';
+  return {
+    producedBy: method === 'model' ? (mlJson.algorithm ?? 'model') : method,
+    ver: mlJson.modelVersion ?? 'active',
+  };
+}
+
+/**
  * @param {{
  *   product: { _id: import('mongoose').Types.ObjectId, sku: string, reorderPoint?: number },
  *   history: Array<{ date: string, quantity: number }>,
@@ -59,11 +72,10 @@ async function tryMlForecast({
       return null;
     }
     const mlJson =
-      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number, status?: string }} */ (
+      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number, status?: string, method?: string, stratum?: string }} */ (
         await resp.json()
       );
-    const algo = mlJson.algorithm ?? 'model';
-    const ver = mlJson.modelVersion ?? 'active';
+    const { producedBy: algo, ver } = describeForecast(mlJson);
     if (mlJson.status === 'insufficient_history') {
       // No forecast was made; its zero total is not a prediction of zero demand.
       observeMlPrediction({

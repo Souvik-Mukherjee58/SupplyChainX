@@ -133,3 +133,27 @@ describe('notification recipients (F14)', () => {
     expect(missed.map((n) => String(n._id))).toEqual([ids.shipment]);
   });
 });
+
+describe('a notification for one user (G2)', () => {
+  it('is listed for that user only, whatever their role', async () => {
+    const me = await request(app)
+      .get('/api/v1/auth/me')
+      .set(auth['warehouse'] ?? {});
+    const warehouseUserId = me.body.data.id ?? me.body.data.user?.id;
+    expect(warehouseUserId).toBeTruthy();
+    const forWarehouse = await notificationRepository.create({
+      orgId,
+      severity: 'info',
+      type: 'system',
+      title: 'Just for you',
+      message: 'm',
+      metadata: {},
+      recipientRoles: [...INVENTORY_ALERT_ROLES],
+      recipientUserId: warehouseUserId,
+    });
+    const id = String(forWarehouse._id);
+    expect((await list('warehouse')).ids).toContain(id);
+    expect((await list('owner')).ids).not.toContain(id);
+    expect((await list('inventory')).ids).not.toContain(id);
+  });
+});

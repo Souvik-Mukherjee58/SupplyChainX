@@ -53,6 +53,11 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    // G3: carried in each access token (`tv`); bumped to revoke every token issued before.
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
   },
   { timestamps: true }
 );

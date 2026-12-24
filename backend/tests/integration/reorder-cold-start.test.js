@@ -8,7 +8,7 @@ import { OutboxEvent } from '../../src/queues/models.js';
 import { createWorkflowHandlers } from '../../src/queues/workerHandlers.js';
 import { processWorkerJob } from '../../src/queues/workerJobs.js';
 
-/** @param {{ status: string, historyWeeks: number, totalPredictedQty: number }} answer */
+/** @param {{ status: string, historyWeeks: number, totalPredictedQty: number, method?: string, stratum?: string }} answer */
 const mlAnswering = (answer) =>
   /** @type {any} */ (
     async () => ({
@@ -111,5 +111,43 @@ describe('reorder when the forecast has too little history', () => {
     await processWorkerJob({ job, registry });
     const req = await Requisition.findOne({ orgId, source: 'auto_reorder' }).lean();
     expect(req?.notes).toContain('ml_forecast');
+  });
+});
+
+describe('reorder uses the forecast the per-stratum policy selected (G1)', () => {
+  it('a baseline chosen by the policy drives the quantity, and the draft says which method', async () => {
+    const { config, orgId, job } = await lowStockJob();
+    const registry = createWorkflowHandlers({
+      config,
+      fetchImpl: mlAnswering({
+        status: 'ok',
+        historyWeeks: 30,
+        totalPredictedQty: 40,
+        method: 'moving_average_8w',
+        stratum: 'intermittent',
+      }),
+    });
+    await processWorkerJob({ job, registry });
+    const req = await Requisition.findOne({ orgId, source: 'auto_reorder' }).lean();
+    expect(req?.notes).toContain('ml_forecast: moving_average_8w@v1');
+    // 40 forecast + 5 safety stock - 7 in stock.
+    expect(req?.items[0]?.quantity).toBe(38);
+  });
+
+  it('the model, when the policy keeps it, is recorded with its algorithm', async () => {
+    const { config, orgId, job } = await lowStockJob();
+    const registry = createWorkflowHandlers({
+      config,
+      fetchImpl: mlAnswering({
+        status: 'ok',
+        historyWeeks: 30,
+        totalPredictedQty: 40,
+        method: 'model',
+        stratum: 'fast',
+      }),
+    });
+    await processWorkerJob({ job, registry });
+    const req = await Requisition.findOne({ orgId, source: 'auto_reorder' }).lean();
+    expect(req?.notes).toContain('ml_forecast: random_forest@v1');
   });
 });

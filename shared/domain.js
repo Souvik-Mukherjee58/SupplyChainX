@@ -70,6 +70,10 @@ export const REQUISITION_STATUSES = Object.freeze([
   'CONVERTED_TO_PO',
 ]);
 
+/** Requisitions still in progress: they reference their warehouse, products and supplier. */
+/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED']} */
+export const OPEN_REQUISITION_STATUSES = Object.freeze(['DRAFT', 'SUBMITTED', 'APPROVED']);
+
 /** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
 export const PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
 

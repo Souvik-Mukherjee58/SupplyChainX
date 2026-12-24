@@ -1,0 +1,114 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+G4 dispatch scaling: [
+  {
+    "tenants": 10,
+    "rows": 2521,
+    "roundMsP50": 6.53,
+    "roundMsMax": 9.28,
+    "queries": [
+      {
+        "name": "busyAggregates (distinct)",
+        "docsExamined": 2,
+        "keysExamined": 4,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\" \"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\""
+      },
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  },
+  {
+    "tenants": 1000,
+    "rows": 4600,
+    "roundMsP50": 6.23,
+    "roundMsMax": 9.44,
+    "queries": [
+      {
+        "name": "busyAggregates (distinct)",
+        "docsExamined": 200,
+        "keysExamined": 202,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\" \"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\""
+      },
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  },
+  {
+    "tenants": 10000,
+    "rows": 23500,
+    "roundMsP50": 10.45,
+    "roundMsMax": 13.99,
+    "queries": [
+      {
+        "name": "busyAggregates (distinct)",
+        "docsExamined": 2000,
+        "keysExamined": 2002,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\" \"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\""
+      },
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  }
+]
+ Γ¥» tests/perf/outbox-dispatch-scaling.test.js (1 test | 1 failed) 2954ms
+   Γ¥» outbox dispatch round vs number of tenants (G4) (1)
+     ├ù measures 10, 1,000 and 10,000 tenants 2846ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/perf/outbox-dispatch-scaling.test.js > outbox dispatch round vs number of tenants (G4) > measures 10, 
+1,000 and 10,000 tenants
+AssertionError: expected 4112 to be less than or equal to 224
+ Γ¥» tests/perf/outbox-dispatch-scaling.test.js:111:25
+    109|     const [small, , large] = results;
+    110|     // The work of a round must not grow with idle tenants (G4): same ΓÇª
+    111|     expect(work(large)).toBeLessThanOrEqual(work(small) * 1.5 + 50);
+       |                         ^
+    112|   }, 600_000);
+    113| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  13:36:08
+   Duration  4.76s (tests 82%, setup 16%, transform 2%, import 1%)
+

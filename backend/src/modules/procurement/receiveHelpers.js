@@ -2,6 +2,7 @@
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';
+import { shipmentRepository } from '../shipments/repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
 import { canTransitionPo } from './schema.js';
 import { procurementRepository } from './repository.js';
@@ -147,7 +148,12 @@ async function persistReceiptAndAudit({
   );
   if (!updatedPo) throw new AppError(409, 'CONFLICT', 'Purchase order was modified concurrently');
 
-  if (nextStatus === 'RECEIVED') {
+  // A delivery counts once in the supplier's stats (audit A5): per shipment when the PO has
+  // shipments (counted when each is delivered), otherwise here, when the PO is fully received.
+  if (
+    nextStatus === 'RECEIVED' &&
+    !(await shipmentRepository.existsForPurchaseOrder({ orgId, purchaseOrderId: po._id }, session))
+  ) {
     const onTime = receivedAt.getTime() <= new Date(po.expectedDeliveryDate).getTime();
     await supplierRepository.incrementDeliveryStats({ id: po.supplierId, orgId, onTime }, session);
   }

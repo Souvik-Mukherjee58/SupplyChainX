@@ -1,0 +1,77 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/a9-analytics-queries.test.js (2 tests | 2 failed) 436ms
+   ❯ analytics queries (A9) (2)
+     × scores forecasts with one aggregation and only for the selected warehouse 73ms
+     × counts on-time shipments and delay-prediction hits without loading every document 32ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/a9-analytics-queries.test.js > analytics queries (A9) > scores forecasts with one 
+aggregation and only for the selected warehouse
+AssertionError: expected { totalInventoryValuePaise: +0, …(15) } to match object { evaluatedForecastCount: 5, …(2) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evaluatedForecastCount": 5,
+-   "forecastActualSum": 40,
+-   "forecastPredictedSum": 50,
++   "evaluatedForecastCount": 6,
++   "forecastActualSum": 48,
++   "forecastPredictedSum": 1050,
+  }
+
+ ❯ tests/integration/audit/a9-analytics-queries.test.js:58:27
+     56|     const result = await analyticsRepository.aggregateAnalytics({ orgI…
+     57|
+     58|     expect(result.totals).toMatchObject({
+       |                           ^
+     59|       evaluatedForecastCount: 5,
+     60|       forecastPredictedSum: 50,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/audit/a9-analytics-queries.test.js > analytics queries (A9) > counts on-time shipments and 
+delay-prediction hits without loading every document
+AssertionError: expected "find" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st find call:
+
+    Array [
+      Object {
+        "orgId": "6b2cddb69a79d45142c63b32",
+        "status": "DELIVERED",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/integration/audit/a9-analytics-queries.test.js:119:30
+    117|     });
+    118|     expect(result.kpis.deliveryDelayAccuracyRate).toBeCloseTo(2 / 3, 4…
+    119|     expect(shipmentFind).not.toHaveBeenCalled();
+       |                              ^
+    120|     expect(
+    121|       logFind.mock.calls.filter((c) => JSON.stringify(c[0]).includes('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  14:24:11
+   Duration  2.77s (setup 47%, tests 32%, import 15%, transform 6%)
+

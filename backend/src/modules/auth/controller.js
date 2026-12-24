@@ -4,6 +4,7 @@ import { getValidated } from '../../middleware/validate.js';
 import { getRequestId, sendSuccess } from '../../utils/envelope.js';
 import { acceptInviteSchema, loginSchema, registerSchema } from './schema.js';
 import { createAuthService } from './service.js';
+import { logoutEverywhere } from './sessionService.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -144,8 +145,11 @@ async function handleAuthMe(authService, req, res) {
   return sendSuccess(res, result);
 }
 
-/** @param {AppConfig} config */
-export function createAuthController(config) {
+/**
+ * @param {AppConfig} config
+ * @param {{ userSocketEvents?: import('./passwordResetService.js').UserSocketEventsPort | null }} [deps]
+ */
+export function createAuthController(config, { userSocketEvents = null } = {}) {
   const authService = createAuthService(config);
 
   return {
@@ -161,5 +165,17 @@ export function createAuthController(config) {
       handleAcceptInvite(authService, config, req, res),
     me: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
       handleAuthMe(authService, req, res),
+    /** G3: end every session of the caller, on every device. */
+    logoutAll: async (
+      /** @type {AuthenticatedRequest} */ req,
+      /** @type {ExpressResponse} */ res
+    ) => {
+      const result = await logoutEverywhere(
+        { userId: req.user?.userId ?? '', orgId: req.user?.orgId ?? '' },
+        { userSocketEvents }
+      );
+      clearRefreshCookie(res, config);
+      return sendSuccess(res, { loggedOut: true, ...result });
+    },
   };
 }

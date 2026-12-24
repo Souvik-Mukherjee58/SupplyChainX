@@ -147,6 +147,8 @@ describe('backend Zod <-> ml-service Pydantic contract parity', () => {
       totalPredictedQty: 42,
       status: 'ok',
       historyWeeks: 12,
+      method: 'model',
+      stratum: 'fast',
       forecast: [{ date: '2026-01-05', predictedQty: 21, lowerBound: 15, upperBound: 27 }],
       featureContributions: [{ feature: 'lag_1w', value: 3, contribution: 0.4 }],
     };

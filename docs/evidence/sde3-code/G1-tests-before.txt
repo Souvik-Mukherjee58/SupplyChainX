@@ -1,0 +1,94 @@
+﻿F...FFFFF.............                                                   [100%]
+================================== FAILURES ===================================
+___________________ test_policy_is_recorded_in_the_registry ___________________
+
+dataset = {'meta': {'dataset': 'UCI Online Retail II (CC BY 4.0)', 'adi_intermittent': 1.32, 'level_cuts': [24.1063, 62.2136], '...07', '2009-12-14', '2009-12-21', '2009-12-28', '2010-01-04', ...], 'qty': [16.0, 15.0, 9.0, 1.0, 0.0, 6.0, ...]}, ...}}
+
+    def test_policy_is_recorded_in_the_registry(dataset: dict[str, Any]) -> None:
+        policy = load_active_model(ML_ROOT / "registry").artifact.get("forecast_policy")
+>       assert policy is not None
+E       assert None is not None
+
+tests\test_forecast_heldout.py:52: AssertionError
+______ test_served_wape_is_no_worse_than_the_best_baseline[intermittent] ______
+
+held_out = {'slow': {'served': {'wape': 0.8283, 'mase': 0.8297, 'bias': -0.494, 'cases': 143}, 'seasonal_naive_4w': {'wape': 1.11....4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}}
+stratum = 'intermittent'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_served_wape_is_no_worse_than_the_best_baseline(
+        held_out: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+        by_method = held_out[stratum]
+        assert int(by_method["served"]["cases"]) >= 50
+        best_baseline = min(float(v["wape"]) for k, v in by_method.items() if k != "served")
+>       assert float(by_method["served"]["wape"]) <= best_baseline + 1e-9, by_method
+E       AssertionError: {'served': {'wape': 0.8046, 'mase': 0.5126, 'bias': -0.3912, 'cases': 207}, 'seasonal_naive_4w': {'wape': 0.8564, 'mas...0.4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}
+E       assert 0.8046 <= (0.7385 + 1e-09)
+E        +  where 0.8046 = float(0.8046)
+
+tests\test_forecast_heldout.py:66: AssertionError
+______ test_served_bias_does_not_regress_past_the_recorded_policy[slow] _______
+
+held_out = {'slow': {'served': {'wape': 0.8283, 'mase': 0.8297, 'bias': -0.494, 'cases': 143}, 'seasonal_naive_4w': {'wape': 1.11....4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}}
+stratum = 'slow'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_served_bias_does_not_regress_past_the_recorded_policy(
+        held_out: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       policy = load_active_model(ML_ROOT / "registry").artifact["forecast_policy"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'forecast_policy'
+
+tests\test_forecast_heldout.py:73: KeyError
+_____ test_served_bias_does_not_regress_past_the_recorded_policy[medium] ______
+
+held_out = {'slow': {'served': {'wape': 0.8283, 'mase': 0.8297, 'bias': -0.494, 'cases': 143}, 'seasonal_naive_4w': {'wape': 1.11....4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}}
+stratum = 'medium'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_served_bias_does_not_regress_past_the_recorded_policy(
+        held_out: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       policy = load_active_model(ML_ROOT / "registry").artifact["forecast_policy"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'forecast_policy'
+
+tests\test_forecast_heldout.py:73: KeyError
+______ test_served_bias_does_not_regress_past_the_recorded_policy[fast] _______
+
+held_out = {'slow': {'served': {'wape': 0.8283, 'mase': 0.8297, 'bias': -0.494, 'cases': 143}, 'seasonal_naive_4w': {'wape': 1.11....4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}}
+stratum = 'fast'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_served_bias_does_not_regress_past_the_recorded_policy(
+        held_out: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       policy = load_active_model(ML_ROOT / "registry").artifact["forecast_policy"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'forecast_policy'
+
+tests\test_forecast_heldout.py:73: KeyError
+__ test_served_bias_does_not_regress_past_the_recorded_policy[intermittent] ___
+
+held_out = {'slow': {'served': {'wape': 0.8283, 'mase': 0.8297, 'bias': -0.494, 'cases': 143}, 'seasonal_naive_4w': {'wape': 1.11....4661, 'bias': -0.3708, 'cases': 207}, 'croston': {'wape': 1.2362, 'mase': 4.8314, 'bias': 0.0147, 'cases': 207}, ...}}
+stratum = 'intermittent'
+
+    @pytest.mark.parametrize("stratum", STRATA)
+    def test_served_bias_does_not_regress_past_the_recorded_policy(
+        held_out: dict[str, dict[str, dict[str, float | int]]], stratum: str
+    ) -> None:
+>       policy = load_active_model(ML_ROOT / "registry").artifact["forecast_policy"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'forecast_policy'
+
+tests\test_forecast_heldout.py:73: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_forecast_heldout.py::test_policy_is_recorded_in_the_registry
+FAILED tests/test_forecast_heldout.py::test_served_wape_is_no_worse_than_the_best_baseline[intermittent]
+FAILED tests/test_forecast_heldout.py::test_served_bias_does_not_regress_past_the_recorded_policy[slow]
+FAILED tests/test_forecast_heldout.py::test_served_bias_does_not_regress_past_the_recorded_policy[medium]
+FAILED tests/test_forecast_heldout.py::test_served_bias_does_not_regress_past_the_recorded_policy[fast]
+FAILED tests/test_forecast_heldout.py::test_served_bias_does_not_regress_past_the_recorded_policy[intermittent]
+6 failed, 16 passed in 6.56s

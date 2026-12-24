@@ -7,9 +7,8 @@ import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
 import { authRepository } from '../auth/repository.js';
 import { rbacRepository } from './repository.js';
-import { canGrantRole } from '@supplychainx/shared/domain';
 import { PERMISSIONS } from './schema.js';
-import { executeSetUserStatus } from './userStatus.js';
+import { assertCanGrant, createUserChangeService } from './userStatus.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -31,13 +30,6 @@ function hashInviteToken(rawToken) {
  * @property {UserRole} role
  * @property {string | null | undefined} [requestId]
  */
-
-/** @param {UserRole} actorRole @param {UserRole} role */
-function assertCanGrant(actorRole, role) {
-  if (!canGrantRole(actorRole, role)) {
-    throw new AppError(403, 'ROLE_NOT_GRANTABLE', 'You can only grant roles below your own');
-  }
-}
 
 /**
  * Hand the link to the delivery port. The inviter gets the link in the response anyway, so a
@@ -117,63 +109,17 @@ async function executeCreateInvite(
 }
 
 /**
- * @param {{
- *   orgId: IdLike,
- *   actorUserId: IdLike,
- *   actorRole: UserRole,
- *   targetUserId: string,
- *   role: UserRole,
- *   requestId?: string | null | undefined
- * }} params
- */
-async function executeUpdateUserRole({
-  orgId,
-  actorUserId,
-  actorRole,
-  targetUserId,
-  role,
-  requestId,
-}) {
-  if (String(actorUserId) === String(targetUserId)) {
-    throw new AppError(400, 'SELF_ROLE_CHANGE', 'Users cannot change their own role');
-  }
-  assertCanGrant(actorRole, role);
-
-  const updated = await withTransaction(async (session) => {
-    const user = await authRepository.updateUserRoleByOrg(
-      { userId: targetUserId, orgId, role },
-      session
-    );
-    if (!user) throw new AppError(404, 'NOT_FOUND', 'User not found');
-
-    await auditService.recordFor(
-      { orgId, actorUserId, actorRole, requestId },
-      {
-        action: 'user.role_update',
-        resource: 'users',
-        resourceId: targetUserId,
-        details: { role },
-      },
-      session
-    );
-    return user;
-  });
-
-  return {
-    id: updated._id.toString(),
-    orgId: updated.orgId.toString(),
-    name: updated.name,
-    email: updated.email,
-    role: updated.role,
-    isActive: updated.isActive,
-  };
-}
-
-/**
  * @param {AppConfig} config
- * @param {{ inviteDelivery?: InviteDelivery | undefined, logger?: LoggerLike | null }} [deps]
+ * @param {{
+ *   inviteDelivery?: InviteDelivery | undefined,
+ *   logger?: LoggerLike | null,
+ *   userSocketEvents?: import('./userStatus.js').UserSocketEventsPort | null | undefined
+ * }} [deps]
  */
-export function createRbacService(config, { inviteDelivery, logger = null } = {}) {
+export function createRbacService(
+  config,
+  { inviteDelivery, logger = null, userSocketEvents = null } = {}
+) {
   const delivery = inviteDelivery ?? { deliver: async () => undefined };
   return {
     getPermissionsMatrix() {
@@ -209,7 +155,6 @@ export function createRbacService(config, { inviteDelivery, logger = null } = {}
     /** @param {CreateInviteParams} params */
     createInvite: (params) =>
       executeCreateInvite({ config, inviteDelivery: delivery, logger }, params),
-    updateUserRole: executeUpdateUserRole,
-    setUserStatus: executeSetUserStatus,
+    ...createUserChangeService(userSocketEvents),
   };
 }

@@ -40,6 +40,10 @@ export const mlForecastResponseSchema = z.object({
   ),
   status: z.enum(FORECAST_STATUSES),
   historyWeeks: z.number().int().min(0),
+  // G1: what produced the forecast ('model', a baseline the per-stratum policy chose, or 'none'
+  // when there was too little history), and the SKU's demand stratum under that policy.
+  method: z.string(),
+  stratum: z.string(),
   ...modelInfo,
 });
 

@@ -310,6 +310,10 @@
           "title": "Isbaseline",
           "type": "boolean"
         },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
         "metrics": {
           "additionalProperties": {
             "type": "number"
@@ -338,6 +342,10 @@
           "title": "Status",
           "type": "string"
         },
+        "stratum": {
+          "title": "Stratum",
+          "type": "string"
+        },
         "totalPredictedQty": {
           "title": "Totalpredictedqty",
           "type": "number"
@@ -356,7 +364,9 @@
         "forecast",
         "featureContributions",
         "status",
-        "historyWeeks"
+        "historyWeeks",
+        "method",
+        "stratum"
       ],
       "title": "ForecastResponse",
       "type": "object"

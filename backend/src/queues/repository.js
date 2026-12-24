@@ -7,8 +7,8 @@ import { scopedOrgFilter } from '../utils/tenantScope.js';
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 
 /**
- * The relay's two queries, exposed so their plans can be checked with explain().
- * Both are backed by the index { status: 1, orgId: 1, createdAt: 1, _id: 1 }.
+ * The relay's queries, exposed so their plans can be checked with explain() (P5, G4).
+ * All are backed by the index { status: 1, orgId: 1, createdAt: 1, _id: 1 }.
  */
 export const dispatchableQueries = {
   /**
@@ -23,6 +23,25 @@ export const dispatchableQueries = {
       { $sort: { oldest: 1, _id: 1 } },
       { $limit: limit },
     ]);
+  },
+
+  /**
+   * Aggregates with work in flight (DISPATCHED) or parked (DEAD_LETTER), for these tenants only
+   * (G4): the round's cost follows the tenants it serves, not every tenant's history. Aggregate
+   * keys embed the org, so other tenants' busy keys never match these tenants' events.
+   * @param {import('mongoose').Types.ObjectId[]} orgIds
+   */
+  busyAggregates(orgIds) {
+    return (
+      OutboxEvent.find({
+        status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
+        orgId: { $in: orgIds },
+        aggregateKey: { $ne: null },
+      })
+        // No hint: `distinct` accepts one only from MongoDB 7.1, and production runs 7.0. The
+        // { status, orgId, ... } index serves the status and org bounds without it.
+        .distinct('aggregateKey')
+    );
   },
 
   /**
@@ -122,11 +141,9 @@ export const queueRepository = {
    * @param {number} [limit]
    */
   async findDispatchableOutbox(limit = 25) {
-    const busy = await OutboxEvent.distinct('aggregateKey', {
-      aggregateKey: { $ne: null },
-      status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
-    });
     const heads = await dispatchableQueries.tenantHeads(limit);
+    if (heads.length === 0) return [];
+    const busy = await dispatchableQueries.busyAggregates(heads.map((head) => head._id));
     const perTenant = await Promise.all(
       heads.map((head) =>
         dispatchableQueries

@@ -67,7 +67,7 @@
 
 /**
  * @typedef {object} SocketServerLike
- * @property {(room: string) => { emit: (eventName: string, payload: unknown) => void }} to
+ * @property {(room: string | string[]) => { emit: (eventName: string, payload: unknown) => void }} to
  * @property {(cb: () => void) => void} [close]
  */
 

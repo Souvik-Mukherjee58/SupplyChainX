@@ -18,28 +18,53 @@ export function toObjectId(id) {
   return id ? new mongoose.Types.ObjectId(id) : null;
 }
 
-/** @param {{ orgObjId: mongoose.Types.ObjectId, warehouseId?: string | undefined, log: { createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined } | null | undefined } }} params */
-async function evaluateSingleForecastLog({ orgObjId, warehouseId, log }) {
-  const start = log.createdAt ? new Date(log.createdAt) : new Date();
-  const end = log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date();
-  const predQty = Number(log.output?.totalPredictedQty || 0);
+/**
+ * @typedef {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined } | null | undefined }} ForecastLogLike
+ */
 
-  const actMatch = {
-    orgId: orgObjId,
-    type: 'issue',
+/** @param {ForecastLogLike} log */
+function forecastWindow(log) {
+  return {
     productId: toObjectId(log.entityId),
-    createdAt: { $gte: start, $lte: end },
-    ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+    start: log.createdAt ? new Date(log.createdAt) : new Date(),
+    end: log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date(),
   };
+}
 
-  const [actAgg] = await StockMovement.aggregate([
-    { $match: actMatch },
-    { $group: { _id: null, actualQty: { $sum: { $abs: '$quantityDelta' } } } },
+/**
+ * Actual demand (issued units) in each forecast's window, in one aggregation (audit A9): one
+ * $facet branch per forecast over the movements of the products and dates they span, instead of
+ * one query per forecast.
+ * @param {{ orgObjId: mongoose.Types.ObjectId, warehouseId?: string | undefined, windows: Array<ReturnType<typeof forecastWindow>> }} params
+ * @returns {Promise<number[]>}
+ */
+async function actualsForWindows({ orgObjId, warehouseId, windows }) {
+  if (windows.length === 0) return [];
+  const facets = Object.fromEntries(
+    windows.map((w, i) => [
+      `w${i}`,
+      [
+        { $match: { productId: w.productId, createdAt: { $gte: w.start, $lte: w.end } } },
+        { $group: { _id: null, qty: { $sum: { $abs: '$quantityDelta' } } } },
+      ],
+    ])
+  );
+  const [row] = await StockMovement.aggregate([
+    {
+      $match: {
+        orgId: orgObjId,
+        type: 'issue',
+        productId: { $in: windows.map((w) => w.productId) },
+        createdAt: {
+          $gte: new Date(Math.min(...windows.map((w) => w.start.getTime()))),
+          $lte: new Date(Math.max(...windows.map((w) => w.end.getTime()))),
+        },
+        ...(warehouseId ? { warehouseId: toObjectId(warehouseId) } : {}),
+      },
+    },
+    { $facet: facets },
   ]);
-
-  const actualQty = Number(actAgg?.actualQty || 0);
-  const isReady = actualQty > 0 || end <= new Date();
-  return { isReady, predQty, actualQty };
+  return windows.map((_, i) => Number(row?.[`w${i}`]?.[0]?.qty || 0));
 }
 
 /** @param {AnalyticsScopeParams} params */
@@ -48,32 +73,30 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
     orgId: orgObjId,
     modelName: 'demand_forecast',
     ...(productId ? { entityType: 'product', entityId: String(productId) } : {}),
+    // With a warehouse selected, only that warehouse's forecasts are scored against its demand.
+    ...(warehouseId ? { 'output.warehouseId': String(warehouseId) } : {}),
     ...(dateRange ? { createdAt: dateRange } : {}),
   })
     .sort({ createdAt: -1 })
     .limit(100)
     .lean();
+  const windows = logs.map((log) => forecastWindow(/** @type {ForecastLogLike} */ (log)));
+  const actuals = await actualsForWindows({ orgObjId, warehouseId, windows });
   let absErrorSum = 0;
   let actualSum = 0;
   let predictedSum = 0;
   let evaluatedForecastCount = 0;
-
-  for (const log of logs) {
-    const forecastLog =
-      /** @type {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined } | null | undefined }} */ (
-        log
-      );
-    const { isReady, predQty, actualQty } = await evaluateSingleForecastLog({
-      orgObjId,
-      warehouseId,
-      log: forecastLog,
-    });
-    if (!isReady) continue;
+  const now = new Date();
+  logs.forEach((log, i) => {
+    const actualQty = actuals[i] ?? 0;
+    const window = windows[i];
+    if (!window || !(actualQty > 0 || window.end <= now)) return;
+    const predQty = Number(/** @type {ForecastLogLike} */ (log).output?.totalPredictedQty || 0);
     evaluatedForecastCount += 1;
     predictedSum += predQty;
     actualSum += actualQty;
     absErrorSum += Math.abs(actualQty - predQty);
-  }
+  });
 
   let forecastWape = 0;
   if (actualSum > 0) forecastWape = absErrorSum / actualSum;
@@ -90,22 +113,41 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
 
 /** @param {{ orgObjId: mongoose.Types.ObjectId, dateRange?: { $gte?: Date, $lte?: Date } | null | undefined }} params */
 export async function fetchDelayAccuracyStats({ orgObjId, dateRange }) {
-  const logs = await PredictionLog.find({
-    orgId: orgObjId,
-    modelName: 'delivery_delay',
-    actualOutcome: { $ne: null },
-    ...(dateRange ? { createdAt: dateRange } : {}),
-  })
-    .select('output actualOutcome')
-    .lean();
-  const hits = logs.filter((l) => {
-    const out = /** @type {{ predictedDelayed?: boolean } | null | undefined} */ (l.output);
-    const act = /** @type {{ delayed?: boolean } | null | undefined} */ (l.actualOutcome);
-    return Boolean(out?.predictedDelayed) === Boolean(act?.delayed);
-  }).length;
+  // Counted in the database, not by loading every evaluated log (audit A9).
+  const [row] = await PredictionLog.aggregate([
+    {
+      $match: {
+        orgId: orgObjId,
+        modelName: 'delivery_delay',
+        actualOutcome: { $ne: null },
+        ...(dateRange ? { createdAt: dateRange } : {}),
+      },
+    },
+    {
+      $group: {
+        _id: null,
+        evaluated: { $sum: 1 },
+        hits: {
+          $sum: {
+            $cond: [
+              {
+                $eq: [
+                  { $toBool: { $ifNull: ['$output.predictedDelayed', false] } },
+                  { $toBool: { $ifNull: ['$actualOutcome.delayed', false] } },
+                ],
+              },
+              1,
+              0,
+            ],
+          },
+        },
+      },
+    },
+  ]);
+  const evaluated = row?.evaluated ?? 0;
   return {
-    evaluatedDelayPredictions: logs.length,
-    deliveryDelayAccuracyRate: logs.length > 0 ? Number((hits / logs.length).toFixed(4)) : null,
+    evaluatedDelayPredictions: evaluated,
+    deliveryDelayAccuracyRate: evaluated > 0 ? Number((row.hits / evaluated).toFixed(4)) : null,
   };
 }
 

@@ -1,5 +1,7 @@
 // Purpose: Edge plumbing branches: Redis URL parsing, graceful-shutdown timeout and failure, access-token payload checks, and Mongoose error mapping.
 import jwt from 'jsonwebtoken';
+import { authRepository } from '../../src/modules/auth/repository.js';
+import { clearTokenStateCache } from '../../src/modules/auth/tokenVersionService.js';
 import { describe, expect, it, vi } from 'vitest';
 import { parseRedisUrl } from '../../src/config/redis.js';
 import { authenticate } from '../../src/middleware/authenticate.js';
@@ -128,14 +130,20 @@ describe('authenticate', () => {
     expect(err).toMatchObject({ statusCode: 401, code: 'UNAUTHORIZED', message });
   });
 
-  it('accepts a valid token and hands off to the per-user rate limiter when present', () => {
+  it('accepts a valid token and hands off to the per-user rate limiter when present', async () => {
+    // Since G3 the token's version is checked against the user's; this user is active at 0.
+    vi.spyOn(authRepository, 'findTokenState').mockResolvedValue({
+      tokenVersion: 0,
+      isActive: true,
+    });
+    clearTokenStateCache();
     const token = jwt.sign({ sub: 'u1', orgId: 'o1', role: 'owner', email: 'a@b.dev' }, SECRET);
     const limiter = vi.fn();
     const req = /** @type {any} */ ({
       headers: { authorization: `Bearer ${token}` },
       app: { locals: { userRateLimiter: limiter } },
     });
-    authenticate(/** @type {any} */ ({ JWT_ACCESS_SECRET: SECRET }))(
+    await authenticate(/** @type {any} */ ({ JWT_ACCESS_SECRET: SECRET }))(
       req,
       /** @type {any} */ ({}),
       vi.fn()

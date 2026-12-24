@@ -3,7 +3,7 @@
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
-import { emitToOrg } from '../../realtime/socket.js';
+import { emitNotification } from '../../realtime/socket.js';
 import { auditService } from '../audit/service.js';
 import { executePredictDeliveryDelay } from './delayPredictor.js';
 import { shipmentRepository } from './repository.js';
@@ -55,7 +55,7 @@ export const shipmentService = {
     const { shipment, notification } = await withTransaction((session) =>
       createShipmentInSession({ orgId, actorUserId, actorRole, data, requestId }, session)
     );
-    if (io && notification) emitToOrg(io, orgId, 'notification:created', notification);
+    if (io && notification) emitNotification(io, notification, orgId);
     return shipment;
   },
 
@@ -135,7 +135,7 @@ export const shipmentService = {
     const { nextDoc, notification } = await withTransaction((session) =>
       syncTrackingInSession({ orgId, id, actorUserId, actorRole, data, requestId }, session)
     );
-    if (io && notification) emitToOrg(io, orgId, 'notification:created', notification);
+    if (io && notification) emitNotification(io, notification, orgId);
     return nextDoc;
   },
 

@@ -18,6 +18,16 @@ const asObjectId = (/** @type {IdLike} */ id) => new mongoose.Types.ObjectId(Str
 const unreadBy = (userId) => ({ 'reads.userId': { $ne: asObjectId(userId) } });
 
 /**
+ * What a reader may see: notifications for them alone, or for their role when not for one user
+ * (F14, G2).
+ * @param {string} role
+ * @param {IdLike} userId
+ */
+const visibleTo = (role, userId) => ({
+  $or: [{ recipientUserId: asObjectId(userId) }, { recipientUserId: null, recipientRoles: role }],
+});
+
+/**
  * Record one user's read. The per-user state is `reads`. The old org-wide fields keep a
  * backward-compatible meaning for anything reading the raw document: "read by at least one
  * user", with the last reader; responses never use them.
@@ -71,7 +81,7 @@ export const notificationRepository = {
    * }} params
    */
   async findPaginated({ orgId, role, userId, page, limit, unreadOnly, type, since }) {
-    const visible = { recipientRoles: role };
+    const visible = visibleTo(role, userId);
     const filter = scopedOrgFilter(orgId, {
       ...visible,
       ...(unreadOnly ? unreadBy(userId) : {}),
@@ -95,7 +105,7 @@ export const notificationRepository = {
    */
   async findSince({ orgId, role, userId = null, since, limit = 50 }) {
     const filter = scopedOrgFilter(orgId, {
-      recipientRoles: role,
+      ...(userId ? visibleTo(role, userId) : { recipientUserId: null, recipientRoles: role }),
       ...(since ? { createdAt: { $gt: new Date(since) } } : {}),
     });
     const items = await Notification.find(filter).sort({ createdAt: -1 }).limit(limit).lean();
@@ -110,7 +120,7 @@ export const notificationRepository = {
    */
   async markReadForUser(id, { orgId, role, userId }, session = null) {
     const opts = session ? { session } : {};
-    const visible = scopedByIdFilter(id, orgId, { recipientRoles: role });
+    const visible = scopedByIdFilter(id, orgId, visibleTo(role, userId));
     await Notification.updateOne({ ...visible, ...unreadBy(userId) }, readUpdate(userId), opts);
     const doc = await Notification.findOne(visible, null, opts).lean();
     return doc ? presentFor(doc, userId) : null;
@@ -123,7 +133,7 @@ export const notificationRepository = {
    */
   async markAllReadForUser({ orgId, role, userId }, session = null) {
     const result = await Notification.updateMany(
-      scopedOrgFilter(orgId, { recipientRoles: role, ...unreadBy(userId) }),
+      scopedOrgFilter(orgId, { ...visibleTo(role, userId), ...unreadBy(userId) }),
       readUpdate(userId),
       session ? { session } : undefined
     );

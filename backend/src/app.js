@@ -25,6 +25,7 @@ import {
 } from './observability/metrics.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import { createLoggingInviteDelivery } from './modules/rbac/inviteDelivery.js';
+import { createUserSocketEvents } from './realtime/userSockets.js';
 import { createRbacRouter } from './modules/rbac/routes.js';
 import { createAuditRouter } from './modules/audit/routes.js';
 import { createWarehousesRouter } from './modules/warehouses/routes.js';
@@ -203,12 +204,18 @@ export function createApp(options) {
   registerInfraRoutes(app, { config, checkReady });
   app.use('/api/v1', rateLimiter);
   const inviteDelivery = options.inviteDelivery ?? createLoggingInviteDelivery(logger);
+  // app.locals.io is attached after the app is built (server.js), so it is read when used.
+  const userSocketEvents = createUserSocketEvents({
+    getIo: () => app.locals.io ?? null,
+    redisClient,
+    logger,
+  });
   registerApiRoutes(app, {
     config,
     fetchImpl,
     authRateLimitMax: limits.authRateLimitMax,
-    rbacDeps: { inviteDelivery, logger },
-    authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger },
+    rbacDeps: { inviteDelivery, logger, userSocketEvents },
+    authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger, userSocketEvents },
   });
   app.use((_req, _res, next) => next(new NotFoundError('Route not found')));
   app.use(createErrorHandler(logger));

@@ -6,6 +6,7 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { auditService } from '../audit/service.js';
 import { authRepository } from './repository.js';
+import { invalidateTokenState } from './tokenVersionService.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').LoggerLike} LoggerLike */
@@ -24,8 +25,14 @@ const invalidToken = () =>
  *   config: AppConfig,
  *   delivery: PasswordResetDelivery,
  *   logger: LoggerLike | null,
+ *   userSocketEvents?: UserSocketEventsPort | null | undefined,
  *   bcryptRounds: number
  * }} ResetDeps
+ */
+
+/**
+ * Where a user's live sockets are told their sessions were revoked (G2).
+ * @typedef {{ emit: (event: { kind: 'sessions_revoked', orgId: string, userId: string }) => Promise<void> }} UserSocketEventsPort
  */
 
 /**
@@ -59,7 +66,10 @@ async function requestReset({ config, delivery, logger }, { email }) {
  * @param {ResetDeps} deps
  * @param {{ token: string, password: string, requestId?: string | null }} params
  */
-async function confirmReset({ bcryptRounds }, { token, password, requestId = null }) {
+async function confirmReset(
+  { bcryptRounds, userSocketEvents },
+  { token, password, requestId = null }
+) {
   const live = await authRepository.findLiveResetToken(hashToken(token));
   if (!live) throw invalidToken();
   const passwordHash = await bcrypt.hash(password, bcryptRounds);
@@ -72,6 +82,7 @@ async function confirmReset({ bcryptRounds }, { token, password, requestId = nul
     );
     if (!user || !user.isActive) throw invalidToken();
     await authRepository.revokeAllUserTokens({ userId: live.userId, orgId: live.orgId }, session);
+    await authRepository.bumpTokenVersion({ userId: live.userId, orgId: live.orgId }, session);
     await auditService.recordFor(
       { orgId: live.orgId, actorUserId: live.userId, actorRole: user.role, requestId },
       {
@@ -82,6 +93,13 @@ async function confirmReset({ bcryptRounds }, { token, password, requestId = nul
       },
       session
     );
+  });
+  // After commit: access tokens stop working (G3) and open sockets are disconnected (G2).
+  invalidateTokenState(live.userId);
+  await userSocketEvents?.emit({
+    kind: 'sessions_revoked',
+    orgId: String(live.orgId),
+    userId: String(live.userId),
   });
 }
 

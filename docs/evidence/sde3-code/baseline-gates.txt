@@ -1,0 +1,134 @@
+﻿===== lint (exit 0)
+
+> supplychainx-monorepo@1.0.0 lint
+> eslint . --max-warnings=0
+
+===== typecheck (exit 0)
+
+> supplychainx-monorepo@1.0.0 typecheck
+> tsc -p tsconfig.check.json --noEmit
+
+===== format (exit 0)
+
+> supplychainx-monorepo@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+===== layer (exit 0)
+
+> supplychainx-monorepo@1.0.0 layer-check
+> depcruise --config .dependency-cruiser.cjs backend/src
+
+
+✔ no dependency violations found (203 modules, 657 dependencies cruised)
+
+===== docs (exit 0)
+
+> supplychainx-monorepo@1.0.0 docs:check
+> node scripts/docs-check.js
+
+docs:check passed (74 markdown files)
+===== knip (exit 0)
+
+> supplychainx-monorepo@1.0.0 knip
+> knip
+
+Configuration hints (1)
+.css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+===== circular (exit 0)
+
+> supplychainx-monorepo@1.0.0 circular-check
+> madge --circular backend/src frontend/src
+
+- Finding files
+Processed 193 files (3.2s) (1 warning)
+
+√ No circular dependency found!
+
+===== purpose (exit 0)
+
+> supplychainx-monorepo@1.0.0 purpose:check
+> node scripts/purpose-check.js
+
+purpose:check passed
+===== shared (exit 0)
+
+> supplychainx-monorepo@1.0.0 shared:check
+> node scripts/find-duplicate-enums.js --check
+
+0 literal set(s) defined in more than one file
+===== ruff (exit 0)
+All checks passed!
+===== mypy (exit 0)
+Success: no issues found in 20 source files
+===== backend (exit 0)
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  73 passed (73)
+      Tests  813 passed (813)
+   Start at  12:46:23
+   Duration  103.96s (tests 90%, import 7%, setup 1%, transform 1%)
+
+===== concurrency (exit 0)
+
+> supplychainx-backend@1.0.0 test:concurrency
+> vitest run --config vitest.concurrency.config.js
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  12:48:10
+   Duration  31.75s (tests 77%, import 14%, setup 5%, transform 4%)
+
+===== frontend (exit 0)
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+Not implemented: navigation to another Document
+
+ Test Files  25 passed (25)
+      Tests  300 passed (300)
+   Start at  12:48:44
+   Duration  119.26s (tests 48%, environment 27%, import 16%, setup 8%, transform 1%)
+
+Environment  jsdom was created 25 times · 30.56s total, 27% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+===== ml (exit 0)
+........................................................................ [ 46%]
+........................................................................ [ 93%]
+..........                                                               [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_hypothesis_features_thresholds.py: 20 warnings
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+154 passed, 21 warnings in 23.42s
+SUMMARY
+lint exit=0
+typecheck exit=0
+format exit=0
+layer exit=0
+docs exit=0
+knip exit=0
+circular exit=0
+purpose exit=0
+shared exit=0
+ruff exit=0
+mypy exit=0
+backend exit=0
+concurrency exit=0
+frontend exit=0
+ml exit=0

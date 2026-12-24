@@ -23,7 +23,8 @@ const supplierDocumentInputSchema = z.object({
   docType: z.string().trim().min(1).max(60),
   mimeType: z.string().trim().max(120).optional().default('application/pdf'),
   sizeBytes: z.number().int().min(0).optional().default(0),
-  storageKey: z.string().trim().max(300).optional().default(''),
+  // No storageKey: only the upload endpoint sets where a file is stored (audit A4); a key sent
+  // by a client is dropped.
 });
 
 export const createSupplierSchema = z.object({
@@ -40,4 +41,5 @@ export const createSupplierSchema = z.object({
   isActive: z.boolean().optional().default(true),
 });
 
-export const updateSupplierSchema = createSupplierSchema.partial();
+// Documents are added by upload only; a PATCH cannot replace or drop them (audit A4).
+export const updateSupplierSchema = createSupplierSchema.omit({ documents: true }).partial();

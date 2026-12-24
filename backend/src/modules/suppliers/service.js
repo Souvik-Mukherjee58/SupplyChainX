@@ -1,5 +1,6 @@
 // Purpose: Business rules for suppliers; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
+import { referenceRepository } from '../procurement/references.repository.js';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
@@ -107,6 +108,14 @@ export const supplierService = {
    */
   async remove({ orgId, actorUserId, actorRole, id, requestId }) {
     return withTransaction(async (session) => {
+      // Audit A10: never strand stock or open orders.
+      if (await referenceRepository.isInUse({ orgId, supplierId: id }, session)) {
+        throw new AppError(
+          409,
+          'IN_USE',
+          'Supplier still holds stock or is referenced by an open order'
+        );
+      }
       const deleted = await supplierRepository.deleteByIdAndOrg(id, orgId, session);
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Supplier not found');
@@ -188,7 +197,7 @@ export const supplierService = {
       throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
     }
 
-    const data = await readUploadedFile({ uploadDir, storageKey: doc.storageKey });
+    const data = await readUploadedFile({ uploadDir, storageKey: doc.storageKey, orgId });
     return { doc, data };
   },
 };

@@ -1,0 +1,43 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/socket-role-rooms.test.js (7 tests | 1 failed | 6 skipped) 727ms
+   Γ¥» notifications:sync after a role change (audit A2) (1)
+     ├ù syncs what the new role may see, not the old one 236ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/socket-role-rooms.test.js > notifications:sync after a role change (audit A2) > syncs what 
+the new role may see, not the old one
+AssertionError: expected [ 'for inventory' ] to deeply equal [ 'for warehouse' ]
+
+- Expected
++ Received
+
+  [
+-   "for warehouse",
++   "for inventory",
+  ]
+
+ Γ¥» tests/integration/socket-role-rooms.test.js:210:66
+    208|     await client.timeout(3000).emitWithAck('notifications:sync', { sinΓÇª
+    209|     const { notifications } = /** @type {any} */ (await synced);
+    210|     expect(notifications.map((/** @type {any} */ n) => n.title)).toEquΓÇª
+       |                                                                  ^
+    211|   });
+    212| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  13:54:02
+   Duration  4.38s (import 40%, tests 24%, setup 22%, transform 14%)
+

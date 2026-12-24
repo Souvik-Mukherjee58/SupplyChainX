@@ -1,16 +1,20 @@
-// Purpose: Socket.IO server with JWT handshake and Redis fan-out so notifications reach every API replica.
+// Purpose: Socket.IO server with JWT handshake and Redis fan-out so notifications reach every API replica; sockets sit in org, role and user rooms so a notification reaches only its recipients (G2).
 // @ts-check
 import jwt from 'jsonwebtoken';
 import { Server as SocketIOServer } from 'socket.io';
 import { createRedisClient } from '../config/redis.js';
+import { assertTokenCurrent } from '../middleware/authenticate.js';
+import { invalidateTokenState } from '../modules/auth/tokenVersionService.js';
 import { notificationRepository } from '../modules/notifications/repository.js';
+import { NOTIFICATIONS_CHANNEL, orgRoom, roleRoom, userRoom } from './rooms.js';
+import { applyUserSocketEvent, emitNotification } from './userSockets.js';
+
+export { emitNotification } from './userSockets.js';
 
 /** @typedef {import('../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
 /** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../types/events.js').SocketServerLike} SocketServerLike */
-
-const NOTIFICATIONS_CHANNEL = 'supplychainx:org_notifications';
 
 /**
  * @param {import('socket.io').Socket} socket
@@ -47,6 +51,7 @@ function authenticateSocketHandshake(socket, secret) {
       orgId: String(payload['orgId'] ?? ''),
       role: String(payload['role'] ?? ''),
       email: String(payload['email'] ?? ''),
+      tokenVersion: Number(payload['tv'] ?? 0),
     };
   } catch {
     throw new Error('UNAUTHORIZED');
@@ -59,8 +64,8 @@ function authenticateSocketHandshake(socket, secret) {
  */
 async function handleSocketConnection(socket, logger) {
   const { orgId, userId, role } = socket.data.user;
-  await socket.join(`org:${orgId}`);
-  logger?.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined org room');
+  await socket.join([orgRoom(orgId), roleRoom(orgId, role), userRoom(orgId, userId)]);
+  logger?.debug({ userId, orgId, socketId: socket.id }, 'Socket connected and joined its rooms');
 
   const since = socket.handshake.auth?.['since'];
   if (since) {
@@ -80,9 +85,11 @@ async function handleSocketConnection(socket, logger) {
       /** @type {((res: { success: boolean, count?: number, error?: string }) => void) | undefined} */ ack
     ) => {
       try {
+        // The role as it is now: a role change updates socket.data.user (G2), and a sync must
+        // follow it rather than the role at connect (audit A2).
         const missed = await notificationRepository.findSince({
           orgId,
-          role,
+          role: socket.data.user.role,
           userId,
           since: data?.since || null,
         });
@@ -107,9 +114,13 @@ export function attachSocketServer(httpServer, config, logger = null) {
     cors: { origin: config.CORS_ORIGIN, credentials: true },
   });
 
-  io.use((socket, next) => {
+  io.use(async (socket, next) => {
     try {
-      socket.data.user = authenticateSocketHandshake(socket, config.JWT_ACCESS_SECRET);
+      const user = authenticateSocketHandshake(socket, config.JWT_ACCESS_SECRET);
+      // G3: a revoked access token cannot open a socket. A socket only receives, so if the
+      // version cannot be read it is treated as a read (allowed), as for HTTP.
+      await assertTokenCurrent('GET', /** @type {any} */ (user), user.tokenVersion);
+      socket.data.user = user;
       return next();
     } catch (err) {
       return next(err instanceof Error ? err : new Error('UNAUTHORIZED'));
@@ -128,7 +139,7 @@ export function attachSocketServer(httpServer, config, logger = null) {
  */
 export function emitToOrg(io, orgId, eventName, payload) {
   if (!io || !orgId) return;
-  io.to(`org:${String(orgId)}`).emit(eventName, payload);
+  io.to(orgRoom(orgId)).emit(eventName, payload);
 }
 
 /**
@@ -154,15 +165,35 @@ export async function subscribeRedisNotifications(redisUrl, io, logger = null) {
  */
 export function relayNotificationMessage(io, raw, logger = null) {
   try {
-    const msg = JSON.parse(String(raw ?? ''));
-    if (!msg?.orgId || !msg?.eventName) return false;
-    emitToOrg(io, msg.orgId, msg.eventName, msg.payload);
-    return Boolean(io);
+    return routeRelayedMessage(io, JSON.parse(String(raw ?? '')));
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     logger?.warn({ err: msg }, 'Invalid pubsub notification payload');
     return false;
   }
+}
+
+/**
+ * A user socket event goes to that user's sockets; a notification to its recipients (G2);
+ * any other event to the org.
+ * @param {SocketServerLike | null | undefined} io
+ * @param {any} msg
+ * @returns {boolean} whether it was relayed
+ */
+function routeRelayedMessage(io, msg) {
+  if (msg?.userEvent) {
+    // Another replica changed this user: drop the cached token state (G3), move sockets (G2).
+    invalidateTokenState(msg.userEvent.userId);
+    if (io) void applyUserSocketEvent(/** @type {any} */ (io), msg.userEvent);
+    return Boolean(io);
+  }
+  if (!msg?.orgId || !msg?.eventName) return false;
+  if (msg.eventName === 'notification:created' && msg.payload) {
+    emitNotification(io, msg.payload, msg.orgId);
+  } else {
+    emitToOrg(io, msg.orgId, msg.eventName, msg.payload);
+  }
+  return Boolean(io);
 }
 
 /**

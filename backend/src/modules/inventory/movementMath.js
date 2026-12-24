@@ -88,6 +88,15 @@ async function applyTransfer({ orgId, sourceBalance, product, data, session }) {
   if (!destWarehouse) {
     throw new AppError(404, 'NOT_FOUND', 'Destination warehouse not found');
   }
+  // Defence in depth (audit A1): one balance row loaded twice would have its source save
+  // overwrite the destination save, losing the moved stock.
+  if (String(destWarehouse._id) === String(data.warehouseId).toLowerCase()) {
+    throw new AppError(
+      400,
+      'VALIDATION_ERROR',
+      'Source and destination warehouses must be different'
+    );
+  }
   const outbound = applyOutbound(sourceBalance, data.quantity, 'transfer');
   const destinationBalance = await inventoryRepository.findOrCreateBalance(
     { orgId, productId: product._id, warehouseId: destWarehouse._id },

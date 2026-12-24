@@ -211,7 +211,6 @@ const ALLOWED_DIFFERENCES = [
   'supplier.documents[].docType: api-only',
   'supplier.documents[].mimeType: api-only',
   'supplier.documents[].sizeBytes: api-only',
-  'supplier.documents[].storageKey: api-only',
   // Form is stricter: it asks for values the API would default.
   'supplier.leadTimeDays.required: form=true api=false',
   // Ids come from <select> options populated by the API; the form checks presence, the API the ObjectId shape.

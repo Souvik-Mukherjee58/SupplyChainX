@@ -55,7 +55,7 @@ export function createShipmentsRouter(config, { fetchImpl } = {}) {
   );
   router.post(
     '/:id/predict-delay',
-    requirePermission('shipments', 'read'),
+    requirePermission('shipments', 'update'),
     validate({ params: shipmentIdParamSchema, body: predictDelayBodySchema }),
     asyncHandler(controller.predictDelay)
   );

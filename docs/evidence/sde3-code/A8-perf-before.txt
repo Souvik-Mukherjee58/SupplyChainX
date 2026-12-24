@@ -1,0 +1,35 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+dashboard summary median: 1350.7 ms
+ Γ¥» tests/perf/dashboard-summary.test.js (1 test | 1 failed) 9115ms
+   Γ¥» dashboard summary at load-org size (A8) (1)
+     ├ù computes the summary for 10,000 balances in under 400 ms (median of 5) 8842ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/perf/dashboard-summary.test.js > dashboard summary at load-org size (A8) > computes the summary for 
+10,000 balances in under 400 ms (median of 5)
+AssertionError: expected 1350.7096999999994 to be less than 400
+ Γ¥» tests/perf/dashboard-summary.test.js:44:24
+     42|     samples.sort((a, b) => a - b);
+     43|     process.stdout.write(`dashboard summary median: ${samples[2]?.toFiΓÇª
+     44|     expect(samples[2]).toBeLessThan(400);
+       |                        ^
+     45|   });
+     46| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:08:01
+   Duration  11.76s (tests 90%, setup 7%, import 2%, transform 1%)
+

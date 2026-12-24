@@ -1,0 +1,48 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/a8-dashboard-aggregation.test.js (1 test | 1 failed) 320ms
+   ❯ dashboard inventory metrics (A8) (1)
+     × are aggregated in the database, with the same totals 83ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/a8-dashboard-aggregation.test.js > dashboard inventory metrics (A8) > are aggregated in 
+the database, with the same totals
+AssertionError: expected "find" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st find call:
+
+    Array [
+      Object {
+        "orgId": "6b2cdd3ef4c5f4102648bcea",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/integration/audit/a8-dashboard-aggregation.test.js:73:29
+     71|
+     72|     expect(summary).toMatchObject({ inventoryValuePaise: 6000, totalUn…
+     73|     expect(balanceFind).not.toHaveBeenCalled();
+       |                             ^
+     74|     expect(productFind).not.toHaveBeenCalled();
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:22:12
+   Duration  2.65s (setup 51%, tests 26%, import 16%, transform 6%, worker 1%)
+
