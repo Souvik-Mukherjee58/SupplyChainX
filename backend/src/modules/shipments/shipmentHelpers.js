@@ -40,8 +40,13 @@ export async function resolveShipmentContext({ purchaseOrderId, orgId, data, ses
   if (!po) {
     throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
   }
-  if (po.status === 'CLOSED') {
-    throw new AppError(409, 'INVALID_STATE', 'Cannot create shipment for a CLOSED purchase order');
+  if (po.status === 'CLOSED' || po.status === 'RECEIVED') {
+    // F9: a received PO's delivery is already counted; a shipment would count it again.
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      `Cannot create shipment for a ${po.status} purchase order`
+    );
   }
 
   const warehouse = await warehouseRepository.findByIdAndOrg(
@@ -96,7 +101,7 @@ export async function notifyCreateDelayIfNeeded({ orgId, shipment, po, session }
 /**
  * @param {{
  *   orgId: IdLike,
- *   current: { _id: import('mongoose').Types.ObjectId, supplierId: import('mongoose').Types.ObjectId, supplierMetricsRecorded?: boolean | undefined, expectedDeliveryDate: Date | string, delayed?: boolean | undefined },
+ *   current: { _id: import('mongoose').Types.ObjectId, supplierId: import('mongoose').Types.ObjectId, purchaseOrderId: import('mongoose').Types.ObjectId, supplierMetricsRecorded?: boolean | undefined, expectedDeliveryDate: Date | string, delayed?: boolean | undefined },
  *   trackUpdate: { status: string, deliveredAt: Date | null },
  *   session: MongoSession
  * }} params
@@ -116,6 +121,8 @@ export async function recordDeliveredMetrics({ orgId, current, trackUpdate, sess
     { id: current.supplierId, orgId, onTime: deliveredOnTime },
     session
   );
+  // F9: the PO's receipt must not count this delivery again, even if the shipment is deleted.
+  await procurementRepository.markDeliveryCounted({ id: current.purchaseOrderId, orgId }, session);
   await anomalyRepository.markDelayPredictionOutcomes(
     { orgId, entityId: current._id.toString(), delayed: !deliveredOnTime, evaluatedAt: new Date() },
     session

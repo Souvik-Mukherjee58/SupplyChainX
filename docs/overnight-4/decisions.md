@@ -31,3 +31,23 @@ Decisions taken without the owner: what, why, and the alternatives.
 
 - **What:** J4 (calibrating the service-level quantile per stratum on calibration weeks to close the 0.5–3.5% stock gap) was not attempted before J5 and J6.
 - **Why:** the brief allows skipping J4 only, and the two whole-codebase blind audits (J5, J6) are the acceptance test for this run and may need substantial fixes. If time remains after J6, J4 is attempted then. Otherwise it stays open, and the stock gap recorded in overnight 3 (ADR-044) is unchanged.
+
+## D5. J5/F3: blocked tenants are skipped by the heads query, not parked with a new status
+
+- **What:** the relay's tenant-heads aggregation ignores PENDING events that wait behind a DISPATCHED or DEAD_LETTER event of their aggregate. Nothing is stored. A stored `PARKED` status was implemented first and dropped.
+- **Why:** the existing ordering and starvation tests require blocked events to stay `PENDING` and to become dispatchable as soon as the blocker is COMPLETED, by any path. A stored status would need a release on every path that completes a dead letter.
+
+## D6. J5/F5: HTTP notifications are emitted locally and published with a replica origin
+
+- **What:** `deliverNotification` emits on this replica and publishes with `origin: REPLICA_ID`. Subscribers skip their own messages.
+- **Why:** publishing only, with no local emit, would lose live delivery on the raising replica whenever its subscriber is down. Emitting and publishing without an origin would deliver twice on that replica.
+
+## D7. J5/F7: open forecast windows are pro-rated, not excluded
+
+- **What:** a forecast whose window has not ended is scored against `totalPredictedQty × elapsed / window`.
+- **Why:** excluding open windows would contradict `analytics-and-hardening.test.js`, which scores a just-made forecast. Pro-rating fixes the like-for-like comparison and keeps that test as it is. It assumes demand spreads evenly over the window, the same assumption the stored total already makes.
+
+## D8. J5/F9: no shipment for a RECEIVED purchase order (API change)
+
+- **What:** `POST /shipments` for a PO in status RECEIVED now answers `409 INVALID_STATE`, as CLOSED already did. Each PO records `deliveryCounted`, so a delivered shipment that is deleted later does not let the receipt count the same delivery again. Deleting a delivered shipment stays allowed, because `service-coverage.f6.test.js` asserts it.
+- **Breaking API change:** yes, for clients that created shipments for POs that were already fully received. Such a shipment could only double-count the delivery.

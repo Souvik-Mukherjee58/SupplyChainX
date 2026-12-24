@@ -188,6 +188,12 @@ const purchaseOrderSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+    // F9: set when this PO's delivery has been counted in the supplier's stats, by a delivered
+    // shipment or by the full receipt, so neither can count it again.
+    deliveryCounted: {
+      type: Boolean,
+      default: false,
+    },
     items: {
       type: [poItemSchema],
       required: true,
