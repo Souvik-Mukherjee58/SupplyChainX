@@ -1,0 +1,55 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f7-forecast-accuracy-windows.test.js (2 tests | 2 failed) 507ms
+   ❯ forecast accuracy windows (F7) (2)
+     × scores an open 28-day forecast against the 3 days that have passed 69ms
+     × without a warehouse filter, a warehouse forecast is scored against its own warehouse 47ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f7-forecast-accuracy-windows.test.js > forecast accuracy windows (F7) > scores an open 
+28-day forecast against the 3 days that have passed
+AssertionError: expected 280 to be close to 30, received difference is 250, but expected 0.5
+ ❯ tests/integration/audit/f7-forecast-accuracy-windows.test.js:53:41
+     51|     const { totals, kpis } = await analyticsRepository.aggregateAnalyt…
+     52|     expect(totals.evaluatedForecastCount).toBe(1);
+     53|     expect(totals.forecastPredictedSum).toBeCloseTo(30, 0);
+       |                                         ^
+     54|     expect(kpis.forecastAccuracyRate).toBeGreaterThan(0.95);
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/audit/f7-forecast-accuracy-windows.test.js > forecast accuracy windows (F7) > without a 
+warehouse filter, a warehouse forecast is scored against its own warehouse
+AssertionError: expected 570 to be 70 // Object.is equality
+
+- Expected
++ Received
+
+- 70
++ 570
+
+ ❯ tests/integration/audit/f7-forecast-accuracy-windows.test.js:70:38
+     68|     ]);
+     69|     const { totals, kpis } = await analyticsRepository.aggregateAnalyt…
+     70|     expect(totals.forecastActualSum).toBe(70);
+       |                                      ^
+     71|     expect(kpis.forecastAccuracyRate).toBe(1);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:38:10
+   Duration  3.62s (setup 48%, tests 30%, import 15%, transform 7%, worker 1%)
+
