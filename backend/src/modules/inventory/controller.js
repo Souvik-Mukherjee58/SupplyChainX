@@ -2,6 +2,7 @@
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
   createMovementSchema,
@@ -47,7 +48,11 @@ export const inventoryController = {
   async createMovement(req, res) {
     const body = getValidated(req, 'body', createMovementSchema);
     const actor = getActorContext(req);
-    const result = await inventoryService.recordMovement({ ...actor, data: body });
+    const result = await inventoryService.recordMovement({
+      ...actor,
+      data: body,
+      completeIdempotency: transactionalCompletion(res, 201),
+    });
     const onOutboxEvents = req.app?.locals?.onOutboxEvents;
     if (typeof onOutboxEvents === 'function' && result.outboxEvents.length > 0) {
       await onOutboxEvents(result.outboxEvents);

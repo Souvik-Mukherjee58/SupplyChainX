@@ -2,6 +2,7 @@
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
   convertToPoSchema,
@@ -53,6 +54,7 @@ export const procurementController = {
     const created = await procurementService.createRequisition({
       ...getActorContext(req),
       data: body,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     return sendSuccess(res, created, {}, 201);
   },
@@ -113,6 +115,7 @@ export const procurementController = {
       version: body.version,
       supplierId: body.supplierId,
       expectedDeliveryDate: body.expectedDeliveryDate,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, po, {}, 201);
@@ -154,6 +157,7 @@ export const procurementController = {
       ...actor,
       id: String(req.params['id'] ?? ''),
       data: body,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result, {}, 201);

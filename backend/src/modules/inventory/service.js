@@ -7,6 +7,7 @@ import { inventoryRepository } from './repository.js';
 import { executeMovementInSession } from './movementHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../middleware/idempotencyKey.js').IdempotentCompletion} IdempotentCompletion */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').CreateMovementInput} CreateMovementInput */
@@ -76,13 +77,17 @@ export const inventoryService = {
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: CreateMovementInput,
-   *   requestId?: string | null | undefined
+   *   requestId?: string | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    * @param {MongoSession | null} [externalSession]
    */
-  async recordMovement(params, externalSession = null) {
-    return externalSession
-      ? executeMovementInSession(params, externalSession)
-      : withTransaction((session) => executeMovementInSession(params, session));
+  async recordMovement({ completeIdempotency = null, ...params }, externalSession = null) {
+    if (externalSession) return executeMovementInSession(params, externalSession);
+    return withTransaction(async (session) => {
+      const result = await executeMovementInSession(params, session);
+      await completeIdempotency?.(session, result);
+      return result;
+    });
   },
 };

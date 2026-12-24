@@ -3,6 +3,7 @@
 import { ShipmentId } from '@supplychainx/shared/ids';
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
   createShipmentSchema,
@@ -76,6 +77,7 @@ async function handleShipmentCreate(req, res) {
     ...getActorContext(req),
     data: body,
     io: req.app?.locals?.io || null,
+    completeIdempotency: transactionalCompletion(res, 201),
   });
   return sendSuccess(res, created, {}, 201);
 }

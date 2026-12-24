@@ -11,6 +11,7 @@ import { forbiddenEdits } from './shipmentStateMachine.js';
 import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../middleware/idempotencyKey.js').IdempotentCompletion} IdempotentCompletion */
 /** @typedef {import('../../types/common.js').OrgIdLike} OrgIdLike */
 /** @typedef {import('../../types/common.js').ShipmentId} ShipmentId */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
@@ -66,13 +67,27 @@ export const shipmentService = {
    *   actorRole: UserRole,
    *   data: CreateShipmentInput,
    *   requestId?: string | null | undefined,
-   *   io?: SocketServerLike | null | undefined
+   *   io?: SocketServerLike | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    */
-  async create({ orgId, actorUserId, actorRole, data, requestId, io = null }) {
-    const { shipment, notification } = await withTransaction((session) =>
-      createShipmentInSession({ orgId, actorUserId, actorRole, data, requestId }, session)
-    );
+  async create({
+    orgId,
+    actorUserId,
+    actorRole,
+    data,
+    requestId,
+    io = null,
+    completeIdempotency = null,
+  }) {
+    const { shipment, notification } = await withTransaction(async (session) => {
+      const created = await createShipmentInSession(
+        { orgId, actorUserId, actorRole, data, requestId },
+        session
+      );
+      await completeIdempotency?.(session, created.shipment);
+      return created;
+    });
     if (io && notification) emitNotification(io, notification, orgId);
     return shipment;
   },

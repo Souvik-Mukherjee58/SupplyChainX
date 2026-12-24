@@ -1,6 +1,6 @@
 // Purpose: Replays stored responses for repeated Idempotency-Key requests so client retries cannot double-write; keys are per user and org, and a key left IN_PROGRESS by a crashed request can be taken over once its lease ends (H2).
 // @ts-check
-import { AppError } from '../utils/envelope.js';
+import { AppError, successBody } from '../utils/envelope.js';
 import { DEFAULT_LEASE_MS, idempotencyStore } from './idempotencyStore.js';
 
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -8,6 +8,11 @@ import { DEFAULT_LEASE_MS, idempotencyStore } from './idempotencyStore.js';
 /** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
 /** @typedef {import('./idempotencyStore.js').IdempotencyDoc} IdempotencyDoc */
 /** @typedef {import('./idempotencyStore.js').Lease} Lease */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
+/**
+ * Completes the request's Idempotency-Key inside the caller's transaction (J1); null without a key.
+ * @typedef {((session: MongoSession, data: unknown) => Promise<void>) | null} IdempotentCompletion
+ */
 
 /** @param {Date | null | undefined} leaseExpiresAt */
 const secondsLeft = (leaseExpiresAt) =>
@@ -52,12 +57,14 @@ function completeWithRetry({ leaseMs, ...completion }) {
 }
 
 /**
- * The response is sent after the first attempt to settle the record, so a client that retries
- * the moment it sees a 2xx is replayed instead of told the request is still in progress. If that
- * attempt fails, completion keeps retrying in the background (R2). Settling is fenced by the
- * lease: if the key was taken over meanwhile, this request's result is not stored.
- * A client that disconnects does not free the key (review R1): the handler may still commit, and
- * it settles the record when it answers; a crash is covered by the lease.
+ * How a request's key is settled when it answers.
+ * - Completed in its transaction (J1, every endpoint that takes a key): the record committed with
+ *   the business write, so a 2xx is just sent, and a later failure (an error after commit) leaves
+ *   it COMPLETED: release only frees an IN_PROGRESS key, so the retry replays.
+ * - A handler without a transaction: the response is sent after the first attempt to complete
+ *   the record; if that fails, completion keeps retrying in the background while the lease lasts
+ *   (review R2). Fenced by the lease either way.
+ * A client that disconnects does not free the key (review R1): the handler may still commit.
  * @param {ExpressResponse} res
  * @param {Lease} lease
  * @param {number} leaseMs
@@ -66,7 +73,9 @@ function attachResponsePersistence(res, lease, leaseMs) {
   const originalJson = res.json.bind(res);
   /** @param {unknown} body */
   res.json = (body) => {
-    if (res.statusCode >= 200 && res.statusCode < 300) {
+    const ok = res.statusCode >= 200 && res.statusCode < 300;
+    if (ok && res.locals['idempotency']?.completedInTx) return originalJson(body);
+    if (ok) {
       let sent = false;
       const send = () => {
         if (!sent) originalJson(body);
@@ -86,6 +95,25 @@ function attachResponsePersistence(res, lease, leaseMs) {
         .finally(() => originalJson(body));
     }
     return res;
+  };
+}
+
+/**
+ * For a handler whose write runs in a transaction: a function that completes the request's key
+ * inside that transaction, with the exact body `sendSuccess(res, data, {}, statusCode)` will
+ * send (J1). Null when the request has no Idempotency-Key. Services call it as the last step of
+ * their transaction with the value the controller sends.
+ * @param {ExpressResponse} res
+ * @param {number} statusCode
+ * @returns {IdempotentCompletion}
+ */
+export function transactionalCompletion(res, statusCode) {
+  const ctx = res.locals['idempotency'];
+  if (!ctx) return null;
+  return async (session, data) => {
+    const body = successBody(res, data);
+    await idempotencyStore.completeInSession({ ...ctx.lease, statusCode, body, session });
+    ctx.completedInTx = true;
   };
 }
 
@@ -177,6 +205,7 @@ export function idempotencyKeyMiddleware({ leaseMs = DEFAULT_LEASE_MS } = {}) {
       const outcome = await claimKey({ req, res, key, leaseMs });
       if ('replayed' in outcome) return undefined;
       if ('error' in outcome) return next(outcome.error);
+      res.locals['idempotency'] = { lease: outcome.lease, completedInTx: false };
       attachResponsePersistence(res, outcome.lease, leaseMs);
       return next();
     } catch (err) {
