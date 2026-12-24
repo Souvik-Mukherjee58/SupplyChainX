@@ -1,0 +1,10 @@
+﻿ ❯ tests/integration/audit/a14-rate-limits.test.js (4 tests | 1 failed) 1347ms
+     × the sign-up limit can be set apart from the login limit (R15) 86ms
+ ❯ tests/integration-redis/auth-limits-shared.test.js (1 test | 1 failed) 289ms
+     × two API instances share one sign-up budget per IP 180ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration-redis/auth-limits-shared.test.js > auth limits across instances (R15) > two API instances share one sign-up budget per IP
+AssertionError: expected 201 to be 429 // Object.is equality
+ FAIL  tests/integration/audit/a14-rate-limits.test.js > rate limits (A14) > the sign-up limit can be set apart from the login limit (R15)
+AssertionError: expected [ 201, 429, 429, 429 ] to deeply equal [ 201, 201, 201, 429 ]
+ Test Files  2 failed (2)

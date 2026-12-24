@@ -63,4 +63,15 @@ describe('rate limits (A14)', () => {
     expect(blocked.body.error.code).toBe('RATE_LIMITED');
     expect(blocked.body.error.message).toMatch(/sign-up/i);
   });
+
+  it('the sign-up limit can be set apart from the login limit (R15)', async () => {
+    const app = createApp({
+      config: loadConfig(process.env),
+      authRateLimitMax: 1,
+      registerRateLimitMax: 3,
+    });
+    const statuses = [];
+    for (let i = 0; i < 4; i += 1) statuses.push((await register(app)).status);
+    expect(statuses).toEqual([201, 201, 201, 429]);
+  });
 });
