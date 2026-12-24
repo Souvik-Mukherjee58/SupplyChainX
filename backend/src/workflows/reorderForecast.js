@@ -11,7 +11,7 @@ import { REORDER_HISTORY_DAYS, historyLeadTimeDemand } from '../domain/reorderPo
 /**
  * What a reorder is planned with (H1): the target service level and the protection period it
  * covers, lead time plus review period.
- * @typedef {{ serviceLevel: number, reviewPeriodDays: number, leadTimeDays: number, leadTimeDefaulted: boolean, protectionDays: number }} ReorderInputs
+ * @typedef {{ serviceLevel: number, reviewPeriodDays: number, leadTimeDays: number, leadTimeDefaulted: boolean, protectionDays: number, supplierId: string | null }} ReorderInputs
  */
 /** @typedef {{ mean: number, quantile: number, method: string }} LeadTimeDemand */
 

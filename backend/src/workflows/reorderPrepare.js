@@ -49,6 +49,7 @@ async function reorderInputs({ orgId, product, rankedSuppliers, session = null }
     leadTimeDays,
     leadTimeDefaulted,
     protectionDays: leadTimeDays + settings.reviewPeriodDays,
+    supplierId: rankedSuppliers[0] ? String(rankedSuppliers[0]._id) : null,
   };
 }
 
@@ -90,7 +91,8 @@ export async function prepareLowStockReorder({
 
 /**
  * The prepared forecast, or, if none was prepared (the product appeared after the prepare step
- * read it), the history-only estimates: database reads, never an ML call.
+ * read it) or it was prepared for another supplier, the history-only estimates: database reads,
+ * never an ML call.
  * @param {{
  *   prepared: PreparedReorder | null | undefined,
  *   orgId: IdLike,
@@ -111,7 +113,10 @@ export async function forecastFor({
   config,
   session,
 }) {
-  if (prepared) return prepared;
+  // The prepared forecast is used only if it was computed for the supplier the draft will name
+  // (review R5): the preferred supplier may have changed between prepare and this transaction.
+  const supplierId = rankedSuppliers[0] ? String(rankedSuppliers[0]._id) : null;
+  if (prepared && prepared.inputs.supplierId === supplierId) return prepared;
   const inputs = await reorderInputs({ orgId, product, rankedSuppliers, session });
   const noMl = /** @type {AppConfig} */ ({ ...config, ML_SERVICE_URL: '' });
   const forecast = await resolveForecastDemand({
