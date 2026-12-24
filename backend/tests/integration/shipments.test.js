@@ -210,3 +210,34 @@ describe('shipment creation guards', () => {
     expect((await request(app).get('/api/v1/shipments').set(auth)).body.meta.total).toBe(0);
   });
 });
+
+describe('one delivery is counted once in supplier stats (audit A5)', () => {
+  it('a PO whose shipment was delivered does not count again when received', async () => {
+    const app = createApp({ config: loadConfig(process.env) });
+    const org = await setupPoForOrg(app, 'a5@shp.test', 'A5 Org');
+    const auth = { Authorization: `Bearer ${org.token}` };
+    const shp = await request(app)
+      .post('/api/v1/shipments')
+      .set(auth)
+      .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' });
+    await request(app)
+      .post(`/api/v1/shipments/${shp.body.data._id}/track`)
+      .set(auth)
+      .send({ action: 'deliver' });
+    expect((await Supplier.findById(org.supplierId).lean())?.totalDeliveries).toBe(1);
+
+    const po = await request(app).get(`/api/v1/procurement/purchase-orders/${org.poId}`).set(auth);
+    const received = await request(app)
+      .post(`/api/v1/procurement/purchase-orders/${org.poId}/receive`)
+      .set(auth)
+      .send({
+        version: po.body.data.version,
+        items: po.body.data.items.map((/** @type {any} */ l) => ({
+          productId: String(l.productId?._id ?? l.productId),
+          quantityReceived: l.orderedQty,
+        })),
+      });
+    expect(received.status).toBe(201);
+    expect((await Supplier.findById(org.supplierId).lean())?.totalDeliveries).toBe(1);
+  });
+});

@@ -126,6 +126,18 @@ export const shipmentRepository = {
   },
 
   /**
+   * Whether a purchase order has any shipment: its deliveries are then counted per shipment, not
+   * on receipt (audit A5).
+   * @param {{ orgId: IdLike, purchaseOrderId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async existsForPurchaseOrder({ orgId, purchaseOrderId }, session = null) {
+    const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId }));
+    if (session) query.session(session);
+    return Boolean(await query);
+  },
+
+  /**
    * @param {IdLike} id
    * @param {IdLike} orgId
    * @param {MongoSession | null} [session]
