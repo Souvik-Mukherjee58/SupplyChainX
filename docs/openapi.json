@@ -3554,7 +3554,7 @@
             "bearerAuth": []
           }
         ],
-        "x-permission": "shipments:read",
+        "x-permission": "shipments:update",
         "parameters": [
           {
             "name": "id",

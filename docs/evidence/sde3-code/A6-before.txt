@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/a6-predict-delay-permission.test.js (1 test | 1 failed) 927ms
+   Γ¥» predict-delay needs shipments:update (A6) (1)
+     ├ù an analyst (read-only on shipments) is refused and nothing is written 283ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/a6-predict-delay-permission.test.js > predict-delay needs shipments:update (A6) > an 
+analyst (read-only on shipments) is refused and nothing is written
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ Γ¥» tests/integration/audit/a6-predict-delay-permission.test.js:33:24
+     31|       .set({ Authorization: `Bearer ${analyst.body.data.accessToken}` ΓÇª
+     32|       .send({ weatherRiskScore: 1 });
+     33|     expect(res.status).toBe(403);
+       |                        ^
+     34|     expect(await PredictionLog.countDocuments({ orgId: reg.body.data.uΓÇª
+     35|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  13:54:59
+   Duration  5.60s (import 42%, tests 24%, setup 18%, transform 15%)
+
