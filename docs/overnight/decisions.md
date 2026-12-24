@@ -46,7 +46,7 @@ Each decision taken without the owner, unattended: what, why, and the alternativ
 
 ## D6. F9: forecast scale across sales volumes
 
-- **What:** at inference, the SKU's weekly history is scaled to the training panel's average level, the model forecasts there, and the forecast (and feature contributions) are scaled back (`ml-service/app/inference.py::level_scale_for`). No retraining; the registered artifact is unchanged.
+- **What:** at inference, the SKU's weekly history is scaled to the training panel's average level, the model forecasts there, and the forecast (and feature contributions) are scaled back (`ml-service/app/demand_forecast.py::level_scale_for`). No retraining; the registered artifact is unchanged.
 - **Why:** the stratified rolling-origin backtest (`ml-service/scripts/forecast_backtest.py`) showed the served model over-forecasting slow movers by +287% and intermittent SKUs by +314%. Among the candidates, normalisation by the SKU's mean weekly level had the best WAPE and MASE in every stratum and beat both baselines.
 - **Alternatives:** normalising on the last 8 weeks (more under-forecast); routing low-volume and intermittent SKUs to a moving average (worse accuracy everywhere); retraining on all strata (changes the registered artifact and needs an owner promotion decision, so not done unattended).
 - **Honest limits** (in the model card): the fixed model under-forecasts (about −26% to −49% bias in a window that runs into the pre-Christmas peak), is only modestly better than an 8-week moving average, and is measured on one dataset.

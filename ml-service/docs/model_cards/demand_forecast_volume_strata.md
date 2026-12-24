@@ -29,7 +29,7 @@ A slow mover was forecast at almost four times its real demand, which drives aut
 
 Candidates run in the same harness ([before/after evidence](../../../docs/evidence/sde3/F9-backtest-after.json)):
 
-- **Level normalisation (chosen):** scale the SKU's weekly history to the training panel's average level, forecast there, and scale the forecast back (`app/inference.py::level_scale_for`). The scale factor uses the SKU's mean weekly demand over its observed history.
+- **Level normalisation (chosen):** scale the SKU's weekly history to the training panel's average level, forecast there, and scale the forecast back (`app/demand_forecast.py::level_scale_for`). The scale factor uses the SKU's mean weekly demand over its observed history.
 - Level normalisation using the mean of the last 8 weeks: similar WAPE, larger under-forecast bias.
 - Routing low-volume and intermittent SKUs to the 8-week moving average: lower bias, worse WAPE and MASE than normalisation in every stratum.
 - Normalisation with intermittent SKUs routed to the moving average: worse than normalisation alone for intermittent SKUs.
