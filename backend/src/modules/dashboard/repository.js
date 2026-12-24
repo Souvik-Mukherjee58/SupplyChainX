@@ -9,28 +9,56 @@ import { OPEN_PO_STATUSES } from '@supplychainx/shared/domain';
 const { InventoryBalance, Product, PurchaseOrder, Supplier } = DashboardModels;
 
 /**
- * @param {Array<{ productId?: IdLike, quantity: number, totalValuePaise: number }>} balances
- * @param {Array<{ _id: IdLike, reorderPoint?: number | undefined }>} products
+ * Inventory value, units and low-stock count, computed in the database (audit A8): every balance
+ * of the org is summed server-side, with its product's reorder point looked up by _id, instead of
+ * loading all balances and products into the API process.
+ * @param {mongoose.Types.ObjectId} orgObjId
+ * @returns {Promise<{ inventoryValuePaise: number, totalUnits: number, lowStockCount: number }>}
  */
-function computeInventoryMetrics(balances, products) {
-  /** @type {Map<string, number>} */
-  const reorderMap = new Map();
-  for (const prod of products) {
-    reorderMap.set(prod._id.toString(), prod.reorderPoint ?? 0);
-  }
-  let inventoryValuePaise = 0;
-  let totalUnits = 0;
-  let lowStockCount = 0;
-  for (const bal of balances) {
-    inventoryValuePaise += bal.totalValuePaise || 0;
-    totalUnits += bal.quantity || 0;
-    const prodKey = bal.productId?.toString();
-    const reorderPoint = prodKey ? reorderMap.get(prodKey) : undefined;
-    if (reorderPoint !== undefined && bal.quantity <= reorderPoint) {
-      lowStockCount += 1;
-    }
-  }
-  return { inventoryValuePaise, totalUnits, lowStockCount };
+async function aggregateInventoryMetrics(orgObjId) {
+  const [row] = await InventoryBalance.aggregate([
+    { $match: { orgId: orgObjId } },
+    {
+      $lookup: {
+        from: Product.collection.collectionName,
+        localField: 'productId',
+        foreignField: '_id',
+        pipeline: [{ $project: { reorderPoint: 1 } }],
+        as: 'product',
+      },
+    },
+    {
+      $group: {
+        _id: null,
+        inventoryValuePaise: { $sum: { $ifNull: ['$totalValuePaise', 0] } },
+        totalUnits: { $sum: { $ifNull: ['$quantity', 0] } },
+        lowStockCount: {
+          $sum: {
+            $cond: [
+              {
+                $and: [
+                  { $gt: [{ $size: '$product' }, 0] },
+                  {
+                    $lte: [
+                      '$quantity',
+                      { $ifNull: [{ $arrayElemAt: ['$product.reorderPoint', 0] }, 0] },
+                    ],
+                  },
+                ],
+              },
+              1,
+              0,
+            ],
+          },
+        },
+      },
+    },
+  ]);
+  return {
+    inventoryValuePaise: row?.inventoryValuePaise ?? 0,
+    totalUnits: row?.totalUnits ?? 0,
+    lowStockCount: row?.lowStockCount ?? 0,
+  };
 }
 
 /**
@@ -39,8 +67,7 @@ function computeInventoryMetrics(balances, products) {
  */
 async function fetchDashboardRawStats(orgObjId, cutoff) {
   return Promise.all([
-    InventoryBalance.find({ orgId: orgObjId }).select('productId quantity totalValuePaise').lean(),
-    Product.find({ orgId: orgObjId }).select('reorderPoint').lean(),
+    aggregateInventoryMetrics(orgObjId),
     PurchaseOrder.countDocuments({
       orgId: orgObjId,
       status: { $in: [...OPEN_PO_STATUSES] },
@@ -78,13 +105,9 @@ export const dashboardRepository = {
     const cutoff = new Date();
     cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
 
-    const [balances, products, openPosCount, spendByMonthAgg, supplierStatsAgg] =
+    const [inventory, openPosCount, spendByMonthAgg, supplierStatsAgg] =
       await fetchDashboardRawStats(orgObjId, cutoff);
-
-    const { inventoryValuePaise, totalUnits, lowStockCount } = computeInventoryMetrics(
-      balances,
-      products
-    );
+    const { inventoryValuePaise, totalUnits, lowStockCount } = inventory;
     const supRow = supplierStatsAgg[0] || { totalDeliveries: 0, onTimeDeliveries: 0 };
     const supplierOnTimeRatePct =
       supRow.totalDeliveries > 0
