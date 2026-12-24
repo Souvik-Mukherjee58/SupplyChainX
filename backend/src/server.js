@@ -12,6 +12,7 @@ import { attachSocketServer, subscribeRedisNotifications } from './realtime/sock
 import { createGracefulShutdown } from './utils/gracefulShutdown.js';
 import { createWorkerRuntime } from './worker.js';
 import { createApp } from './app.js';
+import { idempotencyStore } from './middleware/idempotencyStore.js';
 
 /** @typedef {import('./types/common.js').AppConfig} AppConfig */
 /** @typedef {import('./types/common.js').LoggerLike} LoggerLike */
@@ -76,6 +77,22 @@ function startInProcessWorker(config, logger, redisClient) {
 }
 
 /**
+ * Idempotent schema migrations run on every start (H2: drop the org-wide Idempotency-Key index).
+ * A failure is logged, not fatal: the API still works, and the next start retries.
+ * @param {LoggerLike} logger
+ */
+async function runStartupMigrations(logger) {
+  try {
+    await idempotencyStore.dropLegacyIndex();
+  } catch (err) {
+    logger.warn(
+      { err: err instanceof Error ? err.message : String(err) },
+      'Startup migration failed'
+    );
+  }
+}
+
+/**
  * Start the API. Resolves once the HTTP server is listening.
  * @param {{
  *   config: AppConfig,
@@ -96,6 +113,7 @@ export async function startServer({
 }) {
   assertProductionSecrets(config);
   await connect(config.MONGO_URI);
+  await runStartupMigrations(logger);
   const { redisClient, workflowsQueue, closeQueues } = await connectInfraClients(
     config.REDIS_URL,
     logger

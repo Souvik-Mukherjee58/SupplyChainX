@@ -52,3 +52,14 @@ Decisions taken without the owner: what, why, and the alternatives.
 - `backend/tests/integration/reorder-cold-start.test.js` and `workflowA-notifications-socket.test.js`: their ML mocks gain a `leadTimeDemand`, as the real service now sends. The asserted quantities (38, 24) and every other assertion are kept. The comments and one test title now name the quantile instead of "forecast + safety stock".
 - `backend/tests/contracts/ml-contract-parity.test.js`: the sample response gains `leadTimeDemand`; the assertion is unchanged.
 - `backend/tests/contracts/form-schema-parity.test.js`: `product.serviceLevel: api-only` added to the listed divergences. The override is set through the API; the product form does not edit it.
+
+## E9. H2: lease length, user scope and migration
+
+- **What:**
+  - The `IN_PROGRESS` lease is 120 s, four times the server's 30 s request timeout.
+  - Keys are unique per `{ orgId, userId, key, method, path }`. The old org-wide unique index is dropped on every API start; a failure is logged, not fatal.
+  - Records from before the change (no `userId`) are still honoured within their org until their 24 h TTL. The request-hash formula is unchanged, so retries of pre-deploy requests replay rather than run again.
+  - Records with no lease fields hold their key for a lease counted from their creation.
+- **Why:** the brief asks for a lease "sized above the longest normal request". The request timeout is the configured upper bound on a request. Keeping the hash and honouring old records is the migration path: a deploy does not turn in-flight retries into double writes.
+- **API change:** two users of one org who send the same key now each get their own result instead of a replay or 422. A 409 for a key in progress now carries `Retry-After`. No existing test changed.
+- **Alternatives:** store `userId:key` in the old index (see ADR-045); heartbeats (more moving parts for requests that last seconds).
