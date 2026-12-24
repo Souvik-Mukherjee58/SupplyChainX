@@ -58,6 +58,7 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @property {FetchFn} [fetchImpl]
  * @property {((events: unknown[]) => Promise<unknown>) | null} [onOutboxEvents]
  * @property {number} [authRateLimitMax]
+ * @property {number} [registerRateLimitMax] sign-ups per IP per hour (default: AUTH_REGISTER_RATE_LIMIT_MAX, else authRateLimitMax)
  * @property {number} [apiRateLimitPerIp]
  * @property {number} [apiRateLimitPerUser]
  * @property {number} [apiRateLimitWindowSeconds]
@@ -70,8 +71,11 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @param {Partial<CreateAppOptions>} overrides
  */
 function resolveRateLimits(config, overrides) {
+  const authRateLimitMax = overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10;
   return {
-    authRateLimitMax: overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10,
+    authRateLimitMax,
+    registerRateLimitMax:
+      overrides.registerRateLimitMax ?? config.AUTH_REGISTER_RATE_LIMIT_MAX ?? authRateLimitMax,
     apiRateLimitPerIp: overrides.apiRateLimitPerIp ?? config.API_RATE_LIMIT_IP ?? 600,
     apiRateLimitPerUser: overrides.apiRateLimitPerUser ?? config.API_RATE_LIMIT_USER ?? 300,
     apiRateLimitWindowSeconds: overrides.apiRateLimitWindowSeconds ?? 60,
@@ -150,16 +154,20 @@ function registerInfraRoutes(app, { config, checkReady }) {
  *   config: AppConfig,
  *   fetchImpl: FetchFn | undefined,
  *   authRateLimitMax: number,
+ *   registerRateLimitMax: number,
  *   rbacDeps: Parameters<typeof createRbacRouter>[1],
- *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax'>,
+ *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax' | 'registerRateLimitMax' | 'redisClient'>,
  *   redisClient: RedisClientLike | null
  * }} params
  */
 function registerApiRoutes(
   app,
-  { config, fetchImpl, authRateLimitMax, rbacDeps, authDeps, redisClient }
+  { config, fetchImpl, authRateLimitMax, registerRateLimitMax, rbacDeps, authDeps, redisClient }
 ) {
-  app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax, ...authDeps }));
+  app.use(
+    '/api/v1/auth',
+    createAuthRouter(config, { authRateLimitMax, registerRateLimitMax, redisClient, ...authDeps })
+  );
   app.use('/api/v1/rbac', createRbacRouter(config, rbacDeps));
   app.use('/api/v1/audit', createAuditRouter(config));
   app.use('/api/v1/warehouses', createWarehousesRouter(config));
@@ -219,6 +227,7 @@ export function createApp(options) {
     fetchImpl,
     redisClient,
     authRateLimitMax: limits.authRateLimitMax,
+    registerRateLimitMax: limits.registerRateLimitMax,
     rbacDeps: { inviteDelivery, logger, userSocketEvents },
     authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger, userSocketEvents },
   });

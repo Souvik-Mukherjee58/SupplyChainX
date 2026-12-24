@@ -1,7 +1,7 @@
-// Purpose: Per-user rate limiting backed by Redis so limits hold across API replicas.
+// Purpose: Rate limiting backed by Redis so limits hold across API replicas: per IP and per user for the API, per IP for auth endpoints (review R15).
 // @ts-check
 import { RateLimiterMemory, RateLimiterRedis } from 'rate-limiter-flexible';
-import { AppError } from '../utils/envelope.js';
+import { AppError, RateLimitError } from '../utils/envelope.js';
 
 /** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -32,6 +32,25 @@ function createLimiter({ redisClient, keyPrefix, points, duration }) {
     points,
     duration,
   });
+}
+
+/**
+ * A limiter that uses Redis while the client is ready and memory otherwise, switching when the
+ * client's state changes. Returns a getter for the current limiter.
+ * @param {{ redisClient: RedisClientLike | null, keyPrefix: string, points: number, duration: number }} params
+ * @returns {() => RateLimiterMemory | RateLimiterRedis}
+ */
+function syncedLimiter({ redisClient, keyPrefix, points, duration }) {
+  let activeRedis = Boolean(redisClient && redisClient.status === 'ready');
+  let limiter = createLimiter({ redisClient, keyPrefix, points, duration });
+  return () => {
+    const isNowReady = Boolean(redisClient && redisClient.status === 'ready');
+    if (isNowReady !== activeRedis) {
+      activeRedis = isNowReady;
+      limiter = createLimiter({ redisClient, keyPrefix, points, duration });
+    }
+    return limiter;
+  };
 }
 
 /**
@@ -148,39 +167,53 @@ export function createRedisRateLimiter({
   maxPerIp = 300,
   maxPerUser = 200,
 } = {}) {
-  let activeRedis = Boolean(redisClient && redisClient.status === 'ready');
-  let ipLimiter = createLimiter({
+  const ipLimiter = syncedLimiter({
     redisClient,
     keyPrefix: `${prefix}:ip`,
     points: maxPerIp,
     duration: windowSeconds,
   });
-  let userLimiter = createLimiter({
+  const userLimiter = syncedLimiter({
     redisClient,
     keyPrefix: `${prefix}:user`,
     points: maxPerUser,
     duration: windowSeconds,
   });
-
-  const syncLimiters = () => {
-    const isNowReady = Boolean(redisClient && redisClient.status === 'ready');
-    if (isNowReady !== activeRedis) {
-      activeRedis = isNowReady;
-      ipLimiter = createLimiter({
-        redisClient,
-        keyPrefix: `${prefix}:ip`,
-        points: maxPerIp,
-        duration: windowSeconds,
-      });
-      userLimiter = createLimiter({
-        redisClient,
-        keyPrefix: `${prefix}:user`,
-        points: maxPerUser,
-        duration: windowSeconds,
-      });
-    }
-    return { ipLimiter, userLimiter };
-  };
+  const syncLimiters = () => ({ ipLimiter: ipLimiter(), userLimiter: userLimiter() });
 
   return buildRateLimitMiddleware({ syncLimiters, maxPerIp, maxPerUser });
+}
+
+/**
+ * A per-IP limit for one endpoint group, such as login or sign-up (review R15): kept in Redis
+ * while it is ready, so it holds across API instances; in memory otherwise. A request over the
+ * limit gets 429 RATE_LIMITED with Retry-After.
+ * @param {{
+ *   redisClient?: RedisClientLike | null | undefined,
+ *   prefix: string,
+ *   points: number,
+ *   windowSeconds: number,
+ *   message: string
+ * }} options
+ * @returns {(req: AuthenticatedRequest, res: ExpressResponse, next: ExpressNextFunction) => Promise<void>}
+ */
+export function createIpRateLimit({ redisClient = null, prefix, points, windowSeconds, message }) {
+  const limiter = syncedLimiter({
+    redisClient,
+    keyPrefix: prefix,
+    points,
+    duration: windowSeconds,
+  });
+  return async (req, res, next) => {
+    try {
+      const outcome = await consumeKey(limiter(), req.ip || 'unknown', points);
+      if (!outcome.allowed) {
+        res.setHeader('Retry-After', String(outcome.retryAfterSeconds));
+        return next(new RateLimitError(message));
+      }
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  };
 }
