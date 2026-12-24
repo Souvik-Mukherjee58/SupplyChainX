@@ -186,6 +186,12 @@
     "family": "4xx"
   },
   {
+    "code": "IN_USE",
+    "status": 409,
+    "message": "Still holds stock or is referenced by an open order",
+    "family": "4xx"
+  },
+  {
     "code": "CONFLICT",
     "status": 409,
     "message": "Resource conflict",

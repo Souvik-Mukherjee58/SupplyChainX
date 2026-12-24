@@ -4676,6 +4676,7 @@
                   "INVALID_CREDENTIALS",
                   "FORBIDDEN",
                   "NOT_FOUND",
+                  "IN_USE",
                   "CONFLICT",
                   "EMAIL_EXISTS",
                   "ALREADY_REPLAYED",
