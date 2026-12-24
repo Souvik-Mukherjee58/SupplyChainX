@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f8-interactive-forecast-asof.test.js (1 test | 1 failed) 1051ms
+   ❯ interactive forecast asOf (F8) (1)
+     × sends today as asOf to the ML forecast endpoint 291ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f8-interactive-forecast-asof.test.js > interactive forecast asOf (F8) > sends today as 
+asOf to the ML forecast endpoint
+AssertionError: expected undefined to be '2026-12-24' // Object.is equality
+
+- Expected:
+"2026-12-24"
+
++ Received:
+undefined
+
+ ❯ tests/integration/audit/f8-interactive-forecast-asof.test.js:44:40
+     42|     expect(res.status).toBe(200);
+     43|     const [, init] = mockFetch.mock.calls[0];
+     44|     expect(JSON.parse(init.body).asOf).toBe(new Date().toISOString().s…
+       |                                        ^
+     45|   });
+     46| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:39:53
+   Duration  6.51s (import 40%, tests 23%, setup 21%, transform 16%)
+
