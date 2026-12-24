@@ -40,3 +40,9 @@ Decisions taken without the owner: what, why, and the alternatives.
   - `backend/tests/integration/socket-realtime.test.js` signs tokens for users it never creates.
   - Both now stub `authRepository.findTokenState` to report an active user at version 0. Every assertion is unchanged; refusing tokens of users who do not exist is the intended new behaviour.
 - **Alternatives:** create real users in those tests (larger change to tests about other behaviour); fail closed for reads too.
+
+## D6. G4: what was changed, after measuring
+
+- **What:** the measurement showed the tenant-head query was already proportional to tenants with pending events. The part that grew with all tenants was the global busy-aggregate lookup. It is now limited to the round's tenants (ADR-043). The tenant-scope fitness allowlist entry for the old cross-org `distinct` is removed: the query it exempted no longer exists, so the allowlist is stricter.
+- **Why:** the brief asked to measure first. The premise ("queries every tenant head each round") did not match the plan output, so the change targets what the numbers showed.
+- **Alternatives:** a maintained "tenants with pending events" set (more moving parts for no measured gain).

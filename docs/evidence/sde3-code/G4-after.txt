@@ -1,0 +1,89 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+G4 dispatch scaling: [
+  {
+    "tenants": 10,
+    "rows": 2521,
+    "roundMsP50": 11.63,
+    "roundMsMax": 20.64,
+    "queries": [
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "busyAggregates (distinct, these tenants)",
+        "docsExamined": 0,
+        "keysExamined": 4,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  },
+  {
+    "tenants": 1000,
+    "rows": 4600,
+    "roundMsP50": 9.11,
+    "roundMsMax": 12.85,
+    "queries": [
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "busyAggregates (distinct, these tenants)",
+        "docsExamined": 0,
+        "keysExamined": 4,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  },
+  {
+    "tenants": 10000,
+    "rows": 23500,
+    "roundMsP50": 6.19,
+    "roundMsMax": 8.34,
+    "queries": [
+      {
+        "name": "tenantHeads",
+        "docsExamined": 0,
+        "keysExamined": 10,
+        "stages": "\"stage\":\"PROJECTION_COVERED\" \"stage\":\"DISTINCT_SCAN\" \"stage\":\"PROJECTION_SIMPLE\" \"stage\":\"SORT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "busyAggregates (distinct, these tenants)",
+        "docsExamined": 0,
+        "keysExamined": 4,
+        "stages": "\"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      },
+      {
+        "name": "tenantEvents (first tenant)",
+        "docsExamined": 50,
+        "keysExamined": 50,
+        "stages": "\"stage\":\"LIMIT\" \"stage\":\"FETCH\" \"stage\":\"IXSCAN\""
+      }
+    ]
+  }
+]
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:37:04
+   Duration  7.90s (tests 84%, setup 13%, transform 1%, import 1%)
+
