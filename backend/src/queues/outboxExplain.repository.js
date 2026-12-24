@@ -18,11 +18,8 @@ export async function explainDispatchRound(limit = 25) {
     explain: {
       distinct: OutboxEvent.collection.collectionName,
       key: 'aggregateKey',
-      query: {
-        status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
-        orgId: { $in: heads.map((head) => head._id) },
-        aggregateKey: { $ne: null },
-      },
+      // The relay's own query, read back so the explain matches exactly what it runs.
+      query: dispatchableQueries.busyAggregates(heads.map((head) => head._id)).getFilter(),
       hint: { status: 1, orgId: 1, createdAt: 1, _id: 1 },
     },
     verbosity: 'executionStats',
