@@ -99,7 +99,7 @@ groups:
           runbook: docs/runbooks/dead-letter-queue.md
 
       - alert: MlPredictionErrors
-        expr: sum(rate(supplychainx_ml_prediction_duration_seconds_count{outcome="error"}[10m])) / sum(rate(supplychainx_ml_prediction_duration_seconds_count[10m])) > 0.05
+        expr: sum(rate(supplychainx_ml_prediction_duration_seconds_count{outcome=~"error|bad_response"}[10m])) / sum(rate(supplychainx_ml_prediction_duration_seconds_count[10m])) > 0.05
         for: 10m
         labels:
           severity: page

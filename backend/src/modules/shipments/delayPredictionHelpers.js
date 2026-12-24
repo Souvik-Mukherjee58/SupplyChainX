@@ -6,8 +6,8 @@ import {
   isPeakMonth,
   supplierOnTimeRate,
 } from '../../integrations/mlFeatureMath.js';
-import { fetchWithTimeout } from '../../utils/httpFetch.js';
-import { observeMlPrediction } from '../../observability/metrics.js';
+import { postMl } from '../../integrations/mlHttp.js';
+import { mlDelayAnswerSchema } from '../../integrations/mlContracts.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
@@ -68,56 +68,34 @@ export function buildDelayMlInputs({ shipment, po, supplier, weatherRiskScore, i
 }
 
 /**
- * @param {Response} response
- * @returns {Promise<MlDelayResponse>}
- */
-async function readMlDelayJson(response) {
-  return response.json();
-}
-
-/**
+ * The delivery-delay prediction, under one deadline and checked against the contract (H4).
+ * Unreachable or timed out: 503. An error status or an invalid answer: 502.
  * @param {{ config: AppConfig, fetchImpl: FetchFn, mlInputs: DelayMlInputs, requestId?: string | null | undefined }} params
  * @returns {Promise<MlDelayResponse>}
  */
 export async function fetchDelayMlPrediction({ config, fetchImpl, mlInputs, requestId = null }) {
-  const startNs = process.hrtime.bigint();
-  /** @type {Response} */
-  let response;
-  try {
-    response = await fetchWithTimeout(
-      fetchImpl,
-      `${config.ML_SERVICE_URL}/predict/delivery-delay`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Internal-Token': config.ML_INTERNAL_TOKEN,
-        },
-        body: JSON.stringify(mlInputs),
-        timeoutMs: config.ML_TIMEOUT_MS || 5000,
-        requestId,
-      }
-    );
-  } catch {
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    observeMlPrediction({ model: 'delivery_delay', outcome: 'error', durationSec });
+  const result = await postMl({
+    config,
+    fetchImpl,
+    path: '/predict/delivery-delay',
+    payload: mlInputs,
+    model: 'delivery_delay',
+    schema: mlDelayAnswerSchema,
+    requestId,
+  });
+  if (result.outcome === 'unreachable') {
     throw new AppError(503, 'ML_SERVICE_UNAVAILABLE', 'ML delivery-delay service is unreachable');
   }
-  const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-  if (!response.ok) {
-    observeMlPrediction({
-      model: 'delivery_delay',
-      outcome: `http_${response.status}`,
-      durationSec,
-    });
+  if (result.outcome === 'http_error') {
     throw new AppError(502, 'ML_SERVICE_ERROR', 'ML delivery-delay service returned an error');
   }
-  const mlResult = await readMlDelayJson(response);
-  observeMlPrediction({
-    model: 'delivery_delay',
-    version: mlResult.modelVersion || 'active',
-    outcome: 'ok',
-    durationSec,
-  });
-  return mlResult;
+  if (result.outcome === 'bad_response') {
+    throw new AppError(
+      502,
+      'ML_SERVICE_ERROR',
+      'ML delivery-delay service returned an invalid response',
+      { reason: result.reason }
+    );
+  }
+  return /** @type {MlDelayResponse} */ (result.data);
 }

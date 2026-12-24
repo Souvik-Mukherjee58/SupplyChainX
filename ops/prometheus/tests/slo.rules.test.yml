@@ -216,6 +216,23 @@ tests:
   - eval_time: 30m
     alertname: MlPredictionErrors
     exp_alerts: []
+- name: ten percent invalid ML answers page too (H4)
+  interval: 1m
+  input_series:
+  - series: supplychainx_ml_prediction_duration_seconds_count{model="demand_forecast",outcome="ok",version="v3"}
+    values: 0+90x60
+  - series: supplychainx_ml_prediction_duration_seconds_count{model="demand_forecast",outcome="bad_response",version="unknown"}
+    values: 0+10x60
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: MlPredictionErrors
+    exp_alerts:
+    - exp_labels:
+        severity: page
+      exp_annotations:
+        summary: More than 5% of ML predictions are failing
+        description: Forecast, delay and anomaly features degrade to their fallbacks.
+        runbook: docs/runbooks/ml-degraded.md
 - name: an unscrapeable API pages
   interval: 1m
   input_series:

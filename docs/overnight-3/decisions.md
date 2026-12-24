@@ -74,3 +74,15 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **API change:** clients that PATCHed without `version` now get a 400.
 - **Existing test changed:** `backend/tests/integration/dlq-and-workflows.test.js` now reads the shipment and sends its version with the PATCH. Its assertions (200, `distanceKm` 2050) are kept.
 - **Also:** `backend/stryker.config.mjs` adds `shipmentStateMachine.js` to the mutated files. This widens what the mutation floor covers; it does not loosen it.
+
+## E11. H4: what "schema-invalid" means, codes, and retries
+
+- **What:**
+  - An ML answer is checked against a per-caller schema: the contract's types for every field present, and the fields the caller relies on required (forecast: `totalPredictedQty`; delay: `delayedProbability`, `predictedDelayed`; anomaly: `isAnomaly`, `anomalyScore`).
+  - Bad answers are `502 ML_SERVICE_ERROR` with `details.reason`, not a new code.
+  - Workers treat bad answers as retryable dependency failures.
+- **Why:**
+  - Requiring every field would break callers that tolerate missing optional fields, and dozens of existing test doubles. The contract tests already enforce full parity with the ML service.
+  - A retry may reach a healthy ML instance, or one that has finished deploying; the F8 window bounds the cost.
+- **Also:** the `MlPredictionErrors` alert counts `bad_response` too, which widens what pages and does not loosen anything. A promtool unit test was added. ML metrics moved from `observability/metrics.js` to `observability/mlMetrics.js`, with unchanged names, so `metrics.js` stays under the 250-line limit.
+- **No existing test changed.**

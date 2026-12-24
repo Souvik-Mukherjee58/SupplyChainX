@@ -106,3 +106,18 @@ export const mlAnomalyResponseSchema = z.object({
 /** @typedef {z.infer<typeof mlDelayResponseSchema>} MlDelayResponse */
 /** @typedef {z.input<typeof mlAnomalyRequestSchema>} MlAnomalyRequest */
 /** @typedef {z.infer<typeof mlAnomalyResponseSchema>} MlAnomalyResponse */
+
+/*
+ * H4: what each caller needs from an answer. Every field present must have the contract's type;
+ * the fields a caller cannot do without are required. An answer that fails is an ML failure
+ * (502), never the caller's fault. Full parity with ML is enforced by the contract tests.
+ */
+export const mlForecastAnswerSchema = mlForecastResponseSchema
+  .partial()
+  .required({ totalPredictedQty: true });
+export const mlDelayAnswerSchema = mlDelayResponseSchema
+  .partial()
+  .required({ delayedProbability: true, predictedDelayed: true });
+export const mlAnomalyAnswerSchema = mlAnomalyResponseSchema
+  .partial()
+  .required({ isAnomaly: true, anomalyScore: true });

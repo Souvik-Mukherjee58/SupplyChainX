@@ -1,7 +1,7 @@
 // Purpose: Demand estimate for an auto-reorder: the ML point forecast and lead-time demand quantile when the service is ready, otherwise history-only estimates.
 // @ts-check
-import { fetchWithTimeout } from '../utils/httpFetch.js';
-import { observeMlPrediction } from '../observability/metrics.js';
+import { postMl } from '../integrations/mlHttp.js';
+import { mlForecastAnswerSchema } from '../integrations/mlContracts.js';
 import { forecastRepository } from '../modules/forecast/repository.js';
 import { REORDER_HISTORY_DAYS, historyLeadTimeDemand } from '../domain/reorderPolicy.js';
 
@@ -43,7 +43,7 @@ function isMlReady(config, fetchImpl) {
 /**
  * What produced an ML forecast (G1): the per-stratum policy may answer with a baseline instead
  * of the model, and the draft records that method, not only the model's algorithm.
- * @param {{ algorithm?: string, modelVersion?: string, method?: string }} mlJson
+ * @param {{ algorithm?: string | undefined, modelVersion?: string | undefined, method?: string | undefined }} mlJson
  */
 function describeForecast(mlJson) {
   const method = mlJson.method ?? 'model';
@@ -65,60 +65,33 @@ function describeForecast(mlJson) {
  */
 async function tryMlForecast({ product, history, inputs, config, fetchImpl, requestId = null }) {
   if (!isMlReady(config, fetchImpl)) return null;
-  const startNs = process.hrtime.bigint();
-  try {
-    const resp = await fetchWithTimeout(fetchImpl, `${config.ML_SERVICE_URL}/forecast`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Internal-Token': config.ML_INTERNAL_TOKEN,
-      },
-      body: JSON.stringify({
-        sku: product.sku,
-        horizonDays: Math.min(ML_MAX_HORIZON_DAYS, inputs.protectionDays),
-        history,
-        serviceLevel: inputs.serviceLevel,
-        protectionDays: inputs.protectionDays,
-      }),
-      timeoutMs: config.ML_TIMEOUT_MS || 5000,
-      requestId,
-    });
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    if (!resp.ok) {
-      observeMlPrediction({
-        model: 'demand_forecast',
-        outcome: `http_${resp.status}`,
-        durationSec,
-      });
-      return null;
-    }
-    const mlJson =
-      /** @type {{ algorithm?: string, modelVersion?: string, totalPredictedQty?: number, status?: string, method?: string, stratum?: string, leadTimeDemand?: unknown }} */ (
-        await resp.json()
-      );
-    const { producedBy: algo, ver } = describeForecast(mlJson);
-    if (mlJson.status === 'insufficient_history') {
-      // No forecast was made; its zero total is not a prediction of zero demand.
-      observeMlPrediction({
-        model: 'demand_forecast',
-        version: ver,
-        outcome: 'insufficient_history',
-        durationSec,
-      });
-      return null;
-    }
-    observeMlPrediction({ model: 'demand_forecast', version: ver, outcome: 'ok', durationSec });
-    return {
-      forecastTotalQty: Number(mlJson.totalPredictedQty || 0),
-      forecastSource: 'ml_forecast',
-      forecastModelInfo: `${algo}@${ver}`,
-      leadTimeDemand: readLeadTimeDemand(mlJson.leadTimeDemand),
-    };
-  } catch {
-    const durationSec = Number(process.hrtime.bigint() - startNs) / 1e9;
-    observeMlPrediction({ model: 'demand_forecast', outcome: 'error', durationSec });
-    return null;
-  }
+  // One deadline, contract-checked, metrics recorded (H4); any failure falls back to history.
+  const result = await postMl({
+    config,
+    fetchImpl,
+    path: '/forecast',
+    payload: {
+      sku: product.sku,
+      horizonDays: Math.min(ML_MAX_HORIZON_DAYS, inputs.protectionDays),
+      history,
+      serviceLevel: inputs.serviceLevel,
+      protectionDays: inputs.protectionDays,
+    },
+    model: 'demand_forecast',
+    schema: mlForecastAnswerSchema,
+    requestId,
+  });
+  if (result.outcome !== 'ok') return null;
+  const mlJson = result.data;
+  // No forecast was made; its zero total is not a prediction of zero demand.
+  if (mlJson.status === 'insufficient_history') return null;
+  const { producedBy: algo, ver } = describeForecast(mlJson);
+  return {
+    forecastTotalQty: Number(mlJson.totalPredictedQty || 0),
+    forecastSource: 'ml_forecast',
+    forecastModelInfo: `${algo}@${ver}`,
+    leadTimeDemand: readLeadTimeDemand(mlJson.leadTimeDemand),
+  };
 }
 
 /**
