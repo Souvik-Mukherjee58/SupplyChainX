@@ -123,8 +123,9 @@ export const queueRepository = {
    * @param {{ id: IdLike, errorMessage: string }} params
    */
   async markOutboxDeadLetter({ id, errorMessage }) {
+    // Never over a COMPLETED event: its work committed (A12).
     return OutboxEvent.updateOne(
-      { _id: id },
+      { _id: id, status: { $ne: 'COMPLETED' } },
       {
         $set: { status: 'DEAD_LETTER', lastError: errorMessage || 'Unknown error' },
         $inc: { attempts: 1 },

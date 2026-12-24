@@ -155,6 +155,13 @@ const deadLetterRecordSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    // H5 / A12: which step failed. 'post_commit': the work committed and only its after-commit
+    // publish failed, so a replay publishes again and does not run the work.
+    failedStep: {
+      type: String,
+      enum: ['work', 'post_commit'],
+      default: 'work',
+    },
     status: {
       type: String,
       enum: DLQ_STATUSES,

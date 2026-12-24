@@ -151,10 +151,14 @@ function registerInfraRoutes(app, { config, checkReady }) {
  *   fetchImpl: FetchFn | undefined,
  *   authRateLimitMax: number,
  *   rbacDeps: Parameters<typeof createRbacRouter>[1],
- *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax'>
+ *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax'>,
+ *   redisClient: RedisClientLike | null
  * }} params
  */
-function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax, rbacDeps, authDeps }) {
+function registerApiRoutes(
+  app,
+  { config, fetchImpl, authRateLimitMax, rbacDeps, authDeps, redisClient }
+) {
   app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax, ...authDeps }));
   app.use('/api/v1/rbac', createRbacRouter(config, rbacDeps));
   app.use('/api/v1/audit', createAuditRouter(config));
@@ -169,7 +173,7 @@ function registerApiRoutes(app, { config, fetchImpl, authRateLimitMax, rbacDeps,
   app.use('/api/v1/shipments', createShipmentsRouter(config, { fetchImpl }));
   app.use('/api/v1/anomalies', createAnomaliesRouter(config));
   app.use('/api/v1/analytics', createAnalyticsRouter(config));
-  app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl }));
+  app.use('/api/v1/dlq', createDlqRouter(config, { fetchImpl, redisPublisher: redisClient }));
 }
 
 /**
@@ -213,6 +217,7 @@ export function createApp(options) {
   registerApiRoutes(app, {
     config,
     fetchImpl,
+    redisClient,
     authRateLimitMax: limits.authRateLimitMax,
     rbacDeps: { inviteDelivery, logger, userSocketEvents },
     authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger, userSocketEvents },
