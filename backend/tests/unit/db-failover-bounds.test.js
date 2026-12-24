@@ -1,18 +1,60 @@
-// Purpose: H6. During a MongoDB election a request answers within a bounded time instead of waiting for a new primary: reads give up server selection after 5 s, a transaction (driver retries included) stops at its budget, and the driver's operation timeout is a retryable 503.
+// Purpose: H6 (and review R3). During a MongoDB election a request answers within a bounded time instead of waiting for a new primary: reads give up server selection after 5 s, and a transaction stops at its budget, with no attempt started that could not finish within it. An unknown commit result retries the commit, never the work.
 import mongoose from 'mongoose';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MONGO_SERVER_SELECTION_TIMEOUT_MS, connectDb } from '../../src/config/db.js';
-import { createErrorHandler } from '../../src/middleware/errorHandler.js';
 import { TRANSACTION_BUDGET_MS, withTransaction } from '../../src/utils/transactions.js';
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
+/** What the driver throws while no primary can be selected, inside a transaction. */
 const transient = () =>
-  Object.assign(new Error('not primary'), { errorLabels: ['TransientTransactionError'] });
+  Object.assign(new Error('no primary'), {
+    name: 'MongoServerSelectionError',
+    errorLabels: ['TransientTransactionError'],
+  });
 
-describe('bounded waits during a failover (H6)', () => {
+/**
+ * A session double for the explicit transaction API. `commitErrors` are thrown by successive
+ * commits; `onStart` runs at each startTransaction.
+ * @param {{ commitErrors?: unknown[], onStart?: () => void }} [opts]
+ */
+function fakeSession({ commitErrors = [], onStart = () => {} } = {}) {
+  const calls = { start: 0, commit: 0, abort: 0, ended: 0 };
+  let active = false;
+  const session = {
+    calls,
+    startTransaction: () => {
+      calls.start += 1;
+      active = true;
+      onStart();
+    },
+    commitTransaction: async () => {
+      calls.commit += 1;
+      const err = commitErrors.shift();
+      if (err) throw err;
+      active = false;
+    },
+    abortTransaction: async () => {
+      calls.abort += 1;
+      active = false;
+    },
+    inTransaction: () => active,
+    endSession: async () => {
+      calls.ended += 1;
+    },
+  };
+  return session;
+}
+
+const labelled = (/** @type {string} */ label) =>
+  Object.assign(new Error(label), {
+    errorLabels: [label],
+    hasErrorLabel: (/** @type {string} */ l) => l === label,
+  });
+
+describe('bounded waits during a failover (H6, R3)', () => {
   it('connects with a server-selection timeout well under a client timeout', async () => {
     const connect = vi.spyOn(mongoose, 'connect').mockResolvedValue(/** @type {any} */ (mongoose));
     await connectDb('mongodb://example.invalid:27017/x');
@@ -23,73 +65,103 @@ describe('bounded waits during a failover (H6)', () => {
   });
 
   it('a transaction that keeps failing transiently stops at its budget', async () => {
-    let attempts = 0;
-    const session = {
-      withTransaction: async () => {
-        attempts += 1;
+    const session = fakeSession();
+    let runs = 0;
+    const started = Date.now();
+    const err = await withTransaction(
+      async () => {
+        runs += 1;
         throw transient();
       },
-      endSession: async () => {},
-    };
-    const started = Date.now();
-    const err = await withTransaction(async () => 'never', {
-      budgetMs: 300,
-      startSessionImpl: async () => /** @type {any} */ (session),
-    }).catch((e) => e);
-    const elapsed = Date.now() - started;
+      {
+        budgetMs: 300,
+        attemptReserveMs: 50,
+        startSessionImpl: async () => /** @type {any} */ (session),
+      }
+    ).catch((e) => e);
     expect(err.errorLabels).toContain('TransientTransactionError');
-    expect(elapsed).toBeLessThan(900);
-    expect(attempts).toBeGreaterThan(1);
+    expect(Date.now() - started).toBeLessThan(600);
+    expect(runs).toBeGreaterThan(1);
+    expect(session.calls.abort).toBe(runs);
   });
 
-  it('each session carries the remaining budget as its operation timeout', async () => {
-    const sessions = [];
-    const start = vi.spyOn(mongoose, 'startSession').mockImplementation(
-      /** @type {any} */ (
-        async (/** @type {any} */ opts) => {
-          sessions.push(opts);
-          return {
-            withTransaction: async (/** @type {() => Promise<void>} */ fn) => fn(),
-            endSession: async () => {},
-          };
-        }
-      )
+  it('no attempt starts without a full server-selection window left in the budget', async () => {
+    const session = fakeSession();
+    let runs = 0;
+    const err = await withTransaction(
+      async () => {
+        runs += 1;
+        throw transient();
+      },
+      {
+        budgetMs: 100,
+        attemptReserveMs: 100,
+        startSessionImpl: async () => /** @type {any} */ (session),
+      }
+    ).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(runs).toBe(1);
+  });
+
+  it('a write conflict, which the server answered, may still retry late in the budget', async () => {
+    const session = fakeSession();
+    let runs = 0;
+    const value = await withTransaction(
+      async () => {
+        runs += 1;
+        if (runs < 3) throw Object.assign(new Error('conflict'), { code: 112 });
+        return 'ok';
+      },
+      {
+        budgetMs: 1000,
+        attemptReserveMs: 5000,
+        startSessionImpl: async () => /** @type {any} */ (session),
+      }
     );
-    await expect(withTransaction(async () => 'ok')).resolves.toBe('ok');
-    expect(start).toHaveBeenCalledTimes(1);
-    expect(sessions[0].defaultTimeoutMS).toBeGreaterThan(0);
-    expect(sessions[0].defaultTimeoutMS).toBeLessThanOrEqual(TRANSACTION_BUDGET_MS);
-    expect(TRANSACTION_BUDGET_MS).toBeLessThan(10_000);
+    expect(value).toBe('ok');
+    expect(runs).toBe(3);
   });
 
-  it("the driver's operation timeout is a retryable 503", () => {
-    const out = {
-      status: 0,
-      body: /** @type {any} */ (null),
-      headers: /** @type {Record<string, string>} */ ({}),
-    };
-    const res = {
-      statusCode: 200,
-      locals: {},
-      getHeader: (/** @type {string} */ k) => out.headers[k.toLowerCase()],
-      status(/** @type {number} */ code) {
-        out.status = code;
-        return this;
+  it('an unknown commit result retries the commit, not the work', async () => {
+    const session = fakeSession({ commitErrors: [labelled('UnknownTransactionCommitResult')] });
+    let runs = 0;
+    const value = await withTransaction(
+      async () => {
+        runs += 1;
+        return 'done';
       },
-      setHeader(/** @type {string} */ k, /** @type {string} */ v) {
-        out.headers[k.toLowerCase()] = v;
+      { startSessionImpl: async () => /** @type {any} */ (session) }
+    );
+    expect(value).toBe('done');
+    expect(runs).toBe(1);
+    expect(session.calls.commit).toBe(2);
+  });
+
+  it('a transient commit failure re-runs the whole transaction, and other errors abort it', async () => {
+    const session = fakeSession({ commitErrors: [transient()] });
+    let runs = 0;
+    await withTransaction(
+      async () => {
+        runs += 1;
+        return 'ok';
       },
-      json(/** @type {any} */ body) {
-        out.body = body;
-        return this;
+      { startSessionImpl: async () => /** @type {any} */ (session) }
+    );
+    expect(runs).toBe(2);
+
+    const failing = fakeSession();
+    const err = await withTransaction(
+      async () => {
+        throw new Error('validation');
       },
-    };
-    const err = Object.assign(new Error('Timed out during operation'), {
-      name: 'MongoOperationTimeoutError',
-    });
-    createErrorHandler(null)(err, /** @type {any} */ ({}), /** @type {any} */ (res), () => {});
-    expect(out.status).toBe(503);
-    expect(out.body.error.code).toBe('SERVICE_UNAVAILABLE');
-    expect(out.headers['retry-after']).toBe('1');
+      { startSessionImpl: async () => /** @type {any} */ (failing) }
+    ).catch((e) => e);
+    expect(err.message).toBe('validation');
+    expect(failing.calls).toMatchObject({ start: 1, abort: 1, commit: 0, ended: 1 });
+  });
+
+  it('the budget is under a 10 s client timeout and leaves room for retries', () => {
+    expect(TRANSACTION_BUDGET_MS).toBeLessThan(10_000);
+    expect(TRANSACTION_BUDGET_MS).toBeGreaterThan(MONGO_SERVER_SELECTION_TIMEOUT_MS);
   });
 });
