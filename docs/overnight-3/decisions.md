@@ -63,3 +63,14 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **Why:** the brief asks for a lease "sized above the longest normal request". The request timeout is the configured upper bound on a request. Keeping the hash and honouring old records is the migration path: a deploy does not turn in-flight retries into double writes.
 - **API change:** two users of one org who send the same key now each get their own result instead of a replay or 422. A 409 for a key in progress now carries `Retry-After`. No existing test changed.
 - **Alternatives:** store `userId:key` in the old index (see ADR-045); heartbeats (more moving parts for requests that last seconds).
+
+## E10. H3: version required with no compatibility window; status codes
+
+- **What:**
+  - Shipment PATCH requires `version`. A missing version is 400 and a mismatch is 409 `CONFLICT`.
+  - An edit the status does not allow is 409 `INVALID_STATE`; an illegal tracking transition is 409 `INVALID_TRANSITION`.
+  - Delivery from any open status stays allowed.
+- **Why:** these are the codes the API already uses for the same situations on requisitions and purchase orders. No first-party client sends a shipment PATCH, so a compatibility window would only keep last-write-wins open.
+- **API change:** clients that PATCHed without `version` now get a 400.
+- **Existing test changed:** `backend/tests/integration/dlq-and-workflows.test.js` now reads the shipment and sends its version with the PATCH. Its assertions (200, `distanceKm` 2050) are kept.
+- **Also:** `backend/stryker.config.mjs` adds `shipmentStateMachine.js` to the mutated files. This widens what the mutation floor covers; it does not loosen it.

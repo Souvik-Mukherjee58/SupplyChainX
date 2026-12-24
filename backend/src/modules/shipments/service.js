@@ -7,6 +7,7 @@ import { emitNotification } from '../../realtime/socket.js';
 import { auditService } from '../audit/service.js';
 import { executePredictDeliveryDelay } from './delayPredictor.js';
 import { shipmentRepository } from './repository.js';
+import { forbiddenEdits } from './shipmentStateMachine.js';
 import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -18,6 +19,23 @@ import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelp
 /** @typedef {import('../../types/requests.js').ListShipmentsQuery} ListShipmentsQuery */
 /** @typedef {import('../../types/requests.js').TrackShipmentInput} TrackShipmentInput */
 /** @typedef {import('../../types/requests.js').UpdateShipmentInput} UpdateShipmentInput */
+
+/**
+ * H3: refuse an edit the shipment's status does not allow (409 INVALID_STATE, naming the fields).
+ * @param {string} status
+ * @param {string[]} fields
+ */
+function assertEditable(status, fields) {
+  const forbidden = forbiddenEdits(status, fields);
+  if (forbidden.length > 0) {
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      `A ${status} shipment cannot change ${forbidden.join(', ')}`,
+      { status, fields: forbidden }
+    );
+  }
+}
 
 export const shipmentService = {
   /** @param {ListShipmentsQuery & { orgId: OrgIdLike }} params */
@@ -74,6 +92,7 @@ export const shipmentService = {
       const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
       if (!current) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
       const { version, ...updates } = data;
+      assertEditable(current.status, Object.keys(updates));
       const updated = await shipmentRepository.updateByIdAndOrg(
         { id, orgId, updates, version },
         session

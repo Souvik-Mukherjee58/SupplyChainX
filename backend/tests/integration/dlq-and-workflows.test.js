@@ -365,11 +365,14 @@ describe('DLQ Replay (A1), Outbox Crash Recovery (A2), Workflow B Delay Alert (A
     expect(delayNotifs.length).toBeGreaterThanOrEqual(1);
     expect(delayNotifs[0].metadata.affectedPos[0].poNumber).toBe(poRes.body.data.poNumber);
 
-    // PATCH + DELETE CRUD
+    // PATCH + DELETE CRUD. H3: PATCH carries the shipment's current version.
+    const current = await request(app)
+      .get(`/api/v1/shipments/${shpRes.body.data._id}`)
+      .set('Authorization', `Bearer ${token}`);
     const patchRes = await request(app)
       .patch(`/api/v1/shipments/${shpRes.body.data._id}`)
       .set('Authorization', `Bearer ${token}`)
-      .send({ distanceKm: 2050 });
+      .send({ distanceKm: 2050, version: current.body.data.version });
     expect(patchRes.status).toBe(200);
     expect(patchRes.body.data.distanceKm).toBe(2050);
 
