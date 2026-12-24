@@ -1,0 +1,67 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js (3 tests | 3 failed) 556ms
+   ❯ worker failure handling (A3) (1)
+     × a failure while dead-lettering is logged, not left as an unhandled rejection 23ms
+   ❯ stuck DISPATCHED outbox events (A3) (2)
+     × returns stale events with no live job to PENDING and leaves live or recent ones 45ms
+     × a redelivered job that the ledger deduplicates still completes its outbox row 56ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js > worker failure handling (A3) > a failure 
+while dead-lettering is logged, not left as an unhandled rejection
+TypeError: onWorkerFailed is not a function
+ ❯ tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js:64:7
+     62|     });
+     63|     await expect(
+     64|       onWorkerFailed({ job, err: new Error('boom'), logger: log, dlqQu…
+       |       ^
+     65|     ).resolves.toBeUndefined();
+     66|     expect(log.error).toHaveBeenCalledWith(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js > stuck DISPATCHED outbox events (A3) > 
+returns stale events with no live job to PENDING and leaves live or recent ones
+TypeError: reclaimStuckDispatched is not a function
+ ❯ tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js:87:29
+     85|     });
+     86|
+     87|     const reclaimed = await reclaimStuckDispatched({ queue, staleMs: 1…
+       |                             ^
+     88|
+     89|     expect(reclaimed).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js > stuck DISPATCHED outbox events (A3) > a 
+redelivered job that the ledger deduplicates still completes its outbox row
+AssertionError: expected 'DISPATCHED' to be 'COMPLETED' // Object.is equality
+
+Expected: "COMPLETED"
+Received: "DISPATCHED"
+
+ ❯ tests/integration/audit/a3-worker-failure-and-stuck-outbox.test.js:118:70
+    116|     const again = await processWorkerJob({ job, registry });
+    117|     expect(again.deduplicated).toBe(true);
+    118|     expect((await OutboxEvent.findById(outbox?._id).lean())?.status).t…
+       |                                                                      ^
+    119|   });
+    120| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  13:51:27
+   Duration  3.30s (import 38%, tests 27%, setup 25%, transform 9%)
+

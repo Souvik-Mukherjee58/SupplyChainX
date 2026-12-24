@@ -1,7 +1,9 @@
 // Purpose: What the worker does with one job: run it idempotently, dead-letter it once its retries are spent, and poll the outbox; kept apart from BullMQ wiring so it is testable without Redis.
 // @ts-check
 import { observeJobDuration, observePostCommitFailure } from '../observability/metrics.js';
-import { dispatchOutboxEvents } from './outboxDispatcher.js';
+import { dispatchOutboxEvents, reclaimStuckDispatched } from './outboxDispatcher.js';
+
+const RECLAIM_EVERY_TICKS = 30;
 import { executeIdempotently, recordDeadLetter } from './processor.js';
 import { QUEUE_NAMES } from './queues.js';
 import { defaultRetryPolicy, isFinalFailure } from './retryPolicy.js';
@@ -105,6 +107,11 @@ export async function processWorkerJob({
         return result;
       },
     });
+    // A redelivery the ledger deduplicated (for example an event reclaimed after its work had
+    // committed) still completes its outbox row, or the aggregate would stay blocked (A3).
+    if (res.deduplicated && job.data?.outboxEventId) {
+      await queueRepository.markOutboxCompleted({ id: job.data.outboxEventId });
+    }
     observeJobDuration({
       jobName: job.name,
       outcome: 'ok',
@@ -175,6 +182,28 @@ export async function handleWorkerFailure({
 }
 
 /**
+ * The worker's `failed` listener: never rejects. If dead-lettering itself fails (the database is
+ * down), that is logged; the event stays DISPATCHED and is reclaimed later (A3). An unhandled
+ * rejection here would end the process.
+ * @param {Parameters<typeof handleWorkerFailure>[0]} params
+ * @returns {Promise<void>}
+ */
+export async function onWorkerFailed(params) {
+  try {
+    await handleWorkerFailure(params);
+  } catch (err) {
+    params.logger?.error(
+      {
+        jobId: params.job?.id,
+        jobName: params.job?.name,
+        err: err instanceof Error ? err.message : String(err),
+      },
+      'Dead-lettering a failed job failed; its outbox event will be reclaimed'
+    );
+  }
+}
+
+/**
  * @param {{
  *   workflowsQueue: WorkflowQueueLike,
  *   logger?: LoggerLike | null | undefined,
@@ -183,10 +212,22 @@ export async function handleWorkerFailure({
  */
 export function startOutboxPoller({ workflowsQueue, logger, pollIntervalMs }) {
   if (pollIntervalMs <= 0) return null;
+  let tick = 0;
   return setInterval(() => {
-    dispatchOutboxEvents({ queue: workflowsQueue, logger }).catch((/** @type {unknown} */ err) => {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (logger) logger.error({ err: msg }, 'Outbox poll error');
-    });
+    tick += 1;
+    // About once a minute at the default 2 s poll: recover events stuck as DISPATCHED (A3).
+    const reclaim =
+      tick % RECLAIM_EVERY_TICKS === 0
+        ? reclaimStuckDispatched({
+            queue: /** @type {any} */ (workflowsQueue),
+            logger,
+          })
+        : Promise.resolve(0);
+    reclaim
+      .then(() => dispatchOutboxEvents({ queue: workflowsQueue, logger }))
+      .catch((/** @type {unknown} */ err) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (logger) logger.error({ err: msg }, 'Outbox poll error');
+      });
   }, pollIntervalMs);
 }
