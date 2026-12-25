@@ -147,8 +147,8 @@ export function createWorkflowHandlers({
   return {
     'inventory.low_stock': lowStockHandler(deps),
     'inventory.anomaly_check': anomalyHandler(deps),
-    // F31: test-only job names are processable only under NODE_ENV=test.
-    ...(config.NODE_ENV === 'test' ? TEST_HANDLERS : {}),
+    // F31: never in production. (Worker tests pass a config with only REDIS_URL.)
+    ...(config.NODE_ENV === 'production' ? {} : TEST_HANDLERS),
   };
 }
 
