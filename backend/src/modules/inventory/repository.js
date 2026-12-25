@@ -136,18 +136,6 @@ export const inventoryRepository = {
   },
 
   /**
-   * @param {{ orgId: IdLike, warehouseId?: IdLike | undefined, productId?: IdLike | undefined }} params
-   */
-  async findBalances({ orgId, warehouseId, productId }) {
-    const filter = buildBalanceFilter({ orgId, warehouseId, productId });
-    return InventoryBalance.find(filter)
-      .populate('productId', 'sku name unit reorderPoint safetyStock unitCostPaise')
-      .populate('warehouseId', 'code name')
-      .sort({ updatedAt: -1 })
-      .lean();
-  },
-
-  /**
    * @param {{
    *   orgId: IdLike,
    *   page: number,

@@ -1,0 +1,15 @@
+backend/src/middleware/idempotencyStore.js:215:  async ensureIndexes() {
+backend/src/modules/notifications/service.js:79:  async createAndDispatch(
+Binary file backend/src/utils/pagination.js matches
+backend/tests/integration/idempotency-store.test.js:78:    await idempotencyStore.ensureIndexes();
+backend/tests/integration/service-coverage.f6.test.js:10:  it('notifications: createAndDispatch with emitFn, markRead, markAllRead, and cross-org 404', async () => {
+backend/tests/integration/service-coverage.f6.test.js:24:    const created1 = await notificationService.createAndDispatch(
+backend/tests/integration/service-coverage.f6.test.js:37:    await notificationService.createAndDispatch({
+backend/tests/unit/domain-services.test.js:15:  encodeCursor,
+backend/tests/unit/domain-services.test.js:111:    const encoded = encodeCursor('abc', 42);
+backend/tests/unit/domain-services.test.js:113:    expect(decodeCursor(encodeCursor('abc', '2026-01-01'))).toEqual({
+backend/tests/unit/property-invariants.test.js:15:  encodeCursor,
+backend/tests/unit/property-invariants.test.js:117:            const token = encodeCursor(id, sortKey);
+backend/tests/unit/valuation-and-schema-edges.test.js:18:import { decodeCursor, encodeCursor } from '../../src/utils/pagination.js';
+backend/tests/unit/valuation-and-schema-edges.test.js:56:    expect(decodeCursor(encodeCursor('abc', 7))).toEqual({ id: 'abc', sortKey: 7 });
+backend/tests/unit/valuation-and-schema-edges.test.js:57:    expect(decodeCursor(encodeCursor('é✓', 'k'))).toEqual({ id: 'é✓', sortKey: 'k' });
