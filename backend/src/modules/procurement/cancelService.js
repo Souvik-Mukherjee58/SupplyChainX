@@ -5,6 +5,7 @@ import { withTransaction } from '../../utils/transactions.js';
 import { auditService } from '../audit/service.js';
 import { canTransitionPo, canTransitionRequisition } from './schema.js';
 import { procurementRepository } from './repository.js';
+import { shipmentRepository } from '../shipments/repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
@@ -28,7 +29,8 @@ import { procurementRepository } from './repository.js';
  *   canCancel: (status: string) => boolean,
  *   load: (id: string, orgId: IdLike, session: import('../../types/common.js').MongoSession) => Promise<any>,
  *   update: (params: any, session: import('../../types/common.js').MongoSession) => Promise<any>,
- *   number: (doc: any) => string
+ *   number: (doc: any) => string,
+ *   inUse: (doc: any, orgId: IdLike, session: import('../../types/common.js').MongoSession) => Promise<boolean>
  * }} CancelTarget
  */
 
@@ -38,6 +40,13 @@ const PURCHASE_ORDER = {
   action: 'purchase_order.cancel',
   resource: 'purchase_orders',
   canCancel: (status) => canTransitionPo(status, 'CANCELLED'),
+  // M2: a shipment still on its way would be orphaned (and later counted for a cancelled order).
+  inUse: (doc, orgId, session) =>
+    shipmentRepository.existsForPurchaseOrder(
+      { orgId, purchaseOrderId: doc._id },
+      { active: true },
+      session
+    ),
   load: (id, orgId, session) =>
     procurementRepository.findPurchaseOrderByIdAndOrg(id, orgId, session),
   update: (params, session) => procurementRepository.updatePurchaseOrderVersioned(params, session),
@@ -50,6 +59,7 @@ const REQUISITION = {
   action: 'requisition.cancel',
   resource: 'requisitions',
   canCancel: (status) => canTransitionRequisition(status, 'CANCELLED'),
+  inUse: async () => false,
   load: (id, orgId, session) => procurementRepository.findRequisitionByIdAndOrg(id, orgId, session),
   update: (params, session) => procurementRepository.updateRequisitionVersioned(params, session),
   number: (doc) => doc.reqNumber,
@@ -71,6 +81,13 @@ function cancelDocument({ orgId, actorUserId, actorRole, id, version, requestId 
         409,
         'INVALID_TRANSITION',
         `Cannot cancel a ${String(current.status)} ${target.label.toLowerCase()}`
+      );
+    }
+    if (await target.inUse(current, orgId, session)) {
+      throw new AppError(
+        409,
+        'IN_USE',
+        `${target.label} has a shipment on its way; deliver or cancel the shipment first`
       );
     }
     const updated = await target.update(

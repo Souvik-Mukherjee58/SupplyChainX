@@ -40,7 +40,8 @@ export async function resolveShipmentContext({ purchaseOrderId, orgId, data, ses
   if (!po) {
     throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
   }
-  if (po.status === 'CLOSED' || po.status === 'RECEIVED') {
+  // M1: nor for a CANCELLED one, which will never be delivered.
+  if (po.status === 'CLOSED' || po.status === 'RECEIVED' || po.status === 'CANCELLED') {
     // F9: a received PO's delivery is already counted; a shipment would count it again.
     throw new AppError(
       409,

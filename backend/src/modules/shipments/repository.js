@@ -143,10 +143,17 @@ export const shipmentRepository = {
    * Whether a purchase order has any shipment: its deliveries are then counted per shipment, not
    * on receipt (audit A5).
    * @param {{ orgId: IdLike, purchaseOrderId: IdLike }} params
+   * @param {{ active?: boolean }} [options]
    * @param {MongoSession | null} [session]
    */
-  async existsForPurchaseOrder({ orgId, purchaseOrderId }, session = null) {
-    const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId }));
+  async existsForPurchaseOrder(
+    { orgId, purchaseOrderId },
+    { active = false } = {},
+    session = null
+  ) {
+    // M2: `active` counts only shipments still on their way (not DELIVERED or CANCELLED).
+    const status = active ? { status: { $nin: ['DELIVERED', 'CANCELLED'] } } : {};
+    const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId, ...status }));
     if (session) query.session(session);
     return Boolean(await query);
   },
