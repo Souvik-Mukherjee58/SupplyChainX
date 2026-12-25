@@ -4,6 +4,7 @@ import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';
 import { notificationRepository } from '../notifications/repository.js';
+import { procurementRepository } from '../procurement/repository.js';
 import { shipmentGuardRepository } from '../procurement/shipmentGuard.repository.js';
 import { shipmentRepository } from './repository.js';
 import { canTransitionShipment } from './shipmentStateMachine.js';
@@ -13,8 +14,36 @@ import { canTransitionShipment } from './shipmentStateMachine.js';
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 
 /**
+ * R1: once the order is fully received, the receipt has left the delivery to this shipment (A5),
+ * so it must stay deliverable. Claiming the order's guard also makes a concurrent receipt a write
+ * conflict. F2: an order already CLOSED or CANCELLED with a shipment still on its way (data from
+ * before the K4 and G2 guards) takes no receipt, so its shipment may be cancelled: it must not
+ * add a delivery to a finished order.
+ * @param {IdLike} purchaseOrderId
+ * @param {IdLike} orgId
+ * @param {MongoSession} session
+ */
+async function assertOrderAllowsCancel(purchaseOrderId, orgId, session) {
+  if (await shipmentGuardRepository.claimForShipment({ id: purchaseOrderId, orgId }, session)) {
+    return;
+  }
+  const po = await procurementRepository.findPurchaseOrderByIdAndOrg(
+    purchaseOrderId,
+    orgId,
+    session
+  );
+  if (po?.status === 'RECEIVED') {
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      'Its purchase order is fully received: the goods have arrived, so mark the shipment delivered instead'
+    );
+  }
+}
+
+/**
  * The shipment, if it may be cancelled now: it exists, has not reached its last leg, is the
- * version the user saw, and its order is still open (R1).
+ * version the user saw, and its order does not forbid it (R1, F2).
  * @param {{ orgId: IdLike, id: string, version: number }} params
  * @param {MongoSession} session
  */
@@ -31,20 +60,7 @@ async function loadCancellable({ orgId, id, version }, session) {
   if (current.version !== version) {
     throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
   }
-  // R1: once the order is fully received, the receipt has left the delivery to this shipment (A5),
-  // so it must stay deliverable. The guard write also makes a concurrent receipt a write conflict.
-  if (
-    !(await shipmentGuardRepository.claimForShipment(
-      { id: current.purchaseOrderId, orgId },
-      session
-    ))
-  ) {
-    throw new AppError(
-      409,
-      'INVALID_STATE',
-      'Its purchase order is no longer open: the goods have arrived, so mark the shipment delivered instead'
-    );
-  }
+  await assertOrderAllowsCancel(current.purchaseOrderId, orgId, session);
   return current;
 }
 
