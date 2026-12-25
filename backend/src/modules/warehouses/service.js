@@ -103,12 +103,12 @@ export const warehouseService = {
    */
   async remove({ orgId, actorUserId, actorRole, id, requestId }) {
     return withTransaction(async (session) => {
-      // Audit A10: never strand stock or open orders.
+      // Audit A10: never strand stock or open orders; K7, R4: nor a shipment on its way.
       if (await referenceRepository.isInUse({ orgId, warehouseId: id }, session)) {
         throw new AppError(
           409,
           'IN_USE',
-          'Warehouse still holds stock or is referenced by an open order'
+          'Warehouse still holds stock, is referenced by an open order, or has a shipment on its way'
         );
       }
       const deleted = await warehouseRepository.deleteByIdAndOrg(id, orgId, session);
