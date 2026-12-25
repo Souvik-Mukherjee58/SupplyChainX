@@ -102,6 +102,10 @@ const refreshTokenSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// G7: an expired refresh token can no longer be used, so it is removed a day after it expires
+// instead of accumulating (one per refresh, per user, forever).
+refreshTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
+
 // F16: a password reset token is stored only as the SHA-256 of the secret sent to the user. Used
 // once (usedAt), superseded by a newer request, and removed a day after it expires.
 const passwordResetTokenSchema = new mongoose.Schema(
