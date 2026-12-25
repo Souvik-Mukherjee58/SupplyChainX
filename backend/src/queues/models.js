@@ -65,6 +65,12 @@ outboxEventSchema.index({ status: 1, createdAt: 1 });
 // The relay's per-tenant queries (fairness across tenants, queues/repository.js).
 outboxEventSchema.index({ status: 1, orgId: 1, createdAt: 1, _id: 1 });
 outboxEventSchema.index({ aggregateKey: 1, status: 1 });
+// F28: completed events are kept 30 days (for tracing), then removed. Pending, in-flight and
+// dead-lettered events never expire.
+outboxEventSchema.index(
+  { updatedAt: 1 },
+  { expireAfterSeconds: 30 * 86400, partialFilterExpression: { status: 'COMPLETED' } }
+);
 
 export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);
 
@@ -109,9 +115,17 @@ const processedJobSchema = new mongoose.Schema(
       enum: ['PENDING', 'DONE', null],
       default: null,
     },
+    // F28: when the ledger row may go (TTL). Set once nothing is left to do for the job, that is
+    // at completion, or when a pending after-commit step is done; never while it is pending.
+    expiresAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );
+
+processedJobSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export const ProcessedJob = mongoose.model('ProcessedJob', processedJobSchema);
 

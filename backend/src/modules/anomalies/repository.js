@@ -143,6 +143,21 @@ export const anomalyRepository = {
   },
 
   /**
+   * Whether a demand forecast with these inputs was logged since `since` (F28).
+   * @param {{ orgId: IdLike, inputsHash: string, since: Date }} params
+   */
+  async hasRecentPredictionLog({ orgId, inputsHash, since }) {
+    const found = await PredictionLog.exists(
+      scopedOrgFilter(orgId, {
+        modelName: 'demand_forecast',
+        createdAt: { $gte: since },
+        inputsHash,
+      })
+    );
+    return Boolean(found);
+  },
+
+  /**
    * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string, output?: Record<string, unknown> }} params
    */
   async findLatestPredictionLog({ orgId, modelName, entityType, entityId, output = {} }) {

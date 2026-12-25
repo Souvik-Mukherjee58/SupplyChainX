@@ -7,6 +7,9 @@ import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import { forecastRepository } from './repository.js';
 import { callForecastEndpoint } from './mlForecastClient.js';
 
+/** One logged forecast per identical request and day (F28). */
+const LOG_DEDUP_WINDOW_MS = 86400 * 1000;
+
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -92,6 +95,11 @@ async function logForecastPrediction({
   warehouseId,
   mlResult,
 }) {
+  const inputsHash = hashMlInputs(inputs);
+  // F28: the same request (same inputs) logged within a day is not logged again, so repeated
+  // interactive forecasts do not grow the log; accuracy scoring needs only one of them.
+  const since = new Date(Date.now() - LOG_DEDUP_WINDOW_MS);
+  if (await anomalyRepository.hasRecentPredictionLog({ orgId, inputsHash, since })) return null;
   return anomalyRepository.createPredictionLog({
     orgId,
     modelName: 'demand_forecast',
@@ -101,7 +109,7 @@ async function logForecastPrediction({
     datasetLabel: 'uci_online_retail_ii',
     entityType: 'product',
     entityId: product._id.toString(),
-    inputsHash: hashMlInputs(inputs),
+    inputsHash,
     inputs,
     output: {
       totalPredictedQty: mlResult.totalPredictedQty,

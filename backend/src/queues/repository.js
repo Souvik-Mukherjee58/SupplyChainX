@@ -87,6 +87,13 @@ export const dispatchableQueries = {
   },
 };
 
+/**
+ * How long a processed job's ledger row is kept (F28): far longer than any redelivery (BullMQ
+ * retries span about half an hour), and a DLQ replay deletes the row before it re-runs.
+ */
+const LEDGER_RETENTION_MS = 30 * 86400 * 1000;
+const ledgerExpiry = () => new Date(Date.now() + LEDGER_RETENTION_MS);
+
 export const queueRepository = {
   /**
    * @param {Array<Record<string, unknown>>} docs
@@ -172,7 +179,8 @@ export const queueRepository = {
    * @param {MongoSession | null} [session]
    */
   async createProcessedJob(doc, session = null) {
-    const [created] = await ProcessedJob.create([doc], session ? { session } : {});
+    const row = doc['postCommit'] === 'PENDING' ? doc : { ...doc, expiresAt: ledgerExpiry() };
+    const [created] = await ProcessedJob.create([row], session ? { session } : {});
     if (!created) throw new Error('Failed to create processed job ledger entry');
     return created.toObject();
   },
@@ -184,7 +192,7 @@ export const queueRepository = {
   async markPostCommitDone({ idempotencyKey, orgId }) {
     await ProcessedJob.updateOne(
       { idempotencyKey, orgId: orgId ?? null, postCommit: 'PENDING' },
-      { $set: { postCommit: 'DONE' } }
+      { $set: { postCommit: 'DONE', expiresAt: ledgerExpiry() } }
     );
   },
 
