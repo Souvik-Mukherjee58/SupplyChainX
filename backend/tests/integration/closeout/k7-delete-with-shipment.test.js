@@ -1,4 +1,4 @@
-// Purpose: overnight-5 L4/K7. A supplier or warehouse with a shipment still on its way cannot be deleted, even when its order is no longer open (fully received while the shipment travels).
+// Purpose: overnight-5 L4/K7. A supplier or warehouse with a shipment still on its way cannot be deleted, even when its order is no longer open (fully received while the shipment travels); the refusal says a shipment may be the reason (L6/R4).
 import crypto from 'node:crypto';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
@@ -23,10 +23,13 @@ describe('deletes with a shipment in transit (K7)', () => {
     const supplier = await request(app).delete(`/api/v1/suppliers/${org.supplierId}`).set(auth);
     expect(supplier.status).toBe(409);
     expect(supplier.body.error.code).toBe('IN_USE');
+    // L6/R4: the message names the blocker a user can act on.
+    expect(supplier.body.error.message).toMatch(/shipment on its way/);
     const warehouse = await request(app)
       .delete(`/api/v1/warehouses/${shp.body.data.warehouseId}`)
       .set(auth);
     expect(warehouse.status).toBe(409);
     expect(warehouse.body.error.code).toBe('IN_USE');
+    expect(warehouse.body.error.message).toMatch(/shipment on its way/);
   });
 });
