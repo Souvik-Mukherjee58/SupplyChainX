@@ -1,0 +1,54 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+      Coverage enabled with v8
+
+
+ Test Files  147 passed (147)
+      Tests  1067 passed (1067)
+   Start at  13:13:36
+   Duration  133.24s (tests 93%, import 5%, setup 1%, transform 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 95.14% ( 3706/3895 )
+Branches     : 81.64% ( 2317/2838 )
+Functions    : 96.56% ( 957/991 )
+Lines        : 96.75% ( 3463/3579 )
+================================================================================
+backend exit 0
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  13:15:52
+   Duration  14.08s (tests 67%, import 19%, setup 9%, transform 5%)
+
+concurrency exit 0
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : Not implemented: navigation to another Document
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...nother Document:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ Test Files  32 passed (32)
+      Tests  337 passed (337)
+   Start at  13:16:16
+   Duration  112.02s (tests 50%, environment 26%, import 15%, setup 8%, transform 1%)
+
+Environment  jsdom was created 32 times · 28.03s total, 26% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+frontend exit 0
+TOTAL                           1234     17    99%
+Required test coverage of 97% reached. Total coverage: 98.62%
+229 passed, 21 warnings in 86.94s (0:01:26)
+ml exit 0
