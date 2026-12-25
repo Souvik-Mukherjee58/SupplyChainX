@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/perf/row-queue-wait.test.js (1 test | 1 failed) 1189ms
+   ❯ row queue wait (P2) (1)
+     × records each movement’s wait for its balance row 481ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/perf/row-queue-wait.test.js > row queue wait (P2) > records each movement’s wait for its 
+balance row
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/integration/perf/row-queue-wait.test.js:36:40
+     34|     expect(results.map((r) => r.status)).toEqual([201, 201, 201]);
+     35|     const after = await waits();
+     36|     expect(after.count - before.count).toBe(3);
+       |                                        ^
+     37|     // Three on one row: the second and third waited for the ones ahea…
+     38|     expect(after.sum - before.sum).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:51:57
+   Duration  5.75s (import 37%, tests 29%, transform 17%, setup 17%)
+

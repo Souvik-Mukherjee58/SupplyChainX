@@ -1,0 +1,85 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/perf/dashboard-swr.test.js (7 tests | 4 failed) 30584ms
+   ❯ dashboard under steady writes (ADR-052) (7)
+     × serves the last-known summary after a write and recomputes it once, in the background 15040ms
+     × serves a failed recomputation as the last-known summary and frees the lock 10ms
+     × a write during a recomputation keeps its result out of the fresh cache 15010ms
+     × a write landing between the generation check and the write-back still empties the fresh cache 11ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/perf/dashboard-swr.test.js > dashboard under steady writes (ADR-052) > serves the last-known 
+summary after a write and recomputes it once, in the background
+TestTimeoutError: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/perf/dashboard-swr.test.js:45:3
+     43|
+     44| describe('dashboard under steady writes (ADR-052)', () => {
+     45|   it('serves the last-known summary after a write and recomputes it on…
+       |   ^
+     46|     const { redisClient, orgId, get } = setup();
+     47|     const slow = deferred();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/integration/perf/dashboard-swr.test.js > dashboard under steady writes (ADR-052) > serves a failed 
+recomputation as the last-known summary and frees the lock
+Error: mongo blip
+ ❯ tests/integration/perf/dashboard-swr.test.js:82:43
+     80|   it('serves a failed recomputation as the last-known summary and free…
+     81|     const { redisClient, orgId, get } = setup();
+     82|     aggregations({ v: 1 }, Promise.reject(new Error('mongo blip')), { …
+       |                                           ^
+     83|     await get();
+     84|     await invalidateDashboardCache(redisClient, orgId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/integration/perf/dashboard-swr.test.js > dashboard under steady writes (ADR-052) > a write during a 
+recomputation keeps its result out of the fresh cache
+TestTimeoutError: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/perf/dashboard-swr.test.js:89:3
+     87|   });
+     88|
+     89|   it('a write during a recomputation keeps its result out of the fresh…
+       |   ^
+     90|     const { redisClient, orgId, get } = setup();
+     91|     const slow = deferred();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/integration/perf/dashboard-swr.test.js > dashboard under steady writes (ADR-052) > a write landing 
+between the generation check and the write-back still empties the fresh cache
+AssertionError: expected '{"v":1}' to be null
+
+- Expected:
+null
+
++ Received:
+"{\"v\":1}"
+
+ ❯ tests/integration/perf/dashboard-swr.test.js:117:57
+    115|     );
+    116|     await get();
+    117|     expect(redisClient.field(`scx:dash:${orgId}`, '6')).toBeNull();
+       |                                                         ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  19:49:11
+   Duration  33.42s (tests 96%, setup 2%, import 1%)
+
