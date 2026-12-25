@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l3a-forecast-window-start.test.js (1 test | 1 failed) 373ms
+   Γ¥» forecast scoring window (audit-3 L3) (1)
+     ├ù starts at the first forecast point and lasts horizonDays 64ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l3a-forecast-window-start.test.js > forecast scoring window (audit-3 L3) > starts at 
+the first forecast point and lasts horizonDays
+AssertionError: expected 100 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 100
+
+ Γ¥» tests/integration/closeout/l3a-forecast-window-start.test.js:52:38
+     50|     ]);
+     51|     const { totals, kpis } = await analyticsRepository.aggregateAnalytΓÇª
+     52|     expect(totals.forecastActualSum).toBe(7);
+       |                                      ^
+     53|     expect(kpis.forecastAccuracyRate).toBe(1);
+     54|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:13:52
+   Duration  2.56s (setup 47%, tests 29%, import 15%, transform 7%, worker 1%)
+
