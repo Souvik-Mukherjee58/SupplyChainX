@@ -1,0 +1,139 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a requisition 
+is cancelled only after confirming
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...fter confirming:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a requisition is 
+cancelled only after confirming
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a requisition is 
+cancelled only after confirming
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a purchase order is 
+cancelled only after confirming; going back sends nothing
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a purchase order is 
+cancelled only after confirming; going back sends nothing
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a purchase order is 
+cancelled only after confirming; going back sends nothing
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > the requisition Cancel 
+action needs requisitions:reject, not only approve
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ Γ¥» tests/ProcurementCancelConfirm.test.jsx (3 tests | 3 failed) 10076ms
+   Γ¥» procurement cancel confirmation (L7, L1) (3)
+     ├ù a requisition is cancelled only after confirming 5013ms
+     ├ù a purchase order is cancelled only after confirming; going back sends nothing 5008ms
+     ├ù the requisition Cancel action needs requisitions:reject, not only approve 46ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a requisition is cancelled 
+only after confirming
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/ProcurementCancelConfirm.test.jsx:50:3
+     48|
+     49| describe('procurement cancel confirmation (L7, L1)', () => {
+     50|   it('a requisition is cancelled only after confirming', async () => {
+       |   ^
+     51|     /** @type {string[]} */
+     52|     const calls = [];
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/3]ΓÄ»
+
+ FAIL  tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > a purchase order is 
+cancelled only after confirming; going back sends nothing
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/ProcurementCancelConfirm.test.jsx:64:3
+     62|   });
+     63|
+     64|   it('a purchase order is cancelled only after confirming; going back ΓÇª
+       |   ^
+     65|     /** @type {string[]} */
+     66|     const calls = [];
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/3]ΓÄ»
+
+ FAIL  tests/ProcurementCancelConfirm.test.jsx > procurement cancel confirmation (L7, L1) > the requisition Cancel 
+action needs requisitions:reject, not only approve
+AssertionError: expected <button type="button" ΓÇª(1)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  class="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
+  type="button"
+>
+  Cancel
+</button>
+
+ Γ¥» tests/ProcurementCancelConfirm.test.jsx:89:67
+     87|     renderAppAt('/procurement', { handlers: handlers([]), permissions ΓÇª
+     88|     const row = /** @type {HTMLElement} */ ((await screen.findByText('ΓÇª
+     89|     expect(within(row).queryByRole('button', { name: 'Cancel' })).toBeΓÇª
+       |                                                                   ^
+     90|   });
+     91| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/3]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  15:19:21
+   Duration  12.47s (tests 82%, environment 7%, import 7%, setup 2%, transform 2%)
+
