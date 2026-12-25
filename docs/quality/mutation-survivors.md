@@ -33,15 +33,16 @@ Equivalent:
 
 Killable, not yet killed:
 
-| Location                                              | What is missing                                                                                                                                                         |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `frontend/src/api/client.js:10`                       | Fallback API base: a static module constant, never re-evaluated per mutant.                                                                                             |
-| `frontend/src/api/client.js:53`, `:191`, `:204`       | Should already be killed by `api-edges.test.js` (non-JSON refresh body; `skipAuthRetry` on upload and raw). Unexplained; investigate the per-test coverage attribution. |
-| `frontend/src/api/client.js:90` (x2)                  | `startsWith` vs `endsWith` on the credential paths: needs a 401 on `/auth/login?…`.                                                                                     |
-| `frontend/src/api/client.js:124`                      | Signal forwarding on the retry after a refresh.                                                                                                                         |
-| `frontend/src/api/auth.js:45`                         | `skipAuthRetry` on accept-invite: needs a 401 there with a refresh counter.                                                                                             |
-| `frontend/src/hooks/useNotificationFeed.js:14-20` (5) | Socket base URL for a relative or invalid `VITE_API_URL`: needs the module re-imported with a different env.                                                            |
-| `frontend/src/hooks/useProcurementController.js` (13) | Permission names, default form values and reset callbacks in the page controller.                                                                                       |
+| Location                                              | What is missing                                                                                                                                                                                          |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `frontend/src/api/client.js:10`                       | Fallback API base: a static module constant, never re-evaluated per mutant.                                                                                                                              |
+| `frontend/src/api/client.js:53`, `:191`, `:204`       | Should already be killed by `api-edges.test.js` (non-JSON refresh body; `skipAuthRetry` on upload and raw). Unexplained; investigate the per-test coverage attribution.                                  |
+| `frontend/src/api/client.js:90` (x2)                  | `startsWith` vs `endsWith` on the credential paths: needs a 401 on `/auth/login?…`.                                                                                                                      |
+| `frontend/src/api/client.js:124`                      | Signal forwarding on the retry after a refresh.                                                                                                                                                          |
+| `frontend/src/api/auth.js:45`                         | `skipAuthRetry` on accept-invite: needs a 401 there with a refresh counter.                                                                                                                              |
+| `frontend/src/hooks/useNotificationFeed.js:14-20` (5) | Socket base URL for a relative or invalid `VITE_API_URL`: needs the module re-imported with a different env.                                                                                             |
+| `frontend/src/hooks/useNotificationFeed.js:73` (1)    | `roleChanged.current?.()` to `roleChanged.current()`: the role handler is registered only while a callback is passed (`listensForRole`), so `current` is never undefined when it runs (overnight-5 G11). |
+| `frontend/src/hooks/useProcurementController.js` (13) | Permission names, default form values and reset callbacks in the page controller.                                                                                                                        |
 
 ## Incremental mode
 

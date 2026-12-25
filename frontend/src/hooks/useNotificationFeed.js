@@ -1,7 +1,7 @@
 // Purpose: Socket-driven notification feed with catch-up on reconnect so no event is missed.
 // @ts-check
 /// <reference types="vite/client" />
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { API_BASE, apiRequest, getAccessToken } from '../api/client.js';
 import { openNotificationSocket } from './notificationSocket.js';
@@ -21,9 +21,19 @@ function getSocketBaseUrl() {
   }
 }
 
-/** @param {boolean} isAuthenticated */
-export function useNotificationFeed(isAuthenticated) {
+/**
+ * @param {boolean} isAuthenticated
+ * @param {{ onRoleChanged?: () => void }} [options] G11: called when the server reports that
+ *   this user's role changed, to reload the session's permissions
+ */
+export function useNotificationFeed(isAuthenticated, { onRoleChanged } = {}) {
   const queryClient = useQueryClient();
+  // The latest callback, without reconnecting the socket when its identity changes.
+  const roleChanged = useRef(onRoleChanged);
+  useEffect(() => {
+    roleChanged.current = onRoleChanged;
+  }, [onRoleChanged]);
+  const listensForRole = Boolean(onRoleChanged);
 
   const notifQuery = useQuery({
     queryKey: ['notifications'],
@@ -60,12 +70,13 @@ export function useNotificationFeed(isAuthenticated) {
     const socket = openNotificationSocket(getSocketBaseUrl(), token, {
       'notification:created': refreshAll,
       'notifications:synced': refreshAll,
+      ...(listensForRole ? { 'session:role_changed': () => roleChanged.current?.() } : {}),
     });
 
     return () => {
       socket.disconnect();
     };
-  }, [isAuthenticated, queryClient]);
+  }, [isAuthenticated, queryClient, listensForRole]);
 
   return { notifQuery, markReadMut, markAllMut };
 }

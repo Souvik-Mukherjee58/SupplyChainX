@@ -88,6 +88,8 @@ export async function applyUserSocketEvent(io, event) {
     socket.join(roleRoom(event.orgId, event.role));
     socket.data.user = { ...socket.data.user, role: event.role };
   }
+  // G11: the user's open apps reload their session (token and permissions) for the new role.
+  io.to(room).emit('session:role_changed', { role: event.role });
 }
 
 /**
