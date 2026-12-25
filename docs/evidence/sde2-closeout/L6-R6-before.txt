@@ -1,0 +1,250 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/unit/r6-notification-type-unions.test.js (2 tests | 2 failed) 56ms
+   ❯ notification type annotations follow NOTIFICATION_TYPES (R6) (2)
+     × src/types/events.js has no hand-written notification type list 12ms
+     × src/modules/notifications/service.js has no hand-written notification type list 2ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/r6-notification-type-unions.test.js > notification type annotations follow NOTIFICATION_TYPES (R6) > 
+src/types/events.js has no hand-written notification type list
+AssertionError: expected '// Purpose: JSDoc shapes for outbox e…' not to match /'low_stock_reorder'\s*\|/
+
+- Expected:
+/'low_stock_reorder'\s*\|/
+
++ Received:
+"// Purpose: JSDoc shapes for outbox events and their payloads, shared by producers and the worker.
+// @ts-check
+
+/** @typedef {import('./common.js').IdLike} IdLike */
+/** @typedef {import('./common.js').MongoSession} MongoSession */
+
+/** @typedef {'inventory.low_stock' | 'inventory.anomaly_check' | 'test.echo' | 'test.fail_always'} OutboxEventType */
+
+/**
+ * @typedef {object} LowStockEventPayload
+ * @property {string} orgId
+ * @property {string | undefined} productId
+ * @property {string | undefined} warehouseId
+ * @property {string | undefined} movementId
+ * @property {string} sku
+ * @property {number} balanceAfter
+ * @property {number} reorderPoint
+ * @property {string | null} requestId
+ */
+
+/**
+ * @typedef {object} AnomalyCheckEventPayload
+ * @property {string} orgId
+ * @property {string | undefined} productId
+ * @property {string | undefined} warehouseId
+ * @property {string | undefined} movementId
+ * @property {string} sku
+ * @property {string | null} requestId
+ */
+
+/**
+ * @typedef {object} OutboxEventRecord
+ * @property {IdLike} _id
+ * @property {IdLike} orgId
+ * @property {OutboxEventType | string} eventType
+ * @property {string} eventKey
+ * @property {LowStockEventPayload | AnomalyCheckEventPayload | Record<string, unknown>} payload
+ * @property {string | null} [requestId]
+ * @property {'PENDING' | 'DISPATCHED' | 'COMPLETED' | 'DEAD_LETTER'} status
+ * @property {number} attempts
+ * @property {string | null} [lastError]
+ */
+
+/**
+ * @typedef {object} WorkflowJobData
+ * @property {string} [outboxEventId]
+ * @property {string} [orgId]
+ * @property {string} [eventType]
+ * @property {string} [eventKey]
+ * @property {string} [idempotencyKey]
+ * @property {string | null} [requestId]
+ * @property {LowStockEventPayload | AnomalyCheckEventPayload | Record<string, unknown>} [payload]
+ */
+
+/**
+ * @typedef {object} NotificationEventPayload
+ * @property {IdLike} _id
+ * @property {IdLike} orgId
+ * @property {'low_stock_reorder' | 'shipment_delayed' | 'anomaly_alert' | 'system'} type
+ * @property {'info' | 'warning' | 'critical'} severity
+ * @property {string} title
+ * @property {string} message
+ * @property {Record<string, unknown>} [metadata]
+ * @property {boolean} isRead
+ * @property {Date | string} [createdAt]
+ */
+
+/**
+ * @typedef {object} SocketServerLike
+ * @property {(room: string | string[]) => { emit: (eventName: string, payload: unknown) => void }} to
+ * @property {(cb: () => void) => void} [close]
+ */
+
+export {};
+"
+
+ ❯ tests/unit/r6-notification-type-unions.test.js:10:24
+      8|   it.each(FILES)('%s has no hand-written notification type list', (fil…
+      9|     const source = readFileSync(new URL(`../../${file}`, import.meta.u…
+     10|     expect(source).not.toMatch(/'low_stock_reorder'\s*\|/);
+       |                        ^
+     11|     expect(source).toMatch(/import\('@supplychainx\/shared\/domain'\)\…
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/r6-notification-type-unions.test.js > notification type annotations follow NOTIFICATION_TYPES (R6) > 
+src/modules/notifications/service.js has no hand-written notification type list
+AssertionError: expected '// Purpose: Business rules for notifi…' not to match /'low_stock_reorder'\s*\|/
+
+- Expected:
+/'low_stock_reorder'\s*\|/
+
++ Received:
+"// Purpose: Business rules for notifications; owns transactions and audit so controllers and repositories stay thin.
+// @ts-check
+import { AppError } from '../../utils/envelope.js';
+import { buildPaginationMeta } from '../../utils/pagination.js';
+import { notificationRepository } from './repository.js';
+
+/** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../types/common.js').MongoSession} MongoSession */
+/** @typedef {import('../../types/requests.js').ListNotificationsQuery} ListNotificationsQuery */
+
+export const notificationService = {
+  /**
+   * Notifications addressed to the reader's role, with the reader's own read state (F14).
+   * @param {ListNotificationsQuery & { orgId: IdLike, role: string, userId: IdLike }} params
+   */
+  async list({ orgId, role, userId, page, limit, unreadOnly, type, since }) {
+    const { items, total, unreadCount } = await notificationRepository.findPaginated({
+      orgId,
+      role,
+      userId,
+      page,
+      limit,
+      unreadOnly,
+      type,
+      since,
+    });
+    return {
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:46:08
+   Duration  1.95s (setup 85%, tests 9%, transform 4%, worker 1%, import 1%)
+
+      items,
+      unreadCount,
+      meta: buildPaginationMeta({ page, limit, total }),
+    };
+  },
+
+  /**
+   * @param {{ orgId: IdLike, id: string, actorUserId: IdLike, actorRole: string }} params
+   */
+  async markRead({ orgId, id, actorUserId, actorRole }) {
+    const updated = await notificationRepository.markReadForUser(id, {
+      orgId,
+      role: actorRole,
+      userId: actorUserId,
+    });
+    if (!updated) {
+      // Also when it exists but is addressed to other roles: its existence is not revealed.
+      throw new AppError(404, 'NOT_FOUND', 'Notification not found');
+    }
+    return updated;
+  },
+
+  /**
+   * @param {{ orgId: IdLike, actorUserId: IdLike, actorRole: string }} params
+   */
+  async markAllRead({ orgId, actorUserId, actorRole }) {
+    const modifiedCount = await notificationRepository.markAllReadForUser({
+      orgId,
+      role: actorRole,
+      userId: actorUserId,
+    });
+    return { modifiedCount };
+  },
+
+  /**
+   * @param {{
+   *   orgId: IdLike,
+   *   type: 'low_stock_reorder' | 'shipment_delayed' | 'anomaly_alert' | 'system',
+   *   severity?: 'info' | 'warning' | 'critical',
+   *   title: string,
+   *   message: string,
+   *   recipientRoles: string[],
+   *   entityType?: string | null | undefined,
+   *   entityId?: IdLike | null | undefined,
+   *   metadata?: Record<string, unknown>
+   * }} payload
+   * @param {{
+   *   session?: MongoSession | null | undefined,
+   *   emitFn?: ((orgId: string, event: string, doc: unknown) => Promise<void>) | null | undefined
+   * }} [options]
+   */
+  async createAndDispatch(
+    {
+      orgId,
+      type,
+      severity = 'info',
+      title,
+      message,
+      recipientRoles,
+      entityType = null,
+      entityId = null,
+      metadata = {},
+    },
+    { session = null, emitFn = null } = {}
+  ) {
+    const created = await notificationRepository.create(
+      {
+        orgId,
+        type,
+        severity,
+        title,
+        message,
+        recipientRoles,
+        entityType,
+        entityId: entityId ? String(entityId) : null,
+        metadata,
+      },
+      session
+    );
+
+    if (typeof emitFn === 'function') {
+      await emitFn(String(orgId), 'notification:created', created);
+    }
+
+    return created;
+  },
+};
+"
+
+ ❯ tests/unit/r6-notification-type-unions.test.js:10:24
+      8|   it.each(FILES)('%s has no hand-written notification type list', (fil…
+      9|     const source = readFileSync(new URL(`../../${file}`, import.meta.u…
+     10|     expect(source).not.toMatch(/'low_stock_reorder'\s*\|/);
+       |                        ^
+     11|     expect(source).toMatch(/import\('@supplychainx\/shared\/domain'\)\…
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
