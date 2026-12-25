@@ -198,4 +198,17 @@ describe('shipment cancellation (L2)', () => {
       expect((await stats())?.totalDeliveries).toBe(1);
     }
   });
+  it.each(['CLOSED', 'CANCELLED'])(
+    'F2: a shipment left on its way by a %s order (data from before K4/G2) can still be cancelled',
+    async (status) => {
+      const { org, ship, cancel, stats } = await setup();
+      const shp = await ship();
+      await PurchaseOrder.updateOne({ _id: org.poId }, { $set: { status } });
+      const res = await cancel(shp);
+      expect(res.status).toBe(200);
+      expect(res.body.data.status).toBe('CANCELLED');
+      // The finished order gains no delivery (K4's intent).
+      expect((await stats())?.totalDeliveries).toBe(0);
+    }
+  );
 });
