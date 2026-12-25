@@ -48,3 +48,7 @@ Once a purchase order is fully received while its shipment is still tracked, the
 ## D10. L6/R3: resolving an alert sends no note
 
 The web app sent `notes: "Resolved by manager"` with every resolve, whatever the user's role. Notes are optional and the audit row already records who resolved the alert and their role, so the request now sends none. Acknowledge keeps its existing note: it was not part of this run and changing it is not needed to fix R3.
+
+## D11. L6/F2: a finished order's stray shipment may be cancelled
+
+The review of the L6 fixes found that the R1 check also refused a shipment whose order is CLOSED or CANCELLED. Since K4 and G2 such an order cannot have a shipment on its way, so only older data is affected. Neither status takes a receipt, so cancelling cannot lose a counted delivery, while delivering would add one to a finished order. The cancel is therefore refused only when the order is RECEIVED. The brief allows no further review, so this fix is covered by its tests and the gates, not by a third review.
