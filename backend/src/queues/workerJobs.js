@@ -213,7 +213,11 @@ export async function onWorkerFailed(params) {
 export function startOutboxPoller({ workflowsQueue, logger, pollIntervalMs }) {
   if (pollIntervalMs <= 0) return null;
   let tick = 0;
+  // audit-3 L5: one round at a time; a tick that finds the last round still running is skipped.
+  let running = false;
   return setInterval(() => {
+    if (running) return;
+    running = true;
     tick += 1;
     // About once a minute at the default 2 s poll: recover events stuck as DISPATCHED (A3).
     const reclaim =
@@ -228,6 +232,9 @@ export function startOutboxPoller({ workflowsQueue, logger, pollIntervalMs }) {
       .catch((/** @type {unknown} */ err) => {
         const msg = err instanceof Error ? err.message : String(err);
         if (logger) logger.error({ err: msg }, 'Outbox poll error');
+      })
+      .finally(() => {
+        running = false;
       });
   }, pollIntervalMs);
 }
