@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f18-forecast-fallback-scope.test.js (1 test | 1 failed) 807ms
+   ❯ forecast fallback scope (F18) (1)
+     × falls back only to a forecast for the same warehouse and horizon, and only on an outage 246ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f18-forecast-fallback-scope.test.js > forecast fallback scope (F18) > falls back only 
+to a forecast for the same warehouse and horizon, and only on an outage
+AssertionError: expected 200 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 200
+
+ ❯ tests/integration/audit/f18-forecast-fallback-scope.test.js:70:46
+     68|
+     69|     mode = 'down';
+     70|     expect((await forecast(whB, 28)).status).toBe(503);
+       |                                              ^
+     71|     expect((await forecast(whA, 7)).status).toBe(503);
+     72|     const sameRequest = await forecast(whA, 28);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:15:01
+   Duration  4.24s (import 37%, tests 28%, setup 22%, transform 13%)
+
