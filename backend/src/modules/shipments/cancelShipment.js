@@ -13,20 +13,12 @@ import { canTransitionShipment } from './shipmentStateMachine.js';
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 
 /**
- * @param {{
- *   orgId: IdLike,
- *   id: string,
- *   actorUserId: IdLike,
- *   actorRole: UserRole,
- *   data: { version: number, reason?: string | undefined },
- *   requestId?: string | null | undefined
- * }} params
+ * The shipment, if it may be cancelled now: it exists, has not reached its last leg, is the
+ * version the user saw, and its order is still open (R1).
+ * @param {{ orgId: IdLike, id: string, version: number }} params
  * @param {MongoSession} session
  */
-export async function cancelShipmentInSession(
-  { orgId, id, actorUserId, actorRole, data, requestId },
-  session
-) {
+async function loadCancellable({ orgId, id, version }, session) {
   const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
   if (!current) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
   if (!canTransitionShipment(current.status, 'CANCELLED')) {
@@ -36,7 +28,7 @@ export async function cancelShipmentInSession(
       `A ${current.status} shipment cannot be cancelled`
     );
   }
-  if (current.version !== data.version) {
+  if (current.version !== version) {
     throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
   }
   // R1: once the order is fully received, the receipt has left the delivery to this shipment (A5),
@@ -53,6 +45,25 @@ export async function cancelShipmentInSession(
       'Its purchase order is no longer open: the goods have arrived, so mark the shipment delivered instead'
     );
   }
+  return current;
+}
+
+/**
+ * @param {{
+ *   orgId: IdLike,
+ *   id: string,
+ *   actorUserId: IdLike,
+ *   actorRole: UserRole,
+ *   data: { version: number, reason?: string | undefined },
+ *   requestId?: string | null | undefined
+ * }} params
+ * @param {MongoSession} session
+ */
+export async function cancelShipmentInSession(
+  { orgId, id, actorUserId, actorRole, data, requestId },
+  session
+) {
+  const current = await loadCancellable({ orgId, id, version: data.version }, session);
   const reason = data.reason || 'Shipment cancelled';
   const cancelled = await shipmentRepository.pushTrackingUpdate(
     {
