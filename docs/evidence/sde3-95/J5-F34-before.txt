@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f34-replay-publishes.test.js (1 test | 1 failed) 841ms
+   Γ¥» a DLQ replay publishes the notification it creates (F34) (1)
+     ├ù publishes the reorder notification once the replay has committed 231ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f34-replay-publishes.test.js > a DLQ replay publishes the notification it creates (F34) 
+> publishes the reorder notification once the replay has committed
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ Γ¥» tests/integration/audit/f34-replay-publishes.test.js:84:23
+     82|     });
+     83|     expect(result).toBeTruthy();
+     84|     expect(published).toHaveLength(1);
+       |                       ^
+     85|     expect(published[0]).toMatchObject({ orgId: String(orgId), eventNaΓÇª
+     86|     expect(published[0].payload.type).toBe('low_stock_reorder');
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:54:33
+   Duration  4.17s (import 36%, tests 29%, setup 20%, transform 14%)
+
