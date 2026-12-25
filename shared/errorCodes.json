@@ -188,7 +188,7 @@
   {
     "code": "IN_USE",
     "status": 409,
-    "message": "Still holds stock or is referenced by an open order",
+    "message": "Still holds stock, is referenced by an open order, or has a shipment on its way",
     "family": "4xx"
   },
   {

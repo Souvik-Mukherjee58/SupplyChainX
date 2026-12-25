@@ -9,15 +9,19 @@ import { PurchaseOrder } from './model.js';
 export const shipmentGuardRepository = {
   /**
    * Record a new shipment on its order, if the order is still OPEN or PARTIALLY_RECEIVED.
-   * Returns false when it no longer is (it was cancelled, closed or received meanwhile).
+   * Inside the shipment's transaction, a concurrent cancel, close or full receipt of the order
+   * surfaces as a write conflict: the transaction retries, re-reads the order and refuses the
+   * shipment there (P1). `false` means the order had already left those statuses when this
+   * transaction read it. It must run in a transaction: alone, it would guard nothing.
    * @param {{ id: IdLike, orgId: IdLike }} params
-   * @param {MongoSession | null} [session]
+   * @param {MongoSession} session
    */
-  async claimForShipment({ id, orgId }, session = null) {
+  async claimForShipment({ id, orgId }, session) {
+    if (!session) throw new Error('claimForShipment must run in the shipment transaction');
     const res = await PurchaseOrder.updateOne(
       { _id: id, orgId, status: { $in: [...OPEN_PO_STATUSES] } },
       { $inc: { shipmentGuard: 1 } },
-      session ? { session } : {}
+      { session }
     );
     return res.modifiedCount === 1;
   },
