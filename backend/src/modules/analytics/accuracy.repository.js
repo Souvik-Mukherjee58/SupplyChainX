@@ -114,7 +114,8 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
   logs.forEach((log, i) => {
     const actualQty = actuals[i] ?? 0;
     const window = windows[i];
-    if (!window || !(actualQty > 0 || window.end <= now)) return;
+    // audit-3 L4: open windows count whether or not anything sold yet (pro-rated, F7).
+    if (!window) return;
     const total = Number(/** @type {ForecastLogLike} */ (log).output?.totalPredictedQty || 0);
     const predQty = predictedSoFar(total, window, now);
     evaluatedForecastCount += 1;
