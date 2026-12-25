@@ -1,5 +1,6 @@
 // Purpose: Business rules for dashboard; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
+import { observeDashboardSummary } from '../../observability/dashboardMetrics.js';
 import { dashboardRepository } from './repository.js';
 import {
   getCachedDashboardSummary,
@@ -16,11 +17,15 @@ export const dashboardService = {
    */
   async getSummary({ orgId, months, redisClient = null }) {
     const cached = await getCachedDashboardSummary(redisClient, { orgId, months });
-    if (cached) return cached;
+    if (cached) {
+      observeDashboardSummary('fresh');
+      return cached;
+    }
     // F36: remember the invalidation marker, so a summary computed across one is not cached.
     const generation = await readDashboardGeneration(redisClient, orgId);
     const summary = await dashboardRepository.aggregateSummary({ orgId, months });
     await setCachedDashboardSummary(redisClient, { orgId, months, generation }, summary);
+    observeDashboardSummary('computed');
     return summary;
   },
 };

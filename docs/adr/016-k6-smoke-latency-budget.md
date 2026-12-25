@@ -44,3 +44,7 @@ We applied four non-semantic fixes in commit `dee15c4` (`ml-service/app/explain.
 | `49154158756` | `push` (post-fix)   | `b78937e` |         `3,342` | `0.00%` |     `30.09ms` |     `205.85ms` |                      `310.12ms` | PASS   |
 | `49154653372` | `workflow_dispatch` | `b78937e` |         `3,376` | `0.00%` |     `29.92ms` |     `202.96ms` |                      `385.96ms` | PASS   |
 | `49309355044` | `push` (final)      | `2ce8a71` |         `4,332` | `0.00%` |     `21.46ms` |        `127ms` |                      `165.43ms` | PASS   |
+
+## Amendment (overnight 6, P3): strict mode before merging
+
+Strict mode first failed on `main` after it was merged (run 51794613908: steady `p(95)` 269 ms), because pull requests only ran the `pr` mode. The smoke job now runs `K6_SMOKE_MODE=strict` on every push (`main`, `build/**`, `src/**`), on `workflow_dispatch` and on pull requests into `main`. Only pull requests into other branches keep the `pr` mode. The thresholds themselves are unchanged: `p(95) < 235ms` steady in strict mode.
