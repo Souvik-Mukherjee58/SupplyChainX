@@ -369,10 +369,10 @@ jobs:
           SMOKE_MODE="${{ (github.event_name == 'pull_request' && github.base_ref != 'main') && 'pr' || 'strict' }}"
           echo "K6_SMOKE_MODE=$SMOKE_MODE"
           docker run --rm --network "$NET" -v "${{ github.workspace }}/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
-      - name: Dashboard summaries served during the smoke run, by source (cache hit rate)
+      - name: Dashboard summaries by source (cache hit rate) and stock-row queue waits during the smoke run
         if: always()
         run: |
-          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => l.startsWith('supplychainx_dashboard_summary_total')).join('\n')))"
+          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => /^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n')))"
       - name: Fuzz every list and filter parameter (0 x 5xx required)
         run: node scripts/fuzz/fuzz-api.mjs http://localhost:4000
       - name: Tear down compose stack

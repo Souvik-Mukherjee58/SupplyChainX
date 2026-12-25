@@ -1,4 +1,4 @@
-// Purpose: Best-effort Redis cache for dashboard summaries; failures degrade to a fresh query, never an error.
+// Purpose: Best-effort Redis cache for dashboard summaries, dropped on every write (the fresh cache; ADR-052 adds the last-known summary in lastKnown.js); failures degrade to a fresh query, never an error.
 // @ts-check
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -69,6 +69,11 @@ export async function setCachedDashboardSummary(
     const key = cacheKey(orgId);
     await redisClient.hset(key, String(months), JSON.stringify(payload));
     await redisClient.expire(key, ttlSec);
+    // ADR-052: a write whose invalidation ran between the check above and this write-back has
+    // already moved the marker (invalidation moves it before deleting), so take the entry back.
+    if ((await readDashboardGeneration(redisClient, orgId)) !== generation) {
+      await redisClient.del(key);
+    }
   } catch {
     // Non-fatal cache write failure
   }
@@ -82,10 +87,11 @@ export async function setCachedDashboardSummary(
 export async function invalidateDashboardCache(redisClient, orgId) {
   if (!redisClient || !isRedisReady(redisClient) || !orgId) return;
   try {
-    await redisClient.del(cacheKey(orgId));
-    // F36: a summary being computed now must not be written back.
+    // F36: a summary being computed now must not be written back. The marker moves before the
+    // entry is deleted, so a write-back that lands after the delete sees the new marker (ADR-052).
     await redisClient.hset(generationKey(orgId), 'v', `${Date.now()}:${Math.random()}`);
     await redisClient.expire(generationKey(orgId), GENERATION_TTL_SEC);
+    await redisClient.del(cacheKey(orgId));
   } catch {
     // Non-fatal cache invalidation failure
   }
