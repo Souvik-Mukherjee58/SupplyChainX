@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/g7-refresh-token-ttl.test.js (1 test | 1 failed) 141ms
+   Γ¥» refresh token retention (G7) (1)
+     ├ù has a TTL index that removes a token a day after it expires 14ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/g7-refresh-token-ttl.test.js > refresh token retention (G7) > has a TTL index that 
+removes a token a day after it expires
+AssertionError: expected undefined to be 86400 // Object.is equality
+
+- Expected:
+86400
+
++ Received:
+undefined
+
+ Γ¥» tests/integration/closeout/g7-refresh-token-ttl.test.js:14:37
+     12|       (i) => i.key['expiresAt'] === 1 && i.expireAfterSeconds !== undeΓÇª
+     13|     );
+     14|     expect(ttl?.expireAfterSeconds).toBe(86400);
+       |                                     ^
+     15|   });
+     16| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:17:18
+   Duration  2.30s (setup 60%, import 19%, tests 14%, transform 7%, worker 1%)
+
