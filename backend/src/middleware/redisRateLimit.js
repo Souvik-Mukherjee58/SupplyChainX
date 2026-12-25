@@ -25,6 +25,9 @@ function createLimiter({ redisClient, keyPrefix, points, duration }) {
       points,
       duration,
       inMemoryBlockOnConsumed: points + 5,
+      // F13: Redis can answer with an error while the client still reports `ready` (READONLY or
+      // OOM during a failover). Those requests are limited in memory instead of failing with 500.
+      insuranceLimiter: new RateLimiterMemory({ keyPrefix, points, duration }),
     });
   }
   return new RateLimiterMemory({
