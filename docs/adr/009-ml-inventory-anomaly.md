@@ -23,3 +23,7 @@ Workflow C evaluates stock movements asynchronously via Outbox -> BullMQ Worker 
 ## Consequences
 
 - Fewer false alarms on normal promotional spikes while retaining per-feature perturbation explanations (`qtyZVsProduct`, `qtyToAvgRatio`, `unitCostRatio`, etc.) in `AnomalyAlert`.
+
+## Amendment (overnight-4 J5, audit-1 F20): a one-way alert lifecycle
+
+An alert moves OPEN → ACKNOWLEDGED → RESOLVED, never back and never twice. Acknowledging works only on an OPEN alert (`409 INVALID_STATE` otherwise), so the first acknowledger is kept. `POST /api/v1/anomalies/:id/resolve` (permission `anomalies:acknowledge`) resolves an OPEN or ACKNOWLEDGED alert and records `resolvedBy` and `resolvedAt`. The web app has no Resolve button yet (decision D11). Proof: `backend/tests/integration/audit/f20-anomaly-lifecycle.test.js`.

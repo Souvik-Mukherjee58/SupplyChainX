@@ -58,3 +58,7 @@ The residual risk above, a request that commits and then crashes, or outlives it
 - an error after commit replays, with one write;
 - a request stalled inside its transaction past its lease, while a retry takes over, ends with one 201, one 409 and exactly one movement;
 - all five endpoints complete their key in their transaction (the non-transactional completion is never called).
+
+## Amendment (overnight-4 J5, audit-1 F10): the web app sends the keys
+
+The backend deduplicated stock movements, requisitions, convert-to-PO, goods receipts and shipments by Idempotency-Key. The web app sent no key on most of these writes, and on shipments it sent a new key on every attempt. `frontend/src/hooks/idempotencyKeys.js` now keeps one key per pending submission (endpoint plus body). A retry of the same submission after a failure, such as the client's 15 s timeout firing while the server committed, reuses the key, so the server replays its answer. The key is dropped on success, so an identical submission made later is a new one. Approve, reject, submit and close send no key: the backend does not deduplicate them. Proof: `frontend/tests/unit/idempotency-keys.test.jsx` (mutation score 100% for the helper and the hooks).
