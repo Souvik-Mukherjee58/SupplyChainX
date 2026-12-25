@@ -492,7 +492,7 @@ const MUTATION_CASES = [
     name: 'resolve anomaly',
     useCase: () => useResolveAnomaly(),
     run: (r) => r.mutate('a1'),
-    call: ['/anomalies/a1/resolve', { method: 'POST', body: { notes: 'Resolved by manager' } }],
+    call: ['/anomalies/a1/resolve', { method: 'POST', body: {} }],
     invalidates: ['["anomalies"]', '["notifications"]'],
   },
   {
