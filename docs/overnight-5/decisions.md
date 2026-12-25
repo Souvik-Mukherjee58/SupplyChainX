@@ -12,3 +12,31 @@
 - **Cancelling an order (P2, K5):** with a shipment on its way, the 409 now says to cancel the shipment first. With a delivered shipment whose goods were not received, cancelling is refused too: the goods are there, so they are received and the order is closed instead.
 
 These are additive API changes (one route, one notification type, two shipment fields); no existing request changes meaning, except that cancelling an order with a delivered shipment now answers 409.
+
+## D2. L4/audit-3 L6: the parking backfill is an operator step
+
+`backend/scripts/migrations/backfillAnomalyCheckParking.js` is a one-off script, like the earlier backfills: dry run by default, `--apply` to write, idempotent. It is not run automatically at start-up, because a deployment must not rewrite data on boot. After deploying, an operator runs it once (back up first). Until then, an anomaly check dead-lettered before G6 keeps parking its position, as before.
+
+## D3. L4/audit-3 L1: creators do not cancel their own drafts
+
+The requisition Cancel button now requires `requisitions:reject`, the permission the endpoint requires. Roles that can only create requisitions still cannot cancel drafts, their own included. Cancelling a document is a review action, the same rule as rejecting. A draft that is never submitted has no effect on stock on order. A reviewer (owner or manager) can cancel it if it blocks a delete. Letting requesters cancel their own drafts would add a second permission rule to the endpoint, which is new behaviour this close-out does not add.
+
+## D4. L4/G18: dead code kept where tests call it
+
+`inventoryRepository.findBalances` had no caller anywhere and was removed. Existing tests call the cursor-pagination helpers, `idempotencyStore.ensureIndexes` and `notificationService.createAndDispatch` (`docs/evidence/sde2-closeout/L4-G18-references.txt`). Removing them would mean deleting those tests, which the hard rules forbid, so they stay. G18 is Partial.
+
+## D5. L4/G9: a midnight end date means the whole day
+
+An analytics `endDate` that falls exactly on midnight UTC, which is what a date-only value from the date picker becomes, is extended to the last millisecond of that day. A full timestamp at exactly midnight UTC is extended too. That is the accepted edge of the rule, since the API takes dates, not instants.
+
+## D6. L4/G17: the tracking version is optional
+
+`POST /shipments/:id/track` accepts an optional `version`. When sent, a mismatch answers `409 CONFLICT`. Making it required would break every existing client, so this is additive: the web app sends it, and older clients behave as before.
+
+## D7. L4/G10: first movements write their product and warehouse
+
+When a movement creates a stock position (the balance upsert's revision is 1), it bumps a `movementGuard` counter on the product and the warehouse. A concurrent delete of either then write-conflicts with it. The retry sees the record gone and answers 404, so the stock is never written. Later movements of the position do not pay this extra write, so the J2 hot path is unchanged.
+
+## D8. L4/audit-3 L3 and L4: forecast accuracy changes its numbers
+
+Accuracy now scores every open window, including those with no sales yet, against its pro-rated share. It scores over the period the forecast covers: from its first point's date for `horizonDays`, falling back to `[requested, targetEndDate]` for older logs. The forecast accuracy KPI will read lower for organisations whose recent forecasts have not sold yet. That is the bias L4 reported, now removed.

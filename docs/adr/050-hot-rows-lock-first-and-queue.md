@@ -25,7 +25,7 @@ In a multi-document transaction, any two concurrent writers of one document conf
 ## Decision
 
 - **Lock first, with one atomic write.** The first statement of a movement's transaction is `findOneAndUpdate` on the balance with `$inc: { revision: 1 }` (upsert). It takes the row's write lock and returns its current state, so the snapshot starts at the lock and is never older than the last commit. A failed attempt costs one write. A balance upserted for a product or warehouse that turns out not to exist is rolled back with the transaction.
-- **Guarded final write.** The valuation is computed from the locked state by the domain's `Money` and `Quantity` code, which stays the single place for rounding. It is written with `updateOne({ _id, orgId, revision, quantity: { $gte: 0 } })`; a miss throws.
+- **Guarded final write.** The valuation is computed from the locked state by the domain's `Money` and `Quantity` code, which stays the single place for rounding. It is written with `updateOne({ _id, orgId, revision })`; a miss throws. A negative quantity is refused by the movement's INSUFFICIENT_STOCK check and, behind it, the schema's `min: 0` (update validators run). (Until overnight 5 the filter also carried `quantity: { $gte: 0 }`; it tested the stored value, not the new one, so it guarded nothing and was removed.)
 - **Queue per row in the process.** `inventoryService.recordMovement` holds an in-process FIFO lock per balance row (`utils/keyedLock.js`) around its transaction; a transfer takes both rows, in sorted order. Movements on one row from one API instance wait their turn instead of colliding. Across instances, conflicts still happen and are retried.
 - **One budget for everything** (9 s, `TRANSACTION_BUDGET_MS`).
   - **Shared:** the wait for the row lock and the transaction share the budget.
@@ -62,3 +62,7 @@ In a multi-document transaction, any two concurrent writers of one document conf
 - `backend/tests/unit/transaction-budget.test.js`: endless write conflicts end with a 503 near the budget.
 - `backend/tests/unit/keyed-lock.test.js`: FIFO, parallel keys, timeout, sorted acquisition.
 - The concurrency suite passes unchanged.
+
+## Amendment (overnight-5 L5): what the per-row queue does and does not do
+
+The per-row queue (`utils/keyedLock.js`) is an in-memory lock **per process**. It only reduces contention: movements on one row that reach the same API instance wait in line instead of colliding and retrying. It gives no guarantee across instances, workers or restarts, and nothing depends on it for correctness. Correctness comes from the database: the first write of each movement's transaction takes MongoDB's write lock on the balance row (`$inc: { revision: 1 }`), the final write is conditional on that revision, and conflicting transactions are aborted and retried by `withTransaction` within the budget. With the queue removed, results would be the same, only with more retries.

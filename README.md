@@ -74,6 +74,10 @@ Services:
    npm --prefix frontend run dev
    ```
 
+### Deploying: supplier documents need persistent storage
+
+Supplier documents are written to the API's `UPLOAD_DIR` (default `./uploads`); only the record is in MongoDB. `docker-compose.prod.yml` mounts the named volume `uploads_data` at `/app/uploads`. On Render, `render.yaml` points `UPLOAD_DIR` at `/tmp/uploads`, which Render wipes on every deploy and restart: **attach a persistent disk** to the API service and set `UPLOAD_DIR` to its mount path, or files will be lost. A document whose file is gone answers `404 DOCUMENT_FILE_MISSING` and can be uploaded again. With more than one API instance, use shared storage.
+
 ## Scripts
 
 Run every gate below in one go with **`npm run verify`** (prints `PASS`/`FAIL` per gate; `npm run verify -- lint typecheck` runs a subset).

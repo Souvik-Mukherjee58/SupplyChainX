@@ -66,9 +66,10 @@ export const balanceRepository = {
   },
 
   /**
-   * Write a locked balance's new values: conditional on the revision its lock wrote, and on
-   * the stock never going negative. The row is locked by this transaction, so a miss is a bug
-   * (an unlocked write), never a lost update.
+   * Write a locked balance's new values, conditional on the revision its lock wrote. The row is
+   * locked by this transaction, so a miss is a bug (an unlocked write), never a lost update.
+   * A negative new quantity is refused by the schema's `min: 0` (update validators run), after
+   * the movement's INSUFFICIENT_STOCK check has already refused it with a clear error (L5).
    * @param {import('mongoose').Document & { _id: import('mongoose').Types.ObjectId, orgId: import('mongoose').Types.ObjectId, revision: number, quantity: number, totalValuePaise: number, avgCostPaise: number }} balanceDoc
    * @param {MongoSession | null} [session]
    */
@@ -78,7 +79,6 @@ export const balanceRepository = {
         _id: balanceDoc._id,
         orgId: balanceDoc.orgId,
         revision: balanceDoc.revision,
-        quantity: { $gte: 0 },
       },
       {
         $set: {
