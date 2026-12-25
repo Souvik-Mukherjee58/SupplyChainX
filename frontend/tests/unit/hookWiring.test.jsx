@@ -464,6 +464,14 @@ const MUTATION_CASES = [
     invalidates: ['["shipments"]', '["notifications"]', '["analytics"]'],
   },
   {
+    // G17 (overnight 5): the row's version goes with the update.
+    name: 'track shipment with its version',
+    useCase: (h) => useShipmentMutations(h),
+    run: (r) => r.trackMut.mutate({ id: 's1', action: 'advance', version: 7 }),
+    call: ['/shipments/s1/track', { method: 'POST', body: { action: 'advance', version: 7 } }],
+    invalidates: ['["shipments"]', '["notifications"]', '["analytics"]'],
+  },
+  {
     name: 'predict delay',
     useCase: (h) => useShipmentMutations(h),
     run: (r) => r.predictMut.mutate('s1'),

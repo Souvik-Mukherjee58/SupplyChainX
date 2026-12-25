@@ -1,0 +1,134 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/g17-track-version.test.js (1 test | 1 failed) 892ms
+   Γ¥» versioned tracking updates (G17) (1)
+     ├ù applies an update once per version 311ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/g17-track-version.test.js > versioned tracking updates (G17) > applies an update 
+once per version
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ Γ¥» tests/integration/closeout/g17-track-version.test.js:24:26
+     22|
+     23|     const first = await track({ action: 'advance', version: shp.versioΓÇª
+     24|     expect(first.status).toBe(200);
+       |                          ^
+     25|     expect(first.body.data.status).toBe('IN_TRANSIT');
+     26|     const retry = await track({ action: 'advance', version: shp.versioΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:38:41
+   Duration  4.59s (import 39%, tests 27%, setup 18%, transform 15%)
+
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ Γ¥» tests/unit/hookWiring.test.jsx (67 tests | 1 failed) 3982ms
+   Γ¥» mutation hooks (42)
+     ├ù track shipment with its version calls the API, invalidates and reports success 82ms
+node.exe : stderr | tests/ShipmentTrackVersion.test.jsx > versioned tracking actions (G17) > Advance sends the row 
+version
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...the row version:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ShipmentTrackVersion.test.jsx > versioned tracking actions (G17) > Advance sends the row version
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ShipmentTrackVersion.test.jsx > versioned tracking actions (G17) > Advance sends the row version
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ Γ¥» tests/ShipmentTrackVersion.test.jsx (1 test | 1 failed) 5023ms
+   Γ¥» versioned tracking actions (G17) (1)
+     ├ù Advance sends the row version 5015ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/ShipmentTrackVersion.test.jsx > versioned tracking actions (G17) > Advance sends the row version
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/ShipmentTrackVersion.test.jsx:10:3
+      8|
+      9| describe('versioned tracking actions (G17)', () => {
+     10|   it('Advance sends the row version', async () => {
+       |   ^
+     11|     /** @type {any[]} */
+     12|     const bodies = [];
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/unit/hookWiring.test.jsx > mutation hooks > track shipment with its version calls the API, invalidates 
+and reports success
+AssertionError: expected [ '/shipments/s1/track', ΓÇª(1) ] to deeply equal [ '/shipments/s1/track', ΓÇª(1) ]
+
+- Expected
++ Received
+
+  [
+    "/shipments/s1/track",
+    {
+      "body": {
+        "action": "advance",
+-       "version": 7,
+      },
+      "method": "POST",
+    },
+  ]
+
+ Γ¥» tests/unit/hookWiring.test.jsx:571:33
+    569|       const spy = c.isUpload ? upload : request;
+    570|       await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    571|       expect(spy.mock.calls[0]).toEqual(c.call);
+       |                                 ^
+    572|       await waitFor(() => expect(invalidatedKeys()).toEqual(c.invalidaΓÇª
+    573|       if (c.success) await waitFor(() => expect(handlers[c.success ?? ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 66 passed (68)
+   Start at  14:55:38
+   Duration  18.92s (tests 49%, environment 21%, import 17%, setup 9%, transform 3%)
+
+    Isolate  2 workers spawned ┬╖ ~2.24s startup each (spawn + environment, per file)
+             at least ~2.24s faster with isolate: false ΓÇö reuses workers across files instead of one per file
+
