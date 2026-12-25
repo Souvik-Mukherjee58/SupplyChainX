@@ -97,6 +97,9 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
     // With a warehouse selected, only that warehouse's forecasts are scored against its demand.
     ...(warehouseId ? { 'output.warehouseId': String(warehouseId) } : {}),
     ...(dateRange ? { createdAt: dateRange } : {}),
+    // G5: a declined forecast (no points and a zero total; logged before declined answers
+    // stopped being logged) is not a prediction of zero demand.
+    $nor: [{ 'output.forecast': { $size: 0 }, 'output.totalPredictedQty': 0 }],
   })
     .sort({ createdAt: -1 })
     .limit(100)

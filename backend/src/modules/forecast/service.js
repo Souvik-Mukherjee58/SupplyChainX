@@ -50,7 +50,8 @@ async function fetchLastCachedForecast({ orgId, product, history, warehouseId, h
     modelName: 'demand_forecast',
     entityType: 'product',
     entityId: product._id.toString(),
-    output: { warehouseId: warehouseId || null, horizonDays },
+    // G5: and one that made a forecast (an older declined log has no points).
+    output: { warehouseId: warehouseId || null, horizonDays, 'forecast.0': { $exists: true } },
   });
 
   const out =
@@ -198,7 +199,10 @@ export function createForecastService(config, fetchImpl = globalThis.fetch) {
       }
 
       const { mlResult } = callOutcome;
-      await logForecastPrediction({ orgId, product, inputs, horizonDays, warehouseId, mlResult });
+      // G5: a declined forecast (insufficient history) predicts nothing, so it is not logged.
+      if (mlResult.status !== 'insufficient_history') {
+        await logForecastPrediction({ orgId, product, inputs, horizonDays, warehouseId, mlResult });
+      }
 
       return {
         product: buildProductSummary(product),
