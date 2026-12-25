@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/g8-dlq-queue-trim.test.js (1 test | 1 failed) 186ms
+   Γ¥» dead-letter queue mirror retention (G8) (1)
+     ├ù trims waiting mirror jobs older than 30 days after adding one 34ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/g8-dlq-queue-trim.test.js > dead-letter queue mirror retention (G8) > trims waiting 
+mirror jobs older than 30 days after adding one
+AssertionError: expected undefined to be 2592000000 // Object.is equality
+
+- Expected:
+2592000000
+
++ Received:
+undefined
+
+ Γ¥» tests/integration/closeout/g8-dlq-queue-trim.test.js:23:37
+     21|     });
+     22|     expect(add).toHaveBeenCalledTimes(1);
+     23|     expect(DLQ_MIRROR_RETENTION_MS).toBe(30 * 86400 * 1000);
+       |                                     ^
+     24|     expect(clean).toHaveBeenCalledWith(DLQ_MIRROR_RETENTION_MS, 1000, ΓÇª
+     25|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:21:53
+   Duration  2.24s (setup 69%, tests 20%, transform 6%, import 4%, worker 1%)
+
