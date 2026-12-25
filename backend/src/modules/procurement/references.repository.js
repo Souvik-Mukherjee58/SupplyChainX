@@ -1,6 +1,11 @@
 // Purpose: Whether a warehouse, product or supplier is still in use (audit A10): stock on hand, an open purchase order, or a requisition in progress. Deleting one in use would strand stock and orders.
 // @ts-check
-import { OPEN_PO_STATUSES, OPEN_REQUISITION_STATUSES } from '@supplychainx/shared/domain';
+import {
+  FINAL_SHIPMENT_STATUSES,
+  OPEN_PO_STATUSES,
+  OPEN_REQUISITION_STATUSES,
+} from '@supplychainx/shared/domain';
+import { Shipment } from '../shipments/model.js';
 import { scopedOrgFilter } from '../../utils/tenantScope.js';
 import { InventoryBalance } from '../inventory/model.js';
 import { PurchaseOrder, Requisition } from './model.js';
@@ -48,6 +53,19 @@ export const referenceRepository = {
       checks.push(
         inSession(
           InventoryBalance.exists(scopedOrgFilter(orgId, { ...stock, quantity: { $gt: 0 } }))
+        )
+      );
+    }
+    if (ref.warehouseId || ref.supplierId) {
+      // K7: a shipment still on its way keeps its supplier and warehouse, open order or not.
+      const party = ref.warehouseId
+        ? { warehouseId: ref.warehouseId }
+        : { supplierId: ref.supplierId };
+      checks.push(
+        inSession(
+          Shipment.exists(
+            scopedOrgFilter(orgId, { ...party, status: { $nin: [...FINAL_SHIPMENT_STATUSES] } })
+          )
         )
       );
     }

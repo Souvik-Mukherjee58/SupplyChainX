@@ -1,5 +1,6 @@
 // Purpose: Persistence for shipments; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
+import { FINAL_SHIPMENT_STATUSES } from '@supplychainx/shared/domain';
 import { Shipment } from './model.js';
 import { PREDICTION_FRESH_MS } from './delayPredictionDedup.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
@@ -155,7 +156,7 @@ export const shipmentRepository = {
   ) {
     /** @type {Record<string, unknown>} */
     let status = {};
-    if (active) status = { status: { $nin: ['DELIVERED', 'CANCELLED'] } };
+    if (active) status = { status: { $nin: [...FINAL_SHIPMENT_STATUSES] } };
     else if (delivered) status = { status: 'DELIVERED' };
     else if (excludeCancelled) status = { status: { $ne: 'CANCELLED' } };
     const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId, ...status }));

@@ -127,6 +127,10 @@ export const FORECAST_STATUSES = /** @type {ForecastStatuses} */ (
   /** @type {unknown} */ (Object.freeze([...forecastStatuses]))
 );
 
+/** Shipments that are finished: nothing moves them any more, and they are no longer on their way. */
+/** @type {readonly ['DELIVERED', 'CANCELLED']} */
+export const FINAL_SHIPMENT_STATUSES = Object.freeze(['DELIVERED', 'CANCELLED']);
+
 /** @type {readonly ['low_stock_reorder', 'shipment_delayed', 'shipment_cancelled', 'anomaly_alert', 'system']} */
 export const NOTIFICATION_TYPES = Object.freeze([
   'low_stock_reorder',
