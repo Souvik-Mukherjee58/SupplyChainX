@@ -3811,7 +3811,6 @@
                     ]
                   },
                   "delayHours": {
-                    "default": 48,
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 720

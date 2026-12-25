@@ -33,7 +33,7 @@ import { CARRIER_CODES } from '@supplychainx/shared/domain';
 /**
  * @typedef {object} CarrierTrackingUpdateOptions
  * @property {'advance' | 'delay' | 'deliver'} [action]
- * @property {number} [delayHours]
+ * @property {number | undefined} [delayHours]
  * @property {string | undefined} [location]
  * @property {string | undefined} [message]
  */
@@ -191,8 +191,9 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
    */
   fetchTrackingUpdate(shipment, options = {}) {
     return new SimulatedCarrierAdapter(this.carrierCode).fetchTrackingUpdate(shipment, {
-      delayHours: 24,
       ...options,
+      // F35: Priority Air's default applies whenever no delay was given.
+      delayHours: options.delayHours ?? 24,
     });
   }
 }
