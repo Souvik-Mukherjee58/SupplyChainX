@@ -138,8 +138,15 @@ export function AnomaliesPage() {
   const resolveMut = useResolveAnomaly();
   const columns = buildAnomalyColumns(
     canAck,
-    (id) => ackMut.mutate(id),
-    (id) => resolveMut.mutate(id)
+    // F1: each action clears the other's error, so the page shows the latest refusal only.
+    (id) => {
+      resolveMut.reset();
+      ackMut.mutate(id);
+    },
+    (id) => {
+      ackMut.reset();
+      resolveMut.mutate(id);
+    }
   );
 
   return (
