@@ -6,6 +6,7 @@ import {
   clearTokenStateCache,
   getTokenState,
   invalidateTokenState,
+  tokenStateCacheStats,
 } from '../../../src/modules/auth/tokenVersionService.js';
 import { invalidateDashboardCache } from '../../../src/modules/dashboard/cache.js';
 import { dashboardRepository } from '../../../src/modules/dashboard/repository.js';
@@ -82,5 +83,9 @@ describe('no stale cache refill (F36)', () => {
     expect((await getTokenState({ userId, orgId }))?.tokenVersion).toBe(1);
     expect((await getTokenState({ userId, orgId }))?.tokenVersion).toBe(2);
     expect(read).toHaveBeenCalledTimes(2);
+    // The second read was cached: a third is a hit.
+    await getTokenState({ userId, orgId });
+    expect(read).toHaveBeenCalledTimes(2);
+    expect(tokenStateCacheStats()).toMatchObject({ size: 1 });
   });
 });
