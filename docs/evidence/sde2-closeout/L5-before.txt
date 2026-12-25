@@ -1,0 +1,45 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l5-save-balance-guard.test.js (3 tests | 1 failed) 283ms
+   Γ¥» saveBalance guards (L5) (3)
+     ├ù filters on the row and its revision only (no check on the stored quantity) 26ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l5-save-balance-guard.test.js > saveBalance guards (L5) > filters on the row and its 
+revision only (no check on the stored quantity)
+AssertionError: expected [ '_id', 'orgId', 'quantity', ΓÇª(1) ] to deeply equal [ '_id', 'orgId', 'revision' ]
+
+- Expected
++ Received
+
+  [
+    "_id",
+    "orgId",
++   "quantity",
+    "revision",
+  ]
+
+ Γ¥» tests/integration/closeout/l5-save-balance-guard.test.js:36:80
+     34|     balance.quantity = 3;
+     35|     await balanceRepository.saveBalance(balance, null);
+     36|     expect(Object.keys(/** @type {any} */ (update.mock.calls[0]?.[0]))ΓÇª
+       |                                                                                ^
+     37|       '_id',
+     38|       'orgId',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:23:48
+   Duration  2.41s (setup 53%, tests 26%, import 14%, transform 6%, worker 1%)
+
