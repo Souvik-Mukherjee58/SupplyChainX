@@ -32,6 +32,12 @@ async function settleDeadLetteredOutbox({ outboxEventId, committed, errorMessage
 }
 
 /**
+ * How long the BullMQ dead-letter mirror keeps a job (G8). The DeadLetterRecord in MongoDB is
+ * the durable copy that the DLQ API lists and replays.
+ */
+export const DLQ_MIRROR_RETENTION_MS = 30 * 86400 * 1000;
+
+/**
  * @param {{
  *   orgId?: IdLike | null | undefined,
  *   queueName: string,
@@ -93,6 +99,8 @@ export async function recordDeadLetter({
         jobId: `dlq-${queueName}-${jobId}`,
       }
     );
+    // G8: the mirror is never consumed; keep a bounded window of it (the record is in MongoDB).
+    await dlqQueue.clean?.(DLQ_MIRROR_RETENTION_MS, 1000, 'wait');
   }
 
   return record;
