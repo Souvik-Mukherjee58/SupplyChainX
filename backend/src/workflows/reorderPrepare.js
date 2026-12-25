@@ -1,5 +1,6 @@
 // Purpose: The part of the low-stock workflow that runs before its transaction (B2): read the product, suppliers and reorder settings as committed and get the demand forecast and lead-time quantile, which may call the ML service, so no ML call happens inside the transaction.
 // @ts-check
+import { procurementRepository } from '../modules/procurement/repository.js';
 import { productRepository } from '../modules/products/repository.js';
 import { reorderSettingsRepository } from '../modules/procurement/reorderSettings.repository.js';
 import { leadTimeFor, resolveServiceLevel } from '../domain/reorderPolicy.js';
@@ -18,7 +19,6 @@ import { resolveForecastDemand } from './reorderForecast.js';
 /**
  * @typedef {{
  *   inputs: ReorderInputs,
- *   forecastTotalQty: number,
  *   forecastSource: string,
  *   forecastModelInfo: string,
  *   leadTimeDemand: LeadTimeDemand
@@ -75,6 +75,13 @@ export async function prepareLowStockReorder({
   if (!productId || !warehouseId) return null;
   const product = await productRepository.findByIdAndOrg(productId, orgId);
   if (!product) return null;
+  // F33: an open auto-reorder draft means the transaction will deduplicate this event; no forecast.
+  const open = await procurementRepository.findOpenAutoReorder({
+    orgId,
+    warehouseId,
+    productId: product._id,
+  });
+  if (open) return null;
   const rankedSuppliers = await rankLinkedSuppliers({ orgId, product });
   const inputs = await reorderInputs({ orgId, product, rankedSuppliers });
   const forecast = await resolveForecastDemand({
