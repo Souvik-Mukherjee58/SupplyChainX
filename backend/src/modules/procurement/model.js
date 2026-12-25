@@ -128,6 +128,11 @@ const requisitionSchema = new mongoose.Schema(
 );
 
 requisitionSchema.index({ orgId: 1, reqNumber: 1 }, { unique: true });
+// F27: the list, newest first, with or without a status filter.
+requisitionSchema.index({ orgId: 1, createdAt: -1 });
+requisitionSchema.index({ orgId: 1, status: 1, createdAt: -1 });
+// F27: findOpenAutoReorder, run in every low-stock transaction.
+requisitionSchema.index({ orgId: 1, warehouseId: 1, 'items.productId': 1, source: 1, status: 1 });
 requisitionSchema.index(
   { orgId: 1, sourceEventKey: 1 },
   {
