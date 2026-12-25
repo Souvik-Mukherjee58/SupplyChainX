@@ -103,3 +103,8 @@ Decisions taken without the owner: what, why, and the alternatives.
 
 - **What:** `totalPredictedQty` from the ML forecast is now the demand over exactly `horizonDays`: the full weeks, plus the share of the last week inside the horizon (for example, 3/7 of week 2 for a 10-day horizon). The weekly points are unchanged. The UI label ("Next N days") and accuracy scoring (over `[createdAt, createdAt + horizonDays]`) were already written for this meaning.
 - **API change:** the value of a field changes for horizons that are not whole weeks; its name and type do not. Horizons of 7, 14, 21 or 28 days return the same totals as before.
+
+## D18. J6/audit-4: a shipment writes its order; K3 left open
+
+- **What:** creating a shipment increments `shipmentGuard` on its purchase order, conditional on the order being OPEN or PARTIALLY_RECEIVED (`procurement/shipmentGuard.repository.js`). A cancel, close or full receipt of the same order also writes that document. Two concurrent transactions therefore conflict, and the retry re-reads the order, instead of both committing on stale reads (K1, K2). The guard is a separate counter, not the order's `version`, so clients holding the order's version are not invalidated by a new shipment. Closing an order with a shipment in transit answers `409 IN_USE` (K4).
+- **Not done:** a shipment cancel action (K3). It needs a new track action, its effect on supplier stats and delay predictions, and UI. Without a further audit round allowed by the brief, it is left open rather than added unreviewed.
