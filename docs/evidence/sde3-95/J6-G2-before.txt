@@ -1,0 +1,220 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/g2-cancel-open-work.test.js (2 tests | 2 failed) 1031ms
+   Γ¥» cancelling procurement work (G2) (2)
+     ├ù cancels an OPEN purchase order, which then no longer counts as on order 288ms
+     ├ù cancels a DRAFT and an APPROVED requisition 145ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/g2-cancel-open-work.test.js > cancelling procurement work (G2) > cancels an OPEN 
+purchase order, which then no longer counts as on order
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/audit2/g2-cancel-open-work.test.js:30:30
+     28|       .set(auth)
+     29|       .send({ version: po?.version });
+     30|     expect(cancelled.status).toBe(200);
+       |                              ^
+     31|     expect(cancelled.body.data.status).toBe('CANCELLED');
+     32|     expect(await onOrderRepository.sumQuantityOnOrder(/** @type {any} ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit2/g2-cancel-open-work.test.js > cancelling procurement work (G2) > cancels a DRAFT and 
+an APPROVED requisition
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/audit2/g2-cancel-open-work.test.js:85:35
+     83|     const d = (await draft(false)).body.data;
+     84|     const cancelledDraft = await cancel(d);
+     85|     expect(cancelledDraft.status).toBe(200);
+       |                                   ^
+     86|     expect(cancelledDraft.body.data.status).toBe('CANCELLED');
+     87|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:20:52
+   Duration  4.50s (import 36%, tests 32%, setup 19%, transform 13%)
+
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ Γ¥» tests/unit/procurement-cancel-buttons.test.jsx (6 tests | 3 failed) 112ms
+   Γ¥» cancel buttons (G2) (6)
+     ├ù an OPEN purchase order can be cancelled; one with receipts cannot 79ms
+     ├ù a DRAFT requisition can be cancelled by a reviewer 7ms
+     ├ù a APPROVED requisition can be cancelled by a reviewer 4ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/procurement-cancel-buttons.test.jsx > cancel buttons (G2) > an OPEN purchase order can be cancelled; 
+one with receipts cannot
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel PO"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Receive Goods":
+  [36m<button[39m
+    [33mclass[39m=[32m"text-xs font-semibold text-emerald-600 hover:underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"text-xs font-semibold text-emerald-600 hover:underline"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mReceive Goods[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ Γ¥» Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ Γ¥» tests/unit/procurement-cancel-buttons.test.jsx:20:34
+     18|     const props = { canReceivePo: true, canClosePo: true, onReceive: vΓÇª
+     19|     const { unmount } = render(<PoActionButtons row={po('OPEN')} {...pΓÇª
+     20|     await userEvent.click(screen.getByRole('button', { name: 'Cancel PΓÇª
+       |                                  ^
+     21|     expect(onCancel).toHaveBeenCalledWith(po('OPEN'));
+     22|     unmount();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/3]ΓÄ»
+
+ FAIL  tests/unit/procurement-cancel-buttons.test.jsx > cancel buttons (G2) > a DRAFT requisition can be cancelled by 
+a reviewer
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Submit":
+  [36m<button[39m
+    [33mclass[39m=[32m"text-xs font-semibold text-sky-700 hover:underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"text-xs font-semibold text-sky-700 hover:underline"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mSubmit[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ Γ¥» Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ Γ¥» tests/unit/procurement-cancel-buttons.test.jsx:56:36
+     54|         />
+     55|       );
+     56|       await userEvent.click(screen.getByRole('button', { name: 'CancelΓÇª
+       |                                    ^
+     57|       expect(onAction).toHaveBeenCalledWith({ id: 'r1', action: 'canceΓÇª
+     58|     }
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/3]ΓÄ»
+
+ FAIL  tests/unit/procurement-cancel-buttons.test.jsx > cancel buttons (G2) > a APPROVED requisition can be cancelled 
+by a reviewer
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Convert to PO":
+  [36m<button[39m
+    [33mclass[39m=[32m"text-xs font-semibold text-sky-700 hover:underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"text-xs font-semibold text-sky-700 hover:underline"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mConvert to PO[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ Γ¥» Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ Γ¥» tests/unit/procurement-cancel-buttons.test.jsx:56:36
+     54|         />
+     55|       );
+     56|       await userEvent.click(screen.getByRole('button', { name: 'CancelΓÇª
+       |                                    ^
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  11:26:25
+   Duration  1.56s (environment 62%, setup 20%, tests 8%, import 5%, transform 4%, worker 1%)
+
+     57|       expect(onAction).toHaveBeenCalledWith({ id: 'r1', action: 'canceΓÇª
+     58|     }
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/3]ΓÄ»
+
