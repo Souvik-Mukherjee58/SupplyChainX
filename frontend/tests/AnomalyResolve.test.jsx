@@ -89,4 +89,27 @@ describe('resolving an anomaly alert (L3)', () => {
     );
     await waitFor(() => expect(listed).toBe(2));
   });
+  it('F1: the page shows the refusal of the latest action only', async () => {
+    renderAppAt('/anomalies', {
+      handlers: [
+        http.get(`${API}/anomalies`, () => ok([alert('o', 'OPEN'), alert('k', 'ACKNOWLEDGED')])),
+        http.post(`${API}/anomalies/:id/acknowledge`, () =>
+          fail(409, 'INVALID_STATE', 'Acknowledge refused')
+        ),
+        http.post(`${API}/anomalies/:id/resolve`, ({ params }) =>
+          params['id'] === 'o'
+            ? fail(409, 'INVALID_STATE', 'Resolve refused')
+            : ok(alert('k', 'RESOLVED'))
+        ),
+      ],
+    });
+    const click = async (/** @type {string} */ id, /** @type {string} */ name) =>
+      userEvent.click(within(await rowOf(id)).getByRole('button', { name }));
+    await click('o', 'Resolve');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Resolve refused');
+    await click('o', 'Acknowledge');
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Acknowledge refused'));
+    await click('k', 'Resolve');
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+  });
 });
