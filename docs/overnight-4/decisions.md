@@ -81,3 +81,9 @@ Decisions taken without the owner: what, why, and the alternatives.
 
 - **What:** `ML_INTERNAL_TOKEN` defaults to empty in `ml-service/app/config.py`, and an empty token refuses every inference call (401).
 - **Kept:** `docker-compose.yml` still passes `${ML_INTERNAL_TOKEN:-dev-internal-ml-token}` to both the API and the ML service. That file is the local-development stack, and the fallback keeps `docker compose up` working without a `.env`. A deployment that does not set the variable now gets a closed ML service instead of an open one.
+
+## D14. J5/F30, F35, F36: smaller choices
+
+- **F30:** deleting a product or warehouse now removes its zero-quantity balances, so the list query stays an indexed `find` rather than a join over every balance. Orphan balances left by deletes before this change are not cleaned up automatically. `db.inventorybalances.deleteMany({ quantity: 0, productId: { $nin: <existing ids> } })` removes them.
+- **F35:** the track schema no longer defaults `delayHours` to 48 (OpenAPI regenerated). Each carrier applies its own default (Priority Air 24 h, others 48 h). The web app's Delay button still sends an explicit 48, which an existing page test asserts, so delays raised from the UI stay 48 h whatever the carrier.
+- **F36 (dashboard):** an invalidation writes a generation marker (`scx:dash-gen:<org>`). A summary is written back only if the marker is unchanged since before it was computed. The check and the write are two Redis calls, so a window of microseconds remains, against the whole aggregation before. A WATCH/MULTI transaction would close it, but the cache client is shared and best-effort. The cache TTL (15 s) still bounds any staleness.
