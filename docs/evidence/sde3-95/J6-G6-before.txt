@@ -1,0 +1,57 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/g6-outbox-backlog.test.js (2 tests | 2 failed) 965ms
+   Γ¥» outbox relay under a backlog (G6) (2)
+     ├ù checks blockers once per aggregate, not once per pending event 153ms
+     ├ù a dead-lettered anomaly check does not hold back the next one for the same position 215ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/g6-outbox-backlog.test.js > outbox relay under a backlog (G6) > checks blockers once 
+per aggregate, not once per pending event
+AssertionError: expected 600 to be less than or equal to 10
+ Γ¥» tests/integration/audit2/g6-outbox-backlog.test.js:46:41
+     44|       'executionStats'
+     45|     );
+     46|     expect(lookupKeysExamined(explain)).toBeLessThanOrEqual(10);
+       |                                         ^
+     47|   });
+     48|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit2/g6-outbox-backlog.test.js > outbox relay under a backlog (G6) > a dead-lettered 
+anomaly check does not hold back the next one for the same position
+AssertionError: expected [] to deeply equal [ 'inventory.anomaly_check' ]
+
+- Expected
++ Received
+
+- [
+-   "inventory.anomaly_check",
+- ]
++ []
+
+ Γ¥» tests/integration/audit2/g6-outbox-backlog.test.js:87:42
+     85|     const round = await queueRepository.findDispatchableOutbox(100);
+     86|     const mine = round.filter((e) => String(e.orgId) === String(orgId)ΓÇª
+     87|     expect(mine.map((e) => e.eventType)).toEqual(['inventory.anomaly_cΓÇª
+       |                                          ^
+     88|   });
+     89| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:42:15
+   Duration  4.52s (import 36%, tests 30%, setup 20%, transform 14%)
+
