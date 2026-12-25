@@ -132,8 +132,9 @@ export async function processWorkerJob({
  * @param {WorkflowJob} job
  * @param {Error} err
  * @param {WorkflowQueueLike} dlqQueue
+ * @param {LoggerLike | null | undefined} logger
  */
-async function sendToDlq(job, err, dlqQueue) {
+async function sendToDlq(job, err, dlqQueue, logger) {
   const data = job.data || {};
   await recordDeadLetter({
     orgId: data.orgId || null,
@@ -146,6 +147,7 @@ async function sendToDlq(job, err, dlqQueue) {
     errorMessage: err.message,
     dlqQueue,
     outboxEventId: data.outboxEventId || null,
+    logger: logger ?? null,
   });
 }
 
@@ -178,7 +180,7 @@ export async function handleWorkerFailure({
     },
     'Worker job failed'
   );
-  if (isFinalFailure(job, err, retryPolicy)) await sendToDlq(job, err, dlqQueue);
+  if (isFinalFailure(job, err, retryPolicy)) await sendToDlq(job, err, dlqQueue, logger);
 }
 
 /**
