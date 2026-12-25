@@ -4,6 +4,7 @@ import { SHIPMENT_ALERT_ROLES } from '@supplychainx/shared/domain';
 import { AppError } from '../../utils/envelope.js';
 import { auditService } from '../audit/service.js';
 import { notificationRepository } from '../notifications/repository.js';
+import { shipmentGuardRepository } from '../procurement/shipmentGuard.repository.js';
 import { shipmentRepository } from './repository.js';
 import { canTransitionShipment } from './shipmentStateMachine.js';
 
@@ -37,6 +38,20 @@ export async function cancelShipmentInSession(
   }
   if (current.version !== data.version) {
     throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
+  }
+  // R1: once the order is fully received, the receipt has left the delivery to this shipment (A5),
+  // so it must stay deliverable. The guard write also makes a concurrent receipt a write conflict.
+  if (
+    !(await shipmentGuardRepository.claimForShipment(
+      { id: current.purchaseOrderId, orgId },
+      session
+    ))
+  ) {
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      'Its purchase order is no longer open: the goods have arrived, so mark the shipment delivered instead'
+    );
   }
   const reason = data.reason || 'Shipment cancelled';
   const cancelled = await shipmentRepository.pushTrackingUpdate(

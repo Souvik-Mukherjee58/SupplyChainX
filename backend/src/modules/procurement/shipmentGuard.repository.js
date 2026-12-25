@@ -1,4 +1,4 @@
-// Purpose: The write a new shipment makes on its purchase order (audit-4 K1, K2): conditional on the order still taking shipments, so it conflicts with a concurrent cancel, close or full receipt instead of slipping past it.
+// Purpose: The write a new or cancelled shipment makes on its purchase order (audit-4 K1, K2; overnight-5 R1): conditional on the order still taking shipments, so it conflicts with a concurrent cancel, close or full receipt instead of slipping past it.
 // @ts-check
 import { OPEN_PO_STATUSES } from '@supplychainx/shared/domain';
 import { PurchaseOrder } from './model.js';
@@ -8,7 +8,7 @@ import { PurchaseOrder } from './model.js';
 
 export const shipmentGuardRepository = {
   /**
-   * Record a new shipment on its order, if the order is still OPEN or PARTIALLY_RECEIVED.
+   * Record a new or cancelled shipment on its order, if the order is still OPEN or PARTIALLY_RECEIVED.
    * Inside the shipment's transaction, a concurrent cancel, close or full receipt of the order
    * surfaces as a write conflict: the transaction retries, re-reads the order and refuses the
    * shipment there (P1). `false` means the order had already left those statuses when this
