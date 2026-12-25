@@ -1,0 +1,43 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/g15-anomaly-history-bound.test.js (1 test | 1 failed) 244ms
+   Γ¥» anomaly feature history (G15) (1)
+     ├ù leaves out movements made after the one being scored 36ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/g15-anomaly-history-bound.test.js > anomaly feature history (G15) > leaves out 
+movements made after the one being scored
+AssertionError: expected [ -999, -5 ] to deeply equal [ -5 ]
+
+- Expected
++ Received
+
+  [
++   -999,
+    -5,
+  ]
+
+ Γ¥» tests/integration/closeout/g15-anomaly-history-bound.test.js:39:68
+     37|     });
+     38|     const history = await read.mock.results[0]?.value;
+     39|     expect(history.map((/** @type {any} */ m) => m.quantityDelta)).toEΓÇª
+       |                                                                    ^
+     40|   });
+     41| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:33:41
+   Duration  2.53s (setup 46%, import 26%, tests 20%, transform 7%, worker 1%)
+
