@@ -1,0 +1,2519 @@
+﻿2026-12-25T14:43:01.4611125Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {30e13aac-2995-4fc0-814c-4e8cfc1290ff}
+Region: northcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261214.36.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Complete job name: k6-smoke
+##[group]Run actions/checkout@v4
+with:
+  repository: Souvik-Mukherjee58/SupplyChainX
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: Souvik-Mukherjee58/SupplyChainX
+##[group]Getting Git version info
+Working directory is '/home/runner/work/SupplyChainX/SupplyChainX'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/af7ef053-cbf7-40ab-91a4-ec013466d841' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+Deleting the contents of '/home/runner/work/SupplyChainX/SupplyChainX'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/SupplyChainX/SupplyChainX
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/SupplyChainX/SupplyChainX/.git/
+[command]/usr/bin/git remote add origin https://github.com/Souvik-Mukherjee58/SupplyChainX
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3a363e7abe7fa5de132c5ef7798d55c76304b3c4:refs/remotes/origin/build/perf-dashboard-cache
+From https://github.com/Souvik-Mukherjee58/SupplyChainX
+ * [new ref]         3a363e7abe7fa5de132c5ef7798d55c76304b3c4 -> origin/build/perf-dashboard-cache
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B build/perf-dashboard-cache refs/remotes/origin/build/perf-dashboard-cache
+Switched to a new branch 'build/perf-dashboard-cache'
+branch 'build/perf-dashboard-cache' set up to track 'origin/build/perf-dashboard-cache'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+3a363e7abe7fa5de132c5ef7798d55c76304b3c4
+##[group]Run lscpu | grep -E 'Model name|^CPU\(s\)' ; nproc
+lscpu | grep -E 'Model name|^CPU\(s\)' ; nproc
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+4
+##[group]Run docker compose up -d --build --wait
+docker compose up -d --build --wait
+shell: /usr/bin/bash -e {0}
+env:
+  AUTH_RATE_LIMIT_MAX: 50000
+  API_RATE_LIMIT_IP: 100000
+  API_RATE_LIMIT_USER: 100000
+##[endgroup]
+ Image mongo:7.0.14 Pulling 
+ Image redis:7.4.1-alpine Pulling 
+ Image mongo:7.0.14 Pulling 
+ 4e04312eb23d Pulling fs layer 0B
+ a725a2af1a73 Pulling fs layer 0B
+ d5f1c01a7ebb Pulling fs layer 0B
+ 8de1f8e4e0aa Pulling fs layer 0B
+ 6414378b6477 Pulling fs layer 0B
+ 7c9096921d54 Pulling fs layer 0B
+ c3c840e83f39 Pulling fs layer 0B
+ 3d555933d128 Pulling fs layer 0B
+ 37d63ae71d35 Pulling fs layer 0B
+ be83d0fd33a3 Pulling fs layer 0B
+ b3d150cb1b6c Pulling fs layer 0B
+ dd8d46bd4047 Pulling fs layer 0B
+ 5057e26f1a86 Pulling fs layer 0B
+ 369ad5b9119b Pulling fs layer 0B
+ da9db072f522 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 4e04312eb23d Pulling fs layer 0B
+ 7c9096921d54 Pulling fs layer 0B
+ c3c840e83f39 Pulling fs layer 0B
+ 6414378b6477 Pulling fs layer 0B
+ d5f1c01a7ebb Pulling fs layer 0B
+ a725a2af1a73 Pulling fs layer 0B
+ 3d555933d128 Pulling fs layer 0B
+ 8de1f8e4e0aa Pulling fs layer 0B
+ 4e04312eb23d Download complete 0B
+ d5f1c01a7ebb Download complete 0B
+ 4f4fb700ef54 Already exists 0B
+ d5f1c01a7ebb Download complete 0B
+ 4e04312eb23d Download complete 0B
+ da9db072f522 Downloading 3.146MB
+ 6414378b6477 Downloading 4.194MB
+ 8de1f8e4e0aa Download complete 0B
+ 6414378b6477 Downloading 4.194MB
+ 37d63ae71d35 Download complete 0B
+ 7c9096921d54 Download complete 0B
+ a725a2af1a73 Download complete 0B
+ 3d555933d128 Downloading 3.146MB
+ be83d0fd33a3 Download complete 0B
+ a725a2af1a73 Download complete 0B
+ 7c9096921d54 Download complete 0B
+ dd8d46bd4047 Download complete 0B
+ b3d150cb1b6c Downloading 6.291MB
+ c3c840e83f39 Download complete 0B
+ 3d555933d128 Downloading 3.146MB
+ c3c840e83f39 Download complete 0B
+ 8de1f8e4e0aa Download complete 0B
+ 5057e26f1a86 Download complete 0B
+ 369ad5b9119b Download complete 0B
+ 6414378b6477 Downloading 16.78MB
+ 3d555933d128 Downloading 15.73MB
+ 3d555933d128 Downloading 15.73MB
+ d7a06bd68a25 Download complete 0B
+ d7a06bd68a25 Download complete 0B
+ aa0eb7eb5784 Download complete 0B
+ b3d150cb1b6c Download complete 0B
+ 84a84ac670b3 Download complete 0B
+ 84a84ac670b3 Download complete 0B
+ 6414378b6477 Downloading 16.78MB
+ da9db072f522 Download complete 0B
+ da9db072f522 Extracting 1B
+ 3d555933d128 Downloading 28.31MB
+ 6414378b6477 Downloading 29.54MB
+ 6414378b6477 Downloading 29.54MB
+ 3d555933d128 Downloading 28.31MB
+ a753f545fc5f Download complete 0B
+ da9db072f522 Extracting 1B
+ 6414378b6477 Download complete 0B
+ 3d555933d128 Downloading 48.23MB
+ 6414378b6477 Download complete 0B
+ 3d555933d128 Downloading 48.23MB
+ dd8d46bd4047 Extracting 1B
+ 6414378b6477 Extracting 1B
+ da9db072f522 Pull complete 0B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 71.3MB
+ 3d555933d128 Downloading 71.3MB
+ dd8d46bd4047 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 92.27MB
+ 3d555933d128 Downloading 92.27MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 115.3MB
+ 3d555933d128 Downloading 115.3MB
+ dd8d46bd4047 Pull complete 0B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 120.6MB
+ 3d555933d128 Downloading 120.6MB
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 138.4MB
+ 3d555933d128 Downloading 138.4MB
+ 5057e26f1a86 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 154.1MB
+ 3d555933d128 Downloading 153.1MB
+ be83d0fd33a3 Extracting 1B
+ 5057e26f1a86 Pull complete 0B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 169.9MB
+ 3d555933d128 Downloading 168.8MB
+ be83d0fd33a3 Pull complete 0B
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 186.6MB
+ 3d555933d128 Downloading 186.6MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 207.6MB
+ 3d555933d128 Downloading 207.6MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 1B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 226.8MB
+ 3d555933d128 Downloading 226.8MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 1B
+ 3d555933d128 Downloading 226.8MB
+ 3d555933d128 Downloading 226.8MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ 3d555933d128 Downloading 226.8MB
+ 3d555933d128 Downloading 226.8MB
+ b3d150cb1b6c Extracting 1B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ 3d555933d128 Download complete 0B
+ 3d555933d128 Download complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 37d63ae71d35 Pull complete 0B
+ 369ad5b9119b Pull complete 0B
+ b3d150cb1b6c Pull complete 0B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ Image redis:7.4.1-alpine Pulled 
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ 6414378b6477 Extracting 2B
+ d5f1c01a7ebb Pull complete 0B
+ d5f1c01a7ebb Pull complete 0B
+ 7c9096921d54 Extracting 1B
+ 7c9096921d54 Extracting 1B
+ 6414378b6477 Pull complete 0B
+ 6414378b6477 Pull complete 0B
+ 8de1f8e4e0aa Pull complete 0B
+ 7c9096921d54 Pull complete 0B
+ 7c9096921d54 Pull complete 0B
+ 8de1f8e4e0aa Pull complete 0B
+ a725a2af1a73 Pull complete 0B
+ c3c840e83f39 Pull complete 0B
+ a725a2af1a73 Pull complete 0B
+ 3d555933d128 Extracting 1B
+ c3c840e83f39 Pull complete 0B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 1B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 2B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 3B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 3d555933d128 Extracting 4B
+ 4e04312eb23d Extracting 1B
+ 4e04312eb23d Extracting 1B
+ 3d555933d128 Pull complete 0B
+ 3d555933d128 Pull complete 0B
+ 4e04312eb23d Pull complete 0B
+ 4e04312eb23d Pull complete 0B
+ Image mongo:7.0.14 Pulled 
+ Image mongo:7.0.14 Pulled 
+ Image supplychainx-ml Building 
+ Image supplychainx-api Building 
+ Image supplychainx-worker Building 
+ Image supplychainx-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.99kB done
+#1 DONE 0.0s
+
+#2 [ml internal] load build definition from Dockerfile
+#2 transferring dockerfile: 803B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.03kB 0.0s done
+#3 DONE 0.0s
+
+#4 [worker internal] load build definition from Dockerfile
+#4 transferring dockerfile: 651B 0.0s done
+#4 DONE 0.0s
+
+#5 [auth] library/nginx:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] library/node:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [api internal] load metadata for docker.io/library/node:22.14.0-alpine
+#8 DONE 0.5s
+
+#9 [web internal] load metadata for docker.io/library/nginx:1.27.4-alpine
+#9 DONE 0.5s
+
+#10 [ml internal] load .dockerignore
+#10 transferring context: 575B done
+#10 DONE 0.0s
+
+#11 [ml internal] load metadata for docker.io/library/python:3.12-slim
+#11 DONE 0.5s
+
+#12 [web internal] load build context
+#12 transferring context: 586.35kB 0.0s done
+#12 DONE 0.1s
+
+#13 [web 1/8] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#13 resolve docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944 0.0s done
+#13 ...
+
+#14 [ml internal] load build context
+#14 transferring context: 6.15MB 0.1s done
+#14 DONE 0.1s
+
+#15 [worker internal] load build context
+#15 transferring context: 1.10MB 0.1s done
+#15 DONE 0.1s
+
+#13 [web 1/8] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#13 sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 446B / 446B 0.0s done
+#13 sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 1.26MB / 1.26MB 0.0s done
+#13 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.1s done
+#13 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.1s done
+#13 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870
+#13 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 22.02MB / 50.34MB 0.2s
+#13 ...
+
+#16 [web stage-1 1/4] FROM docker.io/library/nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591
+#16 resolve docker.io/library/nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591 0.0s done
+#16 sha256:0c7e4c092ab716c95e1a8840943549b4ac5e6c5d1a1cc74496528e1b03e1e67a 15.38MB / 15.38MB 0.1s done
+#16 sha256:6d79cc6084d434876ce0f038c675d20532f28e476283a29e7e63bc0bf13a4ed6 1.40kB / 1.40kB 0.0s done
+#16 sha256:ab3286a7346303a31b69a5189f63f1414cc1de44e397088dcd07edb322df1fe9 1.21kB / 1.21kB 0.0s done
+#16 sha256:8d27c072a58f81ecf2425172ac0e5b25010ff2d014f89de35b90104e462568eb 402B / 402B 0.1s done
+#16 sha256:43f2ec460bdf5babee56d7e13b060b308f42cbf2103f6665c349f0b98dac8962 627B / 627B 0.1s done
+#16 sha256:984583bcf083fa6900b5e7834795a9a57a9b4dfe7448d5350474f5d309625ece 955B / 955B 0.0s done
+#16 sha256:ccc35e35d420d6dd115290f1074afc6ad1c474b6f94897434e6befd33be781d2 1.79MB / 1.79MB 0.0s done
+#16 extracting sha256:ccc35e35d420d6dd115290f1074afc6ad1c474b6f94897434e6befd33be781d2 0.1s done
+#16 DONE 0.6s
+
+#13 [api 1/8] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#13 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.2s done
+#13 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 50.34MB / 50.34MB 0.3s done
+#13 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369
+#13 ...
+
+#16 [web stage-1 1/4] FROM docker.io/library/nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591
+#16 extracting sha256:43f2ec460bdf5babee56d7e13b060b308f42cbf2103f6665c349f0b98dac8962 done
+#16 extracting sha256:984583bcf083fa6900b5e7834795a9a57a9b4dfe7448d5350474f5d309625ece done
+#16 extracting sha256:8d27c072a58f81ecf2425172ac0e5b25010ff2d014f89de35b90104e462568eb done
+#16 extracting sha256:ab3286a7346303a31b69a5189f63f1414cc1de44e397088dcd07edb322df1fe9 done
+#16 extracting sha256:6d79cc6084d434876ce0f038c675d20532f28e476283a29e7e63bc0bf13a4ed6 done
+#16 extracting sha256:0c7e4c092ab716c95e1a8840943549b4ac5e6c5d1a1cc74496528e1b03e1e67a 0.4s done
+#16 DONE 1.1s
+
+#17 [ml  1/10] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#17 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#17 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 248B / 248B 0.0s done
+#17 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 1.25MB / 1.25MB 0.1s done
+#17 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 12.13MB / 12.13MB 0.1s done
+#17 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 0.3s done
+#17 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b
+#17 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 1.6s done
+#17 DONE 1.9s
+
+#18 [web stage-1 2/4] COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+#18 ...
+
+#13 [api 1/8] FROM docker.io/library/node:22.14.0-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#13 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 1.8s done
+#13 extracting sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 0.1s done
+#13 extracting sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 0.3s done
+#13 DONE 2.7s
+
+#17 [ml  1/10] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#17 extracting sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0.4s done
+#17 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0.4s done
+#17 extracting sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0.0s done
+#17 DONE 2.8s
+
+#18 [web stage-1 2/4] COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+#18 DONE 1.9s
+
+#19 [api 2/8] WORKDIR /app
+#19 DONE 0.5s
+
+#20 [ml  2/10] RUN groupadd -r appuser && useradd -r -g appuser appuser
+#20 DONE 0.5s
+
+#21 [ml  3/10] WORKDIR /app
+#21 DONE 0.0s
+
+#22 [api 3/8] COPY shared /shared
+#22 DONE 0.0s
+
+#23 [web build 3/8] COPY shared /shared
+#23 CACHED
+
+#24 [ml  4/10] COPY ml-service/requirements.txt ./
+#24 DONE 0.0s
+
+#25 [web build 4/8] COPY frontend/package.json frontend/package-lock.json ./
+#25 DONE 0.0s
+
+#26 [worker 4/8] COPY backend/package.json backend/package-lock.json ./
+#26 DONE 0.0s
+
+#27 [api 5/8] RUN npm ci --omit=dev && npm cache clean --force
+#27 1.323 npm warn EBADENGINE Unsupported engine {
+#27 1.323 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#27 1.323 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.323 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.323 npm warn EBADENGINE }
+#27 1.325 npm warn EBADENGINE Unsupported engine {
+#27 1.325 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.325 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.325 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.325 npm warn EBADENGINE }
+#27 1.326 npm warn EBADENGINE Unsupported engine {
+#27 1.326 npm warn EBADENGINE   package: '@babel/compat-data@8.1.7',
+#27 1.326 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.326 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.326 npm warn EBADENGINE }
+#27 1.327 npm warn EBADENGINE Unsupported engine {
+#27 1.327 npm warn EBADENGINE   package: '@babel/core@8.0.10',
+#27 1.327 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.327 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.327 npm warn EBADENGINE }
+#27 1.327 npm warn EBADENGINE Unsupported engine {
+#27 1.327 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.327 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.327 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.327 npm warn EBADENGINE }
+#27 1.329 npm warn EBADENGINE Unsupported engine {
+#27 1.329 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.329 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.329 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.329 npm warn EBADENGINE }
+#27 1.329 npm warn EBADENGINE Unsupported engine {
+#27 1.329 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.329 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.329 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.329 npm warn EBADENGINE }
+#27 1.329 npm warn EBADENGINE Unsupported engine {
+#27 1.329 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.329 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.329 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.329 npm warn EBADENGINE }
+#27 1.332 npm warn EBADENGINE Unsupported engine {
+#27 1.332 npm warn EBADENGINE   package: '@babel/generator@8.0.10',
+#27 1.332 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.332 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.332 npm warn EBADENGINE }
+#27 1.333 npm warn EBADENGINE Unsupported engine {
+#27 1.333 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.333 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.333 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.333 npm warn EBADENGINE }
+#27 1.333 npm warn EBADENGINE Unsupported engine {
+#27 1.333 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.333 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.333 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.333 npm warn EBADENGINE }
+#27 1.333 npm warn EBADENGINE Unsupported engine {
+#27 1.333 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.333 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.333 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.333 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/helper-annotate-as-pure@8.1.5',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/helper-compilation-targets@8.1.5',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.334 npm warn EBADENGINE Unsupported engine {
+#27 1.334 npm warn EBADENGINE   package: '@babel/helper-create-class-features-plugin@8.1.6',
+#27 1.334 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.334 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.334 npm warn EBADENGINE }
+#27 1.336 npm warn EBADENGINE Unsupported engine {
+#27 1.336 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.336 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.336 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.336 npm warn EBADENGINE }
+#27 1.336 npm warn EBADENGINE Unsupported engine {
+#27 1.336 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.336 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.336 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.336 npm warn EBADENGINE }
+#27 1.338 npm warn EBADENGINE Unsupported engine {
+#27 1.338 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.338 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.338 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.338 npm warn EBADENGINE }
+#27 1.339 npm warn EBADENGINE Unsupported engine {
+#27 1.339 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.339 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.339 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.339 npm warn EBADENGINE }
+#27 1.339 npm warn EBADENGINE Unsupported engine {
+#27 1.339 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.339 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.339 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.339 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/helper-globals@8.1.7',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/helper-member-expression-to-functions@8.1.6',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.341 npm warn EBADENGINE Unsupported engine {
+#27 1.341 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.341 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.341 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.341 npm warn EBADENGINE }
+#27 1.342 npm warn EBADENGINE Unsupported engine {
+#27 1.342 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.342 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.342 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.342 npm warn EBADENGINE }
+#27 1.342 npm warn EBADENGINE Unsupported engine {
+#27 1.342 npm warn EBADENGINE   package: '@babel/helper-module-imports@8.1.5',
+#27 1.342 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.342 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.342 npm warn EBADENGINE }
+#27 1.343 npm warn EBADENGINE Unsupported engine {
+#27 1.343 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.343 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.343 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.343 npm warn EBADENGINE }
+#27 1.344 npm warn EBADENGINE Unsupported engine {
+#27 1.344 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.344 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.344 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.344 npm warn EBADENGINE }
+#27 1.344 npm warn EBADENGINE Unsupported engine {
+#27 1.344 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.344 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.344 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.344 npm warn EBADENGINE }
+#27 1.345 npm warn EBADENGINE Unsupported engine {
+#27 1.345 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.345 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.345 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.345 npm warn EBADENGINE }
+#27 1.345 npm warn EBADENGINE Unsupported engine {
+#27 1.345 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.345 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.345 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.345 npm warn EBADENGINE }
+#27 1.346 npm warn EBADENGINE Unsupported engine {
+#27 1.346 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.346 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.346 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.346 npm warn EBADENGINE }
+#27 1.347 npm warn EBADENGINE Unsupported engine {
+#27 1.347 npm warn EBADENGINE   package: '@babel/helper-module-transforms@8.1.5',
+#27 1.347 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.347 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.347 npm warn EBADENGINE }
+#27 1.347 npm warn EBADENGINE Unsupported engine {
+#27 1.347 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.347 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.347 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.347 npm warn EBADENGINE }
+#27 1.348 npm warn EBADENGINE Unsupported engine {
+#27 1.348 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.348 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.348 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.348 npm warn EBADENGINE }
+#27 1.348 npm warn EBADENGINE Unsupported engine {
+#27 1.348 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.348 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.348 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.348 npm warn EBADENGINE }
+#27 1.349 npm warn EBADENGINE Unsupported engine {
+#27 1.349 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.349 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.349 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.349 npm warn EBADENGINE }
+#27 1.349 npm warn EBADENGINE Unsupported engine {
+#27 1.349 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.349 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.349 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.349 npm warn EBADENGINE }
+#27 1.350 npm warn EBADENGINE Unsupported engine {
+#27 1.350 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.350 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.350 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.350 npm warn EBADENGINE }
+#27 1.350 npm warn EBADENGINE Unsupported engine {
+#27 1.350 npm warn EBADENGINE   package: '@babel/helper-optimise-call-expression@8.1.5',
+#27 1.350 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.350 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.350 npm warn EBADENGINE }
+#27 1.351 npm warn EBADENGINE Unsupported engine {
+#27 1.351 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.351 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.351 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.351 npm warn EBADENGINE }
+#27 1.351 npm warn EBADENGINE Unsupported engine {
+#27 1.351 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.351 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.351 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.351 npm warn EBADENGINE }
+#27 1.351 npm warn EBADENGINE Unsupported engine {
+#27 1.351 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.351 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.351 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.351 npm warn EBADENGINE }
+#27 1.352 npm warn EBADENGINE Unsupported engine {
+#27 1.352 npm warn EBADENGINE   package: '@babel/helper-plugin-utils@8.1.5',
+#27 1.352 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.352 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.352 npm warn EBADENGINE }
+#27 1.352 npm warn EBADENGINE Unsupported engine {
+#27 1.352 npm warn EBADENGINE   package: '@babel/helper-replace-supers@8.1.5',
+#27 1.352 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.352 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.352 npm warn EBADENGINE }
+#27 1.352 npm warn EBADENGINE Unsupported engine {
+#27 1.352 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.352 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.352 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.352 npm warn EBADENGINE }
+#27 1.353 npm warn EBADENGINE Unsupported engine {
+#27 1.353 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.353 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.353 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.353 npm warn EBADENGINE }
+#27 1.353 npm warn EBADENGINE Unsupported engine {
+#27 1.353 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.353 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.353 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.353 npm warn EBADENGINE }
+#27 1.353 npm warn EBADENGINE Unsupported engine {
+#27 1.353 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.353 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.353 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.353 npm warn EBADENGINE }
+#27 1.354 npm warn EBADENGINE Unsupported engine {
+#27 1.354 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.354 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.354 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.354 npm warn EBADENGINE }
+#27 1.354 npm warn EBADENGINE Unsupported engine {
+#27 1.354 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.354 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.354 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.354 npm warn EBADENGINE }
+#27 1.354 npm warn EBADENGINE Unsupported engine {
+#27 1.354 npm warn EBADENGINE   package: '@babel/helper-skip-transparent-expression-wrappers@8.1.5',
+#27 1.354 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.354 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.354 npm warn EBADENGINE }
+#27 1.355 npm warn EBADENGINE Unsupported engine {
+#27 1.355 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#27 1.355 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.355 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.355 npm warn EBADENGINE }
+#27 1.355 npm warn EBADENGINE Unsupported engine {
+#27 1.355 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.355 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.355 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.355 npm warn EBADENGINE }
+#27 1.355 npm warn EBADENGINE Unsupported engine {
+#27 1.355 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.355 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.355 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.355 npm warn EBADENGINE }
+#27 1.355 npm warn EBADENGINE Unsupported engine {
+#27 1.355 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.355 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.355 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.355 npm warn EBADENGINE }
+#27 1.356 npm warn EBADENGINE Unsupported engine {
+#27 1.356 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#27 1.356 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.356 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.356 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/helper-validator-option@8.1.5',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/helpers@8.1.7',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.358 npm warn EBADENGINE Unsupported engine {
+#27 1.358 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.358 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.358 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.358 npm warn EBADENGINE }
+#27 1.359 npm warn EBADENGINE Unsupported engine {
+#27 1.359 npm warn EBADENGINE   package: '@babel/plugin-proposal-decorators@8.0.2',
+#27 1.359 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.359 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.359 npm warn EBADENGINE }
+#27 1.359 npm warn EBADENGINE Unsupported engine {
+#27 1.359 npm warn EBADENGINE   package: '@babel/plugin-syntax-decorators@8.1.5',
+#27 1.359 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.359 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.359 npm warn EBADENGINE }
+#27 1.359 npm warn EBADENGINE Unsupported engine {
+#27 1.359 npm warn EBADENGINE   package: '@babel/plugin-syntax-jsx@8.1.5',
+#27 1.359 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.359 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.359 npm warn EBADENGINE }
+#27 1.359 npm warn EBADENGINE Unsupported engine {
+#27 1.359 npm warn EBADENGINE   package: '@babel/plugin-syntax-typescript@8.1.5',
+#27 1.359 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.359 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.359 npm warn EBADENGINE }
+#27 1.360 npm warn EBADENGINE Unsupported engine {
+#27 1.360 npm warn EBADENGINE   package: '@babel/plugin-transform-destructuring@8.1.5',
+#27 1.360 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.360 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.360 npm warn EBADENGINE }
+#27 1.360 npm warn EBADENGINE Unsupported engine {
+#27 1.360 npm warn EBADENGINE   package: '@babel/plugin-transform-explicit-resource-management@8.1.5',
+#27 1.360 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.360 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.360 npm warn EBADENGINE }
+#27 1.360 npm warn EBADENGINE Unsupported engine {
+#27 1.360 npm warn EBADENGINE   package: '@babel/plugin-transform-modules-commonjs@8.1.5',
+#27 1.360 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.360 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.360 npm warn EBADENGINE }
+#27 1.360 npm warn EBADENGINE Unsupported engine {
+#27 1.360 npm warn EBADENGINE   package: '@babel/plugin-transform-react-display-name@8.1.5',
+#27 1.360 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.360 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.360 npm warn EBADENGINE }
+#27 1.361 npm warn EBADENGINE Unsupported engine {
+#27 1.361 npm warn EBADENGINE   package: '@babel/plugin-transform-react-jsx@8.1.5',
+#27 1.361 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.361 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.361 npm warn EBADENGINE }
+#27 1.361 npm warn EBADENGINE Unsupported engine {
+#27 1.361 npm warn EBADENGINE   package: '@babel/plugin-transform-react-jsx-development@8.1.5',
+#27 1.361 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.361 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.361 npm warn EBADENGINE }
+#27 1.362 npm warn EBADENGINE Unsupported engine {
+#27 1.362 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.362 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.362 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.362 npm warn EBADENGINE }
+#27 1.362 npm warn EBADENGINE Unsupported engine {
+#27 1.362 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.362 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.362 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.362 npm warn EBADENGINE }
+#27 1.362 npm warn EBADENGINE Unsupported engine {
+#27 1.362 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.362 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.362 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.362 npm warn EBADENGINE }
+#27 1.362 npm warn EBADENGINE Unsupported engine {
+#27 1.362 npm warn EBADENGINE   package: '@babel/plugin-transform-react-pure-annotations@8.1.5',
+#27 1.362 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.362 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.362 npm warn EBADENGINE }
+#27 1.363 npm warn EBADENGINE Unsupported engine {
+#27 1.363 npm warn EBADENGINE   package: '@babel/plugin-transform-typescript@8.1.7',
+#27 1.363 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.363 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.363 npm warn EBADENGINE }
+#27 1.363 npm warn EBADENGINE Unsupported engine {
+#27 1.363 npm warn EBADENGINE   package: '@babel/preset-react@8.0.1',
+#27 1.363 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.363 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.363 npm warn EBADENGINE }
+#27 1.364 npm warn EBADENGINE Unsupported engine {
+#27 1.364 npm warn EBADENGINE   package: '@babel/preset-typescript@8.0.7',
+#27 1.364 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.364 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.364 npm warn EBADENGINE }
+#27 1.364 npm warn EBADENGINE Unsupported engine {
+#27 1.364 npm warn EBADENGINE   package: '@babel/template@8.1.5',
+#27 1.364 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.364 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.364 npm warn EBADENGINE }
+#27 1.364 npm warn EBADENGINE Unsupported engine {
+#27 1.364 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.364 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.364 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.364 npm warn EBADENGINE }
+#27 1.364 npm warn EBADENGINE Unsupported engine {
+#27 1.364 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.364 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.364 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.364 npm warn EBADENGINE }
+#27 1.365 npm warn EBADENGINE Unsupported engine {
+#27 1.365 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.365 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.365 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.365 npm warn EBADENGINE }
+#27 1.365 npm warn EBADENGINE Unsupported engine {
+#27 1.365 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.365 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.365 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.365 npm warn EBADENGINE }
+#27 1.365 npm warn EBADENGINE Unsupported engine {
+#27 1.365 npm warn EBADENGINE   package: '@babel/traverse@8.0.10',
+#27 1.365 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.365 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.365 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/parser@8.0.10',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 1.368 npm warn EBADENGINE Unsupported engine {
+#27 1.368 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#27 1.368 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#27 1.368 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#27 1.368 npm warn EBADENGINE }
+#27 2.966 npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+#27 3.338 npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+#27 5.927 
+#27 5.927 added 186 packages, and audited 188 packages in 6s
+#27 5.929 
+#27 5.929 32 packages are looking for funding
+#27 5.932   run `npm fund` for details
+#27 5.932 
+#27 5.932 found 0 vulnerabilities
+#27 5.934 npm notice
+#27 5.934 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#27 5.934 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#27 5.934 npm notice To update run: npm install -g npm@12.2.3
+#27 5.934 npm notice
+#27 6.309 npm warn using --force Recommended protections disabled.
+#27 ...
+
+#28 [web build 5/8] RUN npm ci
+#28 1.190 npm warn EBADENGINE Unsupported engine {
+#28 1.190 npm warn EBADENGINE   package: '@babel/compat-data@8.1.7',
+#28 1.190 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.190 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.190 npm warn EBADENGINE }
+#28 1.191 npm warn EBADENGINE Unsupported engine {
+#28 1.191 npm warn EBADENGINE   package: '@babel/core@8.0.10',
+#28 1.191 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.191 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.191 npm warn EBADENGINE }
+#28 1.191 npm warn EBADENGINE Unsupported engine {
+#28 1.191 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.191 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.191 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.191 npm warn EBADENGINE }
+#28 1.192 npm warn EBADENGINE Unsupported engine {
+#28 1.192 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.192 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.192 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.192 npm warn EBADENGINE }
+#28 1.192 npm warn EBADENGINE Unsupported engine {
+#28 1.192 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.192 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.192 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.192 npm warn EBADENGINE }
+#28 1.193 npm warn EBADENGINE Unsupported engine {
+#28 1.193 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.193 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.193 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.193 npm warn EBADENGINE }
+#28 1.193 npm warn EBADENGINE Unsupported engine {
+#28 1.193 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.193 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.193 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.193 npm warn EBADENGINE }
+#28 1.193 npm warn EBADENGINE Unsupported engine {
+#28 1.193 npm warn EBADENGINE   package: '@babel/generator@8.0.10',
+#28 1.193 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.193 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.193 npm warn EBADENGINE }
+#28 1.194 npm warn EBADENGINE Unsupported engine {
+#28 1.194 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.194 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.194 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.194 npm warn EBADENGINE }
+#28 1.195 npm warn EBADENGINE Unsupported engine {
+#28 1.195 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.195 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.195 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.195 npm warn EBADENGINE }
+#28 1.195 npm warn EBADENGINE Unsupported engine {
+#28 1.195 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.195 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.195 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.195 npm warn EBADENGINE }
+#28 1.195 npm warn EBADENGINE Unsupported engine {
+#28 1.195 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.195 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.195 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.195 npm warn EBADENGINE }
+#28 1.196 npm warn EBADENGINE Unsupported engine {
+#28 1.196 npm warn EBADENGINE   package: '@babel/helper-annotate-as-pure@8.1.5',
+#28 1.196 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.196 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.196 npm warn EBADENGINE }
+#28 1.196 npm warn EBADENGINE Unsupported engine {
+#28 1.196 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.196 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.196 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.196 npm warn EBADENGINE }
+#28 1.196 npm warn EBADENGINE Unsupported engine {
+#28 1.196 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.196 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.196 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.196 npm warn EBADENGINE }
+#28 1.196 npm warn EBADENGINE Unsupported engine {
+#28 1.196 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.196 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.196 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.196 npm warn EBADENGINE }
+#28 1.197 npm warn EBADENGINE Unsupported engine {
+#28 1.197 npm warn EBADENGINE   package: '@babel/helper-compilation-targets@8.1.5',
+#28 1.197 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.197 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.197 npm warn EBADENGINE }
+#28 1.197 npm warn EBADENGINE Unsupported engine {
+#28 1.197 npm warn EBADENGINE   package: '@babel/helper-create-class-features-plugin@8.1.6',
+#28 1.197 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.197 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.197 npm warn EBADENGINE }
+#28 1.197 npm warn EBADENGINE Unsupported engine {
+#28 1.197 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.197 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.197 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.197 npm warn EBADENGINE }
+#28 1.197 npm warn EBADENGINE Unsupported engine {
+#28 1.197 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.197 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.197 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.197 npm warn EBADENGINE }
+#28 1.198 npm warn EBADENGINE Unsupported engine {
+#28 1.198 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.198 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.198 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.198 npm warn EBADENGINE }
+#28 1.198 npm warn EBADENGINE Unsupported engine {
+#28 1.198 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.198 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.198 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.198 npm warn EBADENGINE }
+#28 1.198 npm warn EBADENGINE Unsupported engine {
+#28 1.198 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.198 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.198 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.198 npm warn EBADENGINE }
+#28 1.198 npm warn EBADENGINE Unsupported engine {
+#28 1.198 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.198 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.198 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.198 npm warn EBADENGINE }
+#28 1.199 npm warn EBADENGINE Unsupported engine {
+#28 1.199 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.199 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.199 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.199 npm warn EBADENGINE }
+#28 1.199 npm warn EBADENGINE Unsupported engine {
+#28 1.199 npm warn EBADENGINE   package: '@babel/helper-globals@8.1.7',
+#28 1.199 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.199 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.199 npm warn EBADENGINE }
+#28 1.199 npm warn EBADENGINE Unsupported engine {
+#28 1.199 npm warn EBADENGINE   package: '@babel/helper-member-expression-to-functions@8.1.6',
+#28 1.199 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.199 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.199 npm warn EBADENGINE }
+#28 1.200 npm warn EBADENGINE Unsupported engine {
+#28 1.200 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.200 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.200 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.200 npm warn EBADENGINE }
+#28 1.200 npm warn EBADENGINE Unsupported engine {
+#28 1.200 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.200 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.200 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.200 npm warn EBADENGINE }
+#28 1.200 npm warn EBADENGINE Unsupported engine {
+#28 1.200 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.200 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.200 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.200 npm warn EBADENGINE }
+#28 1.200 npm warn EBADENGINE Unsupported engine {
+#28 1.200 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.200 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.200 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.200 npm warn EBADENGINE }
+#28 1.200 npm warn EBADENGINE Unsupported engine {
+#28 1.200 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.200 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.200 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.200 npm warn EBADENGINE }
+#28 1.201 npm warn EBADENGINE Unsupported engine {
+#28 1.201 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.201 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.201 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.201 npm warn EBADENGINE }
+#28 1.201 npm warn EBADENGINE Unsupported engine {
+#28 1.201 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.201 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.201 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.201 npm warn EBADENGINE }
+#28 1.201 npm warn EBADENGINE Unsupported engine {
+#28 1.201 npm warn EBADENGINE   package: '@babel/helper-module-imports@8.1.5',
+#28 1.201 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.201 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.201 npm warn EBADENGINE }
+#28 1.201 npm warn EBADENGINE Unsupported engine {
+#28 1.201 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.201 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.201 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.201 npm warn EBADENGINE }
+#28 1.201 npm warn EBADENGINE Unsupported engine {
+#28 1.201 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.201 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.201 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.201 npm warn EBADENGINE }
+#28 1.202 npm warn EBADENGINE Unsupported engine {
+#28 1.202 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.202 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.202 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.202 npm warn EBADENGINE }
+#28 1.202 npm warn EBADENGINE Unsupported engine {
+#28 1.202 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.202 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.202 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.202 npm warn EBADENGINE }
+#28 1.202 npm warn EBADENGINE Unsupported engine {
+#28 1.202 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.202 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.202 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.202 npm warn EBADENGINE }
+#28 1.202 npm warn EBADENGINE Unsupported engine {
+#28 1.202 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.202 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.202 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.202 npm warn EBADENGINE }
+#28 1.203 npm warn EBADENGINE Unsupported engine {
+#28 1.203 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.203 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.203 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.203 npm warn EBADENGINE }
+#28 1.203 npm warn EBADENGINE Unsupported engine {
+#28 1.203 npm warn EBADENGINE   package: '@babel/helper-module-transforms@8.1.5',
+#28 1.203 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.203 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.203 npm warn EBADENGINE }
+#28 1.203 npm warn EBADENGINE Unsupported engine {
+#28 1.203 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.203 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.203 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.203 npm warn EBADENGINE }
+#28 1.203 npm warn EBADENGINE Unsupported engine {
+#28 1.203 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.203 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.203 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.203 npm warn EBADENGINE }
+#28 1.204 npm warn EBADENGINE Unsupported engine {
+#28 1.204 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.204 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.204 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.204 npm warn EBADENGINE }
+#28 1.204 npm warn EBADENGINE Unsupported engine {
+#28 1.204 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.204 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.204 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.204 npm warn EBADENGINE }
+#28 1.204 npm warn EBADENGINE Unsupported engine {
+#28 1.204 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.204 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.204 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.204 npm warn EBADENGINE }
+#28 1.204 npm warn EBADENGINE Unsupported engine {
+#28 1.204 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.204 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.204 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.204 npm warn EBADENGINE }
+#28 1.205 npm warn EBADENGINE Unsupported engine {
+#28 1.205 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.205 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.205 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.205 npm warn EBADENGINE }
+#28 1.205 npm warn EBADENGINE Unsupported engine {
+#28 1.205 npm warn EBADENGINE   package: '@babel/helper-optimise-call-expression@8.1.5',
+#28 1.205 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.205 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.205 npm warn EBADENGINE }
+#28 1.205 npm warn EBADENGINE Unsupported engine {
+#28 1.205 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.205 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.205 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.205 npm warn EBADENGINE }
+#28 1.205 npm warn EBADENGINE Unsupported engine {
+#28 1.205 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.205 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.205 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.205 npm warn EBADENGINE }
+#28 1.206 npm warn EBADENGINE Unsupported engine {
+#28 1.206 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.206 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.206 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.206 npm warn EBADENGINE }
+#28 1.206 npm warn EBADENGINE Unsupported engine {
+#28 1.206 npm warn EBADENGINE   package: '@babel/helper-plugin-utils@8.1.5',
+#28 1.206 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.206 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.206 npm warn EBADENGINE }
+#28 1.206 npm warn EBADENGINE Unsupported engine {
+#28 1.206 npm warn EBADENGINE   package: '@babel/helper-replace-supers@8.1.5',
+#28 1.206 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.206 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.206 npm warn EBADENGINE }
+#28 1.206 npm warn EBADENGINE Unsupported engine {
+#28 1.206 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.206 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.206 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.206 npm warn EBADENGINE }
+#28 1.206 npm warn EBADENGINE Unsupported engine {
+#28 1.206 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.206 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.206 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.206 npm warn EBADENGINE }
+#28 1.207 npm warn EBADENGINE Unsupported engine {
+#28 1.207 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.207 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.207 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.207 npm warn EBADENGINE }
+#28 1.207 npm warn EBADENGINE Unsupported engine {
+#28 1.207 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.207 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.207 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.207 npm warn EBADENGINE }
+#28 1.207 npm warn EBADENGINE Unsupported engine {
+#28 1.207 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.207 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.207 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.207 npm warn EBADENGINE }
+#28 1.207 npm warn EBADENGINE Unsupported engine {
+#28 1.207 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.207 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.207 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.207 npm warn EBADENGINE }
+#28 1.207 npm warn EBADENGINE Unsupported engine {
+#28 1.207 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.207 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.207 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.207 npm warn EBADENGINE }
+#28 1.208 npm warn EBADENGINE Unsupported engine {
+#28 1.208 npm warn EBADENGINE   package: '@babel/helper-skip-transparent-expression-wrappers@8.1.5',
+#28 1.208 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.208 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.208 npm warn EBADENGINE }
+#28 1.208 npm warn EBADENGINE Unsupported engine {
+#28 1.208 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.208 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.208 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.208 npm warn EBADENGINE }
+#28 1.208 npm warn EBADENGINE Unsupported engine {
+#28 1.208 npm warn EBADENGINE   package: '@babel/generator@8.1.7',
+#28 1.208 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.208 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.208 npm warn EBADENGINE }
+#28 1.208 npm warn EBADENGINE Unsupported engine {
+#28 1.208 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.208 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.208 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.208 npm warn EBADENGINE }
+#28 1.208 npm warn EBADENGINE Unsupported engine {
+#28 1.208 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.208 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.208 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.208 npm warn EBADENGINE }
+#28 1.209 npm warn EBADENGINE Unsupported engine {
+#28 1.209 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.209 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.209 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.209 npm warn EBADENGINE }
+#28 1.213 npm warn EBADENGINE Unsupported engine {
+#28 1.213 npm warn EBADENGINE   package: '@babel/traverse@8.1.7',
+#28 1.213 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.213 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.213 npm warn EBADENGINE }
+#28 1.213 npm warn EBADENGINE Unsupported engine {
+#28 1.213 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.213 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.213 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.213 npm warn EBADENGINE }
+#28 1.213 npm warn EBADENGINE Unsupported engine {
+#28 1.213 npm warn EBADENGINE   package: '@babel/helper-validator-option@8.1.5',
+#28 1.213 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.213 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.213 npm warn EBADENGINE }
+#28 1.213 npm warn EBADENGINE Unsupported engine {
+#28 1.213 npm warn EBADENGINE   package: '@babel/helpers@8.1.7',
+#28 1.213 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.213 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.213 npm warn EBADENGINE }
+#28 1.214 npm warn EBADENGINE Unsupported engine {
+#28 1.214 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.214 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.214 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.214 npm warn EBADENGINE }
+#28 1.214 npm warn EBADENGINE Unsupported engine {
+#28 1.214 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.214 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.214 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.214 npm warn EBADENGINE }
+#28 1.214 npm warn EBADENGINE Unsupported engine {
+#28 1.214 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.214 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.214 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.214 npm warn EBADENGINE }
+#28 1.214 npm warn EBADENGINE Unsupported engine {
+#28 1.214 npm warn EBADENGINE   package: '@babel/plugin-proposal-decorators@8.0.2',
+#28 1.214 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.214 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.214 npm warn EBADENGINE }
+#28 1.215 npm warn EBADENGINE Unsupported engine {
+#28 1.215 npm warn EBADENGINE   package: '@babel/plugin-syntax-decorators@8.1.5',
+#28 1.215 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.215 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.215 npm warn EBADENGINE }
+#28 1.215 npm warn EBADENGINE Unsupported engine {
+#28 1.215 npm warn EBADENGINE   package: '@babel/plugin-syntax-jsx@8.1.5',
+#28 1.215 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.215 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.215 npm warn EBADENGINE }
+#28 1.215 npm warn EBADENGINE Unsupported engine {
+#28 1.215 npm warn EBADENGINE   package: '@babel/plugin-syntax-typescript@8.1.5',
+#28 1.215 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.215 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.215 npm warn EBADENGINE }
+#28 1.215 npm warn EBADENGINE Unsupported engine {
+#28 1.215 npm warn EBADENGINE   package: '@babel/plugin-transform-destructuring@8.1.5',
+#28 1.215 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.215 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.215 npm warn EBADENGINE }
+#28 1.215 npm warn EBADENGINE Unsupported engine {
+#28 1.215 npm warn EBADENGINE   package: '@babel/plugin-transform-explicit-resource-management@8.1.5',
+#28 1.215 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.215 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.215 npm warn EBADENGINE }
+#28 1.216 npm warn EBADENGINE Unsupported engine {
+#28 1.216 npm warn EBADENGINE   package: '@babel/plugin-transform-modules-commonjs@8.1.5',
+#28 1.216 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.216 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.216 npm warn EBADENGINE }
+#28 1.216 npm warn EBADENGINE Unsupported engine {
+#28 1.216 npm warn EBADENGINE   package: '@babel/plugin-transform-react-display-name@8.1.5',
+#28 1.216 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.216 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.216 npm warn EBADENGINE }
+#28 1.216 npm warn EBADENGINE Unsupported engine {
+#28 1.216 npm warn EBADENGINE   package: '@babel/plugin-transform-react-jsx@8.1.5',
+#28 1.216 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.216 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.216 npm warn EBADENGINE }
+#28 1.216 npm warn EBADENGINE Unsupported engine {
+#28 1.216 npm warn EBADENGINE   package: '@babel/plugin-transform-react-jsx-development@8.1.5',
+#28 1.216 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.216 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.216 npm warn EBADENGINE }
+#28 1.217 npm warn EBADENGINE Unsupported engine {
+#28 1.217 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.217 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.217 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.217 npm warn EBADENGINE }
+#28 1.217 npm warn EBADENGINE Unsupported engine {
+#28 1.217 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.217 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.217 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.217 npm warn EBADENGINE }
+#28 1.217 npm warn EBADENGINE Unsupported engine {
+#28 1.217 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.217 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.217 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.217 npm warn EBADENGINE }
+#28 1.217 npm warn EBADENGINE Unsupported engine {
+#28 1.217 npm warn EBADENGINE   package: '@babel/plugin-transform-react-pure-annotations@8.1.5',
+#28 1.217 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.217 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.217 npm warn EBADENGINE }
+#28 1.217 npm warn EBADENGINE Unsupported engine {
+#28 1.217 npm warn EBADENGINE   package: '@babel/plugin-transform-typescript@8.1.7',
+#28 1.217 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.217 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.217 npm warn EBADENGINE }
+#28 1.218 npm warn EBADENGINE Unsupported engine {
+#28 1.218 npm warn EBADENGINE   package: '@babel/preset-react@8.0.1',
+#28 1.218 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.218 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.218 npm warn EBADENGINE }
+#28 1.218 npm warn EBADENGINE Unsupported engine {
+#28 1.218 npm warn EBADENGINE   package: '@babel/preset-typescript@8.0.7',
+#28 1.218 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.218 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.218 npm warn EBADENGINE }
+#28 1.218 npm warn EBADENGINE Unsupported engine {
+#28 1.218 npm warn EBADENGINE   package: '@babel/template@8.1.5',
+#28 1.218 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.218 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.218 npm warn EBADENGINE }
+#28 1.218 npm warn EBADENGINE Unsupported engine {
+#28 1.218 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.218 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.218 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.218 npm warn EBADENGINE }
+#28 1.219 npm warn EBADENGINE Unsupported engine {
+#28 1.219 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.219 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.219 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.219 npm warn EBADENGINE }
+#28 1.219 npm warn EBADENGINE Unsupported engine {
+#28 1.219 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.219 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.219 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.219 npm warn EBADENGINE }
+#28 1.219 npm warn EBADENGINE Unsupported engine {
+#28 1.219 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.219 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.219 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.219 npm warn EBADENGINE }
+#28 1.219 npm warn EBADENGINE Unsupported engine {
+#28 1.219 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.219 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.219 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.219 npm warn EBADENGINE }
+#28 1.220 npm warn EBADENGINE Unsupported engine {
+#28 1.220 npm warn EBADENGINE   package: '@babel/traverse@8.0.10',
+#28 1.220 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.220 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.220 npm warn EBADENGINE }
+#28 1.220 npm warn EBADENGINE Unsupported engine {
+#28 1.220 npm warn EBADENGINE   package: '@babel/code-frame@8.1.5',
+#28 1.220 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.220 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.220 npm warn EBADENGINE }
+#28 1.221 npm warn EBADENGINE Unsupported engine {
+#28 1.221 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.221 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.221 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.221 npm warn EBADENGINE }
+#28 1.221 npm warn EBADENGINE Unsupported engine {
+#28 1.221 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.221 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.221 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.221 npm warn EBADENGINE }
+#28 1.221 npm warn EBADENGINE Unsupported engine {
+#28 1.221 npm warn EBADENGINE   package: '@babel/parser@8.1.7',
+#28 1.221 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.221 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.221 npm warn EBADENGINE }
+#28 1.221 npm warn EBADENGINE Unsupported engine {
+#28 1.221 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.221 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.221 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.221 npm warn EBADENGINE }
+#28 1.224 npm warn EBADENGINE Unsupported engine {
+#28 1.224 npm warn EBADENGINE   package: '@babel/helper-string-parser@8.1.5',
+#28 1.224 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.224 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.224 npm warn EBADENGINE }
+#28 1.224 npm warn EBADENGINE Unsupported engine {
+#28 1.224 npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.1.5',
+#28 1.224 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.224 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.224 npm warn EBADENGINE }
+#28 1.224 npm warn EBADENGINE Unsupported engine {
+#28 1.224 npm warn EBADENGINE   package: '@babel/parser@8.0.10',
+#28 1.224 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.224 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.224 npm warn EBADENGINE }
+#28 1.224 npm warn EBADENGINE Unsupported engine {
+#28 1.224 npm warn EBADENGINE   package: '@babel/types@8.1.6',
+#28 1.224 npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+#28 1.224 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.224 npm warn EBADENGINE }
+#28 1.228 npm warn EBADENGINE Unsupported engine {
+#28 1.228 npm warn EBADENGINE   package: 'jsdom@31.2.0',
+#28 1.228 npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+#28 1.228 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.228 npm warn EBADENGINE }
+#28 1.228 npm warn EBADENGINE Unsupported engine {
+#28 1.228 npm warn EBADENGINE   package: 'undici@8.14.1',
+#28 1.228 npm warn EBADENGINE   required: { node: '>=22.19.0' },
+#28 1.228 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.228 npm warn EBADENGINE }
+#28 1.228 npm warn EBADENGINE Unsupported engine {
+#28 1.228 npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+#28 1.228 npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+#28 1.228 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#28 1.228 npm warn EBADENGINE }
+#28 ...
+
+#27 [worker 5/8] RUN npm ci --omit=dev && npm cache clean --force
+#27 DONE 7.4s
+
+#29 [api 6/8] COPY backend/src ./src
+#29 DONE 0.2s
+
+#30 [worker 7/8] COPY backend/scripts ./scripts
+#30 DONE 0.0s
+
+#31 [ml  5/10] RUN pip install --no-cache-dir -r requirements.txt
+#31 2.110 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 1))
+#31 2.134   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#31 2.143 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#31 2.148   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#31 2.165 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#31 2.169   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#31 2.180 Collecting boolean.py==5.0 (from -r requirements.txt (line 4))
+#31 2.185   Downloading boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+#31 2.202 Collecting CacheControl==0.15.0 (from -r requirements.txt (line 5))
+#31 2.206   Downloading cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+#31 2.223 Collecting certifi==2026.11.20 (from -r requirements.txt (line 6))
+#31 2.227   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#31 2.395 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 7))
+#31 2.400   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#31 2.426 Collecting click==8.5.1 (from -r requirements.txt (line 8))
+#31 2.431   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#31 2.475 Collecting cloudpickle==3.1.3 (from -r requirements.txt (line 9))
+#31 2.481   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#31 2.503 Collecting colorama==0.4.6 (from -r requirements.txt (line 10))
+#31 2.507   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#31 3.124 Collecting coverage==7.18.0 (from -r requirements.txt (line 11))
+#31 3.128   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#31 3.168 Collecting cyclonedx-python-lib==11.14.0 (from -r requirements.txt (line 12))
+#31 3.174   Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+#31 3.190 Collecting defusedxml==0.7.1 (from -r requirements.txt (line 13))
+#31 3.196   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+#31 3.205 Collecting et_xmlfile==2.0.0 (from -r requirements.txt (line 14))
+#31 3.209   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#31 3.286 Collecting fastapi==0.167.0 (from -r requirements.txt (line 15))
+#31 3.291   Downloading fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+#31 3.344 Collecting filelock==4.5.0 (from -r requirements.txt (line 16))
+#31 3.352   Downloading filelock-4.5.0-py3-none-any.whl.metadata (2.3 kB)
+#31 3.360 Collecting h11==0.16.0 (from -r requirements.txt (line 17))
+#31 3.365   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#31 3.395 Collecting httpcore==1.0.9 (from -r requirements.txt (line 18))
+#31 3.397   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#31 3.425 Collecting httpx==0.29.0 (from -r requirements.txt (line 19))
+#31 3.430   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#31 4.365 Collecting hypothesis==6.173.2 (from -r requirements.txt (line 20))
+#31 4.370   Downloading hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+#31 4.400 Collecting idna==3.22 (from -r requirements.txt (line 21))
+#31 4.406   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#31 4.417 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 22))
+#31 4.421   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#31 4.447 Collecting joblib==1.6.0 (from -r requirements.txt (line 23))
+#31 4.452   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#31 4.537 Collecting license-expression==30.4.4 (from -r requirements.txt (line 24))
+#31 4.541   Downloading license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+#31 4.563 Collecting markdown-it-py==4.3.0 (from -r requirements.txt (line 25))
+#31 4.567   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#31 4.585 Collecting mdurl==0.1.2 (from -r requirements.txt (line 26))
+#31 4.588   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#31 4.693 Collecting msgpack==1.2.4 (from -r requirements.txt (line 27))
+#31 4.698   Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#31 4.777 Collecting narwhals==2.31.0 (from -r requirements.txt (line 28))
+#31 4.782   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#31 5.043 Collecting numpy==2.5.5 (from -r requirements.txt (line 29))
+#31 5.047   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#31 5.064 Collecting openpyxl==3.1.5 (from -r requirements.txt (line 30))
+#31 5.068   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#31 5.091 Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 31))
+#31 5.095   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#31 5.115 Collecting packageurl-python==0.17.6 (from -r requirements.txt (line 32))
+#31 5.119   Downloading packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+#31 5.138 Collecting packaging==26.4 (from -r requirements.txt (line 33))
+#31 5.143   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#31 5.298 Collecting pandas==3.1.2 (from -r requirements.txt (line 34))
+#31 5.303   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#31 5.331 Collecting pip-requirements-parser==32.0.1 (from -r requirements.txt (line 35))
+#31 5.333   Downloading pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+#31 5.353 Collecting pip_api==0.0.35 (from -r requirements.txt (line 36))
+#31 5.357   Downloading pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+#31 5.381 Collecting pip_audit==2.10.1 (from -r requirements.txt (line 37))
+#31 5.385   Downloading pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+#31 5.419 Collecting platformdirs==4.14.10 (from -r requirements.txt (line 38))
+#31 5.423   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+#31 5.435 Collecting pluggy==1.7.0 (from -r requirements.txt (line 39))
+#31 5.444   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#31 5.463 Collecting py-serializable==2.2.0 (from -r requirements.txt (line 40))
+#31 5.468   Downloading py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+#31 5.697 Collecting pydantic==2.14.4 (from -r requirements.txt (line 41))
+#31 5.703   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#31 5.735 Collecting pydantic-settings==2.16.4 (from -r requirements.txt (line 42))
+#31 5.738   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#31 6.710 Collecting pydantic_core==2.50.5 (from -r requirements.txt (line 43))
+#31 6.714   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#31 6.734 Collecting Pygments==2.21.0 (from -r requirements.txt (line 44))
+#31 6.738   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#31 6.771 Collecting pyparsing==3.3.3 (from -r requirements.txt (line 45))
+#31 6.775   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#31 6.812 Collecting pytest==9.2.0 (from -r requirements.txt (line 46))
+#31 6.816   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#31 6.839 Collecting pytest-cov==7.1.0 (from -r requirements.txt (line 47))
+#31 6.845   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+#31 6.861 Collecting python-dateutil==4.0.0 (from -r requirements.txt (line 48))
+#31 6.865   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#31 6.899 Collecting python-dotenv==1.2.4 (from -r requirements.txt (line 49))
+#31 6.899   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#31 6.938 Collecting requests==2.34.2 (from -r requirements.txt (line 50))
+#31 6.941   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#31 7.021 Collecting rich==15.0.0 (from -r requirements.txt (line 51))
+#31 7.027   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#31 7.155 Collecting scikit-learn==1.10.0 (from -r requirements.txt (line 52))
+#31 7.165   Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#31 7.365 Collecting scipy==1.18.1 (from -r requirements.txt (line 53))
+#31 7.372   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#31 7.407 Collecting sortedcontainers==2.4.0 (from -r requirements.txt (line 54))
+#31 7.418   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#31 7.472 Collecting starlette==1.10.0 (from -r requirements.txt (line 55))
+#31 7.480   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#31 7.492 Collecting threadpoolctl==3.8.0 (from -r requirements.txt (line 56))
+#31 7.496   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#31 7.535 Collecting tomli==2.5.0 (from -r requirements.txt (line 57))
+#31 7.549   Downloading tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+#31 7.559 Collecting tomli_w==1.2.0 (from -r requirements.txt (line 58))
+#31 7.563   Downloading tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+#31 7.571 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 59))
+#31 7.577   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#31 7.594 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 60))
+#31 7.597   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#31 7.622 Collecting tzdata==2026.6 (from -r requirements.txt (line 61))
+#31 7.626   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#31 7.684 Collecting urllib3==2.8.0 (from -r requirements.txt (line 62))
+#31 7.689   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#31 7.756 Collecting uvicorn==0.56.0 (from -r requirements.txt (line 63))
+#31 7.761   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#31 7.814 Collecting xgboost==3.4.1 (from -r requirements.txt (line 64))
+#31 7.823   Downloading xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+#31 8.028 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (from pip_api==0.0.35->-r requirements.txt (line 36)) (25.0.1)
+#31 8.396 Collecting nvidia-nccl-cu13 (from xgboost==3.4.1->-r requirements.txt (line 64))
+#31 8.403   Downloading nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+#31 8.448 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#31 8.453 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#31 8.459 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#31 8.462 Downloading boolean_py-5.0-py3-none-any.whl (26 kB)
+#31 8.472 Downloading cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+#31 8.475 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#31 8.480 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#31 8.486 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#31 8.491 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#31 8.497 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#31 8.503 Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+#31 8.511 Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+#31 8.517    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 540.0/540.0 kB 467.4 MB/s eta 0:00:00
+#31 8.522 Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+#31 8.528 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#31 8.533 Downloading fastapi-0.167.0-py3-none-any.whl (161 kB)
+#31 8.537 Downloading filelock-4.5.0-py3-none-any.whl (249 kB)
+#31 8.542 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#31 8.546 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#31 8.550 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#31 8.555 Downloading hypothesis-6.173.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+#31 8.562    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 490.2 MB/s eta 0:00:00
+#31 8.567 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#31 8.571 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#31 8.575 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#31 8.580 Downloading license_expression-30.4.4-py3-none-any.whl (120 kB)
+#31 8.585 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#31 8.589 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#31 8.595 Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+#31 8.601 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#31 8.610 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#31 8.646    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 506.8 MB/s eta 0:00:00
+#31 8.651 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#31 8.657 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#31 8.662 Downloading packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+#31 8.667 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#31 8.671 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#31 8.720    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 297.1 MB/s eta 0:00:00
+#31 8.725 Downloading pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+#31 8.729 Downloading pip_api-0.0.35-py3-none-any.whl (123 kB)
+#31 8.733 Downloading pip_audit-2.10.1-py3-none-any.whl (62 kB)
+#31 8.737 Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+#31 8.743 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#31 8.747 Downloading py_serializable-2.2.0-py3-none-any.whl (23 kB)
+#31 8.750 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#31 8.757 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#31 8.760 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#31 8.769    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 500.1 MB/s eta 0:00:00
+#31 8.773 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#31 8.778    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 541.4 MB/s eta 0:00:00
+#31 8.782 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#31 8.786 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#31 8.791 Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+#31 8.794 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#31 8.797 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#31 8.801 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#31 8.805 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#31 8.810 Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+#31 8.830    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 540.0 MB/s eta 0:00:00
+#31 8.835 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#31 8.938    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 354.6 MB/s eta 0:00:00
+#31 8.944 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#31 8.948 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#31 8.955 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#31 8.962 Downloading tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (286 kB)
+#31 8.967 Downloading tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+#31 8.971 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#31 8.976 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#31 8.979 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#31 8.984 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#31 8.989 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#31 8.997 Downloading xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+#31 9.177    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.6/57.6 MB 325.7 MB/s eta 0:00:00
+#31 9.184 Downloading nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+#31 9.777    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.6/206.6 MB 351.2 MB/s eta 0:00:00
+#31 10.42 Installing collected packages: sortedcontainers, boolean.py, urllib3, tzdata, typing_extensions, tomli_w, tomli, threadpoolctl, python-dotenv, pyparsing, Pygments, pluggy, platformdirs, pip_api, packaging, packageurl-python, nvidia-nccl-cu13, numpy, narwhals, msgpack, mdurl, license-expression, iniconfig, idna, hypothesis, h11, filelock, et_xmlfile, defusedxml, coverage, colorama, cloudpickle, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, py-serializable, pip-requirements-parser, opentelemetry-api, openpyxl, markdown-it-py, joblib, httpcore, anyio, xgboost, starlette, scikit-learn, rich, pytest-cov, pydantic, pandas, httpx, cyclonedx-python-lib, CacheControl, pydantic-settings, fastapi, pip_audit
+#31 ...
+
+#28 [web build 5/8] RUN npm ci
+#28 11.08 
+#28 11.08 added 466 packages, and audited 474 packages in 11s
+#28 11.08 
+#28 11.08 81 packages are looking for funding
+#28 11.08   run `npm fund` for details
+#28 11.08 
+#28 11.08 5 moderate severity vulnerabilities
+#28 11.08 
+#28 11.08 To address issues that do not require attention, run:
+#28 11.08   npm audit fix
+#28 11.08 
+#28 11.08 Some issues need review, and may require choosing
+#28 11.08 a different dependency.
+#28 11.08 
+#28 11.08 Run `npm audit` for details.
+#28 11.09 npm notice
+#28 11.09 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#28 11.09 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#28 11.09 npm notice To update run: npm install -g npm@12.2.3
+#28 11.09 npm notice
+#28 DONE 12.7s
+
+#32 [api 8/8] RUN mkdir -p /app/uploads && chown -R node:node /app
+#32 ...
+
+#33 [web build 6/8] COPY frontend/index.html frontend/vite.config.js ./
+#33 DONE 0.4s
+
+#34 [web build 7/8] COPY frontend/src ./src
+#34 DONE 0.0s
+
+#35 [web build 8/8] RUN npm run build
+#35 0.356 
+#35 0.356 > supplychainx-frontend@1.0.0 build
+#35 0.356 > vite build
+#35 0.356 
+#35 1.034 vite v8.4.2 building client environment for production...
+#35 1.092 transforming...
+#35 ...
+
+#32 [api 8/8] RUN mkdir -p /app/uploads && chown -R node:node /app
+#32 DONE 6.7s
+
+#36 [worker] exporting to image
+#36 exporting layers
+#36 ...
+
+#35 [web build 8/8] RUN npm run build
+#35 1.605 ✓ 867 modules transformed.
+#35 1.719 rendering chunks...
+#35 1.993 computing gzip size...
+#35 2.016 dist/index.html                     0.48 kB │ gzip:   0.32 kB
+#35 2.016 dist/assets/index-B-pNGOw3.css     29.31 kB │ gzip:   6.04 kB
+#35 2.016 dist/assets/index-OFjv_QXV.js   1,059.60 kB │ gzip: 302.14 kB
+#35 2.016 
+#35 2.017 [plugin builtin:vite-reporter] 
+#35 2.017 (!) Some chunks are larger than 500 kB after minification. Consider:
+#35 2.017 - Using dynamic import() to code-split the application
+#35 2.017 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+#35 2.017 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#35 2.020 ✓ built in 978ms
+#35 DONE 2.1s
+
+#37 [api] exporting to image
+#37 ...
+
+#38 [web stage-1 3/4] COPY --from=build /app/dist /usr/share/nginx/html
+#38 DONE 0.0s
+
+#39 [web stage-1 4/4] RUN sed -i 's|/run/nginx.pid|/tmp/nginx.pid|g; s|/var/run/nginx.pid|/tmp/nginx.pid|g' /etc/nginx/nginx.conf   && chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d   && touch /tmp/nginx.pid && chown nginx:nginx /tmp/nginx.pid
+#39 DONE 0.2s
+
+#31 [ml  5/10] RUN pip install --no-cache-dir -r requirements.txt
+#31 ...
+
+#40 [web] exporting to image
+#40 exporting layers 0.2s done
+#40 exporting manifest sha256:2ded4342fb580e505a575f39587d9eb0b111c2562d23b43156468beddc117913 done
+#40 exporting config sha256:a4d030480384816d80ef62eafecd068fdbc10f0d9b9210a8a798be93f6e6bab2 0.0s done
+#40 exporting attestation manifest sha256:cbd40d6a1f29910da0f4e4ba366ecf0b17b74e47a83b40e1487bcca938e6cfd2 0.0s done
+#40 exporting manifest list sha256:893071551adfc68d1bb19c43b58f26c3ab071e468eaa629d953aa89d4e6cb46d done
+#40 naming to docker.io/library/supplychainx-web:latest done
+#40 unpacking to docker.io/library/supplychainx-web:latest 0.1s done
+#40 DONE 0.3s
+
+#41 [web] resolving provenance for metadata file
+#41 DONE 0.0s
+
+#37 [api] exporting to image
+#37 exporting layers 3.5s done
+#37 exporting manifest sha256:640c2b289448e018dd54015180be57904a231aa5e6890aa967cca016a631e430 done
+#37 exporting config sha256:386960fa4b947527c924abe079f1dc7b03213e29ad647c029f1106f02f94bb32 done
+#37 exporting attestation manifest sha256:3efedb1274649af7f1dc485db79403064cbd1da3b5ce9e93a663f208729fbc3a done
+#37 exporting manifest list sha256:dde05e23f1e206541bec1f670019562187c828d67d27ae4ed0082bc83c863801 done
+#37 naming to docker.io/library/supplychainx-api:latest done
+#37 unpacking to docker.io/library/supplychainx-api:latest
+#37 unpacking to docker.io/library/supplychainx-api:latest 3.7s done
+#37 DONE 7.3s
+
+#36 [worker] exporting to image
+#36 exporting layers 3.5s done
+#36 exporting manifest sha256:36778b3dc93d6d733afe6355ec0b6e4af4c7b9ae2fd9917e1809dc32e943fb69 done
+#36 exporting config sha256:c1e0d7b5044a4d5b9ebc710feafbeb944cc8dca3540e5d4a0efe2252c01dc70a done
+#36 exporting attestation manifest sha256:daff73fe0875420bf13b1522c4e3e28a10307ca831d2336f33f9090539b3d4d6 done
+#36 exporting manifest list sha256:a015c7e8e7e6dd364161d2208e742fae989578347ce42cf2d248b6658fa99201 done
+#36 naming to docker.io/library/supplychainx-worker:latest done
+#36 unpacking to docker.io/library/supplychainx-worker:latest 3.7s done
+#36 DONE 7.3s
+
+#42 [worker] resolving provenance for metadata file
+#42 DONE 0.0s
+
+#43 [api] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#31 [ml  5/10] RUN pip install --no-cache-dir -r requirements.txt
+#31 32.59 Successfully installed CacheControl-0.15.0 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 boolean.py-5.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 coverage-7.18.0 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 et_xmlfile-2.0.0 fastapi-0.167.0 filelock-4.5.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 joblib-1.6.0 license-expression-30.4.4 markdown-it-py-4.3.0 mdurl-0.1.2 msgpack-1.2.4 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 openpyxl-3.1.5 opentelemetry-api-1.46.1 packageurl-python-0.17.6 packaging-26.4 pandas-3.1.2 pip-requirements-parser-32.0.1 pip_api-0.0.35 pip_audit-2.10.1 platformdirs-4.14.10 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pyparsing-3.3.3 pytest-9.2.0 pytest-cov-7.1.0 python-dateutil-4.0.0 python-dotenv-1.2.4 requests-2.34.2 rich-15.0.0 scikit-learn-1.10.0 scipy-1.18.1 sortedcontainers-2.4.0 starlette-1.10.0 threadpoolctl-3.8.0 tomli-2.5.0 tomli_w-1.2.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.56.0 xgboost-3.4.1
+#31 32.59 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#31 32.65 
+#31 32.65 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#31 32.65 [notice] To update, run: pip install --upgrade pip
+#31 DONE 33.4s
+
+#44 [ml  6/10] COPY shared /shared
+#44 DONE 0.1s
+
+#45 [ml  7/10] COPY ml-service/app ./app
+#45 DONE 0.0s
+
+#46 [ml  8/10] COPY ml-service/registry ./registry
+#46 DONE 0.0s
+
+#47 [ml  9/10] COPY ml-service/docs ./docs
+#47 DONE 0.0s
+
+#48 [ml 10/10] RUN chown -R appuser:appuser /app
+#48 DONE 0.2s
+
+#49 [ml] exporting to image
+#49 exporting layers
+#49 exporting layers 23.0s done
+#49 exporting manifest sha256:4ce280f635da9895b1a89c44bd7fc6c3e035bf827673b57fe56fc8f57f988af0 done
+#49 exporting config sha256:be24f6651e889431a04a0262422687ef32d6aca522ddc9888e5ab69bf98feb7d done
+#49 exporting attestation manifest sha256:c8185f3462da04c3adf55cf16bcb149704f3440357f7b1c2adb56bb58ada53f2 done
+#49 exporting manifest list sha256:24d10d3d35677a9c01e77c116b9ec8b4e264c1e67444f8d56b291bdae53b8fad done
+#49 naming to docker.io/library/supplychainx-ml:latest done
+#49 unpacking to docker.io/library/supplychainx-ml:latest
+#49 unpacking to docker.io/library/supplychainx-ml:latest 4.3s done
+#49 DONE 27.3s
+
+#50 [ml] resolving provenance for metadata file
+#50 DONE 0.0s
+ Image supplychainx-api Built 
+ Image supplychainx-web Built 
+ Image supplychainx-worker Built 
+ Image supplychainx-ml Built 
+ Network supplychainx_default Creating 
+ Network supplychainx_default Created 
+ Volume supplychainx_mongo_data Creating 
+ Volume supplychainx_mongo_data Created 
+ Container supplychainx-ml-1 Creating 
+ Container supplychainx-redis-1 Creating 
+ Container supplychainx-mongo-1 Creating 
+ Container supplychainx-redis-1 Created 
+ Container supplychainx-ml-1 Created 
+ Container supplychainx-mongo-1 Created 
+ Container supplychainx-mongo-init-1 Creating 
+ Container supplychainx-mongo-init-1 Created 
+ Container supplychainx-api-1 Creating 
+ Container supplychainx-worker-1 Creating 
+ Container supplychainx-api-1 Created 
+ Container supplychainx-web-1 Creating 
+ Container supplychainx-worker-1 Created 
+ Container supplychainx-web-1 Created 
+ Container supplychainx-ml-1 Starting 
+ Container supplychainx-redis-1 Starting 
+ Container supplychainx-mongo-1 Starting 
+ Container supplychainx-redis-1 Started 
+ Container supplychainx-ml-1 Started 
+ Container supplychainx-mongo-1 Started 
+ Container supplychainx-mongo-1 Waiting 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-mongo-init-1 Starting 
+ Container supplychainx-mongo-init-1 Started 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-ml-1 Waiting 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-api-1 Starting 
+ Container supplychainx-worker-1 Starting 
+ Container supplychainx-api-1 Started 
+ Container supplychainx-api-1 Waiting 
+ Container supplychainx-worker-1 Started 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-web-1 Starting 
+ Container supplychainx-web-1 Started 
+ Container supplychainx-worker-1 Waiting 
+ Container supplychainx-web-1 Waiting 
+ Container supplychainx-mongo-1 Waiting 
+ Container supplychainx-mongo-init-1 Waiting 
+ Container supplychainx-redis-1 Waiting 
+ Container supplychainx-ml-1 Waiting 
+ Container supplychainx-api-1 Waiting 
+ Container supplychainx-ml-1 Healthy 
+ Container supplychainx-api-1 Healthy 
+ Container supplychainx-mongo-1 Healthy 
+ Container supplychainx-redis-1 Healthy 
+ Container supplychainx-worker-1 Healthy 
+ Container supplychainx-mongo-init-1 Exited 
+ Container supplychainx-web-1 Healthy 
+##[group]Run docker compose exec -T api node scripts/seedLoadOrg.js >/dev/null
+docker compose exec -T api node scripts/seedLoadOrg.js >/dev/null
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+NET=$(docker inspect $(docker compose ps -q api) -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+SMOKE_MODE="strict"
+echo "K6_SMOKE_MODE=$SMOKE_MODE"
+docker run --rm --network "$NET" -v "/home/runner/work/SupplyChainX/SupplyChainX/loadtests:/scripts:ro" grafana/k6:0.55.0 run -e API_BASE_URL=http://api:4000/api/v1 -e K6_SMOKE_MODE="$SMOKE_MODE" /scripts/smoke.js
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+K6_SMOKE_MODE=strict
+Unable to find image 'grafana/k6:0.55.0' locally
+0.55.0: Pulling from grafana/k6
+4f4fb700ef54: Pulling fs layer
+fbd3b2fcfaef: Pulling fs layer
+4f4136512d34: Pulling fs layer
+43c4264eed91: Pulling fs layer
+4f4fb700ef54: Already exists
+43c4264eed91: Download complete
+4f4136512d34: Download complete
+fbd3b2fcfaef: Download complete
+b54215160454: Download complete
+43c4264eed91: Pull complete
+4f4136512d34: Pull complete
+4f4fb700ef54: Pull complete
+fbd3b2fcfaef: Pull complete
+Digest: sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2
+Status: Downloaded newer image for grafana/k6:0.55.0
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/smoke.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 7 max VUs, 1m45s max duration (incl. graceful stop):
+              * warmup: 2 looping VUs for 15s (exec: warmupIter, gracefulStop: 30s)
+              * steady: 5 looping VUs for 1m0s (exec: steadyIter, startTime: 15s, gracefulStop: 30s)
+
+
+running (0m01.0s), 2/7 VUs, 4 complete and 0 interrupted iterations
+warmup   [   6% ] 2 VUs    00.8s/15s
+steady • [   0% ] waiting  14.2s
+
+running (0m02.0s), 2/7 VUs, 12 complete and 0 interrupted iterations
+warmup   [  12% ] 2 VUs    01.8s/15s
+steady • [   0% ] waiting  13.2s
+
+running (0m03.0s), 2/7 VUs, 19 complete and 0 interrupted iterations
+warmup   [  19% ] 2 VUs    02.8s/15s
+steady • [   0% ] waiting  12.2s
+
+running (0m04.0s), 2/7 VUs, 27 complete and 0 interrupted iterations
+warmup   [  26% ] 2 VUs    03.8s/15s
+steady • [   0% ] waiting  11.2s
+
+running (0m05.0s), 2/7 VUs, 33 complete and 0 interrupted iterations
+warmup   [  32% ] 2 VUs    04.8s/15s
+steady • [   0% ] waiting  10.2s
+
+running (0m06.0s), 2/7 VUs, 41 complete and 0 interrupted iterations
+warmup   [  39% ] 2 VUs    05.8s/15s
+steady • [   0% ] waiting  09.2s
+
+running (0m07.0s), 2/7 VUs, 49 complete and 0 interrupted iterations
+warmup   [  46% ] 2 VUs    06.8s/15s
+steady • [   0% ] waiting  08.2s
+
+running (0m08.0s), 2/7 VUs, 57 complete and 0 interrupted iterations
+warmup   [  52% ] 2 VUs    07.8s/15s
+steady • [   0% ] waiting  07.2s
+
+running (0m09.0s), 2/7 VUs, 64 complete and 0 interrupted iterations
+warmup   [  59% ] 2 VUs    08.8s/15s
+steady • [   0% ] waiting  06.2s
+
+running (0m10.0s), 2/7 VUs, 73 complete and 0 interrupted iterations
+warmup   [  66% ] 2 VUs    09.8s/15s
+steady • [   0% ] waiting  05.2s
+
+running (0m11.0s), 2/7 VUs, 79 complete and 0 interrupted iterations
+warmup   [  72% ] 2 VUs    10.8s/15s
+steady • [   0% ] waiting  04.2s
+
+running (0m12.0s), 2/7 VUs, 88 complete and 0 interrupted iterations
+warmup   [  79% ] 2 VUs    11.8s/15s
+steady • [   0% ] waiting  03.2s
+
+running (0m13.0s), 2/7 VUs, 96 complete and 0 interrupted iterations
+warmup   [  86% ] 2 VUs    12.8s/15s
+steady • [   0% ] waiting  02.2s
+
+running (0m14.0s), 2/7 VUs, 104 complete and 0 interrupted iterations
+warmup   [  92% ] 2 VUs    13.8s/15s
+steady • [   0% ] waiting  01.2s
+
+running (0m15.0s), 2/7 VUs, 112 complete and 0 interrupted iterations
+warmup   [  99% ] 2 VUs    14.8s/15s
+steady • [   0% ] waiting  00.2s
+
+running (0m16.0s), 5/7 VUs, 130 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [   1% ] 5 VUs  0m00.8s/1m0s
+
+running (0m17.0s), 5/7 VUs, 153 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [   3% ] 5 VUs  0m01.8s/1m0s
+
+running (0m18.0s), 5/7 VUs, 174 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [   5% ] 5 VUs  0m02.8s/1m0s
+
+running (0m19.0s), 5/7 VUs, 198 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [   6% ] 5 VUs  0m03.8s/1m0s
+
+running (0m20.0s), 5/7 VUs, 222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [   8% ] 5 VUs  0m04.8s/1m0s
+
+running (0m21.0s), 5/7 VUs, 248 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  10% ] 5 VUs  0m05.8s/1m0s
+
+running (0m22.0s), 5/7 VUs, 273 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  11% ] 5 VUs  0m06.8s/1m0s
+
+running (0m23.0s), 5/7 VUs, 295 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  13% ] 5 VUs  0m07.8s/1m0s
+
+running (0m24.0s), 5/7 VUs, 316 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  15% ] 5 VUs  0m08.8s/1m0s
+
+running (0m25.0s), 5/7 VUs, 340 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  16% ] 5 VUs  0m09.8s/1m0s
+
+running (0m26.0s), 5/7 VUs, 364 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  18% ] 5 VUs  0m10.8s/1m0s
+
+running (0m27.0s), 5/7 VUs, 387 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  20% ] 5 VUs  0m11.8s/1m0s
+
+running (0m28.0s), 5/7 VUs, 414 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  21% ] 5 VUs  0m12.8s/1m0s
+
+running (0m29.0s), 5/7 VUs, 433 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  23% ] 5 VUs  0m13.8s/1m0s
+
+running (0m30.0s), 5/7 VUs, 459 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  25% ] 5 VUs  0m14.8s/1m0s
+
+running (0m31.0s), 5/7 VUs, 478 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  26% ] 5 VUs  0m15.8s/1m0s
+
+running (0m32.0s), 5/7 VUs, 503 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  28% ] 5 VUs  0m16.8s/1m0s
+
+running (0m33.0s), 5/7 VUs, 526 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  30% ] 5 VUs  0m17.8s/1m0s
+
+running (0m34.0s), 5/7 VUs, 548 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  31% ] 5 VUs  0m18.8s/1m0s
+
+running (0m35.0s), 5/7 VUs, 567 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  33% ] 5 VUs  0m19.8s/1m0s
+
+running (0m36.0s), 5/7 VUs, 590 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  35% ] 5 VUs  0m20.8s/1m0s
+
+running (0m37.0s), 5/7 VUs, 612 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  36% ] 5 VUs  0m21.8s/1m0s
+
+running (0m38.0s), 5/7 VUs, 636 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  38% ] 5 VUs  0m22.8s/1m0s
+
+running (0m39.0s), 5/7 VUs, 661 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  40% ] 5 VUs  0m23.8s/1m0s
+
+running (0m40.0s), 5/7 VUs, 682 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  41% ] 5 VUs  0m24.8s/1m0s
+
+running (0m41.0s), 5/7 VUs, 707 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  43% ] 5 VUs  0m25.8s/1m0s
+
+running (0m42.0s), 5/7 VUs, 724 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  45% ] 5 VUs  0m26.8s/1m0s
+
+running (0m43.0s), 5/7 VUs, 751 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  46% ] 5 VUs  0m27.8s/1m0s
+
+running (0m44.0s), 5/7 VUs, 774 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  48% ] 5 VUs  0m28.8s/1m0s
+
+running (0m45.0s), 5/7 VUs, 802 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  50% ] 5 VUs  0m29.8s/1m0s
+
+running (0m46.0s), 5/7 VUs, 827 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  51% ] 5 VUs  0m30.8s/1m0s
+
+running (0m47.0s), 5/7 VUs, 849 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  53% ] 5 VUs  0m31.8s/1m0s
+
+running (0m48.0s), 5/7 VUs, 871 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  55% ] 5 VUs  0m32.8s/1m0s
+
+running (0m49.0s), 5/7 VUs, 897 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  56% ] 5 VUs  0m33.8s/1m0s
+
+running (0m50.0s), 5/7 VUs, 916 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  58% ] 5 VUs  0m34.8s/1m0s
+
+running (0m51.0s), 5/7 VUs, 940 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  60% ] 5 VUs  0m35.8s/1m0s
+
+running (0m52.0s), 5/7 VUs, 963 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  61% ] 5 VUs  0m36.8s/1m0s
+
+running (0m53.0s), 5/7 VUs, 989 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  63% ] 5 VUs  0m37.8s/1m0s
+
+running (0m54.0s), 5/7 VUs, 1013 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  65% ] 5 VUs  0m38.8s/1m0s
+
+running (0m55.0s), 5/7 VUs, 1033 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  66% ] 5 VUs  0m39.8s/1m0s
+
+running (0m56.0s), 5/7 VUs, 1057 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  68% ] 5 VUs  0m40.8s/1m0s
+
+running (0m57.0s), 5/7 VUs, 1086 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  70% ] 5 VUs  0m41.8s/1m0s
+
+running (0m58.0s), 5/7 VUs, 1111 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  71% ] 5 VUs  0m42.8s/1m0s
+
+running (0m59.0s), 5/7 VUs, 1138 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  73% ] 5 VUs  0m43.8s/1m0s
+
+running (1m00.0s), 5/7 VUs, 1159 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  75% ] 5 VUs  0m44.8s/1m0s
+
+running (1m01.0s), 5/7 VUs, 1184 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  76% ] 5 VUs  0m45.8s/1m0s
+
+running (1m02.0s), 5/7 VUs, 1207 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  78% ] 5 VUs  0m46.8s/1m0s
+
+running (1m03.0s), 5/7 VUs, 1229 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  80% ] 5 VUs  0m47.8s/1m0s
+
+running (1m04.0s), 5/7 VUs, 1257 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  81% ] 5 VUs  0m48.8s/1m0s
+
+running (1m05.0s), 5/7 VUs, 1284 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  83% ] 5 VUs  0m49.8s/1m0s
+
+running (1m06.0s), 5/7 VUs, 1308 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  85% ] 5 VUs  0m50.8s/1m0s
+
+running (1m07.0s), 5/7 VUs, 1334 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  86% ] 5 VUs  0m51.8s/1m0s
+
+running (1m08.0s), 5/7 VUs, 1360 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  88% ] 5 VUs  0m52.8s/1m0s
+
+running (1m09.0s), 5/7 VUs, 1385 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  90% ] 5 VUs  0m53.8s/1m0s
+
+running (1m10.0s), 5/7 VUs, 1413 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  91% ] 5 VUs  0m54.8s/1m0s
+
+running (1m11.0s), 5/7 VUs, 1436 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  93% ] 5 VUs  0m55.8s/1m0s
+
+running (1m12.0s), 5/7 VUs, 1461 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  95% ] 5 VUs  0m56.8s/1m0s
+
+running (1m13.0s), 5/7 VUs, 1487 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  96% ] 5 VUs  0m57.8s/1m0s
+
+running (1m14.0s), 5/7 VUs, 1514 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [  98% ] 5 VUs  0m58.8s/1m0s
+
+running (1m15.0s), 5/7 VUs, 1541 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady   [ 100% ] 5 VUs  0m59.8s/1m0s
+
+     ✓ login ok
+     ✓ inventory list 200
+     ✓ dashboard 200
+     ✓ movement 201
+     ✓ requisition 201
+     ✓ forecast 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 5045 out of 5045
+     data_received..................: 22 MB   293 kB/s
+     data_sent......................: 2.6 MB  34 kB/s
+     ep_dashboard_summary_ms........: avg=18.45ms  min=1.65ms   med=9.93ms   p(90)=56.37ms  p(95)=61.01ms  p(99)=69.64ms  max=90.7ms  
+     ep_forecast_demand_ms..........: avg=81.67ms  min=6.68ms   med=52.82ms  p(90)=182.18ms p(95)=251.81ms p(99)=374.48ms max=533.35ms
+     ep_inventory_list_ms...........: avg=23.21ms  min=6.7ms    med=21.14ms  p(90)=37.7ms   p(95)=43.67ms  p(99)=57.59ms  max=82.3ms  
+     ep_login_ms....................: avg=122.42ms min=72.83ms  med=109.87ms p(90)=191.76ms p(95)=214.77ms p(99)=250.47ms max=300.46ms
+     ep_requisition_create_ms.......: avg=35.48ms  min=10.11ms  med=30.92ms  p(90)=59.19ms  p(95)=70.63ms  p(99)=95.95ms  max=142.64ms
+     ep_stock_movement_ms...........: avg=43.68ms  min=10.91ms  med=39.5ms   p(90)=70.8ms   p(95)=81.09ms  p(99)=119.01ms max=166.09ms
+     http_req_blocked...............: avg=6.11µs   min=1.83µs   med=4.33µs   p(90)=6.32µs   p(95)=7.19µs   p(99)=25.29µs  max=1.23ms  
+     http_req_connecting............: avg=682ns    min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=1.18ms  
+     http_req_duration..............: avg=34.47ms  min=1.65ms   med=23.37ms  p(90)=72.38ms  p(95)=93.58ms  p(99)=191.82ms max=533.35ms
+       { expected_response:true }...: avg=34.47ms  min=1.65ms   med=23.37ms  p(90)=72.38ms  p(95)=93.58ms  p(99)=191.82ms max=533.35ms
+     ✓ { phase:steady }.............: avg=33.98ms  min=1.65ms   med=23.28ms  p(90)=65.95ms  p(95)=93.78ms  p(99)=201.88ms max=533.35ms
+     http_req_failed................: 0.00%   0 out of 5048
+     ✓ { phase:steady }.............: 0.00%   0 out of 4572
+     http_req_receiving.............: avg=90.2µs   min=25.5µs   med=74.35µs  p(90)=121.12µs p(95)=146.89µs p(99)=348.02µs max=4.07ms  
+     http_req_sending...............: avg=28.13µs  min=6.79µs   med=17.61µs  p(90)=35.65µs  p(95)=49.66µs  p(99)=144.28µs max=5.09ms  
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=34.36ms  min=1.58ms   med=23.25ms  p(90)=72.31ms  p(95)=93.45ms  p(99)=191.71ms max=533.2ms 
+     http_reqs......................: 5048    66.873652/s
+     iteration_duration.............: avg=213.67ms min=110.67ms med=188.06ms p(90)=329.63ms p(95)=395.24ms p(99)=527.96ms max=766.74ms
+     iterations.....................: 1549    20.520461/s
+   ✓ supplychainx_errors............: 0.00%   0 out of 4573
+     vus............................: 5       min=2            max=5
+     vus_max........................: 7       min=7            max=7
+
+
+running (1m15.5s), 0/7 VUs, 1549 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 2 VUs  15s
+steady ✓ [ 100% ] 5 VUs  1m0s
+##[group]Run docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics', { headers: { 'x-metrics-token': process.env.METRICS_TOKEN } }).then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => /^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n')))"
+docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics', { headers: { 'x-metrics-token': process.env.METRICS_TOKEN } }).then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => /^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n')))"
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+supplychainx_transaction_attempts_bucket{le="1",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="2",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="3",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="5",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="10",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="20",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="50",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="100",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="200",outcome="committed"} 1295
+supplychainx_transaction_attempts_bucket{le="+Inf",outcome="committed"} 1295
+supplychainx_transaction_attempts_sum{outcome="committed"} 1295
+supplychainx_transaction_attempts_count{outcome="committed"} 1295
+supplychainx_row_queue_wait_seconds_bucket{le="0.001"} 773
+supplychainx_row_queue_wait_seconds_bucket{le="0.005"} 774
+supplychainx_row_queue_wait_seconds_bucket{le="0.01"} 774
+supplychainx_row_queue_wait_seconds_bucket{le="0.025"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="0.05"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="0.1"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="0.25"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="0.5"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="1"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="2.5"} 777
+supplychainx_row_queue_wait_seconds_bucket{le="+Inf"} 777
+supplychainx_row_queue_wait_seconds_sum 0.08200000000000002
+supplychainx_row_queue_wait_seconds_count 777
+supplychainx_dashboard_summary_total{source="computed"} 2
+supplychainx_dashboard_summary_total{source="stale"} 1487
+supplychainx_dashboard_summary_total{source="fresh"} 60
+##[group]Run node scripts/fuzz/fuzz-api.mjs http://localhost:4000
+node scripts/fuzz/fuzz-api.mjs http://localhost:4000
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+fuzz target http://localhost:4000, seed 20261217, 21 routes, 13948 requests
+  200: 3663
+  400: 10285
+5xx or dropped: 0
+##[group]Run docker compose down -v --remove-orphans
+docker compose down -v --remove-orphans
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Container supplychainx-web-1 Stopping 
+ Container supplychainx-worker-1 Stopping 
+ Container supplychainx-web-1 Stopped 
+ Container supplychainx-web-1 Removing 
+ Container supplychainx-worker-1 Stopped 
+ Container supplychainx-worker-1 Removing 
+ Container supplychainx-web-1 Removed 
+ Container supplychainx-api-1 Stopping 
+ Container supplychainx-worker-1 Removed 
+ Container supplychainx-api-1 Stopped 
+ Container supplychainx-api-1 Removing 
+ Container supplychainx-api-1 Removed 
+ Container supplychainx-redis-1 Stopping 
+ Container supplychainx-ml-1 Stopping 
+ Container supplychainx-mongo-init-1 Stopping 
+ Container supplychainx-mongo-init-1 Stopped 
+ Container supplychainx-mongo-init-1 Removing 
+ Container supplychainx-mongo-init-1 Removed 
+ Container supplychainx-mongo-1 Stopping 
+ Container supplychainx-redis-1 Stopped 
+ Container supplychainx-redis-1 Removing 
+ Container supplychainx-redis-1 Removed 
+ Container supplychainx-ml-1 Stopped 
+ Container supplychainx-ml-1 Removing 
+ Container supplychainx-ml-1 Removed 
+ Container supplychainx-mongo-1 Stopped 
+ Container supplychainx-mongo-1 Removing 
+ Container supplychainx-mongo-1 Removed 
+ Volume supplychainx_mongo_data Removing 
+ Network supplychainx_default Removing 
+ Network supplychainx_default Removed 
+ Volume supplychainx_mongo_data Removed 
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/f2733b7e-0fb7-4c14-a67b-5c43a1b1ab13' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/SupplyChainX/SupplyChainX
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

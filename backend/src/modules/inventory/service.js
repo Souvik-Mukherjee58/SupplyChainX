@@ -1,5 +1,6 @@
 // Purpose: Business rules for inventory; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
+import { observeRowQueueWait } from '../../observability/dbMetrics.js';
 import { computeAvgCostPaise, computeProportionalValuePaise } from '../../utils/money.js';
 import { TRANSACTION_BUDGET_MS, withTransaction } from '../../utils/transactions.js';
 import { withKeyedLocks } from '../../utils/keyedLock.js';
@@ -99,15 +100,16 @@ export const inventoryService = {
     if (externalSession) return executeMovementInSession(params, externalSession);
     // J2: movements on the same balance queue in this process instead of colliding in MongoDB;
     // the wait and the transaction share one time budget.
-    return withKeyedLocks(balanceLockKeys(params), TRANSACTION_BUDGET_MS, (waitedMs) =>
-      withTransaction(
+    return withKeyedLocks(balanceLockKeys(params), TRANSACTION_BUDGET_MS, (waitedMs) => {
+      observeRowQueueWait(waitedMs);
+      return withTransaction(
         async (session) => {
           const result = await executeMovementInSession(params, session);
           await completeIdempotency?.(session, result);
           return result;
         },
         { budgetMs: TRANSACTION_BUDGET_MS - waitedMs }
-      )
-    );
+      );
+    });
   },
 };

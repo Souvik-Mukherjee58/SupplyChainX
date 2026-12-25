@@ -11,6 +11,10 @@ on:
         description: 'Whether to run load & stress profiles in addition to smoke'
         required: true
         default: 'true'
+      checkout_ref:
+        description: 'Commit to benchmark instead of the dispatched ref (for before/after runs)'
+        required: false
+        default: ''
 
 jobs:
   k6-benchmark:
@@ -18,6 +22,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.ref }}
 
       - name: Capture machine & commit metadata
         run: |
@@ -75,7 +81,7 @@ jobs:
 
       - name: Capture API Prometheus metrics after benchmark
         run: |
-          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then(r=>r.text()).then(t=>console.log(t.split('\n').filter(l=>l.startsWith('supplychainx_http_request')||l.startsWith('supplychainx_ml_')).slice(0,80).join('\n')))"
+          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics', { headers: { 'x-metrics-token': process.env.METRICS_TOKEN } }).then(r=>r.text()).then(t=>{const lines=t.split('\n');console.log(lines.filter(l=>/^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n'));console.log(lines.filter(l=>l.startsWith('supplychainx_http_request')||l.startsWith('supplychainx_ml_')).slice(0,80).join('\n'))})"
 
       - name: Teardown compose
         if: always()
