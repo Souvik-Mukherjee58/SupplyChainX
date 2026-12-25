@@ -205,6 +205,21 @@ export const procurementRepository = {
   },
 
   /**
+   * Record that a PO's delivery is counted in the supplier's stats (F9). Returns whether this
+   * call set it, so the caller counts the delivery only once.
+   * @param {{ id: IdLike, orgId: IdLike }} params
+   * @param {MongoSession | null} [session]
+   */
+  async markDeliveryCounted({ id, orgId }, session = null) {
+    const res = await PurchaseOrder.updateOne(
+      { _id: id, orgId, deliveryCounted: { $ne: true } },
+      { $set: { deliveryCounted: true } },
+      session ? { session } : {}
+    );
+    return res.modifiedCount === 1;
+  },
+
+  /**
    * @param {Record<string, unknown>} data
    * @param {MongoSession | null} [session]
    */

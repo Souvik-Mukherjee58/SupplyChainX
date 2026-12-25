@@ -35,7 +35,8 @@ export const updateShipmentSchema = z
 export const trackShipmentSchema = z
   .object({
     action: z.enum(['advance', 'delay', 'deliver']).default('advance'),
-    delayHours: z.coerce.number().int().min(1).max(720).default(48),
+    // F35: no default here, so each carrier's own default applies (24 h air, 48 h otherwise).
+    delayHours: z.coerce.number().int().min(1).max(720).optional(),
     location: z.string().trim().min(2).max(120).optional(),
     message: z.string().trim().min(2).max(240).optional(),
   })

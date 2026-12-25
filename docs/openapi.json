@@ -353,6 +353,64 @@
         }
       }
     },
+    "/api/v1/anomalies/{id}/resolve": {
+      "post": {
+        "operationId": "postApiV1AnomaliesIdResolve",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permission": "anomalies:acknowledge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/anomalies/predictions": {
       "get": {
         "operationId": "getApiV1AnomaliesPredictions",
@@ -1815,7 +1873,8 @@
                 "OPEN",
                 "PARTIALLY_RECEIVED",
                 "RECEIVED",
-                "CLOSED"
+                "CLOSED",
+                "CANCELLED"
               ]
             }
           }
@@ -1861,6 +1920,67 @@
             }
           }
         ],
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/purchase-orders/{id}/cancel": {
+      "post": {
+        "operationId": "postApiV1ProcurementPurchaseOrdersIdCancel",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permission": "purchase_orders:close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "default": {
             "description": "Success envelope, or error envelope with a catalogued code",
@@ -2044,7 +2164,7 @@
             "bearerAuth": []
           }
         ],
-        "x-permission": "org:read",
+        "x-permission": "requisitions:read",
         "parameters": [],
         "responses": {
           "default": {
@@ -2171,7 +2291,8 @@
                 "SUBMITTED",
                 "APPROVED",
                 "REJECTED",
-                "CONVERTED_TO_PO"
+                "CONVERTED_TO_PO",
+                "CANCELLED"
               ]
             }
           }
@@ -2344,6 +2465,67 @@
           }
         ],
         "x-permission": "requisitions:approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/requisitions/{id}/cancel": {
+      "post": {
+        "operationId": "postApiV1ProcurementRequisitionsIdCancel",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permission": "requisitions:reject",
         "parameters": [
           {
             "name": "id",
@@ -2896,7 +3078,6 @@
                     "maxLength": 60
                   },
                   "unit": {
-                    "default": "unit",
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 24
@@ -2907,13 +3088,11 @@
                     "maximum": 9007199254740991
                   },
                   "reorderPoint": {
-                    "default": 10,
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 9007199254740991
                   },
                   "safetyStock": {
-                    "default": 5,
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 9007199254740991
@@ -2931,7 +3110,6 @@
                     ]
                   },
                   "preferredSupplierId": {
-                    "default": null,
                     "anyOf": [
                       {
                         "type": "string",
@@ -2943,7 +3121,6 @@
                     ]
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }
@@ -3508,7 +3685,7 @@
             "bearerAuth": []
           }
         ],
-        "x-permission": "shipments:update",
+        "x-permission": "shipments:delete",
         "parameters": [
           {
             "name": "id",
@@ -3758,7 +3935,6 @@
                     ]
                   },
                   "delayHours": {
-                    "default": 48,
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 720
@@ -4146,13 +4322,11 @@
                     ]
                   },
                   "leadTimeDays": {
-                    "default": 7,
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 365
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }
@@ -4580,7 +4754,6 @@
                     "maximum": 9007199254740991
                   },
                   "isActive": {
-                    "default": true,
                     "type": "boolean"
                   }
                 }
@@ -4792,9 +4965,9 @@
                   "ALREADY_REPLAYED",
                   "IDEMPOTENCY_KEY_CONFLICT",
                   "IDEMPOTENCY_IN_PROGRESS",
+                  "DOCUMENT_FILE_MISSING",
                   "FILE_TOO_LARGE",
                   "RATE_LIMITED",
-                  "RATE_LIMIT_EXCEEDED",
                   "INTERNAL_ERROR",
                   "ML_INTERNAL_ERROR",
                   "ML_REGISTRY_INTEGRITY",

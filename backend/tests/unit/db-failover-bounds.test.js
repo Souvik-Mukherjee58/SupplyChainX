@@ -79,7 +79,12 @@ describe('bounded waits during a failover (H6, R3)', () => {
         startSessionImpl: async () => /** @type {any} */ (session),
       }
     ).catch((e) => e);
-    expect(err.errorLabels).toContain('TransientTransactionError');
+    // J2: a spent budget ends as a retryable 503 that keeps the driver's error as its cause.
+    expect(err).toMatchObject({
+      statusCode: 503,
+      details: { reason: 'transaction_budget_exhausted' },
+    });
+    expect(err.cause.errorLabels).toContain('TransientTransactionError');
     expect(Date.now() - started).toBeLessThan(600);
     expect(runs).toBeGreaterThan(1);
     expect(session.calls.abort).toBe(runs);

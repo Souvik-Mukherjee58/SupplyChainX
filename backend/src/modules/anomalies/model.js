@@ -151,6 +151,15 @@ const anomalyAlertSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    // F20: who resolved the alert, and when (OPEN -> ACKNOWLEDGED -> RESOLVED, never back).
+    resolvedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
+    resolvedAt: {
+      type: Date,
+      default: null,
+    },
     notes: {
       type: String,
       trim: true,

@@ -45,5 +45,8 @@ const auditLogSchema = new mongoose.Schema(
 );
 
 auditLogSchema.index({ orgId: 1, createdAt: -1 });
+// F27: the audit list filtered by resource (and action), newest first; and by action alone.
+auditLogSchema.index({ orgId: 1, resource: 1, action: 1, createdAt: -1 });
+auditLogSchema.index({ orgId: 1, action: 1, createdAt: -1 });
 
 export const AuditLog = mongoose.model('AuditLog', auditLogSchema);

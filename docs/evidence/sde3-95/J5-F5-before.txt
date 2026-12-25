@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f5-http-notifications-fanout.test.js (1 test | 1 failed) 666ms
+   ❯ HTTP-raised notifications fan out to every replica (F5) (1)
+     × publishes a shipment-delayed notification and does not echo it locally 97ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f5-http-notifications-fanout.test.js > HTTP-raised notifications fan out to every 
+replica (F5) > publishes a shipment-delayed notification and does not echo it locally
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/integration/audit/f5-http-notifications-fanout.test.js:56:23
+     54|
+     55|     expect(replicaA.emitted.map((e) => e.payload?.type)).toEqual(['shi…
+     56|     expect(published).toHaveLength(1);
+       |                       ^
+     57|     const message = JSON.parse(String(published[0]));
+     58|     expect(message).toMatchObject({ orgId: String(orgId), eventName: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:29:25
+   Duration  4.73s (import 32%, setup 32%, tests 24%, transform 11%)
+

@@ -2,7 +2,8 @@
 // @ts-check
 import mongoose from 'mongoose';
 import { MONGO_SERVER_SELECTION_TIMEOUT_MS } from '../config/db.js';
-import { MONGO_UNREACHABLE_ERROR_NAMES } from './errors.js';
+import { AppError, MONGO_UNREACHABLE_ERROR_NAMES } from './errors.js';
+import { observeTransactionAttempts } from '../observability/dbMetrics.js';
 
 /** @typedef {import('../types/common.js').MongoSession} MongoSession */
 
@@ -94,19 +95,58 @@ async function runOnce({ session, fn, remaining, reserveMs }) {
 }
 
 /**
- * The delay before another attempt, or -1: the error is not retryable, the retries are spent,
- * or, after an unreachable-server error, the next attempt could not finish inside the budget.
+ * The delay before another attempt, or -1 when the error is not retryable or the retries are
+ * spent, or BUDGET when a retry would not fit in the time budget (J2).
+ * - The server answered (a write conflict under contention): retry after a short jittered delay.
+ *   The row is held for milliseconds, so a long exponential backoff only leaves it idle.
+ * - The server could not be reached (failover, network): exponential backoff, and the next
+ *   attempt may block for a whole server-selection window, which must still fit (H6).
  * @param {{ err: unknown, attempt: number, maxRetries: number, baseDelayMs: number, remainingMs: number, reserveMs: number }} params
+ * @returns {number}
  */
 function retryDelayMs({ err, attempt, maxRetries, baseDelayMs, remainingMs, reserveMs }) {
   if (!isRetryableTransaction(err) || attempt >= maxRetries) return -1;
-  const delay = Math.min(250, baseDelayMs * 2 ** attempt) + Math.floor(Math.random() * baseDelayMs);
-  // A transient error the server answered (a write conflict under contention) fails fast, so
-  // its retry costs milliseconds and only the attempt cap applies. When the server could not be
-  // reached (failover, network) the next attempt may block for a whole server-selection window,
-  // so it must still fit in the budget.
-  if (!isUnreachable(err)) return delay;
-  return remainingMs - delay >= reserveMs ? delay : -1;
+  const jitter = Math.floor(Math.random() * baseDelayMs);
+  if (!isUnreachable(err)) {
+    const delay = Math.min(CONFLICT_BACKOFF_CAP_MS, baseDelayMs * 2 ** attempt) + jitter;
+    return remainingMs - delay > 0 ? delay : BUDGET;
+  }
+  const delay = Math.min(250, baseDelayMs * 2 ** attempt) + jitter;
+  return remainingMs - delay >= reserveMs ? delay : BUDGET;
+}
+
+/** Upper bound of the jittered backoff after a write conflict. */
+const CONFLICT_BACKOFF_CAP_MS = 250;
+
+/**
+ * The error a transaction ends with when it stops retrying, recorded with its attempts.
+ * @param {unknown} err
+ * @param {number} delay -1 (not retryable or attempts spent) or BUDGET
+ * @param {number} attempts
+ */
+function giveUp(err, delay, attempts) {
+  if (delay === BUDGET) {
+    observeTransactionAttempts({ attempts, outcome: 'budget_exhausted' });
+    return budgetExceeded(err);
+  }
+  observeTransactionAttempts({ attempts, outcome: 'failed' });
+  return err;
+}
+
+/** Sentinel from retryDelayMs: the budget is spent. */
+const BUDGET = -2;
+
+/**
+ * A transaction that ran out of its time budget while still retryable: a 503 the client may
+ * retry (with Retry-After), never an unbounded wait (J2).
+ * @param {unknown} cause
+ */
+function budgetExceeded(cause) {
+  const err = new AppError(503, 'SERVICE_UNAVAILABLE', 'The database is busy; retry shortly', {
+    reason: 'transaction_budget_exhausted',
+  });
+  err.cause = cause;
+  return err;
 }
 
 /**
@@ -133,7 +173,9 @@ export async function withTransaction(
   for (let attempt = 0; ; attempt += 1) {
     const session = await startSessionImpl();
     try {
-      return await runOnce({ session, fn, remaining, reserveMs: attemptReserveMs });
+      const value = await runOnce({ session, fn, remaining, reserveMs: attemptReserveMs });
+      observeTransactionAttempts({ attempts: attempt + 1, outcome: 'committed' });
+      return value;
     } catch (err) {
       const delay = retryDelayMs({
         err,
@@ -143,7 +185,7 @@ export async function withTransaction(
         remainingMs: remaining(),
         reserveMs: attemptReserveMs,
       });
-      if (delay < 0) throw err;
+      if (delay < 0) throw giveUp(err, delay, attempt + 1);
       await waitMs(delay);
     } finally {
       await session.endSession();

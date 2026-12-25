@@ -5,6 +5,7 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
+import { balanceRepository } from '../inventory/balance.repository.js';
 import { warehouseRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -114,6 +115,8 @@ export const warehouseService = {
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
       }
+      // F30: its empty balances go with it, so balance pages count only what they can show.
+      await balanceRepository.deleteEmptyBalances({ orgId, warehouseId: id }, session);
       await auditService.recordFor(
         { orgId, actorUserId, actorRole, requestId },
         {

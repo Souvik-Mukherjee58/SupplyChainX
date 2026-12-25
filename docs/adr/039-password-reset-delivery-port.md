@@ -31,3 +31,7 @@ There was no way to reset a forgotten password: the only recovery was a new acco
 ## Proof
 
 `backend/tests/integration/password-reset.test.js` ([before](../evidence/sde3/F16-reset-before.txt), [after](../evidence/sde3/F16-reset-after.txt)): the same answer for known and unknown addresses; a reset sets the new password, ends every session, and the token works once; two concurrent confirmations, exactly one succeeds; expired, made-up and superseded tokens are refused; the token appears in no log line and is stored only as a hash.
+
+## Amendment (overnight-4 J5, audit-1 F29): the same response time for every address
+
+The answer was already the same for known and unknown addresses, but an unknown one returned at once while a known one waited for its token write and delivery. Every reset request now answers no sooner than a fixed 300 ms floor. The delivery call is started but not awaited, so a slow mail provider does not show in the response time; a delivery failure is logged as before. Proof: `backend/tests/integration/audit/f29-reset-timing.test.js`.

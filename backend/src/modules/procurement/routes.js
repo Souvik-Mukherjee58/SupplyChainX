@@ -67,6 +67,13 @@ function registerRequisitionRoutes(router) {
     validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
     asyncHandler(procurementController.convertToPo)
   );
+  // G2: withdraw a draft or an approved requisition that will not go ahead.
+  router.post(
+    '/requisitions/:id/cancel',
+    requirePermission('requisitions', 'reject'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.cancelRequisition)
+  );
 }
 
 /** @param {import('express').Router} router */
@@ -96,6 +103,13 @@ function registerPurchaseOrderRoutes(router) {
     validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
     asyncHandler(procurementController.closePurchaseOrder)
   );
+  // G2: cancel an order that has received nothing.
+  router.post(
+    '/purchase-orders/:id/cancel',
+    requirePermission('purchase_orders', 'close'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.cancelPurchaseOrder)
+  );
 }
 
 /**
@@ -103,9 +117,11 @@ function registerPurchaseOrderRoutes(router) {
  * @param {import('express').Router} router
  */
 function registerReorderSettingsRoutes(router) {
+  // Readable by every role that sees requisitions, which these settings size (review R13);
+  // changing them is an org-level decision.
   router.get(
     '/reorder-settings',
-    requirePermission('org', 'read'),
+    requirePermission('requisitions', 'read'),
     asyncHandler(procurementController.getReorderSettings)
   );
   router.patch(

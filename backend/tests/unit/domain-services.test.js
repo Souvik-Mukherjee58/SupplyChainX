@@ -162,18 +162,22 @@ describe('Domain unit tests for mutation strength', () => {
       'APPROVED',
       'REJECTED',
       'CONVERTED_TO_PO',
+      'CANCELLED',
     ]);
-    expect(REQUISITION_TRANSITIONS.DRAFT).toEqual(['SUBMITTED']);
+    // G2 (J6): CANCELLED added for drafts and approved requisitions, and for unreceived orders.
+    expect(REQUISITION_TRANSITIONS.DRAFT).toEqual(['SUBMITTED', 'CANCELLED']);
     expect(REQUISITION_TRANSITIONS.SUBMITTED).toEqual(['APPROVED', 'REJECTED']);
-    expect(REQUISITION_TRANSITIONS.APPROVED).toEqual(['CONVERTED_TO_PO']);
+    expect(REQUISITION_TRANSITIONS.APPROVED).toEqual(['CONVERTED_TO_PO', 'CANCELLED']);
     expect(REQUISITION_TRANSITIONS.REJECTED).toEqual([]);
     expect(REQUISITION_TRANSITIONS.CONVERTED_TO_PO).toEqual([]);
+    expect(REQUISITION_TRANSITIONS.CANCELLED).toEqual([]);
 
-    expect(PO_STATUSES).toEqual(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
-    expect(PO_TRANSITIONS.OPEN).toEqual(['PARTIALLY_RECEIVED', 'RECEIVED']);
+    expect(PO_STATUSES).toEqual(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED', 'CANCELLED']);
+    expect(PO_TRANSITIONS.OPEN).toEqual(['PARTIALLY_RECEIVED', 'RECEIVED', 'CANCELLED']);
     expect(PO_TRANSITIONS.PARTIALLY_RECEIVED).toEqual(['PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
     expect(PO_TRANSITIONS.RECEIVED).toEqual(['CLOSED']);
     expect(PO_TRANSITIONS.CLOSED).toEqual([]);
+    expect(PO_TRANSITIONS.CANCELLED).toEqual([]);
 
     expect(canTransitionRequisition('UNKNOWN', 'APPROVED')).toBe(false);
     expect(canTransitionPo('UNKNOWN', 'CLOSED')).toBe(false);

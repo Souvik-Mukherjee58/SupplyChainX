@@ -1,0 +1,119 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f24-upload-orphans.test.js (2 tests | 2 failed) 329ms
+   Γ¥» supplier document files follow their records (F24) (2)
+     ├ù a failed upload transaction leaves no file behind 55ms
+     ├ù deleting a supplier removes its document files 40ms
+ Γ¥» tests/contracts/session-concurrency-fitness.test.js (1 test | 1 failed) 253ms
+   Γ¥» one operation at a time on a session (F23) (1)
+     ├ù no function taking a session uses Promise.all 211ms
+ Γ¥» tests/integration/audit/f22-delayed-but-on-time.test.js (1 test | 1 failed) 716ms
+   Γ¥» delayed in transit, delivered on time (F22) (1)
+     ├ù counts as an on-time delivery 338ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 4 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/contracts/session-concurrency-fitness.test.js > one operation at a time on a session (F23) > no function 
+taking a session uses Promise.all
+AssertionError: expected [ ΓÇª(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "modules/procurement/onOrder.repository.js:23",
++   "workflows/reorderHelpers.js:72",
++ ]
+
+ Γ¥» tests/contracts/session-concurrency-fitness.test.js:56:62
+     54| describe('one operation at a time on a session (F23)', () => {
+     55|   it('no function taking a session uses Promise.all', () => {
+     56|     expect(sourceFiles(SRC).flatMap(concurrentSessionCalls)).toEqual([ΓÇª
+       |                                                              ^
+     57|   });
+     58| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/4]ΓÄ»
+
+ FAIL  tests/integration/audit/f22-delayed-but-on-time.test.js > delayed in transit, delivered on time (F22) > counts 
+as an on-time delivery
+AssertionError: expected { ΓÇª(14) } to match object { totalDeliveries: 1, ΓÇª(1) }
+(23 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "onTimeDeliveries": 1,
++   "onTimeDeliveries": 0,
+    "totalDeliveries": 1,
+  }
+
+ Γ¥» tests/integration/audit/f22-delayed-but-on-time.test.js:33:19
+     31|
+     32|     const stats = await Supplier.findById(org.supplierId).lean();
+     33|     expect(stats).toMatchObject({ totalDeliveries: 1, onTimeDeliveriesΓÇª
+       |                   ^
+     34|   });
+     35| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/4]ΓÄ»
+
+ FAIL  tests/integration/audit/f24-upload-orphans.test.js > supplier document files follow their records (F24) > a 
+failed upload transaction leaves no file behind
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ad6042fc-07ac-458d-8339-5bca32d76d74.pdf",
++ ]
+
+ Γ¥» tests/integration/audit/f24-upload-orphans.test.js:52:43
+     50|     vi.spyOn(supplierRepository, 'pushDocument').mockResolvedValueOnceΓÇª
+     51|     await expect(supplierService.uploadDocument(upload)).rejects.toMatΓÇª
+     52|     expect(storedFiles(uploadDir, orgId)).toEqual([]);
+       |                                           ^
+     53|   });
+     54|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/4]ΓÄ»
+
+ FAIL  tests/integration/audit/f24-upload-orphans.test.js > supplier document files follow their records (F24) > 
+deleting a supplier removes its document files
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "b330b8ea-ceda-4ae9-8ab0-e724c454c679.pdf",
++ ]
+
+ Γ¥» tests/integration/audit/f24-upload-orphans.test.js:66:43
+     64|       uploadDir,
+     65|     });
+     66|     expect(storedFiles(uploadDir, orgId)).toEqual([]);
+       |                                           ^
+     67|   });
+     68| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/4]ΓÄ»
+
+
+ Test Files  3 failed (3)
+      Tests  4 failed (4)
+   Start at  10:31:01
+   Duration  4.64s (tests 39%, import 32%, setup 17%, transform 11%)
+

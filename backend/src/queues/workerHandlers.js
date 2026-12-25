@@ -147,11 +147,15 @@ export function createWorkflowHandlers({
   return {
     'inventory.low_stock': lowStockHandler(deps),
     'inventory.anomaly_check': anomalyHandler(deps),
-    'test.echo': async (job) => {
-      return { echoed: job.data?.payload ?? null };
-    },
-    'test.fail_always': async () => {
-      throw new Error('Intentional terminal worker test failure');
-    },
+    // F31: never in production. (Worker tests pass a config with only REDIS_URL.)
+    ...(config.NODE_ENV === 'production' ? {} : TEST_HANDLERS),
   };
 }
+
+/** @type {Record<string, (job: WorkflowJob) => Promise<unknown>>} */
+const TEST_HANDLERS = {
+  'test.echo': async (job) => ({ echoed: job.data?.payload ?? null }),
+  'test.fail_always': async () => {
+    throw new Error('Intentional terminal worker test failure');
+  },
+};

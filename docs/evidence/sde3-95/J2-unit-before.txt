@@ -1,0 +1,9 @@
+﻿ ❯ tests/unit/transaction-budget.test.js (1 test | 1 failed) 30084ms
+     × a transaction that keeps hitting write conflicts gives up at its budget with a 503 30024ms
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/keyed-lock.test.js [ tests/unit/keyed-lock.test.js ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/transaction-budget.test.js > transaction time budget (J2) > a transaction that keeps hitting write conflicts gives up at its budget with a 503
+ Test Files  2 failed (2)
+      Tests  1 failed (1)
+   Duration  33.00s (tests 97%, setup 3%)

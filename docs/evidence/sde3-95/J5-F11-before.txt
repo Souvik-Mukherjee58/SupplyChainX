@@ -1,0 +1,205 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the movement form lists 
+all 150 products and 120 warehouses
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/... 120 warehouses:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/api/v1/inventory/balances?page=1&limit=10&lowStockOnly=false
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the requisition form lists every 
+warehouse, supplier and product
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/api/v1/procurement/requisitions?page=1&limit=10
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the requisition form lists every 
+warehouse, supplier and product
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the requisition form lists every 
+warehouse, supplier and product
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the shipment form lists purchase 
+orders older than the 50 most recent
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/api/v1/shipments?page=1&limit=10
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the forecast and supplier pickers 
+list every option
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+stderr | tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the forecast and supplier pickers 
+list every option
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx (7 tests | 6 failed) 20353ms
+   Γ¥» dropdowns load every page (F11) (4)
+     ├ù the movement form lists all 150 products and 120 warehouses 5058ms
+     ├ù the requisition form lists every warehouse, supplier and product 5021ms
+     ├ù the shipment form lists purchase orders older than the 50 most recent 5028ms
+     ├ù the forecast and supplier pickers list every option 5021ms
+   Γ¥» apiRequestAllPages (3)
+     ├ù asks for the first page as given, then only the pages that exist 67ms
+     ├ù stops at 50 pages 51ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 6 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the movement form lists all 150 
+products and 120 warehouses
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:49:3
+     47|
+     48| describe('dropdowns load every page (F11)', () => {
+     49|   it('the movement form lists all 150 products and 120 warehouses', asΓÇª
+       |   ^
+     50|     server.use(pagedList('products', 150), pagedList('warehouses', 120ΓÇª
+     51|     const { result } = renderHook(
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/6]ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the requisition form lists every 
+warehouse, supplier and product
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:60:3
+     58|   });
+     59|
+     60|   it('the requisition form lists every warehouse, supplier and productΓÇª
+       |   ^
+     61|     server.use(pagedList('products', 101), pagedList('warehouses', 3),ΓÇª
+     62|     const { result } = renderHook(() => useProcurementQueries({ tab: 'ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/6]ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the shipment form lists purchase 
+orders older than the 50 most recent
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:70:3
+     68|   });
+     69|
+     70|   it('the shipment form lists purchase orders older than the 50 most rΓÇª
+       |   ^
+     71|     server.use(pagedList('procurement/purchase-orders', 75));
+     72|     const { result } = renderHook(() => useShipmentQueries(1, true), {
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/6]ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > dropdowns load every page (F11) > the forecast and supplier pickers 
+list every option
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:78:3
+     76|   });
+     77|
+     78|   it('the forecast and supplier pickers list every option', async () =ΓÇª
+       |   ^
+     79|     server.use(pagedList('products', 130), pagedList('warehouses', 2),ΓÇª
+     80|     const lookups = renderHook(() => useForecastLookups(), { wrapper }ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/6]ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > apiRequestAllPages > asks for the first page as given, then only the 
+pages that exist
+AssertionError: expected [ { _id: 'products-1' }, ΓÇª(99) ] to have a length of 250 but got 100
+
+- Expected
++ Received
+
+- 250
++ 100
+
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:91:22
+     89|     server.use(pagedList('products', 250));
+     90|     const all = await apiRequestAllPages('/products?page=1&limit=100');
+     91|     expect(all.data).toHaveLength(250);
+       |                      ^
+     92|     expect(requested).toEqual([
+     93|       '/products?page=1&limit=100',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[5/6]ΓÄ»
+
+ FAIL  tests/unit/dropdown-all-pages.test.jsx > apiRequestAllPages > stops at 50 pages
+AssertionError: expected [ { _id: 'products-1' }, ΓÇª(99) ] to have a length of 5000 but got 100
+
+- Expected
++ Received
+
+- 5000
++ 100
+
+ Γ¥» tests/unit/dropdown-all-pages.test.jsx:110:22
+    108|     server.use(pagedList('products', 100 * 60));
+    109|     const all = await apiRequestAllPages('/products?page=1&limit=100');
+    110|     expect(all.data).toHaveLength(5000);
+       |                      ^
+    111|     expect(requested).toHaveLength(50);
+    112|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[6/6]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  01:03:53
+   Duration  37.70s (tests 56%, environment 30%, setup 9%, import 3%, transform 2%)
+

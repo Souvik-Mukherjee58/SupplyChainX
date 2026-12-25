@@ -1,0 +1,4 @@
+TOTAL                           1232     17    99%
+Required test coverage of 97% reached. Total coverage: 98.62%
+226 passed, 11 warnings in 76.44s (0:01:16)
+2 passed in 1.62s

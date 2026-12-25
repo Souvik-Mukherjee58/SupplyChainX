@@ -1,0 +1,7 @@
+﻿ ❯ tests/contracts/openapi.test.js (6 tests | 1 failed) 244ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/contracts/openapi.test.js > OpenAPI document > committed docs/openapi.json is current (run `npm run openapi` after changing routes or schemas)
+AssertionError: expected '{\n  "openapi": "3.1.0",\n  "info": {…' to be '{\n  "openapi": "3.1.0",\n  "info": {…' // Object.is equality
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 53 passed (54)
+   Duration  10.73s (tests 57%, import 23%, setup 10%, transform 9%)

@@ -14,6 +14,12 @@ const MAX_ENTRIES = 50_000;
 
 /** @type {Map<string, { state: TokenState | null, expiresAt: number }>} */
 const cache = new Map();
+/**
+ * Invalidations per user (F36): a read caches its result only if no invalidation happened while
+ * it was in flight, so a revoked token's old state cannot be put back in the cache.
+ * @type {Map<string, number>}
+ */
+const generations = new Map();
 const stats = { hits: 0, misses: 0 };
 
 /**
@@ -31,7 +37,9 @@ export async function getTokenState({ userId, orgId }) {
     return cached.state;
   }
   stats.misses += 1;
+  const generation = generations.get(key) ?? 0;
   const state = await authRepository.findTokenState({ userId, orgId });
+  if ((generations.get(key) ?? 0) !== generation) return state;
   if (cache.size >= MAX_ENTRIES) cache.clear();
   cache.set(key, { state, expiresAt: now + TOKEN_STATE_TTL_MS });
   return state;
@@ -43,12 +51,16 @@ export async function getTokenState({ userId, orgId }) {
  * @param {IdLike} userId
  */
 export function invalidateTokenState(userId) {
-  cache.delete(String(userId));
+  const key = String(userId);
+  cache.delete(key);
+  if (generations.size >= MAX_ENTRIES) generations.clear();
+  generations.set(key, (generations.get(key) ?? 0) + 1);
 }
 
 /** Empty the cache (tests). */
 export function clearTokenStateCache() {
   cache.clear();
+  generations.clear();
 }
 
 /** Cache hit and miss counts since start (tests and measurement). */

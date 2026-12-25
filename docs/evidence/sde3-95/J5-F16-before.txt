@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f16-owner-protected.test.js (1 test | 1 failed) 776ms
+   ❯ owners are protected from other owners (F16) (1)
+     × a co-owner cannot demote or deactivate the founding owner 204ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f16-owner-protected.test.js > owners are protected from other owners (F16) > a co-owner 
+cannot demote or deactivate the founding owner
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ tests/integration/audit/f16-owner-protected.test.js:33:27
+     31|       .set('Authorization', coOwner)
+     32|       .send({ role: 'analyst' });
+     33|     expect(demote.status).toBe(403);
+       |                           ^
+     34|     const deactivate = await request(app)
+     35|       .patch(`/api/v1/rbac/users/${founder.id}/status`)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:10:51
+   Duration  4.26s (import 38%, tests 26%, setup 23%, transform 13%)
+

@@ -11,7 +11,7 @@ import { REORDER_HISTORY_DAYS, historyLeadTimeDemand } from '../domain/reorderPo
 /**
  * What a reorder is planned with (H1): the target service level and the protection period it
  * covers, lead time plus review period.
- * @typedef {{ serviceLevel: number, reviewPeriodDays: number, leadTimeDays: number, leadTimeDefaulted: boolean, protectionDays: number }} ReorderInputs
+ * @typedef {{ serviceLevel: number, reviewPeriodDays: number, leadTimeDays: number, leadTimeDefaulted: boolean, protectionDays: number, supplierId: string | null }} ReorderInputs
  */
 /** @typedef {{ mean: number, quantile: number, method: string }} LeadTimeDemand */
 
@@ -76,6 +76,7 @@ async function tryMlForecast({ product, history, inputs, config, fetchImpl, requ
       history,
       serviceLevel: inputs.serviceLevel,
       protectionDays: inputs.protectionDays,
+      asOf: new Date().toISOString().slice(0, 10),
     },
     model: 'demand_forecast',
     schema: mlForecastAnswerSchema,
@@ -87,7 +88,6 @@ async function tryMlForecast({ product, history, inputs, config, fetchImpl, requ
   if (mlJson.status === 'insufficient_history') return null;
   const { producedBy: algo, ver } = describeForecast(mlJson);
   return {
-    forecastTotalQty: Number(mlJson.totalPredictedQty || 0),
     forecastSource: 'ml_forecast',
     forecastModelInfo: `${algo}@${ver}`,
     leadTimeDemand: readLeadTimeDemand(mlJson.leadTimeDemand),
@@ -143,11 +143,8 @@ export async function resolveForecastDemand({
     });
   if (mlForecast) return { ...mlForecast, leadTimeDemand };
 
-  const totalHistoryQty = history.reduce((acc, row) => acc + (row.quantity || 0), 0);
-  const activeDays = Math.max(1, history.length);
-  const avgDaily = history.length > 0 ? totalHistoryQty / activeDays : fallbackDailyRate;
+  // F33: no point total here; it was never used (the quantile above sizes the order).
   return {
-    forecastTotalQty: avgDaily * inputs.protectionDays,
     forecastSource: 'historical_fallback',
     forecastModelInfo: 'historical-average',
     leadTimeDemand,

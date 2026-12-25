@@ -2,13 +2,16 @@
 // @ts-check
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
+import { AppError } from '../utils/errors.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
+/** @typedef {import('../types/common.js').MongoSession} MongoSession */
 /** @typedef {{ orgId: IdLike, userId: IdLike, key: string, method: string, path: string }} KeyScope */
 /** @typedef {{ recordId: import('mongoose').Types.ObjectId, leaseToken: string }} Lease */
 /**
  * @typedef {object} IdempotencyDoc
  * @property {import('mongoose').Types.ObjectId} _id
+ * @property {import('mongoose').Types.ObjectId | null} [userId] absent on records from before keys were per user
  * @property {string} requestHash
  * @property {'IN_PROGRESS' | 'COMPLETED'} status
  * @property {number} statusCode
@@ -159,7 +162,30 @@ export const idempotencyStore = {
   },
 
   /**
-   * Store the response, only while this request still holds the lease.
+   * Complete the key inside the business transaction (J1), so "work done" and "key completed"
+   * commit or abort together. Fenced by the lease token: if a retry took the key over after this
+   * request's lease ended, nothing matches and the throw aborts this request's transaction, so
+   * its business write cannot commit as well as the retry's.
+   * @param {Lease & { statusCode: number, body: unknown, session: MongoSession }} params
+   */
+  async completeInSession({ recordId, leaseToken, statusCode, body, session }) {
+    const res = await HttpIdempotencyRecord.updateOne(
+      { _id: recordId, leaseToken, status: 'IN_PROGRESS' },
+      { $set: { status: 'COMPLETED', statusCode, responseBody: body, leaseExpiresAt: null } },
+      { session }
+    );
+    if (res.matchedCount !== 1) {
+      throw new AppError(
+        409,
+        'IDEMPOTENCY_IN_PROGRESS',
+        'This Idempotency-Key was taken over by a retry; this request was rolled back'
+      );
+    }
+  },
+
+  /**
+   * Store the response, only while this request still holds the lease (handlers that do not run
+   * a transaction).
    * @param {Lease & { statusCode: number, body: unknown }} params
    * @returns {Promise<boolean>} false when the key was taken over meanwhile
    */

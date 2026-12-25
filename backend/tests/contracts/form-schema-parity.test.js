@@ -20,6 +20,16 @@ const PAIRS = [
   { name: 'login', form: forms.loginSchema, api: authApi.loginSchema },
   { name: 'acceptInvite', form: forms.acceptInviteSchema, api: authApi.acceptInviteSchema },
   {
+    name: 'forgotPassword',
+    form: forms.forgotPasswordSchema,
+    api: authApi.requestPasswordResetSchema,
+  },
+  {
+    name: 'resetPassword',
+    form: forms.resetPasswordSchema,
+    api: authApi.confirmPasswordResetSchema,
+  },
+  {
     name: 'warehouse',
     form: forms.warehouseSchema,
     api: warehousesApi.createWarehouseSchema,

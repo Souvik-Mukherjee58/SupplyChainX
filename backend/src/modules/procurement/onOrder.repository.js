@@ -20,37 +20,36 @@ export const onOrderRepository = {
     const warehouse = new mongoose.Types.ObjectId(String(warehouseId));
     const product = new mongoose.Types.ObjectId(String(productId));
     const opts = session ? { session } : {};
-    const [poRows, reqRows] = await Promise.all([
-      PurchaseOrder.aggregate(
-        [
-          {
-            $match: {
-              orgId: org,
-              warehouseId: warehouse,
-              status: { $in: [...OPEN_PO_STATUSES] },
-            },
+    // F23: one operation at a time on a session (the driver does not support concurrent ones).
+    const poRows = await PurchaseOrder.aggregate(
+      [
+        {
+          $match: {
+            orgId: org,
+            warehouseId: warehouse,
+            status: { $in: [...OPEN_PO_STATUSES] },
           },
-          { $unwind: '$items' },
-          { $match: { 'items.productId': product } },
-          {
-            $group: {
-              _id: null,
-              qty: { $sum: { $subtract: ['$items.orderedQty', '$items.receivedQty'] } },
-            },
+        },
+        { $unwind: '$items' },
+        { $match: { 'items.productId': product } },
+        {
+          $group: {
+            _id: null,
+            qty: { $sum: { $subtract: ['$items.orderedQty', '$items.receivedQty'] } },
           },
-        ],
-        opts
-      ),
-      Requisition.aggregate(
-        [
-          { $match: { orgId: org, warehouseId: warehouse, status: 'APPROVED' } },
-          { $unwind: '$items' },
-          { $match: { 'items.productId': product } },
-          { $group: { _id: null, qty: { $sum: '$items.quantity' } } },
-        ],
-        opts
-      ),
-    ]);
+        },
+      ],
+      opts
+    );
+    const reqRows = await Requisition.aggregate(
+      [
+        { $match: { orgId: org, warehouseId: warehouse, status: 'APPROVED' } },
+        { $unwind: '$items' },
+        { $match: { 'items.productId': product } },
+        { $group: { _id: null, qty: { $sum: '$items.quantity' } } },
+      ],
+      opts
+    );
     return Math.max(0, (poRows[0]?.qty ?? 0) + (reqRows[0]?.qty ?? 0));
   },
 };

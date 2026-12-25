@@ -1,6 +1,7 @@
 // Purpose: Persistence for shipments; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import { Shipment } from './model.js';
+import { PREDICTION_FRESH_MS } from './delayPredictionDedup.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -118,21 +119,41 @@ export const shipmentRepository = {
    * @param {MongoSession | null} [session]
    */
   async updateLatestDelayPrediction({ shipmentId, orgId, prediction }, session = null) {
-    return Shipment.updateOne(
-      scopedByIdFilter(shipmentId, orgId),
+    // A6: not over a fresh prediction from the same inputs; the caller treats no match as a
+    // duplicate. Inside a transaction a concurrent identical prediction conflicts on this write.
+    const res = await Shipment.updateOne(
+      {
+        ...scopedByIdFilter(shipmentId, orgId),
+        $nor: [
+          {
+            'latestDelayPrediction.inputsHash': prediction['inputsHash'],
+            'latestDelayPrediction.predictedAt': {
+              $gt: new Date(Date.now() - PREDICTION_FRESH_MS),
+            },
+          },
+        ],
+      },
       { $set: { latestDelayPrediction: prediction } },
       session ? { session } : undefined
     );
+    return res.matchedCount === 1;
   },
 
   /**
    * Whether a purchase order has any shipment: its deliveries are then counted per shipment, not
    * on receipt (audit A5).
    * @param {{ orgId: IdLike, purchaseOrderId: IdLike }} params
+   * @param {{ active?: boolean }} [options]
    * @param {MongoSession | null} [session]
    */
-  async existsForPurchaseOrder({ orgId, purchaseOrderId }, session = null) {
-    const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId }));
+  async existsForPurchaseOrder(
+    { orgId, purchaseOrderId },
+    { active = false } = {},
+    session = null
+  ) {
+    // M2: `active` counts only shipments still on their way (not DELIVERED or CANCELLED).
+    const status = active ? { status: { $nin: ['DELIVERED', 'CANCELLED'] } } : {};
+    const query = Shipment.exists(scopedOrgFilter(orgId, { purchaseOrderId, ...status }));
     if (session) query.session(session);
     return Boolean(await query);
   },

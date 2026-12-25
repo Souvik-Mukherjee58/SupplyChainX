@@ -1,0 +1,42 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_a_promotion_during_the_retrain_is_not_overwritten ____________
+
+tmp_path = WindowsPath('C:/Users/KIIT/AppData/Local/Temp/pytest-of-KIIT/pytest-133/test_a_promotion_during_the_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FCFCDD7820>
+
+    def test_a_promotion_during_the_retrain_is_not_overwritten(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        registry = ModelRegistry(tmp_path)
+        _save(registry, "v-good", GOOD)
+        registry.promote_cas("demand_forecast", "v-good", expected_cas_seq=0)
+        _save(registry, "v-hotfix", GOOD)
+    
+        def train_while_someone_promotes(
+            _xlsx: Path, reg_dir: Path, _card: Path, promote: bool = False
+        ) -> dict[str, object]:
+            reg = ModelRegistry(reg_dir)
+            seq = reg.get_pointer("demand_forecast")["cas_seq"]
+            reg.promote_cas("demand_forecast", "v-hotfix", expected_cas_seq=seq)
+            _save(reg, "v-candidate", BETTER)
+            return {
+                "version": "v-candidate",
+                "algorithm": "xgboost",
+                "decision": {"selected_algorithm": "xgboost", "is_baseline": False},
+                "mean_metrics": {"xgboost": BETTER},
+            }
+    
+        monkeypatch.setattr(
+            "scripts.retrain_and_compare.train_and_register", train_while_someone_promotes
+        )
+        # The model card is not under test; it needs a full training report.
+        monkeypatch.setattr("scripts.retrain_and_compare.write_model_card", lambda *_a, **_k: None)
+>       with pytest.raises(RegistryCasError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RegistryCasError
+
+tests\test_retrain_cas.py:61: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_retrain_cas.py::test_a_promotion_during_the_retrain_is_not_overwritten
+1 failed in 2.08s

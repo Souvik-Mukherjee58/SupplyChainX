@@ -77,9 +77,9 @@ describe('query keys', () => {
       [
         '["analytics","overview",{"startDate":"","endDate":"","warehouseId":"w1","supplierId":"","productId":""}]',
         '["dashboard","summary"]',
-        '["products-filter"]',
-        '["suppliers-filter"]',
-        '["warehouses-filter"]',
+        '["products","filter"]',
+        '["suppliers","filter"]',
+        '["warehouses","filter"]',
       ].sort()
     );
   });
@@ -166,7 +166,7 @@ describe('query keys', () => {
         '["suppliers","proc"]',
         '["products","proc"]',
         '["shipments",5]',
-        '["purchase-orders-for-shipment"]',
+        '["procurement","purchase-orders","for-shipment"]',
       ])
     );
   });

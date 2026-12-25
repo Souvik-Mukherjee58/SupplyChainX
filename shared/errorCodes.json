@@ -222,6 +222,12 @@
     "family": "4xx"
   },
   {
+    "code": "DOCUMENT_FILE_MISSING",
+    "status": 404,
+    "message": "The stored file for this document is missing; upload it again",
+    "family": "4xx"
+  },
+  {
     "code": "FILE_TOO_LARGE",
     "status": 413,
     "message": "Document size cannot exceed 2MB",
@@ -229,12 +235,6 @@
   },
   {
     "code": "RATE_LIMITED",
-    "status": 429,
-    "message": "Too many requests",
-    "family": "4xx"
-  },
-  {
-    "code": "RATE_LIMIT_EXCEEDED",
     "status": 429,
     "message": "Too many requests",
     "family": "4xx"

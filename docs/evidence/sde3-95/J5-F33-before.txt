@@ -1,0 +1,58 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f33-prepare-skips-open-draft.test.js (1 test | 1 failed) 410ms
+   Γ¥» prepare step with an open auto-reorder draft (F33) (1)
+     ├ù skips the ML forecast 68ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f33-prepare-skips-open-draft.test.js > prepare step with an open auto-reorder draft 
+(F33) > skips the ML forecast
+AssertionError: expected { inputs: { ΓÇª(6) }, ΓÇª(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "forecastModelInfo": "historical-average",
+  "forecastSource": "historical_fallback",
+  "forecastTotalQty": 30,
+  "inputs": {
+    "leadTimeDays": 14,
+    "leadTimeDefaulted": true,
+    "protectionDays": 21,
+    "reviewPeriodDays": 7,
+    "serviceLevel": 0.95,
+    "supplierId": null,
+  },
+  "leadTimeDemand": {
+    "mean": 30,
+    "method": "mean_plus_safety_stock",
+    "quantile": 35,
+  },
+}
+
+ Γ¥» tests/integration/audit/f33-prepare-skips-open-draft.test.js:55:22
+     53|       fetchImpl: /** @type {any} */ (fetchImpl),
+     54|     });
+     55|     expect(prepared).toBeNull();
+       |                      ^
+     56|     expect(fetchImpl).not.toHaveBeenCalled();
+     57|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:52:49
+   Duration  2.69s (setup 43%, tests 29%, import 19%, transform 8%)
+

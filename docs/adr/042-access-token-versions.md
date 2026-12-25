@@ -50,3 +50,7 @@ A miss happens at most once per user per 5 seconds per replica. The test asserts
   - concurrent changes each bump the version;
   - when the version cannot be read, reads still work and writes get 503;
   - a socket cannot connect with a revoked token.
+
+## Amendment (overnight-4 J5, audit-1 F36): no stale refill of the token-state cache
+
+A token-state read in flight while `invalidateTokenState` ran could put the old state back in the cache, so a revoked token kept working on that replica for up to 5 s. Each user now has an invalidation generation. A read caches its result only if the generation is unchanged when the read returns. Otherwise the result is used for that request only. Proof: `backend/tests/integration/audit/f36-stale-cache-refill.test.js`.

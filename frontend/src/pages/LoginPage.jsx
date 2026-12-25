@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AuthCard } from '../components/AuthCard.jsx';
 import { useAuth } from '../context/hooks.js';
 import { loginSchema } from '../schemas/index.js';
 
@@ -60,6 +61,8 @@ function LoginForm({ register, errors, isSubmitting, onSubmit }) {
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = /** @type {{ notice?: string } | null} */ (location.state)?.notice ?? '';
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -78,38 +81,32 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-          Sign in to SupplyChainX
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Multi-tenant supply chain operations &amp; ML forecasting
-        </p>
-        {serverError && (
-          <div
-            role="alert"
-            className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
-          >
-            {serverError}
-          </div>
-        )}
-        <LoginForm
-          register={register}
-          errors={errors}
-          isSubmitting={isSubmitting}
-          onSubmit={handleSubmit(onSubmit)}
-        />
-        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
-          New organization?{' '}
-          <Link
-            to="/register"
-            className="font-medium text-sky-700 hover:underline dark:text-sky-400"
-          >
-            Create an organization
-          </Link>
-        </p>
-      </div>
-    </div>
+    <AuthCard
+      title="Sign in to SupplyChainX"
+      subtitle="Multi-tenant supply chain operations & ML forecasting"
+      notice={notice}
+      error={serverError}
+    >
+      <LoginForm
+        register={register}
+        errors={errors}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit(onSubmit)}
+      />
+      <p className="mt-4 text-right text-sm">
+        <Link
+          to="/forgot-password"
+          className="font-medium text-sky-700 hover:underline dark:text-sky-400"
+        >
+          Forgot password?
+        </Link>
+      </p>
+      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        New organization?{' '}
+        <Link to="/register" className="font-medium text-sky-700 hover:underline dark:text-sky-400">
+          Create an organization
+        </Link>
+      </p>
+    </AuthCard>
   );
 }

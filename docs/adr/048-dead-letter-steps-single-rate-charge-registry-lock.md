@@ -47,3 +47,19 @@ Accepted (overnight 3, item H5). Fixes audit findings A12, A14 and A16 from [ove
 - `backend/tests/integration/audit/a12-dead-letter-after-commit.test.js`
 - `backend/tests/integration/audit/a14-rate-limits.test.js`
 - `ml-service/tests/test_registry_atomicity.py`: concurrent promotions over five runs, a held lock, refused overwrite.
+
+## Amendment (overnight 4, J3): replay claims, OS registry locks, staged saves
+
+- **A12 replays (reviews R8, R9).**
+  - **Claim first:** every replay claims its record with one conditional write (`PENDING` to `REPLAYED`). A concurrent replay gets `409 ALREADY_REPLAYED`. A publish that cannot happen releases the claim.
+  - **No second publish:** a publish-only replay publishes only while the ledger's `postCommit` is still `PENDING`. A job that failed after its publish succeeded is recorded with `failedStep: 'none'`.
+- **A16 lock (review R11).** The `O_EXCL` lock file with stale-lock removal is replaced by an OS advisory lock on `active.lock`: `fcntl.flock` on Linux, `msvcrt.locking` on Windows. The operating system releases it when the holder's file closes, including when the process dies, so there is no staleness to detect. No waiter ever deletes a holder's lock, and the file stays on disk. This replaces the alternative this ADR first rejected: the platform-specific part is two one-line functions, and the behaviour is the same on both platforms.
+- **A16 saves (review R12).** A version is written into a private temporary directory and renamed to its name in one step. A save that fails part way leaves no version behind, and of two concurrent saves one rename wins.
+
+## Amendment (overnight-4 J5, audit-1 F13): rate limits survive Redis error replies
+
+The Redis limiters switched to memory only when the client was not `ready`. An error reply from a `ready` client (READONLY or OOM during a failover) was rethrown and failed every API request with 500. Each `RateLimiterRedis` now has an in-memory `insuranceLimiter` with the same points and window, the library's mechanism for this case. Requests are then limited per instance until Redis answers again. Proof: `backend/tests/unit/rate-limit-redis-error.test.js`.
+
+## Amendment (overnight-4 J5, audit-1 F15): one code for every 429
+
+The API limiter answered `RATE_LIMIT_EXCEEDED` and the auth limiters `RATE_LIMITED`. Both now answer `RATE_LIMITED` (decision D9 in `docs/overnight-4/decisions.md`).

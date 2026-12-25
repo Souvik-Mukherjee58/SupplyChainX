@@ -17,22 +17,25 @@ export {
 /** @typedef {import('../types/common.js').UserRole} UserRole */
 
 /**
+ * The success envelope for a response, without sending it: used by sendSuccess, and by the
+ * Idempotency-Key completion that stores the exact body inside the business transaction (J1).
+ * @param {ExpressResponse} res
+ * @param {unknown} [data]
+ * @param {Record<string, unknown>} [meta]
+ */
+export function successBody(res, data = null, meta = {}) {
+  const requestId = res.locals.requestId || res.getHeader('X-Request-Id') || null;
+  return { success: true, data, error: null, meta: { requestId, ...meta } };
+}
+
+/**
  * @param {ExpressResponse} res
  * @param {unknown} [data]
  * @param {Record<string, unknown>} [meta]
  * @param {number} [statusCode]
  */
 export function sendSuccess(res, data = null, meta = {}, statusCode = 200) {
-  const requestId = res.locals.requestId || res.getHeader('X-Request-Id') || null;
-  return res.status(statusCode).json({
-    success: true,
-    data,
-    error: null,
-    meta: {
-      requestId,
-      ...meta,
-    },
-  });
+  return res.status(statusCode).json(successBody(res, data, meta));
 }
 
 /**

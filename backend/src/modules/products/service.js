@@ -5,6 +5,7 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
+import { balanceRepository } from '../inventory/balance.repository.js';
 import { supplierRepository } from '../suppliers/repository.js';
 import { productRepository } from './repository.js';
 
@@ -132,6 +133,8 @@ export const productService = {
       if (!deleted) {
         throw new AppError(404, 'NOT_FOUND', 'Product not found');
       }
+      // F30: its empty balances go with it, so balance pages count only what they can show.
+      await balanceRepository.deleteEmptyBalances({ orgId, productId: id }, session);
       await auditService.recordFor(
         { orgId, actorUserId, actorRole, requestId },
         {

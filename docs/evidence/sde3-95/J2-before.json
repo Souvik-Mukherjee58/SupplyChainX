@@ -1,0 +1,25 @@
+{
+  "budgetMs": 9000,
+  "latencyMs": {
+    "p50": 10573,
+    "p95": 14374,
+    "max": 15984
+  },
+  "statuses": {
+    "201": 200
+  },
+  "attemptsCumulative": {
+    "committed<=1": 1,
+    "committed<=2": 1,
+    "committed<=3": 2,
+    "committed<=5": 4,
+    "committed<=10": 16,
+    "committed<=20": 53,
+    "committed<=50": 200,
+    "committed<=100": 200,
+    "committed<=200": 200,
+    "committed<=+Inf": 200
+  },
+  "finalQuantity": 360,
+  "expectedQuantity": 360
+}

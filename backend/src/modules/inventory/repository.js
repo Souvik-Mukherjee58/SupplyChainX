@@ -1,6 +1,7 @@
 // Purpose: Persistence for inventory; the only layer allowed to touch its Mongoose models, and every query is org-scoped.
 // @ts-check
 import mongoose from 'mongoose';
+import { balanceRepository } from './balance.repository.js';
 import { InventoryBalance, StockMovement } from './model.js';
 import { scopedByIdFilter, scopedOrgFilter } from '../../utils/tenantScope.js';
 
@@ -87,6 +88,8 @@ async function aggregateLowStockBalances({ filter, orgObjId, skip, limit }) {
 }
 
 export const inventoryRepository = {
+  // The hot-row lock and guarded write (J2) live in balance.repository.js.
+  ...balanceRepository,
   /**
    * @param {IdLike} id
    * @param {IdLike} orgId
@@ -113,26 +116,6 @@ export const inventoryRepository = {
       .limit(limit);
     if (session) query.session(session);
     return query.lean();
-  },
-
-  /**
-   * @param {{ orgId: IdLike, productId: IdLike, warehouseId: IdLike }} keys
-   * @param {MongoSession | null} [session]
-   */
-  async findOrCreateBalance({ orgId, productId, warehouseId }, session) {
-    return InventoryBalance.findOneAndUpdate(
-      { orgId, productId, warehouseId },
-      { $setOnInsert: { quantity: 0, totalValuePaise: 0, avgCostPaise: 0 } },
-      { upsert: true, returnDocument: 'after', ...(session ? { session } : {}) }
-    );
-  },
-
-  /**
-   * @param {import('mongoose').Document} balanceDoc
-   * @param {MongoSession | null} [session]
-   */
-  async saveBalance(balanceDoc, session) {
-    return balanceDoc.save(session ? { session } : undefined);
   },
 
   /**

@@ -3,27 +3,35 @@
 import { z } from 'zod';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { PO_STATUSES, REQUISITION_STATUSES } from '@supplychainx/shared/domain';
-import { SERVICE_LEVEL_MAX, SERVICE_LEVEL_MIN } from '../../domain/reorderPolicy.js';
+import {
+  MAX_REVIEW_PERIOD_DAYS,
+  SERVICE_LEVEL_MAX,
+  SERVICE_LEVEL_MIN,
+} from '../../domain/reorderPolicy.js';
 
 export { REQUISITION_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const REQUISITION_TRANSITIONS = {
-  DRAFT: ['SUBMITTED'],
+  // G2 (J6): a draft or an approved requisition that will never go ahead can be cancelled.
+  DRAFT: ['SUBMITTED', 'CANCELLED'],
   SUBMITTED: ['APPROVED', 'REJECTED'],
-  APPROVED: ['CONVERTED_TO_PO'],
+  APPROVED: ['CONVERTED_TO_PO', 'CANCELLED'],
   REJECTED: [],
   CONVERTED_TO_PO: [],
+  CANCELLED: [],
 };
 
 export { PO_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const PO_TRANSITIONS = {
-  OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED'],
+  // G2 (J6): an order with no receipts can be cancelled; one with receipts is closed instead.
+  OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CANCELLED'],
   PARTIALLY_RECEIVED: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'],
   RECEIVED: ['CLOSED'],
   CLOSED: [],
+  CANCELLED: [],
 };
 
 /**
@@ -115,7 +123,7 @@ export const receiveGoodsSchema = z.object({
 export const updateReorderSettingsSchema = z
   .object({
     serviceLevel: z.number().min(SERVICE_LEVEL_MIN).max(SERVICE_LEVEL_MAX).optional(),
-    reviewPeriodDays: z.number().int().min(1).max(90).optional(),
+    reviewPeriodDays: z.number().int().min(1).max(MAX_REVIEW_PERIOD_DAYS).optional(),
   })
   .strict()
   .refine((v) => v.serviceLevel !== undefined || v.reviewPeriodDays !== undefined, {

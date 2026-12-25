@@ -1,4 +1,4 @@
-// Purpose: Auth API calls (login, register, invite, logout, me) isolated from the generic client.
+// Purpose: Auth API calls (login, register, invite, password reset, logout, me) isolated from the generic client.
 // @ts-check
 import { apiRequest } from './client.js';
 
@@ -45,6 +45,32 @@ export async function acceptInviteRequest(payload) {
     skipAuthRetry: true,
   });
   return res.data;
+}
+
+/**
+ * Ask for a password reset link. The API answers the same whether or not the email exists.
+ * @param {{ email: string }} payload
+ * @returns {Promise<void>}
+ */
+export async function requestPasswordResetRequest(payload) {
+  await apiRequest('/auth/password-reset/request', {
+    method: 'POST',
+    body: payload,
+    skipAuthRetry: true,
+  });
+}
+
+/**
+ * Set a new password with the token from a reset link.
+ * @param {{ token: string, password: string }} payload
+ * @returns {Promise<void>}
+ */
+export async function confirmPasswordResetRequest(payload) {
+  await apiRequest('/auth/password-reset/confirm', {
+    method: 'POST',
+    body: payload,
+    skipAuthRetry: true,
+  });
 }
 
 /** @returns {Promise<void>} */

@@ -3,6 +3,7 @@
 import { ShipmentId } from '@supplychainx/shared/ids';
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
   createShipmentSchema,
@@ -33,6 +34,7 @@ async function handlePredictDelay(config, fetchImpl, req, res) {
     config,
     fetchImpl,
     io: req.app?.locals?.io || null,
+    redisPublisher: req.app?.locals?.redisClient || null,
     weatherRiskScore: body.weatherRiskScore,
     isPeakSeason: body.isPeakSeason ?? null,
   });
@@ -51,6 +53,7 @@ async function handleShipmentTrack(req, res) {
     id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
     data: body,
     io: req.app?.locals?.io || null,
+    redisPublisher: req.app?.locals?.redisClient || null,
   });
   await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
   return sendSuccess(res, updated);
@@ -76,6 +79,8 @@ async function handleShipmentCreate(req, res) {
     ...getActorContext(req),
     data: body,
     io: req.app?.locals?.io || null,
+    redisPublisher: req.app?.locals?.redisClient || null,
+    completeIdempotency: transactionalCompletion(res, 201),
   });
   return sendSuccess(res, created, {}, 201);
 }

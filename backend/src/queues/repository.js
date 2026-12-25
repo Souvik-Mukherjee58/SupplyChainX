@@ -1,6 +1,7 @@
 // Purpose: Persistence for outbox, processed-job and dead-letter records.
 // @ts-check
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
+import { blockerLookup, buildDispatchRound } from './outboxRound.js';
 import { scopedOrgFilter } from '../utils/tenantScope.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
@@ -12,14 +13,29 @@ import { scopedOrgFilter } from '../utils/tenantScope.js';
  */
 export const dispatchableQueries = {
   /**
-   * Each tenant with PENDING events and its oldest one, oldest first, at most `limit` tenants.
+   * Each tenant with dispatchable PENDING events and its oldest one, oldest first, at most
+   * `limit` tenants. An event waiting behind a DISPATCHED or DEAD_LETTER event of its aggregate
+   * does not count (audit-1 F3): tenants whose pending work is all blocked cannot take a round's
+   * slots, and they count again as soon as the blocker completes. The lookup uses the
+   * { aggregateKey, status } index and runs once per pending aggregate (G6).
    * @param {number} limit
    */
   tenantHeads(limit) {
     return OutboxEvent.aggregate([
       { $match: { status: 'PENDING' } },
       { $sort: { status: 1, orgId: 1, createdAt: 1 } },
-      { $group: { _id: '$orgId', oldest: { $first: '$createdAt' } } },
+      // G6 (J6): one row per pending aggregate (unkeyed events share one per tenant), so the
+      // blocker lookup below runs once per aggregate, not once per pending event.
+      {
+        $group: {
+          _id: { orgId: '$orgId', aggregateKey: '$aggregateKey' },
+          oldest: { $first: '$createdAt' },
+        },
+      },
+      { $project: { _id: 0, orgId: '$_id.orgId', aggregateKey: '$_id.aggregateKey', oldest: 1 } },
+      blockerLookup(OutboxEvent.collection.name),
+      { $match: { blockers: { $size: 0 } } },
+      { $group: { _id: '$orgId', oldest: { $min: '$oldest' } } },
       { $sort: { oldest: 1, _id: 1 } },
       { $limit: limit },
     ]);
@@ -37,6 +53,8 @@ export const dispatchableQueries = {
         status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
         orgId: { $in: orgIds },
         aggregateKey: { $ne: null },
+        // G6: an in-flight event always blocks; a dead letter only if it parks its aggregate.
+        $or: [{ status: 'DISPATCHED' }, { parkOnDeadLetter: { $ne: false } }],
       })
         // No hint: `distinct` accepts one only from MongoDB 7.1, and production runs 7.0. The
         // { status, orgId, ... } index serves the status and org bounds without it.
@@ -60,40 +78,11 @@ export const dispatchableQueries = {
 };
 
 /**
- * The oldest event of each aggregate (unkeyed events stand alone), in the order given.
- * @template {{ _id: unknown, aggregateKey?: string | null }} E
- * @param {E[]} events sorted oldest first
- * @returns {E[]}
+ * How long a processed job's ledger row is kept (F28): far longer than any redelivery (BullMQ
+ * retries span about half an hour), and a DLQ replay deletes the row before it re-runs.
  */
-function oldestPerAggregate(events) {
-  const seen = new Set();
-  return events.filter((e) => {
-    const key = e.aggregateKey ?? `id:${String(e._id)}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-/**
- * Round-robin: the first event of each tenant, then the second, and so on, up to `limit`.
- * @template E
- * @param {E[][]} lists
- * @param {number} limit
- * @returns {E[]}
- */
-function interleave(lists, limit) {
-  const longest = Math.max(0, ...lists.map((list) => list.length));
-  /** @type {E[]} */
-  const out = [];
-  for (let round = 0; round < longest; round += 1) {
-    for (const list of lists) {
-      const item = list[round];
-      if (item !== undefined) out.push(item);
-    }
-  }
-  return out.slice(0, limit);
-}
+const LEDGER_RETENTION_MS = 30 * 86400 * 1000;
+const ledgerExpiry = () => new Date(Date.now() + LEDGER_RETENTION_MS);
 
 export const queueRepository = {
   /**
@@ -142,17 +131,7 @@ export const queueRepository = {
    * @param {number} [limit]
    */
   async findDispatchableOutbox(limit = 25) {
-    const heads = await dispatchableQueries.tenantHeads(limit);
-    if (heads.length === 0) return [];
-    const busy = await dispatchableQueries.busyAggregates(heads.map((head) => head._id));
-    const perTenant = await Promise.all(
-      heads.map((head) =>
-        dispatchableQueries
-          .tenantEvents(head._id, busy, limit)
-          .then((events) => oldestPerAggregate(events))
-      )
-    );
-    return interleave(perTenant, limit);
+    return buildDispatchRound(dispatchableQueries, limit);
   },
 
   /**
@@ -190,7 +169,8 @@ export const queueRepository = {
    * @param {MongoSession | null} [session]
    */
   async createProcessedJob(doc, session = null) {
-    const [created] = await ProcessedJob.create([doc], session ? { session } : {});
+    const row = doc['postCommit'] === 'PENDING' ? doc : { ...doc, expiresAt: ledgerExpiry() };
+    const [created] = await ProcessedJob.create([row], session ? { session } : {});
     if (!created) throw new Error('Failed to create processed job ledger entry');
     return created.toObject();
   },
@@ -202,7 +182,7 @@ export const queueRepository = {
   async markPostCommitDone({ idempotencyKey, orgId }) {
     await ProcessedJob.updateOne(
       { idempotencyKey, orgId: orgId ?? null, postCommit: 'PENDING' },
-      { $set: { postCommit: 'DONE' } }
+      { $set: { postCommit: 'DONE', expiresAt: ledgerExpiry() } }
     );
   },
 

@@ -150,9 +150,15 @@ async function persistReceiptAndAudit({
 
   // A delivery counts once in the supplier's stats (audit A5): per shipment when the PO has
   // shipments (counted when each is delivered), otherwise here, when the PO is fully received.
+  // F9: and never twice for one PO (a delivered shipment may have been deleted since).
   if (
     nextStatus === 'RECEIVED' &&
-    !(await shipmentRepository.existsForPurchaseOrder({ orgId, purchaseOrderId: po._id }, session))
+    !(await shipmentRepository.existsForPurchaseOrder(
+      { orgId, purchaseOrderId: po._id },
+      {},
+      session
+    )) &&
+    (await procurementRepository.markDeliveryCounted({ id: po._id, orgId }, session))
   ) {
     const onTime = receivedAt.getTime() <= new Date(po.expectedDeliveryDate).getTime();
     await supplierRepository.incrementDeliveryStats({ id: po.supplierId, orgId, onTime }, session);

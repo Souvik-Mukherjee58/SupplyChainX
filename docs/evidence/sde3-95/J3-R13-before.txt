@@ -1,0 +1,6 @@
+﻿ ❯ tests/integration/reorder-settings-access.test.js (1 test | 1 failed) 929ms
+     × procurement and inventory managers can read them; only the owner can change them 271ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/reorder-settings-access.test.js > reorder settings access (R13) > procurement and inventory managers can read them; only the owner can change them
+AssertionError: expected 403 to be 200 // Object.is equality
+ Test Files  1 failed (1)

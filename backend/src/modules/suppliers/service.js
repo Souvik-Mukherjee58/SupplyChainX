@@ -5,6 +5,7 @@ import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 import {
+  deleteUploadedFile,
   readUploadedFile,
   saveUploadedFile,
   validateAndPrepareUpload,
@@ -103,11 +104,12 @@ export const supplierService = {
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   id: string,
-   *   requestId?: string | null | undefined
+   *   requestId?: string | null | undefined,
+   *   uploadDir?: string | undefined
    * }} params
    */
-  async remove({ orgId, actorUserId, actorRole, id, requestId }) {
-    return withTransaction(async (session) => {
+  async remove({ orgId, actorUserId, actorRole, id, requestId, uploadDir }) {
+    const result = await withTransaction(async (session) => {
       // Audit A10: never strand stock or open orders.
       if (await referenceRepository.isInUse({ orgId, supplierId: id }, session)) {
         throw new AppError(
@@ -130,8 +132,16 @@ export const supplierService = {
         },
         session
       );
-      return { deleted: true, id: deleted._id.toString() };
+      return { deleted: true, id: deleted._id.toString(), documents: deleted.documents ?? [] };
     });
+    // F24: once the delete has committed, its documents' files go too (best effort: a file that
+    // cannot be removed is left, never the delete undone).
+    await Promise.allSettled(
+      result.documents
+        .filter((doc) => doc.storageKey)
+        .map((doc) => deleteUploadedFile({ uploadDir, storageKey: String(doc.storageKey), orgId }))
+    );
+    return { deleted: result.deleted, id: result.id };
   },
 
   /**
@@ -171,16 +181,22 @@ export const supplierService = {
       ext: prepared.ext,
     });
 
-    return persistSupplierDocumentInTx({
-      orgId,
-      id,
-      actorUserId,
-      actorRole,
-      docType,
-      prepared,
-      storageKey: stored.storageKey,
-      requestId,
-    });
+    try {
+      return await persistSupplierDocumentInTx({
+        orgId,
+        id,
+        actorUserId,
+        actorRole,
+        docType,
+        prepared,
+        storageKey: stored.storageKey,
+        requestId,
+      });
+    } catch (err) {
+      // F24: no record points at the file, so it goes too.
+      await deleteUploadedFile({ uploadDir, storageKey: stored.storageKey, orgId });
+      throw err;
+    }
   },
 
   /**

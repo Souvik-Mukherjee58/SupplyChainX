@@ -1,0 +1,62 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f9-delivery-counted-once.test.js (2 tests | 2 failed) 847ms
+   ❯ a delivery is counted once (F9) (2)
+     × refuses a shipment for a PO that was already received 400ms
+     × a delivered shipment that is deleted does not let the receipt count again 334ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f9-delivery-counted-once.test.js > a delivery is counted once (F9) > refuses a shipment 
+for a PO that was already received
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ tests/integration/audit/f9-delivery-counted-once.test.js:39:24
+     37|       .set(auth)
+     38|       .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' });
+     39|     expect(shp.status).toBe(409);
+       |                        ^
+     40|     expect(shp.body.error.code).toBe('INVALID_STATE');
+     41|     expect(await deliveries(org.supplierId)).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/audit/f9-delivery-counted-once.test.js > a delivery is counted once (F9) > a delivered 
+shipment that is deleted does not let the receipt count again
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/integration/audit/f9-delivery-counted-once.test.js:61:46
+     59|
+     60|     expect((await receiveFully(app, auth, org.poId)).status).toBe(201);
+     61|     expect(await deliveries(org.supplierId)).toBe(1);
+       |                                              ^
+     62|   });
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  00:42:04
+   Duration  8.59s (tests 46%, import 28%, setup 14%, transform 12%)
+

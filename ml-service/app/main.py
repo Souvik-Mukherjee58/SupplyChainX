@@ -93,8 +93,13 @@ def _build_inference_routers(
     settings: Settings,
 ) -> tuple[APIRouter, APIRouter]:
     def verify_internal_token(x_internal_token: str | None = Header(default=None)) -> None:
-        if not x_internal_token or not hmac.compare_digest(
-            x_internal_token, settings.ml_internal_token
+        # F25: with no token configured, nothing matches (fail closed).
+        configured = settings.ml_internal_token
+        if (
+            not configured
+            or not x_internal_token
+            # G14: compared as UTF-8 bytes; str comparison raises on non-ASCII input (a 500).
+            or not hmac.compare_digest(x_internal_token.encode(), configured.encode())
         ):
             raise AuthenticationError.invalid_internal_token()
 

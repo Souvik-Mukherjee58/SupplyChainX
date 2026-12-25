@@ -61,7 +61,14 @@ test('Demand Forecast: a SKU without enough history is explained, not forecast a
     reorderPoint: 10,
     seedStock: 100,
   });
-  await issueStock(request, seed, 1); // one week of history
+  // One complete week of history (J5/F8: the forecast is made as of today, so it counts complete
+  // weeks only; an issue made this week is in the incomplete current week). Two issues, spread a
+  // week apart: last week's is the one complete week, today's is left out.
+  await issueStock(request, seed, 2);
+  const aged = await request.post(`${API_URL}/__e2e/age-issue-history`, {
+    data: { orgId: seed.orgId, productId: seed.product._id },
+  });
+  expect((await aged.json()).data.aged).toBe(2);
 
   await openForecast(page, seed);
   await page.getByRole('button', { name: /Generate Forecast/i }).click();

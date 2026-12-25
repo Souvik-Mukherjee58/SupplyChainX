@@ -1,0 +1,12 @@
+﻿ ❯ tests/integration/audit/dlq-replay-races.test.js (4 tests | 3 failed) 974ms
+     × two concurrent replays publish once; the second is a 409 245ms
+     × nothing is published again when the original publish had succeeded 56ms
+     × a job that failed after its publish succeeded is dead-lettered with nothing to replay 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/audit/dlq-replay-races.test.js > publish-only replay (R8, R9) > two concurrent replays publish once; the second is a 409
+AssertionError: expected [ { status: 'fulfilled', …(1) }, …(1) ] to have a length of 1 but got 2
+ FAIL  tests/integration/audit/dlq-replay-races.test.js > publish-only replay (R8, R9) > nothing is published again when the original publish had succeeded
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+ FAIL  tests/integration/audit/dlq-replay-races.test.js > publish-only replay (R8, R9) > a job that failed after its publish succeeded is dead-lettered with nothing to replay
+AssertionError: expected 'post_commit' to be 'none' // Object.is equality
+    124|     expect(record?.failedStep).toBe('none');

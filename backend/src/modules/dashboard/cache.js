@@ -5,6 +5,8 @@
 /** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 
 const DASHBOARD_CACHE_TTL_SEC = 15;
+/** The marker outlives any summary computation by far (a summary takes well under a second). */
+const GENERATION_TTL_SEC = 300;
 
 /**
  * @param {IdLike} orgId
@@ -12,6 +14,14 @@ const DASHBOARD_CACHE_TTL_SEC = 15;
  */
 function cacheKey(orgId) {
   return `scx:dash:${String(orgId)}`;
+}
+
+/**
+ * The tenant's invalidation marker (F36), in its own key so it outlives the cached hash.
+ * @param {IdLike} orgId
+ */
+function generationKey(orgId) {
+  return `scx:dash-gen:${String(orgId)}`;
 }
 
 /**
@@ -41,18 +51,21 @@ export async function getCachedDashboardSummary(redisClient, { orgId, months }) 
 /**
  * Store computed dashboard summary in tenant-scoped Redis Hash with short TTL.
  * @param {RedisClientLike | null | undefined} redisClient
- * @param {{ orgId: IdLike, months: number }} params
+ * @param {{ orgId: IdLike, months: number, generation?: string | null }} params the generation
+ *   read before the summary was computed (readDashboardGeneration)
  * @param {Record<string, unknown>} payload
  * @param {number} [ttlSec]
  */
 export async function setCachedDashboardSummary(
   redisClient,
-  { orgId, months },
+  { orgId, months, generation = null },
   payload,
   ttlSec = DASHBOARD_CACHE_TTL_SEC
 ) {
   if (!redisClient || !isRedisReady(redisClient)) return;
   try {
+    // F36: a summary computed across an invalidation is stale; it is not written back.
+    if ((await readDashboardGeneration(redisClient, orgId)) !== generation) return;
     const key = cacheKey(orgId);
     await redisClient.hset(key, String(months), JSON.stringify(payload));
     await redisClient.expire(key, ttlSec);
@@ -70,7 +83,26 @@ export async function invalidateDashboardCache(redisClient, orgId) {
   if (!redisClient || !isRedisReady(redisClient) || !orgId) return;
   try {
     await redisClient.del(cacheKey(orgId));
+    // F36: a summary being computed now must not be written back.
+    await redisClient.hset(generationKey(orgId), 'v', `${Date.now()}:${Math.random()}`);
+    await redisClient.expire(generationKey(orgId), GENERATION_TTL_SEC);
   } catch {
     // Non-fatal cache invalidation failure
+  }
+}
+
+/**
+ * The tenant's current invalidation marker, or null (F36). Read before computing a summary and
+ * passed to setCachedDashboardSummary.
+ * @param {RedisClientLike | null | undefined} redisClient
+ * @param {IdLike} orgId
+ * @returns {Promise<string | null>}
+ */
+export async function readDashboardGeneration(redisClient, orgId) {
+  if (!redisClient || !isRedisReady(redisClient)) return null;
+  try {
+    return (await redisClient.hget(generationKey(orgId), 'v')) ?? null;
+  } catch {
+    return null;
   }
 }

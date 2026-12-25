@@ -58,6 +58,7 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @property {FetchFn} [fetchImpl]
  * @property {((events: unknown[]) => Promise<unknown>) | null} [onOutboxEvents]
  * @property {number} [authRateLimitMax]
+ * @property {number} [registerRateLimitMax] sign-ups per IP per hour (default: AUTH_REGISTER_RATE_LIMIT_MAX, else authRateLimitMax)
  * @property {number} [apiRateLimitPerIp]
  * @property {number} [apiRateLimitPerUser]
  * @property {number} [apiRateLimitWindowSeconds]
@@ -70,8 +71,11 @@ import { createDlqRouter } from './modules/dlq/routes.js';
  * @param {Partial<CreateAppOptions>} overrides
  */
 function resolveRateLimits(config, overrides) {
+  const authRateLimitMax = overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10;
   return {
-    authRateLimitMax: overrides.authRateLimitMax ?? config.AUTH_RATE_LIMIT_MAX ?? 10,
+    authRateLimitMax,
+    registerRateLimitMax:
+      overrides.registerRateLimitMax ?? config.AUTH_REGISTER_RATE_LIMIT_MAX ?? authRateLimitMax,
     apiRateLimitPerIp: overrides.apiRateLimitPerIp ?? config.API_RATE_LIMIT_IP ?? 600,
     apiRateLimitPerUser: overrides.apiRateLimitPerUser ?? config.API_RATE_LIMIT_USER ?? 300,
     apiRateLimitWindowSeconds: overrides.apiRateLimitWindowSeconds ?? 60,
@@ -101,9 +105,9 @@ function registerCoreMiddleware(app, { config, logger }) {
 
 /**
  * @param {import('express').Express} app
- * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>> }} params
+ * @param {{ config: AppConfig, checkReady: () => Promise<Record<string, unknown>>, logger: LoggerLike }} params
  */
-function registerInfraRoutes(app, { config, checkReady }) {
+function registerInfraRoutes(app, { config, checkReady, logger }) {
   app.get(
     '/metrics',
     async (
@@ -114,12 +118,18 @@ function registerInfraRoutes(app, { config, checkReady }) {
       if (!isInternalMetricsRequest(req, config)) {
         return next(new ForbiddenError('Internal only'));
       }
-      await refreshInfraMetrics({
-        getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
-        workflowsQueue: app.locals.workflowsQueue || null,
-      });
-      res.set('Content-Type', metricsRegistry.contentType);
-      return res.end(await metricsRegistry.metrics());
+      try {
+        // A database or queue that cannot be read (for example during an election) leaves the
+        // infra gauges at their last values; the scrape still answers (audit-1 F2).
+        await refreshInfraMetrics({
+          getInfraMetricsSnapshot: () => queueRepository.getInfraMetricsSnapshot(),
+          workflowsQueue: app.locals.workflowsQueue || null,
+        }).catch((err) => logger.warn({ err: String(err) }, 'Infra metrics refresh failed'));
+        res.set('Content-Type', metricsRegistry.contentType);
+        return res.end(await metricsRegistry.metrics());
+      } catch (err) {
+        return next(err);
+      }
     }
   );
   // Liveness: the process answers. Never checks dependencies, so a database outage does not make
@@ -150,16 +160,20 @@ function registerInfraRoutes(app, { config, checkReady }) {
  *   config: AppConfig,
  *   fetchImpl: FetchFn | undefined,
  *   authRateLimitMax: number,
+ *   registerRateLimitMax: number,
  *   rbacDeps: Parameters<typeof createRbacRouter>[1],
- *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax'>,
+ *   authDeps: Omit<NonNullable<Parameters<typeof createAuthRouter>[1]>, 'authRateLimitMax' | 'registerRateLimitMax' | 'redisClient'>,
  *   redisClient: RedisClientLike | null
  * }} params
  */
 function registerApiRoutes(
   app,
-  { config, fetchImpl, authRateLimitMax, rbacDeps, authDeps, redisClient }
+  { config, fetchImpl, authRateLimitMax, registerRateLimitMax, rbacDeps, authDeps, redisClient }
 ) {
-  app.use('/api/v1/auth', createAuthRouter(config, { authRateLimitMax, ...authDeps }));
+  app.use(
+    '/api/v1/auth',
+    createAuthRouter(config, { authRateLimitMax, registerRateLimitMax, redisClient, ...authDeps })
+  );
   app.use('/api/v1/rbac', createRbacRouter(config, rbacDeps));
   app.use('/api/v1/audit', createAuditRouter(config));
   app.use('/api/v1/warehouses', createWarehousesRouter(config));
@@ -205,7 +219,7 @@ export function createApp(options) {
   app.locals.userRateLimiter = rateLimiter;
 
   registerCoreMiddleware(app, { config, logger });
-  registerInfraRoutes(app, { config, checkReady });
+  registerInfraRoutes(app, { config, checkReady, logger });
   app.use('/api/v1', rateLimiter);
   const inviteDelivery = options.inviteDelivery ?? createLoggingInviteDelivery(logger);
   // app.locals.io is attached after the app is built (server.js), so it is read when used.
@@ -219,6 +233,7 @@ export function createApp(options) {
     fetchImpl,
     redisClient,
     authRateLimitMax: limits.authRateLimitMax,
+    registerRateLimitMax: limits.registerRateLimitMax,
     rbacDeps: { inviteDelivery, logger, userSocketEvents },
     authDeps: { passwordResetDelivery: options.passwordResetDelivery, logger, userSocketEvents },
   });

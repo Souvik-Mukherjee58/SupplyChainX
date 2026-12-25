@@ -1,0 +1,10 @@
+﻿ ❯ tests/integration/audit/a6-delay-prediction-dedup.test.js (3 tests | 3 failed) 1641ms
+     × the same inputs again return the latest prediction: one log, one alert, one ML call 392ms
+     × concurrent identical requests produce one prediction 305ms
+     × changed inputs predict again 167ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/audit/a6-delay-prediction-dedup.test.js > delay prediction de-duplication (A6) > the same inputs again return the latest prediction: one log, one alert, one ML call
+AssertionError: expected '6b2d5f15ee5983663f25a764' to be '6b2d5f15ee5983663f25a761' // Object.is equality
+ FAIL  tests/integration/audit/a6-delay-prediction-dedup.test.js > delay prediction de-duplication (A6) > concurrent identical requests produce one prediction
+AssertionError: expected 3 to be 1 // Object.is equality
+ FAIL  tests/integration/audit/a6-delay-prediction-dedup.test.js > delay prediction de-duplication (A6) > changed inputs predict again

@@ -1,0 +1,50 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f19-predict-delay-terminal.test.js (2 tests | 2 failed) 556ms
+   ❯ predict-delay on a finished shipment (F19) (2)
+     × refuses a DELIVERED shipment without calling ML 68ms
+     × refuses a CANCELLED shipment without calling ML 29ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f19-predict-delay-terminal.test.js > predict-delay on a finished shipment (F19) > 
+refuses a DELIVERED shipment without calling ML
+ FAIL  tests/integration/audit/f19-predict-delay-terminal.test.js > predict-delay on a finished shipment (F19) > 
+refuses a CANCELLED shipment without calling ML
+AssertionError: expected AppError: ML delivery-delay service is un… { …(3) } to match object { statusCode: 409, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "INVALID_STATE",
+-   "statusCode": 409,
++ AppError {
++   "code": "ML_SERVICE_UNAVAILABLE",
++   "statusCode": 503,
+  }
+
+ ❯ tests/integration/audit/f19-predict-delay-terminal.test.js:43:23
+     41|         })
+     42|         .catch((/** @type {any} */ err) => err);
+     43|       expect(outcome).toMatchObject({ statusCode: 409, code: 'INVALID_…
+       |                       ^
+     44|       expect(fetchImpl).not.toHaveBeenCalled();
+     45|       expect(await PredictionLog.countDocuments({ orgId })).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  10:16:47
+   Duration  3.25s (setup 33%, import 31%, tests 28%, transform 8%)
+

@@ -19,7 +19,7 @@ export function toObjectId(id) {
 }
 
 /**
- * @typedef {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined } | null | undefined }} ForecastLogLike
+ * @typedef {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined, warehouseId?: string | null | undefined } | null | undefined }} ForecastLogLike
  */
 
 /** @param {ForecastLogLike} log */
@@ -28,7 +28,22 @@ function forecastWindow(log) {
     productId: toObjectId(log.entityId),
     start: log.createdAt ? new Date(log.createdAt) : new Date(),
     end: log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date(),
+    // F7: a forecast made for one warehouse is scored against that warehouse's demand only.
+    warehouseId: toObjectId(log.output?.warehouseId ?? undefined),
   };
+}
+
+/**
+ * The part of a forecast that applies to the actuals so far (F7): the whole forecast once its
+ * window has ended, otherwise the share of it for the elapsed part of the window.
+ * @param {number} predicted
+ * @param {{ start: Date, end: Date }} window
+ * @param {Date} now
+ */
+function predictedSoFar(predicted, { start, end }, now) {
+  const span = end.getTime() - start.getTime();
+  if (now >= end || span <= 0) return predicted;
+  return (predicted * Math.max(0, now.getTime() - start.getTime())) / span;
 }
 
 /**
@@ -44,7 +59,13 @@ async function actualsForWindows({ orgObjId, warehouseId, windows }) {
     windows.map((w, i) => [
       `w${i}`,
       [
-        { $match: { productId: w.productId, createdAt: { $gte: w.start, $lte: w.end } } },
+        {
+          $match: {
+            productId: w.productId,
+            createdAt: { $gte: w.start, $lte: w.end },
+            ...(w.warehouseId ? { warehouseId: w.warehouseId } : {}),
+          },
+        },
         { $group: { _id: null, qty: { $sum: { $abs: '$quantityDelta' } } } },
       ],
     ])
@@ -76,6 +97,9 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
     // With a warehouse selected, only that warehouse's forecasts are scored against its demand.
     ...(warehouseId ? { 'output.warehouseId': String(warehouseId) } : {}),
     ...(dateRange ? { createdAt: dateRange } : {}),
+    // G5: a declined forecast (no points and a zero total; logged before declined answers
+    // stopped being logged) is not a prediction of zero demand.
+    $nor: [{ 'output.forecast': { $size: 0 }, 'output.totalPredictedQty': 0 }],
   })
     .sort({ createdAt: -1 })
     .limit(100)
@@ -91,7 +115,8 @@ export async function fetchForecastAccuracyStats({ orgObjId, warehouseId, produc
     const actualQty = actuals[i] ?? 0;
     const window = windows[i];
     if (!window || !(actualQty > 0 || window.end <= now)) return;
-    const predQty = Number(/** @type {ForecastLogLike} */ (log).output?.totalPredictedQty || 0);
+    const total = Number(/** @type {ForecastLogLike} */ (log).output?.totalPredictedQty || 0);
+    const predQty = predictedSoFar(total, window, now);
     evaluatedForecastCount += 1;
     predictedSum += predQty;
     actualSum += actualQty;

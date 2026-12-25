@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (overnight 3, item H2; audit A11). Amends the Idempotency-Key middleware (`backend/src/middleware/idempotencyKey.js`).
+Accepted (overnight 3, item H2; audit A11). Amended in overnight 4 (J1): the key is completed inside the business transaction, which closes the crash-after-commit gap. Amends the Idempotency-Key middleware (`backend/src/middleware/idempotencyKey.js`).
 
 ## Context
 
@@ -42,3 +42,23 @@ A request with an `Idempotency-Key` took the key as `IN_PROGRESS` and settled it
   - a pre-change record still replays.
 - `backend/tests/integration/idempotency-store.test.js`: fencing, no takeover of a live lease, lease from creation for old records, and the index migration.
 - `backend/tests/integration/edge-behaviours.test.js` (unchanged) still passes.
+
+## Amendment (overnight 4, J1): completion in the business transaction
+
+The residual risk above, a request that commits and then crashes, or outlives its lease, before its key is completed, is **closed**.
+
+- **One transaction.** Every endpoint that takes an `Idempotency-Key` runs its write in a transaction, and completes the key inside that same transaction: `idempotencyStore.completeInSession`, through `transactionalCompletion(res, statusCode)`. The write sets status `COMPLETED`, the status code and the exact response body. The work and the key commit or abort together.
+  - **Crash after commit:** the key is already `COMPLETED`, so the retry replays the stored response. An error raised after the commit no longer frees the key, because release only removes an `IN_PROGRESS` key.
+  - **Outliving the lease:** the completion's filter includes the request's lease token. If a retry took the key over (a new token), the original's completion matches nothing and throws `409 IDEMPOTENCY_IN_PROGRESS`, and the original transaction aborts with its business write.
+  - **A takeover during the original's transaction:** if the takeover commits while the original's transaction is open, the original's write to the record is a write conflict. It retries and then fails on the stale token. Either way exactly one business write commits.
+- **Handlers without a transaction** keep the earlier behaviour: complete when answering, fenced, with background retries (R2). No endpoint that takes a key uses that path today.
+
+**Proof:** `backend/tests/integration/idempotency-transactional.test.js`:
+
+- an error after commit replays, with one write;
+- a request stalled inside its transaction past its lease, while a retry takes over, ends with one 201, one 409 and exactly one movement;
+- all five endpoints complete their key in their transaction (the non-transactional completion is never called).
+
+## Amendment (overnight-4 J5, audit-1 F10): the web app sends the keys
+
+The backend deduplicated stock movements, requisitions, convert-to-PO, goods receipts and shipments by Idempotency-Key. The web app sent no key on most of these writes, and on shipments it sent a new key on every attempt. `frontend/src/hooks/idempotencyKeys.js` now keeps one key per pending submission (endpoint plus body). A retry of the same submission after a failure, such as the client's 15 s timeout firing while the server committed, reuses the key, so the server replays its answer. The key is dropped on success, so an identical submission made later is a new one. Approve, reject, submit and close send no key: the backend does not deduplicate them. Proof: `frontend/tests/unit/idempotency-keys.test.jsx` (mutation score 100% for the helper and the hooks).

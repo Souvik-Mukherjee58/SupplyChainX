@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import pickle
+import shutil
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -121,30 +122,42 @@ class ModelRegistry:
     ) -> dict[str, Any]:
         """Persist a new version's artifact and its SHA-256 manifest; an existing one is refused.
 
-        Creating the version directory claims the name atomically, so of two concurrent saves of
-        one version exactly one writes it.
+        Everything is written into a private temporary directory first, which is then renamed to
+        the version's name in one step (review R12): a save that fails part way leaves no version
+        behind, and of two concurrent saves of one version exactly one rename succeeds.
         """
         version_dir = self._version_dir(model_name, version)
         version_dir.parent.mkdir(parents=True, exist_ok=True)
+        if version_dir.exists():
+            raise RegistryVersionExistsError.for_version(model_name, version)
+        staging = Path(tempfile.mkdtemp(dir=str(version_dir.parent), prefix=f".tmp_{version}_"))
         try:
-            version_dir.mkdir()
-        except FileExistsError as exc:
-            raise RegistryVersionExistsError.for_version(model_name, version) from exc
-        artifact_path = version_dir / "artifact.pkl"
-        meta_path = version_dir / "metadata.json"
+            full_meta = self._write_version_files(staging, model_name, version, artifact, metadata)
+            try:
+                staging.rename(version_dir)
+            except OSError as exc:
+                raise RegistryVersionExistsError.for_version(model_name, version) from exc
+        except BaseException:
+            shutil.rmtree(staging, ignore_errors=True)
+            raise
+        return full_meta
 
+    @staticmethod
+    def _write_version_files(
+        target: Path, model_name: str, version: str, artifact: Any, metadata: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Write the artifact and its manifest (with the artifact's SHA-256) into `target`."""
+        artifact_path = target / "artifact.pkl"
         raw_bytes = pickle.dumps(artifact, protocol=pickle.HIGHEST_PROTOCOL)
         _atomic_write_bytes(artifact_path, raw_bytes)
-        checksum = sha256_file(artifact_path)
-
         full_meta: dict[str, Any] = {
             **metadata,
             "model_name": model_name,
             "version": version,
-            "sha256": checksum,
+            "sha256": sha256_file(artifact_path),
             "created_at": datetime.now(UTC).isoformat(),
         }
-        _atomic_write_json(meta_path, full_meta)
+        _atomic_write_json(target / "metadata.json", full_meta)
         return full_meta
 
     def verify_version(self, model_name: str, version: str) -> dict[str, Any]:

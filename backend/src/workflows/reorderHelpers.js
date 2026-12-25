@@ -69,10 +69,12 @@ function preferSupplier(ranked, preferredSupplierId) {
  * @returns {Promise<RankedSupplier[]>}
  */
 export async function rankLinkedSuppliers({ orgId, product, session = null }) {
-  const [active, pastIds] = await Promise.all([
-    supplierRepository.findActiveByOrg(orgId, session),
-    procurementRepository.findSupplierIdsForProduct({ orgId, productId: product._id }, session),
-  ]);
+  // F23: sequential, as both may run on the same transaction session.
+  const active = await supplierRepository.findActiveByOrg(orgId, session);
+  const pastIds = await procurementRepository.findSupplierIdsForProduct(
+    { orgId, productId: product._id },
+    session
+  );
   const linked = new Set(pastIds.map(String));
   if (product.preferredSupplierId) linked.add(String(product.preferredSupplierId));
   const candidates = active.filter((s) => linked.has(String(s._id)));

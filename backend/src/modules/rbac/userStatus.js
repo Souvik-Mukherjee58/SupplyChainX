@@ -18,6 +18,22 @@ export function assertCanGrant(actorRole, role) {
 }
 
 /**
+ * Whether this actor may change a user who holds `targetRole` (audit-1 F16): only users of a
+ * lower role, and never an owner, so one owner cannot demote or deactivate another.
+ * @param {UserRole} actorRole
+ * @param {UserRole} targetRole
+ */
+function assertCanManage(actorRole, targetRole) {
+  if (targetRole === 'owner' || !canGrantRole(actorRole, targetRole)) {
+    throw new AppError(
+      403,
+      'FORBIDDEN',
+      `Role ${actorRole} cannot change the role or status of a ${targetRole}`
+    );
+  }
+}
+
+/**
  * @param {{
  *   orgId: IdLike,
  *   actorUserId: IdLike,
@@ -46,13 +62,7 @@ async function executeSetUserStatus({
     const target = await authRepository.findUserByIdAndOrg(targetUserId, orgId);
     if (!target) throw new AppError(404, 'NOT_FOUND', 'User not found');
     // Only over users of a lower role, as for role changes: an owner cannot be deactivated.
-    if (!canGrantRole(actorRole, target.role)) {
-      throw new AppError(
-        403,
-        'FORBIDDEN',
-        `Role ${actorRole} cannot change the status of a ${target.role}`
-      );
-    }
+    assertCanManage(actorRole, target.role);
     const user = await authRepository.setUserActiveByOrg(
       { userId: targetUserId, orgId, isActive },
       session
@@ -109,6 +119,9 @@ async function executeUpdateUserRole({
   assertCanGrant(actorRole, role);
 
   const updated = await withTransaction(async (session) => {
+    const target = await authRepository.findUserByIdAndOrg(targetUserId, orgId);
+    if (!target) throw new AppError(404, 'NOT_FOUND', 'User not found');
+    assertCanManage(actorRole, target.role);
     const user = await authRepository.updateUserRoleByOrg(
       { userId: targetUserId, orgId, role },
       session

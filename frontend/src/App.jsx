@@ -14,11 +14,13 @@ import { AnomaliesPage } from './pages/AnomaliesPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
 import { DlqPage } from './pages/DlqPage.jsx';
 import { ForecastPage } from './pages/ForecastPage.jsx';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage.jsx';
 import { InventoryPage } from './pages/InventoryPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { ProcurementPage } from './pages/ProcurementPage.jsx';
 import { ProductsPage } from './pages/ProductsPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
+import { ResetPasswordPage } from './pages/ResetPasswordPage.jsx';
 import { ShipmentsPage } from './pages/ShipmentsPage.jsx';
 import { SuppliersPage } from './pages/SuppliersPage.jsx';
 import { TeamPage } from './pages/TeamPage.jsx';
@@ -68,6 +70,11 @@ function AppRoutes() {
       <Route path="/login" element={guardRoute('Login', <LoginPage />)} />
       <Route path="/register" element={guardRoute('Register', <RegisterPage />)} />
       <Route path="/accept-invite" element={guardRoute('Accept Invite', <AcceptInvitePage />)} />
+      <Route
+        path="/forgot-password"
+        element={guardRoute('Forgot Password', <ForgotPasswordPage />)}
+      />
+      <Route path="/reset-password" element={guardRoute('Reset Password', <ResetPasswordPage />)} />
       <Route
         path="/"
         element={

@@ -2,6 +2,7 @@
 // @ts-check
 import mongoose from 'mongoose';
 import { PO_STATUSES, REQUISITION_STATUSES } from '@supplychainx/shared/domain';
+import { CANCELLED_FIELDS, reorderPlanSchema } from './documentParts.model.js';
 
 const lineItemSchema = new mongoose.Schema(
   {
@@ -15,28 +16,6 @@ const lineItemSchema = new mongoose.Schema(
     quantity: { type: Number, required: true, min: 1 },
     unitCostPaise: { type: Number, required: true, min: 0 },
     lineTotalPaise: { type: Number, required: true, min: 0 },
-  },
-  { _id: false }
-);
-
-// H1: how an automatic reorder's quantity was decided, so every quantity can be explained: the
-// reorder level is the lead-time demand quantile at the target service level.
-const reorderPlanSchema = new mongoose.Schema(
-  {
-    serviceLevel: { type: Number, required: true },
-    reorderLevel: { type: Number, required: true },
-    quantile: { type: Number, required: true },
-    quantileMethod: { type: String, required: true },
-    leadTimeDemandMean: { type: Number, required: true },
-    leadTimeDays: { type: Number, required: true },
-    leadTimeDefaulted: { type: Boolean, required: true },
-    reviewPeriodDays: { type: Number, required: true },
-    protectionDays: { type: Number, required: true },
-    onHand: { type: Number, required: true },
-    onOrder: { type: Number, required: true },
-    suggestedQty: { type: Number, required: true },
-    forecastSource: { type: String, required: true },
-    forecastModel: { type: String, required: true },
   },
   { _id: false }
 );
@@ -93,6 +72,7 @@ const requisitionSchema = new mongoose.Schema(
       type: reorderPlanSchema,
       default: null,
     },
+    ...CANCELLED_FIELDS,
     items: {
       type: [lineItemSchema],
       required: true,
@@ -128,6 +108,11 @@ const requisitionSchema = new mongoose.Schema(
 );
 
 requisitionSchema.index({ orgId: 1, reqNumber: 1 }, { unique: true });
+// F27: the list, newest first, with or without a status filter.
+requisitionSchema.index({ orgId: 1, createdAt: -1 });
+requisitionSchema.index({ orgId: 1, status: 1, createdAt: -1 });
+// F27: findOpenAutoReorder, run in every low-stock transaction.
+requisitionSchema.index({ orgId: 1, warehouseId: 1, 'items.productId': 1, source: 1, status: 1 });
 requisitionSchema.index(
   { orgId: 1, sourceEventKey: 1 },
   {
@@ -188,6 +173,16 @@ const purchaseOrderSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+    // F9: set when this PO's delivery has been counted in the supplier's stats, by a delivered
+    // shipment or by the full receipt, so neither can count it again.
+    deliveryCounted: {
+      type: Boolean,
+      default: false,
+    },
+    // K1/K2: bumped by every new shipment, so shipment creation and a cancel, close or receipt
+    // of the same order write the same document and cannot both commit on stale reads.
+    shipmentGuard: { type: Number, default: 0 },
+    ...CANCELLED_FIELDS,
     items: {
       type: [poItemSchema],
       required: true,

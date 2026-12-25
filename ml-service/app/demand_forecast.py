@@ -14,6 +14,7 @@ from app.explain import (
 )
 from app.features import build_single_step_weekly_features
 from app.forecast_policy import BASELINES, MODEL_METHOD, UNCLASSIFIED, method_for
+from app.forecast_total import horizon_total
 from app.lead_time_quantile import lead_time_demand
 from app.model_runtime import LoadedModel, extract_numeric_metrics
 from app.schemas import (
@@ -147,7 +148,7 @@ def _response(
         algorithm=str(meta["algorithm"]),
         is_baseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
         metrics=extract_numeric_metrics(meta),
-        total_predicted_qty=round(sum(point.predicted_qty for point in points), 2),
+        total_predicted_qty=horizon_total(points, req.horizon_days),
         forecast=points,
         feature_contributions=contribs,
         status=status,
@@ -187,7 +188,7 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
     artifact = loaded.artifact
     meta = loaded.metadata
 
-    history_weeks = len(observed_weekly_series(req.history)[1]) if req.history else 0
+    history_weeks = len(observed_weekly_series(req.history, req.as_of)[1]) if req.history else 0
     if history_weeks < MIN_HISTORY_WEEKS:
         return _response(
             meta,
@@ -200,8 +201,8 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
             stratum=UNCLASSIFIED,
         )
 
-    last_week_start, observed = observed_weekly_series(req.history)
-    _, weekly_history = aggregate_daily_history_to_weekly(req.history)
+    last_week_start, observed = observed_weekly_series(req.history, req.as_of)
+    _, weekly_history = aggregate_daily_history_to_weekly(req.history, req.as_of)
     sku_level = float(np.mean(observed))
     horizon_weeks = max(1, math.ceil(req.horizon_days / 7))
     method, stratum = method_for(observed, artifact.get("forecast_policy"))

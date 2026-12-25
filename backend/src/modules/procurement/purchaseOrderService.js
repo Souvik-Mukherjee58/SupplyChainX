@@ -6,10 +6,12 @@ import { buildPaginationMeta } from '../../utils/pagination.js';
 import { auditService } from '../audit/service.js';
 import { canTransitionPo } from './schema.js';
 import { procurementRepository } from './repository.js';
+import { shipmentRepository } from '../shipments/repository.js';
 import { executeConvertToPoInTx } from './poHelpers.js';
 import { executeReceiveGoodsInTx } from './receiveHelpers.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../middleware/idempotencyKey.js').IdempotentCompletion} IdempotentCompletion */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').ListPurchaseOrdersQuery} ListPurchaseOrdersQuery */
 /** @typedef {import('../../types/requests.js').ReceiveGoodsInput} ReceiveGoodsInput */
@@ -24,11 +26,16 @@ export const purchaseOrderService = {
    *   version: number,
    *   supplierId: string,
    *   expectedDeliveryDate: Date,
-   *   requestId?: string | null | undefined
+   *   requestId?: string | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    */
-  async convertToPo(params) {
-    return withTransaction((session) => executeConvertToPoInTx(params, session));
+  async convertToPo({ completeIdempotency = null, ...params }) {
+    return withTransaction(async (session) => {
+      const po = await executeConvertToPoInTx(params, session);
+      await completeIdempotency?.(session, po);
+      return po;
+    });
   },
 
   /** @param {ListPurchaseOrdersQuery & { orgId: IdLike }} params */
@@ -60,11 +67,16 @@ export const purchaseOrderService = {
    *   actorRole: UserRole,
    *   id: string,
    *   data: ReceiveGoodsInput,
-   *   requestId?: string | null | undefined
+   *   requestId?: string | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    */
-  async receiveGoods(params) {
-    return withTransaction((session) => executeReceiveGoodsInTx(params, session));
+  async receiveGoods({ completeIdempotency = null, ...params }) {
+    return withTransaction(async (session) => {
+      const result = await executeReceiveGoodsInTx(params, session);
+      await completeIdempotency?.(session, result);
+      return result;
+    });
   },
 
   /**
@@ -89,6 +101,20 @@ export const purchaseOrderService = {
           409,
           'INVALID_TRANSITION',
           `Cannot transition purchase order from ${po.status} to CLOSED`
+        );
+      }
+      // K4: as for a cancel, a shipment on its way would be counted for a closed order.
+      if (
+        await shipmentRepository.existsForPurchaseOrder(
+          { orgId, purchaseOrderId: po._id },
+          { active: true },
+          session
+        )
+      ) {
+        throw new AppError(
+          409,
+          'IN_USE',
+          'Purchase order has a shipment on its way; close it once the shipment is delivered'
         );
       }
 

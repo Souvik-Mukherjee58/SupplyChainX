@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f35-carrier-delay-default.test.js (1 test | 1 failed) 533ms
+   Γ¥» carrier delay defaults (F35) (1)
+     ├ù Priority Air delays 24 h by default, other carriers 48 h, explicit hours win 64ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f35-carrier-delay-default.test.js > carrier delay defaults (F35) > Priority Air delays 
+24 h by default, other carriers 48 h, explicit hours win
+AssertionError: expected 48 to be 24 // Object.is equality
+
+- Expected
++ Received
+
+- 24
++ 48
+
+ Γ¥» tests/integration/audit/f35-carrier-delay-default.test.js:38:69
+     36| describe('carrier delay defaults (F35)', () => {
+     37|   it('Priority Air delays 24 h by default, other carriers 48 h, explicΓÇª
+     38|     expect(await delayShift('SIM-BACKUP-AIR', { action: 'delay' })).toΓÇª
+       |                                                                     ^
+     39|     expect(await delayShift('SIM-EXPRESS', { action: 'delay' })).toBe(ΓÇª
+     40|     expect(await delayShift('SIM-BACKUP-AIR', { action: 'delay', delayΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:56:16
+   Duration  3.31s (import 32%, setup 31%, tests 27%, transform 9%, worker 1%)
+

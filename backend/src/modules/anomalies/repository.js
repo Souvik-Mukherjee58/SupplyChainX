@@ -95,13 +95,36 @@ export const anomalyRepository = {
    * @param {MongoSession | null} [session]
    */
   async acknowledgeByIdAndOrg(id, orgId, { userId, notes }, session = null) {
+    // F20: only an OPEN alert is acknowledged, so the first acknowledgement is kept.
     return AnomalyAlert.findOneAndUpdate(
-      { _id: id, orgId },
+      { _id: id, orgId, status: 'OPEN' },
       {
         $set: {
           status: 'ACKNOWLEDGED',
           acknowledgedBy: userId,
           acknowledgedAt: new Date(),
+          ...(notes ? { notes } : {}),
+        },
+      },
+      { returnDocument: 'after', ...(session ? { session } : {}) }
+    ).lean();
+  },
+
+  /**
+   * Resolve an OPEN or ACKNOWLEDGED alert (F20); null when it is missing or already resolved.
+   * @param {IdLike} id
+   * @param {IdLike} orgId
+   * @param {{ userId: IdLike, notes?: string | undefined }} updates
+   * @param {MongoSession | null} [session]
+   */
+  async resolveByIdAndOrg(id, orgId, { userId, notes }, session = null) {
+    return AnomalyAlert.findOneAndUpdate(
+      { _id: id, orgId, status: { $ne: 'RESOLVED' } },
+      {
+        $set: {
+          status: 'RESOLVED',
+          resolvedBy: userId,
+          resolvedAt: new Date(),
           ...(notes ? { notes } : {}),
         },
       },
@@ -120,10 +143,31 @@ export const anomalyRepository = {
   },
 
   /**
-   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string }} params
+   * Whether a demand forecast with these inputs was logged since `since` (F28).
+   * @param {{ orgId: IdLike, inputsHash: string, since: Date }} params
    */
-  async findLatestPredictionLog({ orgId, modelName, entityType, entityId }) {
-    return PredictionLog.findOne(scopedOrgFilter(orgId, { modelName, entityType, entityId }))
+  async hasRecentPredictionLog({ orgId, inputsHash, since }) {
+    const found = await PredictionLog.exists(
+      scopedOrgFilter(orgId, {
+        modelName: 'demand_forecast',
+        createdAt: { $gte: since },
+        inputsHash,
+      })
+    );
+    return Boolean(found);
+  },
+
+  /**
+   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string, output?: Record<string, unknown> }} params
+   */
+  async findLatestPredictionLog({ orgId, modelName, entityType, entityId, output = {} }) {
+    // F18: `output` narrows the match to logs of the same request (e.g. warehouse and horizon).
+    const outputMatch = Object.fromEntries(
+      Object.entries(output).map(([key, value]) => [`output.${key}`, value])
+    );
+    return PredictionLog.findOne(
+      scopedOrgFilter(orgId, { modelName, entityType, entityId, ...outputMatch })
+    )
       .sort({ createdAt: -1 })
       .lean();
   },

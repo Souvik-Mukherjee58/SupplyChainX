@@ -40,6 +40,14 @@ const inventoryBalanceSchema = new mongoose.Schema(
       min: 0,
       default: 0,
     },
+    // J2: bumped by the atomic write that locks the row at the start of a movement's transaction;
+    // the movement's final write is conditional on it.
+    revision: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
+    },
   },
   { timestamps: true }
 );

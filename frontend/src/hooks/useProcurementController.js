@@ -56,6 +56,8 @@ function buildProcurementTabColumns({
     onReceive: (row) => onSelectReceiveModal(row, initialReceiptQuantities(row)),
     onClose: (row) =>
       muts.poActionMut.mutate({ id: row._id, action: 'close', body: { version: row.version } }),
+    onCancel: (row) =>
+      muts.poActionMut.mutate({ id: row._id, action: 'cancel', body: { version: row.version } }),
   });
   return { reqColumns, poColumns };
 }

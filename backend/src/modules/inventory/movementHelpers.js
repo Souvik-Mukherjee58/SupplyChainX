@@ -1,5 +1,6 @@
 // Purpose: Runs a stock movement inside one transaction: balance, ledger row, audit and outbox events commit together.
 // @ts-check
+import mongoose from 'mongoose';
 import { AppError } from '../../utils/envelope.js';
 import { queueRepository } from '../../queues/repository.js';
 import { auditService } from '../audit/service.js';
@@ -39,12 +40,15 @@ async function emitMovementOutbox({
   const normRequestId = requestId ? String(requestId) : null;
   // Each kind of follow-up work is ordered per stock position, but the kinds are independent: a
   // stuck or dead-lettered anomaly check (for example, ML down) must never hold back a reorder.
+  // G6: a dead-lettered anomaly check does not park the next ones either: each scores its own
+  // movement, so they keep running one at a time while the dead letter waits for a replay.
   const position = `inventory:${orgId.toString()}:${product._id.toString()}:${warehouse._id.toString()}`;
   /** @type {Array<Record<string, unknown>>} */
   const outboxDocs = [
     {
       orgId,
       aggregateKey: `${position}:anomaly_check`,
+      parkOnDeadLetter: false,
       eventType: 'inventory.anomaly_check',
       eventKey: `anomaly_check:${movement._id.toString()}`,
       requestId: normRequestId,
@@ -84,14 +88,20 @@ async function emitMovementOutbox({
  * @param {{ orgId: IdLike, productId: string, warehouseId: string, session: MongoSession }} params
  */
 async function resolveMovementEntities({ orgId, productId, warehouseId, session }) {
+  // J2: lock the hot row first (see inventoryRepository.findOrCreateBalance). A balance created
+  // here for an unknown product or warehouse is rolled back with the transaction below.
+  const sourceBalance = await inventoryRepository.findOrCreateBalance(
+    {
+      orgId,
+      productId: new mongoose.Types.ObjectId(String(productId)),
+      warehouseId: new mongoose.Types.ObjectId(String(warehouseId)),
+    },
+    session
+  );
   const product = await productRepository.findByIdAndOrg(productId, orgId, session);
   if (!product) throw new AppError(404, 'NOT_FOUND', 'Product not found');
   const warehouse = await warehouseRepository.findByIdAndOrg(warehouseId, orgId, session);
   if (!warehouse) throw new AppError(404, 'NOT_FOUND', 'Warehouse not found');
-  const sourceBalance = await inventoryRepository.findOrCreateBalance(
-    { orgId, productId: product._id, warehouseId: warehouse._id },
-    session
-  );
   return { product, warehouse, sourceBalance };
 }
 

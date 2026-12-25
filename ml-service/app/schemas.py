@@ -63,7 +63,11 @@ class ForecastRequest(CamelModel):
     # H1: with a service level, the response also carries the demand quantile over the
     # protection period (lead time plus review period; horizon_days when not given).
     service_level: float | None = Field(default=None, ge=0.5, le=0.995)
-    protection_days: int | None = Field(default=None, ge=1, le=400)
+    # Longest supplier lead time (365) plus longest review period (90); review R4.
+    protection_days: int | None = Field(default=None, ge=1, le=455)
+    # Review R6: the day the forecast is made for. Weeks without demand up to it count as zeros
+    # and its incomplete week is left out. Without it, the series ends at the last sale.
+    as_of: date | None = None
 
 
 class LeadTimeDemandOut(CamelModel):

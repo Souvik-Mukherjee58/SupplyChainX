@@ -1,10 +1,14 @@
 // Purpose: Business rules for forecast; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
+import { isOutageStatus } from '../../utils/errors.js';
 import { AppError } from '../../utils/envelope.js';
 import { anomalyRepository } from '../anomalies/repository.js';
 import { hashMlInputs } from '../../workflows/anomalyWorkflow.js';
 import { forecastRepository } from './repository.js';
 import { callForecastEndpoint } from './mlForecastClient.js';
+
+/** One logged forecast per identical request and day (F28). */
+const LOG_DEDUP_WINDOW_MS = 86400 * 1000;
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
@@ -37,14 +41,17 @@ function buildProductSummary(product) {
 }
 
 /**
- * @param {{ orgId: IdLike, product: ForecastProductDoc, history: Array<{ date: string, quantity: number }> }} params
+ * @param {{ orgId: IdLike, product: ForecastProductDoc, history: Array<{ date: string, quantity: number }>, warehouseId: string | undefined, horizonDays: number }} params
  */
-async function fetchLastCachedForecast({ orgId, product, history }) {
+async function fetchLastCachedForecast({ orgId, product, history, warehouseId, horizonDays }) {
+  // F18: only a forecast made for the same request stands in for it.
   const lastLog = await anomalyRepository.findLatestPredictionLog({
     orgId,
     modelName: 'demand_forecast',
     entityType: 'product',
     entityId: product._id.toString(),
+    // G5: and one that made a forecast (an older declined log has no points).
+    output: { warehouseId: warehouseId || null, horizonDays, 'forecast.0': { $exists: true } },
   });
 
   const out =
@@ -89,6 +96,11 @@ async function logForecastPrediction({
   warehouseId,
   mlResult,
 }) {
+  const inputsHash = hashMlInputs(inputs);
+  // F28: the same request (same inputs) logged within a day is not logged again, so repeated
+  // interactive forecasts do not grow the log; accuracy scoring needs only one of them.
+  const since = new Date(Date.now() - LOG_DEDUP_WINDOW_MS);
+  if (await anomalyRepository.hasRecentPredictionLog({ orgId, inputsHash, since })) return null;
   return anomalyRepository.createPredictionLog({
     orgId,
     modelName: 'demand_forecast',
@@ -98,7 +110,7 @@ async function logForecastPrediction({
     datasetLabel: 'uci_online_retail_ii',
     entityType: 'product',
     entityId: product._id.toString(),
-    inputsHash: hashMlInputs(inputs),
+    inputsHash,
     inputs,
     output: {
       totalPredictedQty: mlResult.totalPredictedQty,
@@ -117,13 +129,15 @@ async function logForecastPrediction({
 /**
  * @param {{
  *   callOutcome: { networkError?: unknown, httpStatus?: number, badResponse?: string },
- *   orgId: IdLike,
- *   product: ForecastProductDoc,
- *   history: Array<{ date: string, quantity: number }>
+ *   request: Parameters<typeof fetchLastCachedForecast>[0]
  * }} params
  */
-async function resolveForecastFailure({ callOutcome, orgId, product, history }) {
-  const cached = await fetchLastCachedForecast({ orgId, product, history });
+async function resolveForecastFailure({ callOutcome, request }) {
+  // F18: a cached forecast covers an outage only; an ML 4xx means the request was rejected.
+  const outage =
+    Boolean(callOutcome.networkError || callOutcome.badResponse) ||
+    (callOutcome.httpStatus !== undefined && isOutageStatus(callOutcome.httpStatus));
+  const cached = outage ? await fetchLastCachedForecast(request) : null;
   if (cached) return cached;
   if (callOutcome.networkError) {
     throw new AppError(503, 'ML_SERVICE_UNAVAILABLE', 'ML forecasting service is unreachable');
@@ -178,11 +192,17 @@ export function createForecastService(config, fetchImpl = globalThis.fetch) {
       });
 
       if (!callOutcome.mlResult) {
-        return resolveForecastFailure({ callOutcome, orgId, product, history });
+        return resolveForecastFailure({
+          callOutcome,
+          request: { orgId, product, history, warehouseId, horizonDays },
+        });
       }
 
       const { mlResult } = callOutcome;
-      await logForecastPrediction({ orgId, product, inputs, horizonDays, warehouseId, mlResult });
+      // G5: a declined forecast (insufficient history) predicts nothing, so it is not logged.
+      if (mlResult.status !== 'insufficient_history') {
+        await logForecastPrediction({ orgId, product, inputs, horizonDays, warehouseId, mlResult });
+      }
 
       return {
         product: buildProductSummary(product),

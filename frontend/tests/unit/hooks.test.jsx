@@ -284,7 +284,7 @@ describe('operations hooks', () => {
     await act(() => result.current.mutateAsync('d1'));
     expect(calls[0]).toMatchObject({ method: 'POST', path: '/dlq/d1/replay' });
     expect(onSuccess).toHaveBeenCalledWith('d1');
-    expect(invalidated()).toEqual(['dlq', 'requisitions', 'anomalies']);
+    expect(invalidated()).toEqual(['dlq', 'procurement', 'anomalies']);
 
     overrides['POST /dlq/d2/replay'] = fail(409, 'ALREADY_REPLAYED', 'Already');
     await act(() => result.current.mutateAsync('d2').catch(() => undefined));
@@ -484,9 +484,16 @@ describe('notification feed', () => {
       auth: { token: 'tok-sock' },
       transports: ['websocket', 'polling'],
     });
-    expect([...socketHandlers.keys()]).toEqual(['notification:created', 'notifications:synced']);
+    // F6 (J5): the socket also tracks its connection to refresh its token and send `since`.
+    expect([...socketHandlers.keys()]).toEqual([
+      'notification:created',
+      'notifications:synced',
+      'connect',
+      'disconnect',
+      'connect_error',
+    ]);
     socketHandlers.get('notification:created')();
-    expect(invalidated()).toEqual(['notifications', 'requisitions', 'anomalies']);
+    expect(invalidated()).toEqual(['notifications', 'procurement', 'anomalies']);
 
     await act(() => result.current.markReadMut.mutateAsync('n1'));
     await act(() => result.current.markAllMut.mutateAsync());

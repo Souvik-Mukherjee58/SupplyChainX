@@ -18,6 +18,19 @@ from app.inference import ModelRegistryBundle
 
 logger = logging.getLogger("supplychainx.ml")
 
+
+def _label(value: object) -> str:
+    """A Prometheus label value, escaped (F12): a quote or newline in it cannot end the sample."""
+    return str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+
+
+def _route_label(request: Request) -> str:
+    """The matched route's template (F12), so the label set is bounded by the app's routes."""
+    route = request.scope.get("route")
+    path = getattr(route, "path", None)
+    return path if isinstance(path, str) else "unmatched"
+
+
 _BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
 
 
@@ -65,8 +78,8 @@ class MlMetricsStore:
         ]
         for (method, path, code), val in sorted(self.http_total.items()):
             lines.append(
-                f'ml_http_requests_total{{method="{method}",'
-                f'path="{path}",status_code="{code}"}} {val}'
+                f'ml_http_requests_total{{method="{_label(method)}",'
+                f'path="{_label(path)}",status_code="{code}"}} {val}'
             )
         lines.extend(
             [
@@ -76,8 +89,8 @@ class MlMetricsStore:
         )
         for (method, path, code), val in sorted(self.http_errors.items()):
             lines.append(
-                f'ml_http_errors_total{{method="{method}",'
-                f'path="{path}",status_code="{code}"}} {val}'
+                f'ml_http_errors_total{{method="{_label(method)}",'
+                f'path="{_label(path)}",status_code="{code}"}} {val}'
             )
         return lines
 
@@ -87,7 +100,7 @@ class MlMetricsStore:
             "# TYPE ml_prediction_duration_seconds histogram",
         ]
         for (model, ver, out), entry in sorted(self.pred_hist.items()):
-            lbl = f'model="{model}",version="{ver}",outcome="{out}"'
+            lbl = f'model="{_label(model)}",version="{_label(ver)}",outcome="{_label(out)}"'
             for bucket in _BUCKETS:
                 count = entry["buckets"][bucket]
                 lines.append(
@@ -96,8 +109,8 @@ class MlMetricsStore:
             lines.append(
                 f'ml_prediction_duration_seconds_bucket{{{lbl},le="+Inf"}} {entry["count"]}'
             )
-            lines.append(f'ml_prediction_duration_seconds_sum{{{lbl}}} {entry["sum"]:.6f}')
-            lines.append(f'ml_prediction_duration_seconds_count{{{lbl}}} {entry["count"]}')
+            lines.append(f"ml_prediction_duration_seconds_sum{{{lbl}}} {entry['sum']:.6f}")
+            lines.append(f"ml_prediction_duration_seconds_count{{{lbl}}} {entry['count']}")
         return lines
 
     def render_prometheus(self, models_metadata: dict[str, dict[str, Any]]) -> str:
@@ -117,8 +130,8 @@ class MlMetricsStore:
             algo = meta.get("algorithm", "unknown")
             is_base = str(bool(meta.get("is_baseline", False))).lower()
             lines.append(
-                f'ml_active_model_info{{model="{name}",version="{ver}",'
-                f'algorithm="{algo}",is_baseline="{is_base}"}} 1'
+                f'ml_active_model_info{{model="{_label(name)}",version="{_label(ver)}",'
+                f'algorithm="{_label(algo)}",is_baseline="{is_base}"}} 1'
             )
         return "\n".join(lines) + "\n"
 
@@ -136,7 +149,7 @@ def _is_internal_caller(request: Request, metrics_token: str) -> bool:
     """Only METRICS_TOKEN opens /metrics, and once it is set it is always required."""
     provided = _scrape_token(request)
     if metrics_token:
-        return bool(provided) and hmac.compare_digest(provided, metrics_token)
+        return bool(provided) and hmac.compare_digest(provided.encode(), metrics_token.encode())
     if provided or request.headers.get("x-forwarded-for"):
         return False
     host = request.client.host if request.client else ""
@@ -168,7 +181,7 @@ def install_observability(
         duration_ms = round((time.perf_counter() - start) * 1000, 2)
         response.headers["X-Request-Id"] = req_id
         if request.url.path != "/metrics":
-            store.record_http(request.method, request.url.path, response.status_code)
+            store.record_http(request.method, _route_label(request), response.status_code)
         logger.info(
             json.dumps(
                 {

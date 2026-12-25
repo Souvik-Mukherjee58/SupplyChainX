@@ -1,0 +1,8 @@
+﻿     × still answers 200 with the process metrics, and nothing is left unhandled 30042ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/audit/f2-metrics-failure.test.js > /metrics when the database fails (F2) > still answers 200 with the process metrics, and nothing is left unhandled
+TestTimeoutError: Test timed out in 30000ms.
+     14|     const unhandled = vi.fn();
+     15|     process.on('unhandledRejection', unhandled);
+      Tests  1 failed (1)
+   Duration  35.87s (tests 90%, import 5%, setup 3%, transform 2%)

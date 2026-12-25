@@ -1,0 +1,64 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f36-stale-cache-refill.test.js (2 tests | 2 failed) 404ms
+   Γ¥» no stale cache refill (F36) (2)
+     ├ù a dashboard summary computed across an invalidation is not cached 25ms
+     ├ù a token state read while the user was invalidated is not cached 13ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f36-stale-cache-refill.test.js > no stale cache refill (F36) > a dashboard summary 
+computed across an invalidation is not cached
+AssertionError: expected { version: 1 } to deeply equal { version: 2 }
+
+- Expected
++ Received
+
+  {
+-   "version": 2,
++   "version": 1,
+  }
+
+ Γ¥» tests/integration/audit/f36-stale-cache-refill.test.js:64:82
+     62|       version: 1,
+     63|     });
+     64|     expect(await dashboardService.getSummary({ orgId, months: 6, redisΓÇª
+       |                                                                                  ^
+     65|       version: 2,
+     66|     });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit/f36-stale-cache-refill.test.js > no stale cache refill (F36) > a token state read while 
+the user was invalidated is not cached
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ Γ¥» tests/integration/audit/f36-stale-cache-refill.test.js:83:68
+     81|     });
+     82|     expect((await getTokenState({ userId, orgId }))?.tokenVersion).toBΓÇª
+     83|     expect((await getTokenState({ userId, orgId }))?.tokenVersion).toBΓÇª
+       |                                                                    ^
+     84|     expect(read).toHaveBeenCalledTimes(2);
+     85|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  10:58:30
+   Duration  2.58s (setup 45%, tests 31%, import 16%, transform 8%, worker 1%)
+

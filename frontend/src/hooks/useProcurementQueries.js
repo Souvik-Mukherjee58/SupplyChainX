@@ -2,6 +2,8 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
+import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
@@ -36,7 +38,7 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['warehouses', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
-      const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/warehouses?page=1&limit=100', { signal });
       return req;
     },
   });
@@ -44,7 +46,7 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['suppliers', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<SupplierDto[]>>} */
-      const req = apiRequest('/suppliers?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/suppliers?page=1&limit=100', { signal });
       return req;
     },
   });
@@ -52,13 +54,22 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['products', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
-      const req = apiRequest('/products?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/products?page=1&limit=100', { signal });
       return req;
     },
   });
 
   return { reqQuery, poQuery, warehousesQuery, suppliersQuery, productsQuery };
 }
+
+/**
+ * The procurement writes that accept an Idempotency-Key: create, convert-to-PO, receive.
+ * @param {string} path
+ */
+const isDeduplicated = (path) =>
+  path === '/procurement/requisitions' ||
+  path.endsWith('/convert-to-po') ||
+  path.endsWith('/receive');
 
 /**
  * @param {{
@@ -77,10 +88,22 @@ export function useProcurementMutations(handlers) {
       queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
     ]);
 
+  const keys = useIdempotencyKeys('ui-proc');
+  /**
+   * POST, with an Idempotency-Key on the writes the backend deduplicates (F10).
+   * @param {string} path
+   * @param {unknown} body
+   */
+  const post = (path, body) =>
+    isDeduplicated(path)
+      ? apiRequest(path, { method: 'POST', body, headers: keys.headersFor(path, body) })
+      : apiRequest(path, { method: 'POST', body });
+
   const createReqMut = useMutation({
     mutationFn: (/** @type {Record<string, unknown>} */ body) =>
-      apiRequest('/procurement/requisitions', { method: 'POST', body }),
-    onSuccess: () => {
+      post('/procurement/requisitions', body),
+    onSuccess: (_data, body) => {
+      keys.settle('/procurement/requisitions', body);
       invalidateAll();
       handlers.onCreateSuccess?.();
     },
@@ -90,12 +113,9 @@ export function useProcurementMutations(handlers) {
   const reqActionMut = useMutation({
     mutationFn: (
       /** @type {{ id: string, action: string, body: Record<string, unknown> }} */ args
-    ) =>
-      apiRequest(`/procurement/requisitions/${args.id}/${args.action}`, {
-        method: 'POST',
-        body: args.body,
-      }),
-    onSuccess: async () => {
+    ) => post(`/procurement/requisitions/${args.id}/${args.action}`, args.body),
+    onSuccess: async (_data, args) => {
+      keys.settle(`/procurement/requisitions/${args.id}/${args.action}`, args.body);
       await invalidateAll();
       handlers.onReqActionSuccess?.();
     },
@@ -105,12 +125,9 @@ export function useProcurementMutations(handlers) {
   const poActionMut = useMutation({
     mutationFn: (
       /** @type {{ id: string, action: string, body: Record<string, unknown> }} */ args
-    ) =>
-      apiRequest(`/procurement/purchase-orders/${args.id}/${args.action}`, {
-        method: 'POST',
-        body: args.body,
-      }),
-    onSuccess: async () => {
+    ) => post(`/procurement/purchase-orders/${args.id}/${args.action}`, args.body),
+    onSuccess: async (_data, args) => {
+      keys.settle(`/procurement/purchase-orders/${args.id}/${args.action}`, args.body);
       await invalidateAll();
       handlers.onPoActionSuccess?.();
     },

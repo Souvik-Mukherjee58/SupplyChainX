@@ -10,6 +10,7 @@ import { genProcurementCode, resolveRequisitionRefsAndItems } from './requisitio
 import { executeApproveRequisition, executeRejectRequisition } from './requisitionReview.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../middleware/idempotencyKey.js').IdempotentCompletion} IdempotentCompletion */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
 /** @typedef {import('../../types/requests.js').CreateRequisitionInput} CreateRequisitionInput */
 /** @typedef {import('../../types/requests.js').ListRequisitionsQuery} ListRequisitionsQuery */
@@ -41,10 +42,18 @@ export const requisitionService = {
    *   actorUserId: IdLike,
    *   actorRole: UserRole,
    *   data: CreateRequisitionInput,
-   *   requestId?: string | null | undefined
+   *   requestId?: string | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    */
-  async createRequisition({ orgId, actorUserId, actorRole, data, requestId }) {
+  async createRequisition({
+    orgId,
+    actorUserId,
+    actorRole,
+    data,
+    requestId,
+    completeIdempotency = null,
+  }) {
     return withTransaction(async (session) => {
       const { warehouse, resolvedItems, totalAmountPaise } = await resolveRequisitionRefsAndItems({
         orgId,
@@ -80,6 +89,7 @@ export const requisitionService = {
         },
         session
       );
+      await completeIdempotency?.(session, created);
       return created;
     });
   },

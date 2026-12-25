@@ -143,5 +143,36 @@ export async function readUploadedFile({ uploadDir, storageKey, orgId }) {
   if (!fullPath.startsWith(orgDir + path.sep)) {
     throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
   }
-  return fs.readFile(fullPath);
+  try {
+    return await fs.readFile(fullPath);
+  } catch (err) {
+    // G3: the record outlived its file (a lost volume, an ephemeral disk): say so, not 500.
+    if (/** @type {NodeJS.ErrnoException} */ (err).code === 'ENOENT') {
+      throw new AppError(
+        404,
+        'DOCUMENT_FILE_MISSING',
+        'The stored file for this document is missing; upload it again'
+      );
+    }
+    throw err;
+  }
+}
+
+/**
+ * Delete a stored file of this org (F24): the same path checks as reading, and a file already
+ * gone is not an error.
+ * @param {{ uploadDir?: string | undefined, storageKey: string, orgId: unknown }} input
+ */
+export async function deleteUploadedFile({ uploadDir, storageKey, orgId }) {
+  const rootDir = path.resolve(uploadDir || './uploads');
+  const fullPath = path.resolve(rootDir, storageKey);
+  const orgDir = path.resolve(rootDir, String(orgId));
+  if (!fullPath.startsWith(orgDir + path.sep)) return false;
+  try {
+    await fs.unlink(fullPath);
+    return true;
+  } catch (err) {
+    if (/** @type {NodeJS.ErrnoException} */ (err).code === 'ENOENT') return false;
+    throw err;
+  }
 }

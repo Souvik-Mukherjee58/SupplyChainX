@@ -1,6 +1,7 @@
 // Purpose: Zod request schemas for products; the single source of input validation at the HTTP boundary.
 // @ts-check
 import { z } from 'zod';
+import { updateSchemaFrom } from '../../utils/updateSchema.js';
 import { objectIdSchema, paginationQuerySchema } from '../../utils/pagination.js';
 import { SERVICE_LEVEL_MAX, SERVICE_LEVEL_MIN } from '../../domain/reorderPolicy.js';
 
@@ -28,4 +29,4 @@ export const createProductSchema = z.object({
   isActive: z.boolean().optional().default(true),
 });
 
-export const updateProductSchema = createProductSchema.partial();
+export const updateProductSchema = updateSchemaFrom(createProductSchema);

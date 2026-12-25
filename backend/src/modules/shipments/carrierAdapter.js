@@ -33,7 +33,7 @@ import { CARRIER_CODES } from '@supplychainx/shared/domain';
 /**
  * @typedef {object} CarrierTrackingUpdateOptions
  * @property {'advance' | 'delay' | 'deliver'} [action]
- * @property {number} [delayHours]
+ * @property {number | undefined} [delayHours]
  * @property {string | undefined} [location]
  * @property {string | undefined} [message]
  */
@@ -53,6 +53,32 @@ class CarrierAdapterInterface {
   fetchTrackingUpdate(_shipment, _options) {
     throw new Error('Not implemented');
   }
+}
+
+/**
+ * The transition a tracking action makes.
+ * @param {{
+ *   action: string,
+ *   shipment: CarrierShipmentState,
+ *   expectedMs: number,
+ *   delayHours: number,
+ *   location: string,
+ *   message: string,
+ *   now: Date
+ * }} params
+ */
+function chooseTransition({ action, shipment, expectedMs, delayHours, location, message, now }) {
+  if (action === 'delay') {
+    return buildDelayTransition({ shipment, expectedMs, delayHours, location, message });
+  }
+  if (action === 'deliver') return buildDeliverTransition(shipment, now, location, message);
+  const advanced = buildAdvanceTransition(shipment, location, message);
+  // G1: advancing into DELIVERED is a delivery: it records the date, so the delivery is counted
+  // in supplier stats and delay predictions are scored.
+  if (advanced.nextStatus === 'DELIVERED' && shipment.status !== 'DELIVERED') {
+    return buildDeliverTransition(shipment, now, location, message);
+  }
+  return advanced;
 }
 
 export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
@@ -117,14 +143,15 @@ export class SimulatedCarrierAdapter extends CarrierAdapterInterface {
   ) {
     const expectedMs = new Date(shipment.expectedDeliveryDate).getTime();
     const now = new Date();
-    let t;
-    if (action === 'delay') {
-      t = buildDelayTransition({ shipment, expectedMs, delayHours, location, message });
-    } else if (action === 'deliver') {
-      t = buildDeliverTransition(shipment, now, location, message);
-    } else {
-      t = buildAdvanceTransition(shipment, location, message);
-    }
+    const t = chooseTransition({
+      action,
+      shipment,
+      expectedMs,
+      delayHours,
+      location,
+      message,
+      now,
+    });
 
     const isStillLate = t.nextStatus !== 'DELIVERED' && t.nextEta.getTime() > expectedMs;
     const delayed = t.nextStatus === 'DELAYED' || isStillLate;
@@ -191,8 +218,9 @@ export class PriorityAirCarrierAdapter extends CarrierAdapterInterface {
    */
   fetchTrackingUpdate(shipment, options = {}) {
     return new SimulatedCarrierAdapter(this.carrierCode).fetchTrackingUpdate(shipment, {
-      delayHours: 24,
       ...options,
+      // F35: Priority Air's default applies whenever no delay was given.
+      delayHours: options.delayHours ?? 24,
     });
   }
 }

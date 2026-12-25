@@ -31,7 +31,14 @@ export async function callForecastEndpoint({
     config,
     fetchImpl,
     path: '/forecast',
-    payload: { sku: product.sku, horizonDays, history },
+    // F8: the day the forecast is made for, as the reorder path sends it (R6): weeks without
+    // sales up to today count as zeros, and the forecast is dated from today.
+    payload: {
+      sku: product.sku,
+      horizonDays,
+      history,
+      asOf: new Date().toISOString().slice(0, 10),
+    },
     model: 'demand_forecast',
     schema: mlForecastAnswerSchema,
     requestId: requestId ?? null,

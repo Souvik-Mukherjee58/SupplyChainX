@@ -3,14 +3,16 @@
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
-import { emitNotification } from '../../realtime/socket.js';
+import { deliverNotification } from '../../realtime/socket.js';
 import { auditService } from '../audit/service.js';
 import { executePredictDeliveryDelay } from './delayPredictor.js';
 import { shipmentRepository } from './repository.js';
 import { forbiddenEdits } from './shipmentStateMachine.js';
 import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
 
+/** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
+/** @typedef {import('../../middleware/idempotencyKey.js').IdempotentCompletion} IdempotentCompletion */
 /** @typedef {import('../../types/common.js').OrgIdLike} OrgIdLike */
 /** @typedef {import('../../types/common.js').ShipmentId} ShipmentId */
 /** @typedef {import('../../types/common.js').UserRole} UserRole */
@@ -66,14 +68,30 @@ export const shipmentService = {
    *   actorRole: UserRole,
    *   data: CreateShipmentInput,
    *   requestId?: string | null | undefined,
-   *   io?: SocketServerLike | null | undefined
+   *   io?: SocketServerLike | null | undefined,
+   *   redisPublisher?: RedisClientLike | null | undefined,
+   *   completeIdempotency?: IdempotentCompletion
    * }} params
    */
-  async create({ orgId, actorUserId, actorRole, data, requestId, io = null }) {
-    const { shipment, notification } = await withTransaction((session) =>
-      createShipmentInSession({ orgId, actorUserId, actorRole, data, requestId }, session)
-    );
-    if (io && notification) emitNotification(io, notification, orgId);
+  async create({
+    orgId,
+    actorUserId,
+    actorRole,
+    data,
+    requestId,
+    io = null,
+    redisPublisher = null,
+    completeIdempotency = null,
+  }) {
+    const { shipment, notification } = await withTransaction(async (session) => {
+      const created = await createShipmentInSession(
+        { orgId, actorUserId, actorRole, data, requestId },
+        session
+      );
+      await completeIdempotency?.(session, created.shipment);
+      return created;
+    });
+    await deliverNotification({ io, redisPublisher, notification, orgId });
     return shipment;
   },
 
@@ -147,14 +165,21 @@ export const shipmentService = {
    *   actorRole: UserRole,
    *   data: TrackShipmentInput,
    *   requestId?: string | null | undefined,
-   *   io?: SocketServerLike | null | undefined
+   *   io?: SocketServerLike | null | undefined,
+   *   redisPublisher?: RedisClientLike | null | undefined
    * }} params
    */
-  async syncTracking({ orgId, id, actorUserId, actorRole, data, requestId, io = null }) {
+  async syncTracking(params) {
+    const { orgId, id, actorUserId, actorRole, data, requestId } = params;
     const { nextDoc, notification } = await withTransaction((session) =>
       syncTrackingInSession({ orgId, id, actorUserId, actorRole, data, requestId }, session)
     );
-    if (io && notification) emitNotification(io, notification, orgId);
+    await deliverNotification({
+      io: params.io,
+      redisPublisher: params.redisPublisher,
+      notification,
+      orgId,
+    });
     return nextDoc;
   },
 

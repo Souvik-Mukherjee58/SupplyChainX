@@ -1,0 +1,6 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_registry_atomicity.py::test_a_lock_file_that_looks_stale_does_not_let_a_second_holder_in
+FAILED tests/test_registry_atomicity.py::test_a_lock_file_left_by_a_crashed_holder_does_not_block
+FAILED tests/test_registry_atomicity.py::test_a_save_that_fails_part_way_leaves_the_version_free
+3 failed, 3 passed, 1 warning in 11.48s

@@ -33,6 +33,12 @@ const outboxEventSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    // G6: false when a dead letter of this event must not hold back the later events of its
+    // aggregate (they are independent work, still run one at a time while live).
+    parkOnDeadLetter: {
+      type: Boolean,
+      default: true,
+    },
     status: {
       type: String,
       enum: ['PENDING', 'DISPATCHED', 'COMPLETED', 'DEAD_LETTER'],
@@ -65,6 +71,12 @@ outboxEventSchema.index({ status: 1, createdAt: 1 });
 // The relay's per-tenant queries (fairness across tenants, queues/repository.js).
 outboxEventSchema.index({ status: 1, orgId: 1, createdAt: 1, _id: 1 });
 outboxEventSchema.index({ aggregateKey: 1, status: 1 });
+// F28: completed events are kept 30 days (for tracing), then removed. Pending, in-flight and
+// dead-lettered events never expire.
+outboxEventSchema.index(
+  { updatedAt: 1 },
+  { expireAfterSeconds: 30 * 86400, partialFilterExpression: { status: 'COMPLETED' } }
+);
 
 export const OutboxEvent = mongoose.model('OutboxEvent', outboxEventSchema);
 
@@ -109,9 +121,17 @@ const processedJobSchema = new mongoose.Schema(
       enum: ['PENDING', 'DONE', null],
       default: null,
     },
+    // F28: when the ledger row may go (TTL). Set once nothing is left to do for the job, that is
+    // at completion, or when a pending after-commit step is done; never while it is pending.
+    expiresAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );
+
+processedJobSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export const ProcessedJob = mongoose.model('ProcessedJob', processedJobSchema);
 
@@ -156,10 +176,11 @@ const deadLetterRecordSchema = new mongoose.Schema(
       required: true,
     },
     // H5 / A12: which step failed. 'post_commit': the work committed and only its after-commit
-    // publish failed, so a replay publishes again and does not run the work.
+    // publish failed, so a replay publishes again and does not run the work. 'none' (review R9):
+    // the work committed and was published; the job failed after that, so nothing is replayed.
     failedStep: {
       type: String,
-      enum: ['work', 'post_commit'],
+      enum: ['work', 'post_commit', 'none'],
       default: 'work',
     },
     status: {

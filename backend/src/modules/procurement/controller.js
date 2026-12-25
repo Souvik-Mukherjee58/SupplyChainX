@@ -2,6 +2,7 @@
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { getActorContext, sendSuccess } from '../../utils/envelope.js';
+import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
   convertToPoSchema,
@@ -17,6 +18,24 @@ import { procurementService } from './service.js';
 
 /** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
+
+/**
+ * G2: cancel a purchase order or requisition, then drop the dashboard cache.
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ * @param {(params: import('./cancelService.js').CancelParams) => Promise<unknown>} cancel
+ */
+async function cancelDocument(req, res, cancel) {
+  const body = getValidated(req, 'body', versionedActionSchema);
+  const actor = getActorContext(req);
+  const updated = await cancel({
+    ...actor,
+    id: String(req.params['id'] ?? ''),
+    version: body.version,
+  });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, updated);
+}
 
 export const procurementController = {
   /**
@@ -53,6 +72,7 @@ export const procurementController = {
     const created = await procurementService.createRequisition({
       ...getActorContext(req),
       data: body,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     return sendSuccess(res, created, {}, 201);
   },
@@ -113,6 +133,7 @@ export const procurementController = {
       version: body.version,
       supplierId: body.supplierId,
       expectedDeliveryDate: body.expectedDeliveryDate,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, po, {}, 201);
@@ -154,9 +175,27 @@ export const procurementController = {
       ...actor,
       id: String(req.params['id'] ?? ''),
       data: body,
+      completeIdempotency: transactionalCompletion(res, 201),
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result, {}, 201);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async cancelPurchaseOrder(req, res) {
+    return cancelDocument(req, res, procurementService.cancelPurchaseOrder);
+  },
+
+  /**
+   * G2: cancel a draft or approved requisition.
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async cancelRequisition(req, res) {
+    return cancelDocument(req, res, procurementService.cancelRequisition);
   },
 
   /**

@@ -1,0 +1,45 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f31-test-handlers.test.js (1 test | 1 failed) 466ms
+   Γ¥» test-only worker handlers (F31) (1)
+     ├ù are absent from a production worker and present in tests 33ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f31-test-handlers.test.js > test-only worker handlers (F31) > are absent from a 
+production worker and present in tests
+AssertionError: expected [ 'inventory.anomaly_check', ΓÇª(3) ] to deeply equal [ 'inventory.anomaly_check', ΓÇª(1) ]
+
+- Expected
++ Received
+
+  [
+    "inventory.anomaly_check",
+    "inventory.low_stock",
++   "test.echo",
++   "test.fail_always",
+  ]
+
+ Γ¥» tests/integration/audit/f31-test-handlers.test.js:10:44
+      8|     const base = loadConfig(process.env);
+      9|     const production = createWorkflowHandlers({ config: { ...base, NODΓÇª
+     10|     expect(Object.keys(production).sort()).toEqual([
+       |                                            ^
+     11|       'inventory.anomaly_check',
+     12|       'inventory.low_stock',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:49:57
+   Duration  3.13s (import 34%, setup 32%, tests 25%, transform 9%)
+

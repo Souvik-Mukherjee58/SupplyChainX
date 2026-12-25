@@ -152,6 +152,8 @@ describe('reorders order up to the lead-time demand quantile (H1)', () => {
     const ml = mlAnswering({ mean: 20, quantile: 30.4, method: 'normal' });
     const req = await run(ml.fetchImpl);
     expect(ml.bodies[0]).toMatchObject({ serviceLevel: 0.95, protectionDays: 12, horizonDays: 12 });
+    // R6: the forecast is made as of today, so weeks without demand since the last sale count.
+    expect(ml.bodies[0].asOf).toBe(new Date().toISOString().slice(0, 10));
     // ceil(30.4) = 31 - 7 on hand - 0 on order.
     expect(req?.items[0]?.quantity).toBe(24);
     expect(req?.reorderPlan).toMatchObject({

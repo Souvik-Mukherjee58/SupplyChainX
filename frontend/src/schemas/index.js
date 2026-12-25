@@ -62,6 +62,16 @@ export const acceptInviteSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters').max(128),
 });
 
+// Password reset (F16): request a link; set a new password with the link's token.
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter a valid email'),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(20, 'This reset link is incomplete').max(200),
+  password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+});
+
 export const warehouseSchema = z.object({
   code: z.string().trim().min(2).max(32),
   name: z.string().trim().min(2).max(120),
@@ -125,6 +135,8 @@ export const inviteUserSchema = z.object({
 /** @typedef {z.infer<typeof loginSchema>} LoginValues */
 /** @typedef {z.infer<typeof registerSchema>} RegisterValues */
 /** @typedef {z.infer<typeof acceptInviteSchema>} AcceptInviteValues */
+/** @typedef {z.infer<typeof forgotPasswordSchema>} ForgotPasswordValues */
+/** @typedef {z.infer<typeof resetPasswordSchema>} ResetPasswordValues */
 /** @typedef {z.input<typeof warehouseSchema>} WarehouseFormInput */
 /** @typedef {z.infer<typeof warehouseSchema>} WarehouseFormValues */
 /** @typedef {z.input<typeof supplierSchema>} SupplierFormInput */

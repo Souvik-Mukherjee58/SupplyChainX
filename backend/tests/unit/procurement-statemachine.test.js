@@ -15,6 +15,9 @@ describe('Procurement State Machines (1.7)', () => {
       'SUBMITTED->APPROVED',
       'SUBMITTED->REJECTED',
       'APPROVED->CONVERTED_TO_PO',
+      // G2 (J6): a draft or approved requisition can be cancelled.
+      'DRAFT->CANCELLED',
+      'APPROVED->CANCELLED',
     ]);
 
     for (const from of REQUISITION_STATUSES) {
@@ -34,6 +37,8 @@ describe('Procurement State Machines (1.7)', () => {
       'PARTIALLY_RECEIVED->RECEIVED',
       'PARTIALLY_RECEIVED->CLOSED',
       'RECEIVED->CLOSED',
+      // G2 (J6): an order with no receipts can be cancelled.
+      'OPEN->CANCELLED',
     ]);
 
     for (const from of PO_STATUSES) {

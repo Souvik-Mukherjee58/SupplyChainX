@@ -1,0 +1,140 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f4-reorder-current-balance.test.js (2 tests | 2 failed) 579ms
+   ❯ reorder sized from the current balance (F4) (2)
+     × skips when a receipt since the event already lifted stock above the reorder level 160ms
+     × records the stock on hand now as the plan input 91ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f4-reorder-current-balance.test.js > reorder sized from the current balance (F4) > 
+skips when a receipt since the event already lifted stock above the reorder level
+AssertionError: expected { deduplicated: false, …(7) } to match object { skipped: true, …(1) }
+(42 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reason": "covered_by_stock_on_hand",
+-   "skipped": true,
++   "deduplicated": false,
++   "explanation": "Suggested qty = reorderLevel(35) - currentStock(2) - onOrder(0) = 33",
++   "formulaInputs": {
++     "currentStock": 2,
++     "forecastModel": "historical-average",
++     "forecastSource": "historical_fallback",
++     "leadTimeDays": 14,
++     "leadTimeDefaulted": true,
++     "leadTimeDemandMean": 30,
++     "onHand": 2,
++     "onOrder": 0,
++     "protectionDays": 21,
++     "quantile": 35,
++     "quantileMethod": "mean_plus_safety_stock",
++     "reorderLevel": 35,
++     "reviewPeriodDays": 7,
++     "serviceLevel": 0.95,
++     "suggestedQty": 33,
++   },
++   "notification": {
++     "__v": 0,
++     "_id": "6b2d6aee8b3d6e963957e3bf",
++     "createdAt": 2026-12-24T18:56:46.314Z,
++     "entityId": "6b2d6aee8b3d6e963957e3bd",
++     "entityType": "requisition",
++     "isRead": false,
++     "message": "Part fell to 2 (reorder point 10). Draft requisition REQ-20261224-5FBFE0 for 33 units awaiting human 
+approval. No supplier is linked to this product: assign a supplier before approving.",
++     "metadata": {
++       "explanation": "Suggested qty = reorderLevel(35) - currentStock(2) - onOrder(0) = 33",
++       "formulaInputs": {
++         "currentStock": 2,
++         "forecastModel": "historical-average",
++         "forecastSource": "historical_fallback",
++         "leadTimeDays": 14,
++         "leadTimeDefaulted": true,
++         "leadTimeDemandMean": 30,
++         "onHand": 2,
++         "onOrder": 0,
++         "protectionDays": 21,
++         "quantile": 35,
++         "quantileMethod": "mean_plus_safety_stock",
++         "reorderLevel": 35,
++         "reviewPeriodDays": 7,
++         "serviceLevel": 0.95,
++         "suggestedQty": 33,
++       },
++       "productId": "6b2d6aee8b3d6e963957e3bb",
++       "rankedSuppliers": [],
++       "reqNumber": "REQ-20261224-5FBFE0",
++       "requisitionId": "6b2d6aee8b3d6e963957e3bd",
++       "suggestedQty": 33,
++       "warehouseId": "6b2d6aee8b3d6e963957e3ba",
++     },
++     "orgId": "6b2d6aee8b3d6e963957e3b9",
++     "readAt": null,
++     "readByUserId": null,
++     "readStateMigrated": true,
++     "reads": [],
++     "recipientRoles": [
++       "owner",
++       "supply_chain_manager",
++       "procurement_manager",
++       "inventory_manager",
++     ],
++     "recipientUserId": null,
++     "severity": "warning",
++     "title": "Low stock reorder draft: SKU-F4-500",
++     "type": "low_stock_reorder",
++     "updatedAt": 2026-12-24T18:56:46.314Z,
++   },
++   "reqNumber": "REQ-20261224-5FBFE0",
++   "requisitionId": "6b2d6aee8b3d6e963957e3bd",
++   "status": "DRAFT",
++   "suggestedQty": 33,
+  }
+
+ ❯ tests/integration/audit/f4-reorder-current-balance.test.js:53:21
+     51|   it('skips when a receipt since the event already lifted stock above …
+     52|     const { outcome, draft } = await reorderAfterStockChanged(2, 500);
+     53|     expect(outcome).toMatchObject({ skipped: true, reason: 'covered_by…
+       |                     ^
+     54|     expect(draft).toBeNull();
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/audit/f4-reorder-current-balance.test.js > reorder sized from the current balance (F4) > 
+records the stock on hand now as the plan input
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/integration/audit/f4-reorder-current-balance.test.js:59:40
+     57|   it('records the stock on hand now as the plan input', async () => {
+     58|     const { draft } = await reorderAfterStockChanged(0, 4);
+     59|     expect(draft?.reorderPlan?.onHand).toBe(4);
+       |                                        ^
+     60|   });
+     61| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:26:42
+   Duration  4.10s (setup 39%, tests 26%, import 25%, transform 10%, worker 1%)
+

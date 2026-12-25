@@ -40,8 +40,14 @@ export async function resolveShipmentContext({ purchaseOrderId, orgId, data, ses
   if (!po) {
     throw new AppError(404, 'NOT_FOUND', 'Purchase order not found');
   }
-  if (po.status === 'CLOSED') {
-    throw new AppError(409, 'INVALID_STATE', 'Cannot create shipment for a CLOSED purchase order');
+  // M1: nor for a CANCELLED one, which will never be delivered.
+  if (po.status === 'CLOSED' || po.status === 'RECEIVED' || po.status === 'CANCELLED') {
+    // F9: a received PO's delivery is already counted; a shipment would count it again.
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      `Cannot create shipment for a ${po.status} purchase order`
+    );
   }
 
   const warehouse = await warehouseRepository.findByIdAndOrg(
@@ -96,7 +102,7 @@ export async function notifyCreateDelayIfNeeded({ orgId, shipment, po, session }
 /**
  * @param {{
  *   orgId: IdLike,
- *   current: { _id: import('mongoose').Types.ObjectId, supplierId: import('mongoose').Types.ObjectId, supplierMetricsRecorded?: boolean | undefined, expectedDeliveryDate: Date | string, delayed?: boolean | undefined },
+ *   current: { _id: import('mongoose').Types.ObjectId, supplierId: import('mongoose').Types.ObjectId, purchaseOrderId: import('mongoose').Types.ObjectId, supplierMetricsRecorded?: boolean | undefined, expectedDeliveryDate: Date | string, delayed?: boolean | undefined },
  *   trackUpdate: { status: string, deliveredAt: Date | null },
  *   session: MongoSession
  * }} params
@@ -109,15 +115,24 @@ export async function recordDeliveredMetrics({ orgId, current, trackUpdate, sess
   ) {
     return false;
   }
+  // F22: on time is the delivery date against the expected date at delivery. A delay flagged in
+  // transit that was made up counts as on time for the supplier.
   const deliveredOnTime =
-    trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime() &&
-    !current.delayed;
+    trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime();
   await supplierRepository.incrementDeliveryStats(
     { id: current.supplierId, orgId, onTime: deliveredOnTime },
     session
   );
+  // F9: the PO's receipt must not count this delivery again, even if the shipment is deleted.
+  await procurementRepository.markDeliveryCounted({ id: current.purchaseOrderId, orgId }, session);
   await anomalyRepository.markDelayPredictionOutcomes(
-    { orgId, entityId: current._id.toString(), delayed: !deliveredOnTime, evaluatedAt: new Date() },
+    // A delay prediction is scored on whether the shipment was delayed at all, in transit or late.
+    {
+      orgId,
+      entityId: current._id.toString(),
+      delayed: !deliveredOnTime || Boolean(current.delayed),
+      evaluatedAt: new Date(),
+    },
     session
   );
   return true;

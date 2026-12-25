@@ -6,6 +6,7 @@ import { auditService } from '../audit/service.js';
 import { createCarrierAdapter } from './carrierAdapter.js';
 import { canTransitionShipment } from './shipmentStateMachine.js';
 import { shipmentRepository } from './repository.js';
+import { shipmentGuardRepository } from '../procurement/shipmentGuard.repository.js';
 import {
   notifyCreateDelayIfNeeded,
   notifyTrackDelayIfTriggered,
@@ -117,6 +118,10 @@ export async function createShipmentInSession(
     data,
     session,
   });
+  // K1/K2: write the order too, conditionally on it still taking shipments.
+  if (!(await shipmentGuardRepository.claimForShipment({ id: po._id, orgId }, session))) {
+    throw new AppError(409, 'INVALID_STATE', 'The purchase order no longer takes shipments');
+  }
 
   const tracking = createCarrierAdapter(data.carrierCode).createTracking({
     orgId,

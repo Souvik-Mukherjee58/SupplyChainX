@@ -1,0 +1,10 @@
+﻿ ❯ tests/integration/reorder-service-level.test.js (9 tests | 1 failed) 3247ms
+     × asks ML for the 95% quantile over lead time plus review, and orders up to it 449ms
+ ❯ tests/unit/reorder-policy.test.js (24 tests | 2 failed) 679ms
+     × sums complete days into 7-day buckets ending yesterday (R7), oldest first 27ms
+     × does not count a partly elapsed week as a full one (R7) 23ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/reorder-policy.test.js > weeklyDemand > sums complete days into 7-day buckets ending yesterday (R7), oldest first
+AssertionError: expected [ 5, +0, 7, +0, +0 ] to deeply equal [ 5, +0, 7, +0 ]
+ FAIL  tests/unit/reorder-policy.test.js > weeklyDemand > does not count a partly elapsed week as a full one (R7)
+AssertionError: expected [ 49, 49, 49, 49, +0 ] to deeply equal [ 49, 49, 49, 49 ]
