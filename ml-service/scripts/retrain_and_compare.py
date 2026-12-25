@@ -25,6 +25,8 @@ def retrain_and_compare(
 ) -> dict[str, Any]:
     """Retrain demand forecast model and promote only if strictly better on metric_key."""
     registry = ModelRegistry(registry_dir)
+    # F26: the CAS sequence of the model this candidate is compared with, read with it.
+    compared_seq = registry.get_pointer("demand_forecast")["cas_seq"]
     _, current_meta = registry.load_active("demand_forecast")
     current_score = float(current_meta["selected_metrics"][metric_key])
 
@@ -32,10 +34,7 @@ def retrain_and_compare(
     cand_score = float(candidate["mean_metrics"][candidate["algorithm"]][metric_key])
 
     if cand_score < current_score:
-        ptr = registry.get_pointer("demand_forecast")
-        registry.promote_cas(
-            "demand_forecast", candidate["version"], expected_cas_seq=ptr["cas_seq"]
-        )
+        registry.promote_cas("demand_forecast", candidate["version"], expected_cas_seq=compared_seq)
         _, promoted_meta = registry.load_active("demand_forecast")
         write_model_card(
             card_path,
@@ -73,6 +72,8 @@ def retrain_and_compare_delivery_delay(
 ) -> dict[str, Any]:
     """Retrain delivery delay model and promote only if held-out ROC-AUC improves."""
     registry = ModelRegistry(registry_dir)
+    # F26: the CAS sequence of the model this candidate is compared with, read with it.
+    compared_seq = registry.get_pointer("delivery_delay")["cas_seq"]
     _, current_meta = registry.load_active("delivery_delay")
     current_auc = float(current_meta["selected_metrics"]["roc_auc"])
 
@@ -80,10 +81,7 @@ def retrain_and_compare_delivery_delay(
     cand_auc = float(candidate["metrics"][candidate["algorithm"]]["roc_auc"])
 
     if cand_auc > current_auc:
-        ptr = registry.get_pointer("delivery_delay")
-        registry.promote_cas(
-            "delivery_delay", candidate["version"], expected_cas_seq=ptr["cas_seq"]
-        )
+        registry.promote_cas("delivery_delay", candidate["version"], expected_cas_seq=compared_seq)
         write_delivery_delay_model_card(
             card_path,
             candidate["version"],
@@ -112,6 +110,8 @@ def retrain_and_compare_anomaly(
 ) -> dict[str, Any]:
     """Retrain anomaly detector and promote only if held-out F1 improves."""
     registry = ModelRegistry(registry_dir)
+    # F26: the CAS sequence of the model this candidate is compared with, read with it.
+    compared_seq = registry.get_pointer("inventory_anomaly")["cas_seq"]
     _, current_meta = registry.load_active("inventory_anomaly")
     current_f1 = float(current_meta["selected_metrics"]["f1"])
 
@@ -119,9 +119,8 @@ def retrain_and_compare_anomaly(
     cand_f1 = float(candidate["metrics"][candidate["algorithm"]]["f1"])
 
     if cand_f1 > current_f1:
-        ptr = registry.get_pointer("inventory_anomaly")
         registry.promote_cas(
-            "inventory_anomaly", candidate["version"], expected_cas_seq=ptr["cas_seq"]
+            "inventory_anomaly", candidate["version"], expected_cas_seq=compared_seq
         )
         write_anomaly_model_card(
             card_path,
