@@ -114,9 +114,10 @@ export async function recordDeliveredMetrics({ orgId, current, trackUpdate, sess
   ) {
     return false;
   }
+  // F22: on time is the delivery date against the expected date at delivery. A delay flagged in
+  // transit that was made up counts as on time for the supplier.
   const deliveredOnTime =
-    trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime() &&
-    !current.delayed;
+    trackUpdate.deliveredAt.getTime() <= new Date(current.expectedDeliveryDate).getTime();
   await supplierRepository.incrementDeliveryStats(
     { id: current.supplierId, orgId, onTime: deliveredOnTime },
     session
@@ -124,7 +125,13 @@ export async function recordDeliveredMetrics({ orgId, current, trackUpdate, sess
   // F9: the PO's receipt must not count this delivery again, even if the shipment is deleted.
   await procurementRepository.markDeliveryCounted({ id: current.purchaseOrderId, orgId }, session);
   await anomalyRepository.markDelayPredictionOutcomes(
-    { orgId, entityId: current._id.toString(), delayed: !deliveredOnTime, evaluatedAt: new Date() },
+    // A delay prediction is scored on whether the shipment was delayed at all, in transit or late.
+    {
+      orgId,
+      entityId: current._id.toString(),
+      delayed: !deliveredOnTime || Boolean(current.delayed),
+      evaluatedAt: new Date(),
+    },
     session
   );
   return true;

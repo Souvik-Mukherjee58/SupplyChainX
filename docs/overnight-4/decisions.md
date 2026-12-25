@@ -71,3 +71,8 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **API change:** additive (one new route, two new fields). Acknowledging an alert that is not OPEN used to answer 200 and re-stamp it. It now answers 409.
 - **Not done:** the web app has no Resolve button yet. The status is reachable through the API only. This is recorded as an open item.
 - **Existing test changed:** `tenant-isolation.test.js` gains a cross-org case for the new route, which its route walker requires.
+
+## D12. J5/F22: on time is decided by the delivery date alone
+
+- **What:** a delivery counts as on time for the supplier when it arrives on or before the shipment's expected date, as it stands at delivery. A delay flagged in transit that was made up no longer counts against the supplier. A delay prediction is still scored "delayed" if the shipment was flagged delayed at any point or arrived late.
+- **Existing test changed:** `shipments.test.js`, "creates shipment, tracks … updates supplier metrics on delivery". The shipment is flagged delayed (ETA +72 h) and then delivered at once, before its expected date. The test expected `onTimeDeliveries` 0, then 1 after a second on-time delivery. It now expects 1, then 2. The old values described exactly the behaviour F22 reports as the defect. A late delivery (expected date moved into the past by a PATCH) is now covered in `audit/f22-delayed-but-on-time.test.js` and still counts late.

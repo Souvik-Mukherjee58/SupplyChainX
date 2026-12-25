@@ -67,7 +67,8 @@ describe('Shipments & Simulated Carrier Adapter (2.4)', () => {
       1
     );
 
-    // Deliver delayed shipment -> marks DELIVERED and records totalDeliveries=1, onTimeDeliveries=0
+    // Deliver the delayed shipment -> DELIVERED. It arrives before its expected date, so since
+    // F22 (J5) it counts as on time: the delay flagged in transit was made up.
     const deliverRes = await request(app)
       .post(`/api/v1/shipments/${shp._id}/track`)
       .set('Authorization', `Bearer ${orgA.token}`)
@@ -77,7 +78,7 @@ describe('Shipments & Simulated Carrier Adapter (2.4)', () => {
 
     const supplierAfter = await Supplier.findById(orgA.supplierId).lean();
     expect(supplierAfter.totalDeliveries).toBe(1);
-    expect(supplierAfter.onTimeDeliveries).toBe(0);
+    expect(supplierAfter.onTimeDeliveries).toBe(1);
 
     // Create another shipment without delay and deliver immediately -> onTimeDeliveries increments
     const onTimeCreate = await request(app)
@@ -94,7 +95,7 @@ describe('Shipments & Simulated Carrier Adapter (2.4)', () => {
 
     const supplierFinal = await Supplier.findById(orgA.supplierId).lean();
     expect(supplierFinal.totalDeliveries).toBe(2);
-    expect(supplierFinal.onTimeDeliveries).toBe(1);
+    expect(supplierFinal.onTimeDeliveries).toBe(2);
   });
 });
 
