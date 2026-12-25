@@ -12,28 +12,30 @@ const CANCELLABLE = ['LABEL_CREATED', 'IN_TRANSIT', 'DELAYED'];
 
 /**
  * The simulated carrier's tracking events for an open shipment.
- * @param {{ row: ShipmentDto, onTrack: (args: { id: string, action: string, delayHours?: number }) => void }} props
+ * @param {{ row: ShipmentDto, onTrack: (args: { id: string, action: string, delayHours?: number, version?: number | undefined }) => void }} props
  */
 function TrackButtons({ row, onTrack }) {
   return (
     <>
       <button
         type="button"
-        onClick={() => onTrack({ id: row._id, action: 'advance' })}
+        onClick={() => onTrack({ id: row._id, action: 'advance', version: row.version })}
         className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
       >
         Advance
       </button>
       <button
         type="button"
-        onClick={() => onTrack({ id: row._id, action: 'delay', delayHours: 48 })}
+        onClick={() =>
+          onTrack({ id: row._id, action: 'delay', delayHours: 48, version: row.version })
+        }
         className="rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"
       >
         Simulate Delay
       </button>
       <button
         type="button"
-        onClick={() => onTrack({ id: row._id, action: 'deliver' })}
+        onClick={() => onTrack({ id: row._id, action: 'deliver', version: row.version })}
         className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
       >
         Mark Delivered
@@ -46,7 +48,7 @@ function TrackButtons({ row, onTrack }) {
  * @param {{
  *   row: ShipmentDto,
  *   canUpdate: boolean,
- *   onTrack: (args: { id: string, action: string, delayHours?: number }) => void,
+ *   onTrack: (args: { id: string, action: string, delayHours?: number, version?: number | undefined }) => void,
  *   onPredict: (id: string) => void,
  *   onShowHistory: (row: ShipmentDto) => void,
  *   onCancel: (row: ShipmentDto) => void

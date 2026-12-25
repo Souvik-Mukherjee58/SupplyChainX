@@ -63,10 +63,17 @@ export function useShipmentMutations(handlers) {
   });
 
   const trackMut = useMutation({
-    mutationFn: (/** @type {{ id: string, action: string, delayHours?: number }} */ args) =>
+    mutationFn: (
+      /** @type {{ id: string, action: string, delayHours?: number, version?: number | undefined }} */ args
+    ) =>
       apiRequest(`/shipments/${args.id}/track`, {
         method: 'POST',
-        body: { action: args.action, ...(args.delayHours ? { delayHours: args.delayHours } : {}) },
+        body: {
+          action: args.action,
+          ...(args.delayHours ? { delayHours: args.delayHours } : {}),
+          // G17: the row's version, so a double click cannot advance the shipment twice.
+          ...(args.version ? { version: args.version } : {}),
+        },
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['shipments'] });
