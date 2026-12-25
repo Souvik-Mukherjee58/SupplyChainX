@@ -48,5 +48,13 @@ export function createAnomaliesRouter(config) {
     asyncHandler(anomalyController.acknowledge)
   );
 
+  // F20: OPEN or ACKNOWLEDGED -> RESOLVED, by the roles that acknowledge.
+  router.post(
+    '/:id/resolve',
+    requirePermission('anomalies', 'acknowledge'),
+    validate({ params: anomalyIdParamSchema, body: acknowledgeAnomalySchema }),
+    asyncHandler(anomalyController.resolve)
+  );
+
   return router;
 }

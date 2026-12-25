@@ -217,6 +217,14 @@ const ISOLATION_CASES = [
     url: (ids) => `/api/v1/anomalies/${ids.anomalyId}/acknowledge`,
     body: () => ({ notes: 'Hijack ack' }),
   },
+  {
+    // F20 (J5): the new resolve route.
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/anomalies/:id/resolve',
+    url: (ids) => `/api/v1/anomalies/${ids.anomalyId}/resolve`,
+    body: () => ({ notes: 'Hijack resolve' }),
+  },
 ];
 
 describe('Tenant Isolation Suite (every :id route x other org -> 404)', () => {

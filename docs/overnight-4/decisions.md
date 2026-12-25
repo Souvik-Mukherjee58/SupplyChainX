@@ -64,3 +64,10 @@ Decisions taken without the owner: what, why, and the alternatives.
 - **What:** changing a user's role or status now checks the target's current role. Only users of a lower role than the actor can be changed, and an owner never, even by another owner. Owners can still invite owners.
 - **Why:** this matches the existing comment ("an owner cannot be deactivated") and closes the co-owner takeover. Removing an owner becomes an operator task, not an in-app action. Two narrower alternatives were rejected. "Protect only the founding owner" needs a founder record the model does not have. "Never leave the org without an owner" still lets one owner remove another.
 - **API change:** a request that changes an owner, or a user of a role equal to or higher than the actor's, now gets `403 FORBIDDEN`. Before, the role change checked only the new role.
+
+## D11. J5/F20: anomaly alerts get a one-way lifecycle and a resolve endpoint
+
+- **What:** acknowledging works only on an OPEN alert (otherwise `409 INVALID_STATE`), so the first acknowledger and their notes are kept. The new `POST /api/v1/anomalies/:id/resolve` (permission `anomalies:acknowledge`, same body as acknowledge) moves an OPEN or ACKNOWLEDGED alert to RESOLVED and records `resolvedBy` and `resolvedAt`. Nothing moves an alert back.
+- **API change:** additive (one new route, two new fields). Acknowledging an alert that is not OPEN used to answer 200 and re-stamp it. It now answers 409.
+- **Not done:** the web app has no Resolve button yet. The status is reachable through the API only. This is recorded as an open item.
+- **Existing test changed:** `tenant-isolation.test.js` gains a cross-org case for the new route, which its route walker requires.
