@@ -1,0 +1,62 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/g5-declined-forecasts.test.js (2 tests | 2 failed) 862ms
+   Γ¥» declined forecasts (G5) (2)
+     ├ù are returned as declined, never logged, and never served as a fallback 203ms
+     ├ù older declined logs are not scored as predictions of zero 51ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/g5-declined-forecasts.test.js > declined forecasts (G5) > are returned as declined, 
+never logged, and never served as a fallback
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ Γ¥» tests/integration/audit2/g5-declined-forecasts.test.js:67:85
+     65|     expect(declined.status).toBe(200);
+     66|     expect(declined.body.data.status).toBe('insufficient_history');
+     67|     expect(await PredictionLog.countDocuments({ orgId: reg.body.data.uΓÇª
+       |                                                                                     ^
+     68|
+     69|     mode = 'down';
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit2/g5-declined-forecasts.test.js > declined forecasts (G5) > older declined logs are not 
+scored as predictions of zero
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ Γ¥» tests/integration/audit2/g5-declined-forecasts.test.js:107:43
+    105|     ]);
+    106|     const { totals, kpis } = await analyticsRepository.aggregateAnalytΓÇª
+    107|     expect(totals.evaluatedForecastCount).toBe(0);
+       |                                           ^
+    108|     expect(kpis.forecastAccuracyRate).toBeNull();
+    109|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:38:34
+   Duration  4.31s (import 38%, tests 28%, setup 19%, transform 14%)
+
