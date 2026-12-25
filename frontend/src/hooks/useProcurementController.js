@@ -15,6 +15,13 @@ import { useProcurementMutations, useProcurementQueries } from './useProcurement
 /** @typedef {import('../types/api.js').RequisitionDto} RequisitionDto */
 /** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
 
+/**
+ * A cancel waiting for its confirmation (L7).
+ * @typedef {{ kind: 'requisition' | 'purchase-order', id: string, label: string, body: Record<string, unknown> }} PendingCancel
+ */
+/** @returns {PendingCancel | null} */
+const nullCancel = () => null;
+
 /** @returns {'requisitions' | 'purchase-orders'} */
 const initialProcTab = () => 'requisitions';
 /** @returns {RequisitionDto | null} */
@@ -31,7 +38,8 @@ const emptyQtyMap = () => ({});
  *   suppliers: SupplierDto[],
  *   muts: ReturnType<typeof useProcurementMutations>,
  *   onSelectPoModal: (row: RequisitionDto, defaultSupplierId: string) => void,
- *   onSelectReceiveModal: (row: PurchaseOrderDto, initQty: Record<string, number>) => void
+ *   onSelectReceiveModal: (row: PurchaseOrderDto, initQty: Record<string, number>) => void,
+ *   onConfirmCancel: (pending: PendingCancel) => void
  * }} params
  */
 function buildProcurementTabColumns({
@@ -41,13 +49,24 @@ function buildProcurementTabColumns({
   muts,
   onSelectPoModal,
   onSelectReceiveModal,
+  onConfirmCancel,
 }) {
   const reqColumns = buildRequisitionColumns({
     userId,
     canCreateReq: hasPermission(permissions, 'requisitions', 'create'),
     canApproveReq: hasPermission(permissions, 'requisitions', 'approve'),
+    canRejectReq: hasPermission(permissions, 'requisitions', 'reject'),
     canCreatePo: hasPermission(permissions, 'purchase_orders', 'create'),
-    onAction: (args) => muts.reqActionMut.mutate(args),
+    // L7: a cancel waits for its confirmation step.
+    onAction: (args) =>
+      args.action === 'cancel'
+        ? onConfirmCancel({
+            kind: 'requisition',
+            id: args.id,
+            label: args.label ?? '',
+            body: args.body,
+          })
+        : muts.reqActionMut.mutate(args),
     onOpenPo: (row) => onSelectPoModal(row, row.supplierId?._id ?? suppliers[0]?._id ?? ''),
   });
   const poColumns = buildPoColumns({
@@ -57,7 +76,12 @@ function buildProcurementTabColumns({
     onClose: (row) =>
       muts.poActionMut.mutate({ id: row._id, action: 'close', body: { version: row.version } }),
     onCancel: (row) =>
-      muts.poActionMut.mutate({ id: row._id, action: 'cancel', body: { version: row.version } }),
+      onConfirmCancel({
+        kind: 'purchase-order',
+        id: row._id,
+        label: row.poNumber,
+        body: { version: row.version },
+      }),
   });
   return { reqColumns, poColumns };
 }
@@ -98,6 +122,7 @@ export function useProcurementController() {
   const [tab, setTab] = useState(initialProcTab);
   const [page, setPage] = useState(1);
   const state = useProcurementModalsState();
+  const [pendingCancel, setPendingCancel] = useState(nullCancel);
   const form = useForm({
     resolver: zodResolver(requisitionSchema),
     defaultValues: { quantity: 10, submit: true },
@@ -133,6 +158,20 @@ export function useProcurementController() {
       state.setReceiveQty(init);
       state.setReceivePo(row);
     },
+    onConfirmCancel: setPendingCancel,
   });
-  return { permissions, tab, setTab, setPage, form, queries, muts, suppliers, ...state, ...cols };
+  const cancel = { pendingCancel, setPendingCancel };
+  return {
+    permissions,
+    tab,
+    setTab,
+    setPage,
+    form,
+    queries,
+    muts,
+    suppliers,
+    ...state,
+    ...cols,
+    ...cancel,
+  };
 }
