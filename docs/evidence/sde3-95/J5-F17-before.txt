@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f17-reject-separation.test.js (1 test | 1 failed) 908ms
+   ❯ reject separation of duties (F17) (1)
+     × the submitter cannot reject; a third user can 304ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f17-reject-separation.test.js > reject separation of duties (F17) > the submitter 
+cannot reject; a third user can
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ tests/integration/audit/f17-reject-separation.test.js:63:32
+     61|       .set(pm1)
+     62|       .send({ version: submitted.body.data.version, reason: 'not neede…
+     63|     expect(bySubmitter.status).toBe(403);
+       |                                ^
+     64|     expect(bySubmitter.body.error.code).toBe('SELF_APPROVAL_FORBIDDEN'…
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:13:10
+   Duration  4.32s (import 35%, tests 31%, setup 22%, transform 13%)
+
