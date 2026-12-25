@@ -1,0 +1,150 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/unit/rate-limit-redis-error.test.js (2 tests | 2 failed) 46ms
+   ❯ rate limiter when Redis replies with errors (F13) (2)
+     × the API limiter falls back to memory: requests pass, then the limit still applies 14ms
+     × the auth limiter falls back to memory too 2ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rate-limit-redis-error.test.js > rate limiter when Redis replies with errors (F13) > the API limiter 
+falls back to memory: requests pass, then the limit still applies
+AssertionError: expected Error: READONLY You cannot write against … to be undefined
+
+- Expected:
+undefined
+
++ Received:
+Error {
+  "message": "READONLY You cannot write against a read only replica.",
+}
+
+ ❯ tests/unit/rate-limit-redis-error.test.js:55:27
+     53|       maxPerUser: 2,
+     54|     });
+     55|     expect(await run(mw)).toBeUndefined();
+       |                           ^
+     56|     expect(await run(mw)).toBeUndefined();
+     57|     const third = /** @type {any} */ (await run(mw));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/rate-limit-redis-error.test.js > rate limiter when Redis replies with errors (F13) > the auth 
+limiter falls back to memory too
+AssertionError: expected Error: READONLY You cannot write against … to be undefined
+
+- Expected:
+undefined
+
++ Received:
+Error {
+  "message": "READONLY You cannot write against a read only replica.",
+}
+
+ ❯ tests/unit/rate-limit-redis-error.test.js:69:27
+     67|       message: 'Too many attempts',
+     68|     });
+     69|     expect(await run(mw)).toBeUndefined();
+       |                           ^
+     70|     expect(/** @type {any} */ (await run(mw))?.statusCode).toBe(429);
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: READONLY You cannot write against a read only replica.
+ ❯ fail tests/unit/rate-limit-redis-error.test.js:8:20
+      6| function failingRedis() {
+      7|   const fail = () =>
+      8|     Promise.reject(new Error('READONLY You cannot write against a read…
+       |                    ^
+      9|   return new Proxy(
+     10|     { status: 'ready' },
+ ❯ Proxy.<anonymous> tests/unit/rate-limit-redis-error.test.js:22:18
+ ❯ new RateLimiterRedis node_modules/rate-limiter-flexible/lib/RateLimiterRedis.js:35:19
+ ❯ createLimiter src/middleware/redisRateLimit.js:22:12
+ ❯ syncedLimiter src/middleware/redisRateLimit.js:45:17
+ ❯ createRedisRateLimiter src/middleware/redisRateLimit.js:170:21
+ ❯ tests/unit/rate-limit-redis-error.test.js:50:16
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
+
+This error originated in "tests/unit/rate-limit-redis-error.test.js" test file. It doesn't mean the error was thrown 
+inside the file itself, but while it was running.
+The last test to run before this error was "the API limiter falls back to memory: requests pass, then the limit still 
+applies". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: READONLY You cannot write against a read only replica.
+ ❯ fail tests/unit/rate-limit-redis-error.test.js:8:20
+      6| function failingRedis() {
+      7|   const fail = () =>
+      8|     Promise.reject(new Error('READONLY You cannot write against a read…
+       |                    ^
+      9|   return new Proxy(
+     10|     { status: 'ready' },
+ ❯ Proxy.<anonymous> tests/unit/rate-limit-redis-error.test.js:22:18
+ ❯ new RateLimiterRedis node_modules/rate-limiter-flexible/lib/RateLimiterRedis.js:35:19
+ ❯ createLimiter src/middleware/redisRateLimit.js:22:12
+ ❯ syncedLimiter src/middleware/redisRateLimit.js:45:17
+ ❯ createRedisRateLimiter src/middleware/redisRateLimit.js:176:23
+ ❯ tests/unit/rate-limit-redis-error.test.js:50:16
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
+
+This error originated in "tests/unit/rate-limit-redis-error.test.js" test file. It doesn't mean the error was thrown 
+inside the file itself, but while it was running.
+The last test to run before this error was "the API limiter falls back to memory: requests pass, then the limit still 
+applies". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: READONLY You cannot write against a read only replica.
+ ❯ fail tests/unit/rate-limit-redis-error.test.js:8:20
+      6| function failingRedis() {
+      7|   const fail = () =>
+      8|     Promise.reject(new Error('READONLY You cannot write against a read…
+       |                    ^
+      9|   return new Proxy(
+     10|     { status: 'ready' },
+ ❯ Proxy.<anonymous> tests/unit/rate-limit-redis-error.test.js:22:18
+ ❯ new RateLimiterRedis node_modules/rate-limiter-flexible/lib/RateLimiterRedis.js:35:19
+ ❯ createLimiter src/middleware/redisRateLimit.js:22:12
+ ❯ syncedLimiter src/middleware/redisRateLimit.js:45:17
+ ❯ createIpRateLimit src/middleware/redisRateLimit.js:201:19
+ ❯ tests/unit/rate-limit-redis-error.test.js:62:16
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
+ ❯ node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
+
+This error originated in "tests/unit/rate-limit-redis-error.test.js" test file. It doesn't mean the error was thrown 
+inside the file itself, but while it was running.
+The last test to run before this error was "the auth limiter falls back to memory too". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+     Errors  3 errors
+   Start at  10:02:02
+   Duration  5.54s (setup 84%, transform 9%, import 4%, tests 3%, worker 1%)
+
