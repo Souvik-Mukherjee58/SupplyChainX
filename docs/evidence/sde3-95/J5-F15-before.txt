@@ -1,0 +1,44 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f15-one-rate-limit-code.test.js (1 test | 1 failed) 708ms
+   ❯ one code for every 429 (F15) (1)
+     × the API limiter and the login limiter both answer RATE_LIMITED 228ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f15-one-rate-limit-code.test.js > one code for every 429 (F15) > the API limiter and 
+the login limiter both answer RATE_LIMITED
+AssertionError: expected [ 'RATE_LIMIT_EXCEEDED', …(1) ] to deeply equal [ 'RATE_LIMITED', 'RATE_LIMITED' ]
+
+- Expected
++ Received
+
+  [
+-   "RATE_LIMITED",
++   "RATE_LIMIT_EXCEEDED",
+    "RATE_LIMITED",
+  ]
+
+ ❯ tests/integration/audit/f15-one-rate-limit-code.test.js:37:59
+     35|     }
+     36|     expect(login?.status).toBe(429);
+     37|     expect([api.body.error.code, login?.body.error.code]).toEqual(['RA…
+       |                                                           ^
+     38|   });
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:08:10
+   Duration  4.18s (import 39%, tests 26%, setup 19%, transform 17%)
+
