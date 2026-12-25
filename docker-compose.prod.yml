@@ -116,6 +116,9 @@ services:
       <<: *backend-env
       PORT: 4000
       METRICS_TOKEN: ${METRICS_TOKEN:?METRICS_TOKEN is required}
+    # G3 (J6): supplier documents outlive the container (UPLOAD_DIR defaults to /app/uploads).
+    volumes:
+      - uploads_data:/app/uploads
     deploy:
       resources:
         limits:
@@ -170,4 +173,5 @@ services:
           memory: 256M
 
 volumes:
+  uploads_data:
   mongo_data:

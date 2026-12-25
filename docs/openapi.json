@@ -4965,6 +4965,7 @@
                   "ALREADY_REPLAYED",
                   "IDEMPOTENCY_KEY_CONFLICT",
                   "IDEMPOTENCY_IN_PROGRESS",
+                  "DOCUMENT_FILE_MISSING",
                   "FILE_TOO_LARGE",
                   "RATE_LIMITED",
                   "INTERNAL_ERROR",

@@ -143,7 +143,19 @@ export async function readUploadedFile({ uploadDir, storageKey, orgId }) {
   if (!fullPath.startsWith(orgDir + path.sep)) {
     throw new AppError(404, 'NOT_FOUND', 'Supplier document not found');
   }
-  return fs.readFile(fullPath);
+  try {
+    return await fs.readFile(fullPath);
+  } catch (err) {
+    // G3: the record outlived its file (a lost volume, an ephemeral disk): say so, not 500.
+    if (/** @type {NodeJS.ErrnoException} */ (err).code === 'ENOENT') {
+      throw new AppError(
+        404,
+        'DOCUMENT_FILE_MISSING',
+        'The stored file for this document is missing; upload it again'
+      );
+    }
+    throw err;
+  }
 }
 
 /**
