@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -37,7 +38,7 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['warehouses', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
-      const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/warehouses?page=1&limit=100', { signal });
       return req;
     },
   });
@@ -45,7 +46,7 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['suppliers', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<SupplierDto[]>>} */
-      const req = apiRequest('/suppliers?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/suppliers?page=1&limit=100', { signal });
       return req;
     },
   });
@@ -53,7 +54,7 @@ export function useProcurementQueries({ tab, page }) {
     queryKey: ['products', 'proc'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
-      const req = apiRequest('/products?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/products?page=1&limit=100', { signal });
       return req;
     },
   });

@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -26,7 +27,7 @@ export function useShipmentQueries(page, loadPoOptions) {
     queryKey: ['purchase-orders-for-shipment'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<PurchaseOrderDto[]>>} */
-      const req = apiRequest('/procurement/purchase-orders?page=1&limit=50', { signal });
+      const req = apiRequestAllPages('/procurement/purchase-orders?page=1&limit=50', { signal });
       return req;
     },
     enabled: loadPoOptions,

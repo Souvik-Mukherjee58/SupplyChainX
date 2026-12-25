@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 import { useIdempotencyKeys } from './idempotencyKeys.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
@@ -46,7 +47,7 @@ export function useInventoryQueries({ tab, page, lowStockOnly, canMove }) {
     queryKey: ['products', 'all'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
-      const req = apiRequest('/products?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/products?page=1&limit=100', { signal });
       return req;
     },
     enabled: canMove,
@@ -55,7 +56,7 @@ export function useInventoryQueries({ tab, page, lowStockOnly, canMove }) {
     queryKey: ['warehouses', 'all'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
-      const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/warehouses?page=1&limit=100', { signal });
       return req;
     },
     enabled: canMove,

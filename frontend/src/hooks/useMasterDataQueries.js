@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest, apiUploadFile } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
@@ -67,7 +68,7 @@ export function useSupplierDropdown(enabled) {
     queryKey: ['suppliers', 'dropdown'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<SupplierDto[]>>} */
-      const req = apiRequest('/suppliers?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/suppliers?page=1&limit=100', { signal });
       return req;
     },
     enabled,

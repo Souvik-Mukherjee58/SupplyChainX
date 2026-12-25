@@ -2,6 +2,7 @@
 // @ts-check
 import { useQuery } from '@tanstack/react-query';
 import { apiFetchRaw, apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/operations.js').AnalyticsOverviewDto} AnalyticsOverviewDto */
@@ -55,7 +56,7 @@ export function useDashboardData(filters) {
     queryKey: ['warehouses-filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
-      const req = apiRequest('/warehouses?page=1&limit=50', { signal });
+      const req = apiRequestAllPages('/warehouses?page=1&limit=50', { signal });
       return req;
     },
     retry: false,
@@ -64,7 +65,7 @@ export function useDashboardData(filters) {
     queryKey: ['suppliers-filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<SupplierDto[]>>} */
-      const req = apiRequest('/suppliers?page=1&limit=50', { signal });
+      const req = apiRequestAllPages('/suppliers?page=1&limit=50', { signal });
       return req;
     },
     retry: false,
@@ -73,7 +74,7 @@ export function useDashboardData(filters) {
     queryKey: ['products-filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
-      const req = apiRequest('/products?page=1&limit=50', { signal });
+      const req = apiRequestAllPages('/products?page=1&limit=50', { signal });
       return req;
     },
     retry: false,

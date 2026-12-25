@@ -2,6 +2,7 @@
 // @ts-check
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client.js';
+import { apiRequestAllPages } from '../api/allPages.js';
 
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 /** @typedef {import('../types/operations.js').AnomalyAlertDto} AnomalyAlertDto */
@@ -82,7 +83,7 @@ export function useForecastLookups() {
     queryKey: ['products', 'forecast'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
-      const req = apiRequest('/products?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/products?page=1&limit=100', { signal });
       return req;
     },
   });
@@ -90,7 +91,7 @@ export function useForecastLookups() {
     queryKey: ['warehouses', 'forecast'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
-      const req = apiRequest('/warehouses?page=1&limit=100', { signal });
+      const req = apiRequestAllPages('/warehouses?page=1&limit=100', { signal });
       return req;
     },
   });
