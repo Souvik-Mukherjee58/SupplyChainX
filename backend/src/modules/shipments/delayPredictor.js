@@ -193,6 +193,14 @@ export async function executePredictDeliveryDelay({
   if (!shipment) {
     throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
   }
+  if (shipment.status === 'DELIVERED' || shipment.status === 'CANCELLED') {
+    // F19: a finished shipment has nothing left to predict.
+    throw new AppError(
+      409,
+      'INVALID_STATE',
+      `Cannot predict delay for a ${shipment.status} shipment`
+    );
+  }
 
   const [po, supplier] = await Promise.all([
     procurementRepository.findPurchaseOrderByIdAndOrg(shipment.purchaseOrderId, orgId),
