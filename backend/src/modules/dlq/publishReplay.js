@@ -101,3 +101,27 @@ export async function replayPublishStep({
   });
   return { record: claimed, outcome: { replayedStep: 'post_commit', published } };
 }
+
+/**
+ * After a replay's transaction commits, publish the notification its work created (audit-1 F34),
+ * as the worker does after a job. A deduplicated outcome created nothing. A failed publish is
+ * not an error: the notification is stored, and clients poll.
+ * @param {RedisClientLike | null} redisPublisher
+ * @param {unknown} outcome
+ */
+export async function publishReplayedNotification(redisPublisher, outcome) {
+  if (!outcome || typeof outcome !== 'object') return false;
+  if ('deduplicated' in outcome && outcome.deduplicated) return false;
+  const target = extractOutcomeNotification(outcome);
+  if (!target) return false;
+  try {
+    return await publishOrgNotification(
+      redisPublisher,
+      target.orgId,
+      'notification:created',
+      target.notification
+    );
+  } catch {
+    return false;
+  }
+}

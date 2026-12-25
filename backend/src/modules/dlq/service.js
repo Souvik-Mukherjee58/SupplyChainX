@@ -13,7 +13,7 @@ import {
 } from '../../workflows/eventPayloads.js';
 import { prepareLowStockReorder, processLowStockReorder } from '../../workflows/reorderWorkflow.js';
 import { dlqRepository } from './repository.js';
-import { replayPublishStep } from './publishReplay.js';
+import { publishReplayedNotification, replayPublishStep } from './publishReplay.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').FetchFn} FetchFn */
@@ -227,7 +227,7 @@ export function createDlqService(
           redisPublisher,
         });
       }
-      return replayDlqRecordInTx({
+      const replayed = await replayDlqRecordInTx({
         orgId,
         id,
         actorUserId,
@@ -236,6 +236,9 @@ export function createDlqService(
         config,
         fetchImpl,
       });
+      // F34: after commit, like the worker's after-commit step.
+      await publishReplayedNotification(redisPublisher, replayed.outcome);
+      return replayed;
     },
   };
 }
