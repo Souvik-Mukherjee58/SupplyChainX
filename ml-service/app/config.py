@@ -7,8 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Runtime settings for SupplyChainX ML service."""
 
+    # F25: no built-in token. Without ML_INTERNAL_TOKEN every inference call is refused.
     ml_internal_token: str = Field(
-        default="dev-internal-ml-token",
+        default="",
         validation_alias=AliasChoices("ML_INTERNAL_TOKEN", "ml_internal_token"),
     )
     ml_registry_dir: str = Field(

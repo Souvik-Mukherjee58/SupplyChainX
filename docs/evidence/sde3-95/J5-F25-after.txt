@@ -1,0 +1,6 @@
+--------------------------------------------------
+TOTAL                           1226     17    99%
+Required test coverage of 97% reached. Total coverage: 98.61%
+223 passed, 31 warnings in 77.40s (0:01:17)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 2.06s

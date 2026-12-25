@@ -76,3 +76,8 @@ Decisions taken without the owner: what, why, and the alternatives.
 
 - **What:** a delivery counts as on time for the supplier when it arrives on or before the shipment's expected date, as it stands at delivery. A delay flagged in transit that was made up no longer counts against the supplier. A delay prediction is still scored "delayed" if the shipment was flagged delayed at any point or arrived late.
 - **Existing test changed:** `shipments.test.js`, "creates shipment, tracks … updates supplier metrics on delivery". The shipment is flagged delayed (ETA +72 h) and then delivered at once, before its expected date. The test expected `onTimeDeliveries` 0, then 1 after a second on-time delivery. It now expects 1, then 2. The old values described exactly the behaviour F22 reports as the defect. A late delivery (expected date moved into the past by a PATCH) is now covered in `audit/f22-delayed-but-on-time.test.js` and still counts late.
+
+## D13. J5/F25: the ML service has no default internal token
+
+- **What:** `ML_INTERNAL_TOKEN` defaults to empty in `ml-service/app/config.py`, and an empty token refuses every inference call (401).
+- **Kept:** `docker-compose.yml` still passes `${ML_INTERNAL_TOKEN:-dev-internal-ml-token}` to both the API and the ML service. That file is the local-development stack, and the fallback keeps `docker compose up` working without a `.env`. A deployment that does not set the variable now gets a closed ML service instead of an open one.
