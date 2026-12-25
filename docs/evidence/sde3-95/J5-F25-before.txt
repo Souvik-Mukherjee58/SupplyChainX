@@ -1,0 +1,43 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________________ test_no_token_is_configured_by_default ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000259F2A97820>
+
+    def test_no_token_is_configured_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("ML_INTERNAL_TOKEN", raising=False)
+        monkeypatch.delenv("ml_internal_token", raising=False)
+>       assert Settings().ml_internal_token == ""
+E       AssertionError: assert 'dev-internal-ml-token' == ''
+E         
+E         + dev-internal-ml-token
+
+tests\test_internal_token_default.py:20: AssertionError
+____________ test_without_a_configured_token_every_call_is_refused ____________
+
+tmp_path = WindowsPath('C:/Users/KIIT/AppData/Local/Temp/pytest-of-KIIT/pytest-128/test_without_a_configured_toke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000259B5B32FD0>
+
+    def test_without_a_configured_token_every_call_is_refused(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.delenv("ML_INTERNAL_TOKEN", raising=False)
+        seed_all_three_models(tmp_path)
+        with TestClient(create_app(Settings(ML_REGISTRY_DIR=str(tmp_path)))) as client:
+            for token in (PUBLIC_DEFAULT, ""):
+                res = client.post("/forecast", json=BODY, headers={"X-Internal-Token": token})
+>               assert res.status_code == 401
+E               assert 200 == 401
+E                +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_internal_token_default.py:31: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  A:\SupplyChainX\ml-service\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_internal_token_default.py::test_no_token_is_configured_by_default
+FAILED tests/test_internal_token_default.py::test_without_a_configured_token_every_call_is_refused
+2 failed, 1 warning in 2.64s
