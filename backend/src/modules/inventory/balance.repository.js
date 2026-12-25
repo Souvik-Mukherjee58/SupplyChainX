@@ -1,11 +1,26 @@
 // Purpose: The hot-row writes of a stock movement (J2): lock a balance row first with one atomic write, then write its new values conditionally on that lock.
 // @ts-check
+import { scopedOrgFilter } from '../../utils/tenantScope.js';
 import { InventoryBalance } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
 /** @typedef {import('../../types/common.js').MongoSession} MongoSession */
 
 export const balanceRepository = {
+  /**
+   * Remove the empty balances of a product or warehouse being deleted (F30). Its stock is zero
+   * (a delete with stock is refused), so these rows only made list pages short.
+   * @param {{ orgId: IdLike, productId?: IdLike, warehouseId?: IdLike }} ref
+   * @param {MongoSession | null} [session]
+   */
+  async deleteEmptyBalances({ orgId, productId, warehouseId }, session) {
+    const owner = productId ? { productId } : { warehouseId };
+    return InventoryBalance.deleteMany(
+      scopedOrgFilter(orgId, { ...owner, quantity: 0 }),
+      session ? { session } : {}
+    );
+  },
+
   /**
    * The quantity on hand now, or null when the row does not exist (audit-1 F4: a low-stock
    * event's balance can be days old by the time a retry or DLQ replay handles it).
