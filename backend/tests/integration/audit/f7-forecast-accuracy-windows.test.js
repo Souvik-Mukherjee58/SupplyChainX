@@ -26,8 +26,8 @@ const forecastLog = ({ orgId, productId, warehouseId, predicted, created, days }
   createdAt: created,
 });
 
-/** @param {any} orgId @param {any} productId @param {any} warehouseId @param {number} qty @param {Date} at */
-const issue = (orgId, productId, warehouseId, qty, at) => ({
+/** @param {{ orgId: any, productId: any, warehouseId: any, qty: number, at: Date }} p */
+const issue = ({ orgId, productId, warehouseId, qty, at }) => ({
   orgId,
   productId,
   warehouseId,
@@ -46,7 +46,7 @@ describe('forecast accuracy windows (F7)', () => {
       forecastLog({ orgId, productId, warehouseId: String(wh), predicted: 280, created, days: 28 }),
     ]);
     await StockMovement.collection.insertMany([
-      issue(orgId, productId, wh, 30, new Date(created.getTime() + DAY)),
+      issue({ orgId, productId, warehouseId: wh, qty: 30, at: new Date(created.getTime() + DAY) }),
     ]);
     const { totals, kpis } = await analyticsRepository.aggregateAnalytics({ orgId });
     expect(totals.evaluatedForecastCount).toBe(1);
@@ -63,8 +63,14 @@ describe('forecast accuracy windows (F7)', () => {
       forecastLog({ orgId, productId, warehouseId: String(wh1), predicted: 70, created, days: 7 }),
     ]);
     await StockMovement.collection.insertMany([
-      issue(orgId, productId, wh1, 70, new Date(created.getTime() + DAY)),
-      issue(orgId, productId, wh2, 500, new Date(created.getTime() + DAY)),
+      issue({ orgId, productId, warehouseId: wh1, qty: 70, at: new Date(created.getTime() + DAY) }),
+      issue({
+        orgId,
+        productId,
+        warehouseId: wh2,
+        qty: 500,
+        at: new Date(created.getTime() + DAY),
+      }),
     ]);
     const { totals, kpis } = await analyticsRepository.aggregateAnalytics({ orgId });
     expect(totals.forecastActualSum).toBe(70);
