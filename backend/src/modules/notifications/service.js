@@ -62,7 +62,7 @@ export const notificationService = {
   /**
    * @param {{
    *   orgId: IdLike,
-   *   type: 'low_stock_reorder' | 'shipment_delayed' | 'anomaly_alert' | 'system',
+   *   type: import('@supplychainx/shared/domain').NotificationType,
    *   severity?: 'info' | 'warning' | 'critical',
    *   title: string,
    *   message: string,

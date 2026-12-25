@@ -140,6 +140,8 @@ export const NOTIFICATION_TYPES = Object.freeze([
   'system',
 ]);
 
+/** @typedef {(typeof NOTIFICATION_TYPES)[number]} NotificationType */
+
 /** @type {readonly ['PENDING', 'REPLAYED']} */
 export const DLQ_STATUSES = Object.freeze(['PENDING', 'REPLAYED']);
 
