@@ -1,0 +1,90 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ Γ¥» tests/unit/cache-invalidation-keys.test.jsx (4 tests | 4 failed) 422ms
+   Γ¥» invalidations reach the queries they mean (F21) (4)
+     ├ù a live notification refreshes the requisition list 162ms
+     ├ù a DLQ replay refreshes the requisition list 96ms
+     ├ù a procurement change refreshes the shipment form purchase orders 116ms
+     ├ù creating a product, supplier or warehouse refreshes the dashboard filters 36ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 4 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/cache-invalidation-keys.test.jsx > invalidations reach the queries they mean (F21) > a live 
+notification refreshes the requisition list
+AssertionError: expected [ '["notifications"]' ] to include '["procurement","requisitions",1]'
+ Γ¥» tests/unit/cache-invalidation-keys.test.jsx:100:27
+     98|     await loadProcurementAndShipmentLists();
+     99|     act(() => handlers.get('notification:created')());
+    100|     expect(invalidated()).toContain('["procurement","requisitions",1]'ΓÇª
+       |                           ^
+    101|   });
+    102|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/4]ΓÄ»
+
+ FAIL  tests/unit/cache-invalidation-keys.test.jsx > invalidations reach the queries they mean (F21) > a DLQ replay 
+refreshes the requisition list
+AssertionError: expected [] to include '["procurement","requisitions",1]'
+ Γ¥» tests/unit/cache-invalidation-keys.test.jsx:107:27
+    105|     const { result } = renderHook(() => useReplayDlqMutation(), { wrapΓÇª
+    106|     await act(() => result.current.mutateAsync('d1'));
+    107|     expect(invalidated()).toContain('["procurement","requisitions",1]'ΓÇª
+       |                           ^
+    108|   });
+    109|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/4]ΓÄ»
+
+ FAIL  tests/unit/cache-invalidation-keys.test.jsx > invalidations reach the queries they mean (F21) > a procurement 
+change refreshes the shipment form purchase orders
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ Γ¥» tests/unit/cache-invalidation-keys.test.jsx:116:67
+    114|       result.current.poActionMut.mutateAsync({ id: 'p1', action: 'closΓÇª
+    115|     );
+    116|     expect(invalidated().some((key) => key.includes('shipment'))).toBeΓÇª
+       |                                                                   ^
+    117|   });
+    118|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/4]ΓÄ»
+
+ FAIL  tests/unit/cache-invalidation-keys.test.jsx > invalidations reach the queries they mean (F21) > creating a 
+product, supplier or warehouse refreshes the dashboard filters
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ Γ¥» tests/unit/cache-invalidation-keys.test.jsx:153:81
+    151|     await act(() => warehouses.result.current.createMut.mutateAsync({}ΓÇª
+    152|     const hit = invalidated();
+    153|     expect(filterKeys().every((q) => hit.includes(JSON.stringify(q.queΓÇª
+       |                                                                                 ^
+    154|   });
+    155| });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/4]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  10:25:48
+   Duration  3.44s (environment 62%, setup 16%, tests 13%, import 5%, transform 4%, worker 1%)
+
