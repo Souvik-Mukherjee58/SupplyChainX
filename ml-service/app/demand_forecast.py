@@ -125,6 +125,16 @@ def _forecast_points(
     return points
 
 
+def horizon_total(points: list[ForecastPoint], horizon_days: int) -> float:
+    """Demand over exactly ``horizon_days`` (G4): the full weeks, plus the share of the last week
+    that falls inside the horizon. The points stay weekly."""
+    full_weeks, extra_days = divmod(horizon_days, 7)
+    total = sum(point.predicted_qty for point in points[:full_weeks])
+    if extra_days and len(points) > full_weeks:
+        total += points[full_weeks].predicted_qty * extra_days / 7
+    return round(total, 2)
+
+
 def _response(
     meta: dict[str, Any],
     req: ForecastRequest,
@@ -147,7 +157,7 @@ def _response(
         algorithm=str(meta["algorithm"]),
         is_baseline=bool(meta.get("is_baseline", meta["algorithm"] == "seasonal_naive")),
         metrics=extract_numeric_metrics(meta),
-        total_predicted_qty=round(sum(point.predicted_qty for point in points), 2),
+        total_predicted_qty=horizon_total(points, req.horizon_days),
         forecast=points,
         feature_contributions=contribs,
         status=status,
