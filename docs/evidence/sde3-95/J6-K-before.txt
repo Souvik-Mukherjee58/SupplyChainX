@@ -1,0 +1,65 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/k-shipment-po-races.test.js (3 tests | 3 failed) 1433ms
+   Γ¥» shipments and purchase orders under concurrency (K1, K2, K4) (3)
+     ├ù a shipment that read the order before it became CANCELLED is refused 370ms
+     ├ù a shipment that read the order before it became RECEIVED is refused 228ms
+     ├ù an order with a shipment on its way cannot be closed 203ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/k-shipment-po-races.test.js > shipments and purchase orders under concurrency (K1, K2, 
+K4) > a shipment that read the order before it became CANCELLED is refused
+ FAIL  tests/integration/audit2/k-shipment-po-races.test.js > shipments and purchase orders under concurrency (K1, K2, 
+K4) > a shipment that read the order before it became RECEIVED is refused
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ Γ¥» tests/integration/audit2/k-shipment-po-races.test.js:31:26
+     29|         .set(auth)
+     30|         .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' ΓÇª
+     31|       expect(shp.status).toBe(409);
+       |                          ^
+     32|       expect(shp.body.error.code).toBe('INVALID_STATE');
+     33|     }
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit2/k-shipment-po-races.test.js > shipments and purchase orders under concurrency (K1, K2, 
+K4) > an order with a shipment on its way cannot be closed
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ Γ¥» tests/integration/audit2/k-shipment-po-races.test.js:50:27
+     48|       .set(auth)
+     49|       .send({ version: po?.version });
+     50|     expect(closed.status).toBe(409);
+       |                           ^
+     51|     expect(closed.body.error.code).toBe('IN_USE');
+     52|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  11:58:39
+   Duration  5.15s (tests 37%, import 33%, setup 16%, transform 13%)
+
