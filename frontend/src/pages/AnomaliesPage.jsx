@@ -1,6 +1,7 @@
-// Purpose: Inventory anomaly list with filters and acknowledgement.
+// Purpose: Inventory anomaly list with filters, acknowledgement and resolution.
 // @ts-check
 import { useState } from 'react';
+import { ActionError } from '../components/ActionError.jsx';
 import { DataTable } from '../components/DataTable.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
@@ -167,6 +168,7 @@ export function AnomaliesPage() {
           <option value="RESOLVED">RESOLVED</option>
         </select>
       </div>
+      <ActionError message={resolveMut.error?.message ?? ackMut.error?.message ?? ''} />
       <AnomaliesTableSection query={query} columns={columns} onPageChange={setPage} />
     </div>
   );
