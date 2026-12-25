@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/audit/f14-dlq-replay-ml-down.test.js (1 test | 1 failed) 786ms
+   ❯ DLQ replay while ML is down (F14) (1)
+     × answers 503 ML_SERVICE_UNAVAILABLE and leaves the record pending 218ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/audit/f14-dlq-replay-ml-down.test.js > DLQ replay while ML is down (F14) > answers 503 
+ML_SERVICE_UNAVAILABLE and leaves the record pending
+AssertionError: expected 500 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 500
+
+ ❯ tests/integration/audit/f14-dlq-replay-ml-down.test.js:75:24
+     73|
+     74|     const res = await request(app).post(`/api/v1/dlq/${record._id}/rep…
+     75|     expect(res.status).toBe(503);
+       |                        ^
+     76|     expect(res.body.error.code).toBe('ML_SERVICE_UNAVAILABLE');
+     77|     const after = await DeadLetterRecord.findById(record._id).lean();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:04:25
+   Duration  4.44s (import 37%, tests 25%, setup 20%, transform 19%)
+
