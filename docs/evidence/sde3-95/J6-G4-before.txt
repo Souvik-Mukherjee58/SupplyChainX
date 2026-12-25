@@ -1,0 +1,33 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_the_total_covers_exactly_the_horizon __________________
+
+    def test_the_total_covers_exactly_the_horizon() -> None:
+        resp = run_demand_forecast(_with_policy(POLICY), _request(10))
+        assert [p.predicted_qty for p in resp.forecast] == [5.0, 5.0]
+>       assert resp.total_predicted_qty == round(5.0 + 5.0 * 3 / 7, 2)
+E       AssertionError: assert 10.0 == 7.14
+E        +  where 10.0 = ForecastResponse(sku='SKU-H', horizon_days=10, granularity='weekly', model_name='demand_forecast', model_version='v202...ure_contributions=[], status='ok', history_weeks=10, method='moving_average_8w', stratum='slow', lead_time_demand=None).total_predicted_qty
+E        +  and   7.14 = round((5.0 + ((5.0 * 3) / 7)), 2)
+
+tests\test_forecast_horizon_total.py:26: AssertionError
+_____________________ test_whole_weeks_and_short_horizons _____________________
+
+    def test_whole_weeks_and_short_horizons() -> None:
+        assert run_demand_forecast(_with_policy(POLICY), _request(14)).total_predicted_qty == 10.0
+        assert run_demand_forecast(_with_policy(POLICY), _request(7)).total_predicted_qty == 5.0
+>       assert run_demand_forecast(_with_policy(POLICY), _request(3)).total_predicted_qty == round(
+            5.0 * 3 / 7, 2
+        )
+E       AssertionError: assert 5.0 == 2.14
+E        +  where 5.0 = ForecastResponse(sku='SKU-H', horizon_days=3, granularity='weekly', model_name='demand_forecast', model_version='v2026...ure_contributions=[], status='ok', history_weeks=10, method='moving_average_8w', stratum='slow', lead_time_demand=None).total_predicted_qty
+E        +    where ForecastResponse(sku='SKU-H', horizon_days=3, granularity='weekly', model_name='demand_forecast', model_version='v2026...ure_contributions=[], status='ok', history_weeks=10, method='moving_average_8w', stratum='slow', lead_time_demand=None) = run_demand_forecast(LoadedModel(artifact={'estimator': XGBRegressor(base_score=None, booster=None, callbacks=None,\n             colsample_...x_date': '2011-12-09T12:50:00', 'min_date': '2009-12-01T07:45:00', 'unique_skus': 4916}, 'version': 'v20261224132417'}), ForecastRequest(sku='SKU-H', horizon_days=3, history=[HistoryPoint(date=datetime.date(2026, 1, 5), quantity=4), Histor...ty=5), HistoryPoint(date=datetime.date(2026, 3, 9), quantity=5)], service_level=None, protection_days=None, as_of=None))
+E        +      where LoadedModel(artifact={'estimator': XGBRegressor(base_score=None, booster=None, callbacks=None,\n             colsample_...x_date': '2011-12-09T12:50:00', 'min_date': '2009-12-01T07:45:00', 'unique_skus': 4916}, 'version': 'v20261224132417'}) = _with_policy({'adi_intermittent': 1.32, 'level_cuts': [10.0, 50.0], 'strata': {'slow': {'method': 'moving_average_8w'}, 'medium': {'method': 'model'}, 'fast': {'method': 'model'}, 'intermittent': {'method': 'sba'}}})
+E        +      and   ForecastRequest(sku='SKU-H', horizon_days=3, history=[HistoryPoint(date=datetime.date(2026, 1, 5), quantity=4), Histor...ty=5), HistoryPoint(date=datetime.date(2026, 3, 9), quantity=5)], service_level=None, protection_days=None, as_of=None) = _request(3)
+E        +  and   2.14 = round(((5.0 * 3) / 7), 2)
+
+tests\test_forecast_horizon_total.py:32: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_forecast_horizon_total.py::test_the_total_covers_exactly_the_horizon
+FAILED tests/test_forecast_horizon_total.py::test_whole_weeks_and_short_horizons
+2 failed in 2.14s
