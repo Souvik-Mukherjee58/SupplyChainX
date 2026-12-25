@@ -19,15 +19,35 @@ export function toObjectId(id) {
 }
 
 /**
- * @typedef {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined, warehouseId?: string | null | undefined } | null | undefined }} ForecastLogLike
+ * @typedef {{ createdAt?: Date | undefined, entityId: string, output?: { targetEndDate?: string | Date | undefined, totalPredictedQty?: number | undefined, warehouseId?: string | null | undefined, horizonDays?: number | undefined, forecast?: Array<{ date?: string }> | undefined } | null | undefined }} ForecastLogLike
  */
+
+const DAY_MS = 86400 * 1000;
+
+/**
+ * The period a forecast covers (audit-3 L3): from its first point's date (the start of the week
+ * it was made in) for horizonDays, which is what its total predicts. Older logs without points
+ * or a horizon fall back to [requested, targetEndDate].
+ * @param {ForecastLogLike} log
+ */
+function forecastPeriod(log) {
+  const first = log.output?.forecast?.[0]?.date;
+  const days = log.output?.horizonDays;
+  if (first && days) {
+    const start = new Date(`${first}T00:00:00.000Z`);
+    return { start, end: new Date(start.getTime() + days * DAY_MS) };
+  }
+  return {
+    start: log.createdAt ? new Date(log.createdAt) : new Date(),
+    end: log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date(),
+  };
+}
 
 /** @param {ForecastLogLike} log */
 function forecastWindow(log) {
   return {
     productId: toObjectId(log.entityId),
-    start: log.createdAt ? new Date(log.createdAt) : new Date(),
-    end: log.output?.targetEndDate ? new Date(log.output.targetEndDate) : new Date(),
+    ...forecastPeriod(log),
     // F7: a forecast made for one warehouse is scored against that warehouse's demand only.
     warehouseId: toObjectId(log.output?.warehouseId ?? undefined),
   };
