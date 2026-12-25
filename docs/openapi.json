@@ -3685,7 +3685,7 @@
             "bearerAuth": []
           }
         ],
-        "x-permission": "shipments:update",
+        "x-permission": "shipments:delete",
         "parameters": [
           {
             "name": "id",

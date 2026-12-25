@@ -42,6 +42,7 @@ const RESOURCE_ACTIONS = [
   ['shipments', 'read'],
   ['shipments', 'create'],
   ['shipments', 'update'],
+  ['shipments', 'delete'],
   ['analytics', 'read'],
   ['anomalies', 'read'],
   ['anomalies', 'acknowledge'],

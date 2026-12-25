@@ -23,7 +23,8 @@ export const PERMISSIONS = {
     dashboard: ['read'],
     forecasts: ['read'],
     notifications: ['read', 'update'],
-    shipments: ['read', 'create', 'update'],
+    // G16 (J6): deleting shipment history is an owner action.
+    shipments: ['read', 'create', 'update', 'delete'],
     analytics: ['read'],
     anomalies: ['read', 'acknowledge'],
     dlq: ['read', 'replay'],

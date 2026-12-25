@@ -67,7 +67,7 @@ export function createShipmentsRouter(config, { fetchImpl } = {}) {
   );
   router.delete(
     '/:id',
-    requirePermission('shipments', 'update'),
+    requirePermission('shipments', 'delete'),
     validate({ params: shipmentIdParamSchema }),
     asyncHandler(controller.remove)
   );
