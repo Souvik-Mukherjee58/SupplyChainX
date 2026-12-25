@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f20-anomaly-lifecycle.test.js (1 test | 1 failed) 783ms
+   Γ¥» anomaly alert lifecycle (F20) (1)
+     ├ù acknowledges once, resolves, and never moves back 207ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f20-anomaly-lifecycle.test.js > anomaly alert lifecycle (F20) > acknowledges once, 
+resolves, and never moves back
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ Γ¥» tests/integration/audit/f20-anomaly-lifecycle.test.js:48:26
+     46|     const acknowledgedAt = first.body.data.acknowledgedAt;
+     47|     const again = await request(app).post(url('acknowledge')).set(a.auΓÇª
+     48|     expect(again.status).toBe(409);
+       |                          ^
+     49|     expect(again.body.error.code).toBe('INVALID_STATE');
+     50|     const kept = await AnomalyAlert.findById(alert._id).lean();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:19:04
+   Duration  4.12s (import 38%, tests 28%, setup 21%, transform 13%)
+
