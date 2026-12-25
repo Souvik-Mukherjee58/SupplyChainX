@@ -1,0 +1,62 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/m1-m2-cancel-and-shipments.test.js (2 tests | 2 failed) 1100ms
+   Γ¥» cancelled orders and shipments (M1, M2) (2)
+     ├ù no shipment for a CANCELLED purchase order 306ms
+     ├ù no cancel while a shipment is on its way 189ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/m1-m2-cancel-and-shipments.test.js > cancelled orders and shipments (M1, M2) > no 
+shipment for a CANCELLED purchase order
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ Γ¥» tests/integration/audit2/m1-m2-cancel-and-shipments.test.js:29:24
+     27|       .set(auth)
+     28|       .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' });
+     29|     expect(shp.status).toBe(409);
+       |                        ^
+     30|     expect(shp.body.error.code).toBe('INVALID_STATE');
+     31|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/integration/audit2/m1-m2-cancel-and-shipments.test.js > cancelled orders and shipments (M1, M2) > no 
+cancel while a shipment is on its way
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ Γ¥» tests/integration/audit2/m1-m2-cancel-and-shipments.test.js:42:24
+     40|       .send({ purchaseOrderId: org.poId, carrierCode: 'SIM-EXPRESS' });
+     41|     const res = await cancelPo(app, auth, org.poId);
+     42|     expect(res.status).toBe(409);
+       |                        ^
+     43|     expect(res.body.error.code).toBe('IN_USE');
+     44|     expect((await PurchaseOrder.findById(org.poId).lean())?.status).toΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:53:21
+   Duration  4.52s (import 35%, tests 34%, setup 18%, transform 13%)
+
