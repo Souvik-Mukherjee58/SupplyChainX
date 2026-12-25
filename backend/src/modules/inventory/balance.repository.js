@@ -1,6 +1,8 @@
 // Purpose: The hot-row writes of a stock movement (J2): lock a balance row first with one atomic write, then write its new values conditionally on that lock.
 // @ts-check
 import { scopedOrgFilter } from '../../utils/tenantScope.js';
+import { Product } from '../products/model.js';
+import { Warehouse } from '../warehouses/model.js';
 import { InventoryBalance } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -44,7 +46,7 @@ export const balanceRepository = {
     // returns its current state. Called first in a movement's transaction, its snapshot is never
     // older than the last commit to the row: a concurrent movement conflicts at once and retries,
     // instead of finding out at its last write after doing all its other work.
-    return InventoryBalance.findOneAndUpdate(
+    const balance = await InventoryBalance.findOneAndUpdate(
       { orgId, productId, warehouseId },
       {
         $inc: { revision: 1 },
@@ -52,6 +54,15 @@ export const balanceRepository = {
       },
       { upsert: true, returnDocument: 'after', ...(session ? { session } : {}) }
     );
+    // G10: a new stock position (revision 1) also writes its product and warehouse, so a delete
+    // of either running at the same time conflicts with this movement instead of committing
+    // beside it. Only first movements pay for it; the hot path is unchanged.
+    if (balance.revision === 1) {
+      const opts = session ? { session } : {};
+      await Product.updateOne({ _id: productId, orgId }, { $inc: { movementGuard: 1 } }, opts);
+      await Warehouse.updateOne({ _id: warehouseId, orgId }, { $inc: { movementGuard: 1 } }, opts);
+    }
+    return balance;
   },
 
   /**

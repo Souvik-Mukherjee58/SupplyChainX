@@ -35,6 +35,9 @@ const warehouseSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    // G10: bumped when a stock position is first created for it, so that movement and a delete
+    // of this record write the same document and cannot both commit.
+    movementGuard: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
