@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/g1-advance-to-delivered.test.js (1 test | 1 failed) 931ms
+   Γ¥» advance to DELIVERED (G1) (1)
+     ├ù records the delivery date and the supplier delivery 332ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/g1-advance-to-delivered.test.js > advance to DELIVERED (G1) > records the delivery 
+date and the supplier delivery
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ Γ¥» tests/integration/audit2/g1-advance-to-delivered.test.js:28:40
+     26|     }
+     27|     expect(last.body.data.status).toBe('DELIVERED');
+     28|     expect(last.body.data.deliveredAt).toBeTruthy();
+       |                                        ^
+     29|     const stats = await Supplier.findById(org.supplierId).lean();
+     30|     expect(stats).toMatchObject({ totalDeliveries: 1, onTimeDeliveriesΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:17:42
+   Duration  4.23s (import 37%, tests 31%, setup 19%, transform 13%)
+
