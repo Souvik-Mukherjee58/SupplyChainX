@@ -59,7 +59,13 @@ export function hashMlInputs(inputs) {
  */
 export async function computeMovementFeatures({ orgId, movement, product, session }) {
   const priorMovements = await inventoryRepository.findRecentMovementsByProduct(
-    { orgId, productId: product._id, excludeMovementId: movement._id, limit: 50 },
+    {
+      orgId,
+      productId: product._id,
+      excludeMovementId: movement._id,
+      before: movement.createdAt ? new Date(movement.createdAt) : undefined,
+      limit: 50,
+    },
     session
   );
 
