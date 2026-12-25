@@ -40,3 +40,11 @@ When a movement creates a stock position (the balance upsert's revision is 1), i
 ## D8. L4/audit-3 L3 and L4: forecast accuracy changes its numbers
 
 Accuracy now scores every open window, including those with no sales yet, against its pro-rated share. It scores over the period the forecast covers: from its first point's date for `horizonDays`, falling back to `[requested, targetEndDate]` for older logs. The forecast accuracy KPI will read lower for organisations whose recent forecasts have not sold yet. That is the bias L4 reported, now removed.
+
+## D9. L6/R1: a shipment of a received order is not cancelled
+
+Once a purchase order is fully received while its shipment is still tracked, the receipt leaves the supplier's delivery count to that shipment (audit A5). Cancelling the shipment would lose that count, so the cancel is refused with `409 INVALID_STATE` and the message says to mark the shipment delivered instead. The cancel writes the same order guard a new shipment writes (K1), so a receipt committing at the same time write-conflicts with it and one of them sees the other. Counting the delivery inside the cancel was the alternative; it was rejected because a cancelled shipment must never count as a delivery (L2).
+
+## D10. L6/R3: resolving an alert sends no note
+
+The web app sent `notes: "Resolved by manager"` with every resolve, whatever the user's role. Notes are optional and the audit row already records who resolved the alert and their role, so the request now sends none. Acknowledge keeps its existing note: it was not part of this run and changing it is not needed to fix R3.
