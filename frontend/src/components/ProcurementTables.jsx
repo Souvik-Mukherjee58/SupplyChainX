@@ -62,11 +62,12 @@ export function buildRequisitionColumns({
  *   canReceivePo: boolean,
  *   canClosePo: boolean,
  *   onReceive: (row: PurchaseOrderDto) => void,
- *   onClose: (row: PurchaseOrderDto) => void
+ *   onClose: (row: PurchaseOrderDto) => void,
+ *   onCancel: (row: PurchaseOrderDto) => void
  * }} params
  * @returns {TableColumn<PurchaseOrderDto>[]}
  */
-export function buildPoColumns({ canReceivePo, canClosePo, onReceive, onClose }) {
+export function buildPoColumns({ canReceivePo, canClosePo, onReceive, onClose, onCancel }) {
   return [
     { key: 'poNumber', header: 'PO #' },
     { key: 'supplier', header: 'Supplier', render: (r) => r.supplierId?.name || '—' },
@@ -88,6 +89,7 @@ export function buildPoColumns({ canReceivePo, canClosePo, onReceive, onClose })
           canClosePo={canClosePo}
           onReceive={onReceive}
           onClose={onClose}
+          onCancel={onCancel}
         />
       ),
     },

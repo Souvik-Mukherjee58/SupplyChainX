@@ -61,21 +61,28 @@ export const SHIPMENT_ALERT_ROLES = Object.freeze([
 /** @type {readonly ['receipt', 'issue', 'transfer', 'adjustment']} */
 export const MOVEMENT_TYPES = Object.freeze(['receipt', 'issue', 'transfer', 'adjustment']);
 
-/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO']} */
+/** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CONVERTED_TO_PO', 'CANCELLED']} */
 export const REQUISITION_STATUSES = Object.freeze([
   'DRAFT',
   'SUBMITTED',
   'APPROVED',
   'REJECTED',
   'CONVERTED_TO_PO',
+  'CANCELLED',
 ]);
 
 /** Requisitions still in progress: they reference their warehouse, products and supplier. */
 /** @type {readonly ['DRAFT', 'SUBMITTED', 'APPROVED']} */
 export const OPEN_REQUISITION_STATUSES = Object.freeze(['DRAFT', 'SUBMITTED', 'APPROVED']);
 
-/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']} */
-export const PO_STATUSES = Object.freeze(['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED']);
+/** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED', 'CANCELLED']} */
+export const PO_STATUSES = Object.freeze([
+  'OPEN',
+  'PARTIALLY_RECEIVED',
+  'RECEIVED',
+  'CLOSED',
+  'CANCELLED',
+]);
 
 /** Purchase orders that still have goods to deliver. */
 /** @type {readonly ['OPEN', 'PARTIALLY_RECEIVED']} */

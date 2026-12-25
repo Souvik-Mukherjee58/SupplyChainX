@@ -13,21 +13,25 @@ export { REQUISITION_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const REQUISITION_TRANSITIONS = {
-  DRAFT: ['SUBMITTED'],
+  // G2 (J6): a draft or an approved requisition that will never go ahead can be cancelled.
+  DRAFT: ['SUBMITTED', 'CANCELLED'],
   SUBMITTED: ['APPROVED', 'REJECTED'],
-  APPROVED: ['CONVERTED_TO_PO'],
+  APPROVED: ['CONVERTED_TO_PO', 'CANCELLED'],
   REJECTED: [],
   CONVERTED_TO_PO: [],
+  CANCELLED: [],
 };
 
 export { PO_STATUSES };
 
 /** @type {Record<string, readonly string[]>} */
 export const PO_TRANSITIONS = {
-  OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED'],
+  // G2 (J6): an order with no receipts can be cancelled; one with receipts is closed instead.
+  OPEN: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CANCELLED'],
   PARTIALLY_RECEIVED: ['PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED'],
   RECEIVED: ['CLOSED'],
   CLOSED: [],
+  CANCELLED: [],
 };
 
 /**

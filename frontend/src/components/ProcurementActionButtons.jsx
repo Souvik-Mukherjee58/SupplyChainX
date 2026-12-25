@@ -117,6 +117,18 @@ export function RequisitionActionButtons({
           Convert to PO
         </button>
       )}
+      {/* G2: a draft or approved requisition that will not go ahead can be withdrawn. */}
+      {(row.status === 'DRAFT' || row.status === 'APPROVED') && canApproveReq && (
+        <button
+          type="button"
+          onClick={() =>
+            onAction({ id: row._id, action: 'cancel', body: { version: row.version } })
+          }
+          className="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
+        >
+          Cancel
+        </button>
+      )}
     </div>
   );
 }
@@ -127,12 +139,15 @@ export function RequisitionActionButtons({
  *   canReceivePo: boolean,
  *   canClosePo: boolean,
  *   onReceive: (row: PurchaseOrderDto) => void,
- *   onClose: (row: PurchaseOrderDto) => void
+ *   onClose: (row: PurchaseOrderDto) => void,
+ *   onCancel: (row: PurchaseOrderDto) => void
  * }} props
  */
-export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onClose }) {
+export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onClose, onCancel }) {
   const canReceive = (row.status === 'OPEN' || row.status === 'PARTIALLY_RECEIVED') && canReceivePo;
   const canClose = (row.status === 'PARTIALLY_RECEIVED' || row.status === 'RECEIVED') && canClosePo;
+  // G2: an order that has received nothing is cancelled rather than closed.
+  const canCancel = row.status === 'OPEN' && canClosePo;
   return (
     <div className="flex gap-2">
       {canReceive && (
@@ -151,6 +166,15 @@ export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onCl
           className="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
         >
           Close PO
+        </button>
+      )}
+      {canCancel && (
+        <button
+          type="button"
+          onClick={() => onCancel(row)}
+          className="text-xs font-semibold text-rose-600 hover:underline"
+        >
+          Cancel PO
         </button>
       )}
     </div>

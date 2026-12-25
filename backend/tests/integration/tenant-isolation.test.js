@@ -218,6 +218,21 @@ const ISOLATION_CASES = [
     body: () => ({ notes: 'Hijack ack' }),
   },
   {
+    // G2 (J6): the cancel routes.
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/requisitions/:id/cancel',
+    url: (ids) => `/api/v1/procurement/requisitions/${ids.reqId}/cancel`,
+    body: () => ({ version: 1 }),
+  },
+  {
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/procurement/purchase-orders/:id/cancel',
+    url: (ids) => `/api/v1/procurement/purchase-orders/${ids.poId}/cancel`,
+    body: () => ({ version: 1 }),
+  },
+  {
     // F20 (J5): the new resolve route.
     method: 'post',
     methodUpper: 'POST',

@@ -19,6 +19,24 @@ import { procurementService } from './service.js';
 /** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../../types/common.js').ExpressResponse} ExpressResponse */
 
+/**
+ * G2: cancel a purchase order or requisition, then drop the dashboard cache.
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ * @param {(params: import('./cancelService.js').CancelParams) => Promise<unknown>} cancel
+ */
+async function cancelDocument(req, res, cancel) {
+  const body = getValidated(req, 'body', versionedActionSchema);
+  const actor = getActorContext(req);
+  const updated = await cancel({
+    ...actor,
+    id: String(req.params['id'] ?? ''),
+    version: body.version,
+  });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, updated);
+}
+
 export const procurementController = {
   /**
    * @param {AuthenticatedRequest} req
@@ -161,6 +179,23 @@ export const procurementController = {
     });
     await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
     return sendSuccess(res, result, {}, 201);
+  },
+
+  /**
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async cancelPurchaseOrder(req, res) {
+    return cancelDocument(req, res, procurementService.cancelPurchaseOrder);
+  },
+
+  /**
+   * G2: cancel a draft or approved requisition.
+   * @param {AuthenticatedRequest} req
+   * @param {ExpressResponse} res
+   */
+  async cancelRequisition(req, res) {
+    return cancelDocument(req, res, procurementService.cancelRequisition);
   },
 
   /**

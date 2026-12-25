@@ -67,6 +67,13 @@ function registerRequisitionRoutes(router) {
     validate({ params: procurementIdParamSchema, body: convertToPoSchema }),
     asyncHandler(procurementController.convertToPo)
   );
+  // G2: withdraw a draft or an approved requisition that will not go ahead.
+  router.post(
+    '/requisitions/:id/cancel',
+    requirePermission('requisitions', 'reject'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.cancelRequisition)
+  );
 }
 
 /** @param {import('express').Router} router */
@@ -95,6 +102,13 @@ function registerPurchaseOrderRoutes(router) {
     requirePermission('purchase_orders', 'close'),
     validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
     asyncHandler(procurementController.closePurchaseOrder)
+  );
+  // G2: cancel an order that has received nothing.
+  router.post(
+    '/purchase-orders/:id/cancel',
+    requirePermission('purchase_orders', 'close'),
+    validate({ params: procurementIdParamSchema, body: versionedActionSchema }),
+    asyncHandler(procurementController.cancelPurchaseOrder)
   );
 }
 
