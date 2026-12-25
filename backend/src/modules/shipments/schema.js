@@ -42,6 +42,14 @@ export const trackShipmentSchema = z
   })
   .strict();
 
+// L2: cancel a shipment that has not reached its last leg; the version guards concurrent updates.
+export const cancelShipmentSchema = z
+  .object({
+    version: z.coerce.number().int().min(1),
+    reason: z.string().trim().min(2).max(240).optional(),
+  })
+  .strict();
+
 export const predictDelayBodySchema = z
   .object({
     weatherRiskScore: z.coerce.number().min(0).max(1).default(0.25),

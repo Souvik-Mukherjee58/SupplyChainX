@@ -35,6 +35,7 @@
  * @property {string} carrierCode
  * @property {string} trackingNumber
  * @property {string} status
+ * @property {number} [version]
  * @property {boolean} delayed
  * @property {string} eta
  * @property {ShipmentEventDto[]} [statusHistory]

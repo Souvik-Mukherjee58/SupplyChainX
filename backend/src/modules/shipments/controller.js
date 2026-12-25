@@ -6,6 +6,7 @@ import { getActorContext, sendSuccess } from '../../utils/envelope.js';
 import { transactionalCompletion } from '../../middleware/idempotencyKey.js';
 import { invalidateDashboardCache } from '../dashboard/cache.js';
 import {
+  cancelShipmentSchema,
   createShipmentSchema,
   listShipmentsQuerySchema,
   predictDelayBodySchema,
@@ -39,6 +40,24 @@ async function handlePredictDelay(config, fetchImpl, req, res) {
     isPeakSeason: body.isPeakSeason ?? null,
   });
   return sendSuccess(res, prediction);
+}
+
+/**
+ * L2: cancel a shipment.
+ * @param {AuthenticatedRequest} req
+ * @param {ExpressResponse} res
+ */
+async function handleShipmentCancel(req, res) {
+  const actor = getActorContext(req);
+  const cancelled = await shipmentService.cancel({
+    ...actor,
+    id: ShipmentId(getValidated(req, 'params', shipmentIdParamSchema).id),
+    data: getValidated(req, 'body', cancelShipmentSchema),
+    io: req.app?.locals?.io || null,
+    redisPublisher: req.app?.locals?.redisClient || null,
+  });
+  await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
+  return sendSuccess(res, cancelled);
 }
 
 /**
@@ -133,6 +152,7 @@ export function createShipmentController(config, { fetchImpl = globalThis.fetch 
 
     create: handleShipmentCreate,
     track: handleShipmentTrack,
+    cancel: handleShipmentCancel,
     predictDelay: (/** @type {AuthenticatedRequest} */ req, /** @type {ExpressResponse} */ res) =>
       handlePredictDelay(config, fetchImpl, req, res),
     update: handleShipmentUpdate,

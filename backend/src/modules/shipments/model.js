@@ -99,6 +99,9 @@ const shipmentSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    // L2: when and why the shipment was cancelled.
+    cancelledAt: { type: Date, default: null },
+    cancelReason: { type: String, trim: true, default: '' },
     supplierMetricsRecorded: {
       type: Boolean,
       default: false,

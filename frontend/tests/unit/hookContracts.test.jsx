@@ -23,7 +23,11 @@ import {
   useProcurementMutations,
   useProcurementQueries,
 } from '../../src/hooks/useProcurementQueries.js';
-import { useShipmentMutations, useShipmentQueries } from '../../src/hooks/useShipmentQueries.js';
+import {
+  useCancelShipmentMutation,
+  useShipmentMutations,
+  useShipmentQueries,
+} from '../../src/hooks/useShipmentQueries.js';
 import { server } from '../setup.js';
 
 const API = 'http://localhost:4000/api/v1';
@@ -223,6 +227,10 @@ describe('mutations without optional callbacks', () => {
     await act(() =>
       settles(() => shp.result.current.trackMut.mutateAsync({ id: 's', action: 'advance' }))
     );
+    failing = false;
+    // L2 (overnight 5)
+    const cancel = renderHook(() => useCancelShipmentMutation({}), { wrapper });
+    await act(() => settles(() => cancel.result.current.mutateAsync({ id: 's', version: 1 })));
     failing = false;
     await act(() => settles(() => shp.result.current.predictMut.mutateAsync('s')));
   });

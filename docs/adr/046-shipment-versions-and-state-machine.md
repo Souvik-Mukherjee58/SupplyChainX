@@ -49,3 +49,7 @@ No first-party client PATCHes shipments without a version: the frontend does not
 
 - `backend/tests/integration/shipment-updates.test.js`: a missing version is a 400; concurrent edits from the same version give one 200 and one 409; a stale version is a 409; each status's allowed and forbidden edits; no edits after delivery; no tracking after delivery.
 - `backend/tests/unit/shipment-state-machine.test.js`: every allowed and a set of forbidden transitions, and the editable fields per status. The module is in the Stryker mutate list, at a 100% score.
+
+## Amendment (overnight-5 L2): cancelling a shipment through the API
+
+The state machine already allowed LABEL_CREATED, IN_TRANSIT and DELAYED to move to CANCELLED, but no API path did it. `POST /shipments/:id/cancel` (`shipments:update`, `{ version, reason? }`) now does, in a transaction: version check, `CANCELLED` status with `cancelledAt` and `cancelReason`, a status-history entry, an audit row and a notification (`backend/src/modules/shipments/cancelShipment.js`). OUT_FOR_DELIVERY is not cancellable. A cancelled shipment never counts in supplier delivery stats, frees its order for another shipment, a cancel or a close, and is ignored by the receipt's "counted per shipment" check. Decision D1 in `docs/overnight-5/decisions.md`; tests `backend/tests/integration/closeout/l2-shipment-cancel.test.js` and `frontend/tests/ShipmentCancel.test.jsx`.

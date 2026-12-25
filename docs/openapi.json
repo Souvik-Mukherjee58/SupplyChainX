@@ -1717,6 +1717,7 @@
               "enum": [
                 "low_stock_reorder",
                 "shipment_delayed",
+                "shipment_cancelled",
                 "anomaly_alert",
                 "system"
               ]
@@ -3802,6 +3803,73 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Success envelope, or error envelope with a catalogued code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shipments/{id}/cancel": {
+      "post": {
+        "operationId": "postApiV1ShipmentsIdCancel",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permission": "shipments:update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 240
                   }
                 },
                 "required": [
