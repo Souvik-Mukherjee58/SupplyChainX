@@ -234,12 +234,6 @@
     "family": "4xx"
   },
   {
-    "code": "RATE_LIMIT_EXCEEDED",
-    "status": 429,
-    "message": "Too many requests",
-    "family": "4xx"
-  },
-  {
     "code": "INTERNAL_ERROR",
     "status": 500,
     "message": "Internal server error",

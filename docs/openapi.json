@@ -4786,7 +4786,6 @@
                   "IDEMPOTENCY_IN_PROGRESS",
                   "FILE_TOO_LARGE",
                   "RATE_LIMITED",
-                  "RATE_LIMIT_EXCEEDED",
                   "INTERNAL_ERROR",
                   "ML_INTERNAL_ERROR",
                   "ML_REGISTRY_INTEGRITY",

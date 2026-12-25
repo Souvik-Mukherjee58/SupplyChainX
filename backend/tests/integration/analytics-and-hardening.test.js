@@ -233,7 +233,7 @@ describe('Analytics Filters, IXSCAN Indexes, CSV Export & Hardening (2.6 & 2.7)'
     expect(conflict.body.error.code).toBe('IDEMPOTENCY_KEY_CONFLICT');
   });
 
-  it('enforces per-user and per-IP rate limiting with 429 RATE_LIMIT_EXCEEDED', async () => {
+  it('enforces per-user and per-IP rate limiting with 429 RATE_LIMITED', async () => {
     const config = loadConfig({ ...process.env, UPLOAD_DIR: tmpUploadDir });
     const app = createApp({
       config,
@@ -261,7 +261,8 @@ describe('Analytics Filters, IXSCAN Indexes, CSV Export & Hardening (2.6 & 2.7)'
       .get('/api/v1/warehouses')
       .set('Authorization', `Bearer ${token}`);
     expect(blocked.status).toBe(429);
-    expect(blocked.body.error.code).toBe('RATE_LIMIT_EXCEEDED');
+    // F15 (J5): every 429 carries RATE_LIMITED; RATE_LIMIT_EXCEEDED is gone.
+    expect(blocked.body.error.code).toBe('RATE_LIMITED');
   });
 
   it('validates supplier file uploads (PDF/PNG/JPEG magic bytes, 2MB cap, sanitized name, cross-org 404) and allows download', async () => {

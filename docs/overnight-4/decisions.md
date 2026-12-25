@@ -51,3 +51,10 @@ Decisions taken without the owner: what, why, and the alternatives.
 
 - **What:** `POST /shipments` for a PO in status RECEIVED now answers `409 INVALID_STATE`, as CLOSED already did. Each PO records `deliveryCounted`, so a delivered shipment that is deleted later does not let the receipt count the same delivery again. Deleting a delivered shipment stays allowed, because `service-coverage.f6.test.js` asserts it.
 - **Breaking API change:** yes, for clients that created shipments for POs that were already fully received. Such a shipment could only double-count the delivery.
+
+## D9. J5/F15: every 429 answers RATE_LIMITED (API change)
+
+- **What:** the API limiter (per IP and per user) now answers `429 RATE_LIMITED`, the code the auth limiters already used. `RATE_LIMIT_EXCEEDED` is removed from `shared/errorCodes.json` and from `docs/openapi.json`.
+- **Why `RATE_LIMITED`:** three existing tests (`auth.test.js`, `a14-rate-limits.test.js`, `integration-redis/auth-limits-shared.test.js`) assert it, against one for the other code. It is also the code of the `RateLimitError` class.
+- **Breaking API change:** yes. A client that matched `RATE_LIMIT_EXCEEDED` must match `RATE_LIMITED`. The status (429) and the `Retry-After` and `X-RateLimit-*` headers are unchanged. The web app matches neither code.
+- **Existing test changed:** `analytics-and-hardening.test.js`, "enforces per-user and per-IP rate limiting…". The title and the code assertion now say `RATE_LIMITED`. The limits and the status are asserted as before. The `docs/security.md` reference was updated to match.

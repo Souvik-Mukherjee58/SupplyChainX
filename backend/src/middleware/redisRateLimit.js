@@ -1,7 +1,7 @@
 // Purpose: Rate limiting backed by Redis so limits hold across API replicas: per IP and per user for the API, per IP for auth endpoints (review R15).
 // @ts-check
 import { RateLimiterMemory, RateLimiterRedis } from 'rate-limiter-flexible';
-import { AppError, RateLimitError } from '../utils/envelope.js';
+import { RateLimitError } from '../utils/envelope.js';
 
 /** @typedef {import('../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -103,7 +103,8 @@ async function enforceRateLimitKey({ limiter, key, maxPoints, res, exceededMessa
   res.setHeader('X-RateLimit-Remaining', String(outcome.remaining));
   if (!outcome.allowed) {
     res.setHeader('Retry-After', String(outcome.retryAfterSeconds));
-    throw new AppError(429, 'RATE_LIMIT_EXCEEDED', exceededMessage);
+    // F15: one code for every 429, as the auth limiters answer.
+    throw new RateLimitError(exceededMessage);
   }
 }
 
