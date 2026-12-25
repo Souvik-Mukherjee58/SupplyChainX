@@ -24,7 +24,8 @@ export function useShipmentQueries(page, loadPoOptions) {
     },
   });
   const posQuery = useQuery({
-    queryKey: ['purchase-orders-for-shipment'],
+    // F21: under ['procurement'] so a procurement change refreshes it.
+    queryKey: ['procurement', 'purchase-orders', 'for-shipment'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<PurchaseOrderDto[]>>} */
       const req = apiRequestAllPages('/procurement/purchase-orders?page=1&limit=50', { signal });

@@ -53,7 +53,8 @@ export function useNotificationFeed(isAuthenticated) {
 
     const refreshAll = () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
-      queryClient.invalidateQueries({ queryKey: ['requisitions'] });
+      // F21: the requisition lists live under ['procurement'] (an auto-reorder draft may be new).
+      queryClient.invalidateQueries({ queryKey: ['procurement'] });
       queryClient.invalidateQueries({ queryKey: ['anomalies'] });
     };
     const socket = openNotificationSocket(getSocketBaseUrl(), token, {

@@ -53,7 +53,8 @@ export function useDashboardData(filters) {
     retry: false,
   });
   const warehousesQuery = useQuery({
-    queryKey: ['warehouses-filter'],
+    // F21: under ['warehouses'] so creating or deleting one refreshes it.
+    queryKey: ['warehouses', 'filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<WarehouseDto[]>>} */
       const req = apiRequestAllPages('/warehouses?page=1&limit=50', { signal });
@@ -62,7 +63,8 @@ export function useDashboardData(filters) {
     retry: false,
   });
   const suppliersQuery = useQuery({
-    queryKey: ['suppliers-filter'],
+    // F21: under ['suppliers'] so creating or deleting one refreshes it.
+    queryKey: ['suppliers', 'filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<SupplierDto[]>>} */
       const req = apiRequestAllPages('/suppliers?page=1&limit=50', { signal });
@@ -71,7 +73,8 @@ export function useDashboardData(filters) {
     retry: false,
   });
   const productsQuery = useQuery({
-    queryKey: ['products-filter'],
+    // F21: under ['products'] so creating or deleting one refreshes it.
+    queryKey: ['products', 'filter'],
     queryFn: ({ signal }) => {
       /** @type {Promise<ApiEnvelope<ProductDto[]>>} */
       const req = apiRequestAllPages('/products?page=1&limit=50', { signal });

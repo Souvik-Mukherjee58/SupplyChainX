@@ -213,13 +213,13 @@ const QUERY_CASES = [
     name: 'shipments without PO options',
     useCase: () => useShipmentQueries(2, false),
     urls: ['/shipments?page=2&limit=10'],
-    keys: ['["purchase-orders-for-shipment"]', '["shipments",2]'],
+    keys: ['["procurement","purchase-orders","for-shipment"]', '["shipments",2]'],
   },
   {
     name: 'shipments with PO options',
     useCase: () => useShipmentQueries(1, true),
     urls: ['/procurement/purchase-orders?page=1&limit=50', '/shipments?page=1&limit=10'],
-    keys: ['["purchase-orders-for-shipment"]', '["shipments",1]'],
+    keys: ['["procurement","purchase-orders","for-shipment"]', '["shipments",1]'],
   },
   {
     name: 'anomalies without a status filter',
@@ -295,9 +295,9 @@ const QUERY_CASES = [
     keys: [
       '["analytics","overview",{"startDate":"2026-01-01","endDate":"","warehouseId":"","supplierId":"s1","productId":""}]',
       '["dashboard","summary"]',
-      '["products-filter"]',
-      '["suppliers-filter"]',
-      '["warehouses-filter"]',
+      '["products","filter"]',
+      '["suppliers","filter"]',
+      '["warehouses","filter"]',
     ],
   },
 ];
@@ -463,7 +463,7 @@ const MUTATION_CASES = [
     useCase: (h) => useReplayDlqMutation(h),
     run: (r) => r.mutate('d1'),
     call: ['/dlq/d1/replay', { method: 'POST' }],
-    invalidates: ['["dlq"]', '["requisitions"]', '["anomalies"]'],
+    invalidates: ['["dlq"]', '["procurement"]', '["anomalies"]'],
     success: 'onSuccess',
     forwardsErrors: true,
   },

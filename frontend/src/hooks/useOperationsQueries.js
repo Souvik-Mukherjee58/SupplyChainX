@@ -71,7 +71,8 @@ export function useReplayDlqMutation(handlers = {}) {
     onSuccess: (_res, id) => {
       handlers.onSuccess?.(id);
       queryClient.invalidateQueries({ queryKey: ['dlq'] });
-      queryClient.invalidateQueries({ queryKey: ['requisitions'] });
+      // F21: the requisition lists live under ['procurement'] (an auto-reorder draft may be new).
+      queryClient.invalidateQueries({ queryKey: ['procurement'] });
       queryClient.invalidateQueries({ queryKey: ['anomalies'] });
     },
     onError: (/** @type {Error} */ err) => handlers.onError?.(err),
