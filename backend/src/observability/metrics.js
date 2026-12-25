@@ -82,7 +82,9 @@ const postCommitFailuresTotal = new client.Counter({
  */
 function resolveRouteLabel(req) {
   if (req.route?.path) return `${req.baseUrl || ''}${String(req.route.path)}`;
-  return req.baseUrl || req.path || 'unmatched';
+  // F12: a request no route matched never labels with its own path (or a mount path that may
+  // carry ids), so random URLs cannot grow the label set.
+  return 'unmatched';
 }
 
 /**
