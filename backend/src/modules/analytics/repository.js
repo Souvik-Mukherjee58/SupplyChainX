@@ -23,12 +23,23 @@ import {
  * @property {{ $gte?: Date, $lte?: Date } | null | undefined} [dateRange]
  */
 
+const DAY_MS = 86400 * 1000;
+
+/**
+ * The last instant an end date covers (G9): a date-only value arrives as midnight UTC and means
+ * the whole of that day; any other instant is kept as given.
+ * @param {Date} end
+ */
+function inclusiveEnd(end) {
+  return end.getTime() % DAY_MS === 0 ? new Date(end.getTime() + DAY_MS - 1) : end;
+}
+
 /** @param {{ startDate?: Date | string | undefined, endDate?: Date | string | undefined }} params */
 function buildDateRange({ startDate, endDate }) {
   /** @type {{ $gte?: Date, $lte?: Date }} */
   const range = {};
   if (startDate) range.$gte = new Date(startDate);
-  if (endDate) range.$lte = new Date(endDate);
+  if (endDate) range.$lte = inclusiveEnd(new Date(endDate));
   return Object.keys(range).length > 0 ? range : null;
 }
 
