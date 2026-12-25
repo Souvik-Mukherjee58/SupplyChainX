@@ -122,6 +122,12 @@ export function ForecastResultSection({ result }) {
   }
   return (
     <div className="space-y-6">
+      {/* G13: the API serves the last known forecast while ML is down, marked stale. */}
+      {result.stale && (
+        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+          The forecasting service is unavailable: showing the last known forecast.
+        </p>
+      )}
       {result.status === 'low_history' && (
         <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
           {`Based on only ${weeksText(result.historyWeeks)} of history; treat this forecast with caution.`}

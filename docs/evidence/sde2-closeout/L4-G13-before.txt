@@ -1,0 +1,243 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ Γ¥» tests/unit/forecast-stale-banner.test.jsx (2 tests | 1 failed) 129ms
+   Γ¥» stale forecast banner (G13) (2)
+     ├ù says a fallback forecast is the last known one 112ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/forecast-stale-banner.test.jsx > stale forecast banner (G13) > says a fallback forecast is the last 
+known one
+TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Daily Forecast & 80% Prediction Interval (SKU-1)":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mb-4 text-lg font-semibold"[39m
+  [36m/>[39m
+
+  Name "Step-1 Feature Contributions":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mb-3 text-lg font-semibold"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mTotal Predicted Demand[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m6[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mNext 14 days (undefined org history days)[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mActive ML Model[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0mxgboost[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mundefined (v1) ┬╖ weekly[0m
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:11:32
+   Duration  2.30s (environment 67%, setup 21%, tests 6%, transform 3%, import 1%, worker 1%)
+
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mPrimary: WAPE / MASE[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0mΓÇö / ΓÇö[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mMAE ΓÇö ┬╖ RMSE ΓÇö[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mInterval Coverage / sMAPE[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0mΓÇö / ΓÇö%[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mEmpirical 80% interval coverage[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-4 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mDaily Forecast & 80% Prediction Interval ([0m
+          [0mSKU-1[0m
+          [0m)[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-72 w-full"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<div />[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-3 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mStep-1 Feature Contributions[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-2 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ Γ¥» Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ Γ¥» tests/unit/forecast-stale-banner.test.jsx:38:19
+     36|   it('says a fallback forecast is the last known one', () => {
+     37|     render(<ForecastResultSection result={/** @type {any} */ ({ ...basΓÇª
+     38|     expect(screen.getByRole('status')).toHaveTextContent(
+       |                   ^
+     39|       'The forecasting service is unavailable: showing the last known ΓÇª
+     40|     );
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+

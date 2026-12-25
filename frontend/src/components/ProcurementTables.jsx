@@ -14,6 +14,7 @@ import { StatusBadge } from './StatusBadge.jsx';
  *   userId: string | undefined,
  *   canCreateReq: boolean,
  *   canApproveReq: boolean,
+ *   canRejectReq: boolean,
  *   canCreatePo: boolean,
  *   onAction: (args: ReqActionPayload) => void,
  *   onOpenPo: (row: RequisitionDto) => void
@@ -24,6 +25,7 @@ export function buildRequisitionColumns({
   userId,
   canCreateReq,
   canApproveReq,
+  canRejectReq,
   canCreatePo,
   onAction,
   onOpenPo,
@@ -48,6 +50,7 @@ export function buildRequisitionColumns({
           userId={userId}
           canCreateReq={canCreateReq}
           canApproveReq={canApproveReq}
+          canRejectReq={canRejectReq}
           canCreatePo={canCreatePo}
           onAction={onAction}
           onOpenPo={onOpenPo}

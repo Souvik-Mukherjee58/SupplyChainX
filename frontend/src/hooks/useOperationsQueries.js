@@ -42,6 +42,26 @@ export function useAcknowledgeAnomaly() {
       queryClient.invalidateQueries({ queryKey: ['anomalies'] });
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },
+    // R3: a refusal (say, someone else resolved it first) means the row shown is stale.
+    onError: () => queryClient.invalidateQueries({ queryKey: ['anomalies'] }),
+  });
+}
+
+/** L3 (overnight 5): resolve an OPEN or ACKNOWLEDGED alert; the audit records who (R3: no note). */
+export function useResolveAnomaly() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (/** @type {string} */ id) =>
+      apiRequest(`/anomalies/${id}/resolve`, {
+        method: 'POST',
+        body: {},
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['anomalies'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    },
+    // R3: a refusal (say, someone else resolved it first) means the row shown is stale.
+    onError: () => queryClient.invalidateQueries({ queryKey: ['anomalies'] }),
   });
 }
 

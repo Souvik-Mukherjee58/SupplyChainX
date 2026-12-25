@@ -102,15 +102,21 @@ export const inventoryRepository = {
   },
 
   /**
-   * @param {{ orgId: IdLike, productId: IdLike, excludeMovementId: IdLike, limit?: number }} params
+   * The product's latest movements up to `before` (G15: a late check sees only what came before
+   * the movement it scores), excluding that movement.
+   * @param {{ orgId: IdLike, productId: IdLike, excludeMovementId: IdLike, before?: Date | undefined, limit?: number }} params
    * @param {MongoSession | null} [session]
    */
   async findRecentMovementsByProduct(
-    { orgId, productId, excludeMovementId, limit = 50 },
+    { orgId, productId, excludeMovementId, before, limit = 50 },
     session = null
   ) {
     const query = StockMovement.find(
-      scopedOrgFilter(orgId, { productId, _id: { $ne: excludeMovementId } })
+      scopedOrgFilter(orgId, {
+        productId,
+        _id: { $ne: excludeMovementId },
+        ...(before ? { createdAt: { $lte: before } } : {}),
+      })
     )
       .sort({ createdAt: -1 })
       .limit(limit);
@@ -127,18 +133,6 @@ export const inventoryRepository = {
     const created = docs[0];
     if (!created) throw new Error('Failed to create stock movement');
     return created.toObject();
-  },
-
-  /**
-   * @param {{ orgId: IdLike, warehouseId?: IdLike | undefined, productId?: IdLike | undefined }} params
-   */
-  async findBalances({ orgId, warehouseId, productId }) {
-    const filter = buildBalanceFilter({ orgId, warehouseId, productId });
-    return InventoryBalance.find(filter)
-      .populate('productId', 'sku name unit reorderPoint safetyStock unitCostPaise')
-      .populate('warehouseId', 'code name')
-      .sort({ updatedAt: -1 })
-      .lean();
   },
 
   /**

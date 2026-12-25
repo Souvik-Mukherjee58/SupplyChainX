@@ -1,0 +1,43 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/p1-shipment-guard.test.js (2 tests | 1 failed) 1262ms
+   Γ¥» shipment guard (P1) (2)
+     ├ù refuses to run outside a transaction 37ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/p1-shipment-guard.test.js > shipment guard (P1) > refuses to run outside a 
+transaction
+AssertionError: promise resolved "false" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+false
+
+ Γ¥» tests/integration/closeout/p1-shipment-guard.test.js:19:6
+     17|         orgId: new mongoose.Types.ObjectId(),
+     18|       })
+     19|     ).rejects.toThrow(/transaction/);
+       |      ^
+     20|   });
+     21|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  13:25:17
+   Duration  5.04s (import 35%, tests 34%, setup 17%, transform 14%)
+

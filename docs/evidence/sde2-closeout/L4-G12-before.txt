@@ -1,0 +1,122 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > warehouses: a 409 from 
+DELETE is shown on the page
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...own on the page:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > warehouses: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > warehouses: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > products: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > products: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > products: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > suppliers: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > suppliers: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > suppliers: a 409 from DELETE is 
+shown on the page
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  ΓÇó GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ Γ¥» tests/MasterDataDeleteErrors.test.jsx (3 tests | 3 failed) 15048ms
+   Γ¥» refused deletes are shown (G12) (3)
+     ├ù warehouses: a 409 from DELETE is shown on the page 5015ms
+     ├ù products: a 409 from DELETE is shown on the page 5007ms
+     ├ù suppliers: a 409 from DELETE is shown on the page 5016ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > warehouses: a 409 from DELETE is 
+shown on the page
+ FAIL  tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > products: a 409 from DELETE is shown 
+on the page
+ FAIL  tests/MasterDataDeleteErrors.test.jsx > refused deletes are shown (G12) > suppliers: a 409 from DELETE is shown 
+on the page
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/MasterDataDeleteErrors.test.jsx:41:5
+     39|     ['products', 'SKU-1'],
+     40|     ['suppliers', 'SUP-1'],
+     41|   ])('%s: a 409 from DELETE is shown on the page', async (resource, laΓÇª
+       |     ^
+     42|     renderAppAt(`/${resource}`, {
+     43|       handlers: [
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  15:06:22
+   Duration  18.91s (tests 80%, import 8%, environment 8%, setup 3%, transform 1%)
+

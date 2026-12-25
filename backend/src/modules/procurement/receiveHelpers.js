@@ -155,7 +155,7 @@ async function persistReceiptAndAudit({
     nextStatus === 'RECEIVED' &&
     !(await shipmentRepository.existsForPurchaseOrder(
       { orgId, purchaseOrderId: po._id },
-      {},
+      { excludeCancelled: true },
       session
     )) &&
     (await procurementRepository.markDeliveryCounted({ id: po._id, orgId }, session))

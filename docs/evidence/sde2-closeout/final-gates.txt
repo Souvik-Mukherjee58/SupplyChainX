@@ -1,0 +1,27 @@
+=== lint
+=== format-check
+﻿Checking formatting...
+All matched files use Prettier code style!
+=== typecheck
+=== circular-check
+
+√ No circular dependency found!
+
+=== layer-check
+﻿
+✔ no dependency violations found (230 modules, 776 dependencies cruised)
+
+=== docs-check
+﻿docs:check passed (118 markdown files)
+=== shared-check
+﻿0 literal set(s) defined in more than one file
+=== knip
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+.css  Compiled extension excluded by knip.jsonc → frontend → project (imports not followed)
+=== dup
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 51 clones.[39m
+[90mtime: 84.072ms[39m
+=== purpose-check
+﻿purpose:check passed

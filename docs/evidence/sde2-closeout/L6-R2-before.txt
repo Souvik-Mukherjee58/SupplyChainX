@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/unit/r2-role-change-once.test.js (2 tests | 1 failed) 241ms
+   ❯ role change delivered once on its own replica (R2) (2)
+     × announces once although its own pub/sub message comes back 17ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/r2-role-change-once.test.js > role change delivered once on its own replica (R2) > announces once 
+although its own pub/sub message comes back
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/r2-role-change-once.test.js:43:77
+     41|     expect(published).toHaveLength(1);
+     42|     // The message comes back to the replica that sent it.
+     43|     expect(relayNotificationMessage(/** @type {any} */ (io), published…
+       |                                                                             ^
+     44|     await Promise.resolve();
+     45|     const announced = io.emitted.filter(([, name]) => name === 'sessio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:39:04
+   Duration  2.64s (setup 42%, import 35%, tests 17%, transform 5%, worker 1%)
+

@@ -2,6 +2,7 @@
 // @ts-check
 import { useWatch } from 'react-hook-form';
 import { ProcurementTableSection } from '../components/ProcurementHelpers.jsx';
+import { ProcurementCancelDialog } from '../components/ProcurementCancelDialog.jsx';
 import { CreateRequisitionModal } from '../components/ProcurementModals.jsx';
 import { ConvertToPoModal, ReceiveGoodsModal } from '../components/ProcurementPoModals.jsx';
 import { buildReceiptItems } from '../utils/receiptLines.js';
@@ -176,6 +177,25 @@ function ProcurementPoActionLayer({ ctrl }) {
   );
 }
 
+/**
+ * L7: the confirmation step for a cancel, then the cancel through the matching mutation.
+ * @param {{ ctrl: ReturnType<typeof useProcurementController> }} props
+ */
+function ProcurementCancelLayer({ ctrl }) {
+  return (
+    <ProcurementCancelDialog
+      pending={ctrl.pendingCancel}
+      isPending={ctrl.muts.poActionMut.isPending || ctrl.muts.reqActionMut.isPending}
+      onCancel={(p) => {
+        const mut = p.kind === 'purchase-order' ? ctrl.muts.poActionMut : ctrl.muts.reqActionMut;
+        mut.mutate({ id: p.id, action: 'cancel', body: p.body });
+        ctrl.setPendingCancel(null);
+      }}
+      onDismiss={() => ctrl.setPendingCancel(null)}
+    />
+  );
+}
+
 export function ProcurementPage() {
   const ctrl = useProcurementController();
   return (
@@ -205,6 +225,7 @@ export function ProcurementPage() {
       )}
       <RequisitionCreateLayer ctrl={ctrl} />
       <ProcurementPoActionLayer ctrl={ctrl} />
+      <ProcurementCancelLayer ctrl={ctrl} />
     </div>
   );
 }

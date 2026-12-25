@@ -7,6 +7,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { idempotencyKeyMiddleware } from '../../middleware/idempotencyKey.js';
 import { requirePermission } from '../../middleware/requirePermission.js';
 import {
+  cancelShipmentSchema,
   createShipmentSchema,
   listShipmentsQuerySchema,
   predictDelayBodySchema,
@@ -52,6 +53,13 @@ export function createShipmentsRouter(config, { fetchImpl } = {}) {
     requirePermission('shipments', 'update'),
     validate({ params: shipmentIdParamSchema, body: trackShipmentSchema }),
     asyncHandler(controller.track)
+  );
+  // L2: cancel a shipment that has not reached its last leg.
+  router.post(
+    '/:id/cancel',
+    requirePermission('shipments', 'update'),
+    validate({ params: shipmentIdParamSchema, body: cancelShipmentSchema }),
+    asyncHandler(controller.cancel)
   );
   router.post(
     '/:id/predict-delay',

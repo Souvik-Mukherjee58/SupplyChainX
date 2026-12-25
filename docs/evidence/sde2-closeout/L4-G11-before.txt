@@ -1,0 +1,72 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/g11-role-change-event.test.js (1 test | 1 failed) 76ms
+   Γ¥» role change reaches the user (G11) (1)
+     ├ù emits session:role_changed to the user room 17ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/g11-role-change-event.test.js > role change reaches the user (G11) > emits 
+session:role_changed to the user room
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'org:o1:user:u1' ]
+
+Number of calls: 0
+
+ Γ¥» tests/integration/closeout/g11-role-change-event.test.js:18:19
+     16|       role: 'analyst',
+     17|     });
+     18|     expect(io.to).toHaveBeenCalledWith('org:o1:user:u1');
+       |                   ^
+     19|     expect(emit).toHaveBeenCalledWith('session:role_changed', { role: ΓÇª
+     20|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:00:13
+   Duration  1.97s (setup 82%, tests 11%, transform 5%, import 1%, worker 1%)
+
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ Γ¥» tests/unit/role-change-reload.test.jsx (1 test | 1 failed) 5024ms
+   Γ¥» role change over the socket (G11) (1)
+     ├ù calls the session reload when the server reports a new role 5013ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/role-change-reload.test.jsx > role change over the socket (G11) > calls the session reload when the 
+server reports a new role
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ Γ¥» tests/unit/role-change-reload.test.jsx:32:3
+     30|
+     31| describe('role change over the socket (G11)', () => {
+     32|   it('calls the session reload when the server reports a new role', asΓÇª
+       |   ^
+     33|     server.use(
+     34|       http.get('http://localhost:4000/api/v1/notifications', () =>
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:00:17
+   Duration  7.26s (tests 71%, environment 20%, setup 6%, import 2%, transform 1%)
+

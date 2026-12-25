@@ -21,6 +21,7 @@ import {
 import { useNotificationFeed } from '../../src/hooks/useNotificationFeed.js';
 import {
   useAcknowledgeAnomaly,
+  useResolveAnomaly,
   useAnomaliesList,
   useCreateInviteMutation,
   useDlqRecords,
@@ -32,7 +33,11 @@ import {
   useProcurementMutations,
   useProcurementQueries,
 } from '../../src/hooks/useProcurementQueries.js';
-import { useShipmentMutations, useShipmentQueries } from '../../src/hooks/useShipmentQueries.js';
+import {
+  useCancelShipmentMutation,
+  useShipmentMutations,
+  useShipmentQueries,
+} from '../../src/hooks/useShipmentQueries.js';
 import { server } from '../setup.js';
 
 vi.mock('../../src/api/client.js', async (importOriginal) => {
@@ -428,6 +433,22 @@ const MUTATION_CASES = [
     forwardsErrors: true,
   },
   {
+    // L2 (overnight 5): cancelling a shipment frees its order, so procurement refreshes too.
+    name: 'cancel shipment',
+    useCase: (h) => useCancelShipmentMutation(h),
+    run: (r) => r.mutate({ id: 's1', version: 3 }),
+    call: [
+      '/shipments/s1/cancel',
+      {
+        method: 'POST',
+        body: { version: 3, reason: 'Cancelled from the Shipments page' },
+      },
+    ],
+    invalidates: ['["shipments"]', '["notifications"]', '["procurement"]'],
+    success: 'onCancelled',
+    forwardsErrors: true,
+  },
+  {
     name: 'track shipment with a delay',
     useCase: (h) => useShipmentMutations(h),
     run: (r) => r.trackMut.mutate({ id: 's1', action: 'delay', delayHours: 6 }),
@@ -440,6 +461,14 @@ const MUTATION_CASES = [
     useCase: (h) => useShipmentMutations(h),
     run: (r) => r.trackMut.mutate({ id: 's1', action: 'advance' }),
     call: ['/shipments/s1/track', { method: 'POST', body: { action: 'advance' } }],
+    invalidates: ['["shipments"]', '["notifications"]', '["analytics"]'],
+  },
+  {
+    // G17 (overnight 5): the row's version goes with the update.
+    name: 'track shipment with its version',
+    useCase: (h) => useShipmentMutations(h),
+    run: (r) => r.trackMut.mutate({ id: 's1', action: 'advance', version: 7 }),
+    call: ['/shipments/s1/track', { method: 'POST', body: { action: 'advance', version: 7 } }],
     invalidates: ['["shipments"]', '["notifications"]', '["analytics"]'],
   },
   {
@@ -456,6 +485,14 @@ const MUTATION_CASES = [
     useCase: () => useAcknowledgeAnomaly(),
     run: (r) => r.mutate('a1'),
     call: ['/anomalies/a1/acknowledge', { method: 'POST', body: { notes: 'Reviewed by manager' } }],
+    invalidates: ['["anomalies"]', '["notifications"]'],
+  },
+  {
+    // L3 (overnight 5)
+    name: 'resolve anomaly',
+    useCase: () => useResolveAnomaly(),
+    run: (r) => r.mutate('a1'),
+    call: ['/anomalies/a1/resolve', { method: 'POST', body: {} }],
     invalidates: ['["anomalies"]', '["notifications"]'],
   },
   {

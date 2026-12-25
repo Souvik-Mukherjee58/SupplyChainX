@@ -48,6 +48,7 @@ describe('cancel buttons (G2)', () => {
           userId="u1"
           canCreateReq
           canApproveReq
+          canRejectReq
           canCreatePo
           onAction={onAction}
           onOpenPo={vi.fn()}
@@ -68,6 +69,7 @@ describe('cancel buttons (G2)', () => {
         userId="u1"
         canCreateReq
         canApproveReq={canApproveReq}
+        canRejectReq={canApproveReq}
         canCreatePo
         onAction={vi.fn()}
         onOpenPo={vi.fn()}

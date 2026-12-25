@@ -18,6 +18,7 @@ import { createContext, useContext } from 'react';
  * @property {(payload: { orgName: string, name: string, email: string, password: string }) => Promise<AuthSessionPayload>} register
  * @property {(payload: { token: string, name: string, password: string }) => Promise<AuthSessionPayload>} acceptInvite
  * @property {() => Promise<void>} logout
+ * @property {() => Promise<void>} [reloadSession] G11: reload the token and permissions
  */
 
 /**

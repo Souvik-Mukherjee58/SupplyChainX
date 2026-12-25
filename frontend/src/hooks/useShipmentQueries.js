@@ -63,10 +63,17 @@ export function useShipmentMutations(handlers) {
   });
 
   const trackMut = useMutation({
-    mutationFn: (/** @type {{ id: string, action: string, delayHours?: number }} */ args) =>
+    mutationFn: (
+      /** @type {{ id: string, action: string, delayHours?: number, version?: number | undefined }} */ args
+    ) =>
       apiRequest(`/shipments/${args.id}/track`, {
         method: 'POST',
-        body: { action: args.action, ...(args.delayHours ? { delayHours: args.delayHours } : {}) },
+        body: {
+          action: args.action,
+          ...(args.delayHours ? { delayHours: args.delayHours } : {}),
+          // G17: the row's version, so a double click cannot advance the shipment twice.
+          ...(args.version ? { version: args.version } : {}),
+        },
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['shipments'] });
@@ -94,4 +101,26 @@ export function useShipmentMutations(handlers) {
   });
 
   return { createMut, trackMut, predictMut };
+}
+
+/**
+ * L2: cancel a shipment; its order may then take another shipment or be cancelled.
+ * @param {{ onCancelled?: () => void, onError?: (err: Error) => void }} handlers
+ */
+export function useCancelShipmentMutation(handlers) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (/** @type {{ id: string, version: number }} */ args) =>
+      apiRequest(`/shipments/${args.id}/cancel`, {
+        method: 'POST',
+        body: { version: args.version, reason: 'Cancelled from the Shipments page' },
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['shipments'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['procurement'] });
+      handlers.onCancelled?.();
+    },
+    onError: (/** @type {Error} */ err) => handlers.onError?.(err),
+  });
 }

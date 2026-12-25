@@ -1,6 +1,8 @@
 // Purpose: The hot-row writes of a stock movement (J2): lock a balance row first with one atomic write, then write its new values conditionally on that lock.
 // @ts-check
 import { scopedOrgFilter } from '../../utils/tenantScope.js';
+import { Product } from '../products/model.js';
+import { Warehouse } from '../warehouses/model.js';
 import { InventoryBalance } from './model.js';
 
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -44,7 +46,7 @@ export const balanceRepository = {
     // returns its current state. Called first in a movement's transaction, its snapshot is never
     // older than the last commit to the row: a concurrent movement conflicts at once and retries,
     // instead of finding out at its last write after doing all its other work.
-    return InventoryBalance.findOneAndUpdate(
+    const balance = await InventoryBalance.findOneAndUpdate(
       { orgId, productId, warehouseId },
       {
         $inc: { revision: 1 },
@@ -52,12 +54,22 @@ export const balanceRepository = {
       },
       { upsert: true, returnDocument: 'after', ...(session ? { session } : {}) }
     );
+    // G10: a new stock position (revision 1) also writes its product and warehouse, so a delete
+    // of either running at the same time conflicts with this movement instead of committing
+    // beside it. Only first movements pay for it; the hot path is unchanged.
+    if (balance.revision === 1) {
+      const opts = session ? { session } : {};
+      await Product.updateOne({ _id: productId, orgId }, { $inc: { movementGuard: 1 } }, opts);
+      await Warehouse.updateOne({ _id: warehouseId, orgId }, { $inc: { movementGuard: 1 } }, opts);
+    }
+    return balance;
   },
 
   /**
-   * Write a locked balance's new values: conditional on the revision its lock wrote, and on
-   * the stock never going negative. The row is locked by this transaction, so a miss is a bug
-   * (an unlocked write), never a lost update.
+   * Write a locked balance's new values, conditional on the revision its lock wrote. The row is
+   * locked by this transaction, so a miss is a bug (an unlocked write), never a lost update.
+   * A negative new quantity is refused by the schema's `min: 0` (update validators run), after
+   * the movement's INSUFFICIENT_STOCK check has already refused it with a clear error (L5).
    * @param {import('mongoose').Document & { _id: import('mongoose').Types.ObjectId, orgId: import('mongoose').Types.ObjectId, revision: number, quantity: number, totalValuePaise: number, avgCostPaise: number }} balanceDoc
    * @param {MongoSession | null} [session]
    */
@@ -67,7 +79,6 @@ export const balanceRepository = {
         _id: balanceDoc._id,
         orgId: balanceDoc.orgId,
         revision: balanceDoc.revision,
-        quantity: { $gte: 0 },
       },
       {
         $set: {

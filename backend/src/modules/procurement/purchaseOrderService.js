@@ -1,4 +1,4 @@
-// Purpose: Purchase-order use cases (list, get, cancel, receive) with state-machine checks and audit.
+// Purpose: Purchase-order use cases (convert a requisition, list, get, receive, close) with state-machine checks and audit. Cancelling lives in cancelService.js.
 // @ts-check
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';

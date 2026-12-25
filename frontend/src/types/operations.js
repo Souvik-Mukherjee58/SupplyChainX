@@ -35,6 +35,7 @@
  * @property {string} carrierCode
  * @property {string} trackingNumber
  * @property {string} status
+ * @property {number} [version]
  * @property {boolean} delayed
  * @property {string} eta
  * @property {ShipmentEventDto[]} [statusHistory]
@@ -87,6 +88,7 @@
  * @property {ForecastPointDto[]} [forecast]
  * @property {FeatureContributionDto[]} [featureContributions]
  * @property {'ok' | 'low_history' | 'insufficient_history'} [status]
+ * @property {boolean} [stale] G13: the last known forecast, served while the ML service is down
  * @property {number} [historyWeeks] weeks of this SKU's own history the forecast used
  */
 

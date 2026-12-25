@@ -56,7 +56,7 @@
  * @typedef {object} NotificationEventPayload
  * @property {IdLike} _id
  * @property {IdLike} orgId
- * @property {'low_stock_reorder' | 'shipment_delayed' | 'anomaly_alert' | 'system'} type
+ * @property {import('@supplychainx/shared/domain').NotificationType} type
  * @property {'info' | 'warning' | 'critical'} severity
  * @property {string} title
  * @property {string} message

@@ -1,0 +1,36 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/closeout/g8-dlq-queue-trim.test.js (2 tests | 1 failed) 207ms
+   ❯ dead-letter queue mirror retention (G8) (2)
+     × R5: a failed trim does not fail the dead-lettering 17ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/closeout/g8-dlq-queue-trim.test.js > dead-letter queue mirror retention (G8) > R5: a failed 
+trim does not fail the dead-lettering
+Error: redis busy
+ ❯ Object.<anonymous> tests/integration/closeout/g8-dlq-queue-trim.test.js:42:17
+     40|         add: vi.fn(async () => ({})),
+     41|         clean: vi.fn(async () => {
+     42|           throw new Error('redis busy');
+       |                 ^
+     43|         }),
+     44|       },
+ ❯ recordDeadLetter src/queues/deadLetter.js:103:27
+ ❯ tests/integration/closeout/g8-dlq-queue-trim.test.js:30:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:45:06
+   Duration  2.20s (setup 68%, tests 22%, transform 6%, import 4%, worker 1%)
+

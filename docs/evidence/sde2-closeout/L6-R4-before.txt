@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/closeout/k7-delete-with-shipment.test.js (1 test | 1 failed) 954ms
+   ❯ deletes with a shipment in transit (K7) (1)
+     × refuses to delete the supplier or warehouse of a shipment on its way 347ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/closeout/k7-delete-with-shipment.test.js > deletes with a shipment in transit (K7) > refuses 
+to delete the supplier or warehouse of a shipment on its way
+AssertionError: expected 'Supplier still holds stock or is refe…' to match /shipment on its way/
+
+- Expected:
+/shipment on its way/
+
++ Received:
+"Supplier still holds stock or is referenced by an open order"
+
+ ❯ tests/integration/closeout/k7-delete-with-shipment.test.js:27:41
+     25|     expect(supplier.body.error.code).toBe('IN_USE');
+     26|     // L6/R4: the message names the blocker a user can act on.
+     27|     expect(supplier.body.error.message).toMatch(/shipment on its way/);
+       |                                         ^
+     28|     const warehouse = await request(app)
+     29|       .delete(`/api/v1/warehouses/${shp.body.data.warehouseId}`)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:43:53
+   Duration  4.71s (import 37%, tests 29%, setup 18%, transform 15%)
+

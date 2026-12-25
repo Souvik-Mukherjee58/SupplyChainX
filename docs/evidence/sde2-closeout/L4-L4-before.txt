@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l4a-open-windows-scored.test.js (1 test | 1 failed) 371ms
+   Γ¥» open forecast windows without sales (audit-3 L4) (1)
+     ├ù are scored, as an over-forecast 56ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l4a-open-windows-scored.test.js > open forecast windows without sales (audit-3 L4) > 
+are scored, as an over-forecast
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ Γ¥» tests/integration/closeout/l4a-open-windows-scored.test.js:33:43
+     31|     ]);
+     32|     const { totals, kpis } = await analyticsRepository.aggregateAnalytΓÇª
+     33|     expect(totals.evaluatedForecastCount).toBe(1);
+       |                                           ^
+     34|     expect(totals.forecastActualSum).toBe(0);
+     35|     expect(kpis.forecastAccuracyRate).toBe(0);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:12:49
+   Duration  2.56s (setup 47%, tests 29%, import 15%, transform 8%, worker 1%)
+

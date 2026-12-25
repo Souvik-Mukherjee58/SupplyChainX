@@ -184,6 +184,9 @@ export async function syncTrackingInSession(
 ) {
   const current = await shipmentRepository.findByIdAndOrg(id, orgId, session);
   if (!current) throw new AppError(404, 'NOT_FOUND', 'Shipment not found');
+  if (data.version !== undefined && data.version !== current.version) {
+    throw new AppError(409, 'CONFLICT', 'Shipment was modified concurrently');
+  }
   const trackUpdate = nextTrackingUpdate(current, data);
   const supplierMetricsRecorded = await recordDeliveredMetrics({
     orgId,

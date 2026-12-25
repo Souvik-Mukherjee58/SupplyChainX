@@ -9,6 +9,7 @@
  * @property {string} id
  * @property {string} action
  * @property {Record<string, unknown>} body
+ * @property {string} [label] the document number, for a confirmation step (L7)
  */
 
 /**
@@ -75,6 +76,7 @@ function RequisitionReviewCell({ row, userId, canApproveReq, onAction }) {
  *   userId: string | undefined,
  *   canCreateReq: boolean,
  *   canApproveReq: boolean,
+ *   canRejectReq?: boolean,
  *   canCreatePo: boolean,
  *   onAction: (args: ReqActionPayload) => void,
  *   onOpenPo: (row: RequisitionDto) => void
@@ -85,6 +87,7 @@ export function RequisitionActionButtons({
   userId,
   canCreateReq,
   canApproveReq,
+  canRejectReq = false,
   canCreatePo,
   onAction,
   onOpenPo,
@@ -118,11 +121,17 @@ export function RequisitionActionButtons({
         </button>
       )}
       {/* G2: a draft or approved requisition that will not go ahead can be withdrawn. */}
-      {(row.status === 'DRAFT' || row.status === 'APPROVED') && canApproveReq && (
+      {/* L1: the cancel endpoint needs requisitions:reject. */}
+      {(row.status === 'DRAFT' || row.status === 'APPROVED') && canRejectReq && (
         <button
           type="button"
           onClick={() =>
-            onAction({ id: row._id, action: 'cancel', body: { version: row.version } })
+            onAction({
+              id: row._id,
+              action: 'cancel',
+              body: { version: row.version },
+              label: row.reqNumber,
+            })
           }
           className="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
         >

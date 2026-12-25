@@ -110,12 +110,12 @@ export const supplierService = {
    */
   async remove({ orgId, actorUserId, actorRole, id, requestId, uploadDir }) {
     const result = await withTransaction(async (session) => {
-      // Audit A10: never strand stock or open orders.
+      // Audit A10: never strand stock or open orders; K7, R4: nor a shipment on its way.
       if (await referenceRepository.isInUse({ orgId, supplierId: id }, session)) {
         throw new AppError(
           409,
           'IN_USE',
-          'Supplier still holds stock or is referenced by an open order'
+          'Supplier still holds stock, is referenced by an open order, or has a shipment on its way'
         );
       }
       const deleted = await supplierRepository.deleteByIdAndOrg(id, orgId, session);

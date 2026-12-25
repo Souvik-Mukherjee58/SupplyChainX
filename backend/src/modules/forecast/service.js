@@ -41,6 +41,17 @@ function buildProductSummary(product) {
 }
 
 /**
+ * The history status of a forecast (audit-3 L2), for the log and for the fallback served from it.
+ * @param {{ status?: string | undefined, historyWeeks?: number | undefined }} source
+ */
+function historyStatus({ status, historyWeeks }) {
+  return {
+    ...(status ? { status } : {}),
+    ...(historyWeeks === undefined ? {} : { historyWeeks }),
+  };
+}
+
+/**
  * @param {{ orgId: IdLike, product: ForecastProductDoc, history: Array<{ date: string, quantity: number }>, warehouseId: string | undefined, horizonDays: number }} params
  */
 async function fetchLastCachedForecast({ orgId, product, history, warehouseId, horizonDays }) {
@@ -55,7 +66,7 @@ async function fetchLastCachedForecast({ orgId, product, history, warehouseId, h
   });
 
   const out =
-    /** @type {{ forecast?: unknown[], horizonDays?: number, granularity?: string, isBaseline?: boolean, metrics?: Record<string, number>, totalPredictedQty?: number } | null | undefined} */ (
+    /** @type {{ forecast?: unknown[], horizonDays?: number, granularity?: string, isBaseline?: boolean, metrics?: Record<string, number>, totalPredictedQty?: number, status?: string, historyWeeks?: number } | null | undefined} */ (
       lastLog?.output
     );
   if (!lastLog || !out?.forecast) return null;
@@ -75,6 +86,8 @@ async function fetchLastCachedForecast({ orgId, product, history, warehouseId, h
     totalPredictedQty: out.totalPredictedQty,
     forecast: out.forecast,
     featureContributions: lastLog.featureContributions || [],
+    // audit-3 L2: the history status it was made with (logs from before this change have none).
+    ...historyStatus(out),
   };
 }
 
@@ -119,6 +132,7 @@ async function logForecastPrediction({
       isBaseline: Boolean(mlResult.isBaseline),
       metrics: mlResult.metrics || {},
       forecast: mlResult.forecast || [],
+      ...historyStatus(mlResult),
       targetEndDate: new Date(Date.now() + horizonDays * 86400 * 1000),
       warehouseId: warehouseId || null,
     },

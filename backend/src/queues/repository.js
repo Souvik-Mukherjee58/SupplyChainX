@@ -126,8 +126,10 @@ export const queueRepository = {
    * The events the relay may dispatch now: per tenant, the oldest PENDING event of each aggregate
    * that has nothing in flight (DISPATCHED) or dead-lettered, plus unkeyed events. Tenants are
    * served round-robin, oldest head first, so one tenant's backlog cannot hold back another's
-   * (a page used to be the globally oldest events). Each query is index-backed and bounded by the
-   * page size, not by the backlog (backend/tests/integration/outbox-fairness.test.js).
+   * (a page used to be the globally oldest events). The per-tenant reads are bounded by the page
+   * size. The tenant-heads step scans the PENDING events through the { status, orgId, createdAt }
+   * index and groups them per aggregate, so it grows with the pending backlog (audit-3 L5); the
+   * poller runs one round at a time (backend/tests/integration/outbox-fairness.test.js).
    * @param {number} [limit]
    */
   async findDispatchableOutbox(limit = 25) {

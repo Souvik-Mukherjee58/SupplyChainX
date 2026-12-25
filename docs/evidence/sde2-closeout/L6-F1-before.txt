@@ -1,0 +1,62 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : stderr | tests/AnomalyResolve.test.jsx > resolving an anomaly alert (L3) > F1: the page shows the refusal 
+of the latest action only
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...est action only:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/AnomalyResolve.test.jsx > resolving an anomaly alert (L3) > F1: the page shows the refusal of the 
+latest action only
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/AnomalyResolve.test.jsx > resolving an anomaly alert (L3) > F1: the page shows the refusal of the 
+latest action only
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ❯ tests/AnomalyResolve.test.jsx (7 tests | 1 failed) 5960ms
+   ❯ resolving an anomaly alert (L3) (7)
+     × F1: the page shows the refusal of the latest action only 5009ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/AnomalyResolve.test.jsx > resolving an anomaly alert (L3) > F1: the page shows the refusal of the latest 
+action only
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/AnomalyResolve.test.jsx:92:3
+     90|     await waitFor(() => expect(listed).toBe(2));
+     91|   });
+     92|   it('F1: the page shows the refusal of the latest action only', async…
+       |   ^
+     93|     renderAppAt('/anomalies', {
+     94|       handlers: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  15:54:40
+   Duration  9.07s (tests 67%, environment 14%, import 12%, setup 4%, transform 2%)
+

@@ -4,6 +4,7 @@ import { queueRepository } from './repository.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
 /** @typedef {import('../types/common.js').WorkflowQueueLike} WorkflowQueueLike */
+/** @typedef {import('../types/common.js').LoggerLike} LoggerLike */
 
 /**
  * Which step of a dead-lettered job failed: its work (not in the ledger), its publish (committed,
@@ -32,6 +33,31 @@ async function settleDeadLetteredOutbox({ outboxEventId, committed, errorMessage
 }
 
 /**
+ * How long the BullMQ dead-letter mirror keeps a job (G8). The DeadLetterRecord in MongoDB is
+ * the durable copy that the DLQ API lists and replays.
+ */
+export const DLQ_MIRROR_RETENTION_MS = 30 * 86400 * 1000;
+
+/**
+ * G8: the mirror is never consumed; keep a bounded window of it (the record is in MongoDB).
+ * R5: best effort. The dead letter is already recorded and its event settled, so a failed trim is
+ * only logged; the next dead letter trims again.
+ * @param {WorkflowQueueLike} dlqQueue
+ * @param {string} queueName
+ * @param {LoggerLike | null} logger
+ */
+async function trimMirror(dlqQueue, queueName, logger) {
+  try {
+    await dlqQueue.clean?.(DLQ_MIRROR_RETENTION_MS, 1000, 'wait');
+  } catch (err) {
+    logger?.warn(
+      { err: err instanceof Error ? err.message : String(err), queueName },
+      'Trimming the dead-letter mirror failed; the dead letter is recorded'
+    );
+  }
+}
+
+/**
  * @param {{
  *   orgId?: IdLike | null | undefined,
  *   queueName: string,
@@ -42,7 +68,8 @@ async function settleDeadLetteredOutbox({ outboxEventId, committed, errorMessage
  *   attemptsMade: number,
  *   errorMessage?: string | undefined,
  *   dlqQueue?: WorkflowQueueLike | null | undefined,
- *   outboxEventId?: IdLike | null | undefined
+ *   outboxEventId?: IdLike | null | undefined,
+ *   logger?: LoggerLike | null | undefined
  * }} params
  */
 export async function recordDeadLetter({
@@ -56,6 +83,7 @@ export async function recordDeadLetter({
   errorMessage,
   dlqQueue = null,
   outboxEventId = null,
+  logger = null,
 }) {
   // A12: a job in the ledger committed its work; only its after-commit step failed. Its outbox
   // event stays COMPLETED (the aggregate moves on) and the record replays just that step.
@@ -93,6 +121,7 @@ export async function recordDeadLetter({
         jobId: `dlq-${queueName}-${jobId}`,
       }
     );
+    await trimMirror(dlqQueue, queueName, logger);
   }
 
   return record;

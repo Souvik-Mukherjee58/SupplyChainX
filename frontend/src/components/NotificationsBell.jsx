@@ -71,9 +71,11 @@ function NotificationsPanel({ notifications, unreadCount, onMarkAll, onMarkOne }
 }
 
 export function NotificationsBell() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, reloadSession } = useAuth();
   const [open, setOpen] = useState(false);
-  const { notifQuery, markReadMut, markAllMut } = useNotificationFeed(isAuthenticated);
+  const { notifQuery, markReadMut, markAllMut } = useNotificationFeed(isAuthenticated, {
+    onRoleChanged: () => void reloadSession?.().catch(() => undefined),
+  });
 
   const notifications = notifQuery.data?.data?.notifications || [];
   const unreadCount = notifQuery.data?.data?.unreadCount || 0;

@@ -2,6 +2,7 @@
 // @ts-check
 import { useState } from 'react';
 import { ShipmentActionButtons, ShipmentsListSection } from '../components/ShipmentListParts.jsx';
+import { ShipmentCancelDialog } from '../components/ShipmentCancelDialog.jsx';
 import { CreateShipmentModal } from '../components/ShipmentModals.jsx';
 import {
   DelayPredictionPanel,
@@ -9,7 +10,11 @@ import {
 } from '../components/ShipmentTimelineModal.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useAuth } from '../context/hooks.js';
-import { useShipmentMutations, useShipmentQueries } from '../hooks/useShipmentQueries.js';
+import {
+  useCancelShipmentMutation,
+  useShipmentMutations,
+  useShipmentQueries,
+} from '../hooks/useShipmentQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { formatDate } from '../utils/formatters.js';
 
@@ -23,11 +28,12 @@ import { formatDate } from '../utils/formatters.js';
  *   canUpdate: boolean,
  *   onTrack: (args: { id: string, action: string, delayHours?: number }) => void,
  *   onPredict: (id: string) => void,
- *   onShowHistory: (row: ShipmentDto) => void
+ *   onShowHistory: (row: ShipmentDto) => void,
+ *   onCancel: (row: ShipmentDto) => void
  * }} params
  * @returns {TableColumn<ShipmentDto>[]}
  */
-function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory }) {
+function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory, onCancel }) {
   return [
     { key: 'shipmentNumber', header: 'Shipment #' },
     { key: 'po', header: 'Purchase Order', render: (r) => r.purchaseOrderId?.poNumber || '-' },
@@ -61,6 +67,7 @@ function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory }) 
           onTrack={onTrack}
           onPredict={onPredict}
           onShowHistory={onShowHistory}
+          onCancel={onCancel}
         />
       ),
     },
@@ -80,6 +87,22 @@ const initialShipmentForm = () => ({
   simulatedDelayHours: 0,
 });
 
+/**
+ * L2: which shipment is waiting for its cancel confirmation, and the cancel itself.
+ * @param {(message: string) => void} onError
+ */
+function useShipmentCancelFlow(onError) {
+  const [cancelTarget, setCancelTarget] = useState(nullShipment);
+  const cancelMut = useCancelShipmentMutation({
+    onCancelled: () => setCancelTarget(null),
+    onError: (err) => {
+      setCancelTarget(null);
+      onError(err.message);
+    },
+  });
+  return { cancelTarget, setCancelTarget, cancelMut };
+}
+
 function useShipmentsController() {
   const { permissions } = useAuth();
   const [page, setPage] = useState(1);
@@ -90,6 +113,7 @@ function useShipmentsController() {
   const [actionError, setActionError] = useState('');
 
   const { shipmentsQuery, posQuery } = useShipmentQueries(page, modalOpen);
+  const cancelFlow = useShipmentCancelFlow(setActionError);
   const { createMut, trackMut, predictMut } = useShipmentMutations({
     onCreateSuccess: () => {
       setModalOpen(false);
@@ -116,6 +140,7 @@ function useShipmentsController() {
     onTrack: (args) => trackMut.mutate(args),
     onPredict: (id) => predictMut.mutate(id),
     onShowHistory: setSelectedTimeline,
+    onCancel: cancelFlow.setCancelTarget,
   });
 
   return {
@@ -135,6 +160,7 @@ function useShipmentsController() {
     createMut,
     handleCreateSubmit,
     columns,
+    ...cancelFlow,
   };
 }
 
@@ -188,6 +214,12 @@ export function ShipmentsPage() {
       <ShipmentTimelineModal
         shipment={ctrl.selectedTimeline}
         onClose={() => ctrl.setSelectedTimeline(null)}
+      />
+      <ShipmentCancelDialog
+        shipment={ctrl.cancelTarget}
+        isPending={ctrl.cancelMut.isPending}
+        onCancel={(args) => ctrl.cancelMut.mutate(args)}
+        onDismiss={() => ctrl.setCancelTarget(null)}
       />
     </div>
   );

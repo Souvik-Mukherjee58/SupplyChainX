@@ -1,0 +1,44 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/closeout/l2-shipment-cancel.test.js (14 tests | 2 failed) 5188ms
+   ❯ shipment cancellation (L2) (14)
+     × F2: a shipment left on its way by a CLOSED order (data from before K4/G2) can still be cancelled 243ms
+     × F2: a shipment left on its way by a CANCELLED order (data from before K4/G2) can still be cancelled 254ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > F2: a shipment left on its 
+way by a CLOSED order (data from before K4/G2) can still be cancelled
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > F2: a shipment left on its 
+way by a CANCELLED order (data from before K4/G2) can still be cancelled
+AssertionError: expected 409 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 409
+
+ ❯ tests/integration/closeout/l2-shipment-cancel.test.js:208:26
+    206|       await PurchaseOrder.updateOne({ _id: org.poId }, { $set: { statu…
+    207|       const res = await cancel(shp);
+    208|       expect(res.status).toBe(200);
+       |                          ^
+    209|       expect(res.body.data.status).toBe('CANCELLED');
+    210|       // The finished order gains no delivery (K4's intent).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  15:52:06
+   Duration  10.15s (tests 62%, import 20%, setup 9%, transform 8%)
+

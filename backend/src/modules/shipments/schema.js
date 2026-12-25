@@ -39,6 +39,16 @@ export const trackShipmentSchema = z
     delayHours: z.coerce.number().int().min(1).max(720).optional(),
     location: z.string().trim().min(2).max(120).optional(),
     message: z.string().trim().min(2).max(240).optional(),
+    // G17: when sent, the update applies only to this version (a retry cannot apply it twice).
+    version: z.coerce.number().int().min(1).optional(),
+  })
+  .strict();
+
+// L2: cancel a shipment that has not reached its last leg; the version guards concurrent updates.
+export const cancelShipmentSchema = z
+  .object({
+    version: z.coerce.number().int().min(1),
+    reason: z.string().trim().min(2).max(240).optional(),
   })
   .strict();
 

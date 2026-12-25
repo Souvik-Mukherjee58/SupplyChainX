@@ -1,0 +1,22 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  13:44:06
+   Duration  15.93s (tests 84%, import 8%, setup 4%, transform 3%)
+
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  103 passed (103)
+   Start at  13:35:38
+   Duration  14.18s (tests 52%, environment 25%, import 14%, setup 7%, transform 2%)
+
+Environment  jsdom was created 4 times ┬╖ 3.41s total, 25% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

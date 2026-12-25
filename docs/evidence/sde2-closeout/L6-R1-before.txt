@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/closeout/l2-shipment-cancel.test.js (12 tests | 1 failed) 3399ms
+   ❯ shipment cancellation (L2) (12)
+     × R1: a shipment whose order was fully received is not cancelled; its delivery still counts once 233ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > R1: a shipment whose order 
+was fully received is not cancelled; its delivery still counts once
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ tests/integration/closeout/l2-shipment-cancel.test.js:181:28
+    179|     expect((await stats())?.totalDeliveries).toBe(0);
+    180|     const refused = await cancel(shp);
+    181|     expect(refused.status).toBe(409);
+       |                            ^
+    182|     expect(refused.body.error.code).toBe('INVALID_STATE');
+    183|     expect(refused.body.error.message).toMatch(/mark the shipment deli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  15:35:17
+   Duration  7.14s (tests 59%, import 20%, transform 11%, setup 10%)
+

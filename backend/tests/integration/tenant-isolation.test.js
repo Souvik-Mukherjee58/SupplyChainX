@@ -179,6 +179,14 @@ const ISOLATION_CASES = [
     body: () => ({ action: 'advance' }),
   },
   {
+    // L2 (overnight 5): the shipment cancel route.
+    method: 'post',
+    methodUpper: 'POST',
+    path: '/api/v1/shipments/:id/cancel',
+    url: (ids) => `/api/v1/shipments/${ids.shipmentId}/cancel`,
+    body: () => ({ version: 1 }),
+  },
+  {
     method: 'post',
     methodUpper: 'POST',
     path: '/api/v1/shipments/:id/predict-delay',

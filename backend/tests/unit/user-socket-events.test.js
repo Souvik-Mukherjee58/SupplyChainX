@@ -1,5 +1,6 @@
 // Purpose: G2. A user socket event is applied on this replica and published for the others when Redis is ready; when Redis is not ready it is applied locally only; and a failure is logged, never thrown into the request that made the (already committed) change.
 import { describe, expect, it, vi } from 'vitest';
+import { REPLICA_ID } from '../../src/realtime/rooms.js';
 import { createUserSocketEvents } from '../../src/realtime/userSockets.js';
 
 const event = /** @type {const} */ ({ kind: 'sessions_revoked', orgId: 'o1', userId: 'u1' });
@@ -28,7 +29,7 @@ describe('createUserSocketEvents (G2)', () => {
     expect(io.disconnects).toEqual(['org:o1:user:u1']);
     expect(publish).toHaveBeenCalledWith(
       'supplychainx:org_notifications',
-      JSON.stringify({ userEvent: event })
+      JSON.stringify({ origin: REPLICA_ID, userEvent: event })
     );
   });
 

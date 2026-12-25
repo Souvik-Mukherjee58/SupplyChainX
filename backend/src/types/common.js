@@ -110,6 +110,7 @@
  * @property {string} [name]
  * @property {(name: string, data: unknown, opts?: { jobId?: string }) => Promise<unknown>} add
  * @property {(...types: ('waiting' | 'active' | 'delayed')[]) => Promise<{ waiting?: number, active?: number, delayed?: number }>} [getJobCounts]
+ * @property {(grace: number, limit: number, type: 'wait') => Promise<unknown>} [clean]
  */
 
 export {};

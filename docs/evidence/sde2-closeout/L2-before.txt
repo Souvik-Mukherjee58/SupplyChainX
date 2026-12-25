@@ -1,0 +1,632 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js (10 tests | 10 failed) 2745ms
+   Γ¥» shipment cancellation (L2) (10)
+     ├ù cancels a new shipment: audited, announced, not a delivery, and the order is free again 330ms
+     ├ù cancels a IN_TRANSIT shipment 191ms
+     ├ù cancels a DELAYED shipment 193ms
+     ├ù refuses to cancel a OUT_FOR_DELIVERY shipment 213ms
+     ├ù refuses to cancel a DELIVERED shipment 190ms
+     ├ù refuses a second cancel and a stale version 214ms
+     ├ù cancel and deliver racing each other: exactly one wins, and stats match the winner 198ms
+     ├ù only roles that update shipments may cancel one 221ms
+     ├ù K6: a delivery received with only cancelled shipments counts once on receipt 178ms
+     ├ù P2, K5: an order is not cancelled with a shipment on its way or delivered but not received 190ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 10 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > cancels a new shipment: 
+audited, announced, not a delivery, and the order is free again
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:56:24
+     54|     const shp = await ship();
+     55|     const res = await cancel(shp);
+     56|     expect(res.status).toBe(200);
+       |                        ^
+     57|     expect(res.body.data).toMatchObject({
+     58|       status: 'CANCELLED',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > cancels a IN_TRANSIT 
+shipment
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > cancels a DELAYED shipment
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:88:40
+     86|     let shp = await ship();
+     87|     for (const action of actions) shp = await track(shp, action);
+     88|     expect((await cancel(shp)).status).toBe(200);
+       |                                        ^
+     89|   });
+     90|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > refuses to cancel a 
+OUT_FOR_DELIVERY shipment
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > refuses to cancel a 
+DELIVERED shipment
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:99:24
+     97|     for (const action of actions) shp = await track(shp, action);
+     98|     const res = await cancel(shp);
+     99|     expect(res.status).toBe(409);
+       |                        ^
+    100|     expect(res.body.error.code).toBe('INVALID_TRANSITION');
+    101|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > refuses a second cancel 
+and a stale version
+TypeError: Cannot read properties of null (reading '_id')
+ Γ¥» cancel tests/integration/closeout/l2-shipment-cancel.test.js:44:38
+     42|   const cancel = (shp, who = auth) =>
+     43|     request(app)
+     44|       .post(`/api/v1/shipments/${shp._id}/cancel`)
+       |                                      ^
+     45|       .set(who)
+     46|       .send({ version: shp.version, reason: 'Supplier withdrew the loaΓÇª
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:107:25
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > cancel and deliver racing 
+each other: exactly one wins, and stats match the winner
+AssertionError: expected [ 200, 404 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  [
+    200,
+-   409,
++   404,
+  ]
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:123:57
+    121|       request(app).post(`/api/v1/shipments/${shp._id}/track`).set(authΓÇª
+    122|     ]);
+    123|     expect([cancelled.status, delivered.status].sort()).toEqual([200, ΓÇª
+       |                                                         ^
+    124|     const final = await stats();
+    125|     expect(final?.totalDeliveries).toBe(delivered.status === 200 ? 1 :ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[5/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > only roles that update 
+shipments may cancel one
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:131:65
+    129|     const { member, ship, cancel } = await setup();
+    130|     const shp = await ship();
+    131|     expect((await cancel(shp, await member('analyst'))).status).toBe(4ΓÇª
+       |                                                                 ^
+    132|     expect((await cancel(shp, await member('supply_chain_manager'))).sΓÇª
+    133|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[6/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > K6: a delivery received 
+with only cancelled shipments counts once on receipt
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:137:49
+    135|   it('K6: a delivery received with only cancelled shipments counts oncΓÇª
+    136|     const { app, org, auth, ship, cancel, stats } = await setup();
+    137|     expect((await cancel(await ship())).status).toBe(200);
+       |                                                 ^
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  13:28:25
+   Duration  6.41s (tests 54%, import 24%, setup 11%, transform 10%)
+
+    138|     const po = await request(app).get(`/api/v1/procurement/purchase-orΓÇª
+    139|     const received = await request(app)
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[7/8]ΓÄ»
+
+ FAIL  tests/integration/closeout/l2-shipment-cancel.test.js > shipment cancellation (L2) > P2, K5: an order is not 
+cancelled with a shipment on its way or delivered but not received
+AssertionError: expected 'Purchase order has a shipment on its ΓÇª' to match /cancel the shipment/i
+
+- Expected:
+/cancel the shipment/i
+
++ Received:
+"Purchase order has a shipment on its way; wait until it is delivered"
+
+ Γ¥» tests/integration/closeout/l2-shipment-cancel.test.js:165:41
+    163|     const onTheWay = await cancelPo();
+    164|     expect(onTheWay.status).toBe(409);
+    165|     expect(onTheWay.body.error.message).toMatch(/cancel the shipment/iΓÇª
+       |                                         ^
+    166|     await track(shp, 'deliver');
+    167|     const delivered = await cancelPo();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[8/8]ΓÄ»
+
+
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : stderr | tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > asks for confirmation, then cancels 
+with the shipment version
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...hipment version:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > dismissing the confirmation sends nothing
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > is offered only before the last leg; finished 
+shipments get no tracking actions
+[MSW] Warning: intercepted a request without a matching request handler:
+
+  • GET http://localhost:4000/socket.io/?EIO=4&transport=websocket
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ❯ tests/ShipmentCancel.test.jsx (4 tests | 3 failed) 490ms
+   ❯ cancelling a shipment (L2) (4)
+     × asks for confirmation, then cancels with the shipment version 256ms
+     × dismissing the confirmation sends nothing 58ms
+     × is offered only before the last leg; finished shipments get no tracking actions 110ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > asks for confirmation, then cancels with the 
+shipment version
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel Shipment"
+
+Here are the accessible roles:
+
+  cell:
+
+  Name "SHP-a":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "PO-1":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "SIM-EXPRESS · TRK-a":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "IN_TRANSIT":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "1 Feb 2026":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "Advance Simulate Delay Mark Delivered Predict Delay Risk History (0)":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Advance":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 
+dark:hover:bg-slate-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Simulate Delay":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 
+dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mark Delivered":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 
+dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Predict Delay Risk":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded bg-sky-700 px-2 py-1 text-xs font-medium text-white hover:bg-sky-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "History (0)":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 
+dark:hover:bg-slate-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<tr[39m
+  [33mclass[39m=[32m"hover:bg-slate-50/70 dark:hover:bg-slate-800/40"[39m
+[36m>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mSHP-a[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mPO-1[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mSIM-EXPRESS · TRK-a[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-slate-100 
+text-slate-700 dark:bg-slate-800 dark:text-slate-300"[39m
+      [36m>[39m
+        [0mIN_TRANSIT[0m
+      [36m</span>[39m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0m1 Feb 2026[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-wrap gap-1.5"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 
+dark:border-slate-700 dark:hover:bg-slate-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mAdvance[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 
+dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mSimulate Delay[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 
+dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mMark Delivered[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded bg-sky-700 px-2 py-1 text-xs font-medium text-white hover:bg-sky-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mPredict Delay Risk[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 
+dark:border-slate-700 dark:hover:bg-slate-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mHistory ([0m
+        [0m0[0m
+        [0m)[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ShipmentCancel.test.jsx:45:39
+     43|     renderAppAt('/shipments', { handlers: handlers(calls) });
+     44|     const row = (await screen.findByText('SHP-a')).closest('tr');
+     45|     await userEvent.click(within(row).getByRole('button', { name: 'Can…
+       |                                       ^
+     46|     const dialog = await screen.findByRole('dialog', { name: 'Cancel s…
+     47|     expect(calls).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > dismissing the confirmation sends nothing
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel Shipment"
+
+Here are the accessible roles:
+
+  cell:
+
+  Name "SHP-a":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "PO-1":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "SIM-EXPRESS · TRK-a":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "IN_TRANSIT":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "1 Feb 2026":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------cell:
+
+  Name "Advance Simulate Delay Mark Delivered Predict Delay Risk History (0)":
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Advance":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 
+dark:hover:bg-slate-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Simulate Delay":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 
+dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mark Delivered":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 
+dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Predict Delay Risk":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded bg-sky-700 px-2 py-1 text-xs font-medium text-white hover:bg-sky-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "History (0)":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 
+dark:hover:bg-slate-800"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<tr[39m
+  [33mclass[39m=[32m"hover:bg-slate-50/70 dark:hover:bg-slate-800/40"[39m
+[36m>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mSHP-a[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mPO-1[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0mSIM-EXPRESS · TRK-a[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-slate-100 
+text-slate-700 dark:bg-slate-800 dark:text-slate-300"[39m
+      [36m>[39m
+        [0mIN_TRANSIT[0m
+      [36m</span>[39m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [0m1 Feb 2026[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mclass[39m=[32m"whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-wrap gap-1.5"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 
+dark:border-slate-700 dark:hover:bg-slate-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mAdvance[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 
+dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  13:33:18
+   Duration  2.92s (environment 32%, import 32%, tests 18%, setup 10%, transform 8%)
+        [0mSimulate Delay[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 
+dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mMark Delivered[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded bg-sky-700 px-2 py-1 text-xs font-medium text-white hover:bg-sky-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mPredict Delay Risk[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 
+dark:border-slate-700 dark:hover:bg-slate-800"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mHistory ([0m
+        [0m0[0m
+        [0m)[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ShipmentCancel.test.jsx:62:39
+     60|     renderAppAt('/shipments', { handlers: handlers(calls) });
+     61|     const row = (await screen.findByText('SHP-a')).closest('tr');
+     62|     await userEvent.click(within(row).getByRole('button', { name: 'Can…
+       |                                       ^
+     63|     const dialog = await screen.findByRole('dialog');
+     64|     await userEvent.click(within(dialog).getByRole('button', { name: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/ShipmentCancel.test.jsx > cancelling a shipment (L2) > is offered only before the last leg; finished 
+shipments get no tracking actions
+AssertionError: expected <button type="button" …(1)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  class="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 
+dark:hover:bg-slate-800"
+  type="button"
+>
+  Advance
+</button>
+
+ ❯ tests/ShipmentCancel.test.jsx:76:76
+     74|     for (const id of ['c', 'd']) {
+     75|       expect(within(rowOf(id)).queryByRole('button', { name: 'Cancel S…
+     76|       expect(within(rowOf(id)).queryByRole('button', { name: 'Advance'…
+       |                                                                            ^
+     77|     }
+     78|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+

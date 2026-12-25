@@ -1,0 +1,45 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l2a-fallback-history-status.test.js (1 test | 1 failed) 817ms
+   Γ¥» fallback forecast history status (audit-3 L2) (1)
+     ├ù the cached forecast keeps its low-history status 213ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l2a-fallback-history-status.test.js > fallback forecast history status (audit-3 L2) 
+> the cached forecast keeps its low-history status
+AssertionError: expected { product: { ΓÇª(6) }, ΓÇª(14) } to match object { stale: true, ΓÇª(2) }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "historyWeeks": 3,
+    "stale": true,
+-   "status": "low_history",
+  }
+
+ Γ¥» tests/integration/closeout/l2a-fallback-history-status.test.js:63:32
+     61|     const fallback = await ask();
+     62|     expect(fallback.status).toBe(200);
+     63|     expect(fallback.body.data).toMatchObject({
+       |                                ^
+     64|       stale: true,
+     65|       status: 'low_history',
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:09:35
+   Duration  4.61s (import 39%, tests 25%, setup 19%, transform 18%)
+

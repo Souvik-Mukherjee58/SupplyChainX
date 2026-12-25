@@ -68,8 +68,8 @@ export async function deliverNotification({ io, redisPublisher, notification, or
 
 /**
  * Bring one user's open sockets in line with a change: a new role moves them to that role's
- * room; revoked sessions disconnect them. Idempotent, so applying it twice (locally, and again
- * when it comes back over pub/sub) is harmless.
+ * room; revoked sessions disconnect them. Applied once per replica: the one that made the change
+ * applies it locally and skips its own pub/sub copy (R2).
  * @param {import('socket.io').Server | null | undefined} io
  * @param {UserSocketEvent} event
  */
@@ -88,6 +88,8 @@ export async function applyUserSocketEvent(io, event) {
     socket.join(roleRoom(event.orgId, event.role));
     socket.data.user = { ...socket.data.user, role: event.role };
   }
+  // G11: the user's open apps reload their session (token and permissions) for the new role.
+  io.to(room).emit('session:role_changed', { role: event.role });
 }
 
 /**
@@ -106,7 +108,11 @@ export function createUserSocketEvents({ getIo, redisClient = null, logger = nul
       try {
         await applyUserSocketEvent(getIo(), event);
         if (redisClient && redisClient.status === 'ready') {
-          await redisClient.publish(NOTIFICATIONS_CHANNEL, JSON.stringify({ userEvent: event }));
+          // R2: named, so this replica skips its own copy (F5's rule): it already applied the event.
+          await redisClient.publish(
+            NOTIFICATIONS_CHANNEL,
+            JSON.stringify({ origin: REPLICA_ID, userEvent: event })
+          );
         }
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);

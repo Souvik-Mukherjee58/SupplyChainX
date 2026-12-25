@@ -167,6 +167,14 @@ export function AuthProvider({ children }) {
   }, [clearAuth, setUser, setOrganization, setPermissions, setBootstrapping]);
 
   const actions = useAuthActions(applyAuthData, clearAuth);
+  // G11: after a role change pushed by the server, reload the token and the permissions.
+  const reloadSession = useCallback(async () => {
+    await refreshAccessToken();
+    const me = await fetchMeRequest();
+    setUser(me.user);
+    setOrganization(me.organization);
+    setPermissions(me.permissions);
+  }, [setUser, setOrganization, setPermissions]);
 
   return (
     <AuthContext.Provider
@@ -176,6 +184,7 @@ export function AuthProvider({ children }) {
         permissions,
         bootstrapping,
         isAuthenticated: Boolean(user),
+        reloadSession,
         ...actions,
       }}
     >

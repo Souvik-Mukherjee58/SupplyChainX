@@ -1,0 +1,33 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/l6a-anomaly-parking-backfill.test.js (0 test)
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Suites 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/l6a-anomaly-parking-backfill.test.js [ 
+tests/integration/closeout/l6a-anomaly-parking-backfill.test.js ]
+Error: Cannot find module '../../../scripts/migrations/backfillAnomalyCheckParking.js' imported from 
+A:/SupplyChainX/backend/tests/integration/closeout/l6a-anomaly-parking-backfill.test.js
+ Γ¥» tests/integration/closeout/l6a-anomaly-parking-backfill.test.js:4:1
+      2| import mongoose from 'mongoose';
+      3| import { describe, expect, it } from 'vitest';
+      4| import { migrateAnomalyCheckParking } from '../../../scripts/migrationΓÇª
+       | ^
+      5| import { OutboxEvent } from '../../../src/queues/models.js';
+      6| import { queueRepository } from '../../../src/queues/repository.js';
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:17:13
+   Duration  2.02s (setup 97%, worker 1%, transform 1%)
+

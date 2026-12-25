@@ -9,6 +9,7 @@ import { executePredictDeliveryDelay } from './delayPredictor.js';
 import { shipmentRepository } from './repository.js';
 import { forbiddenEdits } from './shipmentStateMachine.js';
 import { createShipmentInSession, syncTrackingInSession } from './shipmentTxHelpers.js';
+import { cancelShipmentInSession } from './cancelShipment.js';
 
 /** @typedef {import('../../types/common.js').RedisClientLike} RedisClientLike */
 /** @typedef {import('../../types/common.js').IdLike} IdLike */
@@ -181,6 +182,21 @@ export const shipmentService = {
       orgId,
     });
     return nextDoc;
+  },
+
+  /**
+   * L2: cancel a shipment, then announce it like a tracking update.
+   * @param {Parameters<typeof cancelShipmentInSession>[0] & {
+   *   io?: SocketServerLike | null | undefined,
+   *   redisPublisher?: RedisClientLike | null | undefined
+   * }} params
+   */
+  async cancel({ io = null, redisPublisher = null, ...params }) {
+    const { cancelled, notification } = await withTransaction((session) =>
+      cancelShipmentInSession(params, session)
+    );
+    await deliverNotification({ io, redisPublisher, notification, orgId: params.orgId });
+    return cancelled;
   },
 
   /** @param {Parameters<typeof executePredictDeliveryDelay>[0]} params */

@@ -30,7 +30,7 @@ import { shipmentRepository } from '../shipments/repository.js';
  *   load: (id: string, orgId: IdLike, session: import('../../types/common.js').MongoSession) => Promise<any>,
  *   update: (params: any, session: import('../../types/common.js').MongoSession) => Promise<any>,
  *   number: (doc: any) => string,
- *   inUse: (doc: any, orgId: IdLike, session: import('../../types/common.js').MongoSession) => Promise<boolean>
+ *   blocker: (doc: any, orgId: IdLike, session: import('../../types/common.js').MongoSession) => Promise<string | null>
  * }} CancelTarget
  */
 
@@ -40,13 +40,18 @@ const PURCHASE_ORDER = {
   action: 'purchase_order.cancel',
   resource: 'purchase_orders',
   canCancel: (status) => canTransitionPo(status, 'CANCELLED'),
-  // M2: a shipment still on its way would be orphaned (and later counted for a cancelled order).
-  inUse: (doc, orgId, session) =>
-    shipmentRepository.existsForPurchaseOrder(
-      { orgId, purchaseOrderId: doc._id },
-      { active: true },
-      session
-    ),
+  // M2, P2, K5: an order is not cancelled while a shipment is on its way (cancel the shipment
+  // first) or after one was delivered (its goods are there: receive them, then close the order).
+  blocker: async (doc, orgId, session) => {
+    const ref = { orgId, purchaseOrderId: doc._id };
+    if (await shipmentRepository.existsForPurchaseOrder(ref, { active: true }, session)) {
+      return 'Purchase order has a shipment on its way; cancel the shipment first';
+    }
+    if (await shipmentRepository.existsForPurchaseOrder(ref, { delivered: true }, session)) {
+      return 'Purchase order has a delivered shipment; receive the goods and close the order instead';
+    }
+    return null;
+  },
   load: (id, orgId, session) =>
     procurementRepository.findPurchaseOrderByIdAndOrg(id, orgId, session),
   update: (params, session) => procurementRepository.updatePurchaseOrderVersioned(params, session),
@@ -59,7 +64,7 @@ const REQUISITION = {
   action: 'requisition.cancel',
   resource: 'requisitions',
   canCancel: (status) => canTransitionRequisition(status, 'CANCELLED'),
-  inUse: async () => false,
+  blocker: async () => null,
   load: (id, orgId, session) => procurementRepository.findRequisitionByIdAndOrg(id, orgId, session),
   update: (params, session) => procurementRepository.updateRequisitionVersioned(params, session),
   number: (doc) => doc.reqNumber,
@@ -83,13 +88,8 @@ function cancelDocument({ orgId, actorUserId, actorRole, id, version, requestId 
         `Cannot cancel a ${String(current.status)} ${target.label.toLowerCase()}`
       );
     }
-    if (await target.inUse(current, orgId, session)) {
-      throw new AppError(
-        409,
-        'IN_USE',
-        `${target.label} has a shipment on its way; wait until it is delivered`
-      );
-    }
+    const blocked = await target.blocker(current, orgId, session);
+    if (blocked) throw new AppError(409, 'IN_USE', blocked);
     const updated = await target.update(
       {
         id,

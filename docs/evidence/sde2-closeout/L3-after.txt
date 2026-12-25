@@ -1,0 +1,19 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : Not implemented: navigation to another Document
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...nother Document:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ Test Files  5 passed (5)
+      Tests  101 passed (101)
+   Start at  13:48:24
+   Duration  21.95s (tests 57%, environment 19%, import 15%, setup 6%, transform 2%)
+
+    Isolate  5 workers spawned ┬╖ ~962ms startup each (spawn + environment, per file)
+             at least ~3.85s faster with isolate: false ΓÇö reuses workers across files instead of one per file
+
