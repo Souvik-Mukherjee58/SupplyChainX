@@ -372,7 +372,7 @@ jobs:
       - name: Dashboard summaries by source (cache hit rate) and stock-row queue waits during the smoke run
         if: always()
         run: |
-          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics').then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => /^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n')))"
+          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/metrics', { headers: { 'x-metrics-token': process.env.METRICS_TOKEN } }).then((r) => r.text()).then((t) => console.log(t.split('\n').filter((l) => /^supplychainx_(dashboard_summary_total|row_queue_wait_seconds|transaction_attempts)/.test(l)).join('\n')))"
       - name: Fuzz every list and filter parameter (0 x 5xx required)
         run: node scripts/fuzz/fuzz-api.mjs http://localhost:4000
       - name: Tear down compose stack
