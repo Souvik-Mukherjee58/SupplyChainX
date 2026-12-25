@@ -5,7 +5,7 @@ import { apiRequest } from './client.js';
 /** @template T @typedef {import('../types/api.js').ApiEnvelope<T>} ApiEnvelope */
 
 /** At most this many pages (5,000 options at the API's 100 per page) for one dropdown. */
-export const MAX_DROPDOWN_PAGES = 50;
+const MAX_DROPDOWN_PAGES = 50;
 
 /**
  * @template T
