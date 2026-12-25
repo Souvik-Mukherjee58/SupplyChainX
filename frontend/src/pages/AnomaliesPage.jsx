@@ -5,7 +5,11 @@ import { DataTable } from '../components/DataTable.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useAuth } from '../context/hooks.js';
-import { useAcknowledgeAnomaly, useAnomaliesList } from '../hooks/useOperationsQueries.js';
+import {
+  useAcknowledgeAnomaly,
+  useAnomaliesList,
+  useResolveAnomaly,
+} from '../hooks/useOperationsQueries.js';
 import { hasPermission } from '../permissions/rbac.js';
 import { formatDate } from '../utils/formatters.js';
 
@@ -13,11 +17,43 @@ import { formatDate } from '../utils/formatters.js';
 /** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
 
 /**
+ * The actions an alert still allows (L3): acknowledge while OPEN, resolve while OPEN or
+ * ACKNOWLEDGED, none once RESOLVED.
+ * @param {{ row: AnomalyAlertDto, onAcknowledge: (id: string) => void, onResolve: (id: string) => void }} props
+ */
+function AnomalyActions({ row, onAcknowledge, onResolve }) {
+  if (row.status === 'RESOLVED') return <span className="text-xs text-slate-500">Resolved</span>;
+  return (
+    <div className="flex items-center gap-2">
+      {row.status === 'OPEN' ? (
+        <button
+          type="button"
+          onClick={() => onAcknowledge(row._id)}
+          className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
+        >
+          Acknowledge
+        </button>
+      ) : (
+        <span className="text-xs text-slate-500">Acknowledged</span>
+      )}
+      <button
+        type="button"
+        onClick={() => onResolve(row._id)}
+        className="rounded border border-emerald-300 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+      >
+        Resolve
+      </button>
+    </div>
+  );
+}
+
+/**
  * @param {boolean} canAck
  * @param {(id: string) => void} onAcknowledge
+ * @param {(id: string) => void} onResolve
  * @returns {TableColumn<AnomalyAlertDto>[]}
  */
-function buildAnomalyColumns(canAck, onAcknowledge) {
+function buildAnomalyColumns(canAck, onAcknowledge, onResolve) {
   /** @type {TableColumn<AnomalyAlertDto>[]} */
   const base = [
     {
@@ -55,18 +91,7 @@ function buildAnomalyColumns(canAck, onAcknowledge) {
     {
       key: 'actions',
       header: 'Actions',
-      render: (r) =>
-        r.status === 'OPEN' ? (
-          <button
-            type="button"
-            onClick={() => onAcknowledge(r._id)}
-            className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
-          >
-            Acknowledge
-          </button>
-        ) : (
-          <span className="text-xs text-slate-500">Acknowledged</span>
-        ),
+      render: (r) => <AnomalyActions row={r} onAcknowledge={onAcknowledge} onResolve={onResolve} />,
     },
   ];
 }
@@ -109,7 +134,12 @@ export function AnomaliesPage() {
   const canAck = hasPermission(permissions, 'anomalies', 'acknowledge');
   const query = useAnomaliesList(page, statusFilter);
   const ackMut = useAcknowledgeAnomaly();
-  const columns = buildAnomalyColumns(canAck, (id) => ackMut.mutate(id));
+  const resolveMut = useResolveAnomaly();
+  const columns = buildAnomalyColumns(
+    canAck,
+    (id) => ackMut.mutate(id),
+    (id) => resolveMut.mutate(id)
+  );
 
   return (
     <div className="space-y-6">
@@ -134,6 +164,7 @@ export function AnomaliesPage() {
           <option value="">All Statuses</option>
           <option value="OPEN">OPEN</option>
           <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+          <option value="RESOLVED">RESOLVED</option>
         </select>
       </div>
       <AnomaliesTableSection query={query} columns={columns} onPageChange={setPage} />

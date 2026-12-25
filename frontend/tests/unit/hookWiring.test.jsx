@@ -21,6 +21,7 @@ import {
 import { useNotificationFeed } from '../../src/hooks/useNotificationFeed.js';
 import {
   useAcknowledgeAnomaly,
+  useResolveAnomaly,
   useAnomaliesList,
   useCreateInviteMutation,
   useDlqRecords,
@@ -476,6 +477,14 @@ const MUTATION_CASES = [
     useCase: () => useAcknowledgeAnomaly(),
     run: (r) => r.mutate('a1'),
     call: ['/anomalies/a1/acknowledge', { method: 'POST', body: { notes: 'Reviewed by manager' } }],
+    invalidates: ['["anomalies"]', '["notifications"]'],
+  },
+  {
+    // L3 (overnight 5)
+    name: 'resolve anomaly',
+    useCase: () => useResolveAnomaly(),
+    run: (r) => r.mutate('a1'),
+    call: ['/anomalies/a1/resolve', { method: 'POST', body: { notes: 'Resolved by manager' } }],
     invalidates: ['["anomalies"]', '["notifications"]'],
   },
   {

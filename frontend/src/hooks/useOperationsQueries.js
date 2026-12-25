@@ -45,6 +45,22 @@ export function useAcknowledgeAnomaly() {
   });
 }
 
+/** L3 (overnight 5): resolve an OPEN or ACKNOWLEDGED alert. */
+export function useResolveAnomaly() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (/** @type {string} */ id) =>
+      apiRequest(`/anomalies/${id}/resolve`, {
+        method: 'POST',
+        body: { notes: 'Resolved by manager' },
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['anomalies'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    },
+  });
+}
+
 /**
  * @param {number} page
  * @param {string} statusFilter
