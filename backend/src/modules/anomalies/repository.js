@@ -120,10 +120,16 @@ export const anomalyRepository = {
   },
 
   /**
-   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string }} params
+   * @param {{ orgId: IdLike, modelName: string, entityType: string, entityId: string, output?: Record<string, unknown> }} params
    */
-  async findLatestPredictionLog({ orgId, modelName, entityType, entityId }) {
-    return PredictionLog.findOne(scopedOrgFilter(orgId, { modelName, entityType, entityId }))
+  async findLatestPredictionLog({ orgId, modelName, entityType, entityId, output = {} }) {
+    // F18: `output` narrows the match to logs of the same request (e.g. warehouse and horizon).
+    const outputMatch = Object.fromEntries(
+      Object.entries(output).map(([key, value]) => [`output.${key}`, value])
+    );
+    return PredictionLog.findOne(
+      scopedOrgFilter(orgId, { modelName, entityType, entityId, ...outputMatch })
+    )
       .sort({ createdAt: -1 })
       .lean();
   },
