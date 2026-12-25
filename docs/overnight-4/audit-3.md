@@ -51,3 +51,13 @@ Highest severity found: **medium**.
 - **Declined forecasts (G5):** `insufficient_history` answers are not logged. The fallback requires `forecast.0` to exist. Accuracy excludes legacy logs with no points and a zero total.
 - **Outbox blockers (G6):** `blockerLookup` and `busyAggregates` encode the same rule (DISPATCHED always blocks; DEAD_LETTER blocks unless `parkOnDeadLetter: false`). Unkeyed events never match a blocker and are not excluded by `$nin`. Grouping by `(orgId, aggregateKey)` before the lookup gives the same tenant heads as before, with fewer lookups. `markOutboxDispatched` is conditional on PENDING. DLQ replay of a non-parking anomaly check runs inline and marks the outbox event COMPLETED, so it never puts two events of one aggregate in flight.
 - **Movement outbox:** the anomaly-check and low-stock events use separate aggregate keys per stock position, only anomaly checks are non-parking, and both are created in the movement's transaction.
+
+## Fixes (J6)
+
+| ID    | Severity | Status | Test                                                                  | Fix commit | What changed                                                                                                                                                                                    |
+| ----- | -------- | ------ | --------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1    | Medium   | Fixed  | `backend/tests/integration/audit2/m1-m2-cancel-and-shipments.test.js` | caebbbc    | No shipment can be created for a CANCELLED purchase order.                                                                                                                                      |
+| M2    | Medium   | Fixed  | same                                                                  | caebbbc    | A purchase order with a shipment that is not DELIVERED or CANCELLED cannot be cancelled (409 `IN_USE`).                                                                                         |
+| L1–L7 | Low      | Open   | —                                                                     | —          | Not fixed in this run. L1: the Cancel button uses the same approve permission as the existing Reject button. L6: no migration for anomaly checks dead-lettered before G6. Listed in the report. |
+
+A fourth focused audit (`audit-4.md`) reviewed the M1 and M2 changes.

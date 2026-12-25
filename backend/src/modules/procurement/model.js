@@ -179,6 +179,9 @@ const purchaseOrderSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    // K1/K2: bumped by every new shipment, so shipment creation and a cancel, close or receipt
+    // of the same order write the same document and cannot both commit on stale reads.
+    shipmentGuard: { type: Number, default: 0 },
     ...CANCELLED_FIELDS,
     items: {
       type: [poItemSchema],

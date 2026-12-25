@@ -87,7 +87,7 @@ function cancelDocument({ orgId, actorUserId, actorRole, id, version, requestId 
       throw new AppError(
         409,
         'IN_USE',
-        `${target.label} has a shipment on its way; deliver or cancel the shipment first`
+        `${target.label} has a shipment on its way; wait until it is delivered`
       );
     }
     const updated = await target.update(
