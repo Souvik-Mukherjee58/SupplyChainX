@@ -11,6 +11,7 @@ import { useWarehouseMutations, useWarehousesList } from '../hooks/useMasterData
 import { hasPermission } from '../permissions/rbac.js';
 import { warehouseSchema } from '../schemas/index.js';
 import { settleHandled } from '../utils/mutations.js';
+import { ActionError } from '../components/ActionError.jsx';
 
 /** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
 /** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
@@ -105,6 +106,7 @@ function useWarehousesController() {
     modalOpen,
     setModalOpen,
     formError,
+    deleteMut,
     setFormError,
     query,
     form,
@@ -164,6 +166,8 @@ export function WarehousesPage() {
           ctrl.setPage(1);
         }}
       />
+      {/* G12: a refused delete (409 IN_USE) says why. */}
+      <ActionError message={ctrl.deleteMut.error?.message ?? ''} />
       <WarehousesTableSection
         query={ctrl.query}
         columns={ctrl.columns}

@@ -11,6 +11,7 @@ import { useSupplierMutations, useSuppliersList } from '../hooks/useMasterDataQu
 import { hasPermission } from '../permissions/rbac.js';
 import { supplierSchema } from '../schemas/index.js';
 import { settleHandled } from '../utils/mutations.js';
+import { ActionError } from '../components/ActionError.jsx';
 
 /** @typedef {import('../schemas/index.js').SupplierFormValues} SupplierFormValues */
 /** @typedef {import('../types/api.js').SupplierDto} SupplierDto */
@@ -175,6 +176,7 @@ function useSuppliersController() {
     modalOpen,
     setModalOpen,
     formError,
+    deleteMut,
     setFormError,
     uploadNotice,
     query,
@@ -221,6 +223,8 @@ export function SuppliersPage() {
           {ctrl.uploadNotice}
         </p>
       )}
+      {/* G12: a refused delete (409 IN_USE) says why. */}
+      <ActionError message={ctrl.deleteMut.error?.message ?? ''} />
       <SuppliersTableSection
         query={ctrl.query}
         columns={ctrl.columns}

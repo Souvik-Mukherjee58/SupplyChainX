@@ -16,6 +16,7 @@ import { hasPermission } from '../permissions/rbac.js';
 import { productSchema } from '../schemas/index.js';
 import { formatPaise } from '../utils/formatters.js';
 import { settleHandled } from '../utils/mutations.js';
+import { ActionError } from '../components/ActionError.jsx';
 
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @template T @typedef {import('../types/operations.js').TableColumn<T>} TableColumn */
@@ -113,6 +114,7 @@ function useProductsController() {
     modalOpen,
     setModalOpen,
     formError,
+    deleteMut,
     setFormError,
     query,
     suppliersQuery,
@@ -155,6 +157,8 @@ export function ProductsPage() {
         }}
         className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
       />
+      {/* G12: a refused delete (409 IN_USE) says why. */}
+      <ActionError message={ctrl.deleteMut.error?.message ?? ''} />
       <ProductsTableSection query={ctrl.query} columns={ctrl.columns} onPageChange={ctrl.setPage} />
       <ProductFormModal
         open={ctrl.modalOpen}
