@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/closeout/k7-delete-with-shipment.test.js (1 test | 1 failed) 942ms
+   Γ¥» deletes with a shipment in transit (K7) (1)
+     ├ù refuses to delete the supplier or warehouse of a shipment on its way 330ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/closeout/k7-delete-with-shipment.test.js > deletes with a shipment in transit (K7) > refuses 
+to delete the supplier or warehouse of a shipment on its way
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ Γ¥» tests/integration/closeout/k7-delete-with-shipment.test.js:24:29
+     22|
+     23|     const supplier = await request(app).delete(`/api/v1/suppliers/${orΓÇª
+     24|     expect(supplier.status).toBe(409);
+       |                             ^
+     25|     expect(supplier.body.error.code).toBe('IN_USE');
+     26|     const warehouse = await request(app)
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:12:42
+   Duration  4.65s (import 37%, tests 28%, setup 19%, transform 15%)
+
