@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit2/g16-shipment-delete-permission.test.js (1 test | 1 failed) 968ms
+   Γ¥» shipment delete permission (G16) (1)
+     ├ù a supply chain manager cannot delete a shipment; the owner can 345ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit2/g16-shipment-delete-permission.test.js > shipment delete permission (G16) > a supply 
+chain manager cannot delete a shipment; the owner can
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ Γ¥» tests/integration/audit2/g16-shipment-delete-permission.test.js:32:30
+     30|       .delete(`/api/v1/shipments/${shp.body.data._id}`)
+     31|       .set(manager);
+     32|     expect(byManager.status).toBe(403);
+       |                              ^
+     33|     const byOwner = await request(app).delete(`/api/v1/shipments/${shpΓÇª
+     34|     expect(byOwner.status).toBe(200);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:48:36
+   Duration  4.50s (import 36%, tests 30%, setup 20%, transform 14%)
+
