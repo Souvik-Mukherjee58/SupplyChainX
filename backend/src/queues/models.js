@@ -33,6 +33,12 @@ const outboxEventSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    // G6: false when a dead letter of this event must not hold back the later events of its
+    // aggregate (they are independent work, still run one at a time while live).
+    parkOnDeadLetter: {
+      type: Boolean,
+      default: true,
+    },
     status: {
       type: String,
       enum: ['PENDING', 'DISPATCHED', 'COMPLETED', 'DEAD_LETTER'],

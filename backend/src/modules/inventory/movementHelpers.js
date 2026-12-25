@@ -40,12 +40,15 @@ async function emitMovementOutbox({
   const normRequestId = requestId ? String(requestId) : null;
   // Each kind of follow-up work is ordered per stock position, but the kinds are independent: a
   // stuck or dead-lettered anomaly check (for example, ML down) must never hold back a reorder.
+  // G6: a dead-lettered anomaly check does not park the next ones either: each scores its own
+  // movement, so they keep running one at a time while the dead letter waits for a replay.
   const position = `inventory:${orgId.toString()}:${product._id.toString()}:${warehouse._id.toString()}`;
   /** @type {Array<Record<string, unknown>>} */
   const outboxDocs = [
     {
       orgId,
       aggregateKey: `${position}:anomaly_check`,
+      parkOnDeadLetter: false,
       eventType: 'inventory.anomaly_check',
       eventKey: `anomaly_check:${movement._id.toString()}`,
       requestId: normRequestId,

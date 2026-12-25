@@ -1,7 +1,7 @@
 // Purpose: Persistence for outbox, processed-job and dead-letter records.
 // @ts-check
 import { DeadLetterRecord, OutboxEvent, ProcessedJob } from './models.js';
-import { buildDispatchRound } from './outboxRound.js';
+import { blockerLookup, buildDispatchRound } from './outboxRound.js';
 import { scopedOrgFilter } from '../utils/tenantScope.js';
 
 /** @typedef {import('../types/common.js').IdLike} IdLike */
@@ -17,37 +17,25 @@ export const dispatchableQueries = {
    * `limit` tenants. An event waiting behind a DISPATCHED or DEAD_LETTER event of its aggregate
    * does not count (audit-1 F3): tenants whose pending work is all blocked cannot take a round's
    * slots, and they count again as soon as the blocker completes. The lookup uses the
-   * { aggregateKey, status } index.
+   * { aggregateKey, status } index and runs once per pending aggregate (G6).
    * @param {number} limit
    */
   tenantHeads(limit) {
     return OutboxEvent.aggregate([
       { $match: { status: 'PENDING' } },
       { $sort: { status: 1, orgId: 1, createdAt: 1 } },
+      // G6 (J6): one row per pending aggregate (unkeyed events share one per tenant), so the
+      // blocker lookup below runs once per aggregate, not once per pending event.
       {
-        $lookup: {
-          from: OutboxEvent.collection.name,
-          let: { key: '$aggregateKey' },
-          pipeline: [
-            {
-              $match: {
-                $expr: {
-                  $and: [
-                    { $ne: ['$$key', null] },
-                    { $eq: ['$aggregateKey', '$$key'] },
-                    { $in: ['$status', ['DISPATCHED', 'DEAD_LETTER']] },
-                  ],
-                },
-              },
-            },
-            { $limit: 1 },
-            { $project: { _id: 1 } },
-          ],
-          as: 'blockers',
+        $group: {
+          _id: { orgId: '$orgId', aggregateKey: '$aggregateKey' },
+          oldest: { $first: '$createdAt' },
         },
       },
+      { $project: { _id: 0, orgId: '$_id.orgId', aggregateKey: '$_id.aggregateKey', oldest: 1 } },
+      blockerLookup(OutboxEvent.collection.name),
       { $match: { blockers: { $size: 0 } } },
-      { $group: { _id: '$orgId', oldest: { $first: '$createdAt' } } },
+      { $group: { _id: '$orgId', oldest: { $min: '$oldest' } } },
       { $sort: { oldest: 1, _id: 1 } },
       { $limit: limit },
     ]);
@@ -65,6 +53,8 @@ export const dispatchableQueries = {
         status: { $in: ['DISPATCHED', 'DEAD_LETTER'] },
         orgId: { $in: orgIds },
         aggregateKey: { $ne: null },
+        // G6: an in-flight event always blocks; a dead letter only if it parks its aggregate.
+        $or: [{ status: 'DISPATCHED' }, { parkOnDeadLetter: { $ne: false } }],
       })
         // No hint: `distinct` accepts one only from MongoDB 7.1, and production runs 7.0. The
         // { status, orgId, ... } index serves the status and org bounds without it.

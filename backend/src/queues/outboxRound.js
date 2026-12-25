@@ -63,3 +63,44 @@ export async function buildDispatchRound(queries, limit) {
   );
   return interleave(perTenant, limit);
 }
+
+/**
+ * The $lookup stage that finds what blocks a pending aggregate (F3, G6): an in-flight event of
+ * the same aggregate, or a dead letter that parks it (anomaly checks do not).
+ * @param {string} collection the outbox collection's name
+ */
+export function blockerLookup(collection) {
+  return {
+    $lookup: {
+      from: collection,
+      let: { key: '$aggregateKey' },
+      pipeline: [
+        {
+          $match: {
+            $expr: {
+              $and: [
+                { $ne: ['$$key', null] },
+                { $eq: ['$aggregateKey', '$$key'] },
+                {
+                  $or: [
+                    { $eq: ['$status', 'DISPATCHED'] },
+                    // G6: a dead letter blocks unless it was emitted as not parking.
+                    {
+                      $and: [
+                        { $eq: ['$status', 'DEAD_LETTER'] },
+                        { $ne: ['$parkOnDeadLetter', false] },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          },
+        },
+        { $limit: 1 },
+        { $project: { _id: 1 } },
+      ],
+      as: 'blockers',
+    },
+  };
+}
