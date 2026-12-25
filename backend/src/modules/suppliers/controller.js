@@ -63,12 +63,17 @@ async function handleSupplierUpdate(req, res) {
 }
 
 /**
+ * @param {Pick<AppConfig, 'UPLOAD_DIR'>} config
  * @param {AuthenticatedRequest} req
  * @param {ExpressResponse} res
  */
-async function handleSupplierRemove(req, res) {
+async function handleSupplierRemove(config, req, res) {
   const actor = getActorContext(req);
-  const result = await supplierService.remove({ ...actor, id: String(req.params['id'] ?? '') });
+  const result = await supplierService.remove({
+    ...actor,
+    id: String(req.params['id'] ?? ''),
+    uploadDir: config.UPLOAD_DIR,
+  });
   await invalidateDashboardCache(req.app?.locals?.redisClient, actor.orgId);
   return sendSuccess(res, result);
 }
@@ -127,7 +132,11 @@ export function createSupplierController(config) {
     },
 
     update: handleSupplierUpdate,
-    remove: handleSupplierRemove,
+    /**
+     * @param {AuthenticatedRequest} req
+     * @param {ExpressResponse} res
+     */
+    remove: (req, res) => handleSupplierRemove(config, req, res),
 
     uploadDocument: async (
       /** @type {AuthenticatedRequest} */ req,
