@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ Γ¥» tests/integration/audit/f32-request-id-format.test.js (1 test | 1 failed) 668ms
+   Γ¥» X-Request-Id format (F32) (1)
+     ├ù keeps well-formed ids and replaces the rest 77ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/integration/audit/f32-request-id-format.test.js > X-Request-Id format (F32) > keeps well-formed ids and 
+replaces the rest
+AssertionError: expected 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxΓÇª' to match /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-ΓÇª/
+
+- Expected:
+/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
++ Received:
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+ Γ¥» tests/integration/audit/f32-request-id-format.test.js:17:31
+     15|     expect(await idOf('svc.gw:4f2_a-1')).toBe('svc.gw:4f2_a-1');
+     16|     for (const bad of ['x'.repeat(65), 'has space', 'quote"d', '<scripΓÇª
+     17|       expect(await idOf(bad)).toMatch(UUID);
+       |                               ^
+     18|     }
+     19|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:51:38
+   Duration  4.06s (import 41%, tests 24%, setup 20%, transform 14%)
+
