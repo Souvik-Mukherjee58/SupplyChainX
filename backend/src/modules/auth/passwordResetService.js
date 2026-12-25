@@ -36,11 +36,30 @@ const invalidToken = () =>
  */
 
 /**
- * Always resolves the same way, so the answer does not tell whether the address exists.
+ * The least time a reset request takes (F29): an unknown address answers no sooner than a known
+ * one, whose token write normally fits well inside it.
+ */
+const RESET_REQUEST_FLOOR_MS = 300;
+
+/**
+ * Always resolves the same way and in about the same time, so neither the answer nor its timing
+ * tells whether the address exists (F29).
  * @param {ResetDeps} deps
  * @param {{ email: string }} params
  */
-async function requestReset({ config, delivery, logger }, { email }) {
+async function requestReset(deps, { email }) {
+  const floor = new Promise((resolve) => setTimeout(resolve, RESET_REQUEST_FLOOR_MS));
+  await issueResetToken(deps, email);
+  await floor;
+}
+
+/**
+ * Write a token for an active account and start its delivery. The delivery is not awaited: a
+ * slow mail provider would otherwise show in the response time (F29); a failure is logged.
+ * @param {ResetDeps} deps
+ * @param {string} email
+ */
+async function issueResetToken({ config, delivery, logger }, email) {
   const user = await authRepository.findUserByEmail(email);
   if (!user || !user.isActive) return;
   const token = crypto.randomBytes(32).toString('base64url');
@@ -53,11 +72,16 @@ async function requestReset({ config, delivery, logger }, { email }) {
   );
   // A fragment, so the token never reaches a server or proxy access log.
   const resetUrl = `${config.CORS_ORIGIN}/reset-password#token=${encodeURIComponent(token)}`;
-  try {
-    await delivery.deliver({ userId: String(user._id), email: user.email, resetUrl, expiresAt });
-  } catch (err) {
+  const logFailure = (/** @type {unknown} */ err) => {
     const msg = err instanceof Error ? err.message : String(err);
     logger?.warn({ err: msg, userId: String(user._id) }, 'Password reset delivery failed');
+  };
+  try {
+    void Promise.resolve(
+      delivery.deliver({ userId: String(user._id), email: user.email, resetUrl, expiresAt })
+    ).catch(logFailure);
+  } catch (err) {
+    logFailure(err);
   }
 }
 
