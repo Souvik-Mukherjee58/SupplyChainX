@@ -45,7 +45,20 @@ async function setup() {
       .set(who)
       .send({ version: shp.version, reason: 'Supplier withdrew the load' });
   const stats = async () => Supplier.findById(org.supplierId).lean();
-  return { app, org, auth, member, ship, track, cancel, stats };
+  const receiveAll = async () => {
+    const po = await request(app).get(`/api/v1/procurement/purchase-orders/${org.poId}`).set(auth);
+    return request(app)
+      .post(`/api/v1/procurement/purchase-orders/${org.poId}/receive`)
+      .set(auth)
+      .send({
+        version: po.body.data.version,
+        items: po.body.data.items.map((/** @type {any} */ l) => ({
+          productId: String(l.productId?._id ?? l.productId),
+          quantityReceived: l.orderedQty,
+        })),
+      });
+  };
+  return { app, org, auth, member, ship, track, cancel, stats, receiveAll };
 }
 
 describe('shipment cancellation (L2)', () => {
@@ -133,19 +146,9 @@ describe('shipment cancellation (L2)', () => {
   });
 
   it('K6: a delivery received with only cancelled shipments counts once on receipt', async () => {
-    const { app, org, auth, ship, cancel, stats } = await setup();
+    const { ship, cancel, stats, receiveAll } = await setup();
     expect((await cancel(await ship())).status).toBe(200);
-    const po = await request(app).get(`/api/v1/procurement/purchase-orders/${org.poId}`).set(auth);
-    const received = await request(app)
-      .post(`/api/v1/procurement/purchase-orders/${org.poId}/receive`)
-      .set(auth)
-      .send({
-        version: po.body.data.version,
-        items: po.body.data.items.map((/** @type {any} */ l) => ({
-          productId: String(l.productId?._id ?? l.productId),
-          quantityReceived: l.orderedQty,
-        })),
-      });
+    const received = await receiveAll();
     expect(received.status).toBe(201);
     expect((await stats())?.totalDeliveries).toBe(1);
   });
@@ -167,5 +170,32 @@ describe('shipment cancellation (L2)', () => {
     const delivered = await cancelPo();
     expect(delivered.status).toBe(409);
     expect(delivered.body.error.message).toMatch(/receive/i);
+  });
+  it('R1: a shipment whose order was fully received is not cancelled; its delivery still counts once', async () => {
+    const { ship, track, cancel, stats, receiveAll } = await setup();
+    const shp = await ship();
+    expect((await receiveAll()).status).toBe(201);
+    // The receipt leaves the delivery to the shipment (A5), so the shipment must stay deliverable.
+    expect((await stats())?.totalDeliveries).toBe(0);
+    const refused = await cancel(shp);
+    expect(refused.status).toBe(409);
+    expect(refused.body.error.code).toBe('INVALID_STATE');
+    expect(refused.body.error.message).toMatch(/mark the shipment delivered/i);
+    expect((await track(shp, 'deliver')).status).toBe('DELIVERED');
+    expect((await stats())?.totalDeliveries).toBe(1);
+  });
+
+  it('R1: cancel and full receipt racing each other never lose the delivery', async () => {
+    const { ship, track, cancel, stats, receiveAll } = await setup();
+    const shp = await ship();
+    const [cancelled, received] = await Promise.all([cancel(shp), receiveAll()]);
+    expect(received.status).toBe(201);
+    if (cancelled.status === 200) {
+      expect((await stats())?.totalDeliveries).toBe(1);
+    } else {
+      expect(cancelled.status).toBe(409);
+      expect((await track(shp, 'deliver')).status).toBe('DELIVERED');
+      expect((await stats())?.totalDeliveries).toBe(1);
+    }
   });
 });
