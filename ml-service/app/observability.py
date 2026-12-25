@@ -149,7 +149,7 @@ def _is_internal_caller(request: Request, metrics_token: str) -> bool:
     """Only METRICS_TOKEN opens /metrics, and once it is set it is always required."""
     provided = _scrape_token(request)
     if metrics_token:
-        return bool(provided) and hmac.compare_digest(provided, metrics_token)
+        return bool(provided) and hmac.compare_digest(provided.encode(), metrics_token.encode())
     if provided or request.headers.get("x-forwarded-for"):
         return False
     host = request.client.host if request.client else ""

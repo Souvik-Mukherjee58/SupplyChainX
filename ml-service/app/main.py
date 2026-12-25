@@ -98,7 +98,8 @@ def _build_inference_routers(
         if (
             not configured
             or not x_internal_token
-            or not hmac.compare_digest(x_internal_token, configured)
+            # G14: compared as UTF-8 bytes; str comparison raises on non-ASCII input (a 500).
+            or not hmac.compare_digest(x_internal_token.encode(), configured.encode())
         ):
             raise AuthenticationError.invalid_internal_token()
 
