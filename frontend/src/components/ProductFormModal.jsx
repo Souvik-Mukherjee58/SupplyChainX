@@ -23,9 +23,9 @@ function ProductCoreFields({ register, errors }) {
           <input
             id="prod-sku"
             {...register('sku')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          {errors.sku && <p className="text-xs text-rose-600">{errors.sku.message}</p>}
+          {errors.sku && <p className="text-xs text-danger-strong">{errors.sku.message}</p>}
         </div>
         <div>
           <label htmlFor="prod-cat" className="block text-sm font-medium">
@@ -34,9 +34,11 @@ function ProductCoreFields({ register, errors }) {
           <input
             id="prod-cat"
             {...register('category')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          {errors.category && <p className="text-xs text-rose-600">{errors.category.message}</p>}
+          {errors.category && (
+            <p className="text-xs text-danger-strong">{errors.category.message}</p>
+          )}
         </div>
       </div>
       <div>
@@ -46,9 +48,9 @@ function ProductCoreFields({ register, errors }) {
         <input
           id="prod-name"
           {...register('name')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
-        {errors.name && <p className="text-xs text-rose-600">{errors.name.message}</p>}
+        {errors.name && <p className="text-xs text-danger-strong">{errors.name.message}</p>}
       </div>
     </>
   );
@@ -73,10 +75,10 @@ function ProductCostFields({ register, errors, watchedPaise }) {
             id="prod-cost"
             type="number"
             {...register('unitCostPaise')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
           {errors.unitCostPaise && (
-            <p className="text-xs text-rose-600">{errors.unitCostPaise.message}</p>
+            <p className="text-xs text-danger-strong">{errors.unitCostPaise.message}</p>
           )}
         </div>
         <div>
@@ -86,7 +88,7 @@ function ProductCostFields({ register, errors, watchedPaise }) {
           <input
             id="prod-unit"
             {...register('unit')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
       </div>
@@ -99,9 +101,9 @@ function ProductCostFields({ register, errors, watchedPaise }) {
             id="prod-rop"
             type="number"
             {...register('reorderPoint')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          <p className="mt-1 text-xs text-slate-500">Leave blank to use the default (10)</p>
+          <p className="mt-1 text-xs text-muted-foreground">Leave blank to use the default (10)</p>
         </div>
         <div>
           <label htmlFor="prod-ss" className="block text-sm font-medium">
@@ -111,9 +113,9 @@ function ProductCostFields({ register, errors, watchedPaise }) {
             id="prod-ss"
             type="number"
             {...register('safetyStock')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          <p className="mt-1 text-xs text-slate-500">Leave blank to use the default (5)</p>
+          <p className="mt-1 text-xs text-muted-foreground">Leave blank to use the default (5)</p>
         </div>
       </div>
     </>
@@ -146,7 +148,7 @@ export function ProductFormModal({
 }) {
   return (
     <Modal open={open} title="New Product / SKU" onClose={onClose}>
-      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      {formError && <p className="mb-3 text-sm text-danger-strong">{formError}</p>}
       <form onSubmit={onSubmit} className="space-y-3" noValidate>
         <ProductCoreFields register={register} errors={errors} />
         <ProductCostFields register={register} errors={errors} watchedPaise={watchedPaise} />
@@ -157,7 +159,7 @@ export function ProductFormModal({
           <select
             id="prod-sup"
             {...register('preferredSupplierId')}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
           >
             <option value="">None</option>
             {suppliers.map((s) => (
@@ -170,7 +172,7 @@ export function ProductFormModal({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           {isSubmitting ? 'Saving...' : 'Create Product'}
         </button>

@@ -73,7 +73,7 @@ function buildProductColumns(canDelete, onDelete) {
         <button
           type="button"
           onClick={() => onDelete(r._id)}
-          className="text-xs font-medium text-rose-600 hover:underline"
+          className="text-xs font-medium text-danger-strong hover:underline"
         >
           Delete
         </button>
@@ -132,7 +132,7 @@ export function ProductsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Products &amp; SKUs</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Master SKU catalog with integer minor-unit (paise) pricing and reorder thresholds
           </p>
         </div>
@@ -140,7 +140,7 @@ export function ProductsPage() {
           <button
             type="button"
             onClick={() => ctrl.setModalOpen(true)}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Add Product
           </button>
@@ -155,7 +155,7 @@ export function ProductsPage() {
           ctrl.setSearch(e.target.value);
           ctrl.setPage(1);
         }}
-        className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+        className="w-full max-w-sm rounded-lg border border-input bg-card px-3 py-2 text-sm"
       />
       {/* G12: a refused delete (409 IN_USE) says why. */}
       <ActionError message={ctrl.deleteMut.error?.message ?? ''} />

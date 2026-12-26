@@ -27,7 +27,7 @@ function RequisitionPartyFields({ register, errors, warehouses, suppliers }) {
         <select
           id="req-wh"
           {...register('warehouseId')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">Select warehouse...</option>
           {warehouses.map((w) => (
@@ -37,7 +37,7 @@ function RequisitionPartyFields({ register, errors, warehouses, suppliers }) {
           ))}
         </select>
         {errors.warehouseId && (
-          <p className="text-xs text-rose-600">{errors.warehouseId.message}</p>
+          <p className="text-xs text-danger-strong">{errors.warehouseId.message}</p>
         )}
       </div>
       <div>
@@ -47,7 +47,7 @@ function RequisitionPartyFields({ register, errors, warehouses, suppliers }) {
         <select
           id="req-sup"
           {...register('supplierId')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">None</option>
           {suppliers.map((s) => (
@@ -80,7 +80,7 @@ function RequisitionItemFields({ register, errors, products, selectedProductId }
         <select
           id="req-prod"
           {...register('productId')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">Select product...</option>
           {products.map((p) => (
@@ -89,7 +89,9 @@ function RequisitionItemFields({ register, errors, products, selectedProductId }
             </option>
           ))}
         </select>
-        {errors.productId && <p className="text-xs text-rose-600">{errors.productId.message}</p>}
+        {errors.productId && (
+          <p className="text-xs text-danger-strong">{errors.productId.message}</p>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
@@ -100,7 +102,7 @@ function RequisitionItemFields({ register, errors, products, selectedProductId }
             id="req-qty"
             type="number"
             {...register('quantity')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
         <div>
@@ -112,15 +114,15 @@ function RequisitionItemFields({ register, errors, products, selectedProductId }
             type="number"
             min={0}
             {...register('unitCostPaise')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
           {selected && (
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               {`Leave blank to use the product's cost (${formatPaise(selected.unitCostPaise ?? 0)})`}
             </p>
           )}
           {errors.unitCostPaise && (
-            <p className="text-xs text-rose-600">{errors.unitCostPaise.message}</p>
+            <p className="text-xs text-danger-strong">{errors.unitCostPaise.message}</p>
           )}
         </div>
       </div>
@@ -178,7 +180,7 @@ export function CreateRequisitionModal({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           {isSubmitting ? 'Creating...' : 'Create Requisition'}
         </button>
