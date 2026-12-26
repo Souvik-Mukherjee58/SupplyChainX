@@ -1,0 +1,122 @@
+[
+  {
+    "page": "login",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "login",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "login",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "login",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "dashboard",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "inventory",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "form-dialog",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "status-badges",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "chart",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "dashboard",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "inventory",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "form-dialog",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "status-badges",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "chart",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "dashboard",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "inventory",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "form-dialog",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "status-badges",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "chart",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "dashboard",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "inventory",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "form-dialog",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "status-badges",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "chart",
+    "mode": "dark-hc",
+    "violations": []
+  }
+]
