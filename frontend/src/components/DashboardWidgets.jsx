@@ -1,6 +1,13 @@
 // Purpose: Dashboard filter bar, KPI rows and spend chart, split out so the page only composes data.
 // @ts-check
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  AXIS_PROPS,
+  BAR_CURSOR,
+  CHART_SERIES,
+  GRID_PROPS,
+  TOOLTIP_PROPS,
+} from '../utils/chartTheme.js';
 import { formatPaise } from '../utils/formatters.js';
 import { EmptyState } from './StateViews.jsx';
 
@@ -133,16 +140,18 @@ export function SpendChartSection({ chartData }) {
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-              <XAxis dataKey="month" />
-              <YAxis />
+              <CartesianGrid {...GRID_PROPS} />
+              <XAxis dataKey="month" {...AXIS_PROPS} />
+              <YAxis {...AXIS_PROPS} />
               <Tooltip
+                {...TOOLTIP_PROPS}
+                cursor={BAR_CURSOR}
                 formatter={(_val, _name, item) => [
                   formatPaise(item?.payload?.spendPaise ?? 0),
                   'Spend',
                 ]}
               />
-              <Bar dataKey="spendRupees" fill="#0284c7" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="spendRupees" fill={CHART_SERIES.primary} radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

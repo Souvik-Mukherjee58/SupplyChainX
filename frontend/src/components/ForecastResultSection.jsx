@@ -10,6 +10,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import {
+  AXIS_PROPS,
+  CHART_SERIES,
+  GRID_PROPS,
+  LINE_CURSOR,
+  TOOLTIP_PROPS,
+} from '../utils/chartTheme.js';
 
 /** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
 
@@ -79,22 +86,22 @@ function ForecastChartCard({ result }) {
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
+            <CartesianGrid {...GRID_PROPS} />
+            <XAxis dataKey="date" {...AXIS_PROPS} />
+            <YAxis {...AXIS_PROPS} />
+            <Tooltip {...TOOLTIP_PROPS} cursor={LINE_CURSOR} />
             <Area
               type="monotone"
               dataKey="interval"
               stroke="none"
-              fill="#38bdf8"
-              fillOpacity={0.2}
+              fill={CHART_SERIES.primary}
+              fillOpacity={0.15}
               name="80% Interval"
             />
             <Line
               type="monotone"
               dataKey="predictedQty"
-              stroke="#0284c7"
+              stroke={CHART_SERIES.primary}
               strokeWidth={2}
               name="Predicted Qty"
             />
