@@ -112,11 +112,14 @@ Data-table headers use `bg-muted/50`: `muted-foreground` there is 4.55:1 (light)
 | E2E (Playwright, 10 specs, including their axe serious and critical checks)     | 10 passed (`e2e-local-run.txt`)                                                                    |
 | Axe `color-contrast` scan, 6 views × 4 modes                                    | 0 violations in all 24 (`axe-color-contrast.json`)                                                 |
 
-**CI:** not run yet. From the first push of DS1 onwards, `github.com` did not resolve on this machine (DS-D14), so no commit has reached `origin/build/design-tokens`.
+**CI:** run [51912848270](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/51912848270) on `7e2d6a2` (all DS commits): **all 16 jobs passed** on the first attempt, with no re-runs. The jobs were:
 
-- Every commit (DS1–DS6) is on the local branch, in order.
-- No CI run ID exists yet.
-- When the connection returns, the next step is to push the branch and check the CI run, including `frontend-mutation` over the full scope and `e2e`.
+- `lint-typecheck-audit`, `frontend-tests`, `frontend-mutation` and `e2e`
+- `backend-tests`, `backend-redis-integration`, `backend-mutation` and `ml-tests`
+- `ml-mutation`, `prometheus-rules`, `chaos` and `backup-restore-drill`
+- `concurrency-10x`, `docker-build`, `compose-smoke` and `k6-smoke` (strict)
+
+The frontend mutation score is 94.52% over the full scope (floor 90%); `themePreference.js` scored 100% (75 of 75 killed). The push was delayed by the network outage in DS-D14: the commits were made locally in order and pushed together when the connection returned.
 
 ## Screenshots
 
@@ -152,4 +155,3 @@ DS-D1 to DS-D14, in [decisions.md](decisions.md). The main ones:
 - **`muted-foreground` on `muted`** is below AA (4.34:1 / 4.04:1), so that pairing is not used.
 - **Theme changes are not animated**, by design.
 - **Native controls follow the browser.** The browser draws the native `<select>` dropdown lists and date pickers; `color-scheme` is set per theme, so they follow light and dark, but high contrast does not restyle them.
-- **CI has not run** (DS-D14).

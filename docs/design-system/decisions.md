@@ -60,4 +60,4 @@ The screenshots use the existing Playwright setup and helpers, but the script is
 
 ## DS-D14: GitHub unreachable during the run
 
-From the first push onwards, `github.com` did not resolve: DNS failed and connections to port 443 timed out. Every step was committed locally in order, and all gates were run locally, including the e2e suite, which CI also runs. The pushes and the CI run happen when the connection returns; the report states which results come from CI and which are local only.
+From the first push onwards, `github.com` did not resolve: DNS failed and connections to port 443 timed out. Every step was committed locally in order, and all gates were run locally, including the e2e suite, which CI also runs. When the connection returned, the branch was pushed in one go, and CI run 51912848270 passed all 16 jobs.
