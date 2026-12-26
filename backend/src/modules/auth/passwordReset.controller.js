@@ -2,9 +2,9 @@
 // @ts-check
 import { getValidated } from '../../middleware/validate.js';
 import { getRequestId, sendSuccess } from '../../utils/envelope.js';
-import { createLoggingPasswordResetDelivery } from './passwordResetDelivery.js';
 import { createPasswordResetService } from './passwordResetService.js';
 import { confirmPasswordResetSchema, requestPasswordResetSchema } from './schema.js';
+import { createPasswordResetDelivery } from './smtpPasswordResetDelivery.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
 /** @typedef {import('../../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
@@ -25,7 +25,7 @@ export function createPasswordResetController(
 ) {
   const service = createPasswordResetService({
     config,
-    delivery: passwordResetDelivery ?? createLoggingPasswordResetDelivery(logger),
+    delivery: passwordResetDelivery ?? createPasswordResetDelivery(config, logger),
     logger,
     userSocketEvents,
     bcryptRounds: config.NODE_ENV === 'test' ? 4 : 10,

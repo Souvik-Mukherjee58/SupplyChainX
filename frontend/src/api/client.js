@@ -59,14 +59,15 @@ async function withRefreshLock(task) {
   return await locks.request(REFRESH_LOCK, task);
 }
 
+const postRefresh = () =>
+  fetch(`${API_BASE}/auth/refresh`, { method: 'POST', credentials: 'include' });
+
 export async function refreshAccessToken() {
   if (!refreshPromise) {
-    refreshPromise = withRefreshLock(() =>
-      fetch(`${API_BASE}/auth/refresh`, {
-        method: 'POST',
-        credentials: 'include',
-      })
-    )
+    // A reply lost in transit (fetch rejects: no response) is retried once, still holding the
+    // lock. The cookie is then unchanged, and the server accepts it again for a short window
+    // while its successor is unused (A2, ADR-055). An answer the server gave is never retried.
+    refreshPromise = withRefreshLock(() => postRefresh().catch(() => postRefresh()))
       .then(async (res) => {
         const body = await readJsonOrNull(res);
         if (!res.ok || !body?.success) {

@@ -271,6 +271,36 @@ jobs:
             }
             run().catch((e) => { console.error(e); process.exit(1); });
           "
+      - name: Password reset end to end through Mailpit (A1)
+        run: |
+          node -e "
+            async function run() {
+              const base = 'http://localhost:5173/api/v1';
+              const json = { 'Content-Type': 'application/json' };
+              const email = 'reset-' + Date.now() + '@test.dev';
+              const reg = await fetch(base + '/auth/register', { method: 'POST', headers: json, body: JSON.stringify({ orgName: 'ResetOrg', name: 'Reset', email, password: 'StrongPassword123!' }) });
+              if (!reg.ok) throw new Error('Register failed: ' + reg.status);
+              const req = await fetch(base + '/auth/password-reset/request', { method: 'POST', headers: json, body: JSON.stringify({ email }) });
+              if (req.status !== 202) throw new Error('Reset request answered ' + req.status);
+              let found = [];
+              for (let i = 0; i < 20 && found.length === 0; i++) {
+                await new Promise((r) => setTimeout(r, 500));
+                const all = (await (await fetch('http://127.0.0.1:8025/api/v1/messages')).json()).messages ?? [];
+                found = all.filter((m) => (m.To ?? []).some((t) => t.Address === email));
+              }
+              if (found.length !== 1) throw new Error('Expected exactly one reset email, found ' + found.length);
+              const msg = await (await fetch('http://127.0.0.1:8025/api/v1/message/' + found[0].ID)).json();
+              const link = /(http\S+#token=\S+)/.exec(msg.Text)?.[1];
+              if (!link) throw new Error('No reset link in the email');
+              const token = decodeURIComponent(link.split('#token=')[1]);
+              const done = await fetch(base + '/auth/password-reset/confirm', { method: 'POST', headers: json, body: JSON.stringify({ token, password: 'NewStrongPassword456!' }) });
+              if (done.status !== 200) throw new Error('Confirm answered ' + done.status);
+              const login = await fetch(base + '/auth/login', { method: 'POST', headers: json, body: JSON.stringify({ email, password: 'NewStrongPassword456!' }) });
+              if (login.status !== 200) throw new Error('Login with the new password answered ' + login.status);
+              console.log('Password reset completed through Mailpit');
+            }
+            run().catch((e) => { console.error(e.message); process.exit(1); });
+          "
       - name: Dump compose logs on failure
         if: failure()
         run: docker compose logs

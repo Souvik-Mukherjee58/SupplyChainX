@@ -1,4 +1,4 @@
-// Purpose: Pluggable delivery of password reset links (email, once an owner wires a mailer: docs/OWNER-TASKS.md). The default delivers nothing and logs only that a reset was requested, never the link or token.
+// Purpose: The port through which password reset links reach users (SMTP when configured: smtpPasswordResetDelivery.js), and the logging delivery used without SMTP, which sends nothing and logs only that a reset was requested, never the link or token.
 // @ts-check
 
 /** @typedef {import('../../types/common.js').LoggerLike} LoggerLike */
@@ -17,8 +17,8 @@
  */
 
 /**
- * Default when no mailer is configured: nobody receives the link, so a reset cannot be completed
- * until an owner wires a real delivery. Logs the user id and expiry for tracing, nothing more.
+ * Used when SMTP_HOST is not set: nobody receives the link, so a reset cannot be completed.
+ * Logs the user id and expiry for tracing, nothing more.
  * @param {LoggerLike | null} logger
  * @returns {PasswordResetDelivery}
  */

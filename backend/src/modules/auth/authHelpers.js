@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
+import { observeRefreshGraceRetry } from '../../observability/metrics.js';
+import { refreshRetryRepository } from './refreshRetry.repository.js';
 import { authRepository } from './repository.js';
 
 /** @typedef {import('../../types/common.js').AppConfig} AppConfig */
@@ -101,9 +103,40 @@ export async function issueTokenPair({
 }
 
 /**
- * @param {{ rawRefreshToken?: string | undefined }} params
+ * Reuse is treated as theft: the whole family is revoked (F6, ADR-037).
+ * @param {string} familyId
+ * @returns {Promise<never>}
  */
-export async function validateIncomingRefreshToken({ rawRefreshToken }) {
+async function revokeFamilyForReuse(familyId) {
+  await authRepository.revokeTokenFamily(familyId);
+  throw new AppError(
+    401,
+    'TOKEN_REUSE_DETECTED',
+    'Refresh token reuse detected; session family revoked'
+  );
+}
+
+/**
+ * A2 (ADR-055): a rotated token presented again within the window may be the retry of a reply
+ * that was lost. Whether its successor is still unused is checked when the retry is written.
+ * @param {{ revokedAt?: Date | null, replacedByTokenHash?: string | null, expiresAt: Date }} tokenDoc
+ * @param {number} graceMs
+ */
+function isRetryCandidate(tokenDoc, graceMs) {
+  const now = Date.now();
+  return Boolean(
+    graceMs > 0 &&
+    tokenDoc.revokedAt &&
+    tokenDoc.replacedByTokenHash &&
+    now - tokenDoc.revokedAt.getTime() <= graceMs &&
+    tokenDoc.expiresAt.getTime() > now
+  );
+}
+
+/**
+ * @param {{ rawRefreshToken?: string | undefined, graceMs?: number }} params
+ */
+export async function validateIncomingRefreshToken({ rawRefreshToken, graceMs = 0 }) {
   if (!rawRefreshToken) {
     throw new AppError(401, 'UNAUTHORIZED', 'Missing refresh token');
   }
@@ -111,14 +144,8 @@ export async function validateIncomingRefreshToken({ rawRefreshToken }) {
   if (!tokenDoc) {
     throw new AppError(401, 'UNAUTHORIZED', 'Invalid refresh token');
   }
-  if (tokenDoc.revokedAt) {
-    await authRepository.revokeTokenFamily(tokenDoc.familyId);
-    throw new AppError(
-      401,
-      'TOKEN_REUSE_DETECTED',
-      'Refresh token reuse detected; session family revoked'
-    );
-  }
+  const isRetry = isRetryCandidate(tokenDoc, graceMs);
+  if (tokenDoc.revokedAt && !isRetry) await revokeFamilyForReuse(tokenDoc.familyId);
   if (tokenDoc.expiresAt.getTime() <= Date.now()) {
     throw new AppError(401, 'UNAUTHORIZED', 'Refresh token expired');
   }
@@ -126,7 +153,7 @@ export async function validateIncomingRefreshToken({ rawRefreshToken }) {
   if (!user || !user.isActive) {
     throw new AppError(401, 'UNAUTHORIZED', 'User account is inactive');
   }
-  return { tokenDoc, user };
+  return { tokenDoc, user, isRetry };
 }
 
 /**
@@ -161,15 +188,58 @@ export async function rotateRefreshTokenInTx({ tokenDoc, user, config, refreshTt
     );
     return true;
   });
-  if (!rotated) {
-    // Same policy as presenting an already-revoked token: revoke the whole family.
-    await authRepository.revokeTokenFamily(tokenDoc.familyId);
-    throw new AppError(
-      401,
-      'TOKEN_REUSE_DETECTED',
-      'Refresh token reuse detected; session family revoked'
+  // Same policy as presenting an already-revoked token: revoke the whole family.
+  if (!rotated) await revokeFamilyForReuse(tokenDoc.familyId);
+
+  return {
+    accessToken: signAccessToken(user, config),
+    refreshToken: nextRawToken,
+    refreshExpiresAt: expiresAt,
+  };
+}
+
+/**
+ * A2 (ADR-055): retry of a lost rotation, in one transaction: revoke the presented token's
+ * successor only if still unused, point the token at a new one in the same family. A concurrent
+ * retry conflicts and re-runs against the new successor (one live token); a used one is theft.
+ * @param {{
+ *   tokenDoc: { _id: import('mongoose').Types.ObjectId, familyId: string },
+ *   user: UserRecordLike,
+ *   config: AppConfig,
+ *   refreshTtlMs: number
+ * }} params
+ */
+export async function retryLostRotationInTx({ tokenDoc, user, config, refreshTtlMs }) {
+  const nextRawToken = crypto.randomBytes(48).toString('hex');
+  const nextHash = hashToken(nextRawToken);
+  const expiresAt = new Date(Date.now() + refreshTtlMs);
+  const { familyId } = tokenDoc;
+
+  const retried = await withTransaction(async (session) => {
+    const parent = await refreshRetryRepository.findRefreshTokenById(
+      { id: tokenDoc._id, orgId: user.orgId },
+      session
     );
-  }
+    const successorHash = parent?.replacedByTokenHash;
+    if (!successorHash) return false;
+    const successor = await refreshRetryRepository.revokeUnusedSuccessor(
+      { orgId: user.orgId, familyId, tokenHash: successorHash },
+      session
+    );
+    if (!successor) return false;
+    const repointed = await refreshRetryRepository.repointRotatedToken(
+      { id: tokenDoc._id, orgId: user.orgId, fromHash: successorHash, toHash: nextHash },
+      session
+    );
+    if (!repointed) return false;
+    await authRepository.createRefreshToken(
+      { orgId: user.orgId, userId: user._id, familyId, tokenHash: nextHash, expiresAt },
+      session
+    );
+    return true;
+  });
+  if (!retried) await revokeFamilyForReuse(familyId);
+  observeRefreshGraceRetry();
 
   return {
     accessToken: signAccessToken(user, config),

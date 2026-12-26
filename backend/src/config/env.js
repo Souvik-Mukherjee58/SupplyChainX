@@ -15,6 +15,9 @@ export const envSchema = z.object({
   JWT_REFRESH_SECRET: z.string().min(16, 'JWT_REFRESH_SECRET must be at least 16 characters'),
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
   JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
+  // A2 (ADR-055): seconds after a rotation in which the old refresh token may be presented again,
+  // as the retry of a lost reply, while its successor is unused. 0 turns the window off.
+  REFRESH_REUSE_GRACE_SECONDS: z.coerce.number().int().min(0).max(60).default(20),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   // Platforms such as Render hand over a bare host:port (fromService hostport); without a scheme
   // URL parsing reads "host:" as the scheme and every fetch fails, so it is read as http.
@@ -41,7 +44,47 @@ export const envSchema = z.object({
     .enum(BOOLEAN_STRINGS)
     .default('false')
     .transform((v) => v === 'true'),
+  // A1: SMTP for password reset emails. No SMTP_HOST means no mail is sent (the logging
+  // delivery); Compose points it at Mailpit, production needs a real provider (OWNER-TASKS.md).
+  SMTP_HOST: z.string().trim().default(''),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_SECURE: z
+    .enum(BOOLEAN_STRINGS)
+    .default('false')
+    .transform((v) => v === 'true'),
+  SMTP_FROM: z.string().trim().default(''),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASSWORD: z.string().default(''),
 });
+
+/** An address, alone or inside a display name: `no-reply@x.test` or `App <no-reply@x.test>`. */
+const FROM_ADDRESS = /^(?:[^<>]*<[^\s@<>]+@[^\s@<>]+>|[^\s@<>]+@[^\s@<>]+)$/;
+
+/**
+ * A1: an SMTP setup is complete or absent, never half there; found at startup, not on the first
+ * reset email.
+ * @param {z.infer<typeof envSchema>} env
+ * @returns {string[]}
+ */
+function smtpConfigProblems(env) {
+  const problems = [];
+  if (!env.SMTP_HOST) {
+    if (env.SMTP_FROM || env.SMTP_USER || env.SMTP_PASSWORD) {
+      problems.push('SMTP_HOST: is required when other SMTP settings are set');
+    }
+    return problems;
+  }
+  if (!FROM_ADDRESS.test(env.SMTP_FROM)) {
+    problems.push('SMTP_FROM: must be an email address when SMTP_HOST is set');
+  }
+  if (env.SMTP_USER && !env.SMTP_PASSWORD) {
+    problems.push('SMTP_PASSWORD: is required when SMTP_USER is set');
+  }
+  if (env.SMTP_PASSWORD && !env.SMTP_USER) {
+    problems.push('SMTP_USER: is required when SMTP_PASSWORD is set');
+  }
+  return problems;
+}
 
 /**
  * Load the first `.env` found in `cwd` or its parent into process.env (existing values win).
@@ -62,6 +105,10 @@ export function loadConfig(rawEnv = process.env) {
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new Error(`Invalid environment configuration: ${issues}`);
+  }
+  const smtpProblems = smtpConfigProblems(parsed.data);
+  if (smtpProblems.length > 0) {
+    throw new Error(`Invalid environment configuration: ${smtpProblems.join('; ')}`);
   }
   return parsed.data;
 }

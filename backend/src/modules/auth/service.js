@@ -1,5 +1,6 @@
 // Purpose: Business rules for auth; owns transactions and audit so controllers and repositories stay thin.
 // @ts-check
+import crypto from 'node:crypto';
 import bcrypt from 'bcrypt';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
@@ -10,6 +11,7 @@ import {
   generateSlug,
   hashToken,
   issueTokenPair,
+  retryLostRotationInTx,
   rotateRefreshTokenInTx,
   sanitizeUser,
   validateIncomingRefreshToken,
@@ -29,6 +31,8 @@ const BCRYPT_ROUNDS = 10;
  * @property {AppConfig} config
  * @property {number} bcryptRounds
  * @property {number} refreshTtlMs
+ * @property {number} refreshGraceMs how long a rotated token may be retried (A2, ADR-055)
+ * @property {Promise<string>} dummyPasswordHash compared when there is no usable account (A3)
  */
 
 /**
@@ -87,11 +91,12 @@ async function executeRegister(ctx, { orgName, name, email, password, requestId 
  */
 async function executeLogin(ctx, { email, password }) {
   const user = await authRepository.findUserByEmail(email);
-  if (!user || !user.isActive) {
-    throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
-  }
-  const matches = await bcrypt.compare(password, user.passwordHash);
-  if (!matches) {
+  const usable = Boolean(user && user.isActive);
+  // A3 (ADR-056): an unknown or inactive account is compared against a dummy hash of the same
+  // cost, so every failed login does the same bcrypt work and its timing reveals nothing.
+  const hash = user && usable ? user.passwordHash : await ctx.dummyPasswordHash;
+  const matches = await bcrypt.compare(password, hash);
+  if (!user || !usable || !matches) {
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
   }
   const org = await authRepository.findOrganizationById(user.orgId);
@@ -115,13 +120,12 @@ async function executeLogin(ctx, { email, password }) {
  * @param {{ rawRefreshToken?: string | undefined }} params
  */
 async function executeRefresh(ctx, { rawRefreshToken }) {
-  const { tokenDoc, user } = await validateIncomingRefreshToken({ rawRefreshToken });
-  return rotateRefreshTokenInTx({
-    tokenDoc,
-    user,
-    config: ctx.config,
-    refreshTtlMs: ctx.refreshTtlMs,
+  const { tokenDoc, user, isRetry } = await validateIncomingRefreshToken({
+    rawRefreshToken,
+    graceMs: ctx.refreshGraceMs,
   });
+  const rotate = isRetry ? retryLostRotationInTx : rotateRefreshTokenInTx;
+  return rotate({ tokenDoc, user, config: ctx.config, refreshTtlMs: ctx.refreshTtlMs });
 }
 
 /** @param {{ rawRefreshToken?: string | undefined }} params */
@@ -199,11 +203,15 @@ async function executeGetMe({ userId, orgId }) {
 
 /** @param {AppConfig} config */
 export function createAuthService(config) {
+  const bcryptRounds = config.NODE_ENV === 'test' ? 4 : BCRYPT_ROUNDS;
   /** @type {AuthRuntimeContext} */
   const ctx = {
     config,
-    bcryptRounds: config.NODE_ENV === 'test' ? 4 : BCRYPT_ROUNDS,
+    bcryptRounds,
+    // Made once per service, at startup, of a random secret nobody knows.
+    dummyPasswordHash: bcrypt.hash(crypto.randomBytes(32).toString('hex'), bcryptRounds),
     refreshTtlMs: config.JWT_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000,
+    refreshGraceMs: config.REFRESH_REUSE_GRACE_SECONDS * 1000,
   };
 
   return {

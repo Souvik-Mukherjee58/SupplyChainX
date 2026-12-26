@@ -1,0 +1,8 @@
+     × is retried once, inside one hold of the refresh lock 96ms
+     × gives up after the second network error 22ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "TypeError: fetch failed" instead of resolving
+Caused by: TypeError: fetch failed
+Serialized Error: { url: '', redirected: false, status: 0, statusText: '', headers: { constructor: 'Function<Headers>', append: 'Function<append>', delete: 'Function<delete>', get: 'Function<get>', has: 'Function<has>', set: 'Function<set>', getSetCookie: 'Function<getSetCookie>', keys: 'Function<keys>', values: 'Function<values>', entries: 'Function<entries>', forEach: 'Function<forEach>' }, body: null, bodyUsed: false, clone: 'Function<clone>', blob: 'Function<blob>', arrayBuffer: 'Function<arrayBuffer>', text: 'Function<text>', json: 'Function<json>', formData: 'Function<formData>', bytes: 'Function<bytes>' }
+AssertionError: expected 1 to be 2 // Object.is equality
+      Tests  2 failed | 1 passed (3)
