@@ -26,9 +26,11 @@ function RegisterOrgFields({ register, errors }) {
           id="reg-org"
           type="text"
           {...register('orgName')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.orgName && <p className="mt-1 text-xs text-rose-600">{errors.orgName.message}</p>}
+        {errors.orgName && (
+          <p className="mt-1 text-xs text-danger-strong">{errors.orgName.message}</p>
+        )}
       </div>
       <div>
         <label htmlFor="reg-name" className="block text-sm font-medium">
@@ -38,9 +40,9 @@ function RegisterOrgFields({ register, errors }) {
           id="reg-name"
           type="text"
           {...register('name')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+        {errors.name && <p className="mt-1 text-xs text-danger-strong">{errors.name.message}</p>}
       </div>
     </>
   );
@@ -66,9 +68,9 @@ function RegisterForm({ register, errors, isSubmitting, onSubmit }) {
           id="reg-email"
           type="email"
           {...register('email')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
+        {errors.email && <p className="mt-1 text-xs text-danger-strong">{errors.email.message}</p>}
       </div>
       <div>
         <label htmlFor="reg-password" className="block text-sm font-medium">
@@ -78,14 +80,16 @@ function RegisterForm({ register, errors, isSubmitting, onSubmit }) {
           id="reg-password"
           type="password"
           {...register('password')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="mt-1 text-xs text-danger-strong">{errors.password.message}</p>
+        )}
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+        className="w-full rounded-lg bg-primary-solid px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
       >
         {isSubmitting ? 'Creating workspace...' : 'Register Organization'}
       </button>
@@ -114,18 +118,16 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-          Create Organization
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-sm">
+        <h1 className="text-2xl font-bold text-foreground">Create Organization</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Register a tenant workspace and owner account
         </p>
         {serverError && (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
+            className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger-strong"
           >
             {serverError}
           </div>
@@ -136,9 +138,9 @@ export function RegisterPage() {
           isSubmitting={isSubmitting}
           onSubmit={handleSubmit(onSubmit)}
         />
-        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-sky-700 hover:underline dark:text-sky-400">
+          <Link to="/login" className="font-medium text-primary-strong hover:underline">
             Sign in
           </Link>
         </p>
