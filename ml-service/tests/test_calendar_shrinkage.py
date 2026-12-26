@@ -74,7 +74,7 @@ def test_the_explanation_shows_the_shrunk_calendar_effect() -> None:
     assert contribs["lag_1w"] == before["lag_1w"]
 
 
-def test_a_series_with_week_52_seasonality_in_its_own_history_still_shows_it() -> None:
+def test_a_series_with_26_plus_weeks_of_history_keeps_the_full_calendar_effect() -> None:
     # 60 weeks: last year's weeks 51-52 sold nothing. The calendar keeps its full effect.
     kept = _forecast(_model(), 60, dip_last_year=True)
     assert kept == _forecast(_model(NO_SHRINKAGE), 60, dip_last_year=True)
