@@ -1,15 +1,7 @@
 // Purpose: Renders a demand forecast with intervals and explanations separately from the query form.
 // @ts-check
-import {
-  Area,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { MIN_HISTORY_WEEKS, RELIABLE_HISTORY_WEEKS } from '../utils/forecastChartData.js';
+import { ForecastChartCard } from './ForecastChart.jsx';
 
 /** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
 
@@ -64,60 +56,35 @@ function ForecastKpiCards({ result }) {
   );
 }
 
-/** @param {{ result: ForecastResponseDto }} props */
-function ForecastChartCard({ result }) {
-  const chartData = (result.forecast || []).map((pt) => ({
-    date: pt.date,
-    predictedQty: pt.predictedQty,
-    interval: [pt.lowerBound, pt.upperBound],
-  }));
+/** @param {number | undefined} weeks */
+const weeksText = (weeks) => `${weeks ?? 0} ${weeks === 1 ? 'week' : 'weeks'}`;
+
+/**
+ * Too little history for a reliable forecast: shown instead of, or above, the chart (E2).
+ * @param {{ children: import('react').ReactNode }} props
+ */
+function HistoryNotice({ children }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="mb-4 text-lg font-semibold">
-        Daily Forecast &amp; 80% Prediction Interval ({result.product?.sku})
-      </h2>
-      <div className="h-72 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
-            <Area
-              type="monotone"
-              dataKey="interval"
-              stroke="none"
-              fill="#38bdf8"
-              fillOpacity={0.2}
-              name="80% Interval"
-            />
-            <Line
-              type="monotone"
-              dataKey="predictedQty"
-              stroke="#0284c7"
-              strokeWidth={2}
-              name="Predicted Qty"
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
-      </div>
+    <div
+      role="status"
+      className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
+    >
+      <p className="font-semibold">Not enough history for a reliable forecast</p>
+      {children}
     </div>
   );
 }
-
-/** @param {number | undefined} weeks */
-const weeksText = (weeks) => `${weeks ?? 0} ${weeks === 1 ? 'week' : 'weeks'}`;
 
 /** @param {{ result: ForecastResponseDto }} props */
 export function ForecastResultSection({ result }) {
   if (result.status === 'insufficient_history') {
     return (
-      <div
-        role="status"
-        className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
-      >
-        {`Not enough sales history to forecast ${result.product?.sku ?? 'this product'} (${weeksText(result.historyWeeks)}; at least 2 needed). Reorders use the historical average instead.`}
-      </div>
+      <HistoryNotice>
+        <p>
+          {`Not enough sales history to forecast ${result.product?.sku ?? 'this product'} (${weeksText(result.historyWeeks)}; at least ${MIN_HISTORY_WEEKS} needed). Reorders use the historical average instead.`}
+        </p>
+        <p>{`A reliable forecast needs at least ${RELIABLE_HISTORY_WEEKS} weeks of sales history.`}</p>
+      </HistoryNotice>
     );
   }
   return (
@@ -129,9 +96,14 @@ export function ForecastResultSection({ result }) {
         </p>
       )}
       {result.status === 'low_history' && (
-        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
-          {`Based on only ${weeksText(result.historyWeeks)} of history; treat this forecast with caution.`}
-        </p>
+        <HistoryNotice>
+          <p>
+            {`Based on only ${weeksText(result.historyWeeks)} of history; treat this forecast with caution.`}
+          </p>
+          <p>
+            {`A reliable forecast needs at least ${RELIABLE_HISTORY_WEEKS} weeks of sales history; this product has ${result.historyWeeks ?? 0}.`}
+          </p>
+        </HistoryNotice>
       )}
       <ForecastKpiCards result={result} />
       <ForecastChartCard result={result} />

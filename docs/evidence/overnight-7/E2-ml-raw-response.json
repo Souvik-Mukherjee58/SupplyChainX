@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "A:\scx-tmp\o7\repro.py", line 5, in <module>
+    from app.inference import ModelRegistryBundle, run_demand_forecast
+ModuleNotFoundError: No module named 'app'
