@@ -53,3 +53,11 @@ The brief said no test asserts on colour classes. One does: `frontend/tests/Spar
 ## DS-D12: status colours follow the brief's meanings, including statuses that had none
 
 The brief defines success = completed or healthy, warning = low stock, pending or delayed, danger = critical, error or destructive. Two existing badges disagreed and were moved: `LOW_STOCK` (was rose) and the shipment "DELAYED" flag (was rose) are now warning. Several statuses had no entry in `StatusBadge` and fell back to grey; they now get the tone their meaning calls for: `DELIVERED` and `REPLAYED` success; `DELAYED`, `PENDING` and anomaly severity `WARNING` warning; anomaly severity `CRITICAL` danger; `IN_TRANSIT` and `OUT_FOR_DELIVERY` info. `LABEL_CREATED`, `DRAFT` and `CLOSED` stay neutral. This changes only colours; labels, logic and data are unchanged. `CANCELLED` keeps its line-through and uses `text-foreground` on `bg-muted`, because muted text on muted is below AA (4.34:1).
+
+## DS-D13: screenshots come from a script outside the e2e suite
+
+The screenshots use the existing Playwright setup and helpers, but the script is `frontend/e2e/screenshots/design-system.screens.js` with its own config, `frontend/playwright.screenshots.config.js`. The `.screens.js` suffix keeps it out of the default e2e match, so CI does not rewrite evidence files or get slower. It seeds one org through the API, captures six views in four modes (the brief's three plus dark + high contrast), and runs an axe `color-contrast` scan on each view (`axe-color-contrast.json`).
+
+## DS-D14: GitHub unreachable during the run
+
+From the first push onwards, `github.com` did not resolve: DNS failed and connections to port 443 timed out. Every step was committed locally in order, and all gates were run locally, including the e2e suite, which CI also runs. The pushes and the CI run happen when the connection returns; the report states which results come from CI and which are local only.
