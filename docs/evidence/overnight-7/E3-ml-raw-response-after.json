@@ -1,0 +1,85 @@
+{
+  "sku": "P",
+  "horizonDays": 14,
+  "granularity": "weekly",
+  "modelName": "demand_forecast",
+  "modelVersion": "v20261224132417",
+  "algorithm": "xgboost",
+  "isBaseline": false,
+  "metrics": {
+    "empirical_coverage_80": 0.765,
+    "mae": 168.6957,
+    "mase": 0.7673,
+    "rmse": 256.5442,
+    "smape": 52.3405,
+    "uncapped_wape": 0.4884,
+    "wape": 0.4476
+  },
+  "totalPredictedQty": 3.45,
+  "forecast": [
+    {
+      "date": "2026-12-21",
+      "predictedQty": 1.67,
+      "lowerBound": 0.3,
+      "upperBound": 4.49
+    },
+    {
+      "date": "2026-12-28",
+      "predictedQty": 1.78,
+      "lowerBound": 0.0,
+      "upperBound": 5.78
+    }
+  ],
+  "featureContributions": [
+    {
+      "feature": "week_of_year",
+      "value": 52.0,
+      "contribution": -0.578
+    },
+    {
+      "feature": "rolling_std_4w",
+      "value": 0.0,
+      "contribution": 0.001
+    },
+    {
+      "feature": "month",
+      "value": 12.0,
+      "contribution": -0.0
+    },
+    {
+      "feature": "rolling_mean_4w",
+      "value": 3.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "lag_1w",
+      "value": 3.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "lag_2w",
+      "value": 3.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "lag_4w",
+      "value": 3.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "lag_8w",
+      "value": 3.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "rolling_mean_8w",
+      "value": 3.0,
+      "contribution": 0.0
+    }
+  ],
+  "status": "low_history",
+  "historyWeeks": 7,
+  "method": "model",
+  "stratum": "slow",
+  "leadTimeDemand": null
+}

@@ -1,0 +1,18 @@
+import json, sys
+from datetime import date, timedelta
+from pathlib import Path
+sys.path.insert(0, '.')
+from app.inference import ModelRegistryBundle, run_demand_forecast
+from app.schemas import ForecastRequest
+b = ModelRegistryBundle(Path('registry')); b.load_all()
+m = b.get('demand_forecast')
+as_of = date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else '2026-12-26')
+hist = []
+# 7 weeks, one issue of 1 unit on Mon/Wed/Fri -> 3/week
+for w in range(7, 0, -1):
+    start = as_of - timedelta(days=as_of.weekday()) - timedelta(weeks=w)
+    for d in (0, 2, 4):
+        hist.append({'date': (start + timedelta(days=d)).isoformat(), 'quantity': 1})
+req = ForecastRequest.model_validate({'sku': 'P', 'horizonDays': 14, 'history': hist, 'asOf': as_of.isoformat()})
+r = run_demand_forecast(m, req)
+print(json.dumps(r.model_dump(by_alias=True, mode='json'), indent=1))

@@ -1,0 +1,20 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+node.exe : Not implemented: navigation to another Document
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...nother Document:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  13:57:12
+   Duration  13.16s (tests 32%, environment 26%, import 26%, setup 13%, transform 3%, worker 1%)
+
+Environment  jsdom was created 3 times · 3.28s total, 26% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

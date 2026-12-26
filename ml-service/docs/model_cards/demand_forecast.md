@@ -52,3 +52,6 @@ The metrics above are measured on the 50 best-selling SKUs the model was trained
 How the served forecast holds up for slow, medium, fast and intermittent SKUs, the
 limits that remain, and how to rerun the stratified backtest are in
 [demand_forecast_volume_strata.md](demand_forecast_volume_strata.md).
+
+How the learned calendar is shrunk for series with under 26 weeks of history (E3):
+[demand_forecast_calendar.md](demand_forecast_calendar.md).

@@ -1,0 +1,514 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ ❯ tests/unit/forecast-chart-data.test.js (0 test)
+node.exe : stderr | tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > ok: no history 
+warning, a weekly chart
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/... a weekly chart:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+stderr | tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > low history: a clear notice 
+above the chart with weeks held and needed
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+stderr | tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > low history with one week: 
+singular wording
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+stderr | tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > says so instead of drawing a 
+partial band when a week has no valid interval
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+ ❯ tests/unit/forecast-history-states.test.jsx (5 tests | 5 failed) 210ms
+   ❯ forecast history states (E2) (5)
+     × ok: no history warning, a weekly chart 160ms
+     × low history: a clear notice above the chart with weeks held and needed 13ms
+     × low history with one week: singular wording 10ms
+     × insufficient history: the notice instead of the chart, with weeks held and needed 3ms
+     × says so instead of drawing a partial band when a week has no valid interval 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/forecast-chart-data.test.js [ tests/unit/forecast-chart-data.test.js ]
+Error: Failed to resolve import "../../src/utils/forecastChartData.js" from "tests/unit/forecast-chart-data.test.js". 
+Does the file exist?
+  Plugin: vite:import-analysis
+  File: A:/SupplyChainX/frontend/tests/unit/forecast-chart-data.test.js:9:7
+  3  |  import { join } from "node:path";
+  4  |  import { describe, expect, it } from "vitest";
+  5  |  import { MIN_HISTORY_WEEKS, RELIABLE_HISTORY_WEEKS, forecastChartData } from 
+"../../src/utils/forecastChartData.js";
+     |                                                                                ^
+  6  |  const pt = (over = {}) => ({
+  7  |  	date: "2026-12-21",
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8826:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8823:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27787:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27886:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27859:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8596:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19144:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > ok: no history warning, a weekly 
+chart
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name `/Weekly Forecast & 
+80% Prediction Interval \(SKU-7\)/`
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-slate-500"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Daily Forecast & 80% Prediction Interval (SKU-7)":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mb-4 text-lg font-semibold"[39m
+  [36m/>[39m
+
+  Name "Step-1 Feature Contributions":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mb-3 text-lg font-semibold"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mTotal Predicted Demand[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m6[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mNext 14 days (60 org history days)[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mActive ML Model[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0mxgboost[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mdemand_forecast (v9) · weekly[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mPrimary: WAPE / MASE[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m— / —[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mMAE — · RMSE —[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mInterval Coverage / sMAPE[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m— / —%[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mEmpirical 80% interval coverage[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-4 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mDaily Forecast & 80% Prediction Interval ([0m
+          [0mSKU-7[0m
+          [0m)[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-72 w-full"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"recharts-responsive-container"[39m
+            [33mstyle[39m=[32m"width: 100%; height: 100%; min-width: 0px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"width: 0px; height: 0px; overflow: visible;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-3 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mStep-1 Feature Contributions[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-2 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/unit/forecast-history-states.test.jsx:35:14
+     33|     expect(screen.queryByText(HEADING)).not.toBeInTheDocument();
+     34|     expect(
+     35|       screen.getByRole('heading', { name: /Weekly Forecast & 80% Predi…
+       |              ^
+     36|     ).toBeInTheDocument();
+     37|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > low history: a clear notice above 
+the chart with weeks held and needed
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Not enough history for a reliable forecast
+Received:
+  Based on only 7 weeks of history; treat this forecast with caution.
+ ❯ tests/unit/forecast-history-states.test.jsx:46:20
+     44|     render(<ForecastResultSection result={result({ status: 'low_histor…
+     45|     const notice = screen.getByRole('status');
+     46|     expect(notice).toHaveTextContent(HEADING);
+       |                    ^
+     47|     expect(notice).toHaveTextContent(
+     48|       'Based on only 7 weeks of history; treat this forecast with caut…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > low history with one week: 
+singular wording
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  this product has 1.
+Received:
+  Based on only 1 week of history; treat this forecast with caution.
+ ❯ tests/unit/forecast-history-states.test.jsx:61:40
+     59|   it('low history with one week: singular wording', () => {
+     60|     render(<ForecastResultSection result={result({ status: 'low_histor…
+     61|     expect(screen.getByRole('status')).toHaveTextContent('this product…
+       |                                        ^
+     62|     expect(screen.getByRole('status')).toHaveTextContent('Based on onl…
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > insufficient history: the notice 
+instead of the chart, with weeks held and needed
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Not enough history for a reliable forecast
+Received:
+  Not enough sales history to forecast SKU-7 (1 week; at least 2 needed). Reorders use the historical average instead.
+ ❯ tests/unit/forecast-history-states.test.jsx:77:20
+     75|     );
+     76|     const notice = screen.getByRole('status');
+     77|     expect(notice).toHaveTextContent(HEADING);
+       |                    ^
+     78|     expect(notice).toHaveTextContent('(1 week; at least 2 needed)');
+     79|     expect(notice).toHaveTextContent(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ Test Files  2 failed (2)
+      Tests  5 failed (5)
+   Start at  14:06:03
+
+ FAIL  tests/unit/forecast-history-states.test.jsx > forecast history states (E2) > says so instead of drawing a 
+partial band when a week has no valid interval
+TestingLibraryElementError: Unable to find an element with the text: /The 80% interval is not shown: the forecast did 
+not include a valid interval for every week\./. This could be because the text is broken up by multiple elements. In 
+this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mTotal Predicted Demand[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m6[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mNext 14 days (60 org history days)[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mActive ML Model[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0mxgboost[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mdemand_forecast (v9) · weekly[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mPrimary: WAPE / MASE[0m
+          [36m</p>[39m
+   Duration  3.55s (environment 55%, import 20%, setup 17%, tests 7%, transform 1%, worker 1%)
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m— / —[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mMAE — · RMSE —[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 
+dark:bg-slate-900"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs uppercase text-slate-500"[39m
+          [36m>[39m
+            [0mInterval Coverage / sMAPE[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-1 text-lg font-bold"[39m
+          [36m>[39m
+            [0m— / —%[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-slate-500"[39m
+          [36m>[39m
+            [0mEmpirical 80% interval coverage[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-4 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mDaily Forecast & 80% Prediction Interval ([0m
+          [0mSKU-7[0m
+          [0m)[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-72 w-full"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"recharts-responsive-container"[39m
+            [33mstyle[39m=[32m"width: 100%; height: 100%; min-width: 0px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"width: 0px; height: 0px; overflow: visible;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 
+dark:bg-slate-900"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mb-3 text-lg font-semibold"[39m
+        [36m>[39m
+          [0mStep-1 Feature Contributions[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-2 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/unit/forecast-history-states.test.jsx:97:14
+     95|     );
+     96|     expect(
+     97|       screen.getByText(
+       |              ^
+     98|         /The 80% interval is not shown: the forecast did not include a…
+     99|       )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+    Isolate  2 workers spawned · ~1.02s startup each (spawn + environment, per file)
+             at least ~1.02s faster with isolate: false — reuses workers across files instead of one per file
+

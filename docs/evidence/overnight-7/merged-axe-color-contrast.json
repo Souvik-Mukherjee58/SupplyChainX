@@ -1,0 +1,42 @@
+[
+  {
+    "page": "dashboard-no-deliveries",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "forecast-low-history",
+    "mode": "light",
+    "violations": []
+  },
+  {
+    "page": "dashboard-no-deliveries",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "forecast-low-history",
+    "mode": "dark",
+    "violations": []
+  },
+  {
+    "page": "dashboard-no-deliveries",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "forecast-low-history",
+    "mode": "light-hc",
+    "violations": []
+  },
+  {
+    "page": "dashboard-no-deliveries",
+    "mode": "dark-hc",
+    "violations": []
+  },
+  {
+    "page": "forecast-low-history",
+    "mode": "dark-hc",
+    "violations": []
+  }
+]

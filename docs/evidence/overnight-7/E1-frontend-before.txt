@@ -1,0 +1,37 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ ❯ tests/unit/kpi-not-measurable.test.jsx (2 tests | 1 failed) 45ms
+   ❯ KPI cards with nothing to measure (E1) (2)
+     × show N/A for every null rate 28ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/kpi-not-measurable.test.jsx > KPI cards with nothing to measure (E1) > show N/A for every null rate
+AssertionError: expected 'null' to be 'N/A' // Object.is equality
+
+Expected: "N/A"
+Received: "null"
+
+ ❯ tests/unit/kpi-not-measurable.test.jsx:31:32
+     29|       'Forecast Accuracy',
+     30|     ]) {
+     31|       expect(cardValue(title)).toBe('N/A');
+       |                                ^
+     32|     }
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  13:56:43
+   Duration  2.96s (environment 59%, import 22%, setup 14%, transform 3%, tests 2%, worker 1%)
+

@@ -38,3 +38,9 @@ export const BAR_CURSOR = { fill: 'var(--muted)', fillOpacity: 0.6 };
 
 /** Hover guide line on line and area charts. */
 export const LINE_CURSOR = { stroke: 'var(--chart-axis)', strokeDasharray: '3 3' };
+
+/**
+ * Value label above a point (charts with only a few points).
+ * @type {{ position: 'top', fontSize: number, fill: string }}
+ */
+export const POINT_LABEL = { position: 'top', fontSize: 12, fill: 'var(--foreground)' };

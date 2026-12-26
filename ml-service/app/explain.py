@@ -11,17 +11,6 @@ from app.exceptions import EmptyForecastHistoryError
 from app.schemas import FeatureContribution, HistoryPoint
 
 
-def predict_single(
-    estimator: Any,
-    feature_row: npt.NDArray[np.float64],
-    use_log_target: bool,
-) -> float:
-    """Run single-row regression inference and invert log1p transform if enabled."""
-    raw = float(estimator.predict(feature_row)[0])
-    val = float(np.expm1(raw)) if use_log_target else raw
-    return max(0.0, val)
-
-
 def compute_feature_contributions(
     estimator: Any,
     feature_row: npt.NDArray[np.float64],

@@ -1,5 +1,5 @@
 // Purpose: Chart colours reference design tokens that exist in every theme, and the chart components hold no hard-coded colours.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as chartTheme from '../../src/utils/chartTheme.js';
@@ -34,6 +34,7 @@ describe('chart theme', () => {
         '--popover-foreground',
         '--border',
         '--muted',
+        '--foreground',
       ])
     );
   });
@@ -49,8 +50,19 @@ describe('chart theme', () => {
     for (const file of [
       'components/DashboardWidgets.jsx',
       'components/ForecastResultSection.jsx',
+      'components/ForecastChart.jsx',
     ]) {
       expect({ file, hex: src(file).match(/#[0-9a-fA-F]{3,8}\b/g) }).toEqual({ file, hex: null });
     }
+  });
+
+  it('leaves no raw colour class or dark: variant in frontend/src', () => {
+    const files = readdirSync(join(import.meta.dirname, '../../src'), { recursive: true })
+      .map(String)
+      .filter((f) => /\.(jsx?|tsx?)$/.test(f));
+    const raw =
+      /\b(?:dark:|(?:bg|text|border|ring|fill|stroke|from|to|via|divide|outline|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)\b)/g;
+    const found = files.flatMap((f) => (src(f).match(raw) ?? []).map((m) => `${f}: ${m}`));
+    expect(found).toEqual([]);
   });
 });

@@ -1,0 +1,94 @@
+{
+  "product": {
+    "_id": "6b2fb91cad7dcb46105ee828",
+    "sku": "SKU--P4XHN",
+    "name": "Component o7-1798289691949-p4xhn",
+    "unit": "unit",
+    "reorderPoint": 15,
+    "safetyStock": 5
+  },
+  "historyDaysCount": 8,
+  "sku": "SKU--P4XHN",
+  "horizonDays": 14,
+  "granularity": "weekly",
+  "totalPredictedQty": 3.45,
+  "forecast": [
+    {
+      "date": "2026-12-21",
+      "predictedQty": 1.67,
+      "lowerBound": 0.3,
+      "upperBound": 4.49
+    },
+    {
+      "date": "2026-12-28",
+      "predictedQty": 1.78,
+      "lowerBound": 0,
+      "upperBound": 5.78
+    }
+  ],
+  "status": "low_history",
+  "historyWeeks": 7,
+  "method": "model",
+  "stratum": "slow",
+  "leadTimeDemand": null,
+  "modelName": "demand_forecast",
+  "modelVersion": "v20261224132417",
+  "algorithm": "xgboost",
+  "isBaseline": false,
+  "metrics": {
+    "empirical_coverage_80": 0.765,
+    "mae": 168.6957,
+    "mase": 0.7673,
+    "rmse": 256.5442,
+    "smape": 52.3405,
+    "uncapped_wape": 0.4884,
+    "wape": 0.4476
+  },
+  "featureContributions": [
+    {
+      "feature": "week_of_year",
+      "value": 52,
+      "contribution": -0.578
+    },
+    {
+      "feature": "rolling_std_4w",
+      "value": 0,
+      "contribution": 0.001
+    },
+    {
+      "feature": "month",
+      "value": 12,
+      "contribution": 0
+    },
+    {
+      "feature": "rolling_mean_4w",
+      "value": 3,
+      "contribution": 0
+    },
+    {
+      "feature": "lag_1w",
+      "value": 3,
+      "contribution": 0
+    },
+    {
+      "feature": "lag_2w",
+      "value": 3,
+      "contribution": 0
+    },
+    {
+      "feature": "lag_4w",
+      "value": 3,
+      "contribution": 0
+    },
+    {
+      "feature": "lag_8w",
+      "value": 3,
+      "contribution": 0
+    },
+    {
+      "feature": "rolling_mean_8w",
+      "value": 3,
+      "contribution": 0
+    }
+  ]
+}

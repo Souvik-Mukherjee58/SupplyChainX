@@ -32,10 +32,10 @@ export const analyticsService = {
     const data = await analyticsRepository.aggregateAnalytics(params);
     const rows = [
       ['metric', 'value', 'category'],
-      ['inventoryTurnover', data.kpis.inventoryTurnover, 'kpi'],
-      ['stockoutRate', data.kpis.stockoutRate, 'kpi'],
-      ['fulfilmentRate', data.kpis.fulfilmentRate, 'kpi'],
-      ['onTimeDeliveryRate', data.kpis.onTimeDeliveryRate, 'kpi'],
+      ['inventoryTurnover', data.kpis.inventoryTurnover ?? 'N/A', 'kpi'],
+      ['stockoutRate', data.kpis.stockoutRate ?? 'N/A', 'kpi'],
+      ['fulfilmentRate', data.kpis.fulfilmentRate ?? 'N/A', 'kpi'],
+      ['onTimeDeliveryRate', data.kpis.onTimeDeliveryRate ?? 'N/A', 'kpi'],
       ['forecastAccuracyRate', data.kpis.forecastAccuracyRate ?? 'N/A', 'kpi'],
       ['deliveryDelayAccuracyRate', data.kpis.deliveryDelayAccuracyRate ?? 'N/A', 'kpi'],
       ['totalInventoryValuePaise', data.totals.totalInventoryValuePaise, 'totals'],

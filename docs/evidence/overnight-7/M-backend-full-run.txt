@@ -1,0 +1,17 @@
+﻿
+> supplychainx-monorepo@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> supplychainx-backend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+
+ Test Files  169 passed (169)
+      Tests  1118 passed (1118)
+   Start at  18:17:53
+   Duration  146.30s (tests 95%, import 3%, transform 1%, setup 1%)
+
