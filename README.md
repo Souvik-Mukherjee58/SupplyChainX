@@ -41,6 +41,9 @@ Services:
 - Web UI: `http://localhost:5173`
 - Backend API: `http://localhost:4000` (`/healthz` liveness, `/ready` readiness)
 - ML Service: `http://localhost:8000` (`/health`, `/forecast`)
+- Mailpit (local email inbox): `http://127.0.0.1:8025`
+
+Password reset emails sent by the API in Compose land in Mailpit: request a reset on the sign-in page, open `http://127.0.0.1:8025`, and follow the link. Mailpit is for local development only and is not in `docker-compose.prod.yml`; production needs a real SMTP provider (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`; see [OWNER-TASKS.md](docs/OWNER-TASKS.md) and [ADR-054](docs/adr/054-password-reset-email-over-smtp.md)). Without `SMTP_HOST` the API sends no email and only logs that a reset was requested.
 
 ### Option B: Local Development
 

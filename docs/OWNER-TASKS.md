@@ -20,6 +20,7 @@ Things the coding agent must not do: accounts, secrets, deploys, paid services, 
 | `MONGO_URI`                               | API, worker     | Replica set (transactions)                                      |
 | `REDIS_URL`                               | API, worker     |                                                                 |
 | `CORS_ORIGIN`                             | API             | Exact origin of the web app                                     |
+| `SMTP_USER`, `SMTP_PASSWORD`              | API             | SMTP provider login for reset email; STARTTLS or TLS required   |
 
 ## Local machine (Windows)
 
@@ -32,7 +33,7 @@ The independent audit must run in a new session the owner starts, not one spawne
 
 ## From the overnight SDE-3 run (2026-12-23)
 
-1. **Email delivery for password reset and invitations (F16).** The API has a delivery port (`backend/src/modules/auth/passwordResetDelivery.js`, `backend/src/modules/rbac/inviteDelivery.js`). Until a mailer is wired, no reset link is sent, so users cannot complete a reset. Wiring one needs an email provider account and its secret, which the agent may not create ([ADR-039](adr/039-password-reset-delivery-port.md)).
+1. **Email delivery for password reset (F16, overnight-8 A1) and invitations.** Password reset now sends email over SMTP when `SMTP_HOST` is set ([ADR-054](adr/054-password-reset-email-over-smtp.md)). Locally, `docker compose up` sends it to Mailpit; the inbox is at `http://127.0.0.1:8025`. **Production needs a real SMTP provider:** create an account with one, verify the sending domain (SPF and DKIM), and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_FROM`, `SMTP_USER` and `SMTP_PASSWORD` on the API (Render or `docker-compose.prod.yml` environment). Until then production sends no reset email and users cannot complete a reset. Watch `supplychainx_password_reset_delivery_failures_total`: a delivery failure is answered 202 like any request, so the metric is where it shows. Invitations still use the logging delivery (`backend/src/modules/rbac/inviteDelivery.js`); the inviter copies the link.
 2. **Build the new indexes before deploying** if `autoIndex` is off in production: outbox `{ status, orgId, createdAt, _id }`, notifications `{ orgId, recipientRoles, createdAt }`, password reset tokens (unique `tokenHash`, TTL on `expiresAt`).
 3. **Run the notification read backfill** after deploying F14 ([notification-reads-backfill.md](runbooks/notification-reads-backfill.md)).
 4. **Review zero-value records** in each org's data ([zero-value-records.md](runbooks/zero-value-records.md)); only the org's owner knows which zeros were intended.

@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import bcrypt from 'bcrypt';
 import { AppError } from '../../utils/envelope.js';
 import { withTransaction } from '../../utils/transactions.js';
+import { observePasswordResetDeliveryFailure } from '../../observability/metrics.js';
 import { auditService } from '../audit/service.js';
 import { authRepository } from './repository.js';
 import { invalidateTokenState } from './tokenVersionService.js';
@@ -72,7 +73,9 @@ async function issueResetToken({ config, delivery, logger }, email) {
   );
   // A fragment, so the token never reaches a server or proxy access log.
   const resetUrl = `${config.CORS_ORIGIN}/reset-password#token=${encodeURIComponent(token)}`;
+  // The answer is already 202 whatever happens here (A1): a failure is logged and counted only.
   const logFailure = (/** @type {unknown} */ err) => {
+    observePasswordResetDeliveryFailure();
     const msg = err instanceof Error ? err.message : String(err);
     logger?.warn({ err: msg, userId: String(user._id) }, 'Password reset delivery failed');
   };

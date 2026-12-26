@@ -70,6 +70,12 @@ const postCommitFailuresTotal = new client.Counter({
   registers: [metricsRegistry],
 });
 
+const passwordResetDeliveryFailuresTotal = new client.Counter({
+  name: 'supplychainx_password_reset_delivery_failures_total',
+  help: 'Password reset emails the delivery failed to send (the request still answered 202)',
+  registers: [metricsRegistry],
+});
+
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
 /** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
@@ -121,6 +127,10 @@ export function observeJobDuration({ jobName, outcome = 'ok', durationSec }) {
 /** @param {{ jobName: string }} params */
 export function observePostCommitFailure({ jobName }) {
   postCommitFailuresTotal.inc({ job_name: jobName });
+}
+
+export function observePasswordResetDeliveryFailure() {
+  passwordResetDeliveryFailuresTotal.inc();
 }
 
 /**

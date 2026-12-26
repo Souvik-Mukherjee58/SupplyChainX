@@ -1,0 +1,25 @@
+      4| import {
+       | ^
+      5|   createPasswordResetDelivery,
+      6|   createSmtpPasswordResetDelivery,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/password-reset-smtp.test.js [ tests/integration/password-reset-smtp.test.js ]
+Error: Cannot find module '../../src/modules/auth/smtpPasswordResetDelivery.js' imported from A:/SupplyChainX/backend/tests/integration/password-reset-smtp.test.js
+ ❯ tests/integration/password-reset-smtp.test.js:9:1
+      7| import { createApp } from '../../src/app.js';
+      8| import { loadConfig } from '../../src/config/env.js';
+      9| import { createSmtpPasswordResetDelivery } from '../../src/modules/aut…
+       | ^
+     10| import { metricsRegistry } from '../../src/observability/metrics.js';
+     11|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  21:43:48
+   Duration  11.41s (setup 96%, transform 3%, worker 1%)
+
