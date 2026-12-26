@@ -83,8 +83,8 @@ describe('ForecastResultSection', () => {
     expect(screen.getByText('12.3% / 0.9')).toBeInTheDocument();
     expect(screen.getByText('MAE 1.2 · RMSE 2.3')).toBeInTheDocument();
     expect(screen.getByText('80.0% / 15%')).toBeInTheDocument();
-    expect(screen.getByText('+1.5')).toHaveClass('text-emerald-600');
-    expect(screen.getByText('-0.4')).toHaveClass('text-rose-600');
+    expect(screen.getByText('+1.5')).toHaveClass('text-success-strong');
+    expect(screen.getByText('-0.4')).toHaveClass('text-danger-strong');
   });
 
   it('labels the baseline and falls back for every missing metric and list', () => {

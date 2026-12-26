@@ -45,3 +45,7 @@ The selector is `role="group"` with three buttons carrying `aria-pressed` and th
 ## DS-D10: the stored theme is written only when the user picks one
 
 The old provider wrote `scx-theme` on every render. The new one writes only on an explicit choice, so a new user who never touches the selector keeps following the OS (nothing stored means `system`). Contrast is stored as `high` or `normal` in `scx-contrast`.
+
+## DS-D11: two colour-class assertions renamed, not weakened
+
+The brief said no test asserts on colour classes. One does: `frontend/tests/SparseData.test.jsx` checks that a positive feature contribution is drawn in the success colour (`text-emerald-600`) and a negative one in the danger colour (`text-rose-600`). The rule it protects (sign → success or danger) is unchanged; only the class names changed. The two assertions now name `text-success-strong` and `text-danger-strong`, one-for-one, so they are exactly as strict as before. No other test or e2e spec names a colour class.

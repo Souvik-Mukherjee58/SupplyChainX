@@ -58,7 +58,7 @@ function ForecastEntitySelectors({
           id="fc-prod"
           value={activeProductId}
           onChange={(e) => setProductId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           {products.length === 0 && <option value="">No products available</option>}
           {products.map((p) => (
@@ -76,7 +76,7 @@ function ForecastEntitySelectors({
           id="fc-wh"
           value={warehouseId}
           onChange={(e) => setWarehouseId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">All Warehouses</option>
           {warehouses.map((w) => (
@@ -109,7 +109,7 @@ function ForecastHorizonAndSubmit({ horizonDays, setHorizonDays, canSubmit, isPe
           id="fc-horizon"
           value={horizonDays}
           onChange={(e) => setHorizonDays(Number(e.target.value))}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value={7}>7 Days</option>
           <option value={14}>14 Days</option>
@@ -120,7 +120,7 @@ function ForecastHorizonAndSubmit({ horizonDays, setHorizonDays, canSubmit, isPe
         <button
           type="submit"
           disabled={!canSubmit || isPending}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
         >
           {isPending ? 'Running ML Inference...' : 'Generate Forecast'}
         </button>
@@ -154,14 +154,14 @@ export function ForecastPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Classic ML Demand Forecast</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-muted-foreground">
           Walk-forward validated regression model (UCI Online Retail II) with empirical prediction
           intervals and feature attributions
         </p>
       </div>
       <form
         onSubmit={handleRun}
-        className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-4 dark:border-slate-800 dark:bg-slate-900"
+        className="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-sm md:grid-cols-4"
       >
         <ForecastEntitySelectors
           products={products}

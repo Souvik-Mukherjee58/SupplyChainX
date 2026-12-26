@@ -16,12 +16,12 @@ import { EmptyState } from './StateViews.jsx';
  */
 function KpiCard({ title, value, subtitle }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {title}
       </p>
-      <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{value}</p>
-      {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
+      <p className="mt-2 text-2xl font-bold text-foreground">{value}</p>
+      {subtitle && <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p>}
     </div>
   );
 }
@@ -43,20 +43,20 @@ export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers,
         aria-label="Analytics start date"
         value={filters.startDate}
         onChange={(e) => setFilters((f) => ({ ...f, startDate: e.target.value }))}
-        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+        className="rounded-lg border border-input px-2.5 py-1.5 text-xs bg-field"
       />
       <input
         type="date"
         aria-label="Analytics end date"
         value={filters.endDate}
         onChange={(e) => setFilters((f) => ({ ...f, endDate: e.target.value }))}
-        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+        className="rounded-lg border border-input px-2.5 py-1.5 text-xs bg-field"
       />
       <select
         aria-label="Filter by warehouse"
         value={filters.warehouseId}
         onChange={(e) => setFilters((f) => ({ ...f, warehouseId: e.target.value }))}
-        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+        className="rounded-lg border border-input px-2.5 py-1.5 text-xs bg-field"
       >
         <option value="">All Warehouses</option>
         {warehouses.map((w) => (
@@ -69,7 +69,7 @@ export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers,
         aria-label="Filter by supplier"
         value={filters.supplierId}
         onChange={(e) => setFilters((f) => ({ ...f, supplierId: e.target.value }))}
-        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+        className="rounded-lg border border-input px-2.5 py-1.5 text-xs bg-field"
       >
         <option value="">All Suppliers</option>
         {suppliers.map((s) => (
@@ -82,7 +82,7 @@ export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers,
         aria-label="Filter by product"
         value={filters.productId}
         onChange={(e) => setFilters((f) => ({ ...f, productId: e.target.value }))}
-        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+        className="rounded-lg border border-input px-2.5 py-1.5 text-xs bg-field"
       >
         <option value="">All Products</option>
         {products.map((p) => (
@@ -122,7 +122,7 @@ export function OperationalKpiRow({ kpis }) {
 /** @param {{ chartData: ChartSpendPoint[] }} props */
 export function SpendChartSection({ chartData }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <section className="rounded-xl border border-border bg-card p-6 shadow-sm">
       <h2 className="mb-4 text-lg font-semibold">Monthly Procurement Spend</h2>
       {chartData.length === 0 ? (
         <EmptyState
