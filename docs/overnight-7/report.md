@@ -174,7 +174,7 @@ Before the change: 4 failed (`E3-tests-before.txt`, run against the restored old
 
 Each was fixed in the code or docs; no gate was changed.
 
-The CI run on the commit that adds this section (report text only) is not recorded here.
+The run on the commit that added this section, `22a8f90` (51941479711), passed.
 
 ## Merge of main (design tokens)
 
@@ -194,7 +194,7 @@ The CI run on the commit that adds this section (report text only) is not record
 | ML `pytest --cov=app --cov-fail-under=97`                                          | 242 tests pass, coverage 98.66%                                          |
 | E2E (Playwright, 10 specs)                                                         | 10 passed (`M-e2e-local-run.txt`)                                        |
 
-**CI after the merge:** pending.
+**CI after the merge:** [51951225565](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/51951225565) on `3613973` (the merge commit): **all 16 jobs passed**, with no re-runs. The jobs were lint-typecheck-audit, frontend-tests, frontend-mutation, e2e, backend-tests, backend-redis-integration, backend-mutation, ml-tests, ml-mutation, prometheus-rules, chaos, backup-restore-drill, concurrency-10x, docker-build, compose-smoke and k6-smoke. The run on the report-only commit `22a8f90` (51941479711) also passed. The run on the commit that adds this paragraph (report text only) is not recorded here.
 
 ## Left open
 
