@@ -101,6 +101,15 @@ describe('design token contrast', () => {
     expect(css).toMatch(/:root\.dark\[data-contrast='high'\] \{[^}]*--focus-width: 3px;/);
   });
 
+  it('high contrast underlines content links and keeps disabled controls legible, outside the layers', () => {
+    const fromBase = css.slice(css.lastIndexOf('@layer base'));
+    const afterBase = fromBase.slice(fromBase.indexOf('\n}\n'));
+    expect(afterBase).toMatch(
+      /\[data-contrast='high'\] a:not\(nav a\) \{[^}]*text-decoration-line: underline;/
+    );
+    expect(afterBase).toMatch(/\[data-contrast='high'\] :disabled \{[^}]*opacity: 0\.7;/);
+  });
+
   it('measures known WCAG reference pairs correctly', () => {
     expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 5);
     expect(contrast('#4f46e5', '#ffffff')).toBeCloseTo(6.29, 2);

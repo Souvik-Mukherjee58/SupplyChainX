@@ -21,6 +21,11 @@ Both selectors have the same specificity and never match the same element, so ne
 | Status surfaces  | Lightest tints (`-50`), so badge text gains contrast   | Deepest tints (`-950`), so badge text gains contrast |
 | Charts           | Darker series, `#94A3B8` grid, `#334155` axis          | Brighter series, `#64748B` grid, `#CBD5E1` axis      |
 
+Two rules outside the token blocks, unlayered so they win over Tailwind utilities:
+
+- Content links (every `<a>` outside `<nav>`) are underlined, so they differ from body text by more than colour (WCAG 1.4.1).
+- Disabled controls use 70% opacity instead of the 40–50% set by `disabled:opacity-*`, so their labels stay readable while still looking inactive.
+
 The indigo identity stays: primary buttons, links and active navigation are still indigo, only further from the background.
 
 Every value is checked by [`design-tokens-contrast.test.js`](../../frontend/tests/unit/design-tokens-contrast.test.js): body text 7:1 or more, other text 4.5:1 or more, borders, input outlines and the focus ring 3:1 or more. The ratios are in [tokens.md](tokens.md#contrast).

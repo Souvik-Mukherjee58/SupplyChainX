@@ -258,3 +258,15 @@
     outline-offset: 2px;
   }
 }
+
+/* Unlayered on purpose: these must win over Tailwind utilities such as disabled:opacity-50. */
+/* High contrast: links are told apart from text by more than colour (navigation excepted). */
+[data-contrast='high'] a:not(nav a) {
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+
+/* High contrast: disabled controls stay legible (they keep their reduced-emphasis look). */
+[data-contrast='high'] :disabled {
+  opacity: 0.7;
+}
