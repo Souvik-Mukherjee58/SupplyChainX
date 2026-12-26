@@ -26,3 +26,10 @@ Branch `build/auth-rough-edges`. Each entry: the decision, and why.
 7. **The F6 race test is untouched.** It passed 12 out of 12 runs under the default window: all ten requests read the token before the winner commits, so the losers take the existing conflict path. A new test covers the same shape under the window with the weaker, timing-proof invariant (at most one live token).
 8. **Client: one retry on a network error only.** `refreshAccessToken` retries once when `fetch` rejects (no response), inside the same Web Lock hold. HTTP answers are never retried. Without this, a lost reply still signed the tab out on the client side (the auth-failure hook) before the server window could help. BroadcastChannel was not added: the Web Lock already gives mutual exclusion across tabs (ADR-037), and sharing the access token between tabs only saves a request.
 9. **New counter `supplychainx_refresh_grace_retries_total`** for monitoring how often the window is used.
+
+## A3: login timing
+
+1. **The dummy hash is made per auth service, asynchronously, when `createAuthService` runs** (that is, once at app start), from 32 random bytes and with the service's own `bcryptRounds`. A module-level hash would run at import time even in processes that never log anyone in (the worker), and it could not follow the test cost factor.
+2. **An inactive account is compared against the dummy, not its real hash.** A disabled account then behaves exactly like an unknown address. Comparing against its real hash would do the same work, but a correct password would still produce a different answer path.
+3. **Registration and invite acceptance keep `409 EMAIL_EXISTS`**, as the item says. ADR-056 records why that is accepted for now and that a verify-by-email sign-up would close it.
+4. **The test spies on `bcrypt.compare` and checks the cost factor of the hash compared** (`bcrypt.getRounds`). It has no wall-clock assertion.
