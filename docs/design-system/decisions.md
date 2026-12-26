@@ -1,0 +1,35 @@
+# Design system: decisions made without the owner
+
+Each decision was needed to finish the task unattended. Numbered DS-D1 onwards.
+
+## DS-D1: branch upstream removed
+
+`build/design-tokens` was created from `origin/main` and its upstream was unset immediately, so a bare `git push` can never target `main`. Every push names `origin build/design-tokens`.
+
+## DS-D2: palette kept for fills; AA companions for text and solid buttons
+
+Several palette values fail WCAG AA as small text or with white text on them: `#059669` on white 3.77:1, `#D97706` on white 3.19:1, `#E11D48` on its soft tint 4.28:1, white on dark primary `#6366F1` 4.47:1 (and 2.92:1 on its hover `#818CF8`; `#0F172A` on `#6366F1` is 4.00:1).
+
+- The palette values are kept exactly for `--primary`, `--primary-hover`, `--success`, `--warning`, `--danger` and the surface, text and border tokens. They are used for fills, borders, icons, focus and charts.
+- Text uses `--X-strong` tokens (light `#4338CA`, `#047857`, `#B45309`, `#BE123C`; dark `#A5B4FC` and the palette values, which pass on dark surfaces). `#B45309` is the darker amber the brief suggested.
+- Solid buttons use `--X-solid` with white text: `#4F46E5` / hover `#4338CA` for primary in both themes (6.29:1 and 7.90:1), `#E11D48` / `#BE123C` for destructive, `#047857` / `#065F46` for success. In dark mode the primary button is therefore one step deeper than the palette's `#6366F1`; the palette's dark primary still drives the focus ring (as `#818CF8`), active-nav accents and charts.
+
+## DS-D3: an `info` tone for open / in-progress statuses
+
+`OPEN` and `CONVERTED_TO_PO` badges were sky. Sky becomes indigo for actions, but the brief forbids primary for an operational status, and the three status colours already mean done, attention and failure. These two statuses get a separate neutral-blue `info` tone (`--info`, `--info-strong`, `--info-soft`, sky values), so they stay distinct from drafts and from indigo actions.
+
+## DS-D4: `--field` token for input backgrounds
+
+The brief's list has `--input` (used here, as in shadcn, for input borders) but no input background. Inputs were white in light and slate-950 in dark, darker than their card. A `--field` token (`#FFFFFF` / `#0F172A`) keeps that look. Toolbar selects that sat on the page (`bg-white dark:bg-slate-900`) map to `bg-card`, as before.
+
+## DS-D5: `--input` dark value raised one step
+
+Old input borders were slate-700 in dark, the same colour as card borders, so inputs were hard to see on a slate-800 card. `--input` dark is slate-600 `#475569`. Light stays slate-300.
+
+## DS-D6: high-contrast tokens written with the base tokens
+
+The four token blocks (light, dark, and their high-contrast variants) were written together in DS1 so the contrast test could check every combination from the start. DS3 adds the documentation and the screenshots; the CSS for DS3 is in the DS1 commit.
+
+## DS-D7: a contrast test reads the tokens from `index.css`
+
+`frontend/tests/unit/design-tokens-contrast.test.js` parses the four blocks and asserts every text/surface pair (AA, 7:1 body text in high contrast, 3:1 focus ring, 3:1 borders and input outlines in high contrast). It found one failing pair while being written (high-contrast light warning fill with dark text, 3.55:1), fixed by using white text on that fill.

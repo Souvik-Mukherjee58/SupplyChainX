@@ -1,9 +1,260 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Semantic design tokens (docs/design-system/tokens.md). Components use only these, through the
+ * Tailwind classes exposed in @theme below (bg-card, text-muted-foreground, border-border, ...).
+ *   --X           fill, border and icon colour (the palette value)
+ *   --X-strong    text colour on background, card and --X-soft (WCAG AA, 4.5:1 or more)
+ *   --X-soft      badge and alert surface
+ *   --X-solid     solid button fill; --X-foreground is the text on it
+ * Contrast ratios of every text pair: docs/design-system/tokens.md.
+ */
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+  --primary-strong: #4338ca;
+  --primary-soft: #e0e7ff;
+  --primary-solid: #4f46e5;
+  --primary-solid-hover: #4338ca;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --field: #ffffff;
+  --ring: #4f46e5;
+  --focus-width: 2px;
+  --success: #059669;
+  --success-strong: #047857;
+  --success-soft: #d1fae5;
+  --success-solid: #047857;
+  --success-solid-hover: #065f46;
+  --success-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-strong: #b45309;
+  --warning-soft: #fef3c7;
+  --warning-foreground: #0f172a;
+  --danger: #e11d48;
+  --danger-strong: #be123c;
+  --danger-soft: #ffe4e6;
+  --danger-solid: #e11d48;
+  --danger-solid-hover: #be123c;
+  --danger-foreground: #ffffff;
+  --info: #0284c7;
+  --info-strong: #0369a1;
+  --info-soft: #e0f2fe;
+  --overlay: rgb(15 23 42 / 0.6);
+  --chart-1: #4f46e5;
+  --chart-2: #059669;
+  --chart-3: #d97706;
+  --chart-4: #e11d48;
+  --chart-5: #64748b;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+  --primary-strong: #a5b4fc;
+  --primary-soft: #292c65;
+  --primary-solid: #4f46e5;
+  --primary-solid-hover: #4338ca;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --border: #334155;
+  --input: #475569;
+  --field: #0f172a;
+  --ring: #818cf8;
+  --success: #34d399;
+  --success-strong: #34d399;
+  --success-soft: #103f3b;
+  --success-solid: #047857;
+  --success-solid-hover: #065f46;
+  --success-foreground: #ffffff;
+  --warning: #fbbf24;
+  --warning-strong: #fbbf24;
+  --warning-soft: #543021;
+  --warning-foreground: #0f172a;
+  --danger: #fb7185;
+  --danger-strong: #fb7185;
+  --danger-soft: #5e1c39;
+  --danger-solid: #e11d48;
+  --danger-solid-hover: #be123c;
+  --danger-foreground: #ffffff;
+  --info: #38bdf8;
+  --info-strong: #7dd3fc;
+  --info-soft: #133d5a;
+  --overlay: rgb(2 6 23 / 0.7);
+  --chart-1: #818cf8;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #fb7185;
+  --chart-5: #94a3b8;
+  --chart-grid: #334155;
+  --chart-axis: #94a3b8;
+}
+
+/* High contrast: body text 7:1 or more, borders 3:1 or more against their surface, thicker focus. */
+:root:not(.dark)[data-contrast='high'] {
+  --background: #ffffff;
+  --foreground: #020617;
+  --card-foreground: #020617;
+  --popover-foreground: #020617;
+  --primary: #3730a3;
+  --primary-hover: #312e81;
+  --primary-strong: #3730a3;
+  --primary-soft: #eef2ff;
+  --primary-solid: #3730a3;
+  --primary-solid-hover: #312e81;
+  --muted: #f1f5f9;
+  --muted-foreground: #334155;
+  --accent: #e2e8f0;
+  --border: #64748b;
+  --input: #334155;
+  --ring: #3730a3;
+  --focus-width: 3px;
+  --success: #047857;
+  --success-strong: #065f46;
+  --success-soft: #ecfdf5;
+  --success-solid: #065f46;
+  --success-solid-hover: #064e3b;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-strong: #92400e;
+  --warning-soft: #fffbeb;
+  --danger: #be123c;
+  --danger-strong: #9f1239;
+  --danger-soft: #fff1f2;
+  --danger-solid: #be123c;
+  --danger-solid-hover: #9f1239;
+  --info: #0369a1;
+  --info-strong: #075985;
+  --info-soft: #f0f9ff;
+  --chart-1: #3730a3;
+  --chart-2: #047857;
+  --chart-3: #b45309;
+  --chart-4: #be123c;
+  --chart-5: #334155;
+  --chart-grid: #94a3b8;
+  --chart-axis: #334155;
+}
+
+:root.dark[data-contrast='high'] {
+  --background: #020617;
+  --foreground: #ffffff;
+  --card: #0f172a;
+  --card-foreground: #ffffff;
+  --popover: #0f172a;
+  --popover-foreground: #ffffff;
+  --primary: #a5b4fc;
+  --primary-hover: #c7d2fe;
+  --primary-strong: #c7d2fe;
+  --primary-soft: #1e1b4b;
+  --primary-solid: #4338ca;
+  --primary-solid-hover: #3730a3;
+  --muted: #1e293b;
+  --muted-foreground: #cbd5e1;
+  --accent: #1e293b;
+  --border: #94a3b8;
+  --input: #cbd5e1;
+  --field: #020617;
+  --ring: #c7d2fe;
+  --focus-width: 3px;
+  --success: #6ee7b7;
+  --success-strong: #6ee7b7;
+  --success-soft: #022c22;
+  --success-solid: #065f46;
+  --success-solid-hover: #064e3b;
+  --warning: #fcd34d;
+  --warning-strong: #fcd34d;
+  --warning-soft: #451a03;
+  --danger: #fda4af;
+  --danger-strong: #fda4af;
+  --danger-soft: #4c0519;
+  --danger-solid: #be123c;
+  --danger-solid-hover: #9f1239;
+  --info: #7dd3fc;
+  --info-strong: #bae6fd;
+  --info-soft: #082f49;
+  --chart-1: #a5b4fc;
+  --chart-2: #6ee7b7;
+  --chart-3: #fcd34d;
+  --chart-4: #fda4af;
+  --chart-5: #cbd5e1;
+  --chart-grid: #64748b;
+  --chart-axis: #cbd5e1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-solid-hover: var(--primary-solid-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-field: var(--field);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-success-solid: var(--success-solid);
+  --color-success-solid-hover: var(--success-solid-hover);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-solid-hover: var(--danger-solid-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-strong: var(--info-strong);
+  --color-info-soft: var(--info-soft);
+  --color-overlay: var(--overlay);
+}
+
 @layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
   :focus-visible {
-    outline: 2px solid #0ea5e9;
+    outline: var(--focus-width) solid var(--ring);
     outline-offset: 2px;
   }
 }
