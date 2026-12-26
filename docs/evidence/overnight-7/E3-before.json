@@ -1,0 +1,505 @@
+{
+  "model_version": "v20261224132417",
+  "candidates": {
+    "before": {
+      "start_weeks": -1.0,
+      "full_weeks": 0.0
+    }
+  },
+  "results": {
+    "before": {
+      "strata": {
+        "tuning": {
+          "slow": {
+            "wape": 0.9649,
+            "mase": 0.5196,
+            "bias": -0.1646,
+            "cases": 158
+          },
+          "medium": {
+            "wape": 0.7967,
+            "mase": 0.599,
+            "bias": -0.1479,
+            "cases": 153
+          },
+          "fast": {
+            "wape": 0.572,
+            "mase": 0.5702,
+            "bias": -0.0881,
+            "cases": 156
+          },
+          "intermittent": {
+            "wape": 1.2059,
+            "mase": 0.4329,
+            "bias": -0.2175,
+            "cases": 173
+          },
+          "all": {
+            "wape": 0.6433,
+            "mase": 0.5275,
+            "bias": -0.1047,
+            "cases": 640
+          }
+        },
+        "held_out": {
+          "slow": {
+            "wape": 0.8283,
+            "mase": 0.8297,
+            "bias": -0.494,
+            "cases": 143
+          },
+          "medium": {
+            "wape": 0.7018,
+            "mase": 0.6094,
+            "bias": -0.2381,
+            "cases": 147
+          },
+          "fast": {
+            "wape": 0.5387,
+            "mase": 0.7617,
+            "bias": -0.2124,
+            "cases": 143
+          },
+          "intermittent": {
+            "wape": 0.7385,
+            "mase": 0.4661,
+            "bias": -0.3708,
+            "cases": 207
+          },
+          "all": {
+            "wape": 0.5927,
+            "mase": 0.6463,
+            "bias": -0.2434,
+            "cases": 640
+          }
+        }
+      },
+      "weeks_50_53": {
+        "slow": {
+          "wape": 0.849,
+          "mase": 0.4042,
+          "bias": -0.467,
+          "cases": 117
+        },
+        "medium": {
+          "wape": 0.8149,
+          "mase": 0.1983,
+          "bias": -0.116,
+          "cases": 104
+        },
+        "fast": {
+          "wape": 0.5871,
+          "mase": 0.3605,
+          "bias": -0.1961,
+          "cases": 171
+        },
+        "intermittent": {
+          "wape": 4.0186,
+          "mase": 1.3544,
+          "bias": 3.5022,
+          "cases": 154
+        },
+        "all": {
+          "wape": 0.8233,
+          "mase": 0.6193,
+          "bias": 0.0184,
+          "cases": 546
+        }
+      },
+      "low_history": {
+        "4w": {
+          "tuning": {
+            "slow": {
+              "wape": 0.8002,
+              "mase": 1.8455,
+              "bias": -0.5041,
+              "cases": 136
+            },
+            "medium": {
+              "wape": 0.7283,
+              "mase": 1.1143,
+              "bias": -0.1898,
+              "cases": 93
+            },
+            "fast": {
+              "wape": 0.5408,
+              "mase": 0.8094,
+              "bias": -0.0895,
+              "cases": 102
+            },
+            "intermittent": {
+              "wape": 1.0211,
+              "mase": 2.2268,
+              "bias": -0.3702,
+              "cases": 309
+            },
+            "all": {
+              "wape": 0.6438,
+              "mase": 1.6341,
+              "bias": -0.1735,
+              "cases": 640
+            }
+          },
+          "held_out": {
+            "slow": {
+              "wape": 0.7502,
+              "mase": 2.2546,
+              "bias": -0.5206,
+              "cases": 134
+            },
+            "medium": {
+              "wape": 0.6549,
+              "mase": 1.681,
+              "bias": -0.3871,
+              "cases": 105
+            },
+            "fast": {
+              "wape": 0.5354,
+              "mase": 1.0674,
+              "bias": -0.2174,
+              "cases": 122
+            },
+            "intermittent": {
+              "wape": 1.2109,
+              "mase": 2.5823,
+              "bias": -0.0491,
+              "cases": 279
+            },
+            "all": {
+              "wape": 0.6067,
+              "mase": 1.9297,
+              "bias": -0.2584,
+              "cases": 640
+            }
+          },
+          "weeks_50_53": {
+            "slow": {
+              "wape": 0.8727,
+              "mase": 0.5186,
+              "bias": -0.5548,
+              "cases": 118
+            },
+            "medium": {
+              "wape": 0.8478,
+              "mase": 0.3742,
+              "bias": -0.0628,
+              "cases": 115
+            },
+            "fast": {
+              "wape": 0.6586,
+              "mase": 0.3564,
+              "bias": -0.012,
+              "cases": 176
+            },
+            "intermittent": {
+              "wape": 3.7498,
+              "mase": 1.227,
+              "bias": 3.0536,
+              "cases": 137
+            },
+            "all": {
+              "wape": 0.7967,
+              "mase": 0.5337,
+              "bias": 0.0736,
+              "cases": 546
+            }
+          }
+        },
+        "7w": {
+          "tuning": {
+            "slow": {
+              "wape": 0.8135,
+              "mase": 1.2932,
+              "bias": -0.4252,
+              "cases": 148
+            },
+            "medium": {
+              "wape": 0.7192,
+              "mase": 1.0927,
+              "bias": -0.3081,
+              "cases": 101
+            },
+            "fast": {
+              "wape": 0.5478,
+              "mase": 0.7367,
+              "bias": -0.1306,
+              "cases": 114
+            },
+            "intermittent": {
+              "wape": 1.1268,
+              "mase": 1.8008,
+              "bias": -0.2178,
+              "cases": 277
+            },
+            "all": {
+              "wape": 0.6366,
+              "mase": 1.2865,
+              "bias": -0.1892,
+              "cases": 640
+            }
+          },
+          "held_out": {
+            "slow": {
+              "wape": 0.7595,
+              "mase": 1.615,
+              "bias": -0.5572,
+              "cases": 153
+            },
+            "medium": {
+              "wape": 0.6531,
+              "mase": 1.1159,
+              "bias": -0.4059,
+              "cases": 116
+            },
+            "fast": {
+              "wape": 0.5225,
+              "mase": 0.9836,
+              "bias": -0.2441,
+              "cases": 110
+            },
+            "intermittent": {
+              "wape": 1.2407,
+              "mase": 1.791,
+              "bias": -0.0755,
+              "cases": 261
+            },
+            "all": {
+              "wape": 0.6002,
+              "mase": 1.4098,
+              "bias": -0.2914,
+              "cases": 640
+            }
+          },
+          "weeks_50_53": {
+            "slow": {
+              "wape": 0.8568,
+              "mase": 0.4561,
+              "bias": -0.6293,
+              "cases": 124
+            },
+            "medium": {
+              "wape": 0.7966,
+              "mase": 0.3214,
+              "bias": -0.1931,
+              "cases": 119
+            },
+            "fast": {
+              "wape": 0.6064,
+              "mase": 0.3005,
+              "bias": -0.0906,
+              "cases": 179
+            },
+            "intermittent": {
+              "wape": 2.575,
+              "mase": 1.0054,
+              "bias": 1.6963,
+              "cases": 124
+            },
+            "all": {
+              "wape": 0.6949,
+              "mase": 0.4405,
+              "bias": -0.0693,
+              "cases": 546
+            }
+          }
+        },
+        "12w": {
+          "tuning": {
+            "slow": {
+              "wape": 0.8086,
+              "mase": 1.0081,
+              "bias": -0.4006,
+              "cases": 142
+            },
+            "medium": {
+              "wape": 0.6965,
+              "mase": 0.8685,
+              "bias": -0.2855,
+              "cases": 106
+            },
+            "fast": {
+              "wape": 0.5485,
+              "mase": 0.659,
+              "bias": -0.1187,
+              "cases": 118
+            },
+            "intermittent": {
+              "wape": 1.1606,
+              "mase": 1.6482,
+              "bias": -0.2405,
+              "cases": 274
+            },
+            "all": {
+              "wape": 0.6334,
+              "mase": 1.1077,
+              "bias": -0.1756,
+              "cases": 640
+            }
+          },
+          "held_out": {
+            "slow": {
+              "wape": 0.7418,
+              "mase": 1.2694,
+              "bias": -0.5292,
+              "cases": 149
+            },
+            "medium": {
+              "wape": 0.6552,
+              "mase": 1.0427,
+              "bias": -0.3887,
+              "cases": 119
+            },
+            "fast": {
+              "wape": 0.5244,
+              "mase": 1.0356,
+              "bias": -0.2758,
+              "cases": 101
+            },
+            "intermittent": {
+              "wape": 1.018,
+              "mase": 1.6215,
+              "bias": -0.3049,
+              "cases": 271
+            },
+            "all": {
+              "wape": 0.5965,
+              "mase": 1.2764,
+              "bias": -0.3205,
+              "cases": 640
+            }
+          },
+          "weeks_50_53": {
+            "slow": {
+              "wape": 0.8525,
+              "mase": 0.4326,
+              "bias": -0.6351,
+              "cases": 115
+            },
+            "medium": {
+              "wape": 0.7959,
+              "mase": 0.2552,
+              "bias": -0.2584,
+              "cases": 97
+            },
+            "fast": {
+              "wape": 0.6042,
+              "mase": 0.2597,
+              "bias": -0.1354,
+              "cases": 201
+            },
+            "intermittent": {
+              "wape": 2.4867,
+              "mase": 0.987,
+              "bias": 1.5568,
+              "cases": 133
+            },
+            "all": {
+              "wape": 0.6911,
+              "mase": 0.4229,
+              "bias": -0.11,
+              "cases": 546
+            }
+          }
+        },
+        "20w": {
+          "tuning": {
+            "slow": {
+              "wape": 0.8335,
+              "mase": 0.9622,
+              "bias": -0.3924,
+              "cases": 150
+            },
+            "medium": {
+              "wape": 0.7063,
+              "mase": 0.7896,
+              "bias": -0.2441,
+              "cases": 123
+            },
+            "fast": {
+              "wape": 0.5358,
+              "mase": 0.6322,
+              "bias": -0.1397,
+              "cases": 115
+            },
+            "intermittent": {
+              "wape": 1.1682,
+              "mase": 1.3775,
+              "bias": -0.2619,
+              "cases": 252
+            },
+            "all": {
+              "wape": 0.6249,
+              "mase": 0.9813,
+              "bias": -0.1853,
+              "cases": 640
+            }
+          },
+          "held_out": {
+            "slow": {
+              "wape": 0.7251,
+              "mase": 1.0697,
+              "bias": -0.4508,
+              "cases": 142
+            },
+            "medium": {
+              "wape": 0.6717,
+              "mase": 1.0395,
+              "bias": -0.3645,
+              "cases": 126
+            },
+            "fast": {
+              "wape": 0.5343,
+              "mase": 1.0004,
+              "bias": -0.2641,
+              "cases": 103
+            },
+            "intermittent": {
+              "wape": 0.9194,
+              "mase": 1.6513,
+              "bias": -0.356,
+              "cases": 269
+            },
+            "all": {
+              "wape": 0.6005,
+              "mase": 1.2338,
+              "bias": -0.3028,
+              "cases": 640
+            }
+          },
+          "weeks_50_53": {
+            "slow": {
+              "wape": 0.867,
+              "mase": 0.4993,
+              "bias": -0.6254,
+              "cases": 128
+            },
+            "medium": {
+              "wape": 0.8132,
+              "mase": 0.2136,
+              "bias": 0.0467,
+              "cases": 100
+            },
+            "fast": {
+              "wape": 0.6373,
+              "mase": 0.3322,
+              "bias": -0.144,
+              "cases": 173
+            },
+            "intermittent": {
+              "wape": 3.3933,
+              "mase": 1.0918,
+              "bias": 2.6131,
+              "cases": 145
+            },
+            "all": {
+              "wape": 0.773,
+              "mase": 0.5143,
+              "bias": -0.0528,
+              "cases": 546
+            }
+          }
+        }
+      }
+    }
+  }
+}

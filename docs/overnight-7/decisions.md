@@ -28,3 +28,19 @@ Existing unit and e2e tests assert the "Not enough sales history to forecast …
 ## D6. E2: the chart is titled weekly
 
 The model is weekly, so the chart said "Daily Forecast" wrongly. It is now "Weekly Forecast & 80% Prediction Interval", with the caption "Each point is the predicted total for the week starting on its date", dots on every point, a "Week of …" tooltip label, and value labels and x-axis padding when there are four weeks or fewer.
+
+## D7. E3: measured first on views the existing backtest does not have
+
+The backtest scores only series with at least 26 weeks of history, and its held-out window (the last 4 origins, ending November 2011) has no weeks 50–53. `scripts/calendar_eval.py` adds two views on the same committed sample: December 2010 (origins whose 4 weeks reach ISO weeks 50–52, scored on those weeks only) and low history (the same origins with histories cut to 4, 7, 12 or 20 weeks). The "before" run uses an override with no shrinkage and reproduces the registry's recorded held-out numbers (slow 0.8283, medium 0.7018, fast 0.5387, intermittent 0.7385).
+
+## D8. E3: shrink the calendar toward a calendar-neutral prediction, ramped over 26 weeks
+
+Of the brief's options, shrinking toward zero by history length was taken (ADR-053): it is continuous (no jump at a threshold), needs no retraining, and leaves series with enough history exactly as they were. The ramp length was chosen on the tuning window only, applying the brief's acceptance rule there (no stratum's WAPE worse, pooled bias no worse); 52 and 39 weeks failed it, 26 weeks passed and beat a hard cut-off at 26. The registered artifact is not changed: the default lives in `app/calendar_shrinkage.py`, and an artifact may override it.
+
+## D9. E3: status Fixed, with two costs reported
+
+All three acceptance checks pass on held-out data: the week-52 case forecasts 1.67 / 1.78 instead of 0.01; held-out WAPE is unchanged in every stratum; bias is unchanged overall. Two costs are reported, not hidden: on UCI's own SKUs, short-history forecasts get worse (their calendar is the real one), and series with 26 weeks or more still get UCI's calendar in full, because the model has no feature for a tenant's own seasonality.
+
+## D10. E3: the failing tests were recorded against the old forecast code
+
+The E3 tests were written alongside the module they import. To record a real failure, they were run with `demand_forecast.py` and `explain.py` restored from `HEAD` (`docs/evidence/overnight-7/E3-tests-before.txt`: 4 failed, including the week-52 test at 0.01), then the change was put back.

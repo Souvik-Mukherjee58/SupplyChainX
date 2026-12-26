@@ -6,11 +6,11 @@ from typing import Any
 
 import numpy as np
 
+from app.calendar_shrinkage import CALENDAR_FEATURES, calendar_weight, shrunk_prediction
 from app.explain import (
     aggregate_daily_history_to_weekly,
     compute_feature_contributions,
     observed_weekly_series,
-    predict_single,
 )
 from app.features import build_single_step_weekly_features
 from app.forecast_policy import BASELINES, MODEL_METHOD, UNCLASSIFIED, method_for
@@ -58,20 +58,21 @@ def level_scale_for(sku_level: float, reference_level: float) -> float:
 
 
 def _rescale_contributions(
-    contribs: list[FeatureContribution], scale: float
+    contribs: list[FeatureContribution], scale: float, calendar: float = 1.0
 ) -> list[FeatureContribution]:
-    """Feature contributions computed on the scaled history, put back in the SKU's own units."""
+    """Contributions on the scaled history, in the SKU's own units; calendar ones shrunk (E3)."""
     out: list[FeatureContribution] = []
     for item in contribs:
         is_qty = item.feature.startswith(_QTY_FEATURE_PREFIXES)
+        weight = calendar if item.feature in CALENDAR_FEATURES else 1.0
         out.append(
             FeatureContribution(
                 feature=item.feature,
                 value=round(item.value / scale, 3) if is_qty else item.value,
-                contribution=round(item.contribution / scale, 3),
+                contribution=round(item.contribution * weight / scale, 3),
             )
         )
-    return out
+    return sorted(out, key=lambda item: abs(item.contribution), reverse=True)
 
 
 def _model_path(
@@ -80,8 +81,9 @@ def _model_path(
     last_week_start: date,
     horizon_weeks: int,
     sku_level: float,
+    history_weeks: int,
 ) -> tuple[list[float], list[FeatureContribution]]:
-    """The model's weekly forecasts and its first-step feature contributions."""
+    """The model's weekly forecasts and first-step contributions; calendar shrunk by history."""
     estimator = artifact["estimator"]
     feature_columns: list[str] = list(artifact["feature_columns"])
     feature_means: dict[str, float] = dict(artifact["feature_means"])
@@ -89,19 +91,23 @@ def _model_path(
     # The model runs on the history scaled to the training panel's level (F9).
     level_scale = level_scale_for(sku_level, float(artifact.get("default_sku_mean", 0.0)))
     working_history = [q * level_scale for q in weekly_history]
+    calendar = calendar_weight(history_weeks, artifact.get("calendar_shrinkage"))
     preds: list[float] = []
     contribs: list[FeatureContribution] = []
     for step in range(1, horizon_weeks + 1):
         target_week = last_week_start + timedelta(weeks=step)
         feat_dict = build_single_step_weekly_features(target_week, working_history)
         x_step = np.array([[feat_dict[col] for col in feature_columns]], dtype=np.float64)
-        scaled_pred = predict_single(estimator, x_step, use_log_target)
+        scaled_pred, unshrunk = shrunk_prediction(
+            estimator, x_step, feature_columns, use_log_target, calendar, target_week
+        )
         if step == 1:
             contribs = _rescale_contributions(
                 compute_feature_contributions(
-                    estimator, x_step, feature_columns, feature_means, scaled_pred, use_log_target
+                    estimator, x_step, feature_columns, feature_means, unshrunk, use_log_target
                 ),
                 level_scale,
+                calendar,
             )
         preds.append(scaled_pred / level_scale)
         working_history.append(scaled_pred)
@@ -213,7 +219,7 @@ def run_demand_forecast(loaded: LoadedModel, req: ForecastRequest) -> ForecastRe
     contribs: list[FeatureContribution] = []
     if method == MODEL_METHOD:
         preds, contribs = _model_path(
-            artifact, weekly_history, last_week_start, path_weeks, sku_level
+            artifact, weekly_history, last_week_start, path_weeks, sku_level, history_weeks
         )
     else:
         preds = BASELINES[method](observed, path_weeks)

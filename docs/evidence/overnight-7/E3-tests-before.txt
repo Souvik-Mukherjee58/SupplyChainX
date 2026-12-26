@@ -1,0 +1,75 @@
+FFF.........F                                                            [100%]
+================================== FAILURES ===================================
+______ test_a_low_history_series_in_week_52_is_not_pulled_to_about_zero _______
+
+    def test_a_low_history_series_in_week_52_is_not_pulled_to_about_zero() -> None:
+        # Before E3 the learned week-52 effect forecast 0.01 for a product selling 3 a week.
+        assert _forecast(_model(NO_SHRINKAGE), 7)[0] < 0.1
+        first, second = _forecast(_model(), 7)
+>       assert first >= 1.0
+E       assert 0.01 >= 1.0
+
+tests\test_calendar_shrinkage.py:59: AssertionError
+____________ test_the_explanation_shows_the_shrunk_calendar_effect ____________
+
+    def test_the_explanation_shows_the_shrunk_calendar_effect() -> None:
+        req = ForecastRequest(sku="S", horizon_days=14, history=_history(7), as_of=AS_OF)
+        contribs = {
+            c.feature: c.contribution for c in run_demand_forecast(_model(), req).feature_contributions
+        }
+        before = {
+            c.feature: c.contribution
+            for c in run_demand_forecast(_model(NO_SHRINKAGE), req).feature_contributions
+        }
+        assert before["week_of_year"] < -1.0
+>       assert contribs["week_of_year"] == pytest.approx(before["week_of_year"] * 7 / 26, abs=0.01)
+E       assert -2.148 == -0.5783076923076924 ± 0.01
+E         
+E         comparison failed
+E         Obtained: -2.148
+E         Expected: -0.5783076923076924 ± 0.01
+
+tests\test_calendar_shrinkage.py:73: AssertionError
+__ test_a_series_with_week_52_seasonality_in_its_own_history_still_shows_it ___
+
+    def test_a_series_with_week_52_seasonality_in_its_own_history_still_shows_it() -> None:
+        # 60 weeks: last year's weeks 51-52 sold nothing. The calendar keeps its full effect.
+        kept = _forecast(_model(), 60, dip_last_year=True)
+        assert kept == _forecast(_model(NO_SHRINKAGE), 60, dip_last_year=True)
+        neutral = _forecast(_model({"start_weeks": 1000.0, "full_weeks": 1001.0}), 60, True)
+>       assert kept[0] < 0.5 * neutral[0]
+E       assert 0.01 < (0.5 * 0.01)
+
+tests\test_calendar_shrinkage.py:82: AssertionError
+____ test_shrunk_prediction_blends_toward_the_calendar_neutral_prediction _____
+
+    def test_shrunk_prediction_blends_toward_the_calendar_neutral_prediction() -> None:
+        cols = ["week_of_year", "lag_1w"]
+        neutral = float(np.mean([w + 10.0 for w in range(1, 53)]))  # 36.5
+        assert _shrunk([52.0, 10.0], cols, 1.0) == 62.0
+        assert _shrunk([52.0, 10.0], cols, 0.0) == pytest.approx(neutral)
+        assert _shrunk([52.0, 10.0], cols, 0.25) == pytest.approx(neutral + 0.25 * (62.0 - neutral))
+        assert _shrunk([1.0, 1.0], ["lag_1w", "lag_2w"], 0.0) == 2.0  # no calendar feature
+        assert _shrunk([-5.0, -100.0], cols, 1.0) == 0.0  # never negative
+>       assert _shrunk([0.0, np.log1p(4.0)], ["lag_2w", "lag_1w"], 0.0, log=True) == pytest.approx(4.0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_calendar_shrinkage.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+row = [0.0, np.float64(1.6094379124341003)], cols = ['lag_2w', 'lag_1w']
+weight = 0.0, log = True
+
+    def _shrunk(row: list[float], cols: list[str], weight: float, log: bool = False) -> float:
+        est: Any = _SumEstimator()
+        shrunk, full = shrunk_prediction(est, np.array([row]), cols, log, weight, date(2026, 12, 21))
+>       assert full == shrunk if weight >= 1.0 else full == max(0.0, sum(row))
+E       assert np.False_
+
+tests\test_calendar_shrinkage.py:125: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_calendar_shrinkage.py::test_a_low_history_series_in_week_52_is_not_pulled_to_about_zero
+FAILED tests/test_calendar_shrinkage.py::test_the_explanation_shows_the_shrunk_calendar_effect
+FAILED tests/test_calendar_shrinkage.py::test_a_series_with_week_52_seasonality_in_its_own_history_still_shows_it
+FAILED tests/test_calendar_shrinkage.py::test_shrunk_prediction_blends_toward_the_calendar_neutral_prediction
+4 failed, 9 passed in 4.60s
