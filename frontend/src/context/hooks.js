@@ -23,8 +23,11 @@ import { createContext, useContext } from 'react';
 
 /**
  * @typedef {object} ThemeContextValue
- * @property {'light' | 'dark'} theme
- * @property {() => void} toggleTheme
+ * @property {import('./themePreference.js').ThemePreference} preference what the user chose
+ * @property {import('./themePreference.js').ResolvedTheme} theme what is shown ('system' resolved)
+ * @property {boolean} highContrast
+ * @property {(next: import('./themePreference.js').ThemePreference) => void} setPreference
+ * @property {(on: boolean) => void} setHighContrast
  */
 
 /** @param {AuthContextValue | null} [initial] */

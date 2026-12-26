@@ -1,9 +1,10 @@
 // Purpose: App shell (navigation filtered by permission, theme, notifications) around routed pages.
 // @ts-check
 import { NavLink, Outlet } from 'react-router-dom';
-import { useAuth, useTheme } from '../context/hooks.js';
+import { useAuth } from '../context/hooks.js';
 import { hasPermission, ROLE_LABELS } from '../permissions/rbac.js';
 import { NotificationsBell } from './NotificationsBell.jsx';
+import { ThemeControls } from './ThemeControls.jsx';
 
 /** @typedef {import('../types/api.js').PermissionsMap} PermissionsMap */
 
@@ -73,12 +74,10 @@ function SidebarNav({ orgName, permissions }) {
  * @param {{
  *   userName: string,
  *   roleLabel: string,
- *   theme: 'light' | 'dark',
- *   onToggleTheme: () => void,
  *   onLogout: () => void
  * }} props
  */
-function TopBar({ userName, roleLabel, theme, onToggleTheme, onLogout }) {
+function TopBar({ userName, roleLabel, onLogout }) {
   return (
     <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 dark:border-slate-800 dark:bg-slate-900">
       <div className="text-sm text-slate-600 dark:text-slate-300">
@@ -86,14 +85,7 @@ function TopBar({ userName, roleLabel, theme, onToggleTheme, onLogout }) {
       </div>
       <div className="flex items-center gap-3">
         <NotificationsBell />
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={theme === 'dark' ? 'Light Mode (switch theme)' : 'Dark Mode (switch theme)'}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
-        >
-          {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-        </button>
+        <ThemeControls />
         <button
           type="button"
           onClick={onLogout}
@@ -108,7 +100,6 @@ function TopBar({ userName, roleLabel, theme, onToggleTheme, onLogout }) {
 
 export function Layout() {
   const { user, organization, permissions, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const roleLabel = user?.role ? ROLE_LABELS[user.role] || user.role : '';
 
   return (
@@ -122,13 +113,7 @@ export function Layout() {
       <div className="flex min-h-screen flex-col md:flex-row">
         <SidebarNav orgName={organization?.name || 'Workspace'} permissions={permissions} />
         <div className="flex flex-1 flex-col">
-          <TopBar
-            userName={user?.name || ''}
-            roleLabel={roleLabel}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onLogout={logout}
-          />
+          <TopBar userName={user?.name || ''} roleLabel={roleLabel} onLogout={logout} />
           <main id="main-content" className="flex-1 p-6">
             <Outlet />
           </main>

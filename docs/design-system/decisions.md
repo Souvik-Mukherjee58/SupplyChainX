@@ -33,3 +33,15 @@ The four token blocks (light, dark, and their high-contrast variants) were writt
 ## DS-D7: a contrast test reads the tokens from `index.css`
 
 `frontend/tests/unit/design-tokens-contrast.test.js` parses the four blocks and asserts every text/surface pair (AA, 7:1 body text in high contrast, 3:1 focus ring, 3:1 borders and input outlines in high contrast). It found one failing pair while being written (high-contrast light warning fill with dark text, 3.55:1), fixed by using white text on that fill.
+
+## DS-D8: theme logic in a pure module, added to the mutation scope
+
+The preference rules live in `frontend/src/context/themePreference.js`, separate from the React provider, so they can be unit-tested and mutation-tested. Stryker's `mutate` list covered only `src/api` and `src/hooks`; `src/context/themePreference.js` was added to it (this widens the mutation gate, it does not loosen it). Local run: 75 mutants, 75 killed. A first version scored 89.4%: its existence checks inside `try` blocks were redundant (any missing storage or `matchMedia` already threw into the `catch`), so the module now uses one `safely(read, fallback)` helper instead of checks that no test could distinguish.
+
+## DS-D9: theme selector is a group of pressed-state buttons
+
+The selector is `role="group"` with three buttons carrying `aria-pressed` and the names "Light mode", "Dark mode", "System theme", and the contrast control is a `role="switch"` button named "High contrast". Native buttons give Tab, Enter and Space for free. It also keeps the existing `App.test.jsx` assertion (`getByRole('button', { name: /Dark Mode/i })`, then the `dark` class) passing unchanged.
+
+## DS-D10: the stored theme is written only when the user picks one
+
+The old provider wrote `scx-theme` on every render. The new one writes only on an explicit choice, so a new user who never touches the selector keeps following the OS (nothing stored means `system`). Contrast is stored as `high` or `normal` in `scx-contrast`.
