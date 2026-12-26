@@ -39,13 +39,11 @@ function SidebarNav({ orgName, permissions }) {
   });
 
   return (
-    <aside className="w-full border-b border-slate-200 bg-white md:w-64 md:border-b-0 md:border-r dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+    <aside className="w-full border-b border-border bg-card md:w-64 md:border-b-0 md:border-r">
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <div>
-          <span className="text-lg font-bold tracking-tight text-sky-700 dark:text-sky-400">
-            SupplyChainX
-          </span>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{orgName}</p>
+          <span className="text-lg font-bold tracking-tight text-primary-strong">SupplyChainX</span>
+          <p className="text-xs text-muted-foreground">{orgName}</p>
         </div>
       </div>
       <nav aria-label="Primary Navigation" className="flex flex-wrap gap-1 p-3 md:flex-col">
@@ -56,9 +54,7 @@ function SidebarNav({ orgName, permissions }) {
             end={item.to === '/'}
             className={({ isActive }) =>
               `rounded-lg px-3 py-2 text-sm font-medium transition ${
-                isActive
-                  ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                isActive ? 'bg-primary-soft text-primary-strong' : 'text-foreground hover:bg-accent'
               }`
             }
           >
@@ -79,8 +75,8 @@ function SidebarNav({ orgName, permissions }) {
  */
 function TopBar({ userName, roleLabel, onLogout }) {
   return (
-    <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 dark:border-slate-800 dark:bg-slate-900">
-      <div className="text-sm text-slate-600 dark:text-slate-300">
+    <header className="flex items-center justify-between border-b border-border bg-card px-6 py-3">
+      <div className="text-sm text-muted-foreground">
         Signed in as <strong className="font-semibold">{userName}</strong> ({roleLabel})
       </div>
       <div className="flex items-center gap-3">
@@ -89,7 +85,7 @@ function TopBar({ userName, roleLabel, onLogout }) {
         <button
           type="button"
           onClick={onLogout}
-          className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300"
+          className="rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-background hover:bg-foreground/80"
         >
           Logout
         </button>
@@ -103,10 +99,10 @@ export function Layout() {
   const roleLabel = user?.role ? ROLE_LABELS[user.role] || user.role : '';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-700 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-solid focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to main content
       </a>
