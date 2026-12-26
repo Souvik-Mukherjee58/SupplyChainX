@@ -22,9 +22,9 @@ function SupplierIdentityFields({ register, errors }) {
           <input
             id="sup-code"
             {...register('code')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          {errors.code && <p className="text-xs text-rose-600">{errors.code.message}</p>}
+          {errors.code && <p className="text-xs text-danger-strong">{errors.code.message}</p>}
         </div>
         <div>
           <label htmlFor="sup-cat" className="block text-sm font-medium">
@@ -33,9 +33,11 @@ function SupplierIdentityFields({ register, errors }) {
           <input
             id="sup-cat"
             {...register('category')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          {errors.category && <p className="text-xs text-rose-600">{errors.category.message}</p>}
+          {errors.category && (
+            <p className="text-xs text-danger-strong">{errors.category.message}</p>
+          )}
         </div>
       </div>
       <div>
@@ -45,9 +47,9 @@ function SupplierIdentityFields({ register, errors }) {
         <input
           id="sup-name"
           {...register('name')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
-        {errors.name && <p className="text-xs text-rose-600">{errors.name.message}</p>}
+        {errors.name && <p className="text-xs text-danger-strong">{errors.name.message}</p>}
       </div>
     </>
   );
@@ -69,10 +71,10 @@ function SupplierContactFields({ register, errors }) {
         <input
           id="sup-cname"
           {...register('contactName')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
         {errors.contactName && (
-          <p className="text-xs text-rose-600">{errors.contactName.message}</p>
+          <p className="text-xs text-danger-strong">{errors.contactName.message}</p>
         )}
       </div>
       <div>
@@ -83,10 +85,10 @@ function SupplierContactFields({ register, errors }) {
           id="sup-cemail"
           type="email"
           {...register('contactEmail')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
         {errors.contactEmail && (
-          <p className="text-xs text-rose-600">{errors.contactEmail.message}</p>
+          <p className="text-xs text-danger-strong">{errors.contactEmail.message}</p>
         )}
       </div>
     </div>
@@ -110,10 +112,10 @@ function SupplierLeadFields({ register, errors }) {
           id="sup-lead"
           type="number"
           {...register('leadTimeDays')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
         {errors.leadTimeDays && (
-          <p className="text-xs text-rose-600">{errors.leadTimeDays.message}</p>
+          <p className="text-xs text-danger-strong">{errors.leadTimeDays.message}</p>
         )}
       </div>
       <div>
@@ -124,7 +126,7 @@ function SupplierLeadFields({ register, errors }) {
           id="sup-doc"
           placeholder="ISO-9001.pdf"
           {...register('docName')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
       </div>
     </div>
@@ -155,7 +157,7 @@ export function SupplierModal({
 }) {
   return (
     <Modal open={open} title="New Supplier" onClose={onClose}>
-      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      {formError && <p className="mb-3 text-sm text-danger-strong">{formError}</p>}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
         <SupplierIdentityFields register={register} errors={errors} />
         <SupplierContactFields register={register} errors={errors} />
@@ -163,7 +165,7 @@ export function SupplierModal({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           {isSubmitting ? 'Saving...' : 'Create Supplier'}
         </button>

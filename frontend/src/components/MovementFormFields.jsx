@@ -5,6 +5,11 @@
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
 
+/** @param {{ error?: { message?: string } | undefined }} props */
+function FieldError({ error }) {
+  return error ? <p className="text-xs text-danger-strong">{error.message}</p> : null;
+}
+
 /**
  * @param {{
  *   moveType: string,
@@ -24,7 +29,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
         <select
           id="mov-type"
           {...register('type')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="receipt">Receipt</option>
           <option value="issue">Issue</option>
@@ -39,7 +44,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
         <select
           id="mov-prod"
           {...register('productId')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">Select product...</option>
           {products.map((p) => (
@@ -48,7 +53,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
             </option>
           ))}
         </select>
-        {errors.productId && <p className="text-xs text-rose-600">{errors.productId.message}</p>}
+        <FieldError error={errors.productId} />
       </div>
       <div>
         <label htmlFor="mov-wh" className="block text-sm font-medium">
@@ -57,7 +62,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
         <select
           id="mov-wh"
           {...register('warehouseId')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         >
           <option value="">Select warehouse...</option>
           {warehouses.map((w) => (
@@ -66,9 +71,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
             </option>
           ))}
         </select>
-        {errors.warehouseId && (
-          <p className="text-xs text-rose-600">{errors.warehouseId.message}</p>
-        )}
+        <FieldError error={errors.warehouseId} />
       </div>
     </>
   );
@@ -92,7 +95,7 @@ export function MovementQuantityAndDestFields({ moveType, register, warehouses }
           <select
             id="mov-dwh"
             {...register('destinationWarehouseId')}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
           >
             <option value="">Select destination...</option>
             {warehouses.map((w) => (
@@ -112,7 +115,7 @@ export function MovementQuantityAndDestFields({ moveType, register, warehouses }
             id="mov-delta"
             type="number"
             {...register('quantityDelta')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
       ) : (
@@ -124,7 +127,7 @@ export function MovementQuantityAndDestFields({ moveType, register, warehouses }
             id="mov-qty"
             type="number"
             {...register('quantity')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
       )}

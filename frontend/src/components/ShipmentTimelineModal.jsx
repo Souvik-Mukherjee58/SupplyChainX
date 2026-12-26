@@ -17,7 +17,7 @@ export function DelayPredictionPanel({ prediction, onDismiss }) {
   return (
     <section
       aria-label="Delivery Delay Prediction Breakdown"
-      className="rounded-xl border border-sky-200 bg-white p-5 shadow-sm dark:border-sky-900 dark:bg-slate-900"
+      className="rounded-xl border border-primary/30 bg-card p-5 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -25,9 +25,9 @@ export function DelayPredictionPanel({ prediction, onDismiss }) {
             Delay Probability: {Math.round(prediction.delayedProbability * 100)}% (
             {prediction.riskLevel.toUpperCase()})
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-muted-foreground">
             Model: {prediction.algorithm} ({prediction.modelVersion}) ·{' '}
-            <span className="font-semibold text-amber-700 dark:text-amber-300">
+            <span className="font-semibold text-warning-strong">
               Dataset: {prediction.datasetLabel || 'synthetic'}
             </span>
           </p>
@@ -35,24 +35,21 @@ export function DelayPredictionPanel({ prediction, onDismiss }) {
         <button
           type="button"
           onClick={onDismiss}
-          className="text-xs text-slate-500 hover:underline"
+          className="text-xs text-muted-foreground hover:underline"
         >
           Dismiss
         </button>
       </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {(prediction.featureContributions || []).slice(0, 6).map((fc) => (
-          <div
-            key={fc.feature}
-            className="rounded-lg border border-slate-200 p-2.5 text-xs dark:border-slate-800"
-          >
+          <div key={fc.feature} className="rounded-lg border border-border p-2.5 text-xs">
             <div className="font-medium">{fc.feature}</div>
-            <div className="text-slate-500">val: {fc.value}</div>
+            <div className="text-muted-foreground">val: {fc.value}</div>
             <div
               className={
                 fc.contribution >= 0
-                  ? 'font-semibold text-rose-600 dark:text-rose-400'
-                  : 'font-semibold text-emerald-600 dark:text-emerald-400'
+                  ? 'font-semibold text-danger-strong'
+                  : 'font-semibold text-success-strong'
               }
             >
               {fc.contribution >= 0 ? `+${fc.contribution}` : fc.contribution}
@@ -74,17 +71,14 @@ export function ShipmentTimelineModal({ shipment, onClose }) {
     >
       <ul className="space-y-3 text-xs">
         {(shipment?.statusHistory || []).map((ev, idx) => (
-          <li
-            key={`${ev.timestamp}-${idx}`}
-            className="rounded-lg border border-slate-200 p-3 dark:border-slate-800"
-          >
+          <li key={`${ev.timestamp}-${idx}`} className="rounded-lg border border-border p-3">
             <div className="flex items-center justify-between font-semibold">
               <span>
                 {ev.status} · {ev.location}
               </span>
-              <span className="text-slate-500">{formatDate(ev.timestamp)}</span>
+              <span className="text-muted-foreground">{formatDate(ev.timestamp)}</span>
             </div>
-            <p className="mt-1 text-slate-600 dark:text-slate-300">{ev.message}</p>
+            <p className="mt-1 text-muted-foreground">{ev.message}</p>
           </li>
         ))}
       </ul>

@@ -10,16 +10,23 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import {
+  AXIS_PROPS,
+  CHART_SERIES,
+  GRID_PROPS,
+  LINE_CURSOR,
+  TOOLTIP_PROPS,
+} from '../utils/chartTheme.js';
 
 /** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
 
 /** @param {{ label: string, value: string, subtitle: string }} props */
 function ForecastKpiCard({ label, value, subtitle }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-xs uppercase text-slate-500">{label}</p>
+    <div className="rounded-xl border border-border bg-card p-4">
+      <p className="text-xs uppercase text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-bold">{value}</p>
-      <p className="text-xs text-slate-500">{subtitle}</p>
+      <p className="text-xs text-muted-foreground">{subtitle}</p>
     </div>
   );
 }
@@ -72,29 +79,29 @@ function ForecastChartCard({ result }) {
     interval: [pt.lowerBound, pt.upperBound],
   }));
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="mb-4 text-lg font-semibold">
         Daily Forecast &amp; 80% Prediction Interval ({result.product?.sku})
       </h2>
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
+            <CartesianGrid {...GRID_PROPS} />
+            <XAxis dataKey="date" {...AXIS_PROPS} />
+            <YAxis {...AXIS_PROPS} />
+            <Tooltip {...TOOLTIP_PROPS} cursor={LINE_CURSOR} />
             <Area
               type="monotone"
               dataKey="interval"
               stroke="none"
-              fill="#38bdf8"
-              fillOpacity={0.2}
+              fill={CHART_SERIES.primary}
+              fillOpacity={0.15}
               name="80% Interval"
             />
             <Line
               type="monotone"
               dataKey="predictedQty"
-              stroke="#0284c7"
+              stroke={CHART_SERIES.primary}
               strokeWidth={2}
               name="Predicted Qty"
             />
@@ -114,7 +121,7 @@ export function ForecastResultSection({ result }) {
     return (
       <div
         role="status"
-        className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
+        className="rounded-xl border border-warning/30 bg-warning-soft p-6 text-sm text-warning-strong"
       >
         {`Not enough sales history to forecast ${result.product?.sku ?? 'this product'} (${weeksText(result.historyWeeks)}; at least 2 needed). Reorders use the historical average instead.`}
       </div>
@@ -124,31 +131,31 @@ export function ForecastResultSection({ result }) {
     <div className="space-y-6">
       {/* G13: the API serves the last known forecast while ML is down, marked stale. */}
       {result.stale && (
-        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+        <p role="status" className="text-sm text-warning-strong">
           The forecasting service is unavailable: showing the last known forecast.
         </p>
       )}
       {result.status === 'low_history' && (
-        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+        <p role="status" className="text-sm text-warning-strong">
           {`Based on only ${weeksText(result.historyWeeks)} of history; treat this forecast with caution.`}
         </p>
       )}
       <ForecastKpiCards result={result} />
       <ForecastChartCard result={result} />
-      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-border bg-card p-6">
         <h2 className="mb-3 text-lg font-semibold">Step-1 Feature Contributions</h2>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {(result.featureContributions || []).map((fc) => (
             <div
               key={fc.feature}
-              className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-800"
+              className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm"
             >
               <div>
                 <span className="font-mono text-xs font-semibold">{fc.feature}</span>
-                <span className="ml-2 text-xs text-slate-500">val={fc.value}</span>
+                <span className="ml-2 text-xs text-muted-foreground">val={fc.value}</span>
               </div>
               <span
-                className={`font-semibold ${fc.contribution >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}
+                className={`font-semibold ${fc.contribution >= 0 ? 'text-success-strong' : 'text-danger-strong'}`}
               >
                 {fc.contribution >= 0 ? `+${fc.contribution}` : fc.contribution}
               </span>

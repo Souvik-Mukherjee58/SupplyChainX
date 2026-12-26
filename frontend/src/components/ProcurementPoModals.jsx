@@ -44,7 +44,7 @@ export function ConvertToPoModal({
             id="po-sup"
             value={poSupplierId}
             onChange={(e) => setPoSupplierId(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
           >
             <option value="">Select supplier...</option>
             {suppliers.map((s) => (
@@ -63,13 +63,13 @@ export function ConvertToPoModal({
             type="date"
             value={poExpectedDate}
             onChange={(e) => setPoExpectedDate(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
         <button
           type="button"
           onClick={onIssuePo}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           Issue Purchase Order
         </button>
@@ -101,7 +101,7 @@ function ReceiveLineRow({ item, index, repeated, receiveQty, setReceiveQty }) {
         <p className="font-medium">
           {item.sku} — {item.name}
         </p>
-        <p className="text-xs text-slate-500">Remaining: {remaining}</p>
+        <p className="text-xs text-muted-foreground">Remaining: {remaining}</p>
       </div>
       <input
         type="number"
@@ -110,7 +110,7 @@ function ReceiveLineRow({ item, index, repeated, receiveQty, setReceiveQty }) {
         aria-label={label}
         value={receiveQty[key] ?? remaining}
         onChange={(e) => setReceiveQty((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
-        className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-950"
+        className="w-24 rounded-lg border border-input px-2 py-1 text-sm bg-field"
       />
     </div>
   );
@@ -143,7 +143,7 @@ export function ReceiveGoodsModal({
       {receivePo && (
         <div className="space-y-3">
           {receiveError && (
-            <p role="alert" className="text-sm text-rose-600">
+            <p role="alert" className="text-sm text-danger-strong">
               {receiveError}
             </p>
           )}
@@ -162,7 +162,7 @@ export function ReceiveGoodsModal({
           <button
             type="button"
             onClick={onConfirm}
-            className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="w-full rounded-lg bg-success-solid px-4 py-2 text-sm font-semibold text-success-foreground hover:bg-success-solid-hover"
           >
             Confirm Goods Receipt
           </button>

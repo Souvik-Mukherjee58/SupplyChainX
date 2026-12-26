@@ -52,15 +52,17 @@ function ResetPasswordForm({ token, onError }) {
           type="password"
           autoComplete="new-password"
           {...register('password')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
-        {errors.token && <p className="mt-1 text-xs text-rose-600">{errors.token.message}</p>}
+        {errors.password && (
+          <p className="mt-1 text-xs text-danger-strong">{errors.password.message}</p>
+        )}
+        {errors.token && <p className="mt-1 text-xs text-danger-strong">{errors.token.message}</p>}
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+        className="w-full rounded-lg bg-primary-solid px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
       >
         {isSubmitting ? 'Saving...' : 'Set new password'}
       </button>
@@ -76,15 +78,12 @@ export function ResetPasswordPage() {
       {token ? (
         <ResetPasswordForm token={token} onError={setServerError} />
       ) : (
-        <p className="mt-6 text-sm text-slate-700 dark:text-slate-300">
+        <p className="mt-6 text-sm text-foreground">
           This reset link is incomplete. Request a new one.
         </p>
       )}
       <p className="mt-6 text-center text-sm">
-        <Link
-          to="/forgot-password"
-          className="font-medium text-sky-700 hover:underline dark:text-sky-400"
-        >
+        <Link to="/forgot-password" className="font-medium text-primary-strong hover:underline">
           Request a new link
         </Link>
       </p>

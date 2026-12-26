@@ -6,7 +6,8 @@ export default {
   vitest: {
     configFile: 'vitest.mutation.config.js',
   },
-  mutate: ['src/api/**/*.js', 'src/hooks/**/*.js'],
+  // The theme preference rules (DS2) run on every page load, so they are mutation-tested too.
+  mutate: ['src/api/**/*.js', 'src/hooks/**/*.js', 'src/context/themePreference.js'],
   reporters: ['clear-text', 'progress', 'json'],
   jsonReporter: {
     fileName: 'reports/mutation/mutation.json',
