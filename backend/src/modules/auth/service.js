@@ -10,6 +10,7 @@ import {
   generateSlug,
   hashToken,
   issueTokenPair,
+  retryLostRotationInTx,
   rotateRefreshTokenInTx,
   sanitizeUser,
   validateIncomingRefreshToken,
@@ -29,6 +30,7 @@ const BCRYPT_ROUNDS = 10;
  * @property {AppConfig} config
  * @property {number} bcryptRounds
  * @property {number} refreshTtlMs
+ * @property {number} refreshGraceMs how long a rotated token may be retried (A2, ADR-055)
  */
 
 /**
@@ -115,13 +117,12 @@ async function executeLogin(ctx, { email, password }) {
  * @param {{ rawRefreshToken?: string | undefined }} params
  */
 async function executeRefresh(ctx, { rawRefreshToken }) {
-  const { tokenDoc, user } = await validateIncomingRefreshToken({ rawRefreshToken });
-  return rotateRefreshTokenInTx({
-    tokenDoc,
-    user,
-    config: ctx.config,
-    refreshTtlMs: ctx.refreshTtlMs,
+  const { tokenDoc, user, isRetry } = await validateIncomingRefreshToken({
+    rawRefreshToken,
+    graceMs: ctx.refreshGraceMs,
   });
+  const rotate = isRetry ? retryLostRotationInTx : rotateRefreshTokenInTx;
+  return rotate({ tokenDoc, user, config: ctx.config, refreshTtlMs: ctx.refreshTtlMs });
 }
 
 /** @param {{ rawRefreshToken?: string | undefined }} params */
@@ -204,6 +205,7 @@ export function createAuthService(config) {
     config,
     bcryptRounds: config.NODE_ENV === 'test' ? 4 : BCRYPT_ROUNDS,
     refreshTtlMs: config.JWT_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000,
+    refreshGraceMs: config.REFRESH_REUSE_GRACE_SECONDS * 1000,
   };
 
   return {

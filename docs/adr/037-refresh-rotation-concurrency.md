@@ -35,3 +35,7 @@ Two browser tabs of one user can hit this honestly: both see an expired access t
 
 - `backend/tests/integration/refresh-rotation-race.test.js` (real MongoDB replica set): 10 concurrent refreshes of one token give exactly one `200`, nine `TOKEN_REUSE_DETECTED`, and exactly one child in the family ([before](../evidence/sde3/F6-before.txt), [after](../evidence/sde3/F6-after.txt)).
 - `frontend/tests/unit/refreshLock.test.js`: the refresh request runs inside the named lock, refreshes are serialised, and the code still works without the API ([before](../evidence/sde3/F6-client-before.txt), [after](../evidence/sde3/F6-client-after.txt)).
+
+## Amendment (overnight-8 A2): point 2 superseded for one case
+
+The owner asked for a grace window limited to the lost-reply case. [ADR-055](055-refresh-retry-grace-window.md) adds one: a token rotated within `REFRESH_REUSE_GRACE_SECONDS` (default 20) whose direct successor is still unused may be presented again and gets a fresh pair in the same family. The unused successor is revoked, and the family never holds more than one live token. Every other reuse is still theft. The consequence above ("A refresh request lost in flight ... logs the user out") no longer holds inside the window.

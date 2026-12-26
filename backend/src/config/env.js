@@ -15,6 +15,9 @@ export const envSchema = z.object({
   JWT_REFRESH_SECRET: z.string().min(16, 'JWT_REFRESH_SECRET must be at least 16 characters'),
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
   JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
+  // A2 (ADR-055): seconds after a rotation in which the old refresh token may be presented again,
+  // as the retry of a lost reply, while its successor is unused. 0 turns the window off.
+  REFRESH_REUSE_GRACE_SECONDS: z.coerce.number().int().min(0).max(60).default(20),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   // Platforms such as Render hand over a bare host:port (fromService hostport); without a scheme
   // URL parsing reads "host:" as the scheme and every fetch fails, so it is read as http.

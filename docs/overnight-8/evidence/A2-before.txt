@@ -1,0 +1,30 @@
+     × a retry with the old token inside the window gets a fresh pair in the same family 222ms
+     × a second lost reply can be retried too, while the window from the first rotation lasts 111ms
+     × a successor revoked by a retry is not itself retryable: presenting it is reuse 85ms
+     × two concurrent retries of the same old token leave exactly one live token 87ms
+     × defaults to 20 seconds 18ms
+     × refuses -1 (0 to 60 whole seconds) 18ms
+     × refuses 61 (0 to 60 whole seconds) 18ms
+     × refuses abc (0 to 60 whole seconds) 18ms
+     × refuses 1.5 (0 to 60 whole seconds) 17ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/refresh-grace-retry.test.js > a lost refresh reply does not sign the user out (A2) > a retry with the old token inside the window gets a fresh pair in the same family
+AssertionError: expected 401 to be 200 // Object.is equality
+ FAIL  tests/integration/refresh-grace-retry.test.js > a lost refresh reply does not sign the user out (A2) > a second lost reply can be retried too, while the window from the first rotation lasts
+AssertionError: expected 401 to be 200 // Object.is equality
+ FAIL  tests/integration/refresh-grace-retry.test.js > a lost refresh reply does not sign the user out (A2) > a successor revoked by a retry is not itself retryable: presenting it is reuse
+AssertionError: expected 401 to be 200 // Object.is equality
+ FAIL  tests/integration/refresh-grace-retry.test.js > a lost refresh reply does not sign the user out (A2) > two concurrent retries of the same old token leave exactly one live token
+AssertionError: expected [] to have a length of 1 but got +0
+ FAIL  tests/integration/refresh-grace-retry.test.js > REFRESH_REUSE_GRACE_SECONDS (A2) > defaults to 20 seconds
+AssertionError: expected undefined to be 20 // Object.is equality
+ FAIL  tests/integration/refresh-grace-retry.test.js > REFRESH_REUSE_GRACE_SECONDS (A2) > refuses -1 (0 to 60 whole seconds)
+ FAIL  tests/integration/refresh-grace-retry.test.js > REFRESH_REUSE_GRACE_SECONDS (A2) > refuses 61 (0 to 60 whole seconds)
+ FAIL  tests/integration/refresh-grace-retry.test.js > REFRESH_REUSE_GRACE_SECONDS (A2) > refuses abc (0 to 60 whole seconds)
+ FAIL  tests/integration/refresh-grace-retry.test.js > REFRESH_REUSE_GRACE_SECONDS (A2) > refuses 1.5 (0 to 60 whole seconds)
+AssertionError: expected [Function] to throw an error
+      Tests  9 failed | 5 passed (14)
+ ❯ tests/integration/auth.test.js (17 tests | 1 failed) 1721ms
+     × rotates refresh token cleanly and revokes entire family on reuse detection 106ms
+AssertionError: expected 200 to be 401 // Object.is equality
+ ❯ tests/integration/auth.test.js:130:29

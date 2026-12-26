@@ -111,7 +111,12 @@ describe('Auth, Refresh Rotation & Invites (1.3)', () => {
   });
 
   it('rotates refresh token cleanly and revokes entire family on reuse detection', async () => {
-    const app = buildApp();
+    // Presenting cookie1 again while cookie2 is unused is, inside the A2 grace window, the retry
+    // of a lost reply (refresh-grace-retry.test.js). This test proves the strict policy, so it
+    // runs with the window off; reuse inside the window is covered there.
+    const app = createApp({
+      config: loadConfig({ ...process.env, REFRESH_REUSE_GRACE_SECONDS: '0' }),
+    });
     await registerSampleOrg(app, 'rot');
 
     const loginRes = await request(app).post('/api/v1/auth/login').send({

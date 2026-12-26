@@ -76,6 +76,12 @@ const passwordResetDeliveryFailuresTotal = new client.Counter({
   registers: [metricsRegistry],
 });
 
+const refreshGraceRetriesTotal = new client.Counter({
+  name: 'supplychainx_refresh_grace_retries_total',
+  help: 'Refreshes accepted as the retry of a lost reply inside the grace window (ADR-055)',
+  registers: [metricsRegistry],
+});
+
 /** @typedef {import('../types/common.js').AuthenticatedRequest} AuthenticatedRequest */
 /** @typedef {import('../types/common.js').ExpressResponse} ExpressResponse */
 /** @typedef {import('../types/common.js').ExpressNextFunction} ExpressNextFunction */
@@ -132,6 +138,8 @@ export function observePostCommitFailure({ jobName }) {
 export function observePasswordResetDeliveryFailure() {
   passwordResetDeliveryFailuresTotal.inc();
 }
+
+export const observeRefreshGraceRetry = () => refreshGraceRetriesTotal.inc();
 
 /**
  * @param {string | undefined} rawIp
