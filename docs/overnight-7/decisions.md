@@ -44,3 +44,9 @@ All three acceptance checks pass on held-out data: the week-52 case forecasts 1.
 ## D10. E3: the failing tests were recorded against the old forecast code
 
 The E3 tests were written alongside the module they import. To record a real failure, they were run with `demand_forecast.py` and `explain.py` restored from `HEAD` (`docs/evidence/overnight-7/E3-tests-before.txt`: 4 failed, including the week-52 test at 0.01), then the change was put back.
+
+## D11. CI: two runs failed on a formatting error in an evidence file
+
+The CI runs on `525589a` (51923197525) and `7d81cf6` (51937683012) failed `lint-typecheck-audit` at `format:check`: `docs/evidence/overnight-7/E2-ml-raw-response.json` held a Python traceback (the reproduction script had been run from the wrong directory), and three new docs were not Prettier-formatted. The file was regenerated with the real response (from the pre-E3 code) and the docs formatted in `a385929`; no gate was changed. Every other job was skipped in those runs because they depend on that one.
+
+The run on `a385929` (51939077176) then failed the same job at the 250-line check, which also covers `ml-service/scripts`: the model-card generator had reached 254 lines with the new calendar section. The section was shortened to two lines (the generator is 248 lines), and the CI line check was run locally before pushing. The limit was not changed.

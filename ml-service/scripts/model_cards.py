@@ -109,11 +109,7 @@ VOLUME_STRATA_SECTION: list[str] = [
     "limits that remain, and how to rerun the stratified backtest are in",
     "[demand_forecast_volume_strata.md](demand_forecast_volume_strata.md).",
     "",
-    "## Learned Calendar and Low-History Tenants",
-    "",
-    "The calendar features were learned from one retailer. For a series with less than 26 weeks",
-    "of its own history their effect is shrunk toward zero; the method, before and after",
-    "numbers and remaining limits are in",
+    "How the learned calendar is shrunk for series with under 26 weeks of history (E3):",
     "[demand_forecast_calendar.md](demand_forecast_calendar.md).",
 ]
 
