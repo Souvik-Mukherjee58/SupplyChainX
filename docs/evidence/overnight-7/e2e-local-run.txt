@@ -1,0 +1,39 @@
+﻿node.exe : [WebServer] INFO:     Started server process [34928]
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] INF...process [34928]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:7256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:8728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 10 tests using 2 workers
+
+
+(node:27160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:25244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/10] e2e\analytics-csv.spec.js:4:1 › Analytics & CSV export: warehouse filter updates overview and exports valid org-scoped CSV
+[2/10] e2e\blank-cost.spec.js:6:1 › Inventory: a receipt entered with a blank unit cost is valued at the product cost
+[3/10] e2e\dlq-admin.spec.js:9:1 › DLQ Admin: inspect pending dead-letter job and trigger idempotent replay
+[4/10] e2e\forecast.spec.js:29:1 › Demand Forecast: runs ML inference and renders active model, error metrics, interval & explanations
+[5/10] e2e\forecast.spec.js:55:1 › Demand Forecast: a SKU without enough history is explained, not forecast as zero
+[6/10] e2e\procurement.spec.js:4:1 › Procurement full lifecycle: register -> warehouse, supplier, SKU -> req -> approve -> PO -> receive -> inventory
+[7/10] e2e\rbac-roles.spec.js:4:1 › RBAC role-hidden UI: read-only analyst cannot access DLQ Admin or mutation buttons
+[8/10] e2e\workflow-a.spec.js:4:1 › Workflow A: stock drop below reorderPoint -> auto DRAFT requisition -> human submit & approve -> PO
+[9/10] e2e\workflow-b-delay.spec.js:9:1 › Workflow B: create shipment with delay flag -> Predict Delay Risk -> synthetic badge + explanation
+[10/10] e2e\workflow-c-anomaly.spec.js:4:1 › Workflow C: extreme stock spike receipt triggers AnomalyAlert -> inspect and acknowledge
+  10 passed (29.2s)

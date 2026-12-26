@@ -1,29 +1,29 @@
 {
   "product": {
-    "_id": "6b2f7cfaf342b8d043778263",
-    "sku": "SKU--631HJ",
-    "name": "Component o7-1798274298801-631hj",
+    "_id": "6b2f9ff2f0a427077ac1ba33",
+    "sku": "SKU--RLP92",
+    "name": "Component o7-1798283250306-rlp92",
     "unit": "unit",
     "reorderPoint": 15,
     "safetyStock": 5
   },
   "historyDaysCount": 8,
-  "sku": "SKU--631HJ",
+  "sku": "SKU--RLP92",
   "horizonDays": 14,
   "granularity": "weekly",
-  "totalPredictedQty": 0.01,
+  "totalPredictedQty": 3.45,
   "forecast": [
     {
       "date": "2026-12-21",
-      "predictedQty": 0.01,
-      "lowerBound": 0,
-      "upperBound": 2.83
+      "predictedQty": 1.67,
+      "lowerBound": 0.3,
+      "upperBound": 4.49
     },
     {
       "date": "2026-12-28",
-      "predictedQty": 0,
+      "predictedQty": 1.78,
       "lowerBound": 0,
-      "upperBound": 3.99
+      "upperBound": 5.78
     }
   ],
   "status": "low_history",
@@ -48,17 +48,17 @@
     {
       "feature": "week_of_year",
       "value": 52,
-      "contribution": -2.148
-    },
-    {
-      "feature": "month",
-      "value": 12,
-      "contribution": -0.002
+      "contribution": -0.578
     },
     {
       "feature": "rolling_std_4w",
       "value": 0,
       "contribution": 0.001
+    },
+    {
+      "feature": "month",
+      "value": 12,
+      "contribution": 0
     },
     {
       "feature": "rolling_mean_4w",

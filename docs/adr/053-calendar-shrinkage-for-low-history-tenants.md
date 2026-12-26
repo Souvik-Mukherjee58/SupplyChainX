@@ -24,13 +24,13 @@ Each model step's prediction is blended between the model's own prediction and a
 `ml-service/scripts/calendar_eval.py` runs the served path on the committed G1 sample with each candidate. The choice used the **tuning window only**, with the brief's acceptance rule applied to it: no stratum's WAPE worse than before, and pooled bias no worse. Among candidates passing that, the one with the lowest tuning WAPE on the low-history view was taken.
 
 | Candidate (start → full weeks) | Tuning WAPE (slow / medium / fast / intermittent) | Tuning pooled bias | Passes |
-| --- | --- | ---: | --- |
-| none (before) | 0.9649 / 0.7967 / 0.5720 / 1.2059 | −0.1047 | — |
-| 0 → 52 | 0.9637 / 0.7964 / **0.5722** / 1.2059 | **−0.1059** | no |
-| 8 → 52 | 0.9634 / 0.7958 / **0.5722** / 1.2059 | **−0.1062** | no |
-| 0 → 39 | 0.9643 / 0.7961 / 0.5720 / 1.2059 | **−0.1051** | no |
-| 0 → 26 | 0.9649 / 0.7967 / 0.5720 / 1.2059 | −0.1047 | yes |
-| drop below 26 | 0.9649 / 0.7967 / 0.5720 / 1.2059 | −0.1047 | yes |
+| ------------------------------ | ------------------------------------------------- | -----------------: | ------ |
+| none (before)                  | 0.9649 / 0.7967 / 0.5720 / 1.2059                 |            −0.1047 | —      |
+| 0 → 52                         | 0.9637 / 0.7964 / **0.5722** / 1.2059             |        **−0.1059** | no     |
+| 8 → 52                         | 0.9634 / 0.7958 / **0.5722** / 1.2059             |        **−0.1062** | no     |
+| 0 → 39                         | 0.9643 / 0.7961 / 0.5720 / 1.2059                 |        **−0.1051** | no     |
+| 0 → 26                         | 0.9649 / 0.7967 / 0.5720 / 1.2059                 |            −0.1047 | yes    |
+| drop below 26                  | 0.9649 / 0.7967 / 0.5720 / 1.2059                 |            −0.1047 | yes    |
 
 Of the two that pass, 0 → 26 had the lower tuning WAPE on truncated histories at every length (4, 7, 12 and 20 weeks: 0.6453, 0.6367, 0.6351, 0.6254 against 0.6455, 0.6379, 0.6370, 0.6269), so it was taken. Held-out numbers were computed afterwards and not used to choose.
 
