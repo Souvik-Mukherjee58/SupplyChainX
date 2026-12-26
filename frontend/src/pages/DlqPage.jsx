@@ -17,14 +17,14 @@ import { formatDate } from '../utils/formatters.js';
  */
 function ReplayActionCell({ row, isPending, onReplay }) {
   if (row.status === 'REPLAYED') {
-    return <span className="text-xs text-slate-500">Replayed</span>;
+    return <span className="text-xs text-muted-foreground">Replayed</span>;
   }
   return (
     <button
       type="button"
       onClick={() => onReplay(row._id)}
       disabled={isPending}
-      className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800 disabled:opacity-50"
+      className="rounded bg-primary-solid px-2.5 py-1 text-xs font-medium text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
     >
       Replay Job
     </button>
@@ -111,7 +111,7 @@ export function DlqPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Dead-Letter Queue (DLQ) Admin</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Inspect exhausted BullMQ worker jobs and safely trigger idempotent replays
           </p>
         </div>
@@ -122,7 +122,7 @@ export function DlqPage() {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="rounded-lg border border-input px-3 py-2 text-sm bg-card"
         >
           <option value="">All DLQ Records</option>
           <option value="PENDING">PENDING</option>
@@ -130,7 +130,7 @@ export function DlqPage() {
         </select>
       </div>
       {feedback && (
-        <p role="status" className="text-sm font-medium text-sky-700 dark:text-sky-300">
+        <p role="status" className="text-sm font-medium text-primary-strong">
           {feedback}
         </p>
       )}
