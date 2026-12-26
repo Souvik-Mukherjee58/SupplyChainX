@@ -146,7 +146,35 @@ Before the change: 4 failed (`E3-tests-before.txt`, run against the restored old
 
 ## CI
 
-CI_PLACEHOLDER
+**Final run:** [51939703280](https://github.com/Souvik-Mukherjee58/SupplyChainX/actions/runs/51939703280) on `8d4ae7f` (all E1–E3 code): **all 16 jobs passed**, with no re-runs.
+
+| Job                       | Result  |
+| ------------------------- | ------- |
+| lint-typecheck-audit      | success |
+| frontend-tests            | success |
+| frontend-mutation         | success |
+| e2e                       | success |
+| backend-tests             | success |
+| backend-redis-integration | success |
+| backend-mutation          | success |
+| ml-tests                  | success |
+| ml-mutation               | success |
+| prometheus-rules          | success |
+| chaos                     | success |
+| backup-restore-drill      | success |
+| concurrency-10x           | success |
+| docker-build              | success |
+| compose-smoke             | success |
+| k6-smoke                  | success |
+
+**Earlier failed runs** (D11): three runs failed only `lint-typecheck-audit`, and every job after it was skipped. No run failed and then passed on a re-run without a code change.
+
+- 51923197525 (`525589a`) and 51937683012 (`7d81cf6`): an evidence JSON file held a traceback, and new docs were unformatted.
+- 51939077176 (`a385929`): the model-card generator was over 250 lines.
+
+Each was fixed in the code or docs; no gate was changed.
+
+The CI run on the commit that adds this section (report text only) is not recorded here.
 
 ## Left open
 
