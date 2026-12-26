@@ -5,6 +5,11 @@
 /** @typedef {import('../types/api.js').ProductDto} ProductDto */
 /** @typedef {import('../types/api.js').WarehouseDto} WarehouseDto */
 
+/** @param {{ error?: { message?: string } | undefined }} props */
+function FieldError({ error }) {
+  return error ? <p className="text-xs text-danger-strong">{error.message}</p> : null;
+}
+
 /**
  * @param {{
  *   moveType: string,
@@ -48,9 +53,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
             </option>
           ))}
         </select>
-        {errors.productId && (
-          <p className="text-xs text-danger-strong">{errors.productId.message}</p>
-        )}
+        <FieldError error={errors.productId} />
       </div>
       <div>
         <label htmlFor="mov-wh" className="block text-sm font-medium">
@@ -68,9 +71,7 @@ export function MovementSourceFields({ moveType, register, errors, products, war
             </option>
           ))}
         </select>
-        {errors.warehouseId && (
-          <p className="text-xs text-danger-strong">{errors.warehouseId.message}</p>
-        )}
+        <FieldError error={errors.warehouseId} />
       </div>
     </>
   );
