@@ -28,9 +28,9 @@ function AcceptInviteForm({ register, errors, isSubmitting, onSubmit }) {
           id="inv-token"
           type="text"
           {...register('token')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.token && <p className="mt-1 text-xs text-rose-600">{errors.token.message}</p>}
+        {errors.token && <p className="mt-1 text-xs text-danger-strong">{errors.token.message}</p>}
       </div>
       <div>
         <label htmlFor="inv-name" className="block text-sm font-medium">
@@ -40,9 +40,9 @@ function AcceptInviteForm({ register, errors, isSubmitting, onSubmit }) {
           id="inv-name"
           type="text"
           {...register('name')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+        {errors.name && <p className="mt-1 text-xs text-danger-strong">{errors.name.message}</p>}
       </div>
       <div>
         <label htmlFor="inv-password" className="block text-sm font-medium">
@@ -52,14 +52,16 @@ function AcceptInviteForm({ register, errors, isSubmitting, onSubmit }) {
           id="inv-password"
           type="password"
           {...register('password')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="mt-1 text-xs text-danger-strong">{errors.password.message}</p>
+        )}
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+        className="w-full rounded-lg bg-primary-solid px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
       >
         {isSubmitting ? 'Joining workspace...' : 'Accept Invite'}
       </button>
@@ -102,13 +104,13 @@ export function AcceptInvitePage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-sm">
         <h1 className="text-2xl font-bold">Accept Team Invitation</h1>
         {serverError && (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
+            className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger-strong"
           >
             {serverError}
           </div>

@@ -24,7 +24,7 @@ function RequisitionApproveButtons({ row, onAction }) {
       <button
         type="button"
         onClick={() => onAction({ id: row._id, action: 'approve', body: { version: row.version } })}
-        className="text-xs font-semibold text-emerald-600 hover:underline"
+        className="text-xs font-semibold text-success-strong hover:underline"
       >
         Approve
       </button>
@@ -37,7 +37,7 @@ function RequisitionApproveButtons({ row, onAction }) {
             body: { version: row.version, reason: 'Rejected in review' },
           })
         }
-        className="text-xs font-semibold text-rose-600 hover:underline"
+        className="text-xs font-semibold text-danger-strong hover:underline"
       >
         Reject
       </button>
@@ -65,7 +65,7 @@ function RequisitionReviewCell({ row, userId, canApproveReq, onAction }) {
   if (row.status !== 'SUBMITTED' || !canApproveReq) return null;
   // The server refuses approval by the requester or the submitter (separation of duties).
   if (idOf(row.requesterId) === userId || idOf(row.submittedBy) === userId) {
-    return <span className="text-xs text-slate-400">Awaiting another approver</span>;
+    return <span className="text-xs text-muted-foreground">Awaiting another approver</span>;
   }
   return <RequisitionApproveButtons row={row} onAction={onAction} />;
 }
@@ -100,7 +100,7 @@ export function RequisitionActionButtons({
           onClick={() =>
             onAction({ id: row._id, action: 'submit', body: { version: row.version } })
           }
-          className="text-xs font-semibold text-sky-700 hover:underline"
+          className="text-xs font-semibold text-primary-strong hover:underline"
         >
           Submit
         </button>
@@ -115,7 +115,7 @@ export function RequisitionActionButtons({
         <button
           type="button"
           onClick={() => onOpenPo(row)}
-          className="text-xs font-semibold text-sky-700 hover:underline"
+          className="text-xs font-semibold text-primary-strong hover:underline"
         >
           Convert to PO
         </button>
@@ -133,7 +133,7 @@ export function RequisitionActionButtons({
               label: row.reqNumber,
             })
           }
-          className="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
+          className="text-xs font-semibold text-muted-foreground hover:underline"
         >
           Cancel
         </button>
@@ -163,7 +163,7 @@ export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onCl
         <button
           type="button"
           onClick={() => onReceive(row)}
-          className="text-xs font-semibold text-emerald-600 hover:underline"
+          className="text-xs font-semibold text-success-strong hover:underline"
         >
           Receive Goods
         </button>
@@ -172,7 +172,7 @@ export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onCl
         <button
           type="button"
           onClick={() => onClose(row)}
-          className="text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300"
+          className="text-xs font-semibold text-muted-foreground hover:underline"
         >
           Close PO
         </button>
@@ -181,7 +181,7 @@ export function PoActionButtons({ row, canReceivePo, canClosePo, onReceive, onCl
         <button
           type="button"
           onClick={() => onCancel(row)}
-          className="text-xs font-semibold text-rose-600 hover:underline"
+          className="text-xs font-semibold text-danger-strong hover:underline"
         >
           Cancel PO
         </button>

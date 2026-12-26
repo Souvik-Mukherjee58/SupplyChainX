@@ -74,7 +74,7 @@ export function InviteUserModal({
 }) {
   return (
     <Modal open={open} title="Invite User" onClose={onClose}>
-      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      {formError && <p className="mb-3 text-sm text-danger-strong">{formError}</p>}
       <form onSubmit={onSubmit} className="space-y-3" noValidate>
         <div>
           <label htmlFor="inv-email" className="block text-sm font-medium">
@@ -84,9 +84,9 @@ export function InviteUserModal({
             id="inv-email"
             type="email"
             {...register('email')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
-          {errors.email && <p className="text-xs text-rose-600">{errors.email.message}</p>}
+          {errors.email && <p className="text-xs text-danger-strong">{errors.email.message}</p>}
         </div>
         <div>
           <label htmlFor="inv-role" className="block text-sm font-medium">
@@ -95,7 +95,7 @@ export function InviteUserModal({
           <select
             id="inv-role"
             {...register('role')}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
           >
             {grantableRoles.map((role) => (
               <option key={role} value={role}>
@@ -107,7 +107,7 @@ export function InviteUserModal({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           {isSubmitting ? 'Sending invite...' : 'Create Invite'}
         </button>
@@ -123,7 +123,7 @@ export function TeamHeader({ canInvite, onOpenInvite, inviteNotice }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Team &amp; Audit Trail</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Role-based access control and immutable transactional audit logs
           </p>
         </div>
@@ -131,14 +131,14 @@ export function TeamHeader({ canInvite, onOpenInvite, inviteNotice }) {
           <button
             type="button"
             onClick={onOpenInvite}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Invite Team Member
           </button>
         )}
       </div>
       {inviteNotice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300">
+        <div className="rounded-lg border border-success/30 bg-success-soft px-4 py-2 text-sm text-success-strong">
           {inviteNotice}
         </div>
       )}

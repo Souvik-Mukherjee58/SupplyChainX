@@ -13,9 +13,7 @@ import { settleHandled } from '../utils/mutations.js';
 /** @param {boolean} isActive */
 function buildTabBtnClass(isActive) {
   const base = 'rounded-lg px-3 py-1.5 text-sm font-medium ';
-  return (
-    base + (isActive ? 'bg-sky-700 text-white' : 'border border-slate-300 dark:border-slate-700')
-  );
+  return base + (isActive ? 'bg-primary-solid text-primary-foreground' : 'border border-input');
 }
 
 /**
@@ -34,7 +32,7 @@ function ProcurementHeader({ tab, setTab, setPage, canCreateReq, onOpenNewReq, a
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Procurement</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Requisitions, dual-control approvals, purchase orders, and atomic goods receipts
           </p>
         </div>
@@ -42,7 +40,7 @@ function ProcurementHeader({ tab, setTab, setPage, canCreateReq, onOpenNewReq, a
           <button
             type="button"
             onClick={onOpenNewReq}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             New Requisition
           </button>
@@ -51,7 +49,7 @@ function ProcurementHeader({ tab, setTab, setPage, canCreateReq, onOpenNewReq, a
       {actionError && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+          className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-2 text-sm text-danger-strong"
         >
           {actionError}
         </div>

@@ -7,7 +7,7 @@ export function ActionError({ message }) {
   return (
     <div
       role="alert"
-      className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+      className="rounded-lg border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-danger-strong"
     >
       {message}
     </div>

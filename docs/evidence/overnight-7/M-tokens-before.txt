@@ -1,0 +1,98 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+
+ ❯ tests/unit/chart-theme.test.js (4 tests | 3 failed) 55ms
+   ❯ chart theme (4)
+     × references the chart, popover, border and muted tokens 16ms
+     × leaves no hex colour in the chart components 5ms
+     × leaves no raw colour class or dark: variant in frontend/src 20ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/chart-theme.test.js > chart theme > references the chart, popover, border and muted tokens
+AssertionError: expected [ '--chart-1', '--chart-2', …(9) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "--chart-axis",
+    "--popover",
+    "--border",
+    "--popover-foreground",
+    "--muted",
+-   "--foreground",
+  ]
+
+ ❯ tests/unit/chart-theme.test.js:28:24
+     26| describe('chart theme', () => {
+     27|   it('references the chart, popover, border and muted tokens', () => {
+     28|     expect(referenced).toEqual(
+       |                        ^
+     29|       expect.arrayContaining([
+     30|         '--chart-1',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/chart-theme.test.js > chart theme > leaves no hex colour in the chart components
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "file": "components/ForecastChart.jsx",
+-   "hex": null,
++   "hex": [
++     "#94a3b8",
++     "#38bdf8",
++     "#0284c7",
++   ],
+  }
+
+ ❯ tests/unit/chart-theme.test.js:55:70
+     53|       'components/ForecastChart.jsx',
+     54|     ]) {
+     55|       expect({ file, hex: src(file).match(/#[0-9a-fA-F]{3,8}\b/g) }).t…
+       |                                                                      ^
+     56|     }
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/chart-theme.test.js > chart theme > leaves no raw colour class or dark: variant in frontend/src
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components\\ForecastChart.jsx: border-slate",
++   "components\\ForecastChart.jsx: bg-white",
++   "components\\ForecastChart.jsx: dark:",
++   "components\\ForecastChart.jsx: border-slate",
++   "components\\ForecastChart.jsx: dark:",
++   "components\\ForecastChart.jsx: bg-slate",
++   "components\\ForecastChart.jsx: text-slate",
++   "components\\ForecastChart.jsx: dark:",
++   "components\\ForecastChart.jsx: text-slate",
++ ]
+
+ ❯ tests/unit/chart-theme.test.js:65:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  18:14:56
+   Duration  2.28s (environment 71%, setup 20%, transform 4%, tests 3%, worker 1%, import 1%)
+

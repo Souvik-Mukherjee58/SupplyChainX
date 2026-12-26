@@ -32,7 +32,7 @@ function ShipmentSelectFields({ formState, setFormState, purchaseOrders }) {
           required
           value={formState.purchaseOrderId}
           onChange={(e) => setFormState((s) => ({ ...s, purchaseOrderId: e.target.value }))}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         >
           <option value="">Select purchase order...</option>
           {purchaseOrders
@@ -52,7 +52,7 @@ function ShipmentSelectFields({ formState, setFormState, purchaseOrders }) {
           id="shp-carrier"
           value={formState.carrierCode}
           onChange={(e) => setFormState((s) => ({ ...s, carrierCode: e.target.value }))}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         >
           <option value="SIM-EXPRESS">SIM-EXPRESS</option>
           <option value="SIM-FREIGHT">SIM-FREIGHT</option>
@@ -83,7 +83,7 @@ function ShipmentNumericFields({ formState, setFormState }) {
           min={1}
           value={formState.distanceKm}
           onChange={(e) => setFormState((s) => ({ ...s, distanceKm: e.target.value }))}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
       </div>
       <div>
@@ -96,7 +96,7 @@ function ShipmentNumericFields({ formState, setFormState }) {
           min={0}
           value={formState.simulatedDelayHours}
           onChange={(e) => setFormState((s) => ({ ...s, simulatedDelayHours: e.target.value }))}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
       </div>
     </div>
@@ -136,14 +136,14 @@ export function CreateShipmentModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-slate-700"
+            className="rounded-lg border border-input px-4 py-2 text-sm"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
           >
             Create Shipment
           </button>

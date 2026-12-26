@@ -10,6 +10,14 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import {
+  AXIS_PROPS,
+  CHART_SERIES,
+  GRID_PROPS,
+  LINE_CURSOR,
+  POINT_LABEL,
+  TOOLTIP_PROPS,
+} from '../utils/chartTheme.js';
 import { forecastChartData } from '../utils/forecastChartData.js';
 
 /** @typedef {import('../types/operations.js').ForecastResponseDto} ForecastResponseDto */
@@ -25,11 +33,11 @@ export function ForecastChartCard({ result }) {
   const { rows, hasBand } = forecastChartData(result.forecast);
   const few = rows.length <= LABELLED_WEEKS;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="text-lg font-semibold">
         Weekly Forecast &amp; 80% Prediction Interval ({result.product?.sku})
       </h2>
-      <p className="mb-4 mt-1 text-xs text-slate-500 dark:text-slate-400">
+      <p className="mb-4 mt-1 text-xs text-muted-foreground">
         Each point is the predicted total for the week starting on its date.
         {!hasBand &&
           rows.length > 0 &&
@@ -38,17 +46,21 @@ export function ForecastChartCard({ result }) {
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={rows} margin={{ top: 20, right: 24, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
-            <XAxis dataKey="date" padding={few ? { left: 40, right: 40 } : { left: 0, right: 0 }} />
-            <YAxis allowDecimals />
-            <Tooltip labelFormatter={weekLabel} />
+            <CartesianGrid {...GRID_PROPS} />
+            <XAxis
+              dataKey="date"
+              {...AXIS_PROPS}
+              padding={few ? { left: 40, right: 40 } : { left: 0, right: 0 }}
+            />
+            <YAxis allowDecimals {...AXIS_PROPS} />
+            <Tooltip {...TOOLTIP_PROPS} cursor={LINE_CURSOR} labelFormatter={weekLabel} />
             {hasBand && (
               <Area
                 type="linear"
                 dataKey="interval"
                 stroke="none"
-                fill="#38bdf8"
-                fillOpacity={0.2}
+                fill={CHART_SERIES.primary}
+                fillOpacity={0.15}
                 name="80% Interval"
                 isAnimationActive={false}
               />
@@ -56,11 +68,11 @@ export function ForecastChartCard({ result }) {
             <Line
               type={few ? 'linear' : 'monotone'}
               dataKey="predictedQty"
-              stroke="#0284c7"
+              stroke={CHART_SERIES.primary}
               strokeWidth={2}
               dot={{ r: 4 }}
               name="Predicted weekly total"
-              label={few ? { position: 'top', fontSize: 12 } : false}
+              label={few ? POINT_LABEL : false}
               isAnimationActive={false}
             />
           </ComposedChart>

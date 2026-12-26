@@ -45,7 +45,7 @@ function DashboardHeader({ onExport, exportError }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Supply Chain Overview</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Live metrics aggregated directly from organization inventory and procurement records
           </p>
         </div>
@@ -53,20 +53,20 @@ function DashboardHeader({ onExport, exportError }) {
           <button
             type="button"
             onClick={onExport}
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+            className="rounded-lg border border-input bg-card px-3.5 py-2 text-sm font-medium hover:bg-accent"
           >
             Export Analytics CSV
           </button>
           <Link
             to="/forecast"
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Open Demand Forecast
           </Link>
         </div>
       </div>
       {exportError && (
-        <p role="alert" className="text-sm text-rose-600">
+        <p role="alert" className="text-sm text-danger-strong">
           {exportError}
         </p>
       )}
@@ -94,7 +94,7 @@ function DashboardBody({ data, filters, setFilters, dashboard }) {
       <PrimaryOverviewKpis data={data} />
       <section
         aria-label="Operational Analytics & Filters"
-        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="rounded-xl border border-border bg-card p-5 shadow-sm"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Operational Analytics</h2>

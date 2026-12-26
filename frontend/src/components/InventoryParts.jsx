@@ -44,7 +44,7 @@ export function InventoryTableView({ query, columns, onPageChange }) {
  */
 export function InventoryToolbar({ tab, setTab, lowStockOnly, setLowStockOnly, setPage }) {
   const cls = (/** @type {boolean} */ active) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium ${active ? 'bg-sky-700 text-white' : 'border border-slate-300 dark:border-slate-700'}`;
+    `rounded-lg px-3 py-1.5 text-sm font-medium ${active ? 'bg-primary-solid text-primary-foreground' : 'border border-input'}`;
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex gap-2">
@@ -92,7 +92,7 @@ export function InventoryHeader({ canMove, onOpenModal }) {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 className="text-2xl font-bold">Inventory &amp; Stock Movements</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-muted-foreground">
           Weighted average cost valuation and transactional stock ledger
         </p>
       </div>
@@ -100,7 +100,7 @@ export function InventoryHeader({ canMove, onOpenModal }) {
         <button
           type="button"
           onClick={onOpenModal}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
         >
           Record Movement
         </button>

@@ -68,7 +68,7 @@ function buildWarehouseColumns(canDelete, onDelete) {
         <button
           type="button"
           onClick={() => onDelete(r._id)}
-          className="text-xs font-medium text-rose-600 hover:underline"
+          className="text-xs font-medium text-danger-strong hover:underline"
         >
           Delete
         </button>
@@ -122,7 +122,7 @@ function WarehousesToolbar({ canCreate, onOpen, search, onSearchChange }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Warehouses</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Manage storage facilities and capacity across your organization
           </p>
         </div>
@@ -130,7 +130,7 @@ function WarehousesToolbar({ canCreate, onOpen, search, onSearchChange }) {
           <button
             type="button"
             onClick={onOpen}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Add Warehouse
           </button>
@@ -146,7 +146,7 @@ function WarehousesToolbar({ canCreate, onOpen, search, onSearchChange }) {
           placeholder="Search by code, name, or city..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="w-full max-w-sm rounded-lg border border-input bg-card px-3 py-2 text-sm"
         />
       </div>
     </>

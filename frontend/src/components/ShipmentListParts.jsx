@@ -20,7 +20,7 @@ function TrackButtons({ row, onTrack }) {
       <button
         type="button"
         onClick={() => onTrack({ id: row._id, action: 'advance', version: row.version })}
-        className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+        className="rounded border border-input px-2 py-1 text-xs hover:bg-accent"
       >
         Advance
       </button>
@@ -29,14 +29,14 @@ function TrackButtons({ row, onTrack }) {
         onClick={() =>
           onTrack({ id: row._id, action: 'delay', delayHours: 48, version: row.version })
         }
-        className="rounded border border-amber-300 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-300 dark:hover:bg-amber-950/40"
+        className="rounded border border-warning/50 px-2 py-1 text-xs text-warning-strong hover:bg-warning-soft"
       >
         Simulate Delay
       </button>
       <button
         type="button"
         onClick={() => onTrack({ id: row._id, action: 'deliver', version: row.version })}
-        className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+        className="rounded border border-success/50 px-2 py-1 text-xs text-success-strong hover:bg-success-soft"
       >
         Mark Delivered
       </button>
@@ -71,7 +71,7 @@ export function ShipmentActionButtons({
         <button
           type="button"
           onClick={() => onCancel(row)}
-          className="rounded border border-rose-300 px-2 py-1 text-xs text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40"
+          className="rounded border border-danger/40 px-2 py-1 text-xs text-danger-strong hover:bg-danger-soft"
         >
           Cancel Shipment
         </button>
@@ -79,14 +79,14 @@ export function ShipmentActionButtons({
       <button
         type="button"
         onClick={() => onPredict(row._id)}
-        className="rounded bg-sky-700 px-2 py-1 text-xs font-medium text-white hover:bg-sky-800"
+        className="rounded bg-primary-solid px-2 py-1 text-xs font-medium text-primary-foreground hover:bg-primary-solid-hover"
       >
         Predict Delay Risk
       </button>
       <button
         type="button"
         onClick={() => onShowHistory(row)}
-        className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+        className="rounded border border-input px-2 py-1 text-xs hover:bg-accent"
       >
         History ({row.statusHistory?.length || 0})
       </button>

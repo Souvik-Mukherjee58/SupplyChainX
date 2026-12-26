@@ -1,0 +1,81 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/frontend
+      Coverage enabled with v8
+
+node.exe : Not implemented: navigation to another Document
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...nother Document:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ Test Files  48 passed (48)
+      Tests  432 passed (432)
+   Start at  18:17:53
+   Duration  211.25s (tests 37%, environment 33%, import 17%, setup 11%, worker 2%, transform 1%)
+
+Environment  jsdom was created 48 times · 63.66s total, 33% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.57 |    91.78 |   92.95 |   96.56 |                   
+ src/components    |      92 |    92.53 |    88.7 |   94.65 |                   
+  ...rdWidgets.jsx |      64 |    85.71 |      55 |   72.22 | 52-59,78,91,154   
+  DataTable.jsx    |      80 |      100 |   71.42 |      80 | 25-33             
+  ...castChart.jsx |   83.33 |    72.72 |      50 |     100 | 53,69-75          
+  ...ltSection.jsx |     100 |     92.5 |     100 |     100 | 60,84,104         
+  ...toryParts.jsx |   84.21 |    92.85 |      75 |   88.23 | 54-55             
+  Layout.jsx       |     100 |    92.85 |     100 |     100 | 99                
+  Modal.jsx        |   91.66 |    83.33 |     100 |     100 | 17                
+  ...ormFields.jsx |     100 |     87.5 |     100 |     100 | 10                
+  ...tionsBell.jsx |      80 |     87.5 |      70 |   84.61 | 75,105            
+  ...ntHelpers.jsx |   88.88 |       90 |      50 |     100 | 23                
+  ...entModals.jsx |     100 |    91.66 |     100 |     100 | 124               
+  ...tPoModals.jsx |    92.3 |     92.3 |      90 |   91.66 | 46                
+  ...entTables.jsx |     100 |    77.77 |     100 |     100 | 76-77             
+  ...celDialog.jsx |     100 |    83.33 |     100 |     100 | 24                
+  ...ListParts.jsx |   94.73 |       90 |      90 |   94.44 | 110               
+  ...lineModal.jsx |     100 |    85.71 |     100 |     100 | 31-44             
+  StateViews.jsx   |     100 |    88.88 |     100 |     100 | 30                
+  ...lierModal.jsx |     100 |    93.75 |     100 |     100 | 117               
+  TeamParts.jsx    |     100 |    89.47 |     100 |     100 | 37,89             
+ src/context       |      95 |    80.76 |   98.11 |   95.86 |                   
+  AuthContext.jsx  |   92.85 |       50 |   94.73 |   92.18 | 172-176           
+  hooks.js         |   83.33 |    66.66 |     100 |     100 | 49-56             
+ src/hooks         |   99.42 |    94.54 |     100 |    99.4 |                   
+  ...cationFeed.js |   93.93 |    88.88 |     100 |   93.75 | 15,20             
+  ...Controller.js |     100 |    77.77 |     100 |     100 | 66-70             
+ src/pages         |   93.42 |    88.52 |   87.62 |   94.33 |                   
+  ...nvitePage.jsx |     100 |    93.33 |     100 |     100 | 102               
+  ...aliesPage.jsx |    97.5 |    92.59 |   94.11 |   97.36 | 112               
+  ...boardPage.jsx |   96.66 |       90 |   85.71 |   96.29 | 134               
+  DlqPage.jsx      |   94.11 |       85 |   84.61 |   93.54 | 78,105            
+  ForecastPage.jsx |   89.28 |    86.95 |      90 |    92.3 | 20,60             
+  ...swordPage.jsx |     100 |       90 |     100 |     100 | 27                
+  ...ntoryPage.jsx |   97.56 |    89.28 |   94.73 |    97.5 | 151               
+  LoginPage.jsx    |     100 |       90 |     100 |     100 | 81                
+  ...ementPage.jsx |      80 |     92.3 |   73.68 |   84.37 | 61-62,89,129,158  
+  ProductsPage.jsx |   90.24 |    94.44 |      80 |    92.1 | 155-165           
+  RegisterPage.jsx |    92.3 |    78.57 |     100 |    92.3 | 116               
+  ...swordPage.jsx |     100 |       75 |     100 |     100 | 39-60             
+  ...mentsPage.jsx |   91.66 |    81.25 |   88.46 |   91.11 | 99-100,207-216    
+  ...liersPage.jsx |   96.15 |    91.17 |      90 |   97.91 | 235               
+  TeamPage.jsx     |   96.77 |    85.71 |   91.66 |   96.66 | 125               
+  ...ousesPage.jsx |    87.5 |    88.88 |   76.47 |   89.18 | 148,165-178       
+ src/schemas       |   94.73 |       80 |     100 |     100 |                   
+  index.js         |   94.73 |       80 |     100 |     100 | 13,28             
+ src/utils         |     100 |    97.56 |     100 |     100 |                   
+  receiptLines.js  |     100 |    94.11 |     100 |     100 | 47                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.57% ( 1381/1445 )
+Branches     : 91.78% ( 827/901 )
+Functions    : 92.95% ( 594/639 )
+Lines        : 96.56% ( 1292/1338 )
+================================================================================

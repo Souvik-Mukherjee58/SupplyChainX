@@ -14,7 +14,7 @@
  */
 function TablePaginationFooter({ page, totalPages, total, onPageChange }) {
   return (
-    <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+    <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-muted-foreground">
       <span>
         Page {page} of {totalPages} ({total} total)
       </span>
@@ -23,7 +23,7 @@ function TablePaginationFooter({ page, totalPages, total, onPageChange }) {
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange?.(page - 1)}
-          className="rounded-md border border-slate-300 px-2.5 py-1 font-medium disabled:opacity-40 dark:border-slate-700"
+          className="rounded-md border border-input px-2.5 py-1 font-medium disabled:opacity-40"
         >
           Previous
         </button>
@@ -31,7 +31,7 @@ function TablePaginationFooter({ page, totalPages, total, onPageChange }) {
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange?.(page + 1)}
-          className="rounded-md border border-slate-300 px-2.5 py-1 font-medium disabled:opacity-40 dark:border-slate-700"
+          className="rounded-md border border-input px-2.5 py-1 font-medium disabled:opacity-40"
         >
           Next
         </button>
@@ -56,33 +56,27 @@ export function DataTable({ columns, rows, meta, onPageChange, keyField = '_id' 
   const total = meta?.total ?? rows.length;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
-          <thead className="bg-slate-50 dark:bg-slate-800/60">
+        <table className="min-w-full divide-y divide-border text-left text-sm">
+          <thead className="bg-muted/50">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
                   scope="col"
-                  className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
+                  className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                 >
                   {col.header}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+          <tbody className="divide-y divide-border">
             {rows.map((row) => (
-              <tr
-                key={String(row[keyField] ?? row['id'] ?? '')}
-                className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
-              >
+              <tr key={String(row[keyField] ?? row['id'] ?? '')} className="hover:bg-muted/50">
                 {columns.map((col) => (
-                  <td
-                    key={col.key}
-                    className="whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-200"
-                  >
+                  <td key={col.key} className="whitespace-nowrap px-4 py-3 text-foreground">
                     {col.render ? col.render(row) : String(row[col.key] ?? '')}
                   </td>
                 ))}

@@ -49,7 +49,7 @@ function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory, on
         <div className="flex items-center gap-1.5">
           <StatusBadge status={r.status} />
           {r.delayed && (
-            <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+            <span className="rounded bg-warning-soft px-1.5 py-0.5 text-[11px] font-semibold text-warning-strong">
               DELAYED
             </span>
           )}
@@ -171,7 +171,7 @@ export function ShipmentsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Shipments & Delivery Delay ML</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Simulated carrier tracking with calibrated ML delivery-delay scoring
           </p>
         </div>
@@ -179,7 +179,7 @@ export function ShipmentsPage() {
           <button
             type="button"
             onClick={() => ctrl.setModalOpen(true)}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Create Shipment
           </button>
@@ -188,7 +188,7 @@ export function ShipmentsPage() {
       {ctrl.actionError && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+          className="rounded-lg border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-danger-strong"
         >
           {ctrl.actionError}
         </div>

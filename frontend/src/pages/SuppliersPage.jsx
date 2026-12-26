@@ -67,7 +67,7 @@ function buildSupplierColumns({ canUpdate, canDelete, onUpload, onDelete }) {
         <div className="flex flex-col gap-1 text-xs">
           <span>{(r.documents || []).length} doc(s)</span>
           {canUpdate && (
-            <label className="cursor-pointer text-sky-700 hover:underline dark:text-sky-400">
+            <label className="cursor-pointer text-primary-strong hover:underline">
               Upload PDF/Img
               <input
                 type="file"
@@ -91,7 +91,7 @@ function buildSupplierColumns({ canUpdate, canDelete, onUpload, onDelete }) {
         <button
           type="button"
           onClick={() => onDelete(r._id)}
-          className="text-xs font-medium text-rose-600 hover:underline"
+          className="text-xs font-medium text-danger-strong hover:underline"
         >
           Delete
         </button>
@@ -193,7 +193,7 @@ export function SuppliersPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Suppliers</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Vendor profiles, lead times, compliance document metadata, and delivery reliability
           </p>
         </div>
@@ -201,7 +201,7 @@ export function SuppliersPage() {
           <button
             type="button"
             onClick={() => ctrl.setModalOpen(true)}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+            className="rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
           >
             Add Supplier
           </button>
@@ -216,10 +216,10 @@ export function SuppliersPage() {
           ctrl.setSearch(e.target.value);
           ctrl.setPage(1);
         }}
-        className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+        className="w-full max-w-sm rounded-lg border border-input bg-card px-3 py-2 text-sm"
       />
       {ctrl.uploadNotice && (
-        <p role="status" className="text-xs font-medium text-sky-700 dark:text-sky-300">
+        <p role="status" className="text-xs font-medium text-primary-strong">
           {ctrl.uploadNotice}
         </p>
       )}

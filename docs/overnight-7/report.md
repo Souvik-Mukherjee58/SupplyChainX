@@ -176,8 +176,26 @@ Each was fixed in the code or docs; no gate was changed.
 
 The CI run on the commit that adds this section (report text only) is not recorded here.
 
+## Merge of main (design tokens)
+
+`origin/main` (`c21c730`, PR #11) was merged into this branch with a merge commit (D12): no rebase and no force-push.
+
+- **Conflict:** only `ForecastResultSection.jsx`. The E2 code was kept and the history notice moved to main's warning tokens. `DashboardWidgets.jsx` merged cleanly with E1's N/A logic intact.
+- **Converted:** `ForecastChart.jsx` now uses the card tokens and `chartTheme.js` (grid, axes, tooltip, cursor, `CHART_SERIES.primary`). The new `POINT_LABEL` helper colours the value labels with `--foreground`.
+- **Check:** `chart-theme.test.js` now scans all of `frontend/src` and finds zero raw colour classes and zero `dark:` variants. It failed first on `ForecastChart.jsx` (`M-tokens-before.txt`) and passes now (`M-tokens-after.txt`).
+- **E1/E2 behaviour:** unchanged. Every E1/E2 test passes unmodified, and the merged screenshots show the N/A cards, the history notice, and the whole band with labelled points.
+- **Screenshots:** `merged-dashboard-no-deliveries-*.png` and `merged-forecast-low-history-*.png`, each in `light`, `dark`, `light-hc` and `dark-hc`. The axe colour-contrast scan finds no violations (`merged-axe-color-contrast.json`).
+
+| Local gate after the merge                                                         | Result                                                                   |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| lint, format, typecheck, circular, layer, docs, shared, knip, dup, purpose, bundle | all pass                                                                 |
+| Backend tests                                                                      | 169 files, 1118 tests pass (`M-backend-full-run.txt`)                    |
+| Frontend `vitest run --coverage`                                                   | 48 files, 432 tests pass; lines 96.56%, branches 91.78% (floors 95 / 90) |
+| ML `pytest --cov=app --cov-fail-under=97`                                          | 242 tests pass, coverage 98.66%                                          |
+| E2E (Playwright, 10 specs)                                                         | 10 passed (`M-e2e-local-run.txt`)                                        |
+
+**CI after the merge:** pending.
+
 ## Left open
 
 - **E3 limit.** From 26 weeks of history, a tenant's forecast still uses UCI's calendar in full; a 52-week-lag (own-seasonality) feature and retraining would address it.
-- **Merge overlap.** The design-token branch (`build/design-tokens`, not merged) also edits `ForecastResultSection.jsx`, `DashboardWidgets.jsx` and adds the same `playwright.screenshots.config.js` (identical content). The chart moved to `ForecastChart.jsx` here, so whichever merges second needs a small conflict resolution: the token colours from DS5 applied to `ForecastChart.jsx`.
-- **Point labels.** In dark mode the value labels on the forecast points use Recharts' default grey, which is readable but low-key.

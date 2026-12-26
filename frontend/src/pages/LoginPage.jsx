@@ -30,9 +30,9 @@ function LoginForm({ register, errors, isSubmitting, onSubmit }) {
           type="email"
           autoComplete="email"
           {...register('email')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
+        {errors.email && <p className="mt-1 text-xs text-danger-strong">{errors.email.message}</p>}
       </div>
       <div>
         <label htmlFor="login-password" className="block text-sm font-medium">
@@ -43,14 +43,16 @@ function LoginForm({ register, errors, isSubmitting, onSubmit }) {
           type="password"
           autoComplete="current-password"
           {...register('password')}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input bg-field px-3 py-2 text-sm"
         />
-        {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="mt-1 text-xs text-danger-strong">{errors.password.message}</p>
+        )}
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+        className="w-full rounded-lg bg-primary-solid px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover disabled:opacity-50"
       >
         {isSubmitting ? 'Signing in...' : 'Sign In'}
       </button>
@@ -94,16 +96,13 @@ export function LoginPage() {
         onSubmit={handleSubmit(onSubmit)}
       />
       <p className="mt-4 text-right text-sm">
-        <Link
-          to="/forgot-password"
-          className="font-medium text-sky-700 hover:underline dark:text-sky-400"
-        >
+        <Link to="/forgot-password" className="font-medium text-primary-strong hover:underline">
           Forgot password?
         </Link>
       </p>
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         New organization?{' '}
-        <Link to="/register" className="font-medium text-sky-700 hover:underline dark:text-sky-400">
+        <Link to="/register" className="font-medium text-primary-strong hover:underline">
           Create an organization
         </Link>
       </p>

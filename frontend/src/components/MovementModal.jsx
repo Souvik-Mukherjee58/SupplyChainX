@@ -27,7 +27,7 @@ function MovementNotesAndSubmit({ moveType, register, isSubmitting }) {
             id="mov-cost"
             type="number"
             {...register('unitCostPaise')}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
           />
         </div>
       )}
@@ -38,13 +38,13 @@ function MovementNotesAndSubmit({ moveType, register, isSubmitting }) {
         <input
           id="mov-notes"
           {...register('notes')}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm bg-field"
         />
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+        className="w-full rounded-lg bg-primary-solid px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-solid-hover"
       >
         {isSubmitting ? 'Posting movement...' : 'Submit Movement'}
       </button>
@@ -82,7 +82,7 @@ export function MovementModal({
 }) {
   return (
     <Modal open={open} title="Record Stock Movement" onClose={onClose}>
-      {formError && <p className="mb-3 text-sm text-rose-600">{formError}</p>}
+      {formError && <p className="mb-3 text-sm text-danger-strong">{formError}</p>}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
         <MovementSourceFields
           moveType={moveType}
