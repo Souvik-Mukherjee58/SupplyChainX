@@ -111,12 +111,15 @@
  */
 
 /**
+ * Rates are null when there is nothing to measure (an empty denominator), shown as N/A.
  * @typedef {object} AnalyticsKpisDto
- * @property {number} inventoryTurnover
- * @property {number} stockoutRate
- * @property {number} fulfilmentRate
- * @property {number} onTimeDeliveryRate
+ * @property {number | null} inventoryTurnover
+ * @property {number | null} stockoutRate
+ * @property {number | null} fulfilmentRate
+ * @property {number | null} [fillRate]
+ * @property {number | null} onTimeDeliveryRate
  * @property {number | null} forecastAccuracyRate
+ * @property {number | null} [deliveryDelayAccuracyRate]
  */
 
 /**

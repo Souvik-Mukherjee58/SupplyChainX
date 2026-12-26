@@ -95,18 +95,23 @@ export function AnalyticsFilterBar({ filters, setFilters, warehouses, suppliers,
   );
 }
 
+/**
+ * A rate as a whole percentage, or N/A when there is nothing to measure (null).
+ * @param {number | null} rate
+ */
+const percentOrNa = (rate) => (rate === null ? 'N/A' : `${Math.round(rate * 100)}%`);
+
 /** @param {{ kpis?: AnalyticsKpisDto | undefined }} props */
 export function OperationalKpiRow({ kpis }) {
   if (!kpis) return null;
-  const forecastText =
-    kpis.forecastAccuracyRate === null ? 'N/A' : `${Math.round(kpis.forecastAccuracyRate * 100)}%`;
+  const turnover = kpis.inventoryTurnover === null ? 'N/A' : String(kpis.inventoryTurnover);
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <KpiCard title="Inventory Turnover" value={String(kpis.inventoryTurnover)} />
-      <KpiCard title="Stockout Rate" value={`${Math.round(kpis.stockoutRate * 100)}%`} />
-      <KpiCard title="Fulfilment Rate" value={`${Math.round(kpis.fulfilmentRate * 100)}%`} />
-      <KpiCard title="Shipment On-Time" value={`${Math.round(kpis.onTimeDeliveryRate * 100)}%`} />
-      <KpiCard title="Forecast Accuracy" value={forecastText} />
+      <KpiCard title="Inventory Turnover" value={turnover} />
+      <KpiCard title="Stockout Rate" value={percentOrNa(kpis.stockoutRate)} />
+      <KpiCard title="Fulfilment Rate" value={percentOrNa(kpis.fulfilmentRate)} />
+      <KpiCard title="Shipment On-Time" value={percentOrNa(kpis.onTimeDeliveryRate)} />
+      <KpiCard title="Forecast Accuracy" value={percentOrNa(kpis.forecastAccuracyRate)} />
     </div>
   );
 }

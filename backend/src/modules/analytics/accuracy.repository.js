@@ -198,9 +198,12 @@ export async function fetchDelayAccuracyStats({ orgObjId, dateRange }) {
 }
 
 /**
+ * A rate, or null when there is nothing to measure (an empty denominator): "not measurable",
+ * so an org with no deliveries shows N/A instead of a misleading 0% (overnight-7 E1).
  * @param {number} num
  * @param {number} den
+ * @returns {number | null}
  */
 export function ratio(num, den) {
-  return den > 0 ? Number((num / den).toFixed(4)) : 0;
+  return den > 0 ? Number((num / den).toFixed(4)) : null;
 }

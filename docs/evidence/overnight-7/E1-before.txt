@@ -1,0 +1,100 @@
+﻿
+ RUN  v5.1.2 A:/SupplyChainX/backend
+
+ ❯ tests/integration/overnight7/e1-empty-rates.test.js (4 tests | 3 failed) 572ms
+   ❯ rates with nothing to measure (E1) (4)
+     × ratio is null for an empty denominator and a real number otherwise 37ms
+     × an empty org has null rates, not 0 42ms
+     × the CSV export writes N/A for rates with nothing to measure 24ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/overnight7/e1-empty-rates.test.js > rates with nothing to measure (E1) > ratio is null for an 
+empty denominator and a real number otherwise
+AssertionError: expected +0 to be null
+
+- Expected:
+null
+
++ Received:
+0
+
+ ❯ tests/integration/overnight7/e1-empty-rates.test.js:13:25
+     11| describe('rates with nothing to measure (E1)', () => {
+     12|   it('ratio is null for an empty denominator and a real number otherwi…
+     13|     expect(ratio(0, 0)).toBeNull();
+       |                         ^
+     14|     expect(ratio(3, 0)).toBeNull();
+     15|     expect(ratio(0, 4)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/integration/overnight7/e1-empty-rates.test.js > rates with nothing to measure (E1) > an empty org has 
+null rates, not 0
+AssertionError: expected +0 to be null
+
+- Expected:
+null
+
++ Received:
+0
+
+ ❯ tests/integration/overnight7/e1-empty-rates.test.js:21:31
+     19|   it('an empty org has null rates, not 0', async () => {
+     20|     const { kpis } = await analyticsRepository.aggregateAnalytics({ or…
+     21|     expect(kpis.stockoutRate).toBeNull();
+       |                               ^
+     22|     expect(kpis.fulfilmentRate).toBeNull();
+     23|     expect(kpis.fillRate).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/integration/overnight7/e1-empty-rates.test.js > rates with nothing to measure (E1) > the CSV export 
+writes N/A for rates with nothing to measure
+AssertionError: expected 'metric,value,category\ninventoryTurno…' to contain '\ninventoryTurnover,N/A,kpi\n'
+
+- Expected
++ Received
+
+-
+- inventoryTurnover,N/A,kpi
++ metric,value,category
++ inventoryTurnover,0,kpi
++ stockoutRate,0,kpi
++ fulfilmentRate,0,kpi
++ onTimeDeliveryRate,0,kpi
++ forecastAccuracyRate,N/A,kpi
++ deliveryDelayAccuracyRate,N/A,kpi
++ totalInventoryValuePaise,0,totals
++ cogsPaise,0,totals
++ unitsIssued,0,totals
++ orderedQty,0,totals
++ receivedQty,0,totals
++ totalSpendPaise,0,totals
++ deliveredShipments,0,totals
++ onTimeShipments,0,totals
++ evaluatedForecastCount,0,totals
+
+
+ ❯ tests/integration/overnight7/e1-empty-rates.test.js:57:19
+     55|       'forecastAccuracyRate',
+     56|     ]) {
+     57|       expect(csv).toContain(`\n${metric},N/A,kpi\n`);
+       |                   ^
+     58|     }
+     59|     expect(csv).toContain('\ndeliveredShipments,0,totals\n');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  13:55:22
+   Duration  4.32s (setup 46%, tests 31%, import 15%, transform 8%, worker 1%)
+
