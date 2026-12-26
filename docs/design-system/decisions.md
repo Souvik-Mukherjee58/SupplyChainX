@@ -49,3 +49,7 @@ The old provider wrote `scx-theme` on every render. The new one writes only on a
 ## DS-D11: two colour-class assertions renamed, not weakened
 
 The brief said no test asserts on colour classes. One does: `frontend/tests/SparseData.test.jsx` checks that a positive feature contribution is drawn in the success colour (`text-emerald-600`) and a negative one in the danger colour (`text-rose-600`). The rule it protects (sign → success or danger) is unchanged; only the class names changed. The two assertions now name `text-success-strong` and `text-danger-strong`, one-for-one, so they are exactly as strict as before. No other test or e2e spec names a colour class.
+
+## DS-D12: status colours follow the brief's meanings, including statuses that had none
+
+The brief defines success = completed or healthy, warning = low stock, pending or delayed, danger = critical, error or destructive. Two existing badges disagreed and were moved: `LOW_STOCK` (was rose) and the shipment "DELAYED" flag (was rose) are now warning. Several statuses had no entry in `StatusBadge` and fell back to grey; they now get the tone their meaning calls for: `DELIVERED` and `REPLAYED` success; `DELAYED`, `PENDING` and anomaly severity `WARNING` warning; anomaly severity `CRITICAL` danger; `IN_TRANSIT` and `OUT_FOR_DELIVERY` info. `LABEL_CREATED`, `DRAFT` and `CLOSED` stay neutral. This changes only colours; labels, logic and data are unchanged. `CANCELLED` keeps its line-through and uses `text-foreground` on `bg-muted`, because muted text on muted is below AA (4.34:1).

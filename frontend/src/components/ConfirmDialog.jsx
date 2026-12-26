@@ -26,12 +26,12 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} title={title} onClose={onDismiss}>
-      <p className="text-sm text-slate-700 dark:text-slate-300">{message}</p>
+      <p className="text-sm text-foreground">{message}</p>
       <div className="mt-6 flex justify-end gap-2">
         <button
           type="button"
           onClick={onDismiss}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="rounded-lg border border-input px-4 py-2 text-sm hover:bg-accent"
         >
           {dismissLabel}
         </button>
@@ -39,7 +39,7 @@ export function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={isPending}
-          className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="rounded-lg bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-foreground hover:bg-danger-solid-hover disabled:opacity-50"
         >
           {confirmLabel}
         </button>

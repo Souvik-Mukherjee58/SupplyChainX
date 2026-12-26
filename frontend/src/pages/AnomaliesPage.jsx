@@ -23,24 +23,25 @@ import { formatDate } from '../utils/formatters.js';
  * @param {{ row: AnomalyAlertDto, onAcknowledge: (id: string) => void, onResolve: (id: string) => void }} props
  */
 function AnomalyActions({ row, onAcknowledge, onResolve }) {
-  if (row.status === 'RESOLVED') return <span className="text-xs text-slate-500">Resolved</span>;
+  if (row.status === 'RESOLVED')
+    return <span className="text-xs text-muted-foreground">Resolved</span>;
   return (
     <div className="flex items-center gap-2">
       {row.status === 'OPEN' ? (
         <button
           type="button"
           onClick={() => onAcknowledge(row._id)}
-          className="rounded bg-sky-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-800"
+          className="rounded bg-primary-solid px-2.5 py-1 text-xs font-medium text-primary-foreground hover:bg-primary-solid-hover"
         >
           Acknowledge
         </button>
       ) : (
-        <span className="text-xs text-slate-500">Acknowledged</span>
+        <span className="text-xs text-muted-foreground">Acknowledged</span>
       )}
       <button
         type="button"
         onClick={() => onResolve(row._id)}
-        className="rounded border border-emerald-300 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+        className="rounded border border-success/50 px-2.5 py-1 text-xs font-medium text-success-strong hover:bg-success-soft"
       >
         Resolve
       </button>
@@ -69,11 +70,9 @@ function buildAnomalyColumns(canAck, onAcknowledge, onResolve) {
       render: (r) => (
         <div>
           <span className="font-semibold">{r.anomalyScore}</span>
-          <div className="text-[11px] text-slate-500">
+          <div className="text-[11px] text-muted-foreground">
             {r.algorithm} ·{' '}
-            <span className="text-amber-700 dark:text-amber-300">
-              {r.datasetLabel || 'synthetic'}
-            </span>
+            <span className="text-warning-strong">{r.datasetLabel || 'synthetic'}</span>
           </div>
         </div>
       ),
@@ -154,10 +153,10 @@ export function AnomaliesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Inventory Anomaly Alerts</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Automated stock-movement outlier detection (trained on{' '}
-            <strong className="text-amber-700 dark:text-amber-300">synthetic</strong> baseline with
-            injected anomalies)
+            <strong className="text-warning-strong">synthetic</strong> baseline with injected
+            anomalies)
           </p>
         </div>
         <select
@@ -167,7 +166,7 @@ export function AnomaliesPage() {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="rounded-lg border border-input px-3 py-2 text-sm bg-card"
         >
           <option value="">All Statuses</option>
           <option value="OPEN">OPEN</option>

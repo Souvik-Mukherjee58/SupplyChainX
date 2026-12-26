@@ -49,7 +49,7 @@ function buildShipmentColumns({ canUpdate, onTrack, onPredict, onShowHistory, on
         <div className="flex items-center gap-1.5">
           <StatusBadge status={r.status} />
           {r.delayed && (
-            <span className="rounded bg-danger-soft px-1.5 py-0.5 text-[11px] font-semibold text-danger-strong">
+            <span className="rounded bg-warning-soft px-1.5 py-0.5 text-[11px] font-semibold text-warning-strong">
               DELAYED
             </span>
           )}
